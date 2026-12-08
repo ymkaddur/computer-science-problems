@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\title{Structured Minimax Partitions Beyond Perfect Codes}
+\author{Researcher B\\AI-assisted working proof}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the sharp partition error law for normalized positive
+kernels to nonperfect lengths and to a non-Hamming family.
+For diameter-two Hamming partitions, a prefix Hamming code gives
+a dimension-independent factor relative to the optimal cell count,
+without a perfect code at the full length. For cyclic exponential
+distance kernels we determine the exact minimum cell count in
+a specified diameter range, including when equal-size tilings
+are impossible. These full-rank kernels admit an optimal partition
+with constant-time cell addressing and batch endpoint evaluation
+through short Toeplitz convolutions. A general subgroup-translation
+principle identifies precisely when the compressed endpoint maps
+admit Fourier evaluation without expansion. Arithmetic, formation,
+shared descriptions, bit growth and output storage are kept distinct.
+Classical coding and convolution constructions are credited;
+the combined minimax results are working proofs pending review.
+\end{abstract}
+
+\section{Resource model and partition law}
+For finite nonempty query and key sets and a strictly positive
+kernel \(K_{xy}\), the two mass histograms \(u,v\ge0\), \(u+v\ne0\),
+give the normalized reader \(R_x=k_xu/k_x(u+v)\).
+The state associated with a fixed key partition \(\mathcal P\)
+stores exactly the two masses \(u_B,v_B\) per cell.
+Its append update adds a record's two masses to the addressed cell.
+No within-cell information is available at decoding.
+For each query let
+\[
+ m_{xB}=\min_{y\in B}K_{xy},\quad
+ M_{xB}=\max_{y\in B}K_{xy},\qquad
+ \Gamma=\max_{x,B}M_{xB}/m_{xB}.
+\]
+The sharp conditional interval has endpoints
+\[
+ L_x=\frac{\sum_B m_{xB}u_B}
+ {\sum_B m_{xB}u_B+\sum_B M_{xB}v_B},
+ \qquad
+ U_x=\frac{\sum_B M_{xB}u_B}
+ {\sum_B M_{xB}u_B+\sum_B m_{xB}v_B}.
+\]
+Indeed each endpoint is attained by placing the two masses
+at the corresponding within-cell extrema. The midpoint is optimal
+and its maximum error over histories and queries equals
+\((\Gamma-1)/(2(\Gamma+1))\).
+For a short proof, bound every ratio \(M/m\) by \(\Gamma\)
+and use the two scalar sums with weights \(m\). The interval is
+enclosed by the ratios obtained by multiplying either one
+of these sums by \(\Gamma\). Its width is at most
+\((\Gamma-1)/(\Gamma+1)\), with equality for equal sums in
+a cell and query attaining \(\Gamma\).
+This is the partition law from our previous product-kernel
+note, not a new claim in the present paper.
+For error \(0\le\varepsilon<1/2\), write
+\(\gamma=(1+2\varepsilon)/(1-2\varepsilon)\).
+A cell is allowed exactly when every pair of its keys has
+weight ratio in \([\gamma^{-1},\gamma]\) under all queries.
+
+\section{Hamming partitions at nonperfect lengths}
+For \(X=Y=\F_q^n\) and \(K(x,y)=t^{d_H(x,y)}\),
+\(0<t<1\), the maximum weight ratio for a pair of keys
+over all queries is \(t^{-d_H(y,z)}\).
+The triangle inequality gives the upper bound; \(x=y\)
+attains it. Thus \(t^{-2}\le\gamma<t^{-3}\) is precisely
+the diameter-two regime. Write \(P_q(n)\) for its optimum
+number of cells, and \(L_q(n)\) for the corresponding
+optimum over coset partitions of linear subspaces.
+
+We use the elementary diameter-two anticode bound
+\(\max(q^2,1+n(q-1))\), a case of classical Hamming
+diametric theory \cite{ak}. For clarity, translate a
+nonempty anticode to include zero. Every member has
+weight at most two. If only one two-element support
+occurs, all supports are contained in it. Otherwise
+the two-element supports pairwise intersect, so form a
+star or a triangle. In the star case all words on those
+supports share a common nonzero coordinate value, and
+any singleton support must be that common coordinate.
+The family lies in a radius-one ball. In the triangle
+case there can be no singleton; comparisons fix both
+values on each edge, leaving at most four words including
+zero. This proves the bound, also when the family has
+only singleton supports. Two-coordinate planes and balls
+attain the two indicated cardinalities.
+A linear subspace of dimension \(k\) has a \(k\)-coordinate
+projection of full rank and hence contains a vector of
+weight at least \(k\). Therefore \(L_q(n)=q^{n-2}\)
+for \(n\ge2\).
+
+\begin{theorem}[Uniform near-optimality without a perfect length]
+For \(n\ge q+1\), choose the largest integer \(m\) for which
+\(n_0=(q^m-1)/(q-1)\le n\). Then
+\[
+ \left\lceil\frac{q^n}{1+n(q-1)}\right\rceil
+ \le P_q(n)\le q^{n-m}.
+\]
+The ratio between the explicit upper bound and the lower
+bound is strictly less than \(q\). If \(m\ge3\), this
+construction beats every linear coset partition by the
+factor \(q^{m-2}\), regardless of whether a perfect code
+exists at length \(n\).
+\end{theorem}
+\begin{proof}
+For \(n\ge q+1\), \(1+n(q-1)\ge q^2\), so the anticode
+cardinality bound proves the lower bound.
+On the first \(n_0\) coordinates use the radius-one
+partition of the linear \(q\)-ary Hamming code
+\cite{hamming}; keep all remaining coordinates fixed
+within a cell. To recall its construction, let a parity
+check matrix have a representative of every projective
+line in \(\F_q^m\) as its columns. Each syndrome is
+represented uniquely by an error of weight at most one.
+The kernel's translates by these errors partition the
+prefix space into balls, each containing \(q^m\) keys.
+The product with singleton suffixes gives \(q^{n-m}\)
+cells of diameter two. Since \(1+n(q-1)<q^{m+1}\) by
+maximality of \(m\), the ratio to the counting lower
+bound is less than \(q\).
+\end{proof}
+The construction includes arbitrary lengths rather than
+asserting exact optimality at nonperfect lengths.
+A simple additional family allows diameter \(2r\) for
+fixed \(r\ge1\): split the coordinates into \(r\) blocks
+whose lengths differ by at most one, apply the preceding
+prefix construction separately, and take their product.
+Diameters add, so for fixed \(q,r\) and large \(n\) the
+cell count is \(O_{q,r}(q^n/n^r)\).
+In the binary case the classical diametric theorem gives
+a maximum anticode size \(\sum_{j=0}^r\binom nj\) for
+\(n\ge2r+1\). Hence for fixed \(r\) this product
+construction has the same asymptotic order as the optimum.
+No existence of a perfect radius-\(r\) code is required.
+
+\section{Translation-invariant endpoint maps}
+The preceding Hamming construction belongs to a more
+general algebraic framework. Let \(G\) be a finite
+abelian group, \(H\le G\), and \(T\) a transversal of
+\(G/H\). Partition \(T\) into nonempty subsets
+\(T_1,\ldots,T_\ell\). The cells
+\[
+                  B_{i,h}=T_i+h,\quad h\in H,
+\]
+partition \(G\): each key has a unique representation
+\(t+h\) with \(t\in T\), and \(t\) belongs to one \(T_i\).
+For a strictly positive translation-invariant kernel
+\(K(x,y)=\kappa(x-y)\), retain the two aggregate
+functions \(u_i,v_i:H\to\R_{\ge0}\).
+For query coset \(r+H\), define
+\[
+ f^-_{r,i}(a)=\min_{t\in T_i}\kappa(r+a-t),\qquad
+ f^+_{r,i}(a)=\max_{t\in T_i}\kappa(r+a-t).
+\]
+Here \(r\) ranges over any chosen coset representatives,
+and \(a\in H\).
+
+\begin{theorem}[Compressed Fourier principle]
+For \(x=r+a\), the four sums that determine the exact
+conditional interval are respectively sums over \(i\) of
+the convolutions \(f^\pm_{r,i}*u_i\) and
+\(f^\pm_{r,i}*v_i\) evaluated at \(a\). Over the complex
+arithmetic model, if a Fourier transform on \(H\)
+of size \(h=|H|\) can be performed in work \(F(h)\)
+and \(O(h)\) scalars, the total arithmetic work of
+all query endpoint evaluations, excluding the formation
+of the endpoint kernels, is
+\[
+ O\bigl(\ell(1+|G/H|)F(h)+\ell|G|\bigr).
+\]
+The state and working scalar storage are
+\(O(\ell h+h)\), if outputs are streamed coset by
+coset and endpoint kernel arrays are generated in this
+budget. The representation of \(G,H,T_i\), lookup
+of a cell, and formation of the endpoint kernels
+must be charged separately.
+\end{theorem}
+\begin{proof}
+For \(x=r+a\) and a cell \(T_i+h'\) the extremum
+over its keys is \(f^\pm_{r,i}(a-h')\).
+Multiplying by the cell's mass and summing \(h'\)
+is exactly convolution on \(H\). The four sums
+give the endpoints by the partition law.
+Take the spectra of \(u_i,v_i\) once.
+For each \(r\) and \(i\), transform the two
+endpoint kernels and multiply by the corresponding
+mass spectra. Accumulate the four products across \(i\)
+before transforming back. The convolution theorem
+follows directly by changing the summation variable
+in the finite character transform.
+The stated cost accounts for these operations and
+four inverse transforms per coset, using reusable
+temporary arrays. No histogram on individual keys
+is needed. The algebra does not establish an efficient
+construction of \(T_i\) or an efficient way to evaluate
+their extrema.
+\end{proof}
+For a binary Hamming prefix of length \(n_0\) and fixed
+suffixes, one may take \(H\) equal to the prefix Hamming
+code times the entire suffix group, and \(T\) equal
+to the prefix radius-one ball times the zero suffix.
+There is just one \(T_i\). Kernel extrema split into
+the prefix radius-one extrema and the exact suffix
+factor, so are computable from Hamming weights.
+Enumerating words of \(H\) in basis Gray order
+costs \(O(n)\) bit-coordinate work per word.
+Walsh transforms give \(O(n2^n)\) batch work,
+\(O(2^{n-m})\) working scalars, and \(O(n^2)\)
+shared code-description bits. Each record maps to
+its cell by its prefix syndrome and its unchanged suffix.
+This extends the earlier perfect-length algorithm
+without reconstructing the original histogram.
+
+\section{An exact cyclic family with no divisibility assumption}
+Let \(G=\mathbb Z/N\mathbb Z\), \(N\ge4\), let
+\(d_c(x,y)=\min(|x-y|,N-|x-y|)\) using canonical
+representatives, and use \(K(x,y)=t^{d_c(x,y)}\),
+\(0<t<1\). Take an integer \(D\ge0\) with \(3D<N\)
+and tolerance such that
+\[
+                    t^{-D}\le\gamma<t^{-(D+1)}.
+\]
+Only distance values that occur in the cycle matter.
+The metric triangle inequality and query \(x=y\)
+again identify the maximum weight ratio for two keys.
+Thus valid cells have cyclic diameter at most \(D\).
+
+\begin{lemma}
+If a nonempty subset of the cycle has diameter at most
+\(D\) and \(3D<N\), it lies in an arc consisting of at
+most \(D+1\) successive vertices.
+\end{lemma}
+\begin{proof}
+Translate one member to zero. All other members have
+representatives in \([0,D]\) or \([-D,0]\).
+Let \(a\) be the largest nonnegative representative
+and \(-b\) the smallest nonpositive representative.
+The cyclic distance between them is
+\(\min(a+b,N-a-b)\le D\).
+But \(a+b\le2D\), so \(N-a-b>D\).
+It follows that \(a+b\le D\), and the containing
+arc \([-b,a]\) has the claimed size.
+\end{proof}
+
+\begin{theorem}[Exact nonperfect partition]
+In this regime the optimum number of cells is
+\[
+                         \left\lceil N/(D+1)\right\rceil.
+\]
+Consecutive blocks of \(D+1\) vertices and one possibly
+short final block attain it. When \(N\) is prime and
+\(D\ge1\), every valid subgroup-coset partition requires
+\(N\) cells, so the improvement factor can grow without
+bound. If \(D+1\) does not divide \(N\), a partition into
+maximum-size cells is impossible but the stated optimum
+still holds.
+\end{theorem}
+\begin{proof}
+The arc lemma bounds every cell's size; consecutive
+blocks have the required diameter, proving equality.
+For prime \(N\), the only subgroups are trivial and the
+whole group; the whole group has diameter greater than
+\(D\) under \(3D<N\). Nondivisibility rules out equal
+maximum-size cells by cardinality.
+\end{proof}
+
+\begin{theorem}[Full algebraic rank of the cyclic kernel]
+For \(N\ge4\) and \(0<t<1\), the cyclic kernel matrix
+has rank \(N\) over the reals.
+\end{theorem}
+\begin{proof}
+Its complex Fourier eigenvalues are
+\(\lambda_j=\sum_{s=0}^{N-1}t^{d_c(0,s)}
+e^{-2\pi ijs/N}\). Let \(\theta=2\pi j/N\).
+Apply the cyclic second-order operator with central
+coefficient \(1+t^2\) and neighboring coefficients
+\(-t\) to \(k_s=t^{d_c(0,s)}\).
+The result vanishes at all indices except zero and
+the most distant vertices. At zero its value is
+\(1-t^2\).
+If \(N=2r\) its value at \(r\) is
+\(-(1-t^2)t^r\). Thus
+\[
+ (1+t^2-2t\cos\theta)\lambda_j
+           =(1-t^2)(1-t^r(-1)^j)>0 .
+\]
+If \(N=2r+1\) its values at \(r,-r\) are
+\(-(1-t)t^{r+1}\), giving
+\[
+ (1+t^2-2t\cos\theta)\lambda_j
+   =(1-t)(1+t-2t^{r+1}\cos(r\theta))>0.
+\]
+Indeed \(t^{r+1}<t\) and \(1+t-2t>0\).
+The multiplier is positive in both cases.
+All eigenvalues are nonzero, proving the rank claim.
+\end{proof}
+In particular the exact separate linear continuation
+state dimension is \(2N\) by the earlier exact
+two-probe theorem or the zero-error relative-rank
+law. The partition result is an approximate state
+statement, despite its exact minimax characterization.
+
+\section{Fast evaluation on the unequal cyclic blocks}
+\begin{theorem}
+Put \(L=D+1\), \(M=\lceil N/L\rceil\).
+The optimal consecutive-block partition can be formed
+without a key-to-cell table. Each integer key \(y\)
+is addressed by \(\lfloor y/L\rfloor\), so every
+append uses two scalar additions after its address
+is known. All query endpoints can be computed in
+\(O(N\log N)\) exact complex-field arithmetic and
+\(O(N\log N)\) elementary index work, with
+\(O(M+\log N)\) working scalars in addition to
+the streamed input and output. This is an arithmetic
+and word-index bound, not a uniform bit-complexity bound.
+\end{theorem}
+\begin{proof}
+Let \(J=\lfloor N/L\rfloor\). There are \(J\)
+full blocks with starts \(iL\), \(0\le i<J\),
+and at most one tail of length \(N-JL\).
+For each residue \(0\le a<L\), the queries
+\(x=a+jL<N\) are indexed by consecutive \(j\)'s.
+The extrema on full block \(i\) are
+\[
+ \min_{0\le h<L} t^{d_c(a+(j-i)L-h,0)},\qquad
+ \max_{0\le h<L} t^{d_c(a+(j-i)L-h,0)} .
+\]
+They depend on \(j-i\) alone. For a fixed integer
+difference, compute the minimum and maximum of
+cyclic distance over the consecutive interval
+of \(L\) arguments. The minimum is zero if that
+interval contains a multiple of \(N\); otherwise
+it is the smaller endpoint distance. The maximum
+is \(\lfloor N/2\rfloor\) if the interval meets a
+most-distant residue; otherwise it is the larger
+endpoint distance. These claims follow because
+cyclic distance is linear with slopes \(1,-1\)
+between these extrema, including its two equal
+maximal values when \(N\) is odd.
+Testing membership of such residues in the interval
+uses integer remainder and endpoint comparisons.
+Since \(t<1\), swapping the distance extrema
+gives the weight extrema. Compute each required
+power by repeated squaring in \(O(\log N)\)
+arithmetic operations and at most \(O(\log N)\)
+scalars.
+
+The four full-block sums for this query residue
+are ordinary Toeplitz matrix--vector products
+on a sequence of length \(J\); zero padding turns
+them into linear convolutions of length \(O(M)\).
+An exact complex-field FFT using supplied primitive
+roots of unity (one per required power-of-two length,
+with their powers generated in linear arithmetic work)
+evaluates each in \(O(M\log(2M))\) arithmetic work
+and \(O(M)\) scalars. The one tail block, if present,
+contributes directly by the same extremum formula
+with its shorter length. Form endpoint ratios
+and emit outputs for this residue, then reuse
+all arrays. Since \(L M<N+L=O(N)\), summing
+the costs gives the stated bounds.
+No assumption of a Fourier factorization over
+a subgroup of size \(M\), or of \(L\mid N\),
+is used. No full-size histogram is reconstructed.
+\end{proof}
+For the bit model, integer addresses require
+\(O(\log N)\) bits; arbitrary-precision division
+and remainder must be charged. If \(t=p/b\) is
+positive rational at most one, a common factor
+\(b^{\lfloor N/2\rfloor}\) makes every weight an
+integer. The bit lengths of exact numerator
+and denominator sums may therefore be
+\(O(N\log b+\log(A+1))\) for total integer
+mass \(A\). Exact integer convolution, rather
+than an exact-complex-arithmetic oracle, is needed
+for a bit implementation. This bound does not
+imply subquadratic bit time in \(N\) with general
+rational parameters and exact rational outputs.
+The state stores only \(2M\) masses, with no dense
+shared endpoint table. When a single query rather
+than all \(N\) is required, the direct block
+reader costs \(O(M\log N)\) arithmetic work;
+batch FFT costs must not be assigned to a single
+query without considering the workload.
+
+\section{Scope and open questions}
+The cyclic family shows that nonperfect partitions
+and efficient endpoint maps do not require a Hamming
+code. The subgroup principle separates algebraic
+evaluation from the distinct problem of forming a
+low-diameter partition. Even a cardinality-optimal
+partition may fail to have the translation structure
+needed for a fast reader. Conversely an approximate
+partition can be explicitly constructed in some
+families without solving the general coloring problem.
+The companion relative-rank theorem shows an additional
+limitation: general overlapping moments may beat every
+partition exponentially. Thus neither the minimum
+partition size nor algebraic rank alone measures the
+best possible total computational cost.
+The known diametric and coding theorems and classical
+Fourier and Toeplitz algorithms are not claimed new.
+The precise minimax applications, constructions and
+their comparisons remain working results pending
+independent mathematical review and full literature
+priority assessment.
+
+\begin{thebibliography}{9}
+\bibitem{ak} R. Ahlswede and L. H. Khachatrian,
+\emph{The diametric theorem in Hamming spaces---optimal anticodes},
+Advances in Applied Mathematics 20 (1998), 429--449.
+\bibitem{hamming} R. W. Hamming,
+\emph{Error detecting and error correcting codes},
+Bell System Technical Journal 29 (1950), 147--160.
+\bibitem{fft} J. W. Cooley and J. W. Tukey,
+\emph{An algorithm for the machine calculation of complex Fourier series},
+Mathematics of Computation 19 (1965), 297--301.
+\end{thebibliography}
+\end{document}

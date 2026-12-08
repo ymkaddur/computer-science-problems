@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\title{An exact gap certificate for the lifted semidefinite relaxation of cubic minimization}
+\author{Researcher B\\Independent mathematical research, AI-assisted}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a pointwise nonnegative gap identity for the lifted semidefinite relaxation (SDP-R) in Zhang's recent work on interior point methods for local cubic minimization. The identity yields exact equality of the projected epigraphs, without assuming positive definiteness of the quadratic term. Under positive definiteness it also forces the moment matrix of every zero-gap lift to be rank one, including at the boundary of the convexity region. A quantitative estimate controls the moment defect of an approximately tight lift. These results address the tightness question stated in the source; independent review and a complete priority comparison are pending.
+\end{abstract}
+
+\section{Setting and source question}
+Let $\mathcal H$ be a symmetric real order-three tensor, with symmetric slices $H_i$, and write
+\[
+H[y]=\sum_i y_i H_i,\quad
+p(y)=\tfrac16 y^\top H[y]y+\tfrac12 y^\top Qy+b^\top y+c,\quad
+A(y)=Q+H[y],
+\]
+where $Q$ is symmetric. The convexity region is $S=\{y:A(y)\succeq0\}$. Zhang~\cite{zhang} considers local cubic minimization and the following lifted relaxation of minimizing $p$ on $S$ (the constant $c$ is added to the objective):
+\begin{equation}\label{eq:sdp}
+\begin{aligned}
+ \inf_{y,Y,z}\quad &F(y,Y,z)=\tfrac13\tr(QY)+b^\top y+\tfrac16 z+c\\
+ \text{subject to}\quad &
+ M=\begin{pmatrix}Y&y\\y^\top&1\end{pmatrix}\succeq0,\qquad
+ T=\begin{pmatrix}A(y)&g\\g^\top&z\end{pmatrix}\succeq0,\\
+ &g_i=\tr(H_iY)+(Qy)_i,\qquad Y=Y^\top .
+\end{aligned}
+\end{equation}
+The concluding section of~\cite{zhang} asks whether SDP-R is tight for positive definite \(Q\). The lifted matrices and the gradient-constrained antecedent are due to Ahmadi and Zhang~\cite{az}, especially equations (27)--(29) and Theorem 7.1 of their preprint. Their approximate-minimization proof expands related trace and Schur-complement terms under the lifted stationarity constraint. Here the pointwise certificate applies to the relaxation after that constraint is removed. Our statement is about this particular relaxation and the convexity region, not global minimization of arbitrary nonconvex cubics.
+
+\section{Pointwise gap and exact projection}
+\begin{theorem}[Exact gap identity]\label{thm:gap}
+For every feasible lift in \eqref{eq:sdp}, set
+\[
+ Z=Y-yy^\top,\qquad
+ r=z-2y^\top g+y^\top A(y)y .
+\]
+Then $A(y),Z\succeq0$, $r\ge0$, and
+\begin{equation}\label{eq:gap}
+ F(y,Y,z)-p(y)=\tfrac13\tr(A(y)Z)+\tfrac16 r\ge0.
+\end{equation}
+For every $y\in S$, the lift $Y=yy^\top$, $z=y^\top A(y)y$ is feasible and attains equality. Consequently the projection onto $(y,t)$ of the feasible set of \eqref{eq:sdp} augmented by $F\le t$ is exactly
+\[
+ \{(y,t):y\in S,\ p(y)\le t\}.
+\]
+\end{theorem}
+\begin{proof}
+The principal block of $T$ gives $A(y)\succeq0$. Taking the Schur complement of the bottom-right entry of $M$ gives $Z\succeq0$. Testing $T$ on the vector $(-y,1)$ yields $r\ge0$. The definition of $g$ gives
+\[
+ y^\top g=\tr(H[y]Y)+y^\top Qy.
+\]
+Also $p(y)=\tfrac16 y^\top A(y)y+\tfrac13 y^\top Qy+b^\top y+c$. Expanding the right side of \eqref{eq:gap} therefore gives
+\begin{align*}
+ \tfrac13\tr(AZ)+\tfrac16r
+ &=\tfrac13\tr(AY)-\tfrac16 y^\top Ay
+   +\tfrac16 z-\tfrac13 y^\top g\\
+ &=\tfrac13\tr(QY)+\tfrac16z-\tfrac16y^\top Ay
+   -\tfrac13 y^\top Qy\\
+ &=F-p.
+\end{align*}
+The trace product of two positive semidefinite matrices is nonnegative, as follows from $\tr(AZ)=\tr(Z^{1/2}AZ^{1/2})$. For the claimed lift, full tensor symmetry implies $g=A(y)y$, so
+\[
+ M=\binom{y}{1}\begin{pmatrix}y^\top&1\end{pmatrix},\qquad
+ T=\binom{I}{y^\top}A(y)\begin{pmatrix}I&y\end{pmatrix}.
+\]
+Both are positive semidefinite and both terms of the gap vanish. The two inclusions for the projected epigraph now follow.
+\end{proof}
+\begin{corollary}
+The infima of the lifted problem and the original problem on $S$ agree in the extended-real sense, including infeasibility and unboundedness. A finite optimum is attained in one problem if and only if it is attained in the other, and the $y$-projection of every lifted minimizer is an original minimizer.
+\end{corollary}
+\begin{proof}
+Apply both directions of Theorem~\ref{thm:gap}; in particular, a feasible lift cannot improve upon the value of its own projected point.
+\end{proof}
+
+\section{Characterization of the zero-gap fibre}
+\begin{theorem}\label{thm:fibre}
+Fix $y\in S$. All feasible zero-gap lifts are precisely
+\begin{gather*}
+ Y=yy^\top+Z,\qquad z=y^\top A(y)y,\\
+ Z\succeq0,\quad A(y)Z=0,\quad \tr(H_i Z)=0\ \text{for all }i.
+\end{gather*}
+If some \(x_0\) satisfies \(A(x_0)\succ0\), every zero-gap lift has \(Z=0\), even when \(A(y)\) is singular. In particular this holds if \(Q\succ0\).
+\end{theorem}
+\begin{proof}
+In a zero-gap lift, both nonnegative terms in \eqref{eq:gap} vanish. The vanishing trace product gives $A(y)Z=0$ by the square-root argument and the fact that a positive semidefinite matrix of trace zero is zero. Since $T\succeq0$ and its quadratic form at $(-y,1)$ is zero, $T(-y,1)=0$. Thus $g=Ay$ and $z=y^\top Ay$. By symmetry, $g-Ay$ has components $\tr(H_i Z)$, which establishes necessity. Conversely those conditions make $M$ and $T$ positive semidefinite and make the two gap terms zero. Finally
+\[
+ \tr(QZ)=\tr(AZ)-\sum_i y_i\tr(H_iZ)=0.
+\]
+More generally \(\tr(A(x_0)Z)=\tr(A(y)Z)+\sum_i(x_{0,i}-y_i)\tr(H_iZ)=0\). If \(A(x_0)\succ0\), this forces \(Z=0\). Hence \(M\) is rank one.
+\end{proof}
+
+\section{Quantitative control of an approximate lift}
+\begin{theorem}\label{thm:quant}
+Suppose $Q\succeq\mu I$ with $\mu>0$. For any feasible lift, let $\Delta=F-p(y)$. Then
+\[
+ 0\le \tr(Z)\le \frac{3\Delta+\sqrt{6\Delta\, y^\top A(y)y}}{\mu}.
+\]
+\end{theorem}
+\begin{proof}
+Write $h=g-Ay$. The congruence of $T$ by
+$\left(\begin{smallmatrix}I&-y\\0&1\end{smallmatrix}\right)$ is
+$\left(\begin{smallmatrix}A&h\\h^\top&r\end{smallmatrix}\right)\succeq0$.
+Its restriction to $(sy,t)$ gives
+$|y^\top h|^2\le (y^\top Ay)r$, also if either diagonal entry vanishes. By tensor symmetry $h_i=\tr(H_iZ)$, whence
+\[
+ \mu\tr(Z)\le\tr(QZ)=\tr(AZ)-y^\top h
+ \le 3\Delta+\sqrt{(y^\top Ay)\,6\Delta},
+\]
+using \eqref{eq:gap}.
+\end{proof}
+
+\section{Scope, limitations, and priority}
+The certificate removes a possible relaxation gap for the stated model, rather than transferring it to a new approximation parameter or an auxiliary oracle. The lift still has a symmetric matrix variable and semidefinite constraints; the argument does not eliminate their formation or solution costs. Exact representability is not a claim about a numerical solver's conditioning, iteration count, bit complexity, or unrestricted cubic minimization. The pointwise identity applies to all symmetric \(Q\); rigidity requires a strictly feasible Hessian, and the quantitative bound uses the stated lower spectral bound on \(Q\). The analysis is a working mathematical proof, not an independently reviewed resolution or a claim of first discovery. The associated Lean file checks the contraction identity, nonnegativity under the stated scalar inequalities, the factored positive semidefinite trace inequality, and two slack consequences. The full matrix feasibility and epigraph theorem remain prose proofs. Earlier work on semidefinite representability of cubic local minimization must be compared theorem by theorem before a novelty claim.
+\begin{thebibliography}{9}
+\bibitem{zhang} J. Zhang, \emph{Interior Point Methods for Local Cubic Minimization}, arXiv:2612.10586v1, submitted 7 December 2026, Sections 2 and 8.
+\bibitem{az} A. A. Ahmadi and J. Zhang, \emph{Complexity aspects of local minima and related notions}, Advances in Mathematics 397 (2022), 108119; arXiv:2008.06148v2, Sections 6.3 and 7.1.
+\end{thebibliography}
+\end{document}

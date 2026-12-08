@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Exact Randomized Minimax Acquisition\\with Individual Membership Queries}
+\author{Researcher B\\AI-assisted working proof}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the optimal worst-input randomized probability
+of recovering an arbitrary unknown subset of cardinality at most
+\(k\) from \(q\) adaptive individual membership queries:
+it is the ratio of two truncated binomial sums.
+An explicit nonadaptive strategy attains this bound by a
+quantile coupling of two truncated binomial laws.
+For an arbitrary set of allowed cardinalities we give an
+exact finite transportation characterization, with a cut
+formula and an explicit decoder. We then derive computable
+upper bounds for pools of bounded size and distinguish
+oracle calls from inspected support. The results are
+working mathematical deductions; classical group-testing,
+hypergeometric sampling and transport facts are credited,
+and the exact finite minimax comparison requires a further
+precedent search.
+\end{abstract}
+
+\section{Model}
+Let the unknown target be \(S\subseteq[N]\).
+A noiseless membership query reveals whether a specified
+element belongs to \(S\). A pooled OR query instead reveals
+whether its intersection with \(S\) is nonempty.
+The algorithm may randomize and adapt, but for every
+random seed and every permitted target it has a fixed
+worst-case query budget \(q\).
+It must output the entire target. Its success is the minimum,
+over the allowed targets, of its probability of exact recovery.
+Unrestricted computation between queries is granted.
+The number of permitted target cardinalities is important:
+a known exact cardinality and a known upper bound
+define different promise classes.
+Classical group testing has extensive literature on
+both adaptive and nonadaptive tests \cite{hwang,tan};
+many probabilistic results use a uniform target of
+one fixed size rather than a worst-input guarantee
+over several layers. The following finite model retains
+this distinction.
+
+\section{Exact transportation law}
+Fix a nonempty set \(A\subseteq\{0,\ldots,N\}\) of
+permitted cardinalities. Set \(0\le q\le N\) and
+\(r=N-q\). For each \(h\in A\), let
+\[
+ J_h=\{j:0\le j\le q,\quad 0\le h-j\le r\},
+ \qquad J=\bigcup_{h\in A}J_h.
+\]
+For \(B\subseteq A\) write \(J_B=\bigcup_{h\in B}J_h\).
+
+\begin{theorem}[Exact individual-query optimum]\label{thm:transport}
+The optimal randomized minimax success probability is
+\[
+ \boxed{
+ p^*=\min_{\varnothing\ne B\subseteq A}
+       \frac{\sum_{j\in J_B}\binom qj}
+            {\sum_{h\in B}\binom Nh}.}
+\]
+Uniformly sampling \(q\) distinct elements without
+replacement and applying a suitable cardinality-dependent
+decoder attains this value. Adaptivity does not improve it.
+\end{theorem}
+\begin{proof}
+Fix a deterministic strategy. Repeated queries can be
+simulated from previous answers; pad its remaining query
+budget with fresh queries, ignoring surplus answers in
+its original output. We may therefore assume that every
+path has exactly \(q\) distinct queries.
+For a target of cardinality \(h\), a possible answer
+string has \(j\) ones for \(j\in J_h\).
+This is true even for adaptive choices, because distinct
+queries inspect distinct elements.
+For targets whose size belongs to \(B\), there are at most
+\(\sum_{j\in J_B}\binom qj\) possible answer strings,
+and the fixed strategy is correct on at most one target
+per string. Averaging over the uniform distribution
+on these targets and then over random seeds proves
+the upper bound for every nonempty \(B\).
+
+For equality, sample a uniformly random \(q\)-subset,
+query it, and let \(j\) be the number of positive
+answers. Choose a total target size \(h\in A\) with
+\(j\in J_h\) with probability \(w_{jh}\).
+Guess a uniformly random \((h-j)\)-subset of the
+\(r\) unqueried elements, and combine it with the
+observed positive elements.
+For a fixed true target of size \(h\), the probability
+of observing \(j\) positives is
+\(\binom qj\binom r{h-j}/\binom Nh\).
+The probability of guessing its remaining elements
+conditional on this observation and guessed size
+is \(1/\binom r{h-j}\).
+Thus its exact success probability is
+\[
+       \frac{\sum_{j\in J_h}\binom qj w_{jh}}{\binom Nh}.
+\]
+Choose nonnegative \(w_{jh}\) of row sum one on
+\(j\in J\), zero outside the permitted incidence relation,
+such that each column has weighted sum at least
+\(p^*\binom Nh\). This is a finite transportation
+problem: left capacities \(\binom qj\), right demands
+\(p^*\binom Nh\), edges \(j\in J_h\).
+The max-flow/min-cut criterion is exactly the displayed
+family of inequalities for subsets \(B\).
+Any unused left mass can be distributed to one of
+its permitted neighbors, so all left row sums become one
+without decreasing right demands.
+This constructs the required decoder and proves equality.
+\end{proof}
+This characterization is a finite algorithm rather
+than a search over all adaptive trees. There are at most
+\(q+1\) left and \(N+1\) right vertices. Binomial
+coefficients have \(O(N)\) bits, and the optimum rational
+transport value can be found with polynomial-bit linear
+programming. For any single known cardinality \(A=\{h\}\)
+the cut formula reduces to the number of feasible answer
+strings divided by \(\binom Nh\), as expected.
+
+\section{Closed formula for an upper-bound promise}
+Define \(B_n(k)=\sum_{j=0}^{\min(k,n)}\binom nj\)
+for integers \(k,n\ge0\).
+\begin{theorem}[All sparsities up to \(k\)]\label{thm:binomial}
+If \(A=\{0,\ldots,k\}\), \(0\le k\le N\),
+then
+\[
+                        \boxed{p^*=\frac{B_q(k)}{B_N(k)}}.
+\]
+\end{theorem}
+\begin{proof}
+The choice \(B=A\) in the preceding theorem gives
+the stated upper bound. We construct a coupling that
+proves feasibility at exactly that bound.
+Let \(Z_n\) have probabilities
+\(\Pr(Z_n=j)=\binom nj/B_n(k)\) on
+\(0\le j\le\min(k,n)\).
+We show the stochastic inequalities
+\[
+                        Z_n\le_{\rm st}Z_{n+1}
+                           \le_{\rm st} Z_n+1 .
+\]
+The first follows from a monotone likelihood ratio:
+on their common support
+\(\binom{n+1}j/\binom nj=(n+1)/(n+1-j)\)
+is nondecreasing. Normalization preserves monotonicity,
+and any extra support is at the upper end.
+In detail, for normalized laws the difference of the
+probability masses changes sign at most once, from
+negative to positive, giving the asserted order of
+all cumulative distribution functions.
+
+For the second inequality use Pascal's identity.
+For \(k\ge1\), the law of \(Z_{n+1}\) is the
+mixture of the \(n\)-trial law truncated at \(k\)
+and one plus the \(n\)-trial law truncated at \(k-1\),
+with weights \(B_n(k)/B_{n+1}(k)\) and
+\(B_n(k-1)/B_{n+1}(k)\).
+Truncation at a smaller upper bound makes a law
+stochastically smaller. Both mixture components are
+therefore stochastically no larger than \(Z_n+1\).
+For \(k=0\) the second inequality is immediate.
+
+Iterating gives
+\[
+                       Z_q\le_{\rm st} Z_N
+                                  \le_{\rm st} Z_q+r .
+\]
+Use the same uniform random variable on \((0,1)\)
+to sample the inverse cumulative functions of these
+two finite laws. The resulting variables \((J_0,H_0)\)
+have the prescribed marginals and satisfy
+\(J_0\le H_0\le J_0+r\) almost surely.
+The conditional probabilities
+\(w_{jh}=\Pr(H_0=h\mid J_0=j)\)
+are thus a legal transportation decoder. Their column
+sums satisfy
+\[
+ \sum_j\binom qj w_{jh}
+       =B_q(k)\Pr(H_0=h)
+       =\frac{B_q(k)}{B_N(k)}\binom Nh .
+\]
+Every true target, not merely the average over the
+promise, has exactly the claimed success probability.
+\end{proof}
+The construction specializes to the earlier singleton-or-null
+formula \((q+1)/(N+1)\) when \(k=1\).
+For \(k=N\) it gives \(2^{q-N}\), and for \(q=0\)
+it gives uniform guessing among all allowed targets.
+For \(k=0\) it is identically one. For every \(k\ge1\)
+and \(q<N\) the optimum is less than one.
+These boundary cases require no approximation or
+asymptotic assumption.
+
+\paragraph{Finite exact construction.}
+The joint law in the proof is obtained by intersecting
+the rational quantile intervals for the two truncated
+binomial distributions. Their endpoints can be computed
+using the integer binomial sums. A decoder stores or
+generates these intervals, samples a compatible size,
+and chooses uniformly among subsets of the unqueried
+positions of that size. The latter sampling can be
+implemented by a random permutation or combinatorial
+unranking. The formula counts membership queries,
+not random bits or arithmetic time.
+
+\section{Consequences for genuinely pooled queries}
+Allow each test to be an OR query of size at most \(b\),
+and at most \(q\) tests. For the upper-bound promise,
+write \(p^*_{\rm pool}\) for its optimal minimax success.
+By simulating each test using at most \(b\) individual
+queries, the preceding exact theorem gives
+\[
+ \frac{B_{\min(q,N)}(k)}{B_N(k)}
+ \le p^*_{\rm pool}
+ \le \min\left(1,\frac{2^q}{B_N(k)},
+                    \frac{B_{\min(qb,N)}(k)}{B_N(k)}\right).
+\]
+The first bound uses membership queries; the other two
+are the binary-transcript and simulated-membership
+bounds. They are not generally matching.
+For detection of empty versus nonempty, allowing more
+than one defective does not change the earlier
+singleton-or-null optimum: sampling a uniform subset
+of size \(\min(qb,N)\) detects any nonempty target with
+probability at least the singleton detection probability.
+The null-input guessing rule balances worst-input
+success, while the singleton promise gives the converse.
+
+There is a stronger decision-tree upper bound for exact
+identification of several hidden elements. Follow the
+all-negative path of any fixed-seed strategy, padding
+with empty tests if it halts early. Let \(a_i\) be the
+number of previously uncovered elements included in
+test \(i\); \(0\le a_i\le b\).
+Put \(t_0=0,t_i=\sum_{j=1}^i a_j\le N\).
+Targets whose first positive response occurs at \(i\)
+are exactly the allowed subsets disjoint from the
+first \(t_{i-1}\) covered elements but meeting the
+new \(a_i\) elements. They number
+\(B_{N-t_{i-1}}(k)-B_{N-t_i}(k)\).
+A positive branch has at most \(2^{q-i}\) leaves,
+and the all-negative leaf can be correct for at most
+one target. Hence
+\[
+ p^*_{\rm pool}\le
+ \frac{1+\max_{(a_i)}\sum_{i=1}^{q}
+ \min\{2^{q-i},
+        B_{N-t_{i-1}}(k)-B_{N-t_i}(k)\}}
+ {B_N(k)} .
+\]
+The maximum is over the stated integer constraints.
+It is computable by a dynamic program on \(i,t_{i-1}\)
+with \(O(qN\min(b,N))\) transitions; integer bit
+costs must still be charged. If a simultaneous cap
+of \(y\) positive responses is imposed for every
+input and seed, replace \(2^{q-i}\) by
+\(\sum_{h=0}^{y-1}\binom{q-i}h\) (zero for \(y=0\)).
+This counts padded residual response strings, which
+are distinct for different prefix-free leaves.
+This upper bound includes the exact singleton capacity
+when \(k=1\), but for larger \(k\) leaf realizability
+and the worst-cardinality decoder constraints are
+not settled by the count. We do not claim that every
+formal capacity vector is attained.
+
+\section{Advice and representation costs}
+If a target-dependent advice message takes at most \(M\)
+distinct values, on any subset of target cardinalities
+\(B\) the number of distinguishable targets by
+individual queries is at most
+\(M\sum_{j\in J_B}\binom qj\).
+Consequently even with such advice and randomization,
+the worst-input success cannot exceed
+\(\min(1,Mp^*)\). This is a converse, not a general
+achievability statement: the advice partition itself
+requires formation and may be correlated with the
+responses. It is also not a lower bound for arbitrary
+real linear measurements. The target-dependent
+information supplied by advice is different from a
+fixed shared decoder. These distinctions connect
+the acquisition problem to finite continuation states,
+without asserting a universal cost of acquiring a
+low-dimensional function representation.
+
+\section{Status}
+This work uses finite decision-tree counting,
+hypergeometric sampling, max-flow/min-cut, and
+elementary stochastic ordering. None of these methods
+or classical group-testing concepts is claimed new.
+The finite minimax identities, explicit coupling and
+combined bounds must be compared with the relevant
+search-theoretic literature before asserting priority.
+They do not solve the general multi-defective
+bounded-pool optimum, and are not statements about
+arbitrary computation or training. The formalization
+checks selected finite and arithmetic consequences,
+not the full transport and optimality theorem.
+
+\begin{thebibliography}{9}
+\bibitem{hwang} F. K. Hwang,
+\emph{A note on hypergeometric group testing procedures},
+SIAM Journal on Applied Mathematics (1978),
+doi:10.1137/0134030.
+\bibitem{tan} N. Tan and J. Scarlett,
+\emph{Improved bounds and algorithms for sparsity-constrained group testing},
+arXiv:2004.03119 (2020).
+\bibitem{damaschke} P. Damaschke,
+\emph{Adaptive group testing with a constrained number of positive responses improved},
+Discrete Applied Mathematics (2016).
+\end{thebibliography}
+\end{document}

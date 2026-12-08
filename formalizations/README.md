@@ -32,4 +32,26 @@ The product metric file checks the ratio bound for every query and
 attainment at an endpoint, for finite product domains with positive
 coordinate weights at most one. These results do not kernel-certify
 the entire state-complexity, minimax, graph coloring, coding or fast
-transform proofs. The cumulative checked component count is 33.
+transform proofs. The cumulative checked component count was 33.
+
+## Additional checks (episode 0004)
+
+The same Lean 4.33.1 and Mathlib revision accepted thirteen additional
+declarations with warnings treated as errors:
+
+| File | Checked declarations |
+|---|---|
+| relative_rank_and_aggregate_sketches/FiberCore.lean | swapped_mass_lower, joint_fiber_identity, sandwich_width, relative_width_identity |
+| relative_rank_and_aggregate_sketches/MomentGuarantee.lean | scalar_midpoint_guarantee, mass_sandwich, finite_histogram_reader, massEval_add |
+| exact_cubic_sdp_relaxation/GapCore.lean | factored_trace_nonneg, pointwise_gap_identity, pointwise_gap_nonneg, zero_gap_components, quantitative_slack_bound |
+
+All thirteen final declarations report only propext, Classical.choice
+and Quot.sound. Initial failed checks (unused hypotheses, tactic
+sequencing, real noncomputability, and trace reassociation) were
+corrected; the final runs exited 0. The finite_histogram_reader
+theorem certifies the actual finite-histogram uniform error guarantee
+given an entrywise relative approximation. It does not prove the
+dual rank lower bound or the construction cost. The cubic declarations
+certify the stated factored PSD trace inequality and contraction gap
+identity, not the complete lifted semidefinite epigraph theorem.
+The cumulative verified declaration count is 46.
