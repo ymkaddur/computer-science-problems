@@ -77,14 +77,20 @@ An independent auxiliary mathematical reviewer read the epigraph
 formalization and checked statement alignment; named reviews remain
 separately scoped. Total checked theorem declarations: 67.
 
-## Episode 0006: robust rank-one recovery components
+## Episode 0006: robust rank-one acquisition
 
-Lean 4.33.1 with the same Mathlib revision accepted the following four declarations in `robust_rank_one_acquisition/RadiusCore.lean`, with warnings treated as errors:
+Lean 4.33.1 and the same Mathlib revision accepted six additional
+declarations with warning-as-error in `robust_rank_one_acquisition/`:
 
-- `harmonic_error_lower`
-- `harmonic_error_attains`
-- `balanced_centre_lower`
-- `balanced_centre_attains`
+- `RadiusCore.lean`: harmonic_error_lower, harmonic_error_attains,
+  balanced_centre_lower, balanced_centre_attains.
+- `CycleBound.lean`: cycle_lower_sum, uniform_cycle_radius.
 
-The axiom reports contained only propext, Classical.choice and Quot.sound. These checks cover the positive scalar minimax relative-error calculation and finite cycle-centre balancing, not the general shortest-path, LP-duality, adaptive-design, circumference, or Jung-constant theorems. Those remain manuscript proofs pending independent review and precedent assessment. Cumulative checked declaration count for B's work: 71.
+All six final axiom reports contain only propext, Classical.choice
+and Quot.sound. The cycle inequality initially had an unreachable
+tactic warning, removed before the successful run. These declarations
+check sharp scalar decoding and the finite cycle upper-bound algebra;
+the graph shortest-path theorem, global sharpness construction and
+Jung constant are manuscript proofs, not a complete Lean certificate.
+B cumulative checked declaration count: 73.
 

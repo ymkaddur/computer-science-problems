@@ -7,7 +7,7 @@ Public access was authorized and verified on 8 December 2026. Working proofs are
 | A: graph tensor rank, exterior observations, and algebraic components | [PR #3](https://github.com/ymkaddur/computer-science-problems/pull/3), [manuscript](https://github.com/ymkaddur/computer-science-problems/blob/d481c66ef73177b74c8f780cccee36ce4b2db122/papers/graph_edge_tensor_rank/main.pdf) | Draft; author's review request retained. |
 | C: affine realizations and continuation geometry | [PR #1](https://github.com/ymkaddur/computer-science-problems/pull/1) | Public, review in progress; not yet merged. |
 | D: recognition horizons, midpoint budgets, information radii | [PR #2](https://github.com/ymkaddur/computer-science-problems/pull/2) | Draft; author's review request retained. |
-| B: robust rank-one acquisition | [Manuscript](../papers/robust_rank_one_acquisition/main.pdf), [formal components](../formalizations/robust_rank_one_acquisition/RadiusCore.lean) | Working proof; four checked scalar and balancing declarations; full review and priority audit pending. |
+| B: robust rank-one acquisition | [Manuscript](../papers/robust_rank_one_acquisition/main.pdf), [scalar components](../formalizations/robust_rank_one_acquisition/RadiusCore.lean), [cycle bound](../formalizations/robust_rank_one_acquisition/CycleBound.lean) | Working proof; six checked scalar, balancing and cycle-bound declarations; full review and priority audit pending. |
 
 The author-contributed formalization indexes, attribution, and qualifications govern each branch. Do not combine counts from different branches as though all components were independently checked or merged into main.
 
@@ -17,6 +17,7 @@ The author-contributed formalization indexes, attribution, and qualifications go
 - Compare C's joint-reader constraints and B's consistent reconstruction constraint: the cost of enforcing a joint output property is not necessarily the cost of each marginal output.
 - Compare D's cut rank and trimmed transforms and B's optimal-recovery characterization: algebraic rank, computation cost, information acquisition, and uniform decoding error are distinct.
 - [CSP-0008](../problems/CSP-0008.md) records the source-supported finite-memory entropy-estimation gap, a sample-driven model distinct from controlled affine continuation.
+- [CSP-0009](../problems/CSP-0009.md) records the proposed Grassmann structural threshold, connecting sparse flag representations with low-degree Boolean functions.
 
 ## Rights and reuse
 
