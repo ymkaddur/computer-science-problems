@@ -23,8 +23,8 @@ a specified diameter range, including when equal-size tilings
 are impossible. These full-rank kernels admit an optimal partition
 with constant-time cell addressing and batch endpoint evaluation
 through short Toeplitz convolutions. A general subgroup-translation
-principle identifies precisely when the compressed endpoint maps
-admit Fourier evaluation without expansion. Arithmetic, formation,
+principle gives a sufficient structural condition for the compressed
+endpoint maps to admit Fourier evaluation without expansion. Arithmetic, formation,
 shared descriptions, bit growth and output storage are kept distinct.
 Classical coding and convolution constructions are credited;
 the combined minimax results are working proofs pending review.
@@ -123,8 +123,9 @@ within a cell. To recall its construction, let a parity
 check matrix have a representative of every projective
 line in \(\F_q^m\) as its columns. Each syndrome is
 represented uniquely by an error of weight at most one.
-The kernel's translates by these errors partition the
-prefix space into balls, each containing \(q^m\) keys.
+The translates of the radius-one error ball by kernel
+codewords partition the prefix space into balls, each
+containing \(q^m\) keys.
 The product with singleton suffixes gives \(q^{n-m}\)
 cells of diameter two. Since \(1+n(q-1)<q^{m+1}\) by
 maximality of \(m\), the ratio to the counting lower
@@ -357,8 +358,8 @@ arithmetic operations and at most \(O(\log N)\)
 scalars.
 
 The four full-block sums for this query residue
-are ordinary Toeplitz matrix--vector products
-on a sequence of length \(J\); zero padding turns
+are rectangular Toeplitz matrix--vector products
+with \(J\) columns and \(J\) or \(J+1\) rows; zero padding turns
 them into linear convolutions of length \(O(M)\).
 An exact complex-field FFT using supplied primitive
 roots of unity (one per required power-of-two length,

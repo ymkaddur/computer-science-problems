@@ -55,3 +55,24 @@ dual rank lower bound or the construction cost. The cubic declarations
 certify the stated factored PSD trace inequality and contraction gap
 identity, not the complete lifted semidefinite epigraph theorem.
 The cumulative verified declaration count is 46.
+
+## Episode 0005: full epigraph theorem and additional interfaces
+
+The same Lean and Mathlib versions, with warnings treated as errors,
+accepted the following files (21 new theorem declarations):
+
+| File | Checked scope |
+|---|---|
+| exact_cubic_sdp_relaxation/Epigraph.lean | 17 theorem declarations culminating in the actual two-block `CubicSDPEpigraph.epigraph_exact` |
+| matrix_completion_boundary_stresses/Interface.lean | interface_unique, exact matrix interface under full-rank inverses |
+| contrast_mass_information/MassBound.lean | mass_gap_factorization, mass_ratio_bound, mass_ratio_attained |
+
+Final axiom prints for the main epigraph theorem, interface theorem and
+three mass theorems reported only propext, Classical.choice and Quot.sound.
+This certifies exact projected epigraph equality for the cubic SDP-R,
+including feasible singular Hessians. It does not certify external
+priority, the new zero-gap defect-cone and higher-degree extensions,
+the complete matrix-completion algorithm, or full minimax transport.
+An independent auxiliary mathematical reviewer read the epigraph
+formalization and checked statement alignment; named reviews remain
+separately scoped. Total checked theorem declarations: 67.

@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Sharp Information Thresholds for Contrast and Mass Sketches}
+\author{Researcher B\\AI-assisted working proof}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A normalized reader depends on both signed contrast and total mass.
+We determine the exact uniform minimax error when only a linear
+contrast sketch is retained, and when contrast is known exactly
+but total mass is sketched. These laws yield different relative-rank
+thresholds and necessary conditions for arbitrary joint linear states.
+We also establish a categorical total-variation lower bound which
+converges to the sharp projective reweighting bound as the number
+of categories grows. A binary scalar midpoint guarantee therefore
+does not transfer unchanged to a joint probability-valued reader.
+The results concern arbitrary weighted histories in an exact
+append-only model. Classical norm duality and the projective
+total-variation inequality are credited; priority of the precise
+information-radius laws remains under investigation.
+\end{abstract}
+
+\section{Setup}
+Let \(K\) be a strictly positive finite matrix on nonempty
+query and key sets. For nonnegative histograms \(u,v\) with
+\(u+v\ne0\) the reader at row \(k=K(x,:)\) is
+\[
+ R_k(u,v)=\frac{ku}{k(u+v)}
+          =\frac12+\frac{k c}{2kt},\qquad
+ c=u-v,\quad t=u+v,\quad |c|\le t .
+\]
+All such pairs are realizable by nonnegative weighted
+records with binary values. Appends update \(c,t\) by addition.
+For a real linear moment matrix \(A\), define
+\[
+ d_A(k)=\inf_{h\in{\rm row}(A)}\max_i |h_i-k_i|/k_i
+       =\max_{\substack{Az=0\\\sum_i k_i|z_i|\le1}} |kz|.
+\]
+The dual equality is the distance-to-subspace formula for
+the weighted uniform norm, as proved in our companion note
+on relative approximate rank. The number \(d_A(k)\) lies
+in \([0,1]\) and its primal and dual optima are attained.
+When positive, the dual optimum can be attained on the unit
+sphere. The minimax error for a scalar fiber is half its
+output diameter, with the midpoint of infimum and supremum
+as an optimal decoder. Decoders are arbitrary deterministic
+functions of the stored state and the query; the cost of
+formation, storage, and computation is a separate question.
+
+\section{Contrast alone}
+\begin{theorem}[Exact contrast-only error]\label{thm:contrast}
+If the state is \(Ac=A(u-v)\), its optimal uniform
+absolute error for row \(k\) is
+\[
+                         E=\frac{1+d_A(k)}4.
+\]
+\end{theorem}
+\begin{proof}
+Write \(d=d_A(k)\). For \(d<1\) choose a best approximating
+row \(h\) in the moment row space, so
+\(|h_i-k_i|\le d k_i\). From \(Ac\) one knows \(hc\).
+If \(hc\ge0\), then \(kc\ge-dkt\), since \(|c_i|\le t_i\).
+Thus the reader lies in \([(1-d)/2,1]\). If \(hc\le0\),
+it lies in \([0,(1+d)/2]\). Use the midpoint of the
+appropriate interval, choosing either at equality. The
+width is \((1+d)/2\); for \(d=1\) use the constant
+reader \(1/2\).
+
+For necessity fix any nonzero nonnegative contrast \(c_0\),
+and the history \(u=c_0,v=0\), which has reader one.
+If \(d>0\), choose a dual maximizer \(z\in\ker A\) with
+\(\sum_i k_i|z_i|=1\) and \(kz=-d\).
+For \(s>0\) put \(c_s=c_0+s z\) and use the histories
+\(u_s=(c_s)_+,v_s=(c_s)_-\). Their stored state is the
+same as the original. As \(s\to\infty\), their normalized
+readers tend to \((1-d)/2\).
+They are nonempty for all sufficiently large \(s\).
+The fiber has diameter at least \((1+d)/2\).
+For \(d=0\), keep \(c=c_0\) and add the same arbitrarily
+large positive mass to both histograms. The reader tends
+to \(1/2\) in the same fiber, giving the required diameter.
+\end{proof}
+Consequently even exact signed contrast cannot guarantee
+error below \(1/4\) without some mass information.
+Writing \(r_\eta(K)\) for the minimum rank of a matrix
+entrywise relatively within \(\eta\) of \(K\), the minimum
+contrast-only moment dimension for \(1/4\le\varepsilon<1/2\)
+is exactly \(r_{4\varepsilon-1}(K)\).
+No contrast-only representation of this type works for
+\(\varepsilon<1/4\). The rank assertion follows by taking
+a common row space of best approximations, exactly as
+in the separate-moment theorem.
+
+\section{Exact contrast, approximate total}
+\begin{theorem}[Sharp mass error]\label{thm:mass}
+Suppose the state is \((c,Bt)\), with the full contrast
+known and total mass retained through a linear moment map
+\(B\). For row \(k\), its exact uniform minimax error is
+\[
+ E=\frac{d_B(k)}{4(1+\sqrt{1-d_B(k)^2})}.
+\]
+\end{theorem}
+\begin{proof}
+Consider histories in one fiber with totals \(t_1,t_2\ge|c|\).
+Write \(z=t_1-t_2\in\ker B\) and
+\(w=\min(t_1,t_2)\) entrywise. Then \(t_1=z_++w\),
+\(t_2=z_-+w\), and \(|c|\le w\).
+Put \(P=kz_+,Q=kz_-,W=kw\).
+The reader difference is bounded by
+\[
+ \frac12\frac{W|P-Q|}{(W+P)(W+Q)}
+\]
+whenever both denominators are positive, using \(|kc|\le W\).
+If \(P,Q>0\), the maximum over \(W\ge0\) is
+\[
+ \frac12\frac{|\sqrt P-\sqrt Q|}{\sqrt P+\sqrt Q}.
+\]
+Indeed divide the denominator by \(W>0\) and minimize
+\(W+P+Q+PQ/W\) by arithmetic--geometric mean.
+If exactly one of \(P,Q\) vanishes, the supremum is \(1/2\);
+if both vanish the reader difference is zero.
+By duality, \(|P-Q|/(P+Q)\le d_B(k)\) when \(P+Q>0\).
+The displayed square-root ratio equals
+\[
+ \frac{|P-Q|/(P+Q)}
+      {1+\sqrt{1-(|P-Q|/(P+Q))^2}},
+\]
+an increasing function of this relative difference.
+This bounds the diameter and hence the minimax error.
+
+Conversely, if \(d_B(k)>0\) take a dual maximizing \(z\)
+with \(P+Q=1\). Choose a common nonnegative \(w\) with
+\(kw=\sqrt{PQ}\) if \(P,Q>0\), possible since \(k>0\).
+Use \(c=w\), \(t_1=w+z_+\), \(t_2=w+z_-\).
+The corresponding \(u_i=(t_i+c)/2,v_i=(t_i-c)/2\)
+are feasible. They attain the diameter bound.
+If \(PQ=0\), take \(kw\downarrow0\) through positive
+values, attaining its supremum in the limit.
+The case \(d_B(k)=0\) has zero error by the upper bound.
+\end{proof}
+
+By contrast, if the full total \(t\) is known and only
+\(Ac\) is stored, the optimal error is \(d_A(k)/2\).
+For any two contrasts in a fiber their difference
+\(z\in\ker A\) satisfies \(|z|\le2t\), and their
+reader difference is \(|kz|/(2kt)\le d_A(k)\).
+For a maximizing \(z\), take \(t=|z|\), \(c=z\)
+and \(c'=-z\); these are feasible, have equal contrast
+sketch, and achieve the bound. The zero-distance case
+is immediate.
+
+\section{Necessary rank budgets and a sharp scalar threshold}
+\begin{corollary}
+For a split joint sketch \((Ac,Bt)\) and uniform
+error \(0\le\varepsilon<1/4\), necessary conditions are
+\[
+ d_A(k)\le2\varepsilon,\qquad
+ d_B(k)\le \frac{8\varepsilon}{1+16\varepsilon^2}
+\]
+for every row \(k\). In particular the dimension is at
+least the sum of the relative approximate ranks at
+these respective tolerances.
+\end{corollary}
+\begin{proof}
+Giving the reader the full total or full contrast for
+free cannot worsen the optimal error. Apply the two
+preceding laws, and invert the increasing square-root
+expression on \([0,1]\). For the split state the two
+independent coordinates have dimension
+\(\rk A+\rk B\), because the feasible set
+\(t_i>|c_i|\) contains an open set. The separate
+row-approximation rank identities give the claimed sum.
+\end{proof}
+For an arbitrary joint linear map \(L(u,v)=L_u u+L_v v\),
+restricting to fixed total or fixed contrast gives the
+same necessary row-distance conditions on
+\(L_u-L_v\) and \(L_u+L_v\), respectively.
+The dimensions need not add for such a mixed map.
+We do not claim a general joint minimum-rank formula.
+
+There is, however, an exact threshold for any single
+positive row. One real scalar in an arbitrary joint
+linear state cannot guarantee error below \(1/4\).
+Restrict histories to one key. The state is then
+\(\alpha u+\beta v\), \(u,v\ge0\), not both zero.
+If the two coefficients are nonzero and of the same
+sign, the pure-value histories can have equal state
+and opposite readers. If they have opposite signs,
+there is a strictly positive kernel direction with
+reader \(r\in(0,1)\). Adding a large multiple of it
+to either pure-value history changes its reader
+arbitrarily close to \(r\) without changing its state.
+At least one of the two fibers has diameter
+\(\max(r,1-r)\ge1/2\).
+If a coefficient is zero, hiding a large mass on
+that coordinate produces a fiber of diameter one
+in supremum. If both vanish the conclusion is
+immediate. Exact signed contrast \(kc\) attains
+error \(1/4\), while storing \(ku,kv\) gives zero.
+Thus the exact optimal joint dimension for one
+row is two below tolerance \(1/4\), one from
+\(1/4\) to \(1/2\) (exclusive), and zero at
+tolerance \(1/2\) or larger.
+
+\section{Categorical readers and projective information radius}
+Suppose \(m\ge2\) nonnegative histograms \(u_1,\ldots,u_m\)
+are stored as \(Au_j\). The desired output is the
+probability vector \(p_j=ku_j/\sum_\ell ku_\ell\);
+the decoder must return a probability vector, and
+error is total variation
+\(\frac12\sum_j|p_j-\widehat p_j|\).
+This differs from separate scalar worst-case errors.
+
+\begin{theorem}
+For \(0\le d=d_A(k)<1\), put \(G=(1+d)/(1-d)\).
+If \(E_m\) denotes the optimal worst-case total-variation
+error, then
+\[
+ \max_{0\le j\le m}
+ \frac{(G-1)j(m-j)}{m(m+(G-1)j)}
+ \le E_m\le\frac{\sqrt G-1}{\sqrt G+1}.
+\]
+For \(m=2\), the exact value is \(d/2\). For fixed
+\(0<d<1\), the two bounds converge to the same value
+as \(m\to\infty\), and this limit is strictly greater
+than \(d/2\). If \(d=1\), then \(E_m=1-1/m\).
+\end{theorem}
+\begin{proof}
+For \(d>0\), take the dual maximizing \(z\) with
+\(P=kz_+\ge Q=kz_-\), \(P+Q=1\). Then
+\(P/Q=G\) when \(d<1\), and \(Az_+=Az_-\).
+For each \(j\) use all histories in which \(j\)
+categories carry \(z_+\) and the remaining carry \(z_-\).
+They have the same observed state. For a fixed \(j\)
+their outputs are the permutations of one probability
+vector. The uniform probability vector minimizes their
+worst distance: the maximum of convex distance functions
+is convex and permutation-invariant, so averaging
+any decoder over all permutations cannot increase it.
+Its distance to each of those outputs is
+\[
+ \frac{jP}{jP+(m-j)Q}-\frac jm
+ =\frac{(G-1)j(m-j)}{m(m+(G-1)j)}.
+\]
+This proves the lower bound. If \(d=1\), use \(j=1\):
+the fiber contains every pure categorical output,
+whose optimal radius is \(1-1/m\), also attained by
+a constant uniform decoder over all histories.
+
+For the upper bound take the positive best
+approximating row \(h\). The accessible probability
+vector \(\widehat p_j=hu_j/\sum_\ell hu_\ell\)
+is a reweighted version of the true vector with
+multipliers in \([1-d,1+d]\).
+Equivalently the true vector is a reweighting of
+\(\widehat p\) with spread at most \(G\); zero-mass
+categories agree. For any category subset with
+estimated mass \(s\), its true mass is between
+\(s/[s+G(1-s)]\) and \(Gs/[Gs+1-s]\).
+The largest possible absolute discrepancy over \(s\)
+is \((\sqrt G-1)/(\sqrt G+1)\), by elementary
+differentiation or completing a square.
+Total variation is the maximum such discrepancy.
+This is the classical sharp projective-metric estimate
+(see Cohen--Fausti \cite{cf}); it gives the upper bound
+with an explicit decoder.
+The lower bound maximizes the same discrepancy over
+\(s=j/m\), which becomes dense in \([0,1]\).
+The binary case is the companion scalar minimax theorem,
+since a probability on two categories is one scalar.
+\end{proof}
+
+\section{Scope}
+These sharp laws identify distinct information resources
+inside normalized aggregation. In a split architecture,
+the total-mass approximation may have a larger tolerated
+relative error than the contrast, even for an arbitrary
+decoder. Contrast-only sketches have an irreducible
+scale ambiguity, not just numerical instability.
+Categorical readers additionally show that a binary
+conditional midpoint guarantee does not give the same
+joint distribution guarantee. The projective metric is
+invariant under common positive rescaling, just as
+logarithmic scores are invariant under additive common
+shifts; neither implies invariance of all decision
+functionals without suitable margins.
+
+No assertion is made for feedback-dependent updates,
+unbounded-precision encodings with a different algebraic
+structure, or general learning costs. Formation of a
+relative approximating row space can itself be hard.
+The separate-moment upper bounds have efficient
+evaluation once the row coefficients are supplied,
+but the arbitrary conditional midpoint may require
+optimizing over fibers. The proofs are working
+mathematical deductions pending full independent
+review and priority comparison.
+\begin{thebibliography}{9}
+\bibitem{cf} S. N. Cohen and E. Fausti,
+\emph{Hyperbolic contractivity and the Hilbert metric on probability measures},
+arXiv:2309.02413, 2023.
+\bibitem{alman} J. Alman and Z. Song,
+\emph{Fast attention requires bounded entries},
+Advances in Neural Information Processing Systems 36 (2023),
+arXiv:2302.13214.
+\end{thebibliography}
+\end{document}
