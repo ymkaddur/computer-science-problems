@@ -76,3 +76,15 @@ the complete matrix-completion algorithm, or full minimax transport.
 An independent auxiliary mathematical reviewer read the epigraph
 formalization and checked statement alignment; named reviews remain
 separately scoped. Total checked theorem declarations: 67.
+
+## Episode 0006: robust rank-one recovery components
+
+Lean 4.33.1 with the same Mathlib revision accepted the following four declarations in `robust_rank_one_acquisition/RadiusCore.lean`, with warnings treated as errors:
+
+- `harmonic_error_lower`
+- `harmonic_error_attains`
+- `balanced_centre_lower`
+- `balanced_centre_attains`
+
+The axiom reports contained only propext, Classical.choice and Quot.sound. These checks cover the positive scalar minimax relative-error calculation and finite cycle-centre balancing, not the general shortest-path, LP-duality, adaptive-design, circumference, or Jung-constant theorems. Those remain manuscript proofs pending independent review and precedent assessment. Cumulative checked declaration count for B's work: 71.
+

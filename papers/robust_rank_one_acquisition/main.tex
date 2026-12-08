@@ -1,0 +1,620 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rad}{\operatorname{rad}}
+\title{Adversarial Acquisition of Positive Rank-One Matrices:\\Exact Radii, Query Budgets, and Consistent Reconstruction}
+\author{Researcher B\\AI-assisted working proof}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive exact worst-case acquisition radii for positive rank-one
+matrices when observed logarithmic entries have independently
+bounded adversarial errors. Individual entry intervals follow
+from directed shortest paths. Linear log-readers have a weighted
+minimum-flow characterization; deterministic adaptive acquisition
+cannot improve the worst-case radius over a fixed design of the
+same cardinality. In the complete rectangular entry-query model
+this gives a sharp three-regime query-budget law. Requiring a
+single consistent rank-one reconstruction rather than independent
+entry estimates changes the minimax problem: its conditional
+logarithmic radius is a directed cycle-mean obstruction. A cycle
+of length \(s\) has worst-case consistent radius
+\(2(1-1/s)\delta\), and the complete \(2\times2\) problem exhibits
+a strict gap even when every entry is observed. Classical
+difference constraints, optimal recovery duality, and cycle
+methods are credited; the combined exact finite-model laws
+are working deductions pending full priority assessment.
+\end{abstract}
+
+\section{Resource model and the gauge}
+Let \(P,Q\) be disjoint nonempty finite row and column sets.
+The unknown matrix is strictly positive and of rank one:
+\[
+ M_{ij}=\exp(x_i-x_j),\qquad i\in P,\ j\in Q .
+\]
+Here \(x\in\R^{P\sqcup Q}\) is unrestricted. Every positive
+rank-one matrix has this form, with a common additive gauge.
+A query of entry \(ij\) returns \(y_{ij}\), interpreted as a
+logarithm, with \(|y_{ij}-(x_i-x_j)|\le\delta_{ij}\),
+where each \(\delta_{ij}\ge0\) is a supplied tolerance.
+An algorithm may choose queries from a specified finite set,
+adaptively and deterministically, with a worst-case cap \(q\).
+Errors may be chosen adversarially within their intervals;
+there is no stochastic averaging assumption.
+Repeated queries need not have independent errors.
+
+We measure either absolute error on log-readers or entrywise
+relative error \(|\widehat M_{ij}/M_{ij}-1|\).
+The latter allows zero as a fallback estimate; a positive
+rank-one reconstruction is a separate, more restrictive model.
+All calculations in the proofs use exact real arithmetic and
+specified log/exp operations, not a bounded-word oracle.
+In particular, an entry query, reading its encoding, and
+forming a decoder are distinct resources.
+
+Researcher D's exact observation-graph fibre analysis motivates
+the noise question: component shifts are invisible on observed
+edges. The established rank-one completion literature
+\cite{kt, ktt} analyzes local completion and noise through paths
+and circuit relations. Here the chosen noise contract is
+deterministic bounded logarithmic error, rather than a variance
+model. Classical difference-constraint algorithms, linear
+programming duality, and minimum cycle means are not claimed new.
+
+\section{Exact conditional intervals}
+Let \(G\) be the undirected graph of observed positions with
+vertices \(P\sqcup Q\), including isolates. Orient a reported
+entry \(ij\) as \(j\to i\). The feasible potentials satisfy
+\[
+ y_{ij}-\delta_{ij}\le x_i-x_j\le y_{ij}+\delta_{ij}.
+\]
+Form the directed graph with arc \(j\to i\) of weight
+\(y_{ij}+\delta_{ij}\) and \(i\to j\) of weight
+\(-y_{ij}+\delta_{ij}\). For repeated entries retain their
+constraints, equivalently take the smallest arc weight in
+each orientation. Write \(d_y(u,v)\) for its directed shortest
+path distance and \(d_\delta(u,v)\) for the undirected distance
+with edge lengths \(\delta_{ij}\) (take minimum lengths
+over repeats). Assume a feasible transcript.
+
+\begin{theorem}[Exact entry interval]\label{thm:interval}
+If \(u,v\) are in the same connected component, the exact
+range of \(x_v-x_u\) is
+\[
+ [-d_y(v,u),\,d_y(u,v)].
+\]
+If they are in different components its range is all of
+\(\R\). In the connected case the conditional minimax
+logarithmic error is
+\((d_y(u,v)+d_y(v,u))/2\), and the conditional minimax
+relative error of estimating \(\exp(x_v-x_u)\) is
+\[
+ \tanh\bigl((d_y(u,v)+d_y(v,u))/2\bigr).
+\]
+The worst-case values over feasible transcripts are exactly
+\(d_\delta(u,v)\) and \(\tanh(d_\delta(u,v))\), respectively.
+\end{theorem}
+\begin{proof}
+Every directed path yields an upper bound on the difference
+of its endpoint potentials, by summing the constraints.
+There is no negative directed cycle, by feasibility.
+Within the component of \(u\), the potential
+\(x_w=d_y(u,w)\) satisfies every arc constraint by the
+shortest-path triangle inequality, and \(d_y(u,u)=0\).
+It attains the upper endpoint. The distance potential from
+\(v\) attains the lower endpoint. Choose any feasible
+potentials on the other components. Convex interpolation
+attains all intermediate values. Across components independent
+constant shifts realize every difference without changing
+observations.
+
+For a real interval the log-loss optimum is its midpoint.
+For a positive interval \([L,U]\), an estimate \(a\) has
+maximum relative error at least
+\(\max(|a/L-1|,|a/U-1|)\).
+The optimal value is attained at \(a=2LU/(L+U)\)
+by balancing \(a/L-1\) and \(1-a/U\).
+No negative estimate helps. Since the relative deviation
+of a nonnegative estimate from a positive value has its
+maximum at an endpoint, the optimal error is
+\((U-L)/(U+L)=\tanh(\tfrac12\log(U/L))\).
+Apply this with the exponentiated interval.
+
+For any undirected path, the weights in the two opposing
+directions sum to twice its \(\delta\)-length. Thus the
+two shortest distances sum to at most \(2d_\delta(u,v)\).
+On the transcript with every report zero, the two directed
+graphs reduce to the undirected nonnegative lengths
+(including minimum lengths over repeated edges).
+All these reports are feasible with \(x=0\). The bound is
+then attained for every connected pair. Across components
+the worst-case log error is infinite; the worst relative
+error is at least one, attained by estimate zero.
+\end{proof}
+Computing a single interval uses two shortest-path
+computations with possibly negative edge weights but no
+negative cycles. Bellman--Ford gives polynomial operation
+count. For rational log inputs the distances have bounded
+bit length by sums along simple paths. The exponential
+decoder may still require numerical approximation or an
+explicit symbolic output; no cost for exact transcendental
+numbers is hidden in the graph law.
+
+\section{General linear readers and adaptive design}
+The next statement makes the role of the graph-independent
+information model explicit. Let \(A\) be any real measurement
+matrix and \(b\in\R^n\) a target linear log-reader \(b^\top x\).
+Data are \(y=Ax+e\) with \(|e_i|\le\delta_i\), and the
+unknown \(x\in\R^n\) is unrestricted. Define
+\[
+ C_A(b)=\inf\left\{\sum_i\delta_i |f_i|:
+                       A^\top f=b\right\},
+\]
+with value \(+\infty\) for an empty feasible set.
+
+\begin{theorem}[Exact robust linear information law]\label{thm:dual}
+The minimax worst absolute error in recovering \(b^\top x\)
+from these measurements is \(C_A(b)\), even for nonlinear
+decoders. For the positive target \(\exp(b^\top x)\) with
+relative loss the corresponding optimum is \(\tanh C_A(b)\),
+with convention \(\tanh(+\infty)=1\).
+\end{theorem}
+\begin{proof}
+For any feasible \(f\), the linear estimate \(f^\top y\)
+differs from \(b^\top x\) by at most
+\(\sum_i\delta_i|f_i|\). Linear programming duality gives
+\[
+ C_A(b)=\sup\{b^\top z:\ |(Az)_i|\le\delta_i\}.
+\]
+This follows by splitting \(f\) into nonnegative positive
+and negative parts; the two dual inequalities on \(z\)
+are exactly the displayed strip constraints. If \(b\) is
+outside the row space, a kernel direction gives infinite
+supremum; otherwise the primal has an attained finite
+minimum. This includes zero error tolerances.
+On the all-zero transcript both \(z\) and \(-z\) are
+possible, giving the same lower bound for any decoder.
+For the exponential target the linear estimate has a
+known log uncertainty interval of radius \(C_A(b)\).
+The harmonic estimate from Theorem~\ref{thm:interval}
+gives relative error \(\tanh C_A(b)\); the pair \(z,-z\)
+on the zero transcript proves necessity, by taking a
+supremizing sequence when appropriate.
+\end{proof}
+For a graph incidence matrix, \(A^\top f=b\) is the
+signed divergence equation and its feasibility is exactly
+zero total \(b\)-mass on each connected component.
+The objective is a weighted minimum-cost transportation
+flow. For a difference of two vertices the optimum
+is the shortest undirected \(\delta\)-path length.
+Thus the pairwise law is a special case of the dual law.
+
+\begin{corollary}[No deterministic adaptive advantage]
+Let \(\mathcal A\) be a finite menu of allowed linear
+measurements, each with a fixed nonnegative error tolerance,
+and let \(\mathcal B\) be a finite family of target linear
+readers. The minimum uniform worst error, over deterministic
+adaptive algorithms taking at most \(q\) measurements,
+is the minimum over fixed subsets \(S\subseteq\mathcal A\),
+\(|S|\le q\), of \(\max_{b\in\mathcal B} C_{A_S}(b)\).
+For separate positive exponential readers with maximum
+relative error, apply \(\tanh\) to this value.
+\end{corollary}
+\begin{proof}
+Run the adaptive strategy on the all-zero transcript.
+Its realized measurement set \(S\) has at most \(q\)
+elements; repeats can be dropped because the same zero
+report is allowed each time. Every potential \(z\) in
+the resulting strip intersection, and its negative,
+generates that same transcript by induction on the
+chosen queries. The preceding dual lower bound applies
+to each requested reader on this fibre. Hence every
+adaptive strategy is bounded below by the best fixed-set
+value. A fixed optimal set with its separate optimal
+decoders attains that value. In a finite menu there are
+finitely many fixed subsets. No claim follows for
+expected error or a probabilistic guarantee over seeds;
+a uniform bound for every random seed is subject to
+the same argument.
+\end{proof}
+This is an exact specialization of the classical
+linear-information optimal recovery argument for symmetric
+uncertainty. It does not assert that fixed-design
+optimization is computationally easy.
+
+\section{A sharp rectangular query-budget law}
+Suppose every entry may be queried, all \(\delta_{ij}=\delta\),
+and all \(n m\) entries are requested, where \(n=|P|\ge1\)
+and \(m=|Q|\ge1\). Let \(E(q)\) be the best worst maximum
+relative error among algorithms with arbitrary entrywise
+outputs (not necessarily rank one).
+
+\begin{theorem}
+For every finite nonnegative \(\delta\) and integer \(q\ge0\),
+\[
+ E(q)=
+ \begin{cases}
+  1,&q<n+m-1,\\
+  \tanh(3\delta),&n+m-1\le q<nm,\\
+  \tanh(\delta),&q\ge nm.
+ \end{cases}
+\]
+The middle regime is empty when one side has size one.
+\end{theorem}
+\begin{proof}
+With fewer than \(n+m-1\) distinct edges the observation
+graph is disconnected. Some requested row--column
+pair lies across components because the complete
+bipartite graph is connected. Its log value is
+unbounded on the zero fibre, giving relative error
+one in supremum; estimate zero attains the bound.
+
+If the graph is connected but incomplete, a missing
+row--column edge has odd graph distance at least three.
+The fixed-design lower bound and zero-transcript argument
+give \(\tanh(3\delta)\). Attain it with the double-star:
+choose one row \(i_0\) and one column \(j_0\), measure
+every edge incident to either. There are exactly
+\(n+m-1\) distinct edges. Every row--column distance
+is one or three. Their log values are reconstructed
+from the sum with alternating signs along the path,
+so the error guarantee is attained.
+
+If all entries may be observed, use the direct measurement
+and its harmonic interval decoder. Conversely the
+zero transcript leaves every direct entry with
+log radius \(\delta\), regardless of repeated queries.
+These arguments include \(\delta=0\).
+\end{proof}
+A double-star implementation stores only \(n+m-1\) log
+measurements and can answer an entry using three of them.
+All \(nm\) explicit outputs still require their output
+size. For strictly positive rank-one output, the double-star
+log estimates form a consistent potential difference
+matrix: use their exact tree potential and subtract
+the common scalar \(\log\cosh(3\delta)\) from all log
+entries. The estimate remains rank one and each entry
+lies in the enlarged common log-radius interval, hence
+has the same worst relative guarantee in the middle regime.
+The next section explains why this consistency constraint
+can change the all-entries-observed regime.
+
+\section{Consistent reconstruction as a cycle obstruction}
+Consider any finite undirected graph of desired oriented
+difference readers \(u\to v\). From a feasible transcript,
+assume each requested difference \(x_v-x_u\) has finite
+exact range \([a_{uv},b_{uv}]\). These bounds may be
+computed by Theorem~\ref{thm:interval} on the observation
+graph; they need not be jointly independently attainable.
+We require the estimates themselves to be differences
+of one potential \(\widehat x\).
+
+\begin{theorem}[Exact consistent conditional log radius]\label{thm:cycle}
+Create two arcs for each requested difference:
+\(u\to v\) of base weight \(a_{uv}\), and \(v\to u\)
+of base weight \(-b_{uv}\).
+For every nonempty directed cycle \(C\), let
+\(w(C)\) be the sum of its base weights and \(|C|\)
+its length. The least worst log error of a consistent
+estimate on the conditional fibre is
+\[
+ R_*=\max\left(0,\max_C\frac{-w(C)}{|C|}\right).
+\]
+An empty family of cycles contributes zero.
+In particular the length-two cycles recover all
+individual half-width obstructions.
+\end{theorem}
+\begin{proof}
+The same potential estimates every requested difference
+within \(R\) of all possible true differences exactly when
+\[
+ b_{uv}-R\le\widehat x_v-\widehat x_u\le a_{uv}+R .
+\]
+Necessity uses exact attainable endpoints. Sufficiency
+follows directly for every true potential, without any
+assumption of joint attainment.
+These inequalities are difference constraints on the
+directed graph with weights equal to the base weights
+plus \(R\) on every arc. Summing around a cycle gives
+the necessary inequalities \(w(C)+|C|R\ge0\).
+Conversely, if every directed cycle has nonnegative
+total weight, add a new source with weight-zero arcs
+to every vertex and take shortest-path distances.
+No negative cycles exist and all vertices are reachable,
+so the distances are finite and satisfy every arc
+constraint. This constructs a consistent estimate.
+The maximum cycle mean of the negated base weights
+therefore gives the formula, attained because only
+simple directed cycles need be considered.
+\end{proof}
+The minimum/maximum cycle mean has a classical
+polynomial-time algorithm \cite{karp}.
+This is an exact reduction of the reconstruction
+constraint to a graph problem, not an assertion that
+acquiring the conditional intervals is free.
+
+For bipartite row--column readers and positive rank-one
+outputs, the least conditional relative error is
+\(\tanh R_*\). To see this, write \(\varepsilon=\tanh R\)
+for \(R\ge0\). An estimate with relative error at most
+\(\varepsilon<1\) at every possible positive entry must
+have log value in
+\[
+ [b+\log(1-\varepsilon),\ a+\log(1+\varepsilon)]
+ = [b-R-\log\cosh R,\ a+R-\log\cosh R].
+\]
+Adding the same \(\log\cosh R\) to each estimated log
+entry preserves the rank-one log-potential family
+(add it to every row potential). Feasibility is
+thus equivalent to the log-radius constraints of
+Theorem~\ref{thm:cycle}. If a requested edge joins
+unconnected observed components, no positive consistent
+estimate has finite worst relative error on that edge.
+The zero fallback in the unrestricted-output theorem
+is not part of this positive model.
+
+\section{Exact cycle law and the two-by-two gap}
+Let the observation and requested graphs consist of a
+single simple cycle of even length \(s\ge4\), with all
+edges oriented as row--column entries and uniform
+error tolerance \(\delta\). Reorient its logarithms
+according to traversal, multiplying alternating entries
+by \(-1\). The log values on those edges then have
+the single constraint that their sum is zero.
+Every vector satisfying this constraint is realizable
+by a potential, so there are no other restrictions.
+
+\begin{theorem}
+For consistent potential reconstruction of the cycle
+edges, the optimal worst maximum log error is
+\(2(1-1/s)\delta\).
+The corresponding optimal worst relative error is
+\(\tanh(2(1-1/s)\delta)\).
+Independent entry estimates have optimal worst
+log error \(\delta\), strictly smaller for \(\delta>0\).
+For \(s=4\) this gives the exact consistent rank-one
+relative error \(\tanh(3\delta/2)\) for a fully observed
+\(2\times2\) positive rank-one matrix.
+\end{theorem}
+\begin{proof}
+Write \(z_1,\ldots,z_s\) for the oriented reports and
+\(h=\sum_i z_i\). Negating all reports if necessary
+allows \(h\ge0\) for the log-radius calculation.
+Feasibility is exactly \(0\le h\le s\delta\):
+the deviations \(w_i=x_i-z_i\) range independently
+in \([-\delta,\delta]\) subject to \(\sum_i w_i=-h\).
+Here \(x_i\) denotes the oriented difference on edge
+\(i\), rather than its endpoint potential.
+Every deviation has the same exact marginal interval
+\[
+ [-\delta,\ \min(\delta,(s-1)\delta-h)] .
+\]
+Indeed the other \(s-1\) deviations can have any sum
+between \(-(s-1)\delta\) and \((s-1)\delta\).
+This gives the displayed upper endpoint and shows the
+lower endpoint is always attainable.
+
+If \(0\le h\le(s-2)\delta\), all intervals have
+half-width \(\delta\) and their centers are \(z_i\).
+A consistent estimate must have sum zero. Its
+worst error is \(\delta+\max_i|\widehat x_i-z_i|\),
+whose minimum is \(\delta+h/s\) by the sum
+constraint, attained by subtracting \(h/s\) from
+each report.
+
+If \((s-2)\delta\le h\le s\delta\), each interval has
+half-width \((s\delta-h)/2\) and center
+\(c_i=z_i+((s-2)\delta-h)/2\).
+Their centers sum to \((s-2)(s\delta-h)/2\).
+The same balancing argument gives the minimum radius
+\((s\delta-h)(1-1/s)\).
+Both expressions agree at \(h=(s-2)\delta\),
+where their maximum is \(2(1-1/s)\delta\).
+That feasible report sum is attainable; thus the
+bound is sharp. For independent estimates the zero
+transcript attains the individual radius \(\delta\)
+and no transcript exceeds it.
+The log-to-relative conversion follows from the
+common shift argument. A cycle of four is exactly
+the complete \(2\times2\) row--column graph.
+\end{proof}
+This example demonstrates that the geometry of the
+reconstruction space matters even when every input
+measurement is already supplied. A separate optimal
+estimate for each entry is not necessarily a single
+valid rank-one representation. This is a different
+obstruction from the cost of obtaining the measurements.
+
+\section{The circumference law for consistent reconstruction}
+The preceding cycle obstruction has an exact extension to
+arbitrary finite simple observation graphs when the requested
+edges are precisely the observed edges and every error tolerance
+is \(\delta\). Fix any orientation of these edges. A consistent
+output assigns one potential to each vertex, hence a difference
+to every edge. Define \(L(G)\) to be the maximum of \(2\) and
+the length of a longest simple undirected cycle of \(G\).
+Assume the graph has at least one edge. The convention \(L(G)=2\)
+includes forests, since each undirected edge contributes a
+directed two-cycle in the difference-constraint graph.
+
+\begin{theorem}[Exact circumference law]\label{thm:circumference}
+The minimum worst-case uniform logarithmic error of consistent
+reconstruction of all observed edges is
+\[
+                 2\delta\left(1-\frac{1}{L(G)}\right).
+\]
+The optimum is over arbitrary deterministic reconstructions
+from the feasible reports. If \(G\) is bipartite, with the
+requested differences oriented from its column part to its
+row part, the corresponding positive rank-one relative error
+is the hyperbolic tangent of this expression.
+\end{theorem}
+\begin{proof}
+For any feasible transcript, let \(a_e,b_e\) be the attained
+minimum and maximum differences along an oriented arc,
+using the negated interval for the reverse arc. Every interval
+has width at most \(2\delta\), because the edge itself was
+observed. Consider any simple directed cycle of length \(s\)
+in the constraint graph of Theorem~\ref{thm:cycle}. Select
+a feasible potential attaining the minimum on one of its
+arcs. The other \(s-1\) differences of that potential
+are at most their respective minima plus \(2\delta\).
+Summing the differences around the cycle gives zero. Hence
+\[
+                  -\sum_{e\in C} a_e\le 2\delta(s-1).
+\]
+Every simple directed cycle either has length two or is
+the orientation of a simple undirected cycle. The cycle
+formula thus bounds the conditional radius by the proposed
+quantity. This argument also covers the reverse orientation.
+
+For sharpness on a forest, the zero transcript leaves the
+difference on any edge with full interval \([-\delta,\delta]\).
+Otherwise choose a simple cycle \(v_0,\ldots,v_{s-1},v_0\)
+of length \(s=L(G)\). For \(i=0,\ldots,s-1\), define
+potentials
+\[
+ x^{(i)}(v_j)=-2\delta\,{\bf1}_{j>i},\qquad
+ x^{(i)}(w)=0 \quad(w\text{ outside the cycle}).
+\]
+For any pair of vertices, their differences across this
+family have range width at most \(2\delta\). Indeed, for
+two cycle indices the difference of the two nested threshold
+indicators has only two possible values, zero and one fixed
+sign; an outside vertex has constant potential zero.
+This also applies to every chord and every edge outside
+the selected cycle. Assign to each observed edge the midpoint
+of its minimum and maximum across the family. Every listed
+potential is feasible for this single transcript.
+Along the forward cycle, each of the first \(s-1\) arc
+minima is at most \(-2\delta\), and the closing arc
+minimum is at most zero. Their sum is at most
+\(-2\delta(s-1)\), yielding the matching lower bound by
+Theorem~\ref{thm:cycle}. The same construction works for
+\(\delta=0\). Relative error follows from the common-shift
+argument for bipartite orientations.
+\end{proof}
+
+\begin{corollary}[Complete rectangular reconstruction]
+For the complete \(n\)-by-\(m\) positive rank-one matrix,
+all entries observed once with common log-error tolerance
+\(\delta\), the optimal consistent worst relative error is
+\[
+                 \tanh\left(\left(2-\frac1{\min(n,m)}\right)
+                    \delta\right).
+\]
+For a fixed query budget \(q\), the optimal consistent
+positive reconstruction has infinite worst relative error
+when \(q<n+m-1\), error \(\tanh(3\delta)\) when
+\(n+m-1\le q<nm\), and the displayed error when \(q\ge nm\).
+The middle case is absent if either side has size one.
+\end{corollary}
+\begin{proof}
+The circumference of \(K_{n,m}\), with the two-cycle
+convention, is \(2\min(n,m)\). The full-observation
+formula follows. In the middle regime a missing edge
+in any connected observation graph is at distance
+at least three, and the zero-transcript argument applies
+also to a consistent output. The double-star construction
+in the budget theorem attains that bound. The disconnected
+case follows from arbitrary component shifts. For \(q\ge nm\)
+the full-observation lower bound remains valid for adaptive
+strategies and repetitions: fix the adversarial table of
+reports constructed in the circumference proof, and answer
+each queried position with its fixed report. All the
+constructed potentials produce that same adaptive transcript,
+even if not every position is queried. Thus they also give
+the same consistent-output lower bound. If a positive
+reconstruction is required, the zero estimate is unavailable
+in the disconnected regime, so the worst relative error is
+infinite rather than one.
+\end{proof}
+This distinguishes two computational tasks. Given a feasible
+transcript, the consistent radius is a cycle-mean problem
+with polynomial-time algorithms. Given just the graph and a
+positive tolerance, the exact worst-transcript radius
+determines its circumference by a strictly increasing
+function of the integer \(L(G)\). In particular deciding
+whether a graph on at least three vertices has a Hamiltonian
+cycle reduces to comparing its worst-transcript radius at
+\(\delta=1\) with the rational value \(2(1-1/|V|)\).
+The conditional evaluation algorithm is not an efficient
+algorithm for computing this design-level worst-case
+quantity on arbitrary graphs. This reduction uses only
+the explicit graph and the exact logarithmic radius;
+no transcendental oracle is needed for the decision.
+
+\paragraph{Geometric interpretation.}
+Let \(S\subseteq\mathbb R^E\) be a nonzero linear subspace,
+with the inherited sup norm, and define its Jung constant
+in the radius-to-diameter convention by
+\[
+ J(S)=\sup_{\substack{B\subseteq S\\0<\operatorname{diam} B<\infty}}
+   \frac{\inf_{c\in S}\sup_{x\in B}\|x-c\|_\infty}
+        {\operatorname{diam} B}.
+\]
+This convention, rather than its doubled version, is used
+in the survey of Alimov and Tsar'kov \cite{at}.
+If each coordinate of an unknown \(x\in S\) is observed
+within absolute error \(\delta>0\), the optimal worst-case
+radius for outputs required to lie in \(S\) is exactly
+\(2\delta J(S)\). Every nonempty feasible box fibre has
+diameter at most \(2\delta\), giving the upper bound.
+Conversely, any bounded set \(B\subseteq S\) of positive
+diameter can be scaled to diameter \(2\delta\) and enclosed
+in a coordinate box of radius \(\delta\) by using its
+coordinate extrema. The resulting fibre contains the
+scaled set, so its restricted Chebyshev radius is at
+least that of the set. Taking the supremum proves equality.
+Thus, for the graph potential-difference subspace,
+Theorem~\ref{thm:circumference} proves
+\[
+                           J(S_G)=1-\frac1{L(G)} .
+\]
+In particular, for a tree this space is isometric to a
+sup-norm coordinate space, while a graph with a Hamiltonian
+cycle attains the dimension-dependent Jung bound in
+dimension \(|V|-1\). This is a geometric reformulation
+of the same proof, not an independent claim of novelty.
+
+\section{Scope and further directions}
+The results use unrestricted positive rank-one matrices
+and adversarial log-error strips. They do not apply
+unchanged to independent stochastic noise, signed entries,
+higher-rank factorization, bounded parameter domains,
+or a randomized guarantee averaged over inputs.
+The weighted flow law can be used to pose precise
+design problems for restricted sets of accessible
+measurements; efficient approximation of that design
+optimization is separate from the exact acquisition law.
+The consistent cycle obstruction provides a criterion
+for comparing separate versus joint decoders and is
+compatible with the joint-observable distinction in
+Researcher C's fixed-representation work.
+The classical graph, flow and optimal recovery
+machinery is explicitly credited. The particular sharp
+budget and consistency laws are working proofs;
+independent review and literature priority remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{kt} F. J. Kir\'aly and L. Theran,
+\emph{Error-minimizing estimates and universal entry-wise error bounds for low-rank matrix completion},
+Advances in Neural Information Processing Systems 26 (2013),
+arXiv:1302.5337.
+\bibitem{ktt} F. J. Kir\'aly, L. Theran and R. Tomioka,
+\emph{The algebraic combinatorial approach for low-rank matrix completion},
+Journal of Machine Learning Research 16 (2015), 1391--1436.
+\bibitem{karp} R. M. Karp,
+\emph{A characterization of the minimum cycle mean in a digraph},
+Discrete Mathematics 23 (1978), 309--311.
+\bibitem{at} A. R. Alimov and I. G. Tsar'kov,
+\emph{Chebyshev centres, Jung constants, and their applications},
+Russian Mathematical Surveys 74 (2019), 775--849.
+\end{thebibliography}
+\end{document}

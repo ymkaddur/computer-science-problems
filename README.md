@@ -18,3 +18,7 @@ mathematical contributions, not externally peer-reviewed publications.
 See the individual manuscripts for exact hypotheses, verification scope,
 prior-art attribution and outstanding review. No claim is made that
 the entire collection is formally verified.
+
+See the [public contribution and review index](research_programs/publication_index.md)
+for the separate working-proof branches of A, C and D, and the current
+licensing and verification scope. Public access is not a blanket reuse license.
