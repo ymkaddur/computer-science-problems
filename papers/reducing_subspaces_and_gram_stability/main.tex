@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert_F}
+\title{Reducing Subspaces of Deep Factor Updates and\\Global Stability of Gram Quotients}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary internal widths of a deep matrix product, we give
+an exact reduction to the least endpoint-generated reducing
+subspaces of its factor chain. The complementary blocks are
+invisible and frozen under all simultaneous Euclidean gradient
+updates with arbitrary common targets. This reduces the dimension
+entering a polynomial determining-horizon bound when such
+unobservable blocks exist. It does not assert that the reduced
+chain is behaviorally minimal. For two factors, the global
+orbit distance controlled by the Gram quotient has a sharp
+square-root exponent across rank degenerations and a
+spectral-gap Lipschitz bound. These stability facts are classical
+matrix geometry used here to quantify the earlier dynamic
+identification results.
+\end{abstract}
+\section{Deep products of arbitrary internal width}
+Let \(V_i=\R^{d_i}\) for \(0\le i\le L\), with \(d_i\ge1\).
+A factor \(W_i:V_{i-1}\to V_i\) belongs to a fixed chain,
+and the observed product is \(P=W_L\cdots W_1\).
+For an arbitrary common target \(T:V_0\to V_L\), use the
+simultaneous Euclidean gradient step of the squared Frobenius
+product error with step \(\eta>0\).
+Write \(E=P-T,\ B_i=W_{i-1}\cdots W_1,\
+A_i=W_L\cdots W_{i+1}\), with empty products identities.
+The update is
+\[
+ W_i^+=W_i-\eta A_i^\top E B_i^\top.
+\]
+The previous working note identifies the exact horizon two
+for the internal-width-one subfamily. We now treat arbitrary
+widths by a different exact elimination.
+
+\begin{theorem}[Frozen complement]
+Let \(S_i\subset V_i\) be the least family of linear subspaces
+such that \(S_0=V_0,\ S_L=V_L\), and
+\[
+ W_i S_{i-1}\subseteq S_i,\qquad
+ W_i^\top S_i\subseteq S_{i-1}
+ \quad(1\le i\le L).
+\]
+Then all future product observations depend only on the
+restricted maps \(W_i|_{S_{i-1}}:S_{i-1}\to S_i\).
+In the initial orthogonal decompositions \(V_i=S_i\oplus S_i^\perp\),
+each factor remains block diagonal for every common target word,
+and every complementary block stays exactly fixed.
+\end{theorem}
+\begin{proof}
+Existence and leastness follow by intersection of all such
+families. Equivalently start with endpoints full and interior
+subspaces zero; iteratively add all forward and backward
+images and take spans. The least family is reached after
+at most \(\sum_{i=1}^{L-1}d_i\) strict enlargement rounds,
+because each strict round increases the sum of dimensions.
+The stated inclusions imply block diagonality: for
+\(u\in S_{i-1}^\perp,v\in S_i\),
+\(\langle W_i u,v\rangle=\langle u,W_i^\top v\rangle=0\).
+Thus each map preserves the two chains separately.
+Since the endpoint complements are zero, the entire
+product equals the product along the first chain.
+Also the image of \(B_i\) lies in \(S_{i-1}\) and the
+image of \(A_i^\top\) lies in \(S_i\).
+Hence \(A_i^\top E B_i^\top\) has image in \(S_i\)
+and vanishes on \(S_{i-1}^\perp\). It updates only the
+first diagonal block; the same block decomposition is
+preserved. Induction on the word proves every claim.
+\end{proof}
+For example, adjoining arbitrary disjoint internal blocks
+with no endpoint-generated subspace changes neither a single
+product nor any future common-target product. This is an exact
+quotient by a sufficient reduction, not a reconstruction of
+the discarded weights. It is also not a claim that every
+nonzero endpoint-generated component affects a future output;
+the product may have absorbing zero strata. The least
+reducing family is a computable algebraic object, obtainable
+by repeated matrix images and orthogonal basis construction.
+Formation, projection, rank decisions and numerical error
+must be accounted for. The reduced blocks evolve autonomously;
+no recomputation of the reducing family is required for
+sufficiency. The initially chosen family may cease to be least
+after later updates, a distinction that does not affect the
+theorem.
+
+\begin{proposition}[Effective dimension in the horizon bound]
+For two factor states with reducing dimensions
+\(s_i,\widetilde s_i\) at the respective layers, define
+\[
+ m=\sum_{i=1}^L (s_i s_{i-1}+
+                  \widetilde s_i\widetilde s_{i-1}).
+\]
+Agreement through the degree-controlled horizon
+\(\mathcal L(m,L,2L-1)\) of the polynomial continuation
+bound suffices for agreement for every common target word.
+Here \(\mathcal L(m,d,D)\) is the maximum length of a
+sequence of exponents in \(\mathbb N^m\) with total degree
+at index \(j\) at most \(dD^j\), with no earlier exponent
+componentwise below a later one.
+\end{proposition}
+\begin{proof}
+Choose orthonormal bases in the two reducing chains and
+regard their restricted entries as the independent state
+variables of a combined polynomial system of dimension
+\(m\). The observations of their products are polynomial
+of degree at most \(L\); the simultaneous gradient update
+is polynomial in state of degree at most \(2L-1\),
+for each common input \(T\). The coefficient ideals
+of common-word observation differences stabilize when
+an ascending chain first has equality, because prepending
+a common input preserves this closure. Each strict
+increase produces a degree-compatible Groebner remainder
+with a new leading monomial not divisible by an earlier
+one, of degree at most \(L(2L-1)^j\). Dickson's lemma and
+finite branching bound the chain by the displayed
+controlled length. The previous polynomial-horizon
+working note supplies this argument in full
+\cite{horizon}; it applies to the combined system even
+when the two restricted dimensions differ. The frozen
+complement theorem transfers agreement back to the original
+products.
+\end{proof}
+This is a specific width-reduction improvement on the
+unreduced general bound, not a sharp horizon estimate for
+fully endpoint-generated chains. Polynomial observability
+by ideals and controlled monomial sequences are established
+methods; no novelty is asserted for those tools.
+
+\section{Global metric of a two-factor Gram quotient}
+Let \(Z,W\) be real \(l\)-by-\(r\) matrices and define
+\(G=ZZ^\top,\ H=WW^\top\).
+The common right-orthogonal orbit distance is
+\[
+ \delta(Z,W)=\min_{O\in O(r)}\norm{Z-WO}.
+\]
+For stacked two-factor matrices this is the metric on
+the earlier exact dynamical Gram quotient (except in
+the scalar-output exceptional model). Classical orthogonal
+Procrustes and Bures--Wasserstein geometry identify
+its square with
+\[
+ \operatorname{tr}G+\operatorname{tr}H
+     -2\operatorname{tr}(G^{1/2}HG^{1/2})^{1/2}.
+\]
+We give the quantitative bounds needed for rank-degenerate
+observational stability, without assuming a fixed nonsingular
+pivot.
+
+\begin{theorem}
+For any ranks of \(Z,W\),
+\[
+ \delta(Z,W)\le l^{1/4}\norm{G-H}^{1/2}.
+\]
+If all nonzero eigenvalues of \(G,H\) are at least
+\(\lambda>0\), then also
+\(\delta(Z,W)\le\lambda^{-1/2}\norm{G-H}\).
+The exponent \(1/2\) is optimal uniformly across ranks.
+Conversely
+\[
+ \norm{G-H}\le
+ (\|Z\|_{\rm op}+\|W\|_{\rm op})\delta(Z,W).
+\]
+\end{theorem}
+\begin{proof}
+Expansion of the squared norm and singular value
+decomposition show
+\(\delta^2=\operatorname{tr}G+\operatorname{tr}H
+-2\|Z^\top W\|_*\), where \(\|\cdot\|_*\) is the
+nuclear norm. Indeed an orthogonal factor matching the
+two singular vector bases attains the maximum trace.
+The nonzero singular values of \(Z^\top W\) are those
+of \(G^{1/2}H^{1/2}\), by the partial-isometry
+factorizations of \(Z,W\). Therefore
+\[
+ \delta^2\le \operatorname{tr}G+\operatorname{tr}H
+          -2\operatorname{tr}(G^{1/2}H^{1/2})
+ =\norm{G^{1/2}-H^{1/2}}^2,
+\]
+using \(|\operatorname{tr}A|\le\|A\|_*\).
+Take orthonormal eigenbases with eigenvalues \(g_i,h_j\ge0\)
+and overlaps \(u_{ij}\), the squared inner products of
+the corresponding unit eigenvectors. The overlap matrix
+has nonnegative entries and row and column sums one.
+Expansion gives
+\[
+ \norm{G^{1/2}-H^{1/2}}^2
+  =\sum_{i,j} u_{ij}(\sqrt{g_i}-\sqrt{h_j})^2,\quad
+ \norm{G-H}^2=\sum_{i,j}u_{ij}(g_i-h_j)^2.
+\]
+The scalar inequality
+\((\sqrt{a}-\sqrt{b})^2\le|a-b|\) and
+Cauchy--Schwarz with total overlap mass \(l\)
+give the first bound. Under the gap assumption, the
+squared difference of roots is at most
+\((a-b)^2/\lambda\) unless both are zero, in which
+case it vanishes. This proves the Lipschitz bound.
+For \(W=0,\ Z\) with a single entry \(\sqrt{t}\)
+we have \(\delta=\sqrt{t}\) and \(\norm{G-H}=t\),
+so no exponent greater than \(1/2\) holds uniformly
+as \(t\downarrow0\).
+Finally choose a minimizing orthogonal \(O\);
+expand \(ZZ^\top-(WO)(WO)^\top\) using \(Z-WO\),
+and bound both products by the Frobenius/operator norm
+inequalities.
+\end{proof}
+Sharper dimension-free trace-norm bounds are classical
+(e.g.\ the Powers--St\o rmer inequality).
+Here the elementary Frobenius version makes the
+rank-degenerate conditioning explicit. The earlier finite-step
+double-star probes recover Gram shifts through an order
+\(\eta^3\) signal when the current product agrees and
+target errors are bounded. Any bound of order
+\(C_\eta\epsilon\) on recovered Gram difference therefore
+yields at most \(l^{1/4}(C_\eta\epsilon)^{1/2}\)
+on factor orbit error without a gap; with a uniform
+gap use the Lipschitz bound. These conditional statements
+do not assert the existence of exact replay, stable target
+formation or a cheap reconstruction algorithm.
+
+\section*{Status}
+The reducing-subspace theorem and orbit inequalities are
+mathematical working proofs, not fully Lean formalized.
+The global Gram metric is classical; its use in this
+continuation model is the stated application.
+The effective horizon on a fully generated arbitrary-width
+chain and the exact minimal acquisition design remain
+unresolved. No neural or empirical performance claim.
+\begin{thebibliography}{9}
+\bibitem{horizon} Researcher C, \emph{Invariant covers for reversible
+actions and effective horizons for polynomial continuations},
+companion working proof, 8 December 2026.
+\bibitem{bures} R. Bhatia, T. Jain, and Y. Lim,
+On the Bures--Wasserstein distance between positive definite matrices,
+\emph{Expositiones Mathematicae} 37 (2019), 165--191.
+\bibitem{procrustes} P. H. Sch\"onemann, A generalized solution of the
+orthogonal Procrustes problem, \emph{Psychometrika} 31 (1966), 1--10.
+\end{thebibliography}
+\end{document}

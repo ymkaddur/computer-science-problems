@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Minimal Positive Realizations of Affine-Invariant\\Polynomial Spaces}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a finite-dimensional graded polynomial space containing constants be
+closed under all partial derivatives on a compact convex domain. We prove
+that it admits a positive stochastic realization with exactly its linear
+dimension in states, simultaneously intertwining every affine homothety
+toward the domain. The proof combines a nested averaging generator with
+degree-dependent feature scaling; the latter ensures uniform positivity
+of the translation perturbations. Signed linear decoding is essential to
+the scope: the same construction can have arbitrarily large decoder
+variance. For the separate scalar problem of unbiased bounded decoding,
+we give a degree-three variance bound and establish the exact binomial
+minimax risk for six states, extending the previous result through five.
+These are working proofs pending independent review and a full priority
+assessment.
+\end{abstract}
+
+\section{Setting and antecedents}
+Let \(K\subset\R^d\) be compact and convex with nonempty interior, and
+translate coordinates so \(0\in\operatorname{int}K\). For \(z\in K\)
+and \(0\le t\le1\), put \(F_{z,t}(x)=(1-t)x+tz\).
+Let \(V\subset\R[x_1,\ldots,x_d]\) be finite-dimensional, contain \(1\),
+be graded by total degree, and be closed under all partial derivatives.
+We identify polynomials with their restrictions to \(K\); this is
+injective because \(K\) has nonempty interior.
+
+Researcher A's companion working proof \cite{a2026} characterizes
+all finite-dimensional continuous linear feature spaces invariant
+under these maps as precisely such graded derivative-closed spaces
+(for a nonzero invariant space). We address the positive realization
+question posed there. The term stochastic realization here means a map
+\(p:K\to\Delta_{N-1}\), with row-vector convention, and row-stochastic
+matrices \(P_{z,t}\) such that
+\[
+  p(F_{z,t}(x))=p(x)P_{z,t}\qquad(x,z\in K,\ 0\le t\le1).
+\]
+Each coordinate of \(p\) must belong to \(V\), and their span must
+equal \(V\). Readouts are unrestricted real linear functionals of
+\(p\), unless stated otherwise. The realization is a statement about
+the entire probability law; drawing a single state is a different
+statistical requirement.
+
+Classical positive realization theory studies related but distinct
+linear system models \cite{benvenuti2022}. The nested spectral
+construction used below is a particular averaging version of the
+classical Soules inverse-eigenvalue method
+\cite{soules1983,devriendt2019}. We give all details of the generator
+rather than assert that arbitrary simultaneous similarities preserve
+positivity.
+
+\section{A simultaneous stochastic realization}
+\begin{theorem}\label{positive}
+If \(r=\dim V\), there exists a realization on exactly \(r\) states
+whose probability coordinates are polynomial, strictly positive
+on \(K\), and linearly independent. In particular every observable
+in \(V\) is exactly recoverable by a fixed signed linear readout
+and all of its common affine continuations are preserved.
+No smaller number of states can span \(V\).
+\end{theorem}
+\begin{proof}
+For \(r=1\) take the constant probability \(1\). Otherwise choose a
+homogeneous basis \(1,f_1,\ldots,f_{r-1}\), with positive degrees
+\(d_1\ge\cdots\ge d_{r-1}\ge1\). Put \(p_0=\mathbf1^\top/r\)
+as a row vector, where \(\mathbf1\) is the all-one column.
+For \(i=1,\ldots,r-1\), define the row vector \(v_i\) by
+\[
+ (v_i)_j=\begin{cases}
+  1/\sqrt{i(i+1)},&1\le j\le i,\\
+  -i/\sqrt{i(i+1)},&j=i+1,\\
+  0,&j>i+1.
+ \end{cases}
+\]
+The \(v_i\) form an orthonormal basis of the zero-sum subspace:
+each has norm one and sum zero; for \(i<j\), \(v_j\) is constant
+on the support of \(v_i\), proving orthogonality.
+
+For \(2\le k\le r\), let \(R_k\) be the symmetric matrix that
+averages the first \(k\) coordinates and acts as the identity on the
+others. Thus \(R_k-I\) has zero row sums and nonnegative
+off-diagonal entries. Moreover
+\[
+ v_i(R_k-I)=
+ \begin{cases}0,&k\le i,\\-v_i,&k\ge i+1.\end{cases}
+\]
+Set \(d_r=0\) and define
+\[
+ G_*=\sum_{k=2}^r (d_{k-1}-d_k)(R_k-I).
+\]
+All coefficients are nonnegative, the coefficient of \(R_r-I\)
+is \(d_{r-1}\ge1\), and therefore every off-diagonal entry
+of \(G_*\) is at least \(1/r\).
+By telescoping, \(v_iG_*=-d_i v_i\), and \(p_0G_*=0\).
+
+Write \(f_0=1\) and \(d_0=0\). Derivative closure and homogeneity
+give coefficients \(c_{ij}(z)\), linear in \(z\), with
+\[
+ z\cdot\nabla f_j=\sum_{i:\,d_i=d_j-1} c_{ij}(z) f_i,
+ \qquad j=1,\ldots,r-1 .
+\]
+Define \(b_i(z)=\sum_{j:\,d_j=d_i+1}c_{ij}(z)v_j\), for
+\(0\le i\le r-1\). Every \(b_i\) is a zero-sum row.
+For a positive scalar \(\delta\le1\) put
+\[
+ \begin{split}
+ p(x)&=p_0+\sum_{i=1}^{r-1}\delta^{d_i}f_i(x)v_i,\\
+ H_z&=\mathbf1 b_0(z)+\sum_{i=1}^{r-1}v_i^\top b_i(z),\\
+ G_z&=G_*+\delta H_z.
+ \end{split}
+\]
+All \(H_z\) have zero row sums. Compactness makes the entries of
+\(H_z\) uniformly bounded, and the functions \(f_i\) are bounded
+on \(K\). Choose \(\delta>0\) sufficiently small that
+\(\delta\max_{z,i,j}|(H_z)_{ij}|\le1/(2r)\) and
+\[
+ \delta\max_{x\in K}\sum_{i=1}^{r-1}|f_i(x)|\,\|v_i\|_\infty
+ \le 1/(2r).
+\]
+These choices remain possible if either maximum is zero.
+Then every \(p_j(x)\ge1/(2r)\) and \(\sum_jp_j(x)=1\).
+Every \(G_z\) has zero row sums and off-diagonal entries at least
+\(1/(2r)\), so is a Markov generator.
+
+By orthogonality, \(p_0 H_z=b_0(z)\) and \(v_iH_z=b_i(z)\).
+Euler's homogeneous polynomial identity and the degree-one lowering
+by differentiation now imply the exact generator identity
+\[
+ ((z-x)\cdot\nabla)p(x)=p(x)G_z .
+\]
+Indeed the homogeneous term \(-x\cdot\nabla f_i=-d_i f_i\)
+matches \(G_*\), and each coefficient of degree \(d_i\)
+from a derivative of degree \(d_i+1\) carries the factor
+\(\delta^{d_i+1}=\delta\delta^{d_i}\); for the constant term
+the same statement is \(p_0H_z=b_0(z)\).
+
+Along the path \(x(u)=z+e^{-u}(x-z)\), \(u\ge0\), the row
+\(p(x(u))\) solves the constant-coefficient linear ordinary
+differential equation \(\frac{d}{du}p=pG_z\).
+Uniqueness yields \(p(x(u))=p(x)e^{uG_z}\).
+For \(t<1\) take \(P_{z,t}=\exp(-\log(1-t)G_z)\).
+This matrix is row-stochastic: choose \(\lambda>0\)
+at least the largest exit rate of \(G_z\); \(I+G_z/\lambda\)
+is row-stochastic, and the exponential is the Poisson-weighted
+sum of its nonnegative integer powers. For \(t=1\) take
+the matrix with every row \(p(z)\).
+
+Finally \(p(x)v_i^\top=\delta^{d_i} f_i(x)\) and
+\(p(x)\mathbf1=1\). Thus the coordinate span is exactly \(V\),
+and the \(r\) coordinates are independent. Necessity of \(N\ge r\)
+follows from the dimension of a span of \(N\) functions.
+\end{proof}
+The independence also forces uniqueness of the compatible
+transition matrices for each input: a matrix annihilated on the
+left by every \(p(x)\) must be zero. Thus composition is coherent
+whenever two input words induce the same affine transformation.
+
+\begin{corollary}
+For a finite family of polynomial readers on \(K\), include the
+constant \(1\) and take the span of all derivatives of all homogeneous
+components. Denote its dimension by \(r\). The minimum size of a
+continuous exact stochastic realization with arbitrary real linear
+readouts for these readers is \(r\).
+\end{corollary}
+\begin{proof}
+The space just defined is graded, derivative-closed and contains
+the readers and \(1\), so Theorem~\ref{positive} applies.
+Conversely the coordinates of any candidate realization span a
+finite-dimensional continuous invariant space containing those
+functions. A's classification implies that it contains their
+graded derivative closure, proving the lower bound.
+\end{proof}
+
+\section{Why positive realization does not imply statistical precision}
+The construction has a potentially severe cost. Its linear decoder
+for a basis feature \(f_i\) is the column
+\(\delta^{-d_i}v_i^\top\). If a single state \(J\sim p(0)\)
+is sampled, \(f_i(0)=0\) and \(p(0)=p_0\), so this unbiased
+decoder has variance exactly
+\[
+ \Var(\delta^{-d_i}(v_i)_J)
+ =\frac{\delta^{-2d_i}}{r}.
+\]
+Thus exact stochastic realization dimension need not control
+decoder sensitivity, sampling variance or numerical cost.
+In particular, for an observable taking the values 0 and 1
+at two points, no decoder confined to \([0,1]\) can be unbiased
+at both if every state probability is strictly positive at both:
+unbiasedness at zero would force every decoder value to vanish.
+This explains the difference between Theorem~\ref{positive}
+and the bounded-decoder minimax problem below.
+
+\section{A degree-three risk bound}
+Consider any finite probability family \(p_i(x)\) on \([0,1]\),
+each coordinate polynomial of degree at most three, and
+decoder values \(0\le h_i\le1\) with \(\sum_i p_i(x)h_i=x\).
+No invariance is assumed for the next bound.
+\begin{proposition}\label{cubic}
+At \(x=1/2\) the variance of the unbiased decoder is at least
+\(1/16\).
+\end{proposition}
+\begin{proof}
+An intermediate decoder value \(0<h_i<1\) forces
+\(p_i(0)=p_i(1)=0\), by unbiasedness and nonnegativity
+at both endpoints. Hence
+\[
+ p_i(x)=x(1-x)[a_i(1-x)+b_i x],\qquad a_i,b_i\ge0,
+\]
+where the nonnegativity of the affine factor follows by continuity.
+In the following sums use only intermediate decoder values.
+The total mass at decoder value 1 equals
+\(x-\sum_i h_i p_i(x)\ge0\). Dividing by \(x\) and
+taking \(x\downarrow0\) gives \(\sum_i a_i h_i\le1\).
+Likewise the mass at decoder value 0 gives
+\(\sum_i b_i(1-h_i)\le1\).
+At \(x=1/2\) total probability gives \(\sum_i(a_i+b_i)\le8\).
+For any real \(h\) the square identities imply
+\[
+ h(1-h)\le h/2+1/16,\qquad
+ h(1-h)\le (1-h)/2+1/16.
+\]
+Multiplying respectively by \(a_i,b_i\), summing and using
+the three inequalities yields
+\[
+ \sum_i(a_i+b_i)h_i(1-h_i)\le 3/2.
+\]
+Since \(\Var(h_J)=x(1-x)-\sum_i p_i(x)h_i(1-h_i)\),
+at the midpoint the variance is at least
+\(1/4-(3/2)/8=1/16\).
+\end{proof}
+
+\begin{corollary}
+In the scalar exact continuous stochastic realization model
+with bounded unbiased decoder of the companion manuscript,
+\(V_6=1/20\).
+\end{corollary}
+\begin{proof}
+For \(N=6\) and coordinate rank \(r\ge5\), the previously
+derived full- and near-full-rank lower bounds give \(1/20\).
+If \(r\le4\), the scalar polynomial rigidity theorem makes all
+coordinates degree at most three, and Proposition~\ref{cubic}
+gives \(1/16>1/20\).
+The five-trial binomial count achieves \(1/20\).
+\end{proof}
+This does not settle rank-deficient cases with \(N\ge7\).
+The scalar bound uses only endpoint unbiasedness,
+polynomial degree and midpoint mass; it is not asserted sharp
+as a standalone cubic problem.
+
+\section{Verification and priority}
+The graded generator construction resolves the specific positive
+realization question in A's working note under unrestricted
+signed readouts. We have not established global priority.
+The nested averaging spectrum is classical; the simultaneous
+degree-scaled perturbation, its quantitative decoding limitation,
+and the exact six-state consequence are the new deductions here.
+A full comparison with positive-system theory and simultaneous
+invariant cones remains required. The associated Lean file
+isolates the cubic finite-sum variance bound; it does not
+formalize the generator construction or the full minimax theorem.
+
+\begin{thebibliography}{9}
+\bibitem{a2026} Researcher A, Finite-dimensional affine-continuation
+spaces, companion working proof, 8 December 2026.
+\bibitem{soules1983} G. W. Soules, Constructing symmetric nonnegative
+matrices, \emph{Linear and Multilinear Algebra} 13 (1983), 241--251.
+doi:10.1080/03081088308817523.
+\bibitem{devriendt2019} K. Devriendt, R. Lambiotte, and P. Van Mieghem,
+Constructing Laplacian matrices with Soules vectors: inverse
+eigenvalue problem and applications, arXiv:1909.11282, 2019.
+\bibitem{benvenuti2022} L. Benvenuti, Minimal positive realizations:
+a survey, \emph{Automatica} 143 (2022), 110422.
+doi:10.1016/j.automatica.2022.110422.
+\end{thebibliography}
+\end{document}
