@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Arithmetic Orbit-Cover Bounds for Finite-Horizon Torus Tracking and Positive Affine Design on Convex Bodies}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary torus translations we bound finite deterministic state
+complexity by a horizon-dependent optimization over rational orbit
+periods and the Haar volume of their neighborhoods. The necessary bound
+holds when the horizon dominates the number of states; the sufficient
+bound constructs a finite union of translated cycles. In one dimension
+this gives explicit exceptional subsequences for Liouville translations.
+Separately, on every centrally symmetric compact convex body of full
+dimension, we characterize the exact optimal one-sample Euclidean
+risk of signed unbiased affine decoding when enough labels are
+available and no uniform positive floor is imposed. The answer is a
+classical A-optimal design problem on the polar body. We also obtain
+floor-dependent bounds. These results isolate state count from
+arithmetic formation and numerical evaluation cost.
+\end{abstract}
+\section{Torus model}
+Fix $\theta\in\R^d$ and let $N_\theta(H,\varepsilon)$ denote the least
+number of states of a deterministic finite machine with an encoder
+defined on the entire $\mathbb T^d=\R^d/\Z^d$, one time-independent
+transition, and a torus decoder, tracking $x+j\theta$ in the
+maximum coordinate geodesic distance within $\varepsilon$ for
+every $x$ and all $0\le j\le H$. Here $H$ is a nonnegative
+integer known when designing the machine, not a free running clock.
+
+For $p\ge1$, choose a nearest integer vector $a_p$ to $p\theta$,
+coordinatewise (ties may be broken arbitrarily), set
+$\delta_p=\|p\theta-a_p\|_\infty$ and
+$O_p=\{ja_p/p\bmod\Z^d:0\le j<p\}$.
+For $r>0$ let $v_p(r)$ be the normalized Haar volume of the
+closed $r$-neighborhood of $O_p$. Write
+\[
+ \mathcal A_\theta(H,r,s)=
+ \inf_{\substack{p\in\mathbb N,\ p\ge1\\ H\delta_p/p\le s}}
+       \frac{p}{v_p(r)}
+ \qquad(r,s>0).
+\]
+The set of eligible periods is nonempty because $\delta_p\le1/2$.
+The volume is positive, and $p/v_p(r)\ge p$, so the infimum
+is attained. These definitions are arithmetic and metric
+quantities of the given translation.
+
+\begin{theorem}[Arbitrary translation bounds]
+For $0<\varepsilon<1/8$,
+\[
+ \max\left\{(2\varepsilon)^{-d},
+ \min\{H/2,\mathcal A_\theta(H,4\varepsilon,4\varepsilon)\}\right\}
+ \le N_\theta(H,\varepsilon)
+ \le\mathcal A_\theta(H,\varepsilon/4,\varepsilon).
+ \tag{1}
+\]
+In particular, when a solution uses $N\le H/2$ states, there is a
+collection of translated rational cyclic orbits covering the torus
+at radius $4\varepsilon$, whose periods sum to at most $N$ and
+each satisfy $H\delta_p/p\le4\varepsilon$.
+\end{theorem}
+\begin{proof}
+At time zero the decoder balls cover the torus, giving the
+first volume bound. Suppose $H\ge2N$ for a machine with $N$
+states. Remove all states and cycles never reached from any encoded
+point. For each remaining cycle of period $p$, choose one initial
+point whose trajectory enters it after $\mu\le N-p$ steps.
+The $p$ cyclic decoder centers are within $\varepsilon$ of
+$b+j\theta$ for $0\le j<p$, with $b=x+\mu\theta$.
+At every complete period after entry the same decoder state is
+visited. In each coordinate the corresponding true points lie
+in one arc of length $2\varepsilon<1/2$.
+Lifting that arc to a real interval forces all successive period
+differences to have the same nearest-integer signed residue;
+if a residue were tied at $1/2$, two such points could not
+belong to the arc. Since the number of complete periods is
+$\lfloor(H-\mu)/p\rfloor\ge(H-N)/p$, we obtain
+\[
+ (H-N)\delta_p/p\le2\varepsilon,\qquad
+ H\delta_p/p\le4\varepsilon .
+\]
+Also $\delta_p\le2\varepsilon$ because at least one complete
+period occurs. For $0\le j<p$, the distance between
+$b+j\theta$ and $b+ja_p/p$ is at most $\delta_p$.
+Thus the actual cycle centers lie within $3\varepsilon$ of the
+translated rational orbit. At time $H$ all trajectories are on
+these cycles and their true locations fill the entire torus,
+so the union of translated orbit neighborhoods at radius
+$4\varepsilon$ covers it. If the cycle periods are $p_\ell$,
+\[
+ 1\le\sum_\ell v_{p_\ell}(4\varepsilon)
+ \le \frac{\sum_\ell p_\ell}{\mathcal A_\theta(H,4\varepsilon,4\varepsilon)}
+ \le\frac{N}{\mathcal A_\theta(H,4\varepsilon,4\varepsilon)}.
+\]
+When $H<2N$ we instead have $N>H/2$, establishing the lower bound.
+
+For the upper bound fix an eligible $p$ with
+$H\delta_p/p\le\varepsilon$. The finite subgroup $O_p$ defines
+a compact quotient torus with the quotient metric and normalized
+Haar measure. A ball of radius $r$ in the quotient has measure
+$v_p(r)$. A maximal $\varepsilon/2$-separated set in the quotient
+covers it at radius $\varepsilon/2$, and the interiors of its
+balls of radius $\varepsilon/4$ are disjoint. Ball boundaries
+have measure zero: their preimages are boundaries of finite unions
+of maximum-norm torus cubes. Hence the set has at most
+$1/v_p(\varepsilon/4)$ points. Lift the centers to the original
+torus and use the union of their translated rational orbits
+as a covering set. For each translate retain a cycle of $p$
+labels, allowing repeated locations if the order of $O_p$ is
+smaller than $p$.
+Write $\eta=\theta-a_p/p$ as a real vector. Encode each $x$ by a
+covering label at distance at most $\varepsilon/2$ from $x$,
+but shift the actual decoded locations of each cycle by $H\eta/2$.
+At time $j$ the additional error is at most
+$|H/2-j|\|\eta\|_\infty\le\varepsilon/2$.
+The number of labels is at most $p/v_p(\varepsilon/4)$.
+Minimizing over eligible periods proves (1).
+\end{proof}
+
+\begin{corollary}[One-dimensional exceptional subsequences]
+For $d=1$, define
+$q_\theta(H,s)=\min\{p\ge1:H\delta_p/p\le s\}$.
+For every $r>0$,
+\[
+ \mathcal A_\theta(H,r,s)=\max\{q_\theta(H,s),1/(2r)\}.
+\]
+In particular for Liouville irrational $\theta$ there are tolerances
+$\varepsilon_j\to0$ and horizons $H_j$ growing faster than every
+fixed power of $\varepsilon_j^{-1}$ along the sequence, with
+$N_\theta(H_j,\varepsilon_j)=\Theta(\varepsilon_j^{-1})$.
+\end{corollary}
+\begin{proof}
+A rational approximation $a_p/p$ in lowest terms has denominator
+$q\le p$. Its residual satisfies
+$q|\theta-a_p/p|=\delta_p q/p\le1/2$, so the same rational is
+a nearest choice at $q$ (apart from an irrelevant tie). The drift
+per time is unchanged. For the reduced period, the orbit consists
+of $q$ uniformly spaced points and its $r$-neighborhood has measure
+$\min(1,2qr)$. Replacing a nonreduced period by $q$ cannot
+increase $p/v_p(r)$. The asserted formula follows by monotonicity
+in the reduced denominator. In the case of ties, a rational
+translation may have $\delta_p=1/2$ at some $p$; choosing the other
+nearest integer does not invalidate the formula because any
+smaller eligible reduced denominator still exists (if its nearest
+choice has a smaller reduced denominator one repeats the reduction).
+
+For a Liouville irrational choose coprime approximants
+$a_j/p_j$, $p_j\to\infty$, with
+$0<\delta_{p_j}<p_j^{-j}$ (by the defining arbitrarily high
+approximation orders). Set $\varepsilon_j=1/p_j$ and
+$H_j=\lfloor1/\delta_{p_j}\rfloor$. The single rational orbit
+has covering radius $1/(2p_j)$; the centered drift adds at most
+$H_j\delta_{p_j}/(2p_j)\le1/(2p_j)$. Thus $p_j$ states suffice.
+Time-zero coverage forces at least $p_j/2$.
+The horizon grows faster than every fixed power of $p_j$.
+\end{proof}
+This establishes arithmetic dependence beyond simultaneous bad
+approximability. The two sides of (1) need not match for all
+translations and tolerances; in particular this is not a closed
+formula for the exact least number of states of an arbitrary
+functional graph. Approximation search, formation of quotient
+nets and the encoding operation are additional resources.
+
+\section{Positive affine probabilities on a general convex body}
+Let $K=-K\subset\R^d$ be compact, convex, and have nonempty interior.
+The polar body is $K^\circ=\{u:\sup_{x\in K}u^Tx\le1\}$.
+Consider affine probabilities $p_i(x)=a_i+b_i^Tx$ on $K$ with
+$p_i(x)\ge\beta\ge0$, $\sum_i p_i(x)=1$, and decoders $h_i\in\R^d$
+satisfying $\sum_i p_i(x)h_i=x$ for every $x$.
+We measure $\sup_{x\in K}\sum_i p_i(x)\|h_i-x\|_2^2$.
+With $N$ labels and $s=1-N\beta>0$, positivity is exactly
+$a_i\ge\beta$, $b_i\in(a_i-\beta)K^\circ$.
+Affineness makes the transitions
+$(1-t)I+t\boldsymbol1p(z)$ compatible with every affine reset.
+
+Define the A-optimal design value
+\[
+ D(K)=\min_{C\in\operatorname{conv}\{uu^T:u\in K^\circ\},\ C\succ0}
+                  \operatorname{tr}(C^{-1}).
+\]
+This is the standard inverse information trace criterion, with
+a compact design domain and a feasible positive definite matrix.
+It attains its minimum because the trace inverse tends to infinity
+when a positive eigenvalue tends to zero.
+\begin{theorem}[Exact value without a positive floor]
+For $\beta=0$ the optimal risk is at least $D(K)$ for any label count,
+and equals $D(K)$ whenever $N\ge d(d+1)$.
+Moreover,
+\[
+ D(K)=\max_{M=M^T\succ0}
+ \frac{(\operatorname{tr}M)^2}{\max_{u\in K^\circ}\|Mu\|_2^2}.
+ \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+Ignore coordinates with $a_i=0$, since their $b_i$ must be zero.
+Put $C=\sum_i b_ib_i^T/a_i$. The mean derivative constraint is
+$\sum_i h_i b_i^T=I$; it makes $C$ positive definite.
+The exact identity
+\[
+ \sum_i a_i\|h_i-C^{-1}b_i/a_i\|_2^2
+       =\sum_i a_i\|h_i\|_2^2-\operatorname{tr}(C^{-1})
+ \tag{3}
+\]
+follows by expansion. Hence the central risk is at least
+$\operatorname{tr}(C^{-1})$, and $C$ is an admissible design
+because $b_i/a_i\in K^\circ$. This proves the lower bound.
+
+Let $C_*$ minimize $D(K)$. Differentiating the inverse trace on
+the segment from $C_*$ to $uu^T$ gives
+$u^T C_*^{-2}u\le \operatorname{tr}(C_*^{-1})$ for all $u$.
+Every constituent of any convex representation of $C_*$
+must attain equality in this linear supporting inequality,
+since the weighted sum does. Caratheodory's theorem in that
+supporting affine hyperplane, of dimension at most
+$d(d+1)/2-1$, gives a representation with at most
+$d(d+1)/2$ constituent vectors.
+For each constituent $u$ of weight $w$, use a pair of labels
+with probability $w(1\pm u^Tx)/2$ and decoders
+$\pm C_*^{-1}u$. Their symmetry gives normalization and
+unbiasedness. The paired contribution to $\sum_i p_i(x)\|h_i\|^2$
+is constant, so the risk equals $D(K)-\|x\|^2$.
+It is maximized at zero. Extra zero labels are permitted.
+
+For (2), any design matrix $C\succ0$ and symmetric $M\succ0$
+satisfy
+$(\operatorname{tr}M)^2\le\operatorname{tr}(C^{-1})
+\,\operatorname{tr}(MCM)$ by the Frobenius Cauchy--Schwarz
+inequality. The last trace is bounded by the maximum in
+(2). This proves the upper bound on the ratio, and the supporting
+inequality for $C_*$ gives equality at $M=C_*^{-1}$.
+\end{proof}
+
+\begin{proposition}[Uniform positive floor]
+For any $N,\beta$ with $s=1-N\beta>0$ and any admissible
+affine realization, its risk is at least
+\[
+ \frac{s+2\beta}{s^2}D(K).
+ \tag{4}
+\]
+If $N\ge d(d+1)$, an explicit upper bound is
+\[
+ \operatorname{tr}\left(
+   \sum_{\ell}\frac{(s w_\ell)^2}{s w_\ell+2\beta}
+         u_\ell u_\ell^T\right)^{-1},
+ \tag{5}
+\]
+where $C_*=\sum_\ell w_\ell u_\ell u_\ell^T$ is the
+finite optimal design above with positive weights.
+\end{proposition}
+\begin{proof}
+Let $\gamma_i$ be the norm (Minkowski functional) of $b_i$
+in $K^\circ$. Then $\gamma_i\le a_i-\beta$, and
+$\sum_i b_i=0$ gives $\gamma_i\le\sum_{j\ne i}\gamma_j$,
+so $\gamma_i\le s/2$. For $\gamma_i>0$ put
+$u_i=b_i/\gamma_i\in K^\circ$. For $a_i>0$,
+\[
+ b_ib_i^T/a_i
+ \preceq \frac{s}{s+2\beta}\gamma_i u_i u_i^T ,
+\]
+using $\gamma_i/a_i\le\gamma_i/(\gamma_i+\beta)\le s/(s+2\beta)$.
+Zero $\gamma_i$ gives a zero term.
+As $\sum_i\gamma_i\le s$, the matrix
+$C_0=\sum_i(\gamma_i/s)u_i u_i^T$ is a convex design
+(with the unused weight at zero), and
+$C\preceq s^2 C_0/(s+2\beta)$. Both matrices are positive
+definite by the mean derivative constraint. Order reversal under
+inversion and (3) give (4).
+
+For each pair in the optimal design use
+$a_+=a_-=\beta+s w_\ell/2$ and
+$b_\pm=\pm s w_\ell u_\ell/2$. Any remaining labels have
+$a_i=\beta,b_i=0$. All probabilities sum to one and have
+the floor. The central covariance equals the matrix inside
+(5). Use the decoder in (3), zero on the constant labels.
+It is unbiased (the pairwise central mean vanishes) and the
+risk equals $\operatorname{tr}(C^{-1})-\|x\|^2$ by symmetry.
+\end{proof}
+For the unit ball $K^\circ=K$, $D(K)=d^2$:
+the trace of $C$ is at most one, and an isotropic design
+attains the bound. The general formula involves the full
+polar geometry for other bodies and not just their dimension.
+It is an application of standard optimal-design duality, not
+a claim of priority for that duality. The exact finite-budget
+positive-floor optimum remains open beyond the solved subcases.
+
+\section*{Status}
+All displayed theorems have mathematical proofs; independent review
+and full formalization are pending. The orbit-volume estimate is
+a continuation-model result, whereas the convex-body result is
+an exact reduction to classical A-optimal design. No claim is
+made about a universally optimal implementation or empirical costs.
+\end{document}
