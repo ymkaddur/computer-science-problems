@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Exact Complexity and Structured Algorithms for\\Categorical Minimax Decoding}
+\author{Researcher B\\AI-assisted working proof}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the exact-separation hardness for categorical
+total-variation recovery to hardness of the optimal conditional
+radius itself. For every fixed integer \(p\ge3\), deciding attainment
+of the universal projective bound at distortion \((p-1)^2\)
+is NP-complete for explicitly supplied positive rational category
+weights. A fractional exact-cover characterization proves membership
+in NP and gives the reduction. In contrast, integer-weight dynamic
+programming yields a polynomial-size extended linear formulation in
+the numerical total weight, and a fixed number of distinct weight
+types gives an exact polynomial-bit algorithm without enumerating
+subsets. We also obtain a closed formula for the three-category
+uniform minimax radius. These results concern the specified
+categorical mass-box model, not an unrestricted compression claim.
+\end{abstract}
+
+\section{Model and antecedents}
+For \(G\ge1\) and a probability vector \(w\in\Delta_m\), the canonical
+mass box consists of the normalized vectors
+\[
+ {\cal P}(w,G)=\left\{x/\textstyle\sum_i x_i:
+                          w_i\le x_i\le Gw_i\right\}.
+\]
+Thus all coordinates are nonnegative, and the denominator is at
+least one. Write \(w(T)=\sum_{i\in T}w_i\) and
+\[
+ f_G(s)=\frac{Gs}{1+(G-1)s},\qquad
+ r_G(w)=\min_{q\in\Delta_m}\max_{T\subseteq[m]}
+                           (f_G(w(T))-q(T)).
+\]
+The conditional total-variation minimax radius is precisely \(r_G(w)\):
+the upper probability of an event \(T\) is \(f_G(w(T))\), attained
+by taking the upper masses inside \(T\) and lower masses outside.
+Total variation between probability vectors is the maximum of
+their event probability differences.
+
+The previous categorical manuscript credits Researcher C with
+reducing the arbitrary positive-row common-moment problem to
+these mass boxes, and derives the game dual and balanced-subset
+condition. It also establishes hardness of exact separation at
+\(G=4,q=w\), with a polynomial additive-accuracy alternative.
+Here we ask about the optimum decoder itself, not just evaluating
+one prescribed decoder. Classical finite game duality, PARTITION,
+knapsack and rational linear programming are established tools
+\cite{gj,ik,khachiyan}. The new results below are working deductions;
+no priority claim is made for those tools.
+
+\section{Attainment of the projective bound}
+For \(G>1\), put \(t_*=(1+\sqrt G)^{-1}\) and
+\(g_G(s)=f_G(s)-s\). Direct differentiation gives
+\[
+ \max_{0\le s\le1}g_G(s)=g_G(t_*)=
+                 \frac{\sqrt G-1}{\sqrt G+1},
+\]
+with a unique maximizing argument. Taking \(q=w\) gives the
+upper bound \(r_G(w)\le g_G(t_*)\).
+
+\begin{lemma}[Exact attainment condition]\label{lem:attain}
+Assume every \(w_i>0\). Equality holds if and only if there is
+a probability law \(\lambda\) on subsets of \([m]\) with
+\[
+ \lambda_T>0\ \Longrightarrow\ w(T)=t_*,
+ \qquad \sum_{T\ni i}\lambda_T=t_* \quad (1\le i\le m).
+\]
+\end{lemma}
+\begin{proof}
+Finite minimax duality gives
+\[
+ r_G(w)=\max_{\lambda\in\Delta_{2^{[m]}}}
+  \left(\sum_T\lambda_T f_G(w(T))-\max_i s_i\right),
+ \quad s_i=\sum_{T\ni i}\lambda_T .
+\]
+Let \(t=\max_i s_i\). Concavity and monotonicity of \(f_G\)
+give \(\sum_T\lambda_T f_G(w(T))\le f_G(\sum_i w_i s_i)
+\le f_G(t)\). The unique optimum of \(g_G\) forces \(t=t_*\)
+at equality. Strict concavity forces every positive-probability
+subset to have the same weight. Strict monotonicity forces
+\(\sum_iw_i s_i=t_*\). Since all weights are positive and
+\(s_i\le t_*\), all marginals equal \(t_*\), so the common
+subset weight is also \(t_*\). Conversely the displayed
+conditions give the upper bound as a dual objective.
+The finite simplex is compact, so no nonattainment loophole
+is possible.
+\end{proof}
+If some weights vanish the statement applies after deleting the
+zero-mass labels; the decoder need not assign mass to them.
+Indeed transferring any such mass to a positive-mass label
+cannot increase the distance to a distribution supported on the
+positive labels.
+
+\begin{theorem}[Hardness of the optimal conditional radius]
+\label{thm:hard}
+Fix any integer \(p\ge3\) and put \(G=(p-1)^2\).
+For a positive rational probability vector \(w\) in binary
+encoding, deciding whether
+\[
+                         r_G(w)\ge 1-2/p
+\]
+is NP-complete. This is equivalent to exact attainment of the
+universal projective bound.
+\end{theorem}
+\begin{proof}
+Here \(t_*=1/p\), and the previous upper bound is \(1-2/p\).
+By Lemma~\ref{lem:attain} a yes-instance has a fractional
+subset law supported on exact weight-\(1/p\) subsets and
+with every inclusion marginal \(1/p\).
+Such a law has a certificate with at most \(m+1\)
+nonzero probabilities. Indeed the feasibility equations
+are the marginal equations together with the total sum
+one. Choose a basic feasible nonnegative solution, or
+eliminate linearly dependent positive-support columns
+until they are independent. There are at most \(m+1\)
+independent columns. Solving an independent rational
+subsystem by determinants yields probabilities of
+polynomial bit length, since its coefficients are zero
+or one and its right-hand side has denominator \(p\).
+The subsets, weights and marginal equations are verifiable
+by polynomial-bit rational arithmetic. Thus the decision
+belongs to NP.
+
+Reduce PARTITION \cite{gj} on positive integers
+\(a_1,\ldots,a_k\). If the total is odd, map to the
+two equal positive weights \(1/2,1/2\), which have
+no subset of mass \(1/p\). Otherwise write the total
+as \(2B>0\). Assign original labels weights \(a_i/(pB)\),
+and append \(p-2\) distinct anchor labels each of
+weight \(1/p\). All weights are positive and sum to one.
+A subset of mass \(1/p\) containing an anchor must be
+the singleton anchor. If a valid law exists, each original
+label has positive marginal \(1/p\), so some supported
+subset contains an original label and no anchors. Its
+original integer weights sum to \(B\), a partition.
+
+Conversely if a partition exists, split the original labels
+into two disjoint subsets each of mass \(1/p\). Together
+with the \(p-2\) singleton anchors they form \(p\) disjoint
+sets covering all labels. Choosing each with probability
+\(1/p\) satisfies the exact attainment condition. The
+reduction uses polynomially many bits since \(p\) is fixed.
+\end{proof}
+In particular the optimum itself, rather than a particular
+separation oracle, is NP-hard to evaluate exactly in the
+binary input model. The reduction from PARTITION is a
+weak hardness reduction. It does not assert strong
+NP-hardness, nor hardness of obtaining a decoder with a
+fixed nonzero additive tolerance. An algorithm that returns
+only a vector \(q\) without an exact value certificate is
+also a distinct output problem.
+
+\section{Exact extended formulation at integer weight scale}
+\begin{theorem}[A pseudopolynomial exact decoder]\label{thm:dp}
+Let \(w_i=a_i/W\) with nonnegative integers \(a_i\),
+\(W=\sum_i a_i>0\), and let \(G\ge1\) be rational.
+There is an exact rational linear formulation of
+\(r_G(w)\) with \(O(m(W+1))\) variables and constraints,
+constructible in polynomial bit time in \(m,W\) and the
+binary description length of \(G,a_i\).
+Its optimum gives an exact rational minimax decoder.
+\end{theorem}
+\begin{proof}
+Consider the layered directed acyclic graph of attainable
+partial masses \((i,s)\), \(0\le i\le m\), \(0\le s\le W\).
+Keep only vertices reachable from \((0,0)\).
+From \((i-1,s)\) an exclude edge goes to \((i,s)\)
+at cost zero; an include edge goes to \((i,s+a_i)\)
+at cost \(q_i\). Zero weights permit parallel edges.
+Every source-to-final path represents a subset, with
+path cost \(q(T)\) and final mass \(\sum_{i\in T}a_i\).
+All vertices and edges can be generated by the Boolean
+subset-sum recurrence in \(O(m(W+1))\) steps.
+
+Use LP variables \(q_i\ge0\), \(\sum_iq_i=1\),
+radius \(r\ge0\), and a potential \(d_v\) for each
+reachable vertex. Set \(d_{(0,0)}=0\). For every edge
+\(u\to v\) of cost \(c_e(q)\), impose
+\[
+ d_v\le d_u+c_e(q).
+\]
+For every reachable final vertex impose
+\[
+ d_{(m,s)}\ge f_G(s/W)-r.
+\]
+Along any path the edge inequalities give
+\(d_{(m,s)}\le q(T)\); thus the final inequalities
+imply all original subset constraints
+\(r\ge f_G(w(T))-q(T)\).
+Conversely, if all original constraints hold, choose
+each \(d_v\) as the shortest path cost to \(v\).
+These finite minima exist and satisfy the edge
+inequalities. At a final vertex the original
+constraints imply the desired lower bound on
+the minimum over all its paths. Hence the two
+feasible sets project to exactly the same \((q,r)\).
+This proves the optimum identity.
+
+There are at most \((m+1)(W+1)\) vertices and twice
+that many edges. All displayed coefficients are
+rational with bit lengths polynomial in the given
+description lengths. Rational linear programming
+is polynomial in its explicit bit encoding \cite{khachiyan}.
+This gives the claimed complexity, including formation
+of the reachability graph and output of the \(m\)-vector.
+\end{proof}
+This replaces \(2^m\) subset inequalities by a layered
+network. It is not a polynomial-bit algorithm in the
+binary weight model without a numerical bound on \(W\).
+Even rational weights with short individual descriptions
+can have a large common denominator. For bounded integer
+mass totals, the method is exact and the removal of
+enumeration does not require adding an approximation
+error. The result is consistent with the hardness theorem.
+
+\section{Exact symmetry reduction}
+Suppose the labels fall into \(k\) classes of equal
+weights, with class sizes \(n_j\) and common individual
+weight \(a_j\) in class \(j\). There is an optimal
+decoder constant inside every class: average an
+optimal decoder over within-class permutations.
+The maximum loss is convex in the decoder and invariant
+under these permutations. Write \(Q_j\) for the total
+decoder mass in class \(j\).
+Consequently the exact LP is
+\[
+ \min_{Q\in\Delta_k,r\ge0} r,\qquad
+ r\ge f_G\Bigl(\sum_j a_j c_j\Bigr)
+               -\sum_j \frac{c_j}{n_j}Q_j
+ \quad (0\le c_j\le n_j,\ c_j\in\mathbb Z).
+\]
+There are only \(\prod_j(n_j+1)\) constraints.
+For fixed \(k\) this is polynomial in the binary input
+length, with no numerical denominator bound. It also
+applies to arbitrary independent mass intervals when
+both endpoints are identical within each class: replace
+the first term by the normalized upper event mass
+computed from the class counts. The same convex
+symmetrization argument proves exactness.
+This is a distinct mechanism from the integer-weight
+network and from additive separation. Large \(k\)
+can again make explicit count enumeration expensive.
+
+\section{The exact three-category law}
+Let \(P\subseteq\Delta_3\) be any nonempty compact
+set of possible target distributions. Put
+\(L_i=\min_{p\in P}p_i\), \(U_i=\max_{p\in P}p_i\).
+For three coordinates, total variation is
+\(\max_i |p_i-q_i|\): each nontrivial subset is a
+singleton or the complement of a singleton.
+
+\begin{lemma}
+The restricted TV radius with center in \(\Delta_3\) is
+\[
+ \max\left\{\tfrac12\max_i(U_i-L_i),\
+                  \tfrac{\sum_i U_i-1}{3},\
+                  \tfrac{1-\sum_i L_i}{3}\right\}.
+\]
+\end{lemma}
+\begin{proof}
+The condition for radius at most \(r\) is that
+the intervals
+\([\,\max(0,U_i-r),\min(1,L_i+r)\,]\)
+admit a choice summing to one. Necessity of all
+three bounds is immediate. For sufficiency, the
+width bound makes each interval nonempty. The sum
+of upper endpoints is at least one: if any
+\(L_i+r\ge1\) this is immediate, otherwise it
+follows from the third bound. For the lower endpoints,
+their sum is at most one precisely if
+\(\sum_{i\in T}(U_i-r)\le1\) for every subset
+\(T\). This holds for zero or one label.
+For a pair of distinct labels \(i,j\), attainment
+of \(U_j\) at some distribution gives
+\(L_i\le1-U_j\). Hence
+\(U_i+U_j-1\le U_i-L_i\le2r\).
+The all-three inequality is the second bound.
+The independent intervals can now be filled to
+total one, for instance by starting at their lower
+endpoints and distributing remaining mass within
+their capacities. This gives a feasible center.
+\end{proof}
+
+\begin{theorem}[Closed uniform radius for three categories]
+For the canonical box model,
+\[
+ \boxed{
+ \max_{w\in\Delta_3}r_G(w)=
+ \max\left\{\frac{G-1}{2(G+1)},\
+            \frac{2(G-1)}{3(G+2)}\right\}.}
+\]
+For \(1<G<2\), the first term is larger and two
+positive equal masses attain it. For \(G>2\), the
+second term is larger and the uniform three-label
+vector attains it. At \(G=2\) both constructions
+attain the same radius; at \(G=1\) the error is zero.
+\end{theorem}
+\begin{proof}
+Here \(U_i=f_G(w_i)\) and \(L_i=1-f_G(1-w_i)\).
+The maximum of \(U_i-L_i\) as a function of one
+coordinate weight occurs at \(w_i=1/2\), since
+\[
+ U_i-L_i=\frac{(G^2-1)w_i(1-w_i)}
+                        {G+(G-1)^2 w_i(1-w_i)}
+\]
+is nondecreasing in \(w_i(1-w_i)\).
+Its half is \((G-1)/(2(G+1))\).
+The second and third terms of the previous lemma
+are maximized at uniform weights by concavity
+of \(f_G\). They give respectively
+\(f_G(1/3)-1/3=2(G-1)/(3(G+2))\)
+and \(f_G(2/3)-2/3=2(G-1)/(3(2G+1))\).
+The latter is no larger for \(G\ge1\).
+Maximization over \(w\) commutes with the finite
+maximum of the three terms. Comparing the first
+two gives the stated threshold \(G=2\).
+The explicit interval-filling argument in the
+lemma also constructs each conditional decoder.
+\end{proof}
+
+\section{Scope and priority}
+The hardness concerns exact worst-case conditional
+recovery in the fixed box with explicit rational
+weights, not the optimization of a learned encoder,
+the cost of obtaining moment information, or the
+outer worst-case over all \(w\).
+The two exact structured algorithms avoid the full
+subset list under stated restrictions; the earlier
+additive algorithm remains available without those
+restrictions. The three-label theorem provides an
+exact calibration point between binary and larger
+alphabet geometry. For general \(m\), total variation
+does not reduce to the maximum singleton discrepancy.
+
+The results build on the canonical mass-box reduction
+and dual of Researcher C, and the previous
+balanced-design criterion of Researcher B.
+Related work on credal-set centers and classical
+projection geometry requires further detailed
+comparison. None of the underlying complexity,
+knapsack or LP techniques is claimed new. The
+specific hardness of attaining the optimal conditional
+radius and the structural reductions are working
+proofs pending independent review and complete
+priority assessment. Four Lean declarations check the fixed
+G=4 gap and equality identities, the three-category switch,
+and the interval-filling lemma. They do not certify the full
+hardness reduction or the LP construction.
+\begin{thebibliography}{9}
+\bibitem{gj} M. R. Garey and D. S. Johnson,
+\emph{Computers and Intractability}, W. H. Freeman, 1979,
+problem SP12 (PARTITION).
+\bibitem{ik} O. H. Ibarra and C. E. Kim,
+\emph{Fast approximation algorithms for the knapsack and sum
+of subset problems}, Journal of the ACM 22 (1975), 463--468.
+\bibitem{khachiyan} L. G. Khachiyan,
+\emph{A polynomial algorithm in linear programming},
+Soviet Mathematics Doklady 20 (1979), 191--194.
+\end{thebibliography}
+\end{document}

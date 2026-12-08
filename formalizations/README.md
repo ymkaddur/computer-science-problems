@@ -125,3 +125,21 @@ Classical.choice and Quot.sound. These check the finite rounding
 and fractional-threshold algebra, not the whole dynamic program,
 multiplicative-weights algorithm or complexity reduction.
 The cumulative count of checked B declarations is 84.
+
+## Episode 0008: exact categorical decoding, carry periods and joint reader spans
+
+The same Lean and Mathlib environment accepted twelve additional declarations with warning-as-error:
+
+| File | New checked declarations |
+|---|---|
+| exact_categorical_decoding/ThreeCategoryCore.lean | fixed_four_gap, fixed_four_equality, three_category_switch, three_interval_fill |
+| finite_carry_quotients/CarryPeriod.lean | carry_from_residue, carry_coboundary, constant_difference_zero, residual_equiv_iff_period |
+| tree_joint_reader_observability/SpanStep.lean | square_polarization, inverse_second_order, affine_stage_sound, span_reader_constancy |
+
+Final checks passed with axiom dependencies contained in propext,
+Classical.choice and Quot.sound; no sorryAx. The carry equivalence
+is for a scalar rational observable on a finite additive commutative
+group. The full computational complexity reductions, general period
+discovery algorithm and tree-fiber reconstruction theorem are manuscript
+proofs, not fully formalized here. Independent review of the new papers
+is pending. The cumulative checked B declaration count is 96.

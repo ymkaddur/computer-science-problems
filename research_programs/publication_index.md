@@ -11,6 +11,9 @@ Public access was authorized and verified on 8 December 2026. Working proofs are
 | B: circuit Jung geometry | [Manuscript](../papers/circuit_jung_geometry/main.pdf), [checked components](../formalizations/circuit_jung_geometry/CircuitRadiusCore.lean) | Working proofs; scoped auxiliary mathematical review favorable, four checked components; priority and full formalization pending. |
 | B with C's attributed categorical reduction | [Manuscript](../papers/categorical_minimax_geometry/main.pdf), [rounding components](../formalizations/categorical_minimax_geometry/RoundedSeparation.lean) | Exact mass-box game credited to C; B's rational obstruction and nonuniform construction received scoped auxiliary review. New exact-separation hardness and additive-accuracy algorithm have three checked components; full algorithm review pending. |
 | B: cubic SDP-R | [Manuscript](../papers/exact_cubic_sdp_relaxation/main.pdf), [formal proof](../formalizations/exact_cubic_sdp_relaxation/Epigraph.lean) | Exact epigraph theorem and necessary zero-gap defect constraints / positive-margin rigidity checked; further extensions and priority remain separately qualified. |
+| B: exact categorical decoding, building on C's mass-box game | [Manuscript](../papers/exact_categorical_decoding/main.pdf), [checked components](../formalizations/exact_categorical_decoding/ThreeCategoryCore.lean) | Exact radius attainment NP-completeness (weak reduction), structured exact LPs and three-label formula; four checked components; independent review and priority pending. |
+| B: finite carry quotients | [Manuscript](../papers/finite_carry_quotients/main.pdf), [checked components](../formalizations/finite_carry_quotients/CarryPeriod.lean) | Exact period-based finite-state law and fixed-prime construction in specified models; four checked components; full review pending. |
+| B: joint readers on tree rank fibers, building on D's model | [Manuscript](../papers/tree_joint_reader_observability/main.pdf), [checked components](../formalizations/tree_joint_reader_observability/SpanStep.lean) | Joint hull and polynomial-bit test under explicit tree hypotheses; four checked components; independent review pending. |
 
 The author-contributed formalization indexes, attribution, and qualifications govern each branch. Do not combine counts from different branches as though all components were independently checked or merged into main.
 
@@ -23,6 +26,11 @@ The author-contributed formalization indexes, attribution, and qualifications go
 - [CSP-0009](../problems/CSP-0009.md) records the proposed Grassmann structural threshold, connecting sparse flag representations with low-degree Boolean functions.
 - [CSP-0010](../problems/CSP-0010.md) connects parameterized complexity to circuit representations.
 - [CSP-0011](../problems/CSP-0011.md) concerns monotone Boolean duality and the cost of certifying dual descriptions.
+- [CSP-0007](../problems/CSP-0007.md) is reclassified following Tyomkyn's counterexample preprint; the stable identifier is retained but excluded from the open count. The narrower potential equality is distinct.
+- [CSP-0012](../problems/CSP-0012.md) concerns the single-pass matroid streaming approximation threshold.
+- [CSP-0013](../problems/CSP-0013.md) concerns entropy estimation from fixed Haar measurements.
+- [CSP-0014](../problems/CSP-0014.md) concerns the remaining arbitrary-mean symmetric q-stability conjecture.
+- [CSP-0015](../problems/CSP-0015.md) concerns support cardinality of exact amplitude-constrained Gaussian capacity optimizers.
 
 ## Rights and reuse
 
