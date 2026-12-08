@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A Sharp Discrete Deletion--Potential Tradeoff for Reducible Midpoint Blocks}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(G_Q\) be the denominator-\(Q\) grid in the unthinned
+two-dimensional reducible block \(E(\gamma)\) of Elsholtz--Roth.
+We determine, up to absolute constants, the least oscillation of
+a quadratic midpoint potential after removing at most \(D\) arbitrary
+grid points. In normalized coordinates the optimum is
+\(\Theta(Q^2/(Q+D))\), uniformly in \(1/4\le\gamma\le1/2\) and
+\(0\le D\le c Q^2\) for an explicit absolute \(c>0\).
+The integer-coordinate optimum is \(\Theta(Q^4/(Q+D))\)
+even with unit slack. A packing of disjoint resetting-chain
+certificates proves the lower bound against arbitrary deletions;
+an explicit gapped potential gives the upper bound. This interpolates
+between the unthinned discrete obstruction and the continuous
+area-deletion law. We do not infer an extremal asymptotic for
+progression-free subsets of intervals.
+\end{abstract}
+
+\section{Definitions and scope}
+
+For \(u\in[0,1)\), put \(\bar u=u\) for \(u<1/2\) and
+\(\bar u=u-1/2\) otherwise. With \(1/4\le\gamma\le1/2\), define
+\(E(\gamma)\) by the conditions
+\[
+ (u,s)\in[0,1)^2,\quad s<3/4,\quad
+ \begin{cases}
+ \bar u<\min(1/4,s+1/2-\gamma),&s<1/4,\\
+ \max(0,s-\gamma)\le u<1/2,&s\ge1/4.
+ \end{cases}
+\]
+The lower and upper zones mean \(s<1/4\) and \(s\ge1/4\),
+respectively. This is the original block and the representative
+coordinate convention of \cite{ER,Atlas}. Write
+\(G_Q=E(\gamma)\cap Q^{-1}\mathbb Z^2\) for a positive integer \(Q\).
+A midpoint triple \(x,y,z\) satisfies \(x+z\equiv2y\pmod{\mathbb Z^2}\).
+A real function \(f\) on a subset \(S\) of the grid is admissible
+with slack \(\eta\ge0\) if
+\[
+ f(x)+f(z)-2f(y)\ge\|x-z\|^2-\eta
+ \tag{1}\label{ineq}
+\]
+for every such triple in \(S\); the norm is the ordinary
+Euclidean norm of the representatives, not the torus metric.
+For \(D\ge0\) integer, let \(M_\eta(Q,D,\gamma)\) be the infimum of
+\(\operatorname{osc}_S f=\max_S f-\min_S f\) over
+\(S\subseteq G_Q\), \(|G_Q\setminus S|\le D\), and all admissible \(f\).
+The empty-set oscillation is zero, and an infeasible infimum is infinite.
+
+The earlier working note \cite{Dgrid} proves the unthinned
+\(\Theta(Q)\) law and its continuous analogue under measurable
+area deletions. The continuous measure argument does not automatically
+apply to a fixed finite grid. A set of deleted points can be
+arithmetically concentrated, and a union bound over the depths of
+one family of chains would introduce an avoidable logarithmic loss.
+We remove that loss by packing disjoint witnesses.
+
+\section{Disjoint midpoint certificates}
+
+For integers \(Q\ge120\), \(W\ge1\) and \(h\ge1\) with
+\(R=2^h\le Q/(480W)\), define the horizontal parameters
+\[
+ {\cal A}_Q=\{A\in\mathbb Z:\lceil Q/60\rceil\le A
+                    \le\lfloor Q/30\rfloor\}.
+\]
+Thus \(|{\cal A}_Q|\ge Q/120\). For each \(A\in{\cal A}_Q\) and
+each \(e\in\{W,\ldots,2W-1\}\), put
+\[
+ a=A/Q,\quad b=a+1/3,\quad c=a+2/3,\quad r=\lceil Q/4\rceil.
+\]
+Write \(B=a+\lfloor Q/3\rfloor/Q=b+\epsilon_b\) and
+\(C=a+\lfloor2Q/3\rfloor/Q=c+\epsilon_c\), where both errors
+belong to \((-1/Q,0]\).
+Let \(U_i=b\) for even \(i\) and \(a\) otherwise, and
+\(V_i=c\) for even \(i\) and \(a\) otherwise. Set
+\[
+\begin{aligned}
+ u_i&=U_i+2^i\epsilon_b-(2^i-1)\epsilon_c,\\
+ v_i&=V_i+2^i\epsilon_c-(2^i-1)\epsilon_b,\\
+ d_i(e)&=(2^{i+1}-1)e+2^i-1,\\
+ p_i&=(u_i,(r+d_i(e))/Q),\\
+ q_i&=(v_i,(r-d_i(e)-1)/Q),\qquad 0\le i\le h .
+\end{aligned}
+\]
+The \(p_i,q_i\) depend on \((A,e)\). Their union is called a
+certificate.
+
+\begin{lemma}[Uniform membership and congruence]\label{membership}
+For every parameter pair all the certificate points belong
+to \(G_Q\), and for \(0\le i<h\),
+\[
+ p_{i+1}+q_0\equiv2p_i,\qquad
+ q_{i+1}+p_0\equiv2q_i\pmod{\mathbb Z^2}.
+\]
+Both endpoint pairs have squared distance at least \(1/16\).
+\end{lemma}
+\begin{proof}
+The ideal horizontal coordinates satisfy
+\(U_{i+1}+c\equiv2U_i\) and \(V_{i+1}+b\equiv2V_i\) modulo one.
+The errors obey the same affine recursion exactly.
+The vertical equalities follow from
+\(d_{i+1}=2d_i+e+1\) and \(d_0=e\).
+The initial coordinates are grid points, so the congruences imply
+by induction that all subsequent coordinates are grid points.
+
+Because both errors have the same nonpositive sign and magnitude
+at most \(1/Q\), \(|u_i-U_i|,|v_i-V_i|\le2^i/Q\le1/480\).
+Also \(0\le d_i\) and
+\(d_i+1\le 4RW-2W-R+1<4RW\). With
+\(0\le r-Q/4<1\), every vertical coordinate is within \(1/120\)
+of \(1/4\); for \(p_i\) it is at least \(1/4\), and for \(q_i\)
+strictly below \(1/4\). The high-zone horizontal coordinates
+lie in \([1/60-1/480,\ 1/30+1/3+1/480]\),
+hence are above \(s-\gamma\le1/120\) and below \(1/2\).
+The reduced low-zone coordinates are between \(0\) and
+\(1/30+1/6+1/480<29/120\). They are therefore below
+both \(1/4\) and \(s+1/2-\gamma\ge29/120\).
+This gives membership, including the extreme values of \(\gamma\).
+The ideal horizontal endpoint separations are \(1/3\) or \(2/3\);
+the total perturbation is at most \(2/480\). Thus every actual
+separation exceeds \(1/4\).
+\end{proof}
+
+\begin{lemma}[Packing]\label{packing}
+The \(|{\cal A}_Q|W\) certificates, indexed by distinct
+\((A,e)\), are pairwise disjoint as subsets of \(G_Q\).
+\end{lemma}
+\begin{proof}
+The upper and lower vertical zones are disjoint.
+For \(e\in[W,2W-1]\) the integer \(d_i(e)\) belongs to a band whose
+largest value is
+\((2^{i+2}-2)W-2^i\).
+The smallest value at depth \(i+1\) is
+\((2^{i+2}-1)W+2^{i+1}-1\), strictly larger.
+Consequently the vertical coordinate determines the zone
+and the depth uniquely. Since \(2^{i+1}-1>0\), it also determines
+\(e\). At fixed depth the horizontal coordinate is \(A/Q\)
+plus a constant independent of \(A\), so it determines \(A\).
+No two distinct certificates can share a point.
+\end{proof}
+
+\begin{theorem}[Uniform deletion obstruction]\label{lower}
+Suppose \(Q\ge1920\), \(0\le D\le Q^2/230400\),
+\(1/4\le\gamma\le1/2\), and \(0\le\eta<1/16\). Then
+\[
+ M_\eta(Q,D,\gamma)\ge
+ \frac{(1/16-\eta)Q^2}{230400(D+Q)}.
+\]
+\end{theorem}
+\begin{proof}
+Choose \(W=\lfloor120D/Q\rfloor+1\). Then
+\(|{\cal A}_Q|W\ge QW/120>D\) and
+\(W\le Q/1920+1\le Q/960\). Let \(R=2^h\) be the
+greatest power of two at most \(Q/(480W)\), so \(h\ge1\).
+By Lemma~\ref{packing}, deleting at most \(D\) points leaves
+one whole certificate intact, regardless of the deletion pattern.
+Writing \(g_i=f(p_i)+f(q_i)\) and \(d=1/16-\eta>0\),
+Lemma~\ref{membership} and (1) imply
+\[
+ g_{i+1}-g_0\ge2(g_i-g_0)+2d.
+\]
+Thus \(g_h-g_0\ge2d(R-1)\), while the left side is at most
+twice the oscillation of \(f\).
+Since \(R>Q/(960W)\) and \(R-1\ge R/2\),
+\[
+ R-1>Q/(1920W)\ge
+ Q^2/(230400D+1920Q).
+\]
+The claimed (weaker) constant follows. This argument is purely
+deterministic and does not assume random deletions.
+\end{proof}
+
+\section{Constructive upper bound}
+
+\begin{theorem}\label{upper}
+Under the same \(Q,D,\gamma\) conditions as Theorem~\ref{lower},
+\[
+ M_0(Q,D,\gamma)\le29\,\frac{Q^2}{D+Q}.
+\]
+\end{theorem}
+\begin{proof}
+Set \(t=\lfloor D/(2Q)\rfloor\), \(r=\lceil Q/4\rceil\).
+Delete grid points whose vertical row numerator lies in
+\(\{r-t,\ldots,r+t-1\}\). There are at most \(2tQ\le D\)
+such points. With \(\sigma=(r-1/2)/Q\) and
+\(d=(t+1/2)/Q>0\), all surviving low levels satisfy
+\(s\le\sigma-d\) and high levels \(s\ge\sigma+d\).
+Define
+\[
+\begin{gathered}
+ v(u,s)=\begin{cases}\bar u,&s<1/4,\\u,&s\ge1/4,\end{cases}\\
+ A(u,s)=2(v(u,s)^2+s^2),\quad L(s)=2\max(0,\sigma-s),\\
+ f(u,s)=(3/d)L(s)+A(u,s).
+\end{gathered}
+\]
+The gap-potential inequality from \cite{Dgrid} is recalled here
+for completeness. A vertical positive wrap \(s_x+s_z=2s_y+1\)
+is impossible: the endpoints are high and the midpoint low,
+so their unreduced horizontal sum is at least
+\(s_x+s_z-2\gamma=2s_y+1-2\gamma>2\bar u_y\),
+contradicting congruence of two numbers in \([0,1)\).
+Without a vertical wrap, a same-zone triple has an ordinary
+midpoint in the folded coordinates; in the low zone the endpoints
+must belong to the same horizontal half because the reduced
+second difference is a half-integer strictly between
+\(-1/2\) and \(1/2\).
+Therefore the quadratic \(A\) supplies exactly the squared
+endpoint distance and \(L\) is affine on the triple.
+For a mixed-zone ordinary triple the ramp gap is
+\(2\min(\sigma-s_{\rm low},s_{\rm high}-\sigma)\ge2d\).
+For a negative wrap the midpoint is high and at least one endpoint
+low, giving the same lower bound. In either case the ramp
+contributes at least \(6\), while \(A(x)+A(z)-2A(y)\ge-4\)
+and the squared distance is at most \(2\). This verifies (1)
+with no slack, also for degenerate endpoints.
+
+We have \(0\le A<2\), \(0\le L\le2\sigma\),
+so the range is at most \(6Q\sigma/(t+1/2)+2\).
+For \(x=D/(2Q)\ge0\), the elementary bound
+\(\lfloor x\rfloor+1/2\ge(x+1/2)/3\) gives
+\(t+1/2\ge(D/Q+1)/6\). Also \(0<\sigma\le3/4\).
+Hence the range is at most \(27Q^2/(D+Q)+2\).
+Here \(D+Q\le Q^2\), so the claimed bound follows.
+\end{proof}
+
+\begin{corollary}[Integer-coordinate law]\label{integer}
+For the stated parameter range, uniformly in \(\gamma\), the
+minimum oscillation of an integer-valued potential after at most
+\(D\) deletions in the integer-coordinate version of \(G_Q\)
+is \(\Theta(Q^4/(D+Q))\), both with zero slack and with unit slack.
+\end{corollary}
+\begin{proof}
+Divide an integer potential by \(Q^2\); a unit-slack inequality
+becomes (1) with \(\eta=1/Q^2\). Theorem~\ref{lower} bounds
+its normalized oscillation below. For an integer upper bound,
+use the constructed \(f\) of Theorem~\ref{upper} and set
+\(H(x)=\lfloor 2Q^2 f(x)\rfloor\).
+The exact real inequality before rounding supplies a gap at least
+twice the integer squared distance. Rounding each endpoint down
+and the midpoint down loses strictly less than two units in the
+gap, so the integer gap is at least twice the squared distance
+minus one. When endpoints differ, that squared distance is a
+positive integer, giving the desired zero-slack inequality.
+For equal endpoints \(x=z\), the exact real inequality implies
+\(f(x)\ge f(y)\); rounding preserves this relation. Thus no
+zero-distance exception is lost. The integer range is at most
+\(2Q^2\operatorname{osc}f+1\), proving the upper bound.
+\end{proof}
+
+\section{Interpretation and verification scope}
+For \(D=0\), the theorem recovers the known-in-this-programme
+unthinned order \(Q\) in normalized coordinates. For
+\(D=\lfloor\delta Q^2\rfloor\), \(Q^{-1}\ll\delta\le1/230400\),
+it gives order \(\delta^{-1}\); the transition is controlled
+by \(D\) of order \(Q\). Unlike a continuous-to-discrete
+limit argument, it applies to arbitrary arithmetic configurations
+of the deleted grid points and to all denominators, in particular primes.
+
+The packing method is a combinatorial analogue of the preceding
+measure argument: the witness family is disjoint, so arbitrary
+point deletion has an exact covering cost. The bounded checker
+and Lean declarations in the companion files test the integer
+band separation and finite covering obstruction. The asymptotic
+statement and all membership and constant calculations above
+remain written proofs pending independent review. Global priority
+of this quantitative tradeoff is unresolved. The result concerns
+quadratic midpoint potentials, not general reducibility or
+the unrestricted extremal function of Erd\H{o}s Problem 142.
+
+\begin{thebibliography}{9}
+\bibitem{ER} C. Elsholtz and A. Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term
+progression-free sets in finite vector spaces and in the integers},
+arXiv:2611.40206v1, 2026; Definition 6.1 and Lemma 6.3.
+\bibitem{Atlas} A. S. Donahue (research director),
+\emph{Erd\H{o}s 142 Atlas}, pinned revision 9cb3ee91a9c1da3fe4e3defa05c9cd80ec6c29b8,
+8 December 2026; definitions in the Lean tower modules.
+\bibitem{Dgrid} Researcher D,
+\emph{Sharp Growth of Discrete Midpoint Potentials on Unthinned Reducible Blocks},
+Earlier working note in this collection, 8 December 2026.
+\end{thebibliography}
+\end{document}

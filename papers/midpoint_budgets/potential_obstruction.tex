@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{An Obstruction to Bounded Quadratic Midpoint Potentials on Unthinned Reducible Blocks}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that the unthinned reducible blocks \(E(\gamma)\) in two dimensions,
+\(1/4\le\gamma\le1/2\), cannot admit bounded potentials satisfying a
+quadratic midpoint inequality. Two alternating modular midpoint chains
+with common reset points force a potential oscillation exponential in
+their depth. The same argument gives a linear-in-grid-denominator
+obstruction on suitable rational grids. The result addresses a
+specific open premise of a proposed Behrend-type transfer, not the
+asymptotic extremal problem itself. We also give the sharp leading
+lattice count for the fixed thinned block used in the atlas and a
+conditional finite-to-asymptotic transfer calculation.
+\end{abstract}
+\section{Definitions and provenance}
+Following the definitions in Elsholtz--Roth \cite{ER} and the exact
+atlas source \cite{Atlas}, put \(\langle u\rangle=u\) for \(0\le u<1/2\)
+and \(u-1/2\) otherwise, for \(u\in[0,1)\).
+For \(\gamma\in[1/4,1/2]\), set
+\[
+\begin{gathered}
+E(\gamma)=\{(u,s)\in[0,1)^2:s<3/4,\ \mathcal C_\gamma(u,s)\},\\
+\mathcal C_\gamma(u,s):\quad
+\begin{cases}
+\langle u\rangle<\min(1/4,s+1/2-\gamma),&s<1/4,\\
+\max(0,s-\gamma)\le u<1/2,&s\ge1/4.
+\end{cases}
+\end{gathered}
+\]
+A modular midpoint is a triple satisfying \(x+z\equiv 2y\pmod1\)
+coordinatewise. Distances below are ordinary Euclidean distances
+between representatives in the displayed unit square, not torus
+geodesic distances. In particular we match the atlas definitions
+\texttt{EBlock}, \texttt{Cong3AP}, \texttt{normSq}, and
+\texttt{HasPotential}. The atlas fidelity note at the pinned revision
+describes numerical evidence against a bounded potential on
+\(E(2/5)\), without a proof of impossibility. We establish the exact
+obstruction for the entire parameter interval. Priority outside the
+inspected sources remains to be determined.
+
+\section{Two resetting midpoint chains}
+\begin{theorem}\label{obstruction}
+Let \(1/4\le\gamma\le1/2\). There is no bounded real-valued function
+\(f\) on \(E(\gamma)\cap\mathbb Q^2\) such that
+\[
+2 f(y)+\|x-z\|^2\le f(x)+f(z)
+\]
+for every modular midpoint triple therein. The same holds for any
+uniform additive slack \(\eta<1/9\) on the right-hand side.
+\end{theorem}
+\begin{proof}
+Write \(a=1/60\), \(b=21/60\), \(c=41/60\).
+For an arbitrary integer \(h\ge1\), put \(R=2^h\) and
+\(\delta=1/(60R)\). For \(0\le i\le h\), define
+\[
+ p_i=\left(\begin{cases}b&i\ \mathrm{even}\\a&i\ \mathrm{odd}\end{cases},
+       \frac14+(2^i-1)\delta\right),\qquad
+ q_i=\left(\begin{cases}c&i\ \mathrm{even}\\a&i\ \mathrm{odd}\end{cases},
+       \frac14-2^i\delta\right).
+\]
+The \(p_i\) lie in the high zone with levels in
+\([1/4,1/4+1/60]\). Their first coordinates are at least \(1/60\),
+at most \(21/60<1/2\), and their levels minus \(\gamma\) are
+at most \(1/60\). Thus they satisfy the high-zone inequalities.
+The \(q_i\) lie in the low zone with levels in
+\([1/4-1/60,1/4)\). Their reduced first coordinates are either
+\(1/60\) or \(11/60\), strictly below \(1/4\) and below
+\(s+1/2-\gamma\ge14/60\). All points are rational and in the block.
+
+For \(0\le i<h\), direct substitution gives
+\[
+ p_{i+1}+q_0\equiv2p_i,\qquad
+ q_{i+1}+p_0\equiv2q_i\pmod1.
+\]
+Indeed the level equalities are exact, and the horizontal coordinates
+cycle through the three equally spaced residues. Their endpoint
+horizontal separations are respectively \(1/3\) or \(2/3\).
+Hence both squared endpoint distances are at least \(1/9\).
+If \(d=1/9-\eta>0\), the potential inequality with slack implies
+\[
+\begin{split}
+ f(p_{i+1})&\ge 2f(p_i)-f(q_0)+d,\\
+ f(q_{i+1})&\ge 2f(q_i)-f(p_0)+d.
+\end{split}
+\]
+Writing \(s_i=f(p_i)+f(q_i)\) and adding gives
+\(s_{i+1}-s_0\ge2(s_i-s_0)+2d\).
+Induction yields \(s_h-s_0\ge2d(2^h-1)\).
+If \(f\) has finite oscillation \(M=\sup f-\inf f\), then
+\(s_h-s_0\le2M\), so \(M\ge d(2^h-1)\).
+As \(h\) is arbitrary this is impossible.
+\end{proof}
+The argument does not assert a finite midpoint cycle contained in
+the block. It uses increasingly fine levels near the interface,
+with distinct terminal points. Consequently it is consistent with
+non-midpoint reducibility, a property of all finite subsets.
+\begin{proposition}[Discrete obstruction]\label{grid}
+Suppose \(Q\ge120\) is divisible by \(60\), and let
+\(G_Q=E(\gamma)\cap(Q^{-1}\mathbb Z)^2\).
+Every function on \(G_Q\) satisfying the midpoint inequality
+with slack \(\eta<1/9\) has oscillation at least
+\[
+ (1/9-\eta)(Q/120-1).
+\]
+\end{proposition}
+\begin{proof}
+Use the same construction with \(\delta=1/Q\) and
+\(R=2^h\) the largest power of two at most \(Q/60\).
+Then \(R\delta\le1/60\), all points are grid points, and
+\(R>Q/120\). The finite-chain inequality gives the result.
+\end{proof}
+This proves unbounded normalized potential range on an explicit
+subsequence of grids. It is not a statement about every prime grid,
+and does not rely on the numerical linear programs described in
+the atlas. The independent Lean file \texttt{ObstructionCore.lean}
+uses the rational definitions and proves the finite no-slack bound
+and nonexistence of a rational bounded potential. The real-valued
+and uniform-slack extensions follow from the same elementary
+inequalities; they are not separately machine-checked here.
+
+\section{A complementary lattice-count calculation}
+The thinned block from the atlas \cite{Atlas} is
+\[
+E_{\rm th}=\{(u,s)\in E(2/5):
+ (s<1/4\Rightarrow\langle u\rangle\le1/5),\
+ (s\ge1/4\Rightarrow s\ge3/10)\}.
+\]
+Let \(L(Q)=|E_{\rm th}\cap(Q^{-1}\mathbb Z)^2|\).
+\begin{proposition}\label{count}
+For every positive integer \(Q\),
+\[
+ \left|L(Q)-\frac{203}{800}Q^2\right|\le 6Q .
+\]
+\end{proposition}
+\begin{proof}
+The horizontal section length \(w(s)\), for \(0\le s<1\), is
+\[
+w(s)=\begin{cases}
+2(s+1/10)&0\le s<1/10,\\
+2/5&1/10\le s<1/4,\\
+0&1/4\le s<3/10,\\
+1/2&3/10\le s\le2/5,\\
+9/10-s&2/5<s<3/4,\\
+0&3/4\le s<1 .
+\end{cases}
+\]
+Boundary inclusion does not change length. Integrating gives
+\(9/100+1/20+91/800=203/800\).
+The total variation of \(w\) on \([0,1]\), setting \(w(1)=0\), is
+\(1/5+2/5+1/2+7/20+3/20=8/5\).
+For each grid level \(j/Q\), its section has at most two intervals.
+The number of horizontal grid points differs from \(Qw(j/Q)\)
+by at most four, since the error for each interval, even with
+arbitrary endpoint inclusion, is at most two.
+The Riemann sum error is bounded by the total variation divided by
+\(Q\): on each grid cell the error of using its left endpoint
+is at most the cell variation times its length, and the cell
+variations sum to at most the full variation.
+Summing gives an error at most \(4Q+(8/5)Q<6Q\).
+\end{proof}
+
+\section{A finite-to-asymptotic bridge, with explicit dependence}
+The following consequence is conditional on the atlas's external
+declarations for the thinned block, which we inspected but have not
+independently rebuilt with its Lean version. The atlas reports a
+potential bound \(5\) for \(E_{\rm th}\) and the finite
+rational-potential transfer inequality, in the declaration
+\begin{quote}
+\small\texttt{RationalPotentialDiscretization.}\\
+\texttt{rational\_potential\_transfer}.
+\end{quote}
+For fixed \(N,k\ge1\), it has the form
+\[
+ N L(Q)^k\le
+ \bigl(k\lfloor 5Q^2\rfloor/W+1\bigr)Q^{2k}r_3(N)
+\]
+with positive integers \(D,W\), prime \(Q>N\),
+\(2W+k\le D^2\) and \(N(2D-1)^{2k}<Q^{2k}\).
+Division here can be relaxed upward from integer division to
+real division.
+\begin{proposition}
+Assuming that finite inequality with \(L(Q)\) as in
+Proposition~\ref{count}, for every \(N,k\ge1\),
+\[
+ r_3(N)\ge\frac{N(203/800)^k}{1+180k N^{1/k}}.
+\]
+Consequently \(r_3(N)\ge N\exp(-(2\sqrt{\log(800/203)}+o(1))
+\sqrt{\log N})\) as \(N\to\infty\).
+\end{proposition}
+\begin{proof}
+For fixed \(N,k\), let \(Q\) tend to infinity through primes and
+choose \(D=\lfloor Q/(3N^{1/(2k)})\rfloor\) and
+\(W=\lfloor D^2/4\rfloor\). For all sufficiently large \(Q\),
+the two constraints hold. Divide by \(Q^{2k}\) and use
+\(L(Q)/Q^2\to203/800\) and \(5kQ^2/W\to180kN^{1/k}\).
+For the asymptotic bound, take \(k\) to be the nearest positive
+integer to \(\sqrt{\log N/\log(800/203)}\).
+The logarithmic cost is
+\(k\log(800/203)+(\log N)/k+O(\log k)\); substituting the
+rounded optimum gives the stated leading constant.
+\end{proof}
+This closes the lattice leading-term calculation and the limiting
+optimization for this fixed block, not for the proposed higher
+floors. It is weaker than Elsholtz--Roth's reported best construction.
+The transfer's validity is distinct from the unconditional
+obstruction. In particular, spectral certificates of an unthinned
+tower cannot simply be combined with a nonexistent potential on its
+unthinned base. Neither this obstruction nor the conditional fixed
+block bound determines \(r_3(N)\) up to relative error \(o(1)\).
+
+\begin{thebibliography}{9}
+\bibitem{ER} C. Elsholtz and A. Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term
+progression-free sets in \(\mathbb F_p^n\) and in the integers},
+arXiv:2611.40206 (2026), Definition 4.1 and Section 6.
+\bibitem{Atlas} A. S. Donahue (research director),
+\emph{Erd\H{o}s 142 Atlas}, revision
+\texttt{9cb3ee91a9c1da3fe4e3defa05c9cd80ec6c29b8}, 8 December 2026,
+\texttt{lean/TiltedTowerTheory.lean}, \texttt{lean/ThinnedTowerPotential.lean},
+\texttt{lean/RationalPotentialDiscretization.lean}, and
+\texttt{lean/BEHREND\_TRANSFER\_STATEMENT\_FIDELITY.md}.
+Repository: \texttt{github.com/0thernes/erdos-142-atlas}.
+\end{thebibliography}
+\end{document}

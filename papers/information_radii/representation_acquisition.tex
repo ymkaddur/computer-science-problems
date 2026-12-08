@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Constant-Risk One-Dimensional Families with Large Acquisition and Affine Representation Costs}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A one-dimensional, analytically parametrized family of probability
+vectors can have identical population log loss, while containing an
+arbitrarily large collection of coordinate-separated hypotheses.
+We derive a sharp trade-off between target-dependent side information
+and coordinate-query acquisition cost. We also establish a lower bound
+on affine approximation dimension within the very same family.
+The construction separates functional dimension, finite information,
+linear realization, and acquisition, in a fully specified oracle
+model. It neither models a particular neural architecture nor
+establishes a training-time lower bound for general algorithms.
+\end{abstract}
+
+\section{Model and theorem}
+Let \(n\ge2\) be an integer. A predictor is a vector
+\(p\in(0,1)^n\), whose \(j\)-th coordinate is the probability of label
+one at context \(j\). The evaluation distribution chooses a context
+uniformly and independently chooses a fair binary label. Its
+population negative log likelihood (natural logarithms) is
+\[
+ {\cal L}(p)=-\frac1{2n}\sum_{j=1}^n\log(p_j(1-p_j)).
+\]
+An acquisition algorithm is given the complete description of the
+class and its decoder, but not the target parameter. A query reveals
+one chosen coordinate of the target probability vector exactly.
+We measure query count only, granting unrestricted computation
+between queries. In addition the algorithm may receive one of \(M\)
+possible target-dependent advice messages. Fixed shared information
+independent of the target is already free in this model.
+
+\begin{theorem}\label{main}
+For every \(n\ge2\) and every \(\lambda>0\), there exists a real-analytic
+embedded curve \(p:[1,n]\to(0,1)^n\) satisfying
+\({\cal L}(p(t))=\log2+\lambda\) identically.
+Let \(\delta=\frac12\sqrt{1-\exp(-2n\lambda)}>0\).
+At integer parameters \(i\in[n]\),
+\[
+ p(i)=\tfrac12{\bf1}+\delta e_i .
+\]
+In particular:
+\begin{enumerate}
+\item For target promised to be one of the \(n\) integer-parameter
+points, an exact acquisition procedure with at most \(M\) advice
+messages and \(q\) coordinate queries can succeed on at most
+\(\min(n,M(q+1))\) targets. The worst-case exact deterministic query
+complexity optimized over such advice is
+\(\max(0,\lceil n/M\rceil-1)\). The same counting bound applies to
+success probability under a uniformly random target and randomized
+queries/advice with a worst-case cap \(q\).
+\item A uniform coordinate error strictly less than \(\delta/2\)
+implies unique identification among the \(n\) distinguished targets.
+\item If an affine subspace \(V\subset\mathbb R^n\) of dimension \(r\)
+approximates every distinguished target in Euclidean distance
+by at most \(\varepsilon\), then
+\[
+ r\ge n-1-\frac{n\varepsilon^2}{\delta^2}.
+\]
+\item The image of the whole curve has an exact one-dimensional
+continuous inverse code. Any Lipschitz decoder from a unit interval
+whose image contains these \(n\) points must have Lipschitz constant
+at least \(\sqrt2\delta(n-1)\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For \(1\le i\le n\), let
+\(\ell_i(t)=\prod_{j\ne i}(t-j)/(i-j)\) be the Lagrange basis.
+The polynomial vector \(\ell(t)\) obeys
+\(\sum_i\ell_i(t)=1\) and \(\sum_i i\ell_i(t)=t\),
+by polynomial interpolation. In particular it never vanishes.
+Define \(u(t)=\ell(t)/\|\ell(t)\|_2\). Then
+\(\sum_i u_i(t)^2=1\), \(u(i)=e_i\), and
+\[
+ t=\frac{\sum_i i u_i(t)}{\sum_i u_i(t)}.
+\]
+The denominator is positive. This gives a real-analytic
+embedding with smooth inverse on its image.
+Let \(c=n\lambda\) and define
+\[
+ \phi(s)=\frac12+
+ \frac{s}{2}\sqrt{\frac{1-\exp(-2cs^2)}{s^2}}\quad(s\ne0),
+ \qquad \phi(0)=\frac12 .
+\]
+The ratio under the root extends at zero with value \(2c>0\).
+It is positive and real-analytic, so \(\phi\) is real-analytic,
+strictly increasing with positive derivative on \([-1,1]\),
+and has a real-analytic local inverse there.
+Set \(p_j(t)=\phi(u_j(t))\).
+Since \(p_j(t)(1-p_j(t))=\exp(-2c u_j(t)^2)/4\),
+we obtain the stated constant loss, the distinguished points,
+and the exact inverse code by applying \(\phi^{-1}\) and the
+displayed formula for \(t\).
+
+For each fixed advice message consider the algorithm's transcript
+on which every answer is \(1/2\). At most \(q\) distinct indices
+are queried on this transcript. Any target of that advice class
+outside those queried indices follows precisely this transcript,
+by induction on the queries. The single terminal output can
+identify at most one such target. At most \(q+1\) targets of
+each advice class can therefore be identified. Union over the
+\(M\) messages gives the counting bound. For the upper bound,
+partition the indices into at most \(M\) groups of size at most
+\(\lceil n/M\rceil\) when \(M\le n\) (use singleton groups
+otherwise). Advice supplies the group, and a sequential scan
+omits its last index, which can be inferred if all answers are
+\(1/2\). Conditioning on all random coins yields the same bound
+on uniform-target success. For approximation, distinct integer
+targets have sup-norm distance \(\delta\), so two open
+balls of radius \(\delta/2\) cannot overlap.
+
+For the affine bound, write \(P\) for orthogonal projection onto
+the direction space of \(V\). The centroid of the \(n\) points
+is \(\mu=(1/2+\delta/n){\bf1}\) and their covariance matrix is
+\(\delta^2(I-{\bf1}{\bf1}^{\mathsf T}/n)/n\).
+The average squared distance to \(V\) equals the trace of the
+covariance after projecting to the orthogonal complement,
+plus the nonnegative squared distance of \(\mu\) to \(V\).
+The trace is at least \(\delta^2(n-1-r)/n\), because the
+covariance has \(n-1\) nonzero eigenvalues all equal to
+\(\delta^2/n\). The hypothesis bounds this average by
+\(\varepsilon^2\).
+Finally, choose one preimage in the unit interval for each of the
+\(n\) distinguished points, and order these preimages.
+Adjacent image points are \(\sqrt2\delta\) apart. Summing
+the Lipschitz inequalities over the disjoint intervening
+subintervals proves the last assertion.
+\end{proof}
+
+\section{What the separation does and does not imply}
+When advice contains at most \(b\) bits, \(M\le2^b\); the acquisition
+trade-off is \(2^b(q+1)\ge n\) for exact success on every
+distinguished target. With no target-dependent advice the
+query count is \(n-1\), although a scalar code suffices for
+exact representation and the distinguished codes need only
+\(\lceil\log_2 n\rceil\) bits. A perfect but target-independent
+decoder does not reveal the correct code. Conversely if the
+entire code has already been acquired, coordinate-query
+acquisition is unnecessary. A query that returns an arbitrary
+real linear functional of the predictor could identify the
+distinguished targets in one evaluation (choose distinct weights),
+so the oracle restriction is essential. The theorem does not
+lower-bound the cost of supervised gradient training, arbitrary
+measurements, weight-space search, or inference.
+
+The affine approximation result uses ordinary, unnormalized
+Euclidean distance. Its conclusion changes with the metric.
+A nonlinear representation can exploit the known curve,
+but its normalized scalar decoder must incur growing metric
+distortion, and computation of the curve and its inverse is not
+free. The Lagrange expression is an explicit mathematical
+decoder, not a claim about a uniform bit-complexity-optimal
+implementation. It also does not give a dimension bound
+for general nonlinear encoders. These distinctions motivate
+studying target-specific side information, evaluation families,
+and decoder regularity simultaneously.
+
+The coordinate argument is the elementary star-like
+identification obstruction familiar in active learning (see
+Hanneke--Yang \cite{HY}); the affine bound is a classical
+projection calculation. We claim no novelty for those separate
+facts. Our construction combines them on a smooth, exactly
+constant-log-loss family with an explicit inverse and a sharp
+advice trade-off. Priority of that combination requires a
+further literature review. A companion Lean file, when checked,
+certifies the finite covering implication behind the advice
+bound, not the analytic parametrization or training costs.
+
+\begin{thebibliography}{9}
+\bibitem{HY} S. Hanneke and L. Yang,
+\emph{Minimax Analysis of Active Learning}, arXiv:1410.0996.
+\bibitem{SANE} K. Sch\"urholt, M. W. Mahoney and D. Borth,
+\emph{Towards Scalable and Versatile Weight Space Learning},
+PMLR 235 (2024), 43947--43966.
+\bibitem{Theta} B. Knyazev et al.,
+\emph{Theta: A Foundation Model of Neural Networks},
+Weight Space Labs technical report, 8 December 2026.
+\bibitem{Kaplan} J. Kaplan,
+\emph{Measuring model capabilities for pacing the frontier},
+Anthropic technical article, 4 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,545 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Exact Information Radii of Normalization-Sensitive Decisions}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For finite max-over-head score functions with common offsets
+per head, we compute the smallest relative entropy that permits
+a prescribed top-set to lose strict separation. The calculation
+reduces to a one-dimensional threshold equation and is valid
+for every strictly positive reference distribution. For the
+uniform reference it gives a simple decision-specific algorithm
+using one threshold per selected column. We then characterize
+the exact quotient metric induced by all possible score-gap
+readers and give matching-order finite-bit representation bounds.
+These results distinguish a certificate for one decision from
+a universal sufficient representation, and both from the
+cost of acquiring the normalizers.
+\end{abstract}
+
+\section{Setting}
+Fix \(H\ge2\) and \(B\ge2\). The raw score table is
+\(a\in\mathbb R^{H\times B}\). Offsets \(c\in\mathbb R^H\)
+produce scores
+\[
+ F_j(c)=\max_h(a_{hj}-c_h).
+\]
+For a nonempty proper selected set \(S\subset[B]\), define
+\(v_h=\max_{j\notin S}a_{hj}\).
+A strict top-set means \(F_i(c)>\max_{j\notin S}F_j(c)\)
+for every \(i\in S\). The analogous weak top-set permits ties.
+
+Write \(\pi_h=e^{c_h}/\sum_g e^{c_g}\) and fix a strictly
+positive probability vector \(p\). We use the orientation
+\[
+ K_p(\pi)=D_{\rm KL}(p\|\pi)=\sum_h p_h\log(p_h/\pi_h).
+\]
+This choice of the variable in the second argument is essential.
+The earlier robust box theorem permits independent interval
+constraints on the offsets. Here their joint restriction is
+the closed relative-entropy sublevel on the positive simplex.
+All scores depend on a common shift of \(c\) in the same way,
+so score differences depend only on \(\pi\).
+The model is inspired by the per-head normalization in MSA2
+\cite{MSA} and our earlier contrast calculations, but we
+assume neither a neural parameterization nor that a restricted
+training loss controls all future contexts.
+
+\section{Weighted ratio-constrained entropy projection}
+\begin{theorem}[One-dimensional projection]\label{project}
+Let \(h\) be a distinguished index and let \(r_g>0\) for \(g\ne h\).
+Among positive probability vectors satisfying
+\(\pi_g\ge r_g\pi_h\) for every \(g\ne h\), the unique minimizer
+of \(K_p(\pi)\) is
+\[
+ \pi_h^*=\frac1{\tau},\qquad
+ \pi_g^*=\frac{\max(r_g,p_g\tau)}{\tau}\quad(g\ne h),
+ \tag{1}\label{opt}
+\]
+where \(\tau\) is the unique positive solution of
+\[
+ p_h\tau=1+\sum_{g\ne h}(r_g-p_g\tau)_+.
+ \tag{2}\label{root}
+\]
+In particular, \(\tau\ge1/p_h\). If
+\(J=\{g\ne h:r_g>p_g\tau\}\), then
+\[
+ \tau=\frac{1+\sum_{g\in J}r_g}{p_h+\sum_{g\in J}p_g},
+ \quad
+ K_p(\pi^*)=
+ p_h\log(p_h\tau)+
+ \sum_{g\in J}p_g\log(p_g\tau/r_g).
+ \tag{3}\label{cost}
+\]
+\end{theorem}
+\begin{proof}
+The difference between the two sides of (2) is continuous
+and strictly increasing on \([0,\infty)\), negative at zero
+and positive for sufficiently large arguments. Thus a unique
+positive root exists. The identity
+\(\max(r_g,p_g\tau)=p_g\tau+(r_g-p_g\tau)_+\)
+and (2) show that (1) sums to one. All its coordinates
+are positive and its ratio constraints hold.
+
+To prove optimality without assuming differentiability at an
+active-set change, use the elementary tangent inequality
+\(\log x-\log y\le(x-y)/y\) for \(x,y>0\), strict unless \(x=y\).
+Let \(\pi\) be any feasible vector and put
+\(d_g=\pi_g-\pi_g^*\).
+Then
+\[
+ \sum_g p_g(\log\pi_g-\log\pi_g^*)
+ \le \sum_g \frac{p_g}{\pi_g^*}d_g.
+\]
+For \(g\notin J\cup\{h\}\) the coefficient on the right is one.
+For \(g\in J\) it is \(p_g\tau/r_g<1\), and for \(h\)
+it is \(p_h\tau\). Since \(\sum_g d_g=0\), the right side equals
+\[
+ (p_h\tau-1)d_h-
+ \sum_{g\in J}(1-p_g\tau/r_g)d_g.
+\]
+For \(g\in J\), feasibility gives \(d_g\ge r_g d_h\)
+because \(\pi_g^*=r_g\pi_h^*\).
+The last expression is at most
+\[
+ \left(p_h\tau-1-
+       \sum_{g\in J}(r_g-p_g\tau)\right)d_h=0.
+\]
+Therefore \(K_p(\pi)\ge K_p(\pi^*)\); strictness of at least
+one log tangent for a distinct vector gives uniqueness.
+Finally substitute the active set into (2) and the definition
+of \(K_p\).
+\end{proof}
+The theorem is a special separable convex projection with
+linear ratio constraints, related to standard constrained
+likelihood and order-restricted optimization. The log tangent
+and active-set principle are classical. We do not claim
+priority for them in isolation.
+
+\section{Exact distance to loss of a top-set}
+\begin{theorem}\label{radius}
+For each \(i\in S\) and each head \(h\) with \(a_{hi}\le v_h\),
+let \(L_{ih}\) be the value in (3) for
+\[
+ r_g=\exp(a_{gi}-v_h)\quad(g\ne h).
+\]
+Set
+\[
+ \kappa_*=\min_{i,h:a_{hi}\le v_h} L_{ih},
+\]
+with minimum over an empty set interpreted as \(+\infty\).
+A prescribed top-set is strict for every offset with
+\(K_p(\pi)\le\kappa\), for \(\kappa\ge0\), if and only if
+\(\kappa<\kappa_*\).
+\end{theorem}
+\begin{proof}
+The outside envelope equals \(\max_h(v_h-c_h)\).
+Loss of strict separation occurs precisely when some \(i,h\)
+satisfy \(v_h-c_h\ge a_{gi}-c_g\) for all \(g\).
+For \(g=h\) this is \(a_{hi}\le v_h\).
+For \(g\ne h\) it is exactly
+\(\pi_g/\pi_h\ge\exp(a_{gi}-v_h)\).
+Thus the failure region is the union of finitely many
+ratio-constrained sets. By Theorem~\ref{project}, each
+nonempty component has an attained minimum relative entropy.
+The minimum over the components is attained if finite,
+giving both directions, including equality at the threshold.
+\end{proof}
+For weak robustness the failure uses strict inequality
+\(v_h-c_h>a_{gi}-c_g\) for every \(g\).
+Only heads with \(a_{hi}<v_h\) are relevant. For such a head
+the infimum is still \(L_{ih}\), since any feasible ratio
+vector can be approached by vectors with all ratios strictly
+larger than the bounds (multiply all other ratios by \(1+\delta\)
+and renormalize).
+A strict failure exists for \(\kappa>L_{ih}\).
+At \(\kappa=L_{ih}\) it exists if and only if the unique
+minimizer in (1) satisfies all ratio inequalities strictly.
+When \(L_{ih}>0\), some positive multiplier is active, so
+this cannot occur. When \(L_{ih}=0\), the unique minimizer
+is \(p\), and direct strict comparison at \(p\) decides.
+These rules give the complete boundary convention and do
+not impose a tie-breaking rule.
+
+\begin{corollary}[Uniform reference]\label{uniform}
+For \(p_g=1/H\), fix \(i\in S\). If eligible heads exist,
+let
+\[
+ b=\max\{\exp(v_h):a_{hi}\le v_h\},\qquad
+ w_g=\exp(a_{gi}).
+\]
+Define \(\theta>0\) by the unique equation
+\[
+ \theta=b+\sum_g(w_g-\theta)_+.
+ \tag{4}\label{theta}
+\]
+The smallest entropy of a loss of strict separation for
+this selected column is exactly
+\[
+ L_i=\frac1H\left[\log(\theta/b)
+             +\sum_{g:w_g>\theta}\log(\theta/w_g)\right].
+ \tag{5}\label{uniformcost}
+\]
+An empty eligibility set gives \(L_i=+\infty\).
+\end{corollary}
+\begin{proof}
+For each eligible \(h\), set \(b_h=\exp(v_h)\) and
+\(\theta=b_h\tau/H\). Equation (2) becomes (4) with
+\(b_h\) and the sum over \(g\ne h\).
+Since \(w_h\le b_h\le\theta\), including \(h\) changes
+nothing. Formula (3) becomes (5).
+For a fixed column \(i\) the resulting value depends only
+on the eligible \(b_h\), not on the head label itself.
+It is nonincreasing in \(b_h\). To see this without
+differentiating (4), consider the unconstrained ratio
+projection in which any head of raw weight at most \(b_h\)
+is distinguished; increasing \(b_h\) weakens all ratio
+bounds for that head. If the maximizing head changes,
+the head-independent formula (5) permits evaluation
+with a distinguished head eligible at both values,
+namely one eligible at the smaller value: the fictitious
+larger threshold still has its own weight at most the
+larger value. The feasible region only expands.
+Hence the largest eligible envelope minimizes the cost.
+\end{proof}
+Equation (4) can be solved by sorting \(w_g\) in decreasing
+order and checking the active prefix. If its size is \(k\)
+then \(\theta=(b+\sum_{g\in J}w_g)/(1+k)\);
+the threshold conditions determine the valid active set
+and handle ties. Thus the exact certificate for uniform
+reference can be evaluated using \(O(HB+|S|H\log H)\)
+arithmetic, comparisons, exponentials and logarithms in an
+explicit-real oracle model, after reading the raw summary.
+The general reference case sorts \(r_g/p_g\) for each
+eligible pair, giving a polynomial-time exact arithmetic
+description. We have not supplied bit-complexity bounds for
+transcendental comparisons arbitrarily close to equality.
+The input cost of constructing \(a\), or acquiring the actual
+offsets, is not removed.
+
+The bound in the accompanying robust selection note on offset spread is a sufficient certificate
+using only the smallest raw gap. The present theorem is exact
+for the whole summary and the chosen entropy sublevel.
+For example \(a_{gi}\ge v_g\) for every head guarantees
+weak robustness for all offsets. If every inequality is
+strict, the eligibility set is empty and the strict radius
+is infinite; equality must not be interpreted as strict robustness.
+
+\section{The universal quotient metric}
+For \(c,c'\in\mathbb R^H\), define
+\[
+ d_{\rm osc}(c,c')=\max_g(c_g-c'_g)-\min_g(c_g-c'_g).
+\]
+This is a norm on the quotient \(\mathbb R^H/\mathbb R\mathbf1\)
+when applied to differences. For any two raw columns \(u,v\)
+put \(G_{u,v}(c)=\max_g(u_g-c_g)-\max_g(v_g-c_g)\).
+\begin{theorem}[Exact reader metric]\label{metric}
+For every pair \(c,c'\),
+\[
+ \sup_{u,v\in\mathbb R^H}
+ |G_{u,v}(c)-G_{u,v}(c')|=d_{\rm osc}(c,c').
+\]
+Two offset vectors give the same strict comparisons for
+every pair of raw columns if and only if they differ by a
+common constant.
+\end{theorem}
+\begin{proof}
+For any raw column, its score at \(c\) minus its score at
+\(c'\) lies between the negative largest and negative
+smallest coordinate of \(c-c'\). The difference of two
+such changes is bounded by the oscillation.
+Choose indices attaining its two extrema. Select \(u\)
+with a unique, arbitrarily dominant entry at the first,
+and \(v\) with a unique, arbitrarily dominant entry at the
+second, large enough to dominate for both \(c,c'\).
+Then the two score changes attain the two endpoints.
+This proves the exact supremum (indeed a maximum).
+
+If the two offsets differ by a common constant, every gap
+agrees. Otherwise the constructed gap differs. Add a
+suitable constant to all entries of \(u\), so the two
+gap values have opposite strict signs. This distinguishes
+the strict comparisons.
+\end{proof}
+The theorem identifies the universal behavioral equivalence
+classes. A continuous Euclidean code that suffices to
+recover every strict comparison must be injective on the
+gauge slice \(c_H=0\). By invariance of domain (compose with
+the inclusion into \(\mathbb R^{H-1}\) if the target has
+smaller dimension), its latent dimension is at least \(H-1\).
+The coordinate differences \(c_g-c_H\) attain this dimension.
+This is a topological dimension assertion, not a lower bound
+for arbitrary discontinuous scalar codes or a particular
+parameterized model.
+
+\begin{corollary}[Finite information]\label{bits}
+On the gauge slice \(c_H=0,\ 0\le c_g\le L\) for \(g<H\),
+let a finite message encode \(c\) so that an arbitrary
+subsequent raw pair \(u,v\) can be decoded to absolute gap
+error at most \(\varepsilon>0\). If \(M\) messages suffice,
+\[
+ M\ge \max\{1,(L/(2\varepsilon))^{H-1}\}.
+\]
+There is such a code with at most
+\((\lceil L/\varepsilon\rceil+1)^{H-1}\) messages.
+\end{corollary}
+\begin{proof}
+Two offsets sharing a message give the same decoded
+number for each raw pair. The triangle inequality and
+Theorem~\ref{metric} give oscillation diameter at most
+\(2\varepsilon\) for each fiber. Because the last coordinate
+is zero, each coordinate diameter is at most
+\(2\varepsilon\). Enclose each nonempty fiber in an axis
+box of these widths. The enclosing boxes cover a cube
+of volume \(L^{H-1}\), proving the lower bound without
+assuming measurability of the encoder.
+For the upper bound round every coordinate to a nearest
+multiple of \(\varepsilon\) (allow the upper rounded endpoint).
+The maximum absolute coordinate error is at most
+\(\varepsilon/2\), so its oscillation is at most \(\varepsilon\).
+Use the rounded vector to compute every gap. The number
+of possible vectors gives the claimed upper bound.
+\end{proof}
+Thus for \(L/\varepsilon\) large the necessary bit scale is
+\((H-1)\log_2(L/\varepsilon)+O(H)\).
+In contrast, a code intended to answer a single known raw
+pair may store just its gap or its decision. The quantifier
+over future readers is the source of the universal
+dimension and entropy lower bounds.
+
+
+\section{An exact acquisition theorem for independent weight intervals}
+The robust certificates are computed from supplied summaries.
+We now specify a separate access model and determine its
+worst-case coordinate acquisition cost exactly.
+
+For head \(h\) let its fixed positive maximum be \(w_h\), and
+suppose its normalized total has the form
+\[
+ R_h=Z_h/w_h=b_h+\sum_{j=1}^{n_h}x_{hj},
+ \qquad x_{hj}\in[l_{hj},u_{hj}],\quad l_{hj}<u_{hj}.
+\]
+The constants and all intervals are known, the coordinates are
+independently variable, and a query reveals one \(x_{hj}\) exactly.
+Fixed coordinates have been absorbed into \(b_h\). The intervals
+are closed; if this describes positive raw weights with known
+maxima, the coordinate bounds are chosen accordingly.
+Each head's largest normalized weight is \(1/R_h\).
+Assume all totals are positive. The task is to output the
+\emph{set of heads} attaining the minimum of the totals, including
+all ties, with arbitrary local computation between queries.
+When the heads have distinct known winning blocks, this is also
+exact normalized winning-block-set acquisition.
+
+Write \(L_h=b_h+\sum_j l_{hj}\), \(U_h=b_h+\sum_j u_{hj}\),
+\(u_*=\min_hU_h\), and \(\mathcal C=\{h:L_h\le u_*\}\).
+\begin{theorem}[Exact coordinate acquisition]\label{acquire}
+If \(|\mathcal C|=1\), the answer is constant and no queries
+are necessary. Otherwise the optimal worst-case deterministic
+query count is exactly \(\sum_{h\in\mathcal C}n_h\).
+Every randomized algorithm whose error is at most \(\epsilon<1/2\)
+on every input makes at least
+\((1-2\epsilon)\sum_{h\in\mathcal C}n_h\) expected queries
+on one feasible input.
+\end{theorem}
+\begin{proof}
+Every possible minimum is at most \(u_*\), so a head outside
+\(\mathcal C\) cannot be a winner. Querying the unknown
+coordinates of candidate heads and calculating their totals
+gives the upper bound. If only one candidate exists, its
+label is known without querying.
+
+For the lower bound assume at least two candidates.
+Every candidate interval \([L_h,U_h]\) contains \(u_*\).
+For each candidate independently choose coordinates realizing
+that total: a common interpolation fraction between the
+coordinate endpoints suffices. Choose any feasible coordinates
+for noncandidates. On this baseline input, the set of minimizing
+heads is exactly \(\mathcal C\). Every unknown coordinate of
+every candidate has a nondegenerate interval and hence can
+be changed in at least one direction, while fixing all other
+coordinates. A decrease makes that candidate the unique
+minimizer; an increase removes it from the minimum set.
+Either changes the required output. Thus an algorithm
+correct on all inputs must query each such coordinate on
+the baseline, by indistinguishability from its single-coordinate
+variant. For a randomized algorithm couple baseline and variant
+by using the same random coins. If the differing coordinate
+is not inspected, the outputs agree. The two correct outputs
+differ, so the probability of inspection on the baseline
+is at least \(1-2\epsilon\) by the union bound on the two errors.
+Summing gives the claimed expected query lower bound.
+\end{proof}
+The exact statement includes ties; no tie-free promise is
+silently imposed. If the task outputs just one block under an
+arbitrary tie-breaking rule, or several heads share a winning
+block, the conclusion need not hold. The following tie-free
+variant is available when every candidate interval contains a
+common nonempty open interval, every relevant head has at
+least one unknown coordinate, and all candidates have distinct
+winning blocks. Choose a common total \(t\) in the interior
+and choose each coordinate in the interior by interpolation.
+Keep one head at total \(t\), and put every other head at
+\(t+\delta\), with one designated second head at
+\(t+\delta/2\). Choose the positive \(\delta\) so small that
+each relevant coordinate permits a perturbation of magnitude
+\(2\delta\). Decreasing any coordinate of a nonwinner by
+\(2\delta\) makes that head uniquely win; increasing any
+coordinate of the winner by \(2\delta\) makes the designated
+second head uniquely win. Choose all noncandidate totals above
+\(t+2\delta\), possible since their lower bounds exceed \(u_*\)
+and \(t<u_*\). The same coupling proves the lower bound
+for the unique-winner promise. The hypotheses here are
+stronger than those of Theorem~\ref{acquire}.
+
+This theorem pinpoints the independent-coordinate assumption
+behind the acquisition barrier. A supplied exact head total,
+a structured access oracle returning that total, or a valid
+constraint coupling the coordinates changes the input model.
+The representation cost for a known winner is very small;
+the acquisition cost for that winner can nevertheless be
+linear in the number of unqueried coordinates. Conversely
+heads outside the candidate set can be discarded without
+any queries at all.
+
+\section{A structured access model: rank-one observations}
+The independent-coordinate hypothesis cannot be substituted for a
+factorization assumption. Consider positive rank-one matrices
+\(M_{ij}=x_i y_j\), \(x_i,y_j>0\), on nonempty row and column sets.
+Suppose the exact entries on a bipartite edge set \(E\) are
+known, and fix one positive completion \(M\).
+Let \(c(v)\) denote the connected component of vertex \(v\) in
+the graph containing all row and column vertices, including
+isolated ones.
+
+\begin{theorem}[Observable linear readers of a rank-one fiber]
+\label{rankone}
+All positive rank-one completions with the given observations are
+\[
+ M'_{ij}=M_{ij}t_{c(i)}/t_{c(j)},\qquad t_C>0.
+\]
+A linear reader \(L_A(M')=\sum_{ij}a_{ij}M'_{ij}\), for fixed
+real coefficients \(a_{ij}\), is determined by the observations
+if and only if
+\[
+ \sum_{\substack{i:c(i)=C\\j:c(j)=D}}a_{ij}M_{ij}=0
+ \qquad(C\ne D).
+\]
+For nonnegative coefficients this means that every positive
+coefficient lies within one connected component. Full matrix
+recovery is possible exactly when the observation graph is
+connected; if it has \(q\) components, \(q-1\) additional
+appropriately chosen entry observations are necessary and
+sufficient for full recovery.
+\end{theorem}
+\begin{proof}
+For any other positive factorization \(x',y'\), the observation
+equations give \(x'_i/x_i=y_j/y'_j\) on every edge.
+Propagation along paths makes these ratios constant on each
+component, with unconstrained positive ratios on isolated vertices.
+Conversely every such choice preserves the observations.
+This proves the fiber description.
+
+Collect the reader into coefficients indexed by ordered component
+pairs, multiplying each by \(t_C/t_D\).
+The off-diagonal Laurent monomials \(t_C/t_D\) are pairwise
+distinct and are different from the constant monomial. They are
+linearly independent together with the constant on the positive
+orthant: multiplying a putative identity by the product of all
+the variables yields an ordinary polynomial vanishing on an
+open set, so all its coefficients vanish. This gives the exact
+reader criterion. Strict positivity of the entries gives the
+nonnegative-coefficient assertion.
+
+If the graph is disconnected, some row and column belong to
+distinct components (both vertex classes are nonempty); their
+entry varies with the component ratios. Each extra observation
+can merge at most two components. Conversely the complete
+bipartite graph is connected, so edges from it can successively
+merge components until only one remains, using exactly \(q-1\)
+edges.
+\end{proof}
+The connectivity criterion for rank-one completion is classical;
+see the circuit-graph approach of \cite{KTT}. The linear-reader
+condition makes the quantifier over the required observables
+explicit.
+
+As a concrete access pattern, the dual-band layout in
+\cite{DBA}, Section III-A, for an even patch size \(n\), observes
+two adjacent columns per row:
+\[
+ \{n-2-2(i\bmod(n/2)),\,n-1-2(i\bmod(n/2))\},
+ \qquad 0\le i<n.
+\]
+Its graph consists of \(n/2\) disjoint copies of \(K_{2,2}\).
+For \(n\ge4\), take all sampled entries to be one. Starting
+from the all-ones matrix, increase one component multiplier
+without bound. The observations and their sum do not change,
+whereas a cross-component entry, the full maximum, and the full
+sum grow without bound. Hence no universal finite upper bound
+for either full statistic follows from these sampled products,
+even on positive rank-one tables. Exactly \(n/2-1\) connecting
+entry queries remove the ambiguity under the rank-one promise.
+This is an observation-only result, not a claim about access to
+the full factors, the behavior of trained models, or the
+empirical approximation performance of the estimator.
+
+\section{Scope, comparison and verification}
+The exact quotient is a statement about one normalization
+interface, not the quotient of all parameters of a neural
+network. It illustrates the same mathematical distinction
+as the elementary common-mode contrast identity and the
+weight-space literature \cite{Theta,SANE}: many parameters
+may describe the same observable function, but a decoder
+that must answer all readers is a stronger contract than
+one aggregate loss or one fixed task. Neither the quotient
+dimension nor the bit count above includes acquisition,
+representation formation, optimization or physical inference
+costs. The oracle lower bounds in the accompanying robust selection note still apply if
+the actual normalizers are unknown independent-coordinate
+sums and a decision is not certified by the summary.
+Conversely structured accessible parameters may change
+that oracle and its bound.
+
+The KL projection uses strictly positive reference mass.
+Zero reference coordinates, restrictions coupling scores
+and offsets, and other divergence orientations are distinct
+optimization problems. The paper's mathematical claims
+are explicit proofs. The companion Lean algebra file verifies
+feasibility and optimality conditional on the scalar root
+and the utility tangent inequality over ordered fields.
+The direct logarithmic specialization exceeded the 2 GB
+memory cap and is not certified here. The exact acquisition
+theorem and quotient metric are written proofs. Global priority,
+full transcendental bit complexity and independent review
+remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{MSA} X. Lai et al., \emph{MiniMax Sparse Attention 2:
+Hardware-Efficient Long-Context Modeling at Frontier Scale},
+arXiv:2612.07395v1, 2026, Section 3.2 and Eq. 11.
+\bibitem{Theta} B. Knyazev et al.,
+\emph{Theta: A Foundation Model of Neural Networks},
+Weight Space Labs technical report, December 2026.
+\bibitem{SANE} K. Sch\"urholt, M. W. Mahoney and D. Borth,
+\emph{Towards Scalable and Versatile Weight Space Learning},
+PMLR 235 (2024), 43947--43966.
+\bibitem{Kearsley} A. J. Kearsley, Projections onto order
+simplexes and isotonic regression, J. Res. Natl. Inst.
+Stand. Technol. 111 (2006), 121--125.
+\bibitem{KTT} F. J. Kir\'aly, L. Theran and R. Tomioka,
+The algebraic combinatorial approach for low-rank matrix
+completion, J. Mach. Learn. Res. 16 (2015), 1391--1436.
+\bibitem{DBA} Z. Liu, K. Huang, J. Li, M. Hao, W. Zhang and H. He,
+Dual-band attention: Efficient LLM inference with lightweight
+block sparsity estimation, arXiv:2612.01823v1 (2026).
+\end{thebibliography}
+\end{document}

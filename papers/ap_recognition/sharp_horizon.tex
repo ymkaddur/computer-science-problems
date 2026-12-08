@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{The Sharp Asymptotic Recognition Horizon for Three-Term Progression-Free Sets}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(F_k(m)\) count the \(k\)-term arithmetic-progression-free subsets of \([m]\).
+For a cut after \(m\) positions in a binary incidence word of length \(N\), let
+\(H_{k,m,N}\) be the compatibility matrix for progression avoidance.
+We prove that the least \(N\) at which this matrix has rank \(F_3(m)\)
+over any field is asymptotic to \(4m\), uniformly in the field.
+The same leading constant holds for deterministic residual-state separation.
+The lower bound uses two small, explicitly verified, complementary
+digit sets, together with a no-carry product and multiplicatively dense
+scales. For each fixed \(\varepsilon>0\), horizons at most
+\((4-\varepsilon)m\) have a residual class of size
+\(2^{\Omega_\varepsilon(m^{\log_3 2})}\).
+We also establish full cut rank at a linear horizon for arbitrary fixed
+integer affine patterns with at least three points, and a coefficientwise
+counting inequality. These results concern exact recognition in a
+prescribed order, not a solution of the extremal asymptotic problem.
+\end{abstract}
+
+\section{Setting}
+Write \([m]=\{1,\ldots,m\}\) and \(\mathcal F_k(m)\) for its subsets with no
+nonconstant \(k\)-term arithmetic progression. Put \(F_k(m)=|\mathcal F_k(m)|\),
+and let \(r_k(m)\) be the maximum size of a member.
+For \(N\ge m\),
+\[
+ H(A,B)={\bf1}\{A\cup B\in\mathcal F_k(N)\},
+ \quad A\subseteq[m],\quad B\subseteq[m+1,N].
+\]
+Let \(h_k^K(m)\) be the least \(N\) giving rank \(F_k(m)\) over the field \(K\).
+Let \(h_k^{\rm st}(m)\) be the least \(N\) at which all valid prefix rows
+are distinct. Every valid row is nonzero (use the empty suffix);
+every invalid row is zero. Thus \(h_k^{\rm st}(m)\le h_k^K(m)\).
+Increasing \(N\) retains all columns by padding zeros, hence preserves
+both properties. If \(N<1+(k-1)m\), the prefixes \(\varnothing,\{1\}\)
+have the same row: a progression involving the single prefix point
+would need a next point at least \(m+1\), hence last point at least
+\(1+(k-1)m\). Consequently
+\[
+ 1+(k-1)m\le h_k^{\rm st}(m)\le h_k^K(m).
+\]
+The problem is not vacuous when \(m<k\); the prefixes are still distinct.
+
+\section{A two-anchor rank argument}
+For the rest of this section \(k=3\). For \(A\subseteq[m]\) put
+\(P(A)=\{2b-a:a,b\in A,\ a<b,\ 2b-a>m\}\).
+For valid \(A,B\), their union is valid exactly when
+\(B\cap P(A)=\varnothing\) and there are no \(b<c\) in \(B\)
+with \(2b-c\in A\). This classifies all possible crossing triples.
+In particular two valid prefixes have the same residual precisely
+when their forbidden singleton positions in the suffix agree and
+their forbidden pairs on the remaining positions agree. Necessity
+follows by testing singletons and two-element suffixes; sufficiency
+follows from the classification.
+
+\begin{lemma}[Anchor matrix]\label{anchor}
+Let \(m\ge2\), \(b\in\{2m-1,2m\}\), and \(T\subseteq[m]\) be free of triples.
+Put \(B_b(T)=\{b\}\cup\{2b-t:t\in T\}\).
+For every valid \(A\), the union is free precisely when
+\[
+ A\cap T=\varnothing,\quad b\notin P(A),\quad b\notin P(T).
+\]
+\end{lemma}
+\begin{proof}
+The reflected points lie strictly above \(2m-1\), since their minimum
+is \(2b-m\ge3m-2>2m-1\) when \(m>1\).
+Three reflected points are free by affine reflection.
+A triple with two prefix points and the anchor is present exactly
+when \(b\in P(A)\); two prefix points cannot complete a reflected point.
+A triple with one prefix point and two reflected points would have
+its prefix value \(2b+t_1-2t_2\ge2m-1>m\), impossible.
+A triple with anchor and two reflected points is equivalent, by
+reflection about \(b\), to two points of \(T\) completing \(b\).
+A triple with one prefix point, anchor, one reflected point is precisely
+\(t,b,2b-t\), with \(t\in A\cap T\). These cases exhaust all triples.
+\end{proof}
+For any nonempty downward-closed family \(\mathcal G\) of subsets of a finite
+set, the disjointness matrix on \(\mathcal G\times\mathcal G\) is unimodular:
+\(D=Z\Delta Z^\top\), with \(Z(A,S)={\bf1}_{S\subseteq A}\) and
+\(\Delta(S,S)=(-1)^{|S|}\). The subset-incidence matrix is lower unit
+triangular in cardinality order. The identity follows by summing
+\((-1)^{|S|}\) over all subsets of the intersection, which lie in
+\(\mathcal G\). This supplies invertibility over every field.
+
+\begin{theorem}\label{upper}
+For \(m\ge2\) and every field \(K\), \(h_3^K(m)\le4m-2\).
+For \(m=1\), both horizons equal \(3\).
+\end{theorem}
+\begin{proof}
+Take \(N=4m-2\) and suppose that a linear combination of all valid rows,
+with coefficients \(\lambda_A\in K\), vanishes.
+The family \(\mathcal G=\{A\in\mathcal F_3(m):\{1,m\}\not\subseteq A\}\)
+is downward closed. The only possible pair completing \(2m-1\) inside
+\([m]\) is \(1,m\). Thus the columns \(B_{2m-1}(T)\), \(T\in\mathcal G\),
+all lie within the horizon, vanish on rows outside \(\mathcal G\), and
+give the invertible disjointness matrix on \(\mathcal G\).
+Hence \(\lambda_A=0\) on \(\mathcal G\).
+
+Use now \(B_{2m}(T)\), with \(T\in\mathcal F_3(m)\) and \(1\notin T\).
+These columns also fit the horizon, and their entries on every valid
+row are exactly \({\bf1}_{A\cap T=\varnothing}\).
+Grouping rows by \(S=A\setminus\{1\}\) gives coefficients
+\(\lambda_S+\lambda_{S\cup\{1\}}\) (missing invalid rows count as zero).
+Invertibility on the downward-closed family of free subsets of
+\([2,m]\) makes every grouped coefficient zero.
+Since \(\lambda_S=0\), all remaining coefficients vanish.
+This proves row independence. The case \(m=1\) follows from the empty
+suffix and the suffix \(\{2,3\}\), and the singleton lower bound.
+\end{proof}
+The lower singleton bound is not generally sufficient: for even
+\(m\ge6\), take \(A=\{1,(m+2)/2\}\) and \(A'=A\cup\{2\}\).
+They are both free; \(P(A)=P(A')=\{m+1\}\). The only possible
+one-prefix crossing triple for the added point 2 with endpoint at most
+\(2m+1\) has middle point \(m+1\), already blocked. Thus their rows
+coincide at \(N=2m+1\), even over the rationals.
+
+\section{A finite complementary digit certificate}
+Work in zero-based coordinates until explicitly translating by one.
+The following sets lie in \([0,49]\):
+\[
+\begin{split}
+ C&=\{0,1,3,4,10,11,13,14,36,37,39,40,45,46,48,49\},\\
+ T&=\{0,1,3,4,9,12,13,16,33,34,43,44,47,48\},\qquad x=27.
+\end{split}
+\]
+They satisfy
+\[
+ C,\ T\cup\{x\}\text{ are 3-AP-free},\qquad
+ [0,98]\subseteq (2C-C)\cap(2C-T).
+\tag{1}\label{certificate}
+\]
+All statements in (1) are finite integer assertions. An independent
+enumeration script accompanies this manuscript; Appendix A supplies a
+direct pair-witness table for both difference sets. The certificate
+was discovered by finite search, but its proof is the finite check,
+not a floating-point solver or a claim that the search was exhaustive.
+
+\begin{lemma}[No-carry product]\label{digit}
+If \(E\subseteq[0,(b-1)/2]\) and \(S\) are 3-AP-free and \(b\) is an odd
+positive integer, then \(bS+E\) is 3-AP-free. The same holds for
+different free low-digit sets \(E_s\subseteq[0,(b-1)/2]\) at each high
+digit \(s\in S\).
+If \(b_1,b_2\) are odd and \(2E_i-E_i\supseteq[0,b_i-1]\) for
+\(E_i\subseteq[0,(b_i-1)/2]\), then
+\[
+ 2(b_1E_2+E_1)-(b_1E_2+E_1)\supseteq[0,b_1b_2-1].
+\]
+\end{lemma}
+\begin{proof}
+In an equation \(a+c=2b'\) the low-digit second difference has absolute
+value at most \(b-1\), so divisibility by \(b\) forces it to vanish.
+The high digits form a three-term progression or are equal. Their
+freeness forces equality, and freeness in that block then forces equality
+of low digits. For coverage, use ordinary quotient and remainder
+on \([0,b_1b_2-1]\) and the two assumed representations.
+\end{proof}
+The digit template \(\{0,1\}\) in base 3 has \(2E-E\supseteq[0,2]\).
+By (1) the template \(C\) in base 99 has full coverage of its digit range.
+For any \(P=3^a99^b\) with nonnegative integers \(a,b\) and \(P>1\), the
+mixed-radix product gives a free \(S\subseteq[0,H]\),
+\(H=(P-1)/2\), containing \(0,H\), with \(2S-S\supseteq[0,2H]\).
+
+\begin{lemma}[Saturated and invisible point]\label{saturated}
+Let \(m_0=(99P+1)/2\) with \(P\) as above. There are valid distinct prefixes
+\(A_0,A_1\subseteq[m_0]\) with identical residual rows for all
+\(m_0\le N<4m_0-28\).
+\end{lemma}
+\begin{proof}
+Before translating, form
+\[
+ U_0=T\ \cup\!\!\bigcup_{s\in S\setminus\{0\}}(99s+C),\qquad
+ U_1=U_0\cup\{27\}.
+\]
+Both are free by Lemma~\ref{digit}; their maximum is \(99H+49=m_0-1\).
+For every \(z\in[m_0,2m_0-2]\), write \(z=99h+v\), \(0\le v<99\).
+Then \(H\le h\le2H\); choose \(h=2s-t\) with \(s,t\in S\).
+Since \(H>0\), \(s>0\), so the minuend high block uses \(C\).
+If \(t=0\) use the \(2C-T\) representation of \(v\), and otherwise
+use \(2C-C\). This produces \(z=2u-u'\) with \(u,u'\in U_0\).
+Because \(z>\max U_0\), we have \(u>u'\).
+After translation by one, \(A_i=U_i+1\) and
+\(P(A_i)=[m_0+1,2m_0-1]\) for both \(i\).
+A suffix meeting that interval rejects both. Otherwise all suffix
+points are at least \(2m_0\). The only extra prefix point is 28,
+and a triple with this as first term and two such suffix points
+has last point at least \(4m_0-28\).
+Triples entirely within the prefix do not exist; crossing triples with
+two prefix points cannot end beyond \(2m_0-1\). Thus no suffix within
+the stated horizon distinguishes the prefixes.
+\end{proof}
+
+\begin{lemma}[Dense multiplicative scales]\label{dense}
+For every \(\eta>0\), for all sufficiently large real \(X\) there exist
+nonnegative integers \(a,b\) with
+\[
+ X e^{-\eta}\le3^a99^b\le X.
+\]
+The exponent \(b\) can be bounded by a constant depending only on \(\eta\).
+\end{lemma}
+\begin{proof}
+The ratio \(\log 99/\log3\) is irrational: an equality
+\(99^u=3^v\) with positive integers would contradict prime factorization.
+The nonnegative integer multiples of an irrational number are dense
+modulo one. For completeness, the pigeonhole principle gives a positive
+multiple with distance to the nearest integer smaller than any prescribed
+\(\epsilon\). Repeated nonnegative multiples of that step, up to the
+first full circuit in the positive or negative direction, form a finite
+mesh of gaps at most \(\epsilon\). Thus finitely many nonnegative \(b\)
+give a circular mesh with gaps at most \(\eta/\log3\).
+Choose a mesh point immediately preceding the fractional part of
+\(\log X/\log3\), cyclically. For sufficiently large \(X\), the integer
+\(a=\lfloor\log X/\log3-b\log99/\log3\rfloor\) is nonnegative.
+The logarithmic difference is between zero and \(\eta\), as required.
+\end{proof}
+
+\begin{theorem}[Sharp leading constant]\label{sharp}
+Uniformly over all fields \(K\),
+\[
+ \lim_{m\to\infty}\frac{h_3^{\rm st}(m)}m
+ =\lim_{m\to\infty}\frac{h_3^K(m)}m=4.
+\]
+Along the scales \(m_0=(99\cdot3^a99^b+1)/2\), both horizons are at
+least \(4m_0-28\).
+\end{theorem}
+\begin{proof}
+The upper bound is Theorem~\ref{upper}.
+For any sufficiently large \(m\), apply Lemma~\ref{dense} with
+\(X=(2m-1)/99\) to choose \(m_0\le m\) and
+\(m_0/m\ge e^{-\eta}\). Use the two fixed prefixes from
+Lemma~\ref{saturated}, padding with zeros through \(m\).
+Any suffix starting at \(m+1\) is also a suffix after \(m_0\).
+Thus the two rows still coincide at all horizons
+\(m\le N<4m_0-28\), whenever that range is nonempty.
+Consequently \(h_3^{\rm st}(m)\ge4m_0-28\) for large \(m\).
+Divide by \(m\), then let \(\eta\) tend to zero.
+\end{proof}
+
+\section{A large residual class below the threshold}
+\begin{theorem}\label{collapse}
+For every fixed \(0<\varepsilon<3\) there is \(c_\varepsilon>0\)
+such that for all sufficiently large \(m\) and
+\(m\le N\le(4-\varepsilon)m\), some valid residual class contains at least
+\[
+ 2^{c_\varepsilon m^{\log_3 2}}
+\]
+distinct prefixes. In particular the rank deficiency relative to
+\(F_3(m)\) is at least this number minus one, over every field.
+\end{theorem}
+\begin{proof}
+Let \(D_d\) be the length-\(d\) ternary digit template, with size \(2^d\),
+base \(Q=3^d\), and maximum \((Q-1)/2\).
+Replace the low sets in (1) by
+\[
+ C'=QC+D_d,\qquad T'=QT+D_d,\qquad X'=27Q+D_d.
+\]
+They lie in \([0,(99Q-1)/2]\); \(C'\) and \(T'\cup X'\) are free,
+and \(2C'-C',\,2C'-T'\) cover \([0,99Q-1]\) by quotient-remainder.
+Choose a high scale \(P=3^p99^b\), \(p\) fixed large, \(b\) from a
+fixed finite mesh in Lemma~\ref{dense}. Use the mixed high template
+\(S\) for \(P\). Repeat the saturated construction with base \(99Q\)
+and with the zero block \(T'\cup W\), \(W\subseteq X'\), while all
+positive high blocks use \(C'\). The proof of Lemma~\ref{saturated}
+gives saturation by \(T'\) alone. After translation, the maximum
+optional point is at most \(28Q\), whereas
+\(m_0=(99QP+1)/2\).
+Choose \(p\) so large that \(28Q\le \varepsilon m_0/4\) for all \(d,b\).
+Using the finite mesh with logarithmic gap so small that
+\(m_0\ge(1-\varepsilon/16)m\), choose \(d\) for every sufficiently
+large \(m\) (apply the mesh to \((2m-1)/(99\cdot3^p)\)).
+Then \(4m_0-28Q>(4-\varepsilon)m\).
+For all \(W\) the resulting prefixes, padded to \(m\), have identical
+residuals through \(N\): the singleton-forbidden interval is saturated,
+and any one-prefix triple involving a differing optional point needs
+endpoint at least \(4m_0-28Q\). No other crossing can distinguish them.
+Their number is \(2^{|X'|}=2^{2^d}\).
+Since the set of allowable \(P\) is finite and \(m_0\) is comparable
+to \(m\), we have \(2^d=Q^{\log_3 2}\ge c_\varepsilon m^{\log_3 2}\).
+Equal rows contribute at most one to rank. This proves the claim.
+\end{proof}
+
+\section{General fixed affine patterns}
+Let \(P=\{0=p_0<p_1<\cdots<p_{k-1}=s\}\subset\mathbb Z\), \(k\ge3\),
+with \(\gcd(p_1,\ldots,s)=1\). A forbidden copy is a positive integer
+homothet \(a+dP\), \(d>0\). Normalization is essential: a rational
+dilation with all points integral then has integer dilation by Bezout.
+Write \(\mathcal F_P(m)\) for the corresponding free family, and
+\(H_P\) for its compatibility matrix. We use zero-based positions.
+\begin{theorem}\label{general}
+For every fixed \(P\), there is a constant \(C_P\) such that at horizon
+\(N\ge C_Pm\) the cut rank of \(H_P\) over every field is
+\(|\mathcal F_P(m)|\).
+\end{theorem}
+\begin{proof}
+Let \(A,T\) be \(P\)-free in \([0,m-1]\). Partition \(T\) into its
+residue classes \(T_r\) modulo \(s\). Process the \(s\) classes in
+fixed order. For each \(r\), choose \(c_r\in[m-1,m+s-2]\) congruent to
+\(r\). Let \(U\) bound all previously occupied positions and \(c_r\);
+choose \(L=sU+1\). In the new positive blocks, with labels
+\(p_1,\ldots,p_{k-1}\), insert for every \(t\in T_r\)
+\[
+ q_j(t)=p_j L+t+\frac{p_j(c_r-t)}s,\qquad 1\le j<k-1,
+\]
+and insert the single anchor \(q_{k-1}=sL+c_r\).
+All residues are integral (by congruence) and lie in \([0,U]\);
+all new positions exceed every old position. The new upper bound is
+\(sL+U\), so after \(s\) steps it is \(O_P(m)\), independently of
+\(A,T\), by choosing each \(U\) from deterministic interval bounds.
+
+Consider a forbidden copy meeting the latest blocks it touches.
+View all earlier positions as label zero. Write its increasing
+coordinates \(z_i=\ell_iL+u_i\) with \(\ell_i\in P\), \(0\le u_i\le U\).
+For each \(i\), \(p_i(z_{k-1}-z_0)=s(z_i-z_0)\).
+The low-digit error in this relation has absolute value at most
+\(sU<L\); hence both low and high relations vanish separately.
+If the extreme labels agree, all labels agree. Otherwise the labels
+form a strictly increasing affine copy of the entire \(k\)-point
+pattern in the \(k\)-point set \(P\), so necessarily \(\ell_i=p_i\).
+In a single positive block, no forbidden copy exists: the anchor
+is a singleton, and the other blocks are positive rational affine
+images of \(T_r\); any pulled-back copy has integral dilation by
+normalization. A copy entirely in earlier blocks is handled inductively.
+
+For a copy spanning the new blocks, its first residue \(a\) is an
+earlier position, its last residue is \(c_r\), and its intermediate
+residue in block \(p_1\) is
+\((1-p_1/s)a+(p_1/s)c_r\).
+By membership in that block it equals the same expression for
+some \(t\in T_r\). Since \(p_1<s\), we get \(a=t\).
+This position is in the original prefix, not any earlier positive
+block. Conversely for every \(t\in A\cap T_r\), the constructed
+coordinates together with \(t\) are a positive copy of \(P\),
+of integer dilation \(L+(c_r-t)/s>0\).
+Induction gives \(A\cup B(T)\) free iff \(A\cap T=\varnothing\).
+The suffix map is injective, since for each class the image in its
+first intermediate block determines \(T_r\). The disjointness
+factorization proves the lower rank bound, and zero invalid rows
+give the upper bound.
+\end{proof}
+This final-anchor construction uses positive, rather than reflected,
+images. Thus it applies also to non-symmetric patterns. A naive
+negative-slope generalization of the earlier midpoint construction is
+invalid for one-sided patterns, e.g. \(P=\{0,1,3\}\) and
+\(T=\{0,2,3\}\). We do not silently replace positive homothets by
+reflection-invariant avoidance. The theorem covers one prescribed
+pattern; a family of different patterns would require simultaneous
+block-rigidity conditions.
+
+\section{Counting and communication consequences}
+Let \(J_m(z)=\sum_{A\in\mathcal F_3(m)}z^{|A|}\).
+For the anchor \(2m\), its reflected block lies in \([3m,4m-1]\).
+With no anchor, all pairs of free sets in the two blocks give free
+unions; with the anchor they do precisely when disjoint.
+Injectivity and disjointness of these two construction classes give
+the coefficientwise inequality
+\[
+ J_{4m-1}(z)\ \succeq\
+ J_m(z)^2+z\!\!\sum_{A,T\in\mathcal F_3(m):A\cap T=\varnothing}
+                 z^{|A|+|T|}.
+\]
+For \(z\ge0\), mapping \(T\) to \(T\setminus A\) bounds the total weight of
+each fibre by \((1+z)^{|A|}\) times its image weight.
+Hence
+\[
+\begin{aligned}
+ J_{4m-1}(z)&\ge J_m(z)^2+
+ z J_m(z)J_m\left(\frac{z}{1+z}\right),\\
+ F_3(4m-1)&\ge F_3(m)^2+F_3(m)(3/2)^{r_3(m)}.
+\end{aligned}
+\]
+The last step uses all subsets of a largest free set in \(J_m(1/2)\).
+This is a numerical inequality, not just a rank renaming. It is not
+an asymptotic improvement over the known strongest counting results;
+comparison and sharpening remain open.
+
+On a fixed maximum free set of size \(r_k(m)\), the earlier disjointness
+embedding restricts to ordinary set disjointness on \(r_k(m)\) bits.
+The usual randomized communication lower bounds therefore transfer
+(with the same communication model and error). The deterministic
+one-way bit requirement at full rank is exactly
+\(\lceil\log_2(F_k(m)+{\bf1}_{m\ge k})\rceil\) when the rank theorem applies.
+A field rank measures dimension; it is not a bit budget over an
+infinite field. The lower horizon and large residual-class obstruction
+hold even for unrestricted deterministic processing of a prefix.
+They do not apply to arbitrary variable order or approximate recognition
+by assertion alone.
+
+\section{Status}
+This is a working mathematical proof, pending independent review and
+priority assessment. The sharp leading constant and residual-class bound
+do not determine the exact finite horizon for arbitrary \(m\).
+They do not give an asymptotic equivalent for \(r_3(m)\) or
+\(F_3(m)\). The counting question and Erd\H{o}s Problem 142 are separate.
+The proof uses classical no-carry products, subset-incidence inversion,
+and a finite complementary digit certificate; the specific combination
+and horizon theorem require a separate priority search. See the
+companion verification and source records for exact checked Lean
+declarations, remaining formalization gaps, and bibliographic scope.
+
+\begin{thebibliography}{9}
+\bibitem{MOR} P. Morris, M. Ortega and J. Ru\'e,
+\emph{Counting subsets of integers free of arithmetic configurations},
+arXiv:2607.17746 (2026).
+\bibitem{BLS} J. Balogh, H. Liu and M. Sharifzadeh,
+\emph{The number of subsets of integers with no \(k\)-term arithmetic progression},
+IMRN 2017, 6168--6186, doi:10.1093/imrn/rnw077.
+\bibitem{Bloom} T. F. Bloom, Erd\H{o}s Problems, no.\ 142,
+https://www.erdosproblems.com/142, catalogue snapshot accessed 8 Dec.\ 2026.
+\bibitem{Behrend} F. A. Behrend, On sets of integers which contain no
+three terms in arithmetical progression, PNAS 32 (1946), 331--332.
+\end{thebibliography}
+\appendix
+\section{Finite certificate}
+The companion script checks the two finite covers by direct integer
+enumeration and checks both progression-free assertions. It can emit
+a witness pair for each integer in \([0,98]\). The complete finite witness
+table is stored separately as \texttt{digit\_certificate.json}.
+\end{document}
