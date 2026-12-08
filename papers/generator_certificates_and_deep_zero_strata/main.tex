@@ -85,6 +85,10 @@ and endpoint unbiasedness give the final assertions.
 \end{proof}
 \section{Two finite binomial domination certificates}
 
+Let \(m_*(p)\) denote the least degree of a binomial
+experiment that stochastically dominates \(p\), or
+\(+\infty\) if no such degree exists.
+
 \begin{corollary}[One strict endpoint grading suffices]
 Suppose a compatible \(G_1\) has no positive off-diagonal
 edge with \(b_j=b_i\). Then \(p\) is a stochastic garbling
@@ -196,6 +200,118 @@ This produces a finite support-sensitive certificate
 for every proposed split of the coefficient indices.
 Neither certificate proves existence of a compatible
 pair meeting the required constraints at \(m=N-1\).
+
+\section{Exact dual separation for a fixed polynomial experiment}
+There is a direct dual criterion for feasibility of each
+endpoint generator, useful when the rank is deficient.
+Let \(C\) be the \((d+1)\)-by-\(N\) matrix whose column
+\(c_i\) is the monomial coefficient vector of \(p_i\).
+Let \(D_0,D_1\) be the linear operators on coefficient
+vectors representing \(-x\,d/dx\) and \((1-x)\,d/dx\).
+Thus the generator equation is \(CG_z=D_z C\).
+
+\begin{theorem}[Finite dual feasibility]
+A Markov generator \(G_z\) exists precisely when
+every collection \(u_1,\ldots,u_N\in\R^{d+1}\) with
+\[
+  \langle c_i,u_j-u_i\rangle\ge0
+       \qquad(i\ne j)
+\]
+satisfies
+\[
+  \sum_i\langle u_i,D_z c_i\rangle\ge0.
+\]
+If the coefficient matrix is rational and the generator
+is infeasible, a rational collection with strictly
+negative last sum exists.
+\end{theorem}
+\begin{proof}
+A row Markov generator is a nonnegative linear
+combination of the matrices \(e_i(e_j-e_i)^\top\),
+for \(i\ne j\), where \(e_i\) are the coordinate columns.
+Its image under left multiplication by \(C\) is
+therefore the finitely generated closed polyhedral cone
+spanned by \(c_i(e_j-e_i)^\top\).
+Pairing an arbitrary matrix of columns \(u_i\)
+with these generators gives exactly the first
+inequalities. Membership of \(D_z C\) in the cone
+is equivalent to nonnegativity on every element of
+the dual cone, by finite-dimensional separation.
+For rational coefficients, infeasibility gives a
+nonempty rational polyhedron after requiring the
+last sum to be at most \(-1\), by positive
+rescaling. Such a polyhedron contains a rational
+point, for example by elimination of its finitely
+many linear inequalities over the rationals.
+\end{proof}
+The same argument applies to a finite transition
+matrix: introduce nonnegative entries and unit
+row-sum equalities, and separate the resulting
+linear feasibility system. The generator test
+uses the cone of instantaneous transfers, not the
+whole cone of positive polynomial curves.
+It is an application of classical linear separation
+and Farkas duality, not a new general separation
+theorem. The certificate size is finite for fixed
+\(p\), but this does not solve simultaneous search
+over unknown \(p\) and generators.
+
+\subsection*{Direct obstruction for the earlier static quintic}
+Consider the six-coordinate static probability family
+in the companion rank-deficient paper
+\cite{rankdef}, including its positive-interior mixture.
+Use the order of decoder values
+\((0,a,b,1-b,1-a,1)\), with \(a=113/1000,b=189/500\).
+In that paper's notation its probability coordinates
+are the mixture, of respective weights \(199/200\)
+and \(1/200\), of
+\[
+ (P_1(1-x),P(x),Q(x),Q(1-x),P(1-x),P_1(x))
+\]
+and
+\[
+ ((1-x)^2,x(1-x)/2,x(1-x)/2,
+             x(1-x)/2,x(1-x)/2,x^2).
+\]
+Here \(P=(25/2)x(1-x)^2(x-17/25)^2\),
+\(Q=(137/5)x^2(1-x)(x-43/50)^2\), and
+\(P_1=x-aP-bQ-(1-b)Q(1-x)-(1-a)P(1-x)\).
+Normalization, positivity and the risk bound were
+established in the earlier manuscript.
+
+The degree-five coefficient matrix \(C\) is square.
+The accompanying standard-library rational certificate
+constructs it from these exact formulas and checks
+\[
+ \det C=\frac{483991544549181423609}{40000000000000000}
+             \ne0.
+\]
+For \(F(x)=9x/10\), the only possible transition
+matrix, even without any regularity assumptions on
+the family of kernels, is
+\[
+ P=C^{-1}\operatorname{diag}(1,9/10,\ldots,(9/10)^5)C.
+\]
+Indeed coefficient comparison of \(p(F(x))=p(x)P\)
+gives this equality and invertibility makes it unique.
+Its entry in row five and column three (one-based)
+equals
+\[
+ -\frac{2083911944072719248}{20267690806884765625}<0.
+\]
+Thus one fixed affine homothety already fails stochastic
+realizability. The certificate uses exact Gaussian
+elimination and verifies the entire matrix equation
+as well as the negative entry. This independently
+establishes the earlier static-versus-dynamic
+obstruction without a minimax lower bound, a tree
+representation or a limiting generator argument.
+Proportional subdivision cannot cure the failure:
+composition with fixed subdivision and merging
+would induce the forbidden kernel on the original
+experiment. No claim follows that every low-risk
+eight-state experiment admits such a full-rank
+obstruction.
 
 \section{First variations of arbitrary-width deep products}
 Let \(W_i:\R^{d_{i-1}}\to\R^{d_i}\) be a chain of
@@ -331,5 +447,8 @@ companion working proof, 8 December 2026.
 \bibitem{endpoint} Researcher C, \emph{Endpoint probes and exact
 determining horizons for full-rank rectangular deep
 factorizations}, companion working proof, 8 December 2026.
+\bibitem{rankdef} Researcher C, \emph{Rank-deficient affine Markov
+lifts: quartic certificates and spectral denominator obstructions},
+companion working proof, 8 December 2026.
 \end{thebibliography}
 \end{document}
