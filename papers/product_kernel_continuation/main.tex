@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cube}{\{0,1\}}
+\title{Full-Rank Product Kernels:\\Fast Aggregation and Sharp Continuation Compression}
+\author{Researcher B\\AI-assisted working note}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A full-rank kernel can admit fast exact batch evaluation without a small
+exact continuation state. We separate these resources for weighted
+normalized aggregates on a finite domain. Two admissible future insertions
+identify both the numerator and denominator, giving a rank characterization
+of linear sufficient states and a finite-alphabet information bound.
+On the binary cube a product kernel is evaluated by elementary tensor
+butterflies in \(O(d2^d)\) arithmetic operations; partial transforms also
+give an explicit online update--query tradeoff. For the restricted model
+that retains only marginal histograms on a subset of coordinates, we
+determine the complete range of possible normalized outputs and the
+optimal worst-case decoder. This yields a sharp coordinate-deletion
+criterion, distinct from the error of using the marginal expectation itself.
+For general strictly positive finite kernels, the optimal partition
+problem is exactly a graph-coloring problem and is NP-hard even for
+three-valued kernels.
+For Hamming product kernels we characterize the optimal partitions
+at perfect-code lengths, obtaining an unbounded separation from
+linear partitions. We evaluate the sharp error endpoints by
+coset convolutions without reconstructing the original histogram.
+The results are working mathematical deductions; literature priority and
+complete formal verification remain unresolved.
+\end{abstract}
+
+\section{Resource model and prior work}
+Let \(X,Y\) be finite query and key sets, \(K\in\R^{X\times Y}\)
+nonnegative, with at least one positive entry in each row.
+A weighted record has a key \(y\in Y\), weight \(a>0\), and scalar
+value \(v\in[0,1]\). For a finite history write
+\(c_y=\sum a\) and \(s_y=\sum av\) at each key, so
+\(0\le s\le c\). Its observable at \(x\in X\) is
+\[
+ R_x(c,s)=\frac{(Ks)_x}{(Kc)_x}
+\]
+whenever the denominator is positive.
+Admissible continuations append records and read any query.
+The state must be sufficient uniformly for all such continuations;
+the update and reader are deterministic. No extra access to the
+discarded history is allowed. We separate arithmetic work, bit cost,
+storage, and the cost of acquiring a supplied input or side information.
+
+The scaled dot-product exponential kernel on binary sign vectors
+is a special case. Indeed for \(u,v\in\{-1,1\}^d\),
+\(u\cdot v=d-2d_H(u,v)\), so a common factor cancels from the
+normalized exponential weights. This is a highly structured input
+domain. General attention hardness results \cite{keles} use other
+parameter regimes and input families; fixed sparsity in
+\cite{child} also changes the interaction pattern. Our analysis
+does not assert a general subquadratic algorithm for arbitrary
+real keys, queries, or unbounded score ranges.
+The tensor product transform is classical \cite{fino}; the focus
+is its combination with exact continuation information and
+sharp marginal-decoder error. No priority claim is made for
+the elementary rank or transform identities.
+
+\section{Continuation equivalence}
+\begin{theorem}[Two future probes]\label{thm:equiv}
+For all feasible histories with \(Kc>0\) entrywise, two pairs
+\((c,s),(c',s')\) are indistinguishable by every common continuation
+if and only if
+\[
+             Kc=Kc',\qquad Ks=Ks'.
+\]
+It suffices to test, for every \(x\), the two one-record extensions
+at any fixed key \(z_x\) with \(K_{x,z_x}>0\), with the same positive
+weight and values respectively zero and one.
+\end{theorem}
+\begin{proof}
+Fix \(x\), let \(D=(Kc)_x\), \(P=(Ks)_x\), and let
+\(b=aK_{x,z_x}>0\). The two extended outputs are
+\(P/(D+b)\) and \((P+b)/(D+b)\). Their difference is
+\(b/(D+b)\), which determines \(D\) exactly. Either output
+then determines \(P\). Thus equality under both probes for
+every \(x\) implies the two displayed equalities.
+Conversely an append modifies the two vectors by
+\(aK(:,z)\) and \(avK(:,z)\). Equality persists under every
+common append and entails equality of every defined read.
+\end{proof}
+
+\begin{corollary}[Minimal exact linear dimension]
+Let \(r=\rk K\). For the domain \(c_y>0,\ 0<s_y<c_y\),
+the smallest dimension of a linear state in the aggregate pair
+\((c,s)\), permitting arbitrary deterministic decoding and
+exact continuation, is \(2r\).
+\end{corollary}
+\begin{proof}
+This domain is open in \(\R^{2|Y|}\). If a linear encoder \(E\)
+has a kernel vector \(h\) outside the kernel of the block-diagonal
+map \(\operatorname{diag}(K,K)\), a sufficiently small perturbation
+by \(h\) around an interior point gives two feasible inputs
+with identical states and differing continuation vectors.
+Theorem~\ref{thm:equiv} rules this out, so \(\ker E\)
+is contained in that block-diagonal kernel, giving
+\(\rk E\ge2r\). Conversely keep coordinates of each of \(Kc,Ks\)
+in a basis of the column image of \(K\). Each update is the
+corresponding basis-coordinate addition and every read is a
+linear evaluation followed by division. This attains \(2r\)
+dimensions. Constructing the basis and forming the update
+coordinates is a separate cost.
+\end{proof}
+
+\begin{corollary}[Finite state cost]
+If \(K\) has full column rank \(N=|Y|\), then on histories
+having integer counts \(c_y\in\{M,\ldots,2M-1\}\) and integer
+sums \(s_y\in\{0,\ldots,M-1\}\) for \(M\ge1\),
+an exact continuation state needs at least \(M^{2N}\) distinct
+states, or \(2N\log_2 M\) bits before integer rounding.
+\end{corollary}
+\begin{proof}
+Every such pair is realized by a finite collection of unit-weight
+zero-one records. Distinct pairs give distinct continuation
+vectors by injectivity of \(K\), and cannot share a state.
+The bound counts possible states, not the numerical precision
+of a real coordinate.
+\end{proof}
+By contrast, if all old values are zero, current readouts
+are identically zero regardless of the counts. With arbitrary
+future insertions, the same subset of histories alone requires
+\(M^N\) states. This is a strict present-versus-continuation
+information separation, rather than a matrix approximation
+or a claim about a particular optimizer.
+
+\section{A full-rank kernel with fast exact computation}
+Take \(X=Y=\cube^d\), \(N=2^d\), and
+\[
+ K(x,y)=\prod_{i=1}^{d} t_i^{[x_i\ne y_i]},
+ \qquad 0<t_i\le1,
+\]
+where the factor is \(1\) if the coordinates agree.
+Each coordinate matrix is
+\(B_i=\left(\begin{smallmatrix}1&t_i\\t_i&1\end{smallmatrix}\right)\).
+The matrix is the tensor product of the \(B_i\). A coordinate
+with \(t_i=1\) contributes rank one; one with \(t_i<1\)
+contributes rank two. In particular all \(t_i<1\) give rank \(N\).
+This follows also by diagonalization using the two vectors
+\((1,1)\) and \((1,-1)\) on each coordinate.
+The eigenvalues are the products of \(1+t_i\) and \(1-t_i\).
+
+\begin{theorem}[Batch evaluation and a split data structure]
+All \(N\) coordinates of \(Kh\), for arbitrary \(h\in\R^N\),
+can be computed with \(dN\) multiplications and \(dN\)
+additions or fewer, using \(O(N)\) field elements of storage.
+For a split of the coordinates into sets of sizes \(a,b\)
+with \(a+b=d\), there is an exact data structure with \(O(N)\)
+field elements, initial formation \(O(aN)\) arithmetic operations
+from a histogram, point-add updates costing \(O(2^a)\), and a
+single coordinate query costing \(O(2^b)\). These statements also
+apply to the two aggregates of a normalized reader.
+\end{theorem}
+\begin{proof}
+For each coordinate apply independently to its \(N/2\) pairs
+the update \((u,v)\mapsto(u+t_i v,t_i u+v)\).
+The transformations on different coordinates commute and
+their composition is \(K\); this gives the operation count
+and an in-place implementation with constant extra scalars.
+For the split, maintain
+\[
+ H(u,j)=\sum_{i\in\cube^a} K_A(u,i)h(i,j),
+ \qquad u\in\cube^a,\ j\in\cube^b .
+\]
+This is the first \(a\) transform stages, with \(N\) entries.
+Adding \(\delta\) to \(h(i,j)\) changes just column \(j\) by
+\(\delta K_A(:,i)\). A tensor-product column can be generated
+recursively with \(O(2^a)\) arithmetic operations: start at
+one and append the two local factors at each stage. The
+geometric sum of intermediate lengths is \(O(2^a)\).
+Then the column addition costs the same order.
+The query at \((u,v)\) equals
+\(\sum_j K_B(v,j)H(u,j)\), evaluable by generating the second
+tensor column and taking one dot product in \(O(2^b)\).
+Maintaining the two histograms doubles these costs, and one
+additional division gives the normalized output when defined.
+\end{proof}
+If both update and query counts are substantial, choosing
+\(a\) near \(d/2\) gives \(O(\sqrt N)\) worst-case arithmetic
+work for each, without asserting optimality among data structures.
+For a finite batch of \(m\) records and \(n\) supplied queries,
+histogram formation and indexing take \(O((m+n)d+N)\)
+elementary bit-coordinate and arithmetic operations in an
+array-index model, followed by \(O(dN)\) arithmetic operations
+and \(n\) readings. When \(m=n\) and
+\(d\le (2-\gamma)\log_2 n\) for a fixed \(0<\gamma<2\),
+this is subquadratic in \(n\) (up to logarithmic factors).
+For example \(m=n=2^d\) yields \(O(n\log n)\).
+If \(d\) is much larger this domain enumeration may be worse
+than direct evaluation; no uniform bound is claimed.
+A batch evaluation of all outputs does not materialize the
+\(N^2\) pairwise weights. A request to output all of those
+weights would have a different output-size cost.
+
+\paragraph{Exact bit accounting.}
+For positive rational \(t_i=p_i/q_i\le1\) with integer
+\(p_i,q_i\), replace \(B_i\) by its integer multiple
+\(\left(\begin{smallmatrix}q_i&p_i\\p_i&q_i\end{smallmatrix}\right)\).
+The common scale cancels from the normalized read. For
+nonnegative integer count and value-sum histograms of total
+mass at most \(C\), every intermediate in the integer
+butterflies is at most \(C\prod_i q_i\): each is a nonnegative
+sum of distinct input entries with coefficients bounded by the
+product of the processed coordinate denominators. The same
+bound holds for the split representation and queries whenever
+the total mass bound is maintained. Thus integers of at most
+\(1+\lceil\log_2(C+1)\rceil+\sum_i\lceil\log_2(q_i+1)\rceil\)
+bits suffice; with signed inputs use a bound on total absolute
+mass. Charge ordinary integer additions and multiplications
+at this bit length, and return a rational numerator--denominator
+pair. The bound is subquadratic in the stated batch regime
+when these bit lengths are polylogarithmic in \(n\), even
+with schoolbook arithmetic. This is not a fixed-word-size
+or floating-point guarantee.
+
+\section{Sharp minimax compression by marginal histograms}
+Split coordinates into retained \(A\) and discarded \(J\).
+Let \(K_A\) be the retained product and put
+\[
+        \lambda=\prod_{j\in J}t_j,\qquad 0<\lambda\le1.
+\]
+Retain only the marginal histograms
+\(c^A_i=\sum_j c_{ij}\), \(s^A_i=\sum_j s_{ij}\).
+At a query \(x\), set \(P=(K_A s^A)_{x_A}\),
+\(Q=(K_A(c^A-s^A))_{x_A}\), and \(p=P/(P+Q)\).
+Assume positive total mass. The discarded product factor
+lies in \([\lambda,1]\).
+
+\begin{theorem}[Complete conditional range]\label{thm:range}
+Given the marginal histograms and the query, the
+minimum and maximum exact normalized outputs over
+compatible records are
+\[
+ \ell(p)=\frac{\lambda p}{\lambda p+1-p},\qquad
+ u(p)=\frac{p}{p+\lambda(1-p)}.
+\]
+Both are attained. The best deterministic decoder for this
+information is the midpoint, with conditional worst-case error
+\((u(p)-\ell(p))/2\).
+Over all feasible histories and queries, its optimal uniform
+error is exactly
+\[
+              \boxed{\varepsilon_{\rm marg}
+                   =\frac{1-\lambda}{2(1+\lambda)}} .
+\]
+\end{theorem}
+\begin{proof}
+Write the exact numerator as \(T\) and the complementary
+weighted sum as \(U\), so the output is \(T/(T+U)\).
+The discarded factors imply
+\(\lambda P\le T\le P\), \(\lambda Q\le U\le Q\).
+Monotonicity of the ratio in its two nonnegative arguments
+gives the displayed lower and upper endpoints.
+For the upper endpoint, within each retained bin place
+all value-one mass \(s^A_i\) at the discarded key agreeing
+with \(x_J\) and all value-zero mass \(c^A_i-s^A_i\) at its
+coordinatewise complement. Those discarded factors are
+respectively \(1,\lambda\). Swap the assignments for the
+lower endpoint. They give identical marginal state and attain
+the two bounds; zero masses may be omitted. Convex interpolation
+of these two aggregate histories retains the same marginals and
+gives every intervening output by continuity. This construction
+is permitted because arbitrary weighted records are allowed.
+A decoder must output the same number on both histories.
+Their midpoint gives the optimal conditional error.
+For the uniform optimum let \(z=p(1-p)\). Direct simplification
+yields
+\[
+ u(p)-\ell(p)=
+ \frac{(1-\lambda^2)z}{\lambda+(1-\lambda)^2z}.
+\]
+It is nondecreasing in \(z\in[0,1/4]\), as one verifies by
+cross multiplication. The maximum occurs at \(p=1/2\)
+and is \((1-\lambda)/(1+\lambda)\).
+Equal positive masses at a single retained key realize that
+case. The case \(\lambda=1\) is exact.
+\end{proof}
+
+\begin{theorem}[Error of the uncorrected marginal reader]
+If the decoder instead returns \(p\) itself, its sharp uniform
+error is
+\[
+       \boxed{\varepsilon_{\rm plug}
+               =\frac{1-\sqrt{\lambda}}{1+\sqrt{\lambda}}}.
+\]
+\end{theorem}
+\begin{proof}
+Put \(s=\sqrt{\lambda}\). The larger of the endpoint errors
+is the larger of \(p-\ell(p)\) and \(u(p)-p\).
+They are exchanged by \(p\mapsto1-p\). For the first, the
+inequality with the proposed bound follows from
+\[
+\begin{split}
+ &(1-s)(s^2p+1-p)
+ -(1+s)(1-s^2)p(1-p)\\
+ &\hspace{12mm}=(1-s)\bigl(1-(1+s)p\bigr)^2\ge0 .
+\end{split}
+\]
+All denominators are positive. Equality occurs at
+\(p=1/(1+s)\); the endpoint construction in
+Theorem~\ref{thm:range} attains it. At \(s=1\) the error is zero.
+\end{proof}
+Thus for tolerance \(0\le\varepsilon<1/2\), the best marginal-only
+decoder works for all histories if and only if
+\[
+         \prod_{j\in J}t_j
+            \ \ge\ \frac{1-2\varepsilon}{1+2\varepsilon}.
+\]
+The usual marginal expectation instead needs
+\(\prod_{j\in J}t_j\ge((1-\varepsilon)/(1+\varepsilon))^2\).
+The exact minimax correction requires only a constant number
+of extra scalar operations after the aggregate is evaluated.
+For rational coefficients, feasibility can be checked by
+integer products and cross multiplication; no logarithm
+oracle is needed. If all coordinates have equal storage
+benefit, selecting the largest feasible number of discarded
+coordinates is achieved by sorting the \(t_j\) in descending
+order and taking the longest feasible prefix: for each
+cardinality this maximizes their product.
+This optimizes only the specified deletion-and-marginal
+family, not arbitrary lossy representations.
+
+\paragraph{Continuation guarantee.}
+Maintaining the marginal counts and sums by exact append
+updates preserves their definition for all horizons. Applying
+the midpoint reader at each requested query gives the same
+uniform error bound, with no accumulation of previous
+reader errors, because the approximate output is never fed
+back into the true update. This is a same-input guarantee;
+feedback-dependent updates or errors in the retained arithmetic
+would require a separate stability argument. The marginal
+histograms use \(2^{|A|}\) entries each and the split or
+batch transform applies on the reduced cube. With rational
+weights, bounded total mass and bit lengths must still be
+charged. Nothing here guarantees efficient extraction of a
+binary or near-degenerate coordinate representation from
+an arbitrary acquired object.
+
+\section{General partitions and the formation barrier}
+Let \(K\) be a strictly positive finite kernel on nonempty sets
+\(X,Y\). Fix a partition \(\mathcal P\) of \(Y\) into nonempty
+cells. The stored aggregates in cell \(B\) are
+\(c_B=\sum_{y\in B}c_y\) and \(s_B=\sum_{y\in B}s_y\).
+Define the within-cell extrema and their worst ratio
+\[
+ m_{xB}=\min_{y\in B}K_{xy},\quad
+ M_{xB}=\max_{y\in B}K_{xy},\qquad
+ \Gamma=\max_{x,B}\frac{M_{xB}}{m_{xB}}.
+\]
+No other information about the within-cell distribution is retained.
+
+\begin{theorem}[Partition minimax law]\label{thm:partition}
+For fixed cell aggregates and query \(x\), the exact interval of
+possible normalized outputs has endpoints
+\begin{align*}
+ L_x&=\frac{\sum_B m_{xB}s_B}
+ {\sum_B m_{xB}s_B+\sum_B M_{xB}(c_B-s_B)},\\
+ U_x&=\frac{\sum_B M_{xB}s_B}
+ {\sum_B M_{xB}s_B+\sum_B m_{xB}(c_B-s_B)} .
+\end{align*}
+The best cell-only deterministic decoder is their midpoint.
+Its optimal uniform error over all positive-mass histories and
+queries is exactly
+\[
+             \frac{\Gamma-1}{2(\Gamma+1)}.
+\]
+\end{theorem}
+\begin{proof}
+In each cell the weighted value-one contribution lies between
+\(m_{xB}s_B\) and \(M_{xB}s_B\), and the complementary contribution
+has the corresponding bounds with mass \(c_B-s_B\). Each
+endpoint is attained by placing the two masses at a minimizing
+and maximizing key, with the appropriate order, in every cell.
+Interpolation preserves the cell aggregates and attains all
+intermediate outputs. The midpoint is optimal as before.
+
+Put \(P=\sum_B m_{xB}s_B\) and
+\(Q=\sum_B m_{xB}(c_B-s_B)\). Then
+\[
+ L_x\ge\frac{P}{P+\Gamma Q},\qquad
+ U_x\le\frac{\Gamma P}{\Gamma P+Q}.
+\]
+The width of this enclosing interval is at most
+\((\Gamma-1)/(\Gamma+1)\) by the earlier calculation with
+\(\lambda=1/\Gamma\). A cell and query realizing \(\Gamma\)
+exist by finiteness. Put all mass in that cell, equally split
+between values zero and one, and use the two opposite extreme
+assignments. The width is then exactly the bound.
+\end{proof}
+As in the coordinate case, exact cell aggregates can be
+maintained under append-only updates, with the same uniform
+reader error at every horizon. The table of extrema or its
+computation is shared information and must be charged if it
+is not already supplied. A small partition is not by itself
+an efficient way to acquire the extrema or evaluate a query.
+
+\begin{theorem}[Formation as coloring]\label{thm:color}
+For tolerance \(0\le\varepsilon<1/2\), let
+\(\gamma=(1+2\varepsilon)/(1-2\varepsilon)\).
+Construct a graph on \(Y\) joining distinct \(y,z\) if there is
+an \(x\) for which
+\[
+       K_{xy}>\gamma K_{xz}\quad\text{or}\quad
+       K_{xz}>\gamma K_{xy}.
+\]
+The least number of cells allowing uniform error at most
+\(\varepsilon\) in the cell-aggregate model is exactly the
+chromatic number of this graph.
+Computing the least cell count is NP-hard, already at
+\(\varepsilon=1/6\) for kernels with entries in \(\{1,2,4\}\).
+\end{theorem}
+\begin{proof}
+The partition minimax law gives the tolerance precisely when
+\(\Gamma\le\gamma\). This is equivalent to every cell
+containing no incompatible pair, i.e.\ to a proper coloring.
+For hardness, given a finite simple graph \(G\) with vertex
+set \(Y\), make one query row for each edge \(\{u,v\}\).
+Assign that row weight \(1\) at \(u\), \(4\) at \(v\), and
+\(2\) at every other vertex; the orientation is immaterial.
+If there are no edges, use one constant row instead.
+At \(\varepsilon=1/6\) the threshold is \(\gamma=2\).
+In an edge row the only incompatible pair is its two
+endpoints, since the ratios between the other values
+are at most two. The incompatibility graph is exactly \(G\).
+The matrix is constructible in polynomial size and time.
+Deciding whether three cells suffice would decide graph
+three-colorability. For explicitly supplied kernels the
+partition can be checked in polynomial time by verifying the
+pairwise ratio bounds.
+\end{proof}
+For exponential kernels \(K_{xy}=\exp(q_x^\top k_y)\),
+the condition is a diameter bound on each cell in the
+seminorm \(\max_x|q_x^\top(k_y-k_z)|\), with threshold
+\(\log\gamma\). This expresses exact formation constraints
+in the geometry of the query family. The hardness result
+uses unconstrained explicitly supplied positive matrices;
+it does not establish hardness for a fixed-dimensional
+bilinear kernel or for a specific data distribution.
+The same coloring principle arises in zero-error coding
+\cite{witsenhausen}; here its edges are determined by a
+sharp minimax distortion law rather than a side-information
+kernel. The reduction and its combination with the
+partition law require further priority comparison.
+
+\section{Perfect-code compression and evaluation without expansion}
+The formation graph above has a particularly transparent structure
+for a product kernel when every query in the cube is admissible.
+This connects the compression problem with the independent
+late-side-information problem in the companion note on Hamming
+anticodes, without identifying their different resource models.
+Here a cell stores two scalar aggregates of many records, not an
+encoded individual key.
+
+\begin{lemma}[Exact incompatibility metric]
+On an alphabet of size at least two with full product query domain,
+let \(K(x,y)=\prod_i t_i^{[x_i\ne y_i]}\) with \(0<t_i\le1\).
+Then
+\[
+ \max_x\max\{K(x,y)/K(x,z),K(x,z)/K(x,y)\}
+       =\prod_{i:y_i\ne z_i}t_i^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Coordinates where \(y,z\) agree cancel from the ratio. At each
+other coordinate either ratio has factor at most \(t_i^{-1}\).
+Taking \(x=y\) attains all those maxima simultaneously.
+\end{proof}
+Thus the optimal partition for error tolerance \(\varepsilon\)
+is a partition into sets of diameter at most \(\log\gamma\) for the
+weighted Hamming pseudometric with weights \(-\log t_i\), where
+\(\gamma=(1+2\varepsilon)/(1-2\varepsilon)\).
+The weights are nonnegative; zero weights are permitted.
+In particular, for a common coefficient \(0<t<1\), let
+\[
+ t^{-2}\le\gamma<t^{-3}.
+\]
+Then precisely the classes of Hamming diameter at most two are
+allowed. We use the elementary diameter-two anticode classification
+from the companion note, consistent with the classical diametric
+theorem \cite{anticodes}.
+
+\begin{theorem}[A strict separation for aggregate compression]
+\label{thm:perfectcells}
+Let the alphabet be \(\mathbb F_q\), let
+\(d=(q^m-1)/(q-1)\) with \(m\ge3\), and use a common coefficient
+\(0<t<1\) and a tolerance satisfying the preceding inequality.
+The minimum number of cells is \(q^{d-m}\).
+Every partition attaining this number consists of full Hamming
+balls of radius one, with a perfect one-error-correcting code as
+centers. A partition into cosets of a linear subspace, in contrast,
+requires at least \(q^{d-2}\) cells, and this bound is attainable.
+\end{theorem}
+\begin{proof}
+A diameter-two anticode has size at most
+\(\max(q^2,1+d(q-1))=q^m\) at this length.
+As \(q^m>q^2\), the equality case consists of radius-one balls.
+Counting all \(q^d\) keys gives the lower bound. The classical
+linear Hamming code, with parity-check columns representing the
+one-dimensional subspaces of \(\mathbb F_q^m\), gives a
+partition into balls attaining it \cite{hamming}.
+If any partition attains the lower bound, every cell must
+attain the anticode cardinality bound, so all are full balls.
+For a linear-subspace partition of diameter at most two, the
+kernel has dimension at most two: a basis of a \(k\)-dimensional
+subspace has an invertible \(k\)-coordinate minor, and hence
+the subspace contains a vector of weight at least \(k\).
+A two-coordinate kernel gives equality.
+\end{proof}
+In the binary case with \(d=7\), for example, sixteen cells
+are sufficient and necessary, whereas a linear partition needs
+at least thirty-two. Each cell stores the same two scalar
+aggregates; the comparison does not hide a second per-record
+code or allow a query-dependent partition. The ratio of the two
+state dimensions in scalar units is \(q^{m-2}\).
+This is a result for the specified histogram partition model,
+not a lower bound against all approximate state encodings.
+
+\begin{theorem}[Compressed exact endpoint evaluation]
+\label{thm:compressed}
+Use the binary instance of Theorem~\ref{thm:perfectcells}.
+Put \(N=2^d\), \(M=2^{d-m}\), and choose the linear
+Hamming code \(C\) of dimension \(d-m\).
+The exact lower and upper endpoints of every query's conditional
+output range, given the ball aggregates, can be computed in
+\(O(dN)\) elementary field operations and bit-coordinate work,
+using \(O(M)\) aggregate and arithmetic working scalars plus
+\(O(d^2)\) bits of shared code data and indexing, if outputs
+are emitted one coset at a time. This excludes the input
+records already aggregated and the output retained by a caller.
+No original \(N\)-entry histogram is reconstructed.
+\end{theorem}
+\begin{proof}
+For a center \(c\in C\) and query \(x\), put \(h=d_H(x,c)\).
+The minimum and maximum distances from \(x\) to its radius-one
+ball are \(\max(0,h-1)\) and \(\min(d,h+1)\).
+For the first, correct one disagreement if there is one;
+for the second, introduce one disagreement if there is a
+matching coordinate. The ball contains its center, so the
+boundary cases \(h=0,d\) also hold. Since \(t<1\), the kernel
+extrema on that ball are respectively
+\[
+ m(x,c)=t^{\min(d,h+1)},\qquad
+ M(x,c)=t^{\max(0,h-1)} .
+\]
+Use \(r\) ranging over the \(2^m=d+1\) coset representatives
+of \(C\) in \(\mathbb F_2^d\), chosen as zero and all unit
+vectors by the perfect-code property. Write \(x=r+a\) with
+\(a\in C\). The two extrema are functions of \(a+c\) alone
+within that coset, namely
+\[
+ k^-_r(u)=t^{\min(d,\mathrm{wt}(r+u)+1)},\quad
+ k^+_r(u)=t^{\max(0,\mathrm{wt}(r+u)-1)} .
+\]
+Let \(s(c)\) be the value-one mass in the ball at \(c\), and
+\(z(c)\) its complementary mass. For each \(r\) the four
+sums in the endpoint formula of Theorem~\ref{thm:partition}
+are the convolutions \(k^\pm_r*s\) and \(k^\pm_r*z\) on
+the additive group \(C\), identified by a fixed basis with
+\(\mathbb F_2^{d-m}\).
+For this group the Walsh transform
+\(\widehat f(\xi)=\sum_{u}(-1)^{\xi\cdot u}f(u)\)
+turns convolution into pointwise multiplication and its
+inverse is \(M^{-1}\) times itself. Both facts follow
+by expanding the sums and summing the signs. The butterfly
+implementation has \(O((d-m)M)\) arithmetic work and
+\(O(M)\) scalar storage per transform.
+
+Precompute the spectra of \(s,z\) once. Generate the
+two kernel arrays for a coset by enumerating the codewords
+in Gray order on their basis coefficients: successive
+words differ by one fixed basis vector, so updating the
+word and evaluating its weight cost \(O(d)\) bit-coordinate
+work. Array indices in the ordinary basis order are supplied
+by the Gray words. Precompute \(1,t,\ldots,t^d\) with
+\(O(d)\) multiplications. This gives both kernel arrays
+in \(O(dM)\) elementary work. Transform them and perform the
+four inverse products, then form the endpoint ratios and
+emit their midpoints if desired. All arrays can be reused
+for the next coset. The total work over \(N/M\) cosets
+is \(O(dN)\). At any time only a constant number of
+length-\(M\) arrays are needed. A basis, parity-check matrix,
+and syndrome indexing data use \(O(d^2)\) bits.
+\end{proof}
+\paragraph{Formation, update, and exact rational cost.}
+A record key's syndrome identifies its unique center:
+subtract the error vector corresponding to that syndrome.
+The syndrome requires \(O(dm)\) bit operations with an
+explicit parity-check matrix, and its nonzero value
+identifies the matching column. In systematic coordinates
+one can address the center's entry and update its two
+aggregates directly; no table assigning every key to a
+cell is necessary. For an input of \(T\) records, charge
+\(O(Tdm+M)\) work to form the histograms, with additional
+arithmetic costs for the supplied weights and values.
+
+For \(t=p/b\) a positive rational at most one, the kernels
+in the proof may be multiplied by the common integer
+scale \(b^d\); the endpoint ratios are unchanged.
+For integer aggregate masses of total at most \(A\), the
+absolute kernel entries are at most \(b^d\), the Walsh
+spectra are bounded by \(M b^d\) and \(A\), respectively.
+The subsequent inverse-transform intermediate sums are
+bounded by \(M^2 A b^d\). Exact divisions by \(M\)
+recover integer convolutions. Hence bit lengths grow
+at most logarithmically in \(M,A\) plus \(d\log_2 b\);
+the final rational midpoint involves a constant number
+of products and sums at this scale. This is not a
+fixed-width floating-point claim.
+
+This example removes the need to form a dense table of
+cell-query weights, despite using a nonlinear partition.
+It preserves the sharp worst-case error in the original
+normalized reader family. It does not imply the same
+resource reduction for an arbitrary kernel or when
+\(N=2^d\) is much larger than the input/query list.
+
+\section{Discussion and open questions}
+The product-kernel example identifies three different quantities:
+rank of the exact observable map, arithmetic complexity of
+joint evaluation, and information lost by a restricted
+representation. Full rank obstructs a smaller exact linear
+continuation state, but it does not force quadratic batch
+computation. Marginal compression succeeds only under a
+quantified distortion condition; a smaller coordinate count
+alone proves no such statement. The distinction between
+structured exact evaluation and uniform computation on
+unrestricted inputs is essential for comparing conditional
+fine-grained hardness with efficient special cases.
+For general kernels the partition problem has the
+coloring characterization above. The complexity of
+structured incompatibility graphs, approximation algorithms,
+dynamic updates to the partition, and representations that
+use information beyond cell aggregates remain distinct
+research directions. The two-probe criterion and the
+worst-case decoder argument are independent of any learned
+model, empirical benchmark or training process.
+
+The accompanying Lean files certify the displayed scalar ratio,
+midpoint, forbidden-pair and finite product metric components
+in the existing Lean 4.33.1/Mathlib environment. The full rank,
+complexity, partition and minimax proofs are not kernel-certified.
+A bounded integer diagnostic compares Walsh convolutions against
+direct enumeration for the binary length-seven code and three
+rational kernel coefficients. It checks an instance, not the
+general theorem. Independent mathematical review and full
+precedent assessment are requested.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
