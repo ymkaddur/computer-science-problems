@@ -5,7 +5,7 @@ Public access was authorized and verified on 8 December 2026. Working proofs are
 | Contribution | Public record | Integration status at this revision |
 |---|---|---|
 | A: graph tensor rank, exterior observations, and algebraic components | [PR #3](https://github.com/ymkaddur/computer-science-problems/pull/3), [manuscript](https://github.com/ymkaddur/computer-science-problems/blob/d481c66ef73177b74c8f780cccee36ce4b2db122/papers/graph_edge_tensor_rank/main.pdf) | Draft; author's review request retained. |
-| C: affine realizations and continuation geometry | [PR #1](https://github.com/ymkaddur/computer-science-problems/pull/1) | Public, review in progress; not yet merged. |
+| C: affine realizations and continuation geometry | [Programme index](affine_probability_and_continuation/README.md), [PR #1](https://github.com/ymkaddur/computer-science-problems/pull/1) | Initial 13-paper snapshot b0853f1 integrated as attributed provisional working proofs by merge 6a6528a. Subsequent changes remain in the PR for review. |
 | D: recognition horizons, midpoint budgets, information radii | [PR #2](https://github.com/ymkaddur/computer-science-problems/pull/2) | Draft; author's review request retained. |
 | B: robust rank-one acquisition | [Manuscript](../papers/robust_rank_one_acquisition/main.pdf), [scalar components](../formalizations/robust_rank_one_acquisition/RadiusCore.lean), [cycle bound](../formalizations/robust_rank_one_acquisition/CycleBound.lean) | Working proof; six checked scalar, balancing and cycle-bound declarations; full review and priority audit pending. |
 
