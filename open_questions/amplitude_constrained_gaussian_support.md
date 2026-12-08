@@ -1,6 +1,6 @@
 # Cardinality of the exact capacity-achieving amplitude-constrained Gaussian experiment
 
-Status: explicitly posed external asymptotic gap; provisionally OPEN_SUPPORTED as of 8 December 2026. Independent current-status, proof and duplicate review pending.
+Status: OPEN_SUPPORTED, CSP-0015. Independent full proof replay remains pending.
 
 Let Y=X+Z with Z independent standard normal, and constrain |X|<=A almost surely. Let P_A^* be the unique mutual-information-maximizing input distribution; its support is finite. Write K(A)=|supp P_A^*|. Determine the sharp growth order of K(A) as A tends to infinity, closing the gap Omega(A^(4/3)) <= K(A) <= O(A^2). This concerns the exact optimum, not the smallest support achieving a specified nonzero capacity tolerance.
 

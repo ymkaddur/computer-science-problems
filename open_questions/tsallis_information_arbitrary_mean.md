@@ -1,6 +1,6 @@
 # Arbitrary-mean order-one-half Tsallis information on the Boolean cube
 
-Status: externally posed conjecture; provisionally OPEN_SUPPORTED as of 8 December 2026. Independent current-status, proof and duplicate review pending.
+Status: OPEN_SUPPORTED, CSP-0014. Independent full proof replay remains pending.
 
 Let X be uniform on {-1,1}^n and Y its coordinatewise rho-correlated noise version. For a Boolean function g, define T_rho g(y)=E[g(X)|Y=y], c=E[g], d=(1-|rho|)/2, and b(p)=2(sqrt(p)+sqrt(1-p)-1). Prove or disprove, for every n>=1, every g and 0<|rho|<0.9,
 b(c)-E[b(T_rho g)] <= b(1/2)-b(d),

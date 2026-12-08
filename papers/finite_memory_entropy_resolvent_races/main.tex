@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Finite-Memory Entropy Estimation\\by Logarithmic Resolvent Races}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study entropy estimation by a randomized, time-invariant
+finite-state machine processing independent samples of an unknown
+distribution. A logarithmic resolvent integral converts entropy
+estimation into generation of a Bernoulli signal using a geometric
+race with one stored symbol and one fixed-scale index.
+An exact stationary balance calculation allows the variable-duration
+race to drive a finite-state bias estimator without a clock.
+For fixed additive accuracy and failure probability this gives
+an asymptotic upper bound \(O(n\log^3 n)\) states, improving the
+\(O(n\log^4 n)\) dependence in Berg--Ordentlich--Shayevitz's
+2025 theorem for their asymptotic memory criterion.
+The construction works for every positive accuracy, without their
+Morris-counter bias floor. A uniform coupling bound further gives
+an explicit finite-time guarantee, with \(O(n\log^2 n\log\log n)\)
+samples at fixed accuracy and confidence. The sharp memory order
+remains open. The integral identity and binomial bias estimator are
+classical tools; the state-count construction is a working result
+pending independent review and a complete priority search.
+\end{abstract}
+
+\section{The exact resource and estimation contract}
+Let \(X_1,X_2,\ldots\) be independent samples of an unknown
+distribution \(p\) on an \(n\)-symbol alphabet.
+A finite-state machine has a predetermined initial state,
+a randomized transition depending only on the present state
+and next sample, and a fixed output assigned to each state.
+All transition probabilities and output values are fixed
+before observing \(p\), and may depend on \(n,\varepsilon,\delta\).
+No running sample count or free external clock is available.
+The target entropy, measured in bits, is
+\[
+ H_2(p)=-\sum_{i:p_i>0}p_i\log_2 p_i.
+\]
+We use the precise criterion of Berg, Ordentlich and Shayevitz
+\cite[Eq.\ (3)]{berg}:
+\[
+ \sup_{p\in\Delta_{n-1}}\limsup_{t\to\infty}
+    \Pr_p(|\widehat H(M_t)-H_2(p)|>\varepsilon)\le\delta .
+ \tag{1}
+\]
+This is a fixed-time asymptotic criterion, not a simultaneous
+guarantee over all times or a finite-sample bound.
+Their Theorems 1--2 give, at fixed accuracy above the
+Morris-counter error floor and fixed confidence, an upper
+bound \(O(n\log^4 n)\) and a lower bound \(\Omega(n)\).
+Section VII explicitly asks about the logarithmic overhead
+and the attainable accuracy floor. We preserve their
+randomized finite-state model and address part of this gap.
+All logarithms in our derivation are natural unless a
+base is specified.
+
+\section{A clock-free scalar Bernoulli signal}
+For \(0<v\le1\) define
+\[
+ g_v(t)=\frac{1}{1+v e^t}.
+\]
+Elementary integration gives the logarithmic resolvent identity
+\[
+ -\ln v=\int_{-\infty}^{\infty}(g_v(t)-g_1(t))\,dt,
+ \tag{2}
+\]
+since an antiderivative of the difference is
+\(\ln(1+e^t)-\ln(1+v e^t)\).
+The integrand is nonnegative, bounded by \(e^t\) for
+\(t<0\), and by \(e^{-t}/v\) for \(t>0\).
+
+Fix \(0<\varepsilon\le1,\ 0<\delta<1\), and set
+\[
+ \eta=\varepsilon\ln2,\quad
+ A=\ln(8/\eta),\quad B=\ln(8n/\eta),\quad D=A+B .
+\]
+Write \(H(p)=(\ln 2)H_2(p)\).
+On averaging (2) over a symbol sampled from \(p\),
+the two discarded tails outside \([-A,B]\) have total
+mass at most
+\[
+ e^{-A}+\sum_{i:p_i>0}p_i e^{-B}/p_i
+ \le e^{-A}+n e^{-B}=\eta/4.
+ \tag{3}
+\]
+No logarithm is evaluated at a zero-probability symbol.
+Let
+\[
+ L=\lceil 8D/\eta\rceil,\quad
+ \Delta=D/L,\quad t_j=-A+j\Delta\quad(0\le j<L).
+\]
+Each \(g_v\) is decreasing with total oscillation at
+most one, so its left Riemann sum on this interval
+differs from its integral by at most \(\Delta\).
+For a difference of two such functions the absolute
+error is at most \(2\Delta\le\eta/4\).
+Together with (3), this proves
+\[
+ \left|H(p)-D(\theta(p)-\theta_0)\right|\le\eta/2,
+ \tag{4}
+\]
+where
+\[
+ \theta(p)=\frac1L\sum_{j=0}^{L-1}\sum_{i:p_i>0}
+                       p_i g_{p_i}(t_j),\qquad
+ \theta_0=\frac1L\sum_{j=0}^{L-1}g_1(t_j).
+\]
+The offset \(\theta_0\) is a known program constant.
+
+\begin{lemma}[One-symbol, one-scale race]\label{race}
+For each \(j\), let \(s_j=e^{-t_j}\) and
+\(\rho_j=s_j/(1+s_j)\in(0,1)\).
+A machine first selects one fresh symbol \(i\) from \(p\)
+and a uniform independent scale \(j\).
+Thereafter, on each new sample, it ends the race with
+success with probability \(\rho_j\); otherwise it ends
+with failure if that sample equals \(i\), and continues
+otherwise.
+The conditional success probability is \(g_{p_i}(t_j)\).
+The expected number of samples in the race, after selecting
+\(i,j\), is at most \(1+8n/\eta\).
+The unconditional race outcome is Bernoulli with parameter
+\(\theta(p)\).
+\end{lemma}
+\begin{proof}
+The success and failure probabilities in each race step
+are \(r_j^+=\rho_j\) and \(r_{ij}^-=(1-\rho_j)p_i\).
+The exit probability \(d_{ij}=r_j^++r_{ij}^-\) is strictly
+positive. Summing a geometric series yields conditional
+success \(r_j^+/d_{ij}=s_j/(s_j+p_i)=g_{p_i}(t_j)\).
+The waiting time has mean \(1/d_{ij}\le1/\rho_j\le
+1+e^B=1+8n/\eta\).
+Average success over the independent selection of \(i,j\).
+\end{proof}
+The race does not count matches, sample time or elapsed
+iterations. Its only persistent race information is the
+selected symbol and the scale index. Independent private
+randomness is allowed by the model.
+Transition constants can even be chosen rational:
+take a rational \(b>1\) with \(\ln b\le\eta/8\);
+choose \(A,B\) as integer multiples of \(\ln b\) rounding
+the stated endpoints upwards, and use that step size.
+The tail and quadrature bounds remain valid, with
+\(D=O(\ln(n/\eta^2))\), \(L=O(D/\eta)\) when \(b\) is
+chosen with \(\ln b=\Theta(\eta)\).
+Then all \(s_j\) are integer powers of the rational
+number \(b\), and the race coins are rational.
+The decoder may still use fixed real constants, as
+permitted in the original model.
+
+\section{Stationary balance at ordinary sample times}
+A race's duration can depend on its outcome.
+Therefore it is not sufficient simply to assert that a
+bias estimator mixed at race boundaries is mixed at an
+arbitrary sample time. The following finite balance
+principle makes the required distinction.
+
+\begin{lemma}[Variable-duration phase composition]\label{phase}
+Let an outer finite chain have two row-stochastic
+transition matrices \(P^+,P^-\).
+On entering a start state with outer label \(k\),
+choose an auxiliary phase \(j\) with fixed probabilities
+\(w_j\) independent of \(k\), and enter state \((k,j)\).
+At this state, a success or failure occurs on each step
+with fixed probabilities \(r_j^+,r_j^-\ge0\), whose sum
+\(d_j\) belongs to \((0,1]\). Otherwise stay there.
+On success apply \(P^+\) to the outer label and return
+to a start state; on failure apply \(P^-\).
+Put \(\theta=\sum_j w_j r_j^+/d_j\).
+If \(\pi\) is stationary for
+\(P=\theta P^++(1-\theta)P^-\),
+then the whole augmented chain has a stationary law
+with outer marginal exactly \(\pi\).
+\end{lemma}
+\begin{proof}
+Let \(c=(1+\sum_j w_j/d_j)^{-1}\).
+Give start state \(k\) mass \(c\pi_k\) and
+race state \((k,j)\) mass \(c\pi_k w_j/d_j\).
+The influx from start plus the race self-loop equals
+\[
+ c\pi_k w_j+(1-d_j)c\pi_k w_j/d_j
+   =c\pi_k w_j/d_j .
+\]
+The influx to start label \(\ell\) is
+\[
+ \sum_{k,j}c\pi_k\frac{w_j}{d_j}
+       (r_j^+P^+_{k\ell}+r_j^-P^-_{k\ell})
+   =c(\pi P)_\ell=c\pi_\ell .
+\]
+Thus all balance equations hold. Summing over phases
+gives outer marginal \(c\pi_k(1+\sum_jw_j/d_j)=\pi_k\).
+All zero selection weights are harmless; their states
+have stationary mass zero. This argument uses no
+independence between duration and outcome.
+\end{proof}
+The construction is a finite Markov balance identity,
+not a bound on mixing time. It applies to many
+statistical signals computed in a random number of
+input steps. The crucial hypothesis is that the
+distribution of the selected auxiliary phase and its
+exit rates do not depend on the outer label.
+An arbitrary state-dependent holding time would instead
+reweight its stationary marginal.
+
+\section{An improved asymptotic state bound}
+\begin{theorem}\label{main}
+For \(n\ge2,\ 0<\varepsilon\le1,\ 0<\delta<1\),
+the entropy estimation problem (1) admits a finite-state
+machine with at most
+\[
+ \boxed{
+ \left(1+\left\lceil\frac{D^2}{\delta\eta^2}\right\rceil\right)
+ \left(1+n\left\lceil\frac{8D}{\eta}\right\rceil\right)
+ }
+ \tag{5}
+\]
+states, where \(\eta=\varepsilon\ln2\) and
+\(D=\ln(64n/\eta^2)\).
+In particular
+\[
+ S^*(n,\varepsilon,\delta)
+       =O_{\varepsilon,\delta}(n\log^3 n)
+\]
+for fixed positive accuracy and confidence.
+There is no positive lower cutoff on \(\varepsilon\)
+in (5).
+\end{theorem}
+\begin{proof}
+Take \(m=\lceil D^2/(\delta\eta^2)\rceil\).
+The outer label \(k\) lies in \(\{0,\ldots,m\}\).
+At each start state, consume one sample to select
+symbol \(i\), draw scale \(j\) uniformly, and enter
+race state \((k,i,j)\). Each race step is as in
+Lemma~\ref{race}. On a success, increment \(k\)
+with probability \((m-k)/m\), otherwise keep \(k\).
+On failure, decrement with probability \(k/m\),
+otherwise keep \(k\). Return to start.
+These are the two outer kernels \(P^+,P^-\).
+The number of possible states is exactly
+\((m+1)(1+nL)\). No hidden time index is required.
+
+The embedded outer chain driven by Bernoulli outcomes
+with parameter \(\theta(p)\in(0,1)\) has
+\(\operatorname{Bin}(m,\theta(p))\) as stationary law.
+This follows, for instance, by viewing the count as
+the count of \(m\) independent bits and resampling
+one uniform bit with that Bernoulli law.
+This count mechanism is the classical finite-memory
+bias estimator \cite{samaniego,berg}; it is not a
+new contribution of this construction.
+
+Apply Lemma~\ref{phase} with phases \((i,j)\),
+weights \(w_{ij}=p_i/L\) and the race rates specified
+above. The whole augmented chain has a stationary law
+with outer count marginal \(\operatorname{Bin}(m,\theta(p))\).
+Make every transition lazy with probability \(1/2\),
+by ignoring that sample and staying in the same state.
+The stationary law is unchanged and the reachable
+chain is aperiodic. For any \(p\), the states with
+positive selection weights and all start labels form
+one irreducible class: a race always exits eventually,
+success and failure have positive probability for
+any selected positive-probability symbol, and the
+outer count has positive neighbor transitions when
+available. Every such race phase is accessible from
+its start. Starting at the predetermined start
+state \(k=0\), the chain converges to the stationary
+law on this class, including when some \(p_i=0\).
+
+At every state with outer label \(k\) output
+\[
+ \widehat H=
+ \operatorname{clip}_{[0,\log_2 n]}
+      \left(\frac{D}{\ln 2}\left(\frac{k}{m}-\theta_0\right)\right).
+\]
+Under the stationary law,
+\(\Var(k/m)=\theta(p)(1-\theta(p))/m\le1/(4m)\).
+By Chebyshev's inequality,
+\[
+ \Pr\bigl(D|k/m-\theta(p)|>\eta/2\bigr)
+      \le\frac{D^2}{m\eta^2}\le\delta .
+\]
+By (4) and clipping, this bounds the stationary
+probability of an error larger than \(\varepsilon\).
+Convergence of the finite chain gives the same
+bound on the limiting error probability at ordinary
+sample times, not just race endpoints.
+The bound is independent of \(p\); taking the
+supremum in (1) proves the theorem.
+\end{proof}
+For varying accuracy, (5) has order
+\(O(n\ln^3(n/\eta^2)/(\delta\eta^3))\) in the stated
+range. It does not claim better dependence on
+\(\varepsilon\) than every prior theorem.
+The deterministic one-symbol alphabet is trivial.
+The preceding proof gives a uniform bound on the expected
+duration of an individual race (and a factor two
+increase under laziness). The next section supplies
+a separate uniform finite-time convergence estimate.
+We do not claim optimal sample complexity or uniform
+improvement over all previous finite-sample bounds.
+Formation of the fixed scales,
+random transition precision, transition description
+size, decoder constants and time are separate
+resources; (1) counts persistent states. The
+construction does not store a frequency table,
+match counter or running clock, and no free
+approximate counter is assumed.
+
+\section{Exponential confidence and a uniform finite-time guarantee}
+The dependence on failure probability in (5) can be
+improved without adding any phase variables.
+By the Hoeffding inequality for a binomial count,
+\[
+ \Pr\bigl(D|k/m-\theta(p)|>\eta/2\bigr)
+ \le 2\exp(-m\eta^2/(2D^2)).
+\]
+Consequently one can take
+\[
+ m=\left\lceil
+       \frac{2D^2}{\eta^2}\ln(2/\delta)
+     \right\rceil
+\]
+for the asymptotic guarantee with probability of failure
+at most \(\delta\). This replaces the \(1/\delta\) in
+the first factor of (5) by logarithmic dependence,
+without altering the asymptotic order in \(n\) for
+fixed accuracy and confidence.
+
+We also bound convergence at ordinary sample times.
+This part uses labeled bits only as a mathematical
+coupling of count processes, not as stored machine states.
+Put
+\[
+ \rho_*=\frac1{1+8n/\eta}.
+\]
+The race success probabilities \(\rho_j\) are at least
+\(\rho_*\), so the probability of exit from any race
+phase, under the lazy chain of Theorem~\ref{main},
+is at least \(\rho_*/2\).
+
+\begin{theorem}[Uniform finite-time convergence]
+For the lazy augmented chain of Theorem~\ref{main},
+its law at time \(t_1+t_2\), from any reachable
+initial state, is within total variation distance
+\[
+ (1-\rho_*/2)^{t_1}
+       +m(1-\rho_*/(4m))^{\lfloor t_2/2\rfloor}
+ \tag{6}
+\]
+of its stationary law, for all nonnegative integers
+\(t_1,t_2\). The bound is uniform over \(p\).
+\end{theorem}
+\begin{proof}
+The auxiliary phase consists of the start symbol
+or the stored pair \((i,j)\). Its transition law
+is independent of the outer label \(k\); the latter
+does not enter its selection or exit rates.
+From every race state the phase goes to start
+with probability at least \(\rho_*/2\).
+From start the lazy transition stays there with
+probability \(1/2\), again at least \(\rho_*/2\).
+Thus the auxiliary transition laws all contain
+a common point mass of size \(\rho_*/2\) at start.
+Couple the auxiliary chains from the given initial
+law and the stationary law by choosing this common
+part simultaneously. The remaining masses are
+nonnegative and may be coupled arbitrarily.
+The outer-label transitions can be sampled conditional
+on the chosen auxiliary transitions, using their
+original joint probabilities; hence both full chains
+have their proper marginal transition laws.
+At each step before phase agreement the conditional
+probability of agreement is at least \(\rho_*/2\).
+Once the phases agree, drive their phase selection,
+sample comparisons, race coins and success/failure
+outcomes identically. The probability of not yet
+agreeing in auxiliary phase after \(t_1\) steps is
+at most the first term of (6).
+
+Given phase agreement, couple the outer updates by
+representing each count as the number of ones in
+an array of \(m\) conceptual bits.
+At every race exit, choose the same uniformly
+random bit index in both arrays and set that bit
+to the common race outcome. The projection to
+counts has exactly the increment and decrement
+probabilities specified in the construction, so
+this introduces no extra memory requirement.
+Once a bit has been renewed, it stays equal in
+both arrays thereafter.
+
+Consider any fixed bit and a two-step block
+after auxiliary phase agreement. If the phase
+is start, with probability \(1/2\) it enters
+a selected race on the first step; with conditional
+probability at least \(\rho_*/2\) it exits on the
+second step. If instead it is already a race,
+the first step alone has exit probability at least
+\(\rho_*/2\). At an exit the uniform bit choice
+renews the specified bit with probability \(1/m\).
+Thus in either case the conditional probability of
+renewing that bit within the block is at least
+\(\rho_*/(4m)\), for every previous coupled history.
+Iterating the complementary probability through
+\(\lfloor t_2/2\rfloor\) blocks and taking a union
+bound over the \(m\) bits gives the second term
+of (6). If every bit has been renewed then both
+counts and auxiliary phases agree. The probability
+of failure of this coupling bounds total variation,
+which proves (6).
+\end{proof}
+For instance take the stationary failure budget
+\(\delta/2\), choosing
+\[
+ m=\left\lceil\frac{2D^2}{\eta^2}
+                   \ln(4/\delta)\right\rceil.
+\]
+Use the same quadrature and race construction as before.
+Taking
+\[
+ t_1=\left\lceil\frac2{\rho_*}\ln(4/\delta)\right\rceil,\qquad
+ t_2=2\left\lceil\frac{4m}{\rho_*}\ln(4m/\delta)\right\rceil
+\]
+makes (6) at most \(\delta/2\), by \(1-z\le e^{-z}\).
+At every sample time at least \(t_1+t_2\),
+the error probability is therefore at most \(\delta\):
+the stationary bound accounts for \(\delta/2\)
+and total variation accounts for the remaining half.
+Extra transitions cannot increase distance to stationarity.
+No clock is stored; the sample bound is an externally
+stated guarantee on when the estimate is sufficiently
+accurate, not a phase-dependent stopping rule.
+
+For fixed accuracy and confidence, this yields
+\(O(n\log^3 n)\) states and
+\(O(n\log^2 n\log\log n)\) input samples as \(n\to\infty\).
+The latter is an upper bound from this coupling,
+not a lower bound or an optimal sample complexity claim.
+For variable confidence the state expression uses
+\(m=O(D^2\eta^{-2}\ln(4/\delta))\), and the explicit
+time bound should be retained. This strengthens the
+earlier asymptotic theorem while preserving its exact
+time-invariant resource contract. It does not assert
+that the count or transition table can be formed
+or evaluated in constant arithmetic time.
+
+\section*{Proof and priority status}
+The classical logarithm identity, geometric race,
+stationary balance and binomial count estimator
+are credited as tools. The proposed improvement
+is their exact state-count composition in the
+specified asymptotic entropy model.
+The remaining logarithmic gap is not solved.
+Four finite phase-composition balance identities
+have been checked in the accompanying
+\texttt{PhaseComposition.lean}; the analytic truncation, quadrature and
+finite-chain convergence steps in this manuscript
+are mathematical proofs. Targeted searches and
+the original 2025 statement inform the comparison,
+but do not establish exhaustive scientific priority.
+Independent review is requested before claiming
+a resolved external open question.
+\begin{thebibliography}{9}
+\bibitem{berg} T. Berg, O. Ordentlich, and O. Shayevitz,
+Memory complexity of estimating entropy and mutual information,
+\emph{IEEE Transactions on Information Theory} 71 (2025),
+3334--3349, arXiv:2406.06312v3.
+\bibitem{samaniego} F. J. Samaniego,
+Estimating a binomial parameter with finite memory,
+\emph{IEEE Transactions on Information Theory} 19 (1973),
+636--643.
+\end{thebibliography}
+\end{document}

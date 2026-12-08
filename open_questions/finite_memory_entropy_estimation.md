@@ -1,6 +1,6 @@
 # Exact state complexity of finite-memory entropy estimation
 
-Status: externally documented open question, provisionally supported as of 8 December 2026 (limited subsequent-literature check); pending independent current-status review. This is not a new conjecture originated by this programme.
+Status: OPEN_SUPPORTED, CSP-0008. New [working proof](../papers/finite_memory_entropy_resolvent_races/main.pdf) gives O(n log^3 n) states for each fixed positive accuracy and failure probability, under the same asymptotic fixed-time criterion. Independent proof and priority review pending. This is not a new conjecture originated by this programme.
 
 ## Original formulation
 
@@ -16,4 +16,4 @@ T. Berg, O. Ordentlich and O. Shayevitz, Memory Complexity of Estimating Entropy
 
 This problem isolates persistent state from sample acquisition and from real-valued output precision. The transition matrix is affine in the unknown input distribution. Its stationary and limiting Cesaro laws are rational functions built from directed tree/forest coefficients, and the same machine must separate many entropy levels, not merely uniformity. A possible direction is to quantify the necessary geometry of posterior likelihood profiles across a family of different entropy level sets, or to construct a compressed randomized expectation machine that avoids simultaneous retention of the observed symbol and a separate counter. Reducible and periodic machines, the order of sup and limsup, randomized transitions, and arbitrary fixed estimates must be retained. Do not equate exact affine transport of probability curves with these sample-driven machines or assume irreducibility without justification. No new asymptotic bound is claimed.
 
-Final independent literature review and deduplication remain outstanding.
+Phase 8 partial result: logarithmic resolvent races and finite stationary phase balance reduce the reference upper bound by one logarithmic factor and remove its positive accuracy floor. At epsilon=delta=0.1, the working gap is Omega(n) versus O(n log^3 n). A continuation supplement gives a uniform finite-time upper bound O(n log^2 n log log n) for this construction at fixed accuracy and confidence, by auxiliary-phase and bit-renewal coupling. Neither the sharp order nor optimal sample complexity is established. The preceding text records the original source and earlier candidate analysis; the new bounds await independent review.

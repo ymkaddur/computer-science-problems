@@ -1,6 +1,6 @@
 # Fixed-Haar-measurement quantum entropy estimation
 
-Status: externally posed gap, supported provisionally as of 8 December 2026; pending independent current-status and duplication review. This is not a conjecture originated by this programme.
+Status: OPEN_SUPPORTED, CSP-0013. Independent full proof replay remains pending. This is not a conjecture originated by this programme.
 
 Fix d >= 2. Let rho range over all density operators on C^d. Observe n independent outcomes z from the fixed rank-one Haar covariant POVM M(dz)=d |z><z| nu(dz), with nu the Haar probability on pure states. Its outcome density relative to nu is d tr(rho |z><z|). The loss is squared error in S(rho)=-tr(rho log rho), with natural logarithms and 0 log 0=0. Define R*(n,d)=inf over measurable estimators based on the complete classical record, sup over rho of E_rho[(hat S-S(rho))^2]. Define N_tau(d)=inf{n>=1:R*(n,d)<=tau}. Determine the sharp asymptotic order of N_tau(d) at fixed tau=1/100. No imposed estimator memory restriction, no adaptation, collective measurement or reused common measurement randomness between copies. Computation/representation costs are distinct from n.
 

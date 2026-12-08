@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Bounded Generator Search and Algebraic Attainment\\for Irredundant Stochastic Realizations}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the nonnegative generator directions that leave
+a finite statistical experiment invariant: they act only within
+proportional likelihood-profile classes and preserve the fixed
+conditional class weights. Consequently, every nonempty compatible
+generator polyhedron is bounded exactly when the active
+experiment is statistically irredundant. For scalar exact affine
+experiments we give an explicit rate bound from finitely many
+likelihood-profile witnesses, without estimating hidden eigenvalues.
+We also prove attainment and real algebraicity of the finite-state
+minimax value and boundedness of the entire generator search on any
+nonempty strict risk-improvement sublevel. These conclusions
+eliminate the unbounded invisible-rate directions from an exact
+feasibility formulation after statistical reduction. They do not
+make general quantifier elimination efficient, nor establish the
+universal binomial conjecture. The finite energy, rate and
+irreducibility-of-directions arguments are kernel-checked; the
+compactness and algebraicity statements are mathematical proofs.
+Independent review and priority assessment remain pending.
+\end{abstract}
+
+\section{An experiment and its invisible generator directions}
+Let \(p:X\to\Delta_{N-1}\) be any finite probability
+experiment, with a reference parameter \(x_0\) such that
+\(a_i=p_i(x_0)>0\) for every \(i\). Define its likelihood
+profiles by \(l_i(x)=p_i(x)/a_i\).
+A row Markov generator \(G\) has nonnegative off-diagonal
+entries and zero row sums.
+The experiment need not be a Markov process itself, and
+no differentiability or topology of \(X\) is assumed.
+
+\begin{lemma}[Generator profile energy]\label{energy}
+If \(aG=0\) and \(l\in\R^N\) is arbitrary, then
+\[
+ \sum_{i,j}a_i G_{ij}(l_i-l_j)^2
+    =-2\sum_j((a\odot l)G)_j l_j ,
+ \tag{1}
+\]
+where \(\odot\) is coordinatewise multiplication.
+\end{lemma}
+\begin{proof}
+Expand the square. The first square term is zero by
+row sums, and the second by \(aG=0\). The mixed term
+is exactly the displayed right side. Every summand
+on the left is nonnegative, because the diagonal terms
+vanish and \(a_i>0\) and \(G_{ij}\ge0\) off the diagonal.
+\end{proof}
+
+Partition the labels into classes of identical functions
+\(l_i\). Equivalently, their probability functions are
+positive constant multiples of one another. This is the
+classical likelihood-profile reduction of a finite
+experiment; its interpretation as two-way stochastic
+equivalence was established in the companion note
+\cite{minimal} with attribution to classical comparison
+of experiments \cite{blackwell}.
+
+\begin{theorem}[Exact invisible-rate cone]\label{invisible}
+A Markov generator \(H\) satisfies \(p(x)H=0\) for all
+\(x\in X\) if and only if it has no off-diagonal
+transitions between distinct likelihood-profile classes
+and, in every class \(C\), its restriction preserves
+the reference vector \((a_i)_{i\in C}\).
+In particular the cone of such generators is trivial
+if and only if all likelihood profiles are pairwise
+distinct.
+\end{theorem}
+\begin{proof}
+Necessity of \(aH=0\) is immediate.
+Apply (1) with \(l=l(x)\) to obtain zero energy.
+If \(H_{ij}>0\), its nonnegative summand must vanish,
+so \(l_i(x)=l_j(x)\) for every \(x\).
+Thus the matrix is block diagonal for the stated
+partition, and \(aH=0\) restricts to each class.
+Conversely \(p_i(x)=a_i l_C(x)\) within a class,
+so the blockwise stationarity and absence of cross
+transitions give \(p(x)H=0\).
+If all classes are singletons, the row sums force
+\(H=0\). If two distinct labels \(i,j\) share a class,
+take \(H_{ij}=a_j,H_{ji}=a_i\), with just the two
+corresponding negative diagonal entries. This is a
+nonzero generator preserving every law.
+\end{proof}
+
+\begin{corollary}[Boundedness of generator feasibility]
+Fix any prescribed observable action \(b(x)\) and suppose
+\[
+ {\cal G}=\{G:\ G\text{ is a Markov generator},
+                    \ p(x)G=b(x)\ \text{for all }x\}
+\]
+is nonempty. This set is bounded if and only if the
+likelihood profiles are pairwise distinct.
+\end{corollary}
+\begin{proof}
+It is a closed polyhedron: the equality constraints are
+linear, and in finite dimension any collection of such
+constraints is equivalent to finitely many of them.
+If a nonzero invisible generator exists, adding arbitrary
+nonnegative multiples of it to a feasible point proves
+unboundedness. Conversely, if \(G_k\) is an unbounded
+sequence in this set, pass to a subsequence for which
+\(\|G_k\|\to\infty\) and \(G_k/\|G_k\|\) converges to a
+norm-one matrix \(H\). The homogeneous generator
+constraints are closed, and \(p(x)H=0\) for each fixed
+\(x\) follows by scaling the prescribed action.
+Theorem~\ref{invisible} now excludes this limit for
+distinct profiles.
+\end{proof}
+This characterizes the recession directions without
+enumerating spectral factors. It does not assert uniqueness
+of the feasible generator; finite positive-rate directions
+can still vary within a bounded polyhedron.
+
+\section{Quantitative bounds for exact affine experiments}
+Return to the scalar continuous model
+\(p((1-t)x+tz)=p(x)P_{z,t}\), \(x,z,t\in[0,1]\),
+with a fixed bounded unbiased decoder.
+The structural results of \cite{lifts} imply polynomial
+coordinates and compatible generators \(G_0,G_1\) satisfying
+\(pG_0=-xp'\), \(pG_1=(1-x)p'\). They also show that all
+active coordinates are strictly positive in the interior.
+Delete inactive labels. Choose \(y\in(0,1)\),
+\(a=p(y)\), and let \(G=(1-y)G_0+yG_1\).
+Then \(aG=0\) and \(p(x)G=(y-x)p'(x)\).
+
+Choose finitely many witnesses \(x_1,\ldots,x_L\in[0,1]\),
+and let \(l_i^v=p_i(x_v)/a_i\).
+Define
+\[
+ d_{ij}=\sum_{v=1}^L(l_i^v-l_j^v)^2,\quad
+ E=2\sum_{v=1}^L(x_v-y)\sum_j p'_j(x_v)l_j^v.
+ \tag{2}
+\]
+If all coordinates are polynomials of degree at most \(d\),
+any \(d+1\) distinct witness points separate all
+nonproportional profiles: agreement at those points
+implies equality of polynomials. Thus this witness
+requirement can be checked using fixed rational points.
+
+\begin{theorem}[Observable control of compatible rates]
+For every compatible pair of generators,
+\[
+ E=\sum_{i,j}a_i\big((1-y)(G_0)_{ij}
+                              +y(G_1)_{ij}\big)d_{ij}.
+ \tag{3}
+\]
+In particular \(E\ge0\).
+If \(\alpha=\min_i a_i>0\) and
+\(\Delta=\min_{i\ne j}d_{ij}>0\), then
+\[
+ \begin{split}
+ \sum_{i\ne j}(G_0)_{ij}
+       &\le \frac{E}{(1-y)\alpha\Delta},\\
+ \sum_{i\ne j}(G_1)_{ij}
+       &\le \frac{E}{y\alpha\Delta}.
+ \end{split} \tag{4}
+\]
+The right sides depend on the observable law and witnesses,
+not on the chosen compatible pair.
+\end{theorem}
+\begin{proof}
+Apply (1) to each witness and sum, using
+\((a\odot l^v)G=(y-x_v)p'(x_v)\).
+This is (3), a sum of nonnegative terms.
+Bound each \(a_i d_{ij}\) below by
+\(\alpha\Delta\) off the diagonal.
+All rates there are nonnegative, giving (4)
+by retaining the desired generator contribution.
+The diagonal rates are the negative row exit rates
+and are bounded in magnitude by the same expressions.
+\end{proof}
+The individual edge bound obtained by retaining just one
+summand in (3) is sharper when profile distances vary.
+At \(y=1/2\), the common upper bound is \(2E/(\alpha\Delta)\).
+The constants can be computed exactly for a given rational
+polynomial curve and rational witnesses.
+The bound deteriorates when profile differences or
+reference mass tend to zero; this is a real conditioning
+effect, not a removable numerical inconvenience.
+For \(d\ge1\), the classical Markov polynomial inequality
+on \([0,1]\) gives \(\|p'_i\|_\infty\le2d^2\), since
+\(0\le p_i\le1\). Hence at \(y=1/2\),
+\(E\le2Ld^2/\alpha\) and both total rate sums are at most
+\(4Ld^2/(\alpha^2\Delta)\). The direct witness expression
+(2) avoids this coarser general derivative estimate.
+
+Equation (1) also implies that, for fixed reference
+\(y\), the Pearson divergence
+\(\sum_i p_i(x)^2/p_i(y)-1\) is nondecreasing outward
+from \(y\). This is consistent with the classical
+data-processing property for affine homotheties
+fixing \(y\). No novelty is asserted for that property;
+the quantitative generator control uses all witness
+differences in the exact identity.
+
+\section{Dimension of the remaining generator search}
+Write \(C\) for the matrix of coefficients of the
+coordinate polynomials, with rank \(r\).
+The equations are \(CG_z=D_z C\), where \(D_z\)
+represents the prescribed differentiation operator
+on coefficients. Fix any row-sum-zero particular solution
+\(G_z^*\) of these linear equations; if none exists the
+feasibility problem fails.
+Let \(U\) have columns a basis of \(\ker C\).
+Every row-sum-zero solution is uniquely of the form
+\(G_z^*+UB\) with \(B\mathbf1=0\):
+the column differences lie in \(\ker C\), and the row-sum
+constraint becomes \(UB\mathbf1=0\), equivalent to
+\(B\mathbf1=0\) by injectivity of \(U\).
+Thus the affine solution space has dimension
+\((N-r)(N-1)\) before sign constraints.
+Nonnegative off-diagonal rates cut out a polyhedron in
+this smaller space. At rank deficiency two this is at
+most \(2(N-1)\) variables per endpoint generator.
+For a rational coefficient matrix one can construct the
+parametrization by exact linear elimination.
+If the experiment is irredundant, its feasible generator
+polyhedron is compact by Theorem~\ref{invisible}.
+The formation of \(C,U\) and a particular solution, and
+the subsequent feasibility or optimization, still carry
+cost. This reduction neither presupposes reversal
+symmetries nor hides an unrestricted generator search.
+
+\section{Attainment and real algebraicity of the minimax value}
+Let \(V_N\) denote the infimum of the worst-case risk in
+the original continuous exact affine model with \(N\ge2\)
+labels and bounded unbiased decoder. Inactive labels
+are allowed. We use the polynomial-rigidity and generator
+necessity and sufficiency results in \cite{lifts,spectra}.
+In particular the polynomial degree is at most \(N-1\).
+Generator sufficiency follows by exponentiating
+\((1-z)G_0+zG_1\) along the affine flow and using
+the stochastic reset for \(t=1\).
+
+\begin{theorem}[Algebraic attainment]\label{attain}
+For every fixed integer \(N\ge2\), \(V_N\) is attained.
+It is a real algebraic number, and an attaining experiment,
+decoder and compatible pair of generators can all be
+chosen with real algebraic coefficients.
+\end{theorem}
+\begin{proof}
+Represent every coordinate polynomial in degree at most
+\(N-1\) by its real coefficients.
+Nonnegativity and normalization bound its values by one
+on the interval. Evaluation at \(N\) distinct fixed
+rational points determines its coefficients by an
+invertible Vandermonde matrix, so these coefficient
+vectors form a bounded set. The decoder belongs to the
+compact cube \([0,1]^N\).
+
+The exact-transport condition is closed in these
+coordinates. For a convergent sequence of feasible laws,
+fix any one homothety \(F\).
+The sequence of its selected stochastic kernels has a
+convergent subsequence in the compact set of stochastic
+matrices. Passing to the limit in the coefficient
+identities \(p(F(x))=p(x)P_F\) gives a kernel for the
+limiting law. The subsequence may depend on \(F\):
+the original condition requires existence for each
+\(F\), not a simultaneous continuous selection of kernels.
+Since \(F\) was arbitrary, the limiting law is feasible.
+Normalization, positivity and unbiasedness are also
+closed. Thus the set of coefficient--decoder pairs
+is compact and nonempty (by the binomial construction).
+Worst-case risk is continuous there, since the finite
+polynomial risks converge uniformly on the compact
+parameter interval. This proves attainment.
+
+For fixed \(N\), introduce the polynomial coefficients,
+the decoder and the two generator matrices as real
+variables. Impose normalization and the two
+differentiation identities coefficient by coefficient,
+the generator sign and row-sum constraints, and
+\[
+ \forall x\in[0,1]:\
+      p_i(x)\ge0,\quad p(x)h=x,\quad
+      \sum_i p_i(x)(h_i-x)^2\le v .
+\]
+These are first-order polynomial conditions over the
+rational field, including the decoder bounds.
+Necessity and sufficiency of generators make the set
+of feasible \(v\) exactly \([V_N,\infty)\).
+By real closed field quantifier elimination it is a
+semialgebraic subset of the line defined over the
+rationals. A finite endpoint of such a set is real
+algebraic: away from the real roots of the finitely
+many defining rational polynomials their signs are
+locally constant. Thus \(V_N\) is algebraic.
+At that algebraic value, the existential sentence
+for attaining variables is true over the reals.
+The real algebraic numbers form a real closed field
+and satisfy the same first-order sentences with
+algebraic coefficients. Hence an algebraic witness
+exists there as well.
+\end{proof}
+The proof uses classical real algebraic geometry; see
+\cite{basu}. It does not imply a practical running time,
+small degree or small bit complexity of algebraic
+certificates. Rational witnesses need not exist.
+The theorem supplies a uniform exact decision model
+even if a more direct mathematical proof of a given
+\(V_N\) is not found.
+
+\begin{corollary}[Uniformly bounded strict-improvement search]
+Let \(N\ge3\), and choose \(\rho<V_{N-1}\).
+If the set of \(N\)-label experiments and bounded
+unbiased decoders with worst-case risk at most \(\rho\)
+is nonempty, it is compact, all \(N\) labels are active,
+and all profiles are pairwise distinct.
+Moreover there is a uniform finite bound on the rates
+of every compatible pair over this entire set.
+For rational \(\rho\) an exact (not necessarily efficient)
+semialgebraic procedure can find rational bounds on
+the positive reference floor and witness separation,
+and hence a uniform rational rate bound, or detect
+emptiness.
+\end{corollary}
+\begin{proof}
+Compactness follows as in Theorem~\ref{attain}, adding
+the closed risk sublevel. Deletion of an inactive
+coordinate preserves the experiment and the risk:
+for each exact law transition its active rows assign
+zero mass to inactive labels, since the interior
+probabilities are positive on active labels.
+If two active profiles are identical, merge their
+labels with fixed conditional split weights, as in
+\cite{minimal}. A reduced transition is obtained by
+fixed subdivision, the original transition and fixed
+merging; it preserves all transformed laws exactly.
+The conditional-mean decoder remains bounded and
+unbiased, and its risk is no greater by Jensen.
+In either case the resulting experiment can be padded
+to \(N-1\) labels and has worst-case risk at most
+\(\rho<V_{N-1}\), a contradiction.
+
+Take \(y=1/2\) and the \(N\) witness points
+\(j/(N-1)\), \(0\le j<N\).
+The reference minimum \(\alpha\) and the minimum
+squared profile separation \(\Delta\) are continuous
+and strictly positive throughout the compact sublevel.
+They therefore have strictly positive minima.
+The function \(E\) in (2) is continuous there and
+bounded above. Formula (4) gives the uniform bound.
+
+The sublevel and its reference/witness inequalities
+can be expressed over the rationals using the polynomial
+generator constraints and clearing the positive
+reference denominators. Quantifier elimination
+decides emptiness and tests each proposed rational
+positive lower bound for \(\alpha,\Delta\).
+A sequence of positive rational bounds tending to zero
+eventually passes, by the strictly positive minima.
+The coarse derivative estimate after (4) then gives
+an explicit uniform rational rate cap.
+\end{proof}
+For instance, given the certificate-assisted results
+\(V_8=1/28\), \(V_9=1/32\) in the companion work
+\cite{roots}, a search for a nine- or ten-label strict
+improvement beneath its preceding value has no
+unbounded generator directions. This is a compact
+bounded-search reduction, not a claim that the
+resulting polynomial constraints have been solved
+for ten labels. It exposes the actual role of
+profile separation and the loss of rate control
+as a realization approaches redundancy.
+
+\section*{Proof and verification status}
+The finite generator profile energy, quantitative rate
+bound and vanishing of every invisible generator
+under finite positive separation have been checked
+in \texttt{GeneratorProfileBounds.lean}.
+The exact classification, compactness and algebraicity
+arguments build on the stated companion paper proofs
+and classical comparison of experiments, polyhedral
+geometry and real closed fields.
+They have not been independently reviewed or fully
+formalized. We distinguish an algebraic feasibility
+model from an efficient or operational algorithm;
+no neural or empirical result is claimed.
+\begin{thebibliography}{9}
+\bibitem{lifts} Researcher C, \emph{Invariant box covers and
+statistical rigidity of finite affine realizations}, companion
+working proof, 8 December 2026.
+\bibitem{minimal} Researcher C, \emph{A sharper eight-state risk
+bound and statistical minimality of affine Markov realizations};
+\emph{A quintic risk certificate and structural restrictions
+on finite affine realizations}, companion working proofs,
+8 December 2026.
+\bibitem{spectra} Researcher C, \emph{Hidden spectra, reversible
+affine realizations, and optimal positive affine decoding},
+companion working proof, 8 December 2026.
+\bibitem{roots} Researcher C, \emph{Common roots of tree numerators
+and the eight- and nine-state affine minimax problems},
+companion working proof, 8 December 2026.
+\bibitem{blackwell} D. Blackwell, Equivalent comparisons of
+experiments, \emph{Ann. Math. Statist.} 24 (1953), 265--272.
+\bibitem{basu} S. Basu, R. Pollack, M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed.,
+Springer, 2006.
+\end{thebibliography}
+\end{document}
