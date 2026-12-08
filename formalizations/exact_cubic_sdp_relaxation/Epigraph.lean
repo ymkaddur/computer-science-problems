@@ -285,4 +285,121 @@ theorem epigraph_exact (Q : Matrix ι ι ℝ) (H : ι → Matrix ι ι ℝ)
     exact ⟨ha,hp.trans ht⟩
 
 #print axioms epigraph_exact
+
+/-- In a zero-gap feasible lift, both nonnegative slack terms vanish.
+    This is derived from the actual PSD blocks, not assumed. -/
+theorem zero_gap_facts (Q : Matrix ι ι ℝ) (H : ι → Matrix ι ι ℝ)
+    (b : ι → ℝ) (c : ℝ) (Y : Matrix ι ι ℝ) (y : ι → ℝ) (z : ℝ)
+    (hf : feasible Q H Y y z)
+    (he : objective Q b c Y y z = cubic Q H b c y) :
+    (Y-outer y).PosSemidef ∧
+      (hessian Q H y * (Y-outer y)).trace = 0 ∧
+      z - 2*(liftedGradient Q H Y y ⬝ᵥ y) +
+        quad (hessian Q H y) y = 0 := by
+  have hA := (feasible_projects Q H b c Y y z hf).1
+  have hZ := block_moment_psd Y y hf.1
+  have hp := psd_trace_product (hessian Q H y) (Y-outer y) hA hZ
+  have ht := ((block_psd_iff _ _ _).mp hf.2).2 (-y) 1
+  have hr : 0 ≤ z - 2*(liftedGradient Q H Y y ⬝ᵥ y) +
+      quad (hessian Q H y) y := by
+    simp [quad, Matrix.mulVec_neg, neg_dotProduct, dotProduct_neg] at ht
+    unfold quad
+    linarith
+  have hg := gap_identity Q H b c Y y z
+  rw [he, sub_self] at hg
+  exact ⟨hZ,by linarith,by linarith⟩
+
+/-- Equality in the block slack forces its off-diagonal vector to
+    agree with the Hessian applied to the projected point. -/
+theorem zero_slack_gradient (A : Matrix ι ι ℝ) (g y : ι → ℝ) (z : ℝ)
+    (hf : (block A g z).PosSemidef)
+    (hs : z-2*(g ⬝ᵥ y)+quad A y=0) :
+    g=A*ᵥ y := by
+  let w : ι ⊕ Unit → ℝ := Sum.elim (-y) (fun _ => 1)
+  have hw : quad (block A g z) w = 0 := by
+    dsimp [w]
+    rw [block_quadratic]
+    simp [quad, Matrix.mulVec_neg, neg_dotProduct, dotProduct_neg]
+    unfold quad at hs
+    linarith
+  have hn : (block A g z) *ᵥ w = 0 := by
+    apply (hf.dotProduct_mulVec_zero_iff w).mp
+    rw [star_trivial, ← quad]
+    exact hw
+  unfold block at hn
+  dsimp [w] at hn
+  rw [Matrix.fromBlocks_mulVec] at hn
+  have hc : col g *ᵥ (fun _ : Unit => (1:ℝ)) = g := by
+    ext i
+    simp [col, Matrix.mulVec, dotProduct]
+  ext i
+  have hi := congrFun hn (Sum.inl i)
+  simp only [Function.comp_def, Sum.elim_inl, Sum.elim_inr, Pi.zero_apply] at hi
+  rw [hc, Matrix.mulVec_neg] at hi
+  change -(A*ᵥ y) i + g i = 0 at hi
+  linarith
+
+/-- Every zero-gap feasible lift annihilates all coefficient slices
+    of the affine Hessian pencil under the trace pairing. -/
+theorem zero_gap_defect_cone (Q : Matrix ι ι ℝ) (H : ι → Matrix ι ι ℝ)
+    (b : ι → ℝ) (c : ℝ) (Y : Matrix ι ι ℝ) (y : ι → ℝ) (z : ℝ)
+    (hH : ∀ i j k, H i j k = H j i k)
+    (hf : feasible Q H Y y z)
+    (he : objective Q b c Y y z = cubic Q H b c y) :
+    (Y-outer y).PosSemidef ∧ (Q*(Y-outer y)).trace=0 ∧
+      (∀ i, (H i*(Y-outer y)).trace=0) ∧
+      z=quad (hessian Q H y) y := by
+  obtain ⟨hZ,hA,hslack⟩ := zero_gap_facts Q H b c Y y z hf he
+  have hg := zero_slack_gradient (hessian Q H y)
+    (liftedGradient Q H Y y) y z hf.2 hslack
+  have hg0 := liftedGradient_outer Q H hH y
+  have hh : ∀ i, (H i*(Y-outer y)).trace=0 := by
+    intro i
+    have h1 := congrFun hg i
+    have h2 := congrFun hg0 i
+    simp only [liftedGradient] at h1 h2
+    rw [Matrix.mul_sub, Matrix.trace_sub]
+    linarith
+  have hq : (Q*(Y-outer y)).trace=0 := by
+    unfold hessian at hA
+    rw [Matrix.add_mul, Matrix.trace_add, Matrix.sum_mul, Matrix.trace_sum] at hA
+    simp [Matrix.smul_mul, Matrix.trace_smul, hh] at hA
+    exact hA
+  refine ⟨hZ,hq,hh,?_⟩
+  rw [hg, dotProduct_comm (hessian Q H y *ᵥ y) y] at hslack
+  unfold quad at hslack ⊢
+  linarith
+
+/-- A positive scalar spectral margin at any anchor rules out a
+    nonzero zero-gap moment defect, including at a singular Hessian. -/
+theorem strict_anchor_rigidity [DecidableEq ι]
+    (Q : Matrix ι ι ℝ) (H : ι → Matrix ι ι ℝ)
+    (b : ι → ℝ) (c : ℝ) (Y : Matrix ι ι ℝ) (y x₀ : ι → ℝ) (z μ : ℝ)
+    (hH : ∀ i j k, H i j k = H j i k)
+    (hμ : 0 < μ)
+    (hanchor : (hessian Q H x₀ - μ • (1 : Matrix ι ι ℝ)).PosSemidef)
+    (hf : feasible Q H Y y z)
+    (he : objective Q b c Y y z = cubic Q H b c y) :
+    Y=outer y ∧ z=quad (hessian Q H y) y := by
+  obtain ⟨hZ,hQ,hHtr,hz⟩ := zero_gap_defect_cone Q H b c Y y z hH hf he
+  have ha : (hessian Q H x₀ * (Y-outer y)).trace=0 := by
+    unfold hessian
+    rw [Matrix.add_mul, Matrix.trace_add, Matrix.sum_mul, Matrix.trace_sum]
+    simp [Matrix.trace_smul, hQ, hHtr]
+  have hp := psd_trace_product
+    (hessian Q H x₀ - μ • (1 : Matrix ι ι ℝ)) (Y-outer y) hanchor hZ
+  rw [Matrix.sub_mul, Matrix.trace_sub,ha,Matrix.smul_mul,Matrix.one_mul,
+    Matrix.trace_smul] at hp
+  have ht := hZ.trace_nonneg
+  have he0 : (Y-outer y).trace=0 := by
+    simp only [smul_eq_mul] at hp
+    by_contra hn
+    have htpos : 0 < (Y-outer y).trace := lt_of_le_of_ne ht (Ne.symm hn)
+    exact (not_lt_of_ge hp) (by linarith [mul_pos hμ htpos])
+  exact ⟨sub_eq_zero.mp (hZ.trace_eq_zero_iff.mp he0),hz⟩
+
+#print axioms zero_gap_facts
+#print axioms zero_slack_gradient
+#print axioms zero_gap_defect_cone
+#print axioms strict_anchor_rigidity
 end CubicSDPEpigraph

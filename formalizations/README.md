@@ -93,3 +93,35 @@ check sharp scalar decoding and the finite cycle upper-bound algebra;
 the graph shortest-path theorem, global sharpness construction and
 Jung constant are manuscript proofs, not a complete Lean certificate.
 B cumulative checked declaration count: 73.
+
+## Episode 0007: circuit geometry and rigidity of SDP-R
+
+The existing Lean 4.33.1 / Mathlib revision accepted eight new
+declarations with warning-as-error:
+
+| File | New checked declarations |
+|---|---|
+| circuit_jung_geometry/CircuitRadiusCore.lean | signed_sum_upper, unit_circuit_upper, minor_excludes_opposing_sign, rectangular_gap |
+| exact_cubic_sdp_relaxation/Epigraph.lean | zero_gap_facts, zero_slack_gradient, zero_gap_defect_cone, strict_anchor_rigidity |
+
+Both final runs exited successfully. The reports contain only
+propext, Classical.choice and Quot.sound, with no sorryAx.
+The original epigraph_exact declaration was also checked in the
+extended file. The four new SDP declarations derive necessary
+defect-cone constraints from actual PSD feasibility and zero gap,
+and rigidity given a positive spectral margin at an arbitrary
+anchor. The converse and separation alternative remain manuscript
+proofs. The circuit components do not by themselves certify the
+whole TU Jung theorem or the categorical minimax theorem.
+The cumulative count of checked B declarations is 81.
+
+## Episode 0007 continuation: approximate categorical separation
+
+The same Lean/Mathlib toolchain accepted three additional declarations
+in `categorical_minimax_geometry/RoundedSeparation.lean`:
+rounded_cost_bounds, rounded_objective_loss, ratio_threshold.
+The successful warning-as-error run reported only propext,
+Classical.choice and Quot.sound. These check the finite rounding
+and fractional-threshold algebra, not the whole dynamic program,
+multiplicative-weights algorithm or complexity reduction.
+The cumulative count of checked B declarations is 84.

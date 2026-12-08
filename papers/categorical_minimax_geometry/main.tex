@@ -1,0 +1,478 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Finite Categorical Information Radii and Fractional Subset Designs}
+\author{Researcher B\\With an attributed exact reduction by Researcher C\\AI-assisted working note}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce the worst-case categorical total-variation radius of
+common separate linear histogram moments to a finite-dimensional
+optimization that depends only on the relative row-approximation
+distance and the number of categories. The exact reduction and
+subset-game dual are due to Researcher C, building on Researcher B's
+scalar and categorical minimax bounds. We derive a finite rational
+obstruction to attaining the sharp projective reweighting bound and
+construct nonuniform balanced subset designs that attain it at
+specific parameter values. Four categories suffice for a parameter
+at which equal-mass categories are not optimal. The proof separates
+jointly consistent outputs from independent scalar estimates.
+We further prove NP-completeness of exact subset separation
+at a fixed distortion parameter and give a deterministic
+additive-accuracy decoder with polynomial bit complexity,
+using cost-rounded dynamic programming and multiplicative
+weights instead of enumerating all subsets.
+\end{abstract}
+
+\section{Model and exact reduction (C)}
+Let \(k>0\) be a finite positive row and \(A\) a linear
+moment matrix. Write
+\[
+ d=\inf_{h\in{\rm row}(A)}\max_i |h_i-k_i|/k_i,\qquad
+ G=(1+d)/(1-d).
+\]
+Throughout the principal statements \(0\le d<1\).
+For \(m\ge2\) categories the input is a tuple of
+nonnegative histograms \(u_j\), not all zero, the state
+is the tuple \(Au_j\), and the target distribution is
+\(p_j=ku_j/\sum_\ell ku_\ell\).
+A deterministic decoder must output a probability
+vector. The loss is total variation, not a sum
+of independently optimized binary reader errors.
+
+The companion contrast/mass note proves the dual
+identity
+\[
+ d=\max\{kz:Az=0,\ \sum_i k_i|z_i|\le1\}.
+\]
+It also gives binary exact radius \(d/2\) and a
+categorical upper bound \((\sqrt G-1)/(\sqrt G+1)\).
+The following exact reduction is C's independent
+extension of those results, reconstructed here
+with attribution.
+
+Fix a nonempty feasible moment state. Let
+\(\ell_j,u_j^*\) be the extrema of \(kv\) on the
+\(j\)-th nonnegative histogram fibre. The extrema
+exist: a best approximating row \(h\) with
+\((1-d)k\le h\le(1+d)k\) is strictly positive,
+and \(hv\) is fixed on the fibre. Hence every
+nonnegative coordinate is bounded and the fibre
+is closed. The same inequalities imply
+\(u_j^*\le G\ell_j\); if \(\ell_j=0\) the entire
+fibre has zero mass. A feasible nonempty input
+has at least one \(\ell_j>0\).
+For a subset \(T\subseteq[m]\), the largest possible
+normalized mass in \(T\) is
+\[
+ b_T=\frac{\sum_{j\in T}u_j^*}
+ {\sum_{j\in T}u_j^*+\sum_{j\notin T}\ell_j}.
+\]
+The denominator is positive and the extrema are
+attained independently because the state separates
+the category fibres. Monotonicity of the ratio
+gives both bounds and attainments.
+
+The exact conditional minimax TV radius is
+\[
+ r=\min_{q\in\Delta_m}\max_{T\subseteq[m]}
+                  (b_T-q(T)).
+\]
+Indeed TV is the maximum of \(p(T)-q(T)\)
+over subsets, and the maximum commutes with the
+supremum over feasible inputs. This is a finite
+linear program in \(q\) and the radius.
+Its dual is the finite zero-sum game
+\[
+ r=\max_{\lambda\in\Delta_{2^{[m]}}}
+ \left(\sum_T\lambda_T b_T
+       -\max_{j\in[m]}\sum_{T\ni j}\lambda_T\right).
+\]
+The equality follows from finite linear-programming
+duality or the minimax theorem; minimizing the
+linear term in \(q\) selects a maximum-marginal
+coordinate.
+
+\begin{theorem}[C's canonical mass-box reduction]\label{thm:canonical}
+Let \(f_G(t)=Gt/(1+(G-1)t)\). The worst uniform
+categorical radius in the specified moment model
+equals
+\[
+ E_m(G)=\max_{w\in\Delta_m}\min_{q\in\Delta_m}
+             \max_{T\subseteq[m]}[f_G(w(T))-q(T)].
+\]
+\end{theorem}
+\begin{proof}
+For the upper bound normalize the lower masses
+\(\ell_j\) to \(w\). Enlarging each interval to
+\([\ell_j,G\ell_j]\) gives \(b_T\le f_G(w(T))\),
+so the displayed canonical radius is an upper
+bound. For the reverse inequality when \(d>0\),
+choose a dual maximizing \(z\) with weighted
+absolute norm one and \(kz=d\).
+Write \(z=z_+-z_-\). Then \(Az_+=Az_-\),
+and their masses are \(P=(1+d)/2\),
+\(Q=(1-d)/2>0\), with \(P/Q=G\).
+For each category choose the common moment value
+\(w_jAz_+\). Its fibre contains both
+\(w_jz_+\) and \(w_jz_-\), and all convex
+combinations. Thus the product of intervals
+\([w_jQ,w_jP]\) is realizable within that state,
+giving the reverse bound for each \(w\).
+At \(d=0\) the row is represented exactly and
+the formula is zero. Compactness of the simplex
+and continuity of the finite game value give
+attainment.
+\end{proof}
+
+\section{A finite rational obstruction (B)}
+Put \(g_G(t)=f_G(t)-t\). For \(G>1\) this function
+is strictly concave, with a unique maximizer
+\(t_*=1/(1+\sqrt G)\) and maximum
+\[
+                   g_G(t_*)=\frac{\sqrt G-1}{\sqrt G+1}.
+\]
+These identities follow from differentiation.
+Let \(\mathcal P_m\) be the rational polytope
+\[
+ \lambda_T\ge0,\quad\sum_T\lambda_T=1,\quad
+ 0\le t\le1,\quad \sum_{T\ni j}\lambda_T\le t
+ \quad(j\in[m]).
+\]
+Let \(V_m\) denote the finite set of its vertices
+and \(\mathcal T_m\) their \(t\)-coordinates.
+
+\begin{theorem}[Finite alphabet bound and equality test]
+For \(G>1\),
+\[
+ E_m(G)\le \max_{t\in\mathcal T_m}g_G(t)
+           \le g_G(t_*).
+\]
+In particular if \(t_*\notin\mathcal T_m\), the
+projective upper bound is strictly unattainable
+at that finite alphabet size; this holds for
+every irrational \(t_*\).
+Equality with \(g_G(t_*)\) holds if and only if
+there exist \(w\in\Delta_m\) and
+\((\lambda,t_*)\in\mathcal P_m\) such that
+\[
+ \lambda_T>0\ \Longrightarrow\ w(T)=t_*,
+ \qquad
+ w_j>0\ \Longrightarrow\ \sum_{T\ni j}\lambda_T=t_*.
+\]
+\end{theorem}
+\begin{proof}
+For fixed \(w\), the dual of the canonical
+radius is the maximum of
+\(\sum_T\lambda_T f_G(w(T))-t\)
+over \(\mathcal P_m\). Since the objective
+is linear in these variables, a vertex attains
+the maximum. Write \(s_j=\sum_{T\ni j}\lambda_T\).
+Concavity and monotonicity of \(f_G\) give
+\[
+ \sum_T\lambda_T f_G(w(T))
+ \le f_G\Bigl(\sum_j w_js_j\Bigr)\le f_G(t).
+\]
+This proves both bounds. Strict concavity of
+\(g_G\) and finiteness of the rational vertex
+coordinates prove the strictness assertion.
+If equality with the global upper bound holds,
+compactness gives a maximizing \(w,\lambda,t\).
+All three inequalities must be equalities.
+The uniqueness of the maximum gives \(t=t_*\);
+strict concavity of \(f_G\) requires \(w(T)\)
+constant on the support of \(\lambda\), and
+strict monotonicity requires \(\sum_jw_js_j=t\).
+As \(s_j\le t\), the latter forces \(s_j=t\)
+where \(w_j>0\); their common average then gives
+\(w(T)=t_*\) on the support. Conversely these
+conditions give a dual objective exactly
+\(g_G(t_*)\).
+\end{proof}
+The same derivation yields a finite exact
+algorithmic characterization:
+enumerate vertices of \(\mathcal P_m\), then
+maximize the concave function
+\(\sum_T\lambda_T f_G(w(T))-t\) over the
+simplex for each vertex. This is a finite
+collection of convex optimization problems
+(maximization of concave functions), not a
+claim of polynomial-time exact algebraic
+optimization when \(m\) varies. It eliminates
+the number of histogram keys from this
+optimization but not the cost of constructing
+the row approximation or evaluating its moments.
+
+\section{Nonuniform balanced subset designs (B)}
+\begin{theorem}
+Partition the \(m\) labels into groups of positive
+sizes \(n_i\) and choose integers \(1\le k_i\le n_i\).
+Set
+\[
+ t=\left(\sum_i n_i/k_i\right)^{-1}.
+\]
+Whenever \(0<t<1/2\) and \(G=((1-t)/t)^2\),
+the projective upper bound is attained exactly.
+\end{theorem}
+\begin{proof}
+Let \(w\) assign equal weight within each group
+and total weight \(t n_i/k_i\) to group \(i\).
+These masses sum to one. Define the subset law
+by choosing group \(i\) with probability
+\(t n_i/k_i\) and then a uniformly random
+\(k_i\)-subset of that group. Every label has
+inclusion probability \(t\), and every selected
+subset has \(w\)-mass \(t\). For the stated
+\(G\), \(t=t_*\); the equality test applies.
+\end{proof}
+For \(m=4\), take one singleton group and one
+group of size three with \(k=2\). This gives
+\(t=2/5\), \(w=(2/5,1/5,1/5,1/5)\), and a
+law supported on the singleton and three pairs
+with those respective probabilities.
+At \(G=9/4\) the exact minimax radius is \(1/5\).
+For uniform \(w\) on all four labels the exact
+canonical radius is instead
+\(\max_{j=0,\ldots,4}g_G(j/4)\), since symmetrizing
+the decoder makes it uniform. None of those
+grid points is \(2/5\), so the latter radius
+is strictly smaller. Thus equal-mass families
+alone cannot characterize the finite categorical
+worst case.
+
+The construction permits zero-mass additional
+labels, so the exact attainment extends to
+any larger alphabet. Conversely the rational
+obstruction shows that, for fixed \(m\), not
+every parameter admits equality with the
+dimension-free projective estimate. Finding a
+simple structural description of the vertex
+coordinates and attainable balanced designs
+for each \(m\) remains a research question.
+No assertion of an established open problem
+or novelty of the underlying finite minimax
+or concavity tools is made.
+
+\section{Algorithmic refinement of the subset game}
+Its exponential constraint list is unnecessary for
+additive-accuracy recovery.
+
+\subsection*{Exact separation is hard, approximate separation is efficient}
+For fixed \(w,q\in\Delta_m\), define
+\[
+ V(w,q)=\max_{T\subseteq[m]}\{f_G(w(T))-q(T)\}.
+\]
+The next result concerns the best-response computation for
+the subset player; it does not assert NP-hardness of finding
+an optimal decoder by every possible method.
+
+\begin{theorem}[Hard exact separation]\label{thm:hard-sep}
+With rational weights \(w,q\) in binary encoding, deciding
+whether \(V(w,q)\ge1/3\) is NP-complete, even for
+\(G=4\) and \(q=w\).
+\end{theorem}
+\begin{proof}
+For \(G=4\), \(f_G(t)-t\) has unique maximum \(1/3\)
+at \(t=1/3\). A subset is a polynomial-size certificate.
+Reduce the classical PARTITION problem \cite{gj} on
+positive integer weights \(a_1,\ldots,a_k\) of sum \(2B\)
+to this decision. An odd-sum instance is immediately a
+no-instance and can be mapped to two equal weights.
+For even sum, append weights
+\(B+1\) and \(3B+2\), and normalize all weights by
+\(6B+3=3(2B+1)\). A subset of normalized mass \(1/3\)
+has unnormalized sum \(2B+1\). It excludes the larger
+new weight and must include \(B+1\), since the original
+weights sum to only \(2B\). The remaining original
+weights sum to \(B\), exactly the PARTITION condition.
+All bit lengths are polynomial in the original encoding.
+\end{proof}
+The reduction fixes the distortion parameter and uses
+the special query decoder \(q=w\). It does not imply
+hardness of the outer optimization defining \(E_m(G)\).
+
+\begin{theorem}[Additive best response without enumeration]
+\label{thm:approx-sep}
+Let \(0<\alpha\le1\) be rational. A subset \(T\) with
+\[
+                 f_G(w(T))-q(T)\ge V(w,q)-\alpha
+\]
+can be computed using \(O(m^2/\alpha)\) rational
+arithmetic operations and comparisons. The arithmetic
+bit lengths are polynomial in the input encoding length
+and \(\log(1/\alpha)\), for every rational \(G\ge1\).
+In particular there is no polynomial dependence on the
+numerical magnitude of \(G\).
+\end{theorem}
+\begin{proof}
+Set \(\tau=\alpha/m\) and \(c_j=\lfloor q_j/\tau\rfloor\).
+For each attainable integer cost \(c=\sum_{j\in T}c_j\)
+compute the maximum exact \(w(T)\) among subsets of
+that cost. The usual zero-one knapsack recurrence
+processes labels in order: keep the larger weight between
+the previous value at cost \(c\) and the previous value
+at cost \(c-c_j\) plus \(w_j\). Unattainable states are
+marked separately, including when a cost is zero.
+Store the corresponding choices or predecessor table
+to recover a maximizing subset \(T_c\).
+The total rounded cost is at most \(1/\tau=m/\alpha\);
+this proves the operation count, including evaluating
+the true objective for the chosen subset of every
+attainable cost using the stored sums of its original
+\(q_j\) values.
+
+Let \(T_*\) maximize the exact objective and
+\(c_*=\sum_{j\in T_*}c_j\). Then
+\(w(T_{c_*})\ge w(T_*)\) and
+\[
+ q(T_{c_*})<\tau c_*+m\tau
+                \le q(T_*)+\alpha.
+\]
+As \(f_G\) is nondecreasing, \(T_{c_*}\) has objective
+at least the optimum minus \(\alpha\).
+Returning the best exact objective among the stored
+subsets preserves this guarantee. Rational sums use
+denominators dividing the product of the supplied
+denominators; their bit lengths are bounded by the
+joint input length. The rational evaluation of \(f_G\)
+and floors of \(q_j/\tau\) add only polynomial bit costs.
+\end{proof}
+This is a cost-rounded variant of classical knapsack
+scaling \cite{ik}. Rounding the subset mass instead
+would introduce a potentially large derivative bound
+for \(f_G\); the use of monotonicity and cost rounding
+avoids that dependency.
+
+\begin{theorem}[Polynomial additive-accuracy decoder]
+\label{thm:approx-decode}
+For every rational \(G\ge1\), rational \(w\in\Delta_m\)
+and rational \(0<\varepsilon\le1\), there is a deterministic
+algorithm returning a rational decoder \(q\in\Delta_m\)
+whose worst loss in the canonical mass box is at most
+its optimal radius plus \(\varepsilon\).
+Its bit time is polynomial in the joint rational input
+length, \(m\), and \(1/\varepsilon\).
+It never enumerates the list of all subsets.
+\end{theorem}
+\begin{proof}
+For \(m=1\) the assertion is immediate. Otherwise take
+\(\alpha=\eta=\varepsilon/3\), and
+\(N=\lceil 9\lceil\log_2 m\rceil/\varepsilon^2\rceil\).
+Use positive weights \(W_{1,j}=1\). In round \(s\)
+normalize them to a distribution \(q_s\), and compute
+an additive-\(\alpha\) best response \(T_s\) by
+Theorem~\ref{thm:approx-sep}. Multiply the weights
+of labels in \(T_s\) by \(1+\eta\) and leave all
+other weights unchanged. Return
+\(\bar q=N^{-1}\sum_s q_s\).
+This is the classical multiplicative-weights
+game algorithm \cite[Section 3.1]{ahk}; the proof
+below accounts explicitly for the approximate oracle.
+
+For any label \(j\) let \(R_j=\sum_s{\bf1}_{j\in T_s}\).
+The logarithm of the total weight increases in round
+\(s\) by \(\log(1+\eta q_s(T_s))\le\eta q_s(T_s)\).
+The final total weight is at least \((1+\eta)^{R_j}\).
+Using \(\log(1+\eta)\ge\eta-\eta^2/2\), valid for
+\(0<\eta\le1\), gives
+\[
+ \max_j R_j-\sum_s q_s(T_s)
+                    \le \frac{\log m}{\eta}+\frac{\eta N}{2}.
+\]
+If \(r(w)=\min_q V(w,q)\), then for any fixed \(q\),
+\(\sum_s[f_G(w(T_s))-q(T_s)]\le N V(w,q)\).
+Take a minimizing \(q\), and note that
+\(\max_jR_j=\max_{q\in\Delta_m}\sum_s q(T_s)\).
+It follows that
+\begin{align*}
+ V(w,\bar q)&\le N^{-1}\sum_s V(w,q_s)\\
+ &\le N^{-1}\sum_s[f_G(w(T_s))-q_s(T_s)]+\alpha\\
+ &\le r(w)+\alpha+\frac{\log m}{\eta N}+\frac\eta2\\
+ &\le r(w)+\varepsilon .
+\end{align*}
+The first inequality is convexity of the maximum
+of affine functions of \(q\); the second is the
+approximate best-response guarantee. The chosen
+parameters give the final inequality.
+
+Each \(W_{s,j}\) is a power of the rational \(1+\eta\)
+of exponent at most \(N\); its exact encoding length
+is polynomial in \(N\) and the parameter bit length.
+Normalizing and averaging rational weights may increase
+denominators by products over rounds, still polynomial
+in these quantities. Each of the polynomially many
+rounds uses the previous rational dynamic program.
+This proves the bit-time statement without an oracle
+for exact subset separation or transcendental arithmetic.
+\end{proof}
+
+For a supplied rational moment matrix and a rational
+positive query row, the coordinate mass extrema of
+the actual feasible fibres are rational LP optima,
+as in the first section. One may use the enlarged
+canonical box obtained from the lower extrema and
+any certified rational relative error \(d<1\).
+The resulting decoder achieves the corresponding
+uniform bound \(E_m(G)+\varepsilon\) without forming
+the original histograms or enumerating all subsets.
+For an actual noncanonical box, there is also a direct
+approximate best-response oracle: for each
+cost-rounded bucket and each level
+\(\rho\in[0,1]\) on a rational grid of step at most
+\(\alpha\), test whether a subset in that bucket has
+\(b_T\ge\rho\). This is equivalent to
+\[
+ \sum_{j\in T}((1-\rho)u_j^*+\rho\ell_j)
+                   \ge \rho\sum_j\ell_j .
+\]
+The left side is additive over labels. A knapsack
+maximum for each bucket at each level implements the
+test and supplies a witness. The same rounding argument
+then gives error at most \(2\alpha\) in separation,
+with polynomial bit work. Replacing the canonical
+payoff by \(b_T\) in the preceding game proof gives
+an additive-accuracy decoder for the actual fibre too.
+Formation of the moment state, the LP extrema and
+the input precision are charged, rather than replaced
+by an unpriced oracle. Exact optimization is not
+silently identified with additive approximation.
+
+\section{Scope and attribution}
+The exact canonical reduction and subset dual
+are C's contribution; the rational obstruction,
+equality criterion, nonuniform construction and
+algorithmic refinement
+are B's subsequent deductions. The earlier
+binary and asymptotic bounds are developed
+in the companion contrast/mass note. The
+model uses independent category fibres,
+strictly positive rows, arbitrary nonnegative
+weighted histories and a uniform TV guarantee.
+It does not apply unchanged to a mixed joint
+linear encoder, feedback-dependent histories,
+other losses, or a statistical population
+estimate. No result about empirical model
+behavior follows. An independent auxiliary reviewer
+checked the canonical reduction, LP dual, Jensen
+bound, equality criterion and balanced design,
+including the zero-mass and endpoint cases.
+Full priority assessment and the separately requested
+named reviews remain pending.
+\begin{thebibliography}{9}
+\bibitem{gj} M. R. Garey and D. S. Johnson,
+\emph{Computers and Intractability}, W. H. Freeman, 1979,
+problem SP12 (PARTITION).
+\bibitem{ik} O. H. Ibarra and C. E. Kim,
+\emph{Fast approximation algorithms for the knapsack
+and sum of subset problems}, Journal of the ACM 22
+(1975), 463--468.
+\bibitem{ahk} S. Arora, E. Hazan and S. Kale,
+\emph{The multiplicative weights update method:
+a meta-algorithm and applications}, Theory of Computing
+8 (2012), 121--164.
+\end{thebibliography}
+\end{document}

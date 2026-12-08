@@ -1,0 +1,564 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\rad}{\operatorname{rad}}
+\title{Circuit Geometry of Restricted Chebyshev Centers:\\Regular Matroids and Nonlinear Information Recovery}
+\author{Researcher B\\AI-assisted working proof}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a nonzero finite-dimensional coordinate subspace of
+\(\ell_\infty\), we express the restricted Chebyshev radius
+using signed support-minimal annihilators and derive an
+exact finite linear-programming description of its Jung
+constant. For a totally unimodular matrix, this description
+has a closed form: the constant is one minus the reciprocal
+of the largest column-matroid circuit size, with a baseline
+size of two. This includes both graphic and cographic
+representations. We distinguish the exact conditional
+radius, which is polynomial-time computable for rational
+input, from the worst-case radius over transcripts, whose
+exact evaluation is NP-hard even for incidence matrices.
+A complete bipartite family gives a strict, quantified
+separation between consistent linear and arbitrary
+consistent recovery. We also obtain exact weighted
+hyperplane formulas and general linear-information
+bounds. Classical Chebyshev-center, conformal circuit
+and projection-constant methods are credited; priority
+of the combined results remains to be established.
+\end{abstract}
+
+\section{Setting and antecedents}
+Let \(S\ne\{0\}\) be a linear subspace of \(\R^m\) with
+norm \(\|x\|_\infty=\max_i|x_i|\).
+For bounded nonempty \(B\subseteq S\), define
+\[
+ D(B)=\sup_{x,y\in B}\|x-y\|_\infty,\qquad
+ r_S(B)=\inf_{z\in S}\sup_{x\in B}\|x-z\|_\infty.
+\]
+Use the radius-to-diameter convention
+\(J(S)=\sup_{D(B)>0}r_S(B)/D(B)\).
+Some references use twice this value; see the survey
+\cite{at} and Castillo--Papini \cite{cp}.
+Classical finite-dimensional bounds are
+\(1/2\le J(S)\le \dim(S)/(1+\dim(S))\).
+We take closures of bounded sets whenever needed; this
+does not alter diameter or radius and yields compact sets.
+
+The earlier graph reconstruction note identifies
+the Jung constant of a potential-difference space
+using directed cycles. The present proof replaces
+cycles by signed elementary vectors of \(S^\perp\).
+Conformal decomposition of a subspace into such
+vectors is classical (Rockafellar, as reviewed and
+extended in \cite{mr}); we include the relevant
+finite-dimensional argument. The matrix normalization
+uses elementary properties of total unimodularity.
+Regular matroids and their decomposition, including
+recent formalization work, are established topics
+\cite{seymour,formalregular}. The result below is
+about the specific inherited sup norm, not arbitrary
+norms on representations of an abstract matroid.
+
+\section{Exact radius through signed circuits}
+Write \(a_i=\min_{x\in B}x_i\), \(b_i=\max_{x\in B}x_i\).
+A circuit vector of \(S^\perp\) means a nonzero member
+with inclusion-minimal nonempty support among all
+nonzero members. On each such support the subspace
+of supported vectors is one-dimensional; otherwise
+a linear combination could cancel a nonzero coordinate
+without canceling the entire vector. Let \(\mathcal C\)
+contain both signs of one unit-\(\ell_1\) vector for
+each such support. It is finite and may be empty.
+For \(c\in S^\perp\), set
+\[
+ \Phi_B(c)=\sum_{c_i>0}c_i b_i+
+                    \sum_{c_i<0}c_i a_i
+           =\sum_i\max_{x\in B} c_i x_i .
+\]
+
+\begin{theorem}[Exact circuit radius]\label{thm:radius}
+For every such \(B\),
+\[
+ r_S(B)=\max\left\{
+      \frac12\max_i(b_i-a_i),\
+      \max_{c\in\mathcal C}\Phi_B(c)\right\},
+\]
+where the second maximum is omitted when \(\mathcal C\)
+is empty. In particular
+\[
+ J(S)\le\max\left\{\frac12,\
+       \max_{c\in\mathcal C}(1-\|c\|_\infty)\right\}.
+\]
+\end{theorem}
+\begin{proof}
+A center of radius at most \(r\) exists precisely if
+\(S\) intersects the box
+\(\prod_i[b_i-r,a_i+r]\).
+It is necessary that the box be nonempty, namely
+\(r\ge\max_i(b_i-a_i)/2\).
+A nonempty compact box intersects \(S\) if and only
+if every \(c\in S^\perp\) has nonpositive minimum
+on the box: necessity is immediate, and sufficiency
+follows by strict separation of a compact convex
+set and a disjoint linear subspace.
+The minimum is \(\Phi_B(c)-r\|c\|_1\).
+
+It suffices to test the signed circuits. For completeness
+fix a sign orthant and intersect \(S^\perp\) with
+that orthant and the hyperplane \(\|c\|_1=1\).
+The resulting set is a compact polytope. At an
+extreme point, the space of vectors of \(S^\perp\)
+supported on its support must be one-dimensional:
+if it had dimension at least two, a nonzero direction
+with zero signed coordinate sum would give a small
+two-sided perturbation within the same orthant and
+hyperplane. The support is therefore minimal.
+Every vector of the polytope is a convex combination
+of these extreme points; on that orthant \(\Phi_B\)
+is linear. This proves the radius formula.
+
+For a signed circuit of unit \(\ell_1\) norm choose
+\(j\) with \(|c_j|=\|c\|_\infty\) and a point \(x\in B\)
+attaining \(\max_{z\in B}c_jz_j\).
+Since \(c\cdot x=0\),
+\[
+ \Phi_B(c)
+ =\sum_i(\max_{z\in B}c_i z_i-c_i x_i)
+ \le D(B)(1-|c_j|).
+\]
+The term \(j\) vanishes and each other term is at most
+\(|c_i|D(B)\). Every coordinate width is at most the
+diameter. The asserted bound follows.
+\end{proof}
+The box test also gives a precise finite witness for
+the Jung constant without assuming total unimodularity.
+
+\begin{theorem}[Exact finite optimization]\label{thm:lp}
+For \(c\in\mathcal C\) of support \(I\), define
+\[
+ F(c)=\max\left\{\sum_{i\in I}c_i x_i^{(i)}:
+ x^{(i)}\in S,\,
+ \|x^{(i)}-x^{(j)}\|_\infty\le1\quad(i,j\in I)\right\}.
+\]
+Then \(J(S)=\max(1/2,\max_{c\in\mathcal C}F(c))\).
+Every maximum in this formula is attained.
+For rational \(S\) this is a finite rational
+linear-programming characterization.
+\end{theorem}
+\begin{proof}
+A common translation within \(S\) leaves the objective
+unchanged. Set one of the vectors equal to zero; then
+the feasible set is compact and nonempty. For any
+diameter-one compact \(B\), choose one maximizer of
+each \(c_i x_i\) from \(B\). The resulting tuple
+is feasible and has objective \(\Phi_B(c)\).
+The previous theorem proves the upper bound.
+Conversely an optimizing tuple forms a set \(B\)
+of diameter at most one with
+\(\Phi_B(c)\ge F(c)\). If \(F(c)>0\) the set has
+positive diameter (a singleton gives zero objective).
+Its radius divided by its diameter is at least \(F(c)\).
+Finally two distinct points in \(S\) give ratio \(1/2\).
+This also handles circuits of size one.
+For rational data choose rational kernel generators,
+and normalize each circuit by its rational \(\ell_1\)
+norm. All the displayed programs are then rational
+linear programs.
+\end{proof}
+One can enumerate circuits by subsets and exact rank
+tests; this is not a polynomial algorithm in general.
+A common coordinate box of width one can replace the
+pairwise inequalities in the program, giving only
+\(O(m|I|)\) such inequalities. Circuit count, not the
+conditional LP, is the remaining worst-case difficulty.
+
+\section{Exact regular-matroid law}
+Let \(A\) be a real totally unimodular matrix of positive
+rank \(d\) with \(m\) columns. Thus every square minor
+is zero, one or minus one. Put \(S=\row(A)\).
+Let \(L(A)\) be the maximum of two and the cardinalities
+of all minimally dependent column sets. Empty lists of
+circuits and single-column loops cause no difficulty.
+
+\begin{lemma}[Basis normalization]\label{lem:tu}
+One can replace \(A\) by a full-row-rank totally
+unimodular matrix with the same row space, and for
+any column basis normalize it to \([I_d\mid D]\)
+by an invertible row operation and column permutation.
+The normalized matrix is again totally unimodular.
+Every circuit dependence is, up to scale, a vector
+of zero and signed unit coefficients.
+\end{lemma}
+\begin{proof}
+Keep a basis of the rows. If \(B_0\) is the square
+basis submatrix, its determinant is \(1\) or \(-1\).
+Multiply by \(B_0^{-1}\). Any square minor of the
+normalized matrix with nonzero determinant can be
+extended, using missing identity columns and rows,
+to a full-size minor, up to sign. Indeed if an
+included identity column has its nonzero entry
+outside the selected rows, the original minor is
+zero; otherwise the missing rows supply unused
+identity columns. A full-size minor is a minor of
+the original full-row-rank matrix divided by
+\(\det B_0\). Thus every minor has the claimed value.
+For a circuit, extend its columns except one to a
+basis. The remaining column has nonzero basis
+coefficients exactly on the other circuit columns,
+by minimal dependence. Each such coefficient is a
+signed unit by the normalized matrix property.
+\end{proof}
+
+\begin{theorem}[Exact circuit cardinality law]\label{thm:tu}
+For every such matrix,
+\[
+                     J(\row(A))=1-\frac1{L(A)}.
+\]
+In particular this value depends only on the column
+matroid of the supplied totally unimodular representation.
+\end{theorem}
+\begin{proof}
+Every circuit of \(S^\perp=\ker A\), after unit
+\(\ell_1\) normalization, has equal absolute nonzero
+coordinates \(1/s\), with \(s\) its support cardinality.
+Theorem~\ref{thm:radius} gives the claimed upper bound.
+
+If \(L(A)=2\), the general lower bound \(1/2\) suffices.
+Otherwise choose a maximum circuit of size \(s=L(A)\).
+Changing column signs is an isometry of the coordinate
+space, so orient its columns to sum to zero.
+Extend the first \(s-1\) circuit columns to a basis
+and use Lemma~\ref{lem:tu}. In the normalized matrix,
+these columns are the first \(s-1\) unit vectors,
+and the final circuit column has \(-1\) in each of
+the first \(s-1\) rows and zero elsewhere.
+Let \(B\subset S\) consist of zero and these first
+\(s-1\) row vectors of the normalized matrix.
+
+Every coordinate of these vectors is zero or a signed
+unit. No column can have both \(1\) and \(-1\) among
+these rows: if it did, the two selected rows together
+with the final circuit column would have a
+two-by-two minor of absolute determinant two.
+Thus each coordinate range across \(B\) has width
+at most one. A basis coordinate attains width one,
+so \(D(B)=1\).
+On the circuit, the first \(s-1\) coordinate maxima
+are one and the final coordinate maximum is zero.
+The unit circuit vector, oriented positively on
+all \(s\) coordinates, therefore gives
+\(\Phi_B(c)=(s-1)/s\).
+The circuit radius formula proves the reverse bound.
+\end{proof}
+
+\paragraph{Consequences.}
+For a graph incidence matrix, the columns' circuits
+are simple cycles (allowing the usual two-edge circuit
+for parallel edges). This recovers the earlier graph
+law with the baseline convention for forests.
+The cographic version, applied to a totally unimodular
+representation of the dual graphic matroid, uses
+largest bonds rather than largest cycles.
+The result is stated for an actual totally unimodular
+representation; multiplying individual columns by
+different nonunit scales is not an isometry.
+For a direct sum of nonzero spaces with sup norm
+the Jung constant is the maximum of their constants:
+project a set to each summand for the upper bound
+and embed a set from one summand for the lower bound.
+This agrees with disjoint matroid components.
+
+\section{Weighted hyperplanes and limitations}
+For a hyperplane \(S=\ker c^\top\subseteq\R^m\) of
+positive dimension, let \(T=\|c\|_1>0\) and
+\(M=\|c\|_\infty\). Then
+\[
+                    J(S)=\max(1/2,1-M/T).
+\]
+The upper bound follows from Theorem~\ref{thm:radius}.
+For \(M<T/2\), orient the nonzero coordinates to
+make the coefficients positive. Write
+\(I=\supp c\). Choose \(b\in\R^m\) with
+\(c^\top b=T-M\). For each \(i\in I\) set
+\(x_i^{(i)}=b_i\) and
+\(x_j^{(i)}=b_j-(T-M)/(T-c_i)\) for \(j\in I\setminus\{i\}\);
+keep all zero-coefficient coordinates fixed.
+These vectors have zero \(c\)-pairing, and their
+coordinate ranges lie in intervals of width at most one
+since \(c_i\le M\).
+Each nonzero coefficient sees its maximum \(b_i\);
+the radius formula gives a radius of at least
+\((T-M)/T\). The lower bound when \(M\ge T/2\)
+is the general two-point bound.
+This exact formula shows why arbitrary rescaling is
+not covered by the regular-matroid law. For example
+the hyperplane with normal \((1,1,3)\) has \(J=1/2\),
+whereas the normal \((1,1,1)\) yields \(2/3\).
+Both have the same circuit support.
+
+\section{Consistent versus separate information recovery}
+Suppose every coordinate of \(x\in S\) is reported
+with error at most \(\delta>0\); the report may be
+inconsistent with membership in \(S\). The worst
+minimax error when outputs are required to lie in
+\(S\) is exactly \(2\delta J(S)\).
+Indeed the feasible box fibre has diameter at most
+\(2\delta\), and every bounded positive-diameter
+subset of \(S\) can be scaled to diameter \(2\delta\)
+and enclosed in a report box of radius \(\delta\).
+The latter direction forces the matching lower bound.
+Unrestricted coordinate outputs instead have optimum
+\(\delta\): use the report itself, and the zero report
+with a vector of norm \(\delta\) and its negative
+gives necessity. For zero tolerance both errors vanish.
+
+More generally let \(A_0:\R^n\to\R^p\) be a supplied
+linear observation operator, with coordinate error
+tolerances \(\eta_i\ge0\), and let \(B_0:\R^n\to S\)
+be a surjective linear target operator onto a nonzero
+coordinate subspace \(S\).
+Assume \(\ker A_0\subseteq\ker B_0\), and set
+\[
+ r_0=\sup\{\|B_0z\|_\infty: |(A_0z)_i|\le\eta_i\}.
+\]
+It is finite since the target factors through the
+observations and the reported error box is bounded.
+For a fixed observation operator and tolerances,
+the best worst error over all feasible reports of
+arbitrary coordinate outputs is \(r_0\).
+For consistent outputs it lies between \(r_0\) and
+\(2J(S)r_0\). To prove this, the zero transcript
+gives opposite targets \(B_0z,-B_0z\). Every other
+target fibre has diameter at most \(2r_0\):
+the half-difference of any two feasible preimages
+satisfies the zero strip constraints. Independent
+coordinate midpoints attain the first bound,
+whereas an \(S\)-valued Chebyshev center gives the
+second. If the kernel inclusion fails, the target
+is unbounded on the zero fibre and both sup-norm errors
+are infinite. These statements measure recovery,
+not the cost of obtaining the observations.
+
+For a deterministic adaptive design with a finite
+menu of measurements and a fixed worst query cap,
+the zero-transcript argument yields the minimum
+fixed-design \(r_0\) as a universal lower bound.
+A fixed design attaining this minimum is optimal
+for unrestricted outputs. For consistent outputs
+the same argument only guarantees an upper-to-lower
+factor \(2J(S)\) via a fixed design; it does not
+prove absence of an adaptive advantage in general.
+This distinction is essential because the worst
+consistent radius need not occur at the zero transcript.
+
+\section{The cost of restricting decoders to be linear}
+For full coordinate reports, any linear decoder
+\(P:\R^m\to S\) with finite worst error for unbounded
+true \(x\in S\) must satisfy \(P|_S=I\).
+Otherwise a scalar multiple of a true state, even
+with zero error, gives unbounded output error.
+Such a map is a projection; its exact worst error
+is \(\delta\|P\|_{\infty\to\infty}\) by testing the
+error cube. Denote the minimum norm of these
+projections by \(\lambda(S,\ell_\infty^m)\).
+Hence \(2J(S)\le\lambda(S,\ell_\infty^m)\).
+Projection constants and symmetrization are classical
+\cite{fr,dkor}; our objective is the exact comparison
+with the restricted nonlinear recovery radius.
+
+\begin{theorem}[Rectangular additive spaces]\label{thm:rectangle}
+Let \(S_{n,m}\subseteq\R^{n\times m}\) be the space of
+matrices \(x_{ij}=a_i+b_j\), \(n,m\ge1\).
+Its optimal linear consistent worst recovery radius
+at uniform coordinate noise \(\delta\) is
+\[
+ \delta\left(1+\frac{2(n-1)(m-1)}{nm}\right).
+\]
+The optimal unrestricted consistent radius is
+\[
+                    \delta\left(2-\frac1{\min(n,m)}\right).
+\]
+The former is strictly larger for \(\min(n,m)\ge2\)
+and \(\max(n,m)>2\). For equal sides tending to
+infinity the ratio of these optima tends to \(3/2\).
+\end{theorem}
+\begin{proof}
+For the second formula use the incidence representation
+of the complete bipartite graph, with sign changes of
+vertex variables, and Theorem~\ref{thm:tu}.
+For the first, the map
+\[
+     P(Y)_{ij}=\overline{Y}_{i\cdot}+
+       \overline{Y}_{\cdot j}-\overline{Y}_{\cdot\cdot}
+\]
+is an equivariant projection onto \(S_{n,m}\).
+Average any projection over all row and column
+permutations by conjugation. This gives another
+projection with no larger norm and with those symmetries.
+For \(n,m\ge2\) its entries as a linear operator have
+four coefficient types for a fixed output \((i,j)\):
+\(\alpha,\beta,\gamma,\theta\) for the identical
+input, same row only, same column only and neither.
+The image being additive implies
+\(\alpha-\beta-\gamma+\theta=0\) (test an input unit
+matrix on the corresponding mixed output difference).
+Fixing all row-constant matrices forces
+\(\alpha+(m-1)\beta=1\) and
+\(\gamma+(m-1)\theta=0\).
+Fixing column-constant matrices forces
+\(\alpha+(n-1)\gamma=1\) and
+\(\beta+(n-1)\theta=0\).
+These equations give
+\(\theta=-1/(nm)\), \(\beta=(n-1)/(nm)\),
+\(\gamma=(m-1)/(nm)\), \(\alpha=(n+m-1)/(nm)\).
+Thus the averaged projection is exactly \(P\).
+The row absolute sum of its operator matrix is
+\(1+2(n-1)(m-1)/(nm)\) since the signed row sum is
+one and exactly the neither coefficients are negative.
+This gives optimality. If one side has size one,
+the whole coordinate space is additive and the identity
+gives both formulas.
+For \(n\le m\) the difference after dividing by
+\(\delta\) is \((1-1/n)(1-2/m)\), proving the claim
+and the asymptotic ratio.
+\end{proof}
+The linear formula uses only row, column and total sums;
+computing and emitting all entries takes \(O(nm)\)
+arithmetic work. An exact minimax nonlinear decoder
+can instead use shortest-path intervals and
+cycle-mean feasibility, or a rational LP. Thus reducing
+worst error by allowing a nonlinear representation
+does not itself establish a reduction in total work.
+
+\paragraph{Weighted hyperplane comparison.}
+For the preceding hyperplane with \(M\ge T/2\), a
+coordinate-eliminating projection has norm one:
+solve for a coordinate attaining \(M\) and keep the
+other coordinates. When \(M<T/2\), after sign changes
+on the support, the minimal projection norm is
+\[
+             \lambda(S,\ell_\infty^m)
+             =1+\left(\sum_{i\in I}
+                          \frac{c_i}{T-2c_i}\right)^{-1}.
+\]
+To see this, every projection has the form
+\(I-vc^\top\) with \(c^\top v=1\). Its \(i\)-th
+absolute row sum is
+\(|1-v_i c_i|+|v_i|(T-c_i)\), at least
+\(1+v_i(T-2c_i)\). If its norm is \(1+t\),
+then \(1=\sum c_i v_i\le
+t\sum c_i/(T-2c_i)\).
+Choose \(v_i=t/(T-2c_i)\) on \(I\) at equality,
+zero elsewhere. Then \(v_i c_i\le1\), so all
+nonzero-support row norms equal \(1+t\).
+This is an elementary hyperplane projection computation
+related to the classical formulas in \cite{fr}.
+It also gives a strict linear/nonlinear gap whenever
+the positive coefficients are not all equal and
+\(M<T/2\): the reciprocal in the formula is strictly
+larger than \((T-2M)/T\).
+The equal-coefficient cycle case has no gap.
+
+\section{Computational and representation consequences}
+For rational descriptions of \(S\) and a feasible
+rational observation transcript, compute coordinate
+extrema by linear programs, then solve the center LP.
+This is polynomial bit complexity in the explicit
+input description. The worst-case Jung constant of
+a supplied TU matrix is a different task.
+Given a graph on at least three vertices, the equality
+\(J(S)=1-1/|V|\) for its incidence row space is equivalent
+to a Hamiltonian cycle, by Theorem~\ref{thm:tu}.
+Graphs with no edges can be handled directly in the
+reduction. Under the promise of total unimodularity,
+the threshold decision \(L(A)\ge s\) for integer
+\(s\ge3\) is in NP: certify a set of at least \(s\)
+columns forming a circuit by rank tests on the set
+and each single deletion. Consequently exact threshold
+evaluation in this promised matrix class is NP-hard,
+and the circuit-length decision is NP-complete in
+that promised sense. This does not claim that recognizing
+TU matrices is part of the hardness.
+
+The geometry is also a quotient geometry.
+For \(S=\row(A)\subseteq\R^m\), its dual normed
+space is the quotient of \(\ell_1^m\) by \(\ker A\):
+a functional's norm is the least \(\ell_1\) norm of
+a representative, by finite-dimensional Hahn--Banach.
+For graph incidence this is the transportation-cost
+quotient by circulations, an established identification
+\cite{dkor}. Circuits are the annihilating relations;
+the regular-matroid law says exactly which of those
+relations govern the worst consistent radius in the
+sup-norm model. It does not assert that a short
+quotient description can always be acquired cheaply,
+or that a decoder using fewer coordinates can
+compute every desired continuation at equal cost.
+
+A sufficient exact linear representation of all
+coordinate targets must be injective on \(S\),
+so its dimension is at least \(\dim S\).
+The new obstruction is different: even with all
+observations supplied, imposing the joint output
+constraint raises the minimax error, and imposing
+linearity can raise it again. A smaller rank or
+parameter count does not determine either cost.
+The algebraic laws depend on the precise linear
+observation, unrestricted state, bounded adversarial
+noise, and norm hypotheses; they do not imply
+equivalence of learned capabilities or training cost.
+
+The manuscript gives complete working proofs. The
+companion Lean file checks the finite signed-sum
+upper-bound argument and the scalar minor obstruction;
+the full circuit decomposition, graph hardness and
+regular-matroid theorem are not yet kernel-certified.
+The search found related classical projection and
+Jung theory but no directly matching statement of
+the entire circuit-size law; an exhaustive priority
+comparison remains outstanding. An independent auxiliary
+mathematical reviewer checked the signed box separation,
+finite LP, TU normalization and witness, hyperplane and
+rectangular formulas, and linear-information bounds.
+The scope of the fixed-design worst-transcript bound
+was clarified following that review. The review was
+not an external priority audit. In particular the elementary proof
+does not constitute a solution to a previously
+established open problem.
+
+\begin{thebibliography}{9}
+\bibitem{at} A. R. Alimov and I. G. Tsar'kov,
+\emph{Chebyshev centres, Jung constants, and their applications},
+Russian Mathematical Surveys 74 (2019), 775--849.
+\bibitem{cp} J. M. F. Castillo and P. L. Papini,
+\emph{The finite Jung constant in Banach spaces},
+Banach Journal of Mathematical Analysis 18 (2024), 32.
+\bibitem{mr} S. M\"uller and G. Regensburger,
+\emph{Elementary vectors and conformal sums in polyhedral geometry
+and their relevance for metabolic pathway analysis},
+Frontiers in Genetics 7 (2016), 90.
+\bibitem{seymour} P. D. Seymour,
+\emph{Decomposition of regular matroids},
+Journal of Combinatorial Theory, Series B 28 (1980), 305--359.
+\bibitem{formalregular} M. Dvorak et al.,
+\emph{Composition direction of Seymour's theorem for regular
+matroids---formally verified}, arXiv:2509.20539 (2025).
+\bibitem{fr} C. Franchetti,
+\emph{Relationship between the Jung constant and a certain projection
+constant in Banach spaces}, Annali dell'Universit\`a di Ferrara 23
+(1977), 39--44.
+\bibitem{dkor} S. J. Dilworth, D. Kutzarova and M. I. Ostrovskii,
+\emph{Lipschitz free spaces on finite metric spaces},
+Canadian Journal of Mathematics 72 (2020), 774--804;
+arXiv:1807.03814.
+\end{thebibliography}
+\end{document}

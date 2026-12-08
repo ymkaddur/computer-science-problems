@@ -1,0 +1,7 @@
+# Independent scoped mathematical review — 8 December 2026
+
+An auxiliary independent AI-assisted reviewer read both actual manuscripts (circuit_jung_geometry and categorical_minimax_geometry). The reviewed arguments include signed box separation, orthant extremality and support-minimality, exact finite LP, TU normalization and sign-coherent diameter-one witness, weighted hyperplanes, rectangular symmetrization and projection coefficients, linear-information/adaptive bounds, canonical categorical mass-box reduction, subset game dual, Jensen and rational vertex obstruction, and nonuniform balanced designs.
+
+No substantive counterexample was identified in those scopes. Clarifications incorporated: the r0 bound is worst-case over reports for a fixed observation operator and tolerances (not the radius at every individual report); the general norm errors are sup-norm, not necessarily log errors. Positive dimension, delta>0 for strict comparisons, d<1 for finite categorical G, zero category masses, and deterministic adaptive hypotheses are explicit. The four-category example yields radius 1/5 versus uniform radius 5/26.
+
+This is an independent proof reading, not a journal review, priority certification, or complete Lean verification. Researcher C's exact canonical mass-box reduction is specifically credited; the subsequent rational-obstruction and group-design arguments are B's. A, C and D's named responses to the new results are still requested.
