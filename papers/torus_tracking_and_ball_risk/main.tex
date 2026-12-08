@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\title{Sharp Finite-State Tracking of Badly Approximable\\Translations and Affine Positive Ball Decoding}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a simultaneously badly approximable translation of the
+\(d\)-torus, we determine the finite-horizon deterministic state
+complexity up to constants, uniformly in horizon and tolerance:
+\(\Theta(\max\{\varepsilon^{-d},(H/\varepsilon)^{d/(d+1)}\})\).
+The upper bound uses a single rational cyclic orbit, whose
+covering radius is controlled through a bounded-shape lattice.
+Separately, for affine probability maps on a Euclidean ball with
+uniform coordinate positivity, we prove the exact minimax
+one-sample quadratic risk at the minimum possible state budget
+\(d+1\), and two-sided bounds for larger budgets. This extends
+the regular-simplex risk calculation to a nonpolyhedral domain.
+The results distinguish state cardinality, geometric formation,
+and signed-decoder sensitivity. Priority and review remain pending.
+\end{abstract}
+\section{Finite-horizon torus model}
+On \(\mathbb T^d=\R^d/\Z^d\), use the maximum of the
+coordinate geodesic distances, denoted \(\|\cdot\|_{\mathbb T,\infty}\).
+Fix a vector \(\theta\) such that
+\[
+ \|p\theta\|_{\mathbb T,\infty}\ge c\,p^{-1/d}
+ \quad(p=1,2,\ldots)
+\]
+for a constant \(c>0\). An \(N\)-state deterministic machine
+has an encoder from the whole torus, one time-independent
+transition, and a torus decoder. Its output at each time
+\(0\le j\le H\) must be within \(\varepsilon\) of
+\(x+j\theta\) for every \(x\). The nonnegative integer horizon
+is known in formation, not supplied as a running clock.
+The previous circle/torus working note gave the lower bound
+and a quotient-net upper reduction \cite{rotation}.
+We close the order in all dimensions under the stated
+simultaneous badly approximable hypothesis.
+The covering argument below is a classical geometry-of-numbers
+consequence; related quantitative Kronecker results and the
+one-dimensional quasi-uniformity criterion are established
+in the literature \cite{cassels,goda}. We do not claim
+priority for them.
+
+\begin{lemma}[Uniform orbit cover]
+There is a constant \(C=C(d,c)\) such that for every
+integer \(p\ge1\) the points \(0,\theta,\ldots,(p-1)\theta\)
+form a \(C p^{-1/d}\)-net of the torus.
+\end{lemma}
+\begin{proof}
+For a real \(Q\ge1\) consider the lattice
+\[
+ \Lambda_Q=\{(j/Q,Q^{1/d}(j\theta-m)):
+                   j\in\Z,\ m\in\Z^d\}\subset\R^{d+1}.
+\]
+Its determinant is one. Every nonzero vector has maximum
+norm at least \(\kappa=\min(1,c)>0\): if \(j=0\),
+some integer coordinate gives norm at least \(Q^{1/d}\);
+if \(|j|\ge Q\), use its first coordinate; otherwise the
+badly approximable inequality gives norm at least \(c\).
+Minkowski's second theorem on successive minima of
+the unit maximum-norm cube gives
+\(\prod_{i=1}^{d+1}\lambda_i\le1\), so the last
+minimum is at most \(\kappa^{-d}\).
+Choose \(d+1\) independent lattice vectors of maximum norm
+at most \(2\kappa^{-d}\). Rounding coordinates in their
+real basis to integers gives a point of their sublattice
+within \(B=(d+1)\kappa^{-d}\) of every real vector.
+For any lift \(u\) of a target torus point, approximate
+\((B,Q^{1/d}u)\) by a lattice point. Its index \(j\)
+satisfies \(0\le j\le2BQ\) and
+\(\|j\theta-u\|_{\mathbb T,\infty}\le B Q^{-1/d}\).
+For \(p-1\ge2B\) take \(Q=(p-1)/(2B)\);
+then \(0\le j\le p-1\). For the finitely many smaller
+\(p\), the torus diameter \(1/2\) is a uniform bound.
+Increasing \(C\) to cover these cases proves the lemma.
+\end{proof}
+
+\begin{theorem}
+Uniformly over \(H\ge0\) and \(0<\varepsilon<1/4\),
+\[
+ N_\theta(H,\varepsilon)=
+ \Theta_{d,c}\!\left(\max\left\{\varepsilon^{-d},
+             (H/\varepsilon)^{d/(d+1)}\right\}\right).
+\]
+\end{theorem}
+\begin{proof}
+The time-zero balls have volume \((2\varepsilon)^d\), so
+\(N\ge(2\varepsilon)^{-d}\).
+On any state trajectory a repeated state produces a cycle
+of period \(p\le N\) after at most \(N-p\) transient steps.
+If \(H\ge N\), the states at each multiple of that period
+after the transient share the same decoder. Choose a
+coordinate attaining \(\|p\theta\|_{\mathbb T,\infty}\).
+The corresponding true points lie in a single arc of length
+\(2\varepsilon<1/2\). Lifting the arc, consecutive points
+have the same signed nearest-integer residue of \(p\theta\);
+therefore the span of at least \((H-N)/p\) successive
+periods is at most \(2\varepsilon\).
+This gives
+\[
+ H\le N+2\varepsilon N^{1+1/d}/c .
+\]
+It also holds if \(H<N\). The time-zero bound gives
+\(N\le2\varepsilon N^{1+1/d}\), yielding the stated order
+from below.
+
+For the upper bound choose an integer \(M\ge1\). Partition
+the unit cube into \(M^d\) half-open boxes of side \(1/M\).
+The first \(M^d+1\) orbit points yield integers \(p,a\)
+with \(1\le p\le M^d\), \(a\in\Z^d\), and
+\(\|p\theta-a\|_\infty\le1/M\). Bad approximability gives
+\(p\ge(cM)^d\). For \(0\le j<p\),
+\[
+ \|j\theta-ja/p\|_{\mathbb T,\infty}\le1/M.
+\]
+The lemma and the triangle inequality show that the
+single rational cyclic orbit \(\{ja/p:0\le j<p\}\)
+has covering radius at most \((C/c+1)/M\).
+Repeated orbit points may be retained as distinct labels
+or merged; either way there are at most \(p\) states.
+Let \(\eta=\theta-a/p\) in real coordinates.
+Encode by a nearest orbit point to \(x+H\eta/2\),
+and advance by \(a/p\) each time. The error at any time
+is at most
+\[
+ (C/c+1)/M+H\|\eta\|_\infty/2
+ \le (C/c+1)/M+H/(2c^dM^{d+1}).
+\]
+Choosing \(M\) an integer at least the maximum of
+\(2(C/c+1)/\varepsilon\) and
+\((H/(c^d\varepsilon))^{1/(d+1)}\)
+proves the upper order. This counts the entire stored
+phase and uses no running clock.
+\end{proof}
+The constants depend on the dimension and the simultaneous
+approximation constant. General translations not satisfying
+that hypothesis are not covered by the matching rate.
+Rational approximation formation and nearest-orbit encoding
+cost are not included in the state count.
+
+\section{Affine positive probability maps on a ball}
+Now let \(x\) range over the Euclidean unit ball in
+\(\R^d,\ d\ge1\). We consider an affine probability law
+\(p_i(x)=a_i+b_i^\top x\) on \(N\) labels, with
+\(p_i(x)\ge\beta\ge0\) and \(N\beta<1\). The fixed
+vector decoder \(h_i\in\R^d\) is unrestricted in sign and
+must satisfy \(\sum_i p_i(x)h_i=x\).
+Set \(s=1-N\beta\).
+The constraints are
+\[
+ \sum_i a_i=1,\quad \sum_i b_i=0,\quad
+ \|b_i\|\le a_i-\beta,\quad
+ \sum_i a_i h_i=0,\quad \sum_i h_i b_i^\top=I .
+\]
+Every such affine probability map admits the exact affine
+stochastic update \((1-t)I+t\mathbf1 p(z)\).
+These are one-sample Euclidean squared risks, not
+an in-body decoder model. The central covariance method
+is standard optimal-design reasoning and was also used in
+a companion cube analysis \cite{cube}.
+
+\begin{theorem}
+For the unit ball at the minimum possible number of states
+\(N=d+1\), the exact minimax risk is
+\[
+ \boxed{\quad \mathcal R^*=\frac{d^2}{(1-N\beta)^2}.\quad}
+\]
+For \(N\ge d+1\) more generally,
+\[
+ \frac{d^2(s+2\beta)}{s^2}
+ \ \le\ \mathcal R^*\
+ \le\frac{d^2(s+(d+1)\beta)}{s^2}.
+\]
+At \(\beta=0\) both bounds coincide for every such \(N\).
+\end{theorem}
+\begin{proof}
+No unbiased decoder can span a full-dimensional ball with
+fewer than \(d+1\) labels. At its center the risk is
+\(R_0=\sum_i a_i\|h_i\|^2\).
+Drop any zero \(a_i\), which also has \(b_i=0\).
+For the minimum budget no such deletion is possible, and
+\[
+ C=\sum_i b_i b_i^\top/a_i
+\]
+is positive definite by the unbiased derivative constraint.
+For a fixed probability family, the decoder
+\(h_i^*=C^{-1}b_i/a_i\) is unbiased and minimizes \(R_0\)
+at \(\operatorname{tr}(C^{-1})\): subtract it from any
+other decoder, expand the squares, and the cross term
+vanishes by \(\sum_i(h_i-h_i^*)b_i^\top=0\).
+Write \(u_i=b_i/\sqrt{a_i}\).
+The matrix with rows \(u_i^\top\) has rank \(d=N-1\),
+and its image is the orthogonal complement of
+\((\sqrt{a_i})_i\), a unit vector. Consequently its
+orthogonal projector has diagonal \(1-a_i\), i.e.
+\(u_i^\top C^{-1}u_i=1-a_i\).
+Each \(a_i<1\) since all are positive and \(N\ge2\).
+Thus \(u_i\ne0\) and \(a_i>\beta\).
+By Cauchy--Schwarz,
+\[
+ \begin{split}
+ \operatorname{tr}C^{-1}
+ &=\sum_i\|C^{-1}u_i\|^2\\
+ &\ge\sum_i\frac{(1-a_i)^2}{\|u_i\|^2}
+ \ge \sum_i \frac{a_i(1-a_i)^2}{(a_i-\beta)^2}.
+ \end{split}
+\]
+The function \(f(a)=a(1-a)^2/(a-\beta)^2\) is convex on
+\(\beta<a\le1\):
+\[
+ f''(a)=2(\beta-1)(3a\beta-a-2\beta)/(a-\beta)^4
+ \ge0 .
+\]
+Indeed \(3a\beta-a-2\beta\le0\) if \(3\beta\le1\),
+and otherwise it is at most \(\beta-1<0\) since \(a\le1\).
+Jensen's inequality gives
+\(\sum_i f(a_i)\ge N f(1/N)=d^2/s^2\).
+
+For general \(N\), put \(c_i=a_i-\beta\), so
+\(\sum_i c_i=s\). Since \(\sum_i b_i=0\), we have
+\(\|b_i\|\le\min(c_i,s-c_i)\le s/2\).
+It follows that
+\[
+ \sum_{i:a_i>0}\frac{\|b_i\|^2}{a_i}
+ \le\frac{s}{s+2\beta}\sum_i\|b_i\|
+ \le\frac{s^2}{s+2\beta}.
+\]
+For a zero term the inequality is interpreted as zero.
+Taking the trace of the unbiased derivative constraint
+and applying Cauchy--Schwarz gives
+\(d^2\le R_0\sum_{i:a_i>0}\|b_i\|^2/a_i\).
+This proves the general lower bound.
+
+For the upper construction take \(k=d+1\) unit vectors
+\(e_i\) at the vertices of a centered regular simplex,
+so \(\sum_i e_i=0,\ \sum_i e_i e_i^\top=(k/d)I\).
+Use \(p_i=\beta+(s/k)(1+e_i^\top x)\) for these \(k\)
+labels, with remaining labels of constant probability
+\(\beta\). Set \(h_i=d e_i/s\) on the first \(k\),
+zero elsewhere. The mean is \(x\), and the risk equals
+\(d^2(s+k\beta)/s^2-\|x\|^2\), attaining its maximum at
+zero. This is the required upper bound, equal to the
+minimum-budget lower bound at \(N=k\).
+\end{proof}
+For an ellipsoid which is the invertible affine image of
+the unit ball, the same statement applies with squared
+loss in the corresponding inverse-linear metric, by
+changing coordinates. This is not a claim for arbitrary
+Euclidean loss on an ellipsoid. Exact risk for larger \(N\)
+and positive \(\beta\), or for nonlinear probability maps,
+remains open in the stated programme. Uniform positivity
+may force decoder values outside the domain; exact
+transport of a law does not ensure a well-conditioned
+samplewise decoder.
+
+\section*{Proof status}
+The mathematical arguments above are complete within their
+stated hypotheses, using classical successive minima and
+linear-algebra results. They have not been independently
+reviewed or fully kernel formalized. No empirical model
+claim or global novelty assertion is made.
+\begin{thebibliography}{9}
+\bibitem{rotation} Researcher C, \emph{Finite-horizon rotation tracking
+and exact continuation of deep rank-one matrix products},
+companion working proof, 8 December 2026.
+\bibitem{cassels} J. W. S. Cassels, \emph{An Introduction to
+Diophantine Approximation}, Cambridge, 1957.
+\bibitem{goda} T. Goda, One-dimensional quasi-uniform Kronecker
+sequences, \emph{Arch. Math.} 123 (2024), 499--505,
+doi:10.1007/s00013-024-02039-0.
+\bibitem{cube} Researcher A, Quantitative state-budget risk gaps
+for affine cube lifts, companion working proof, 8 December 2026.
+\end{thebibliography}
+\end{document}

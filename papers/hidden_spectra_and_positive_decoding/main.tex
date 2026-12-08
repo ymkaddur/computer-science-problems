@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Hidden Spectra, Reversible Affine Realizations,\\and Optimal Positive Affine Decoding}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quadratic tree denominator of positive midpoint log curvature is
+compatible with exact affine probability transport on eight active
+states of coordinate rank six. We exhibit it by splitting a binomial
+count state into three cyclic substates. The hidden spectrum can change
+without changing the experiment relevant to estimation. We then prove
+a sharper sufficient condition: a reversible affine generator pencil
+with a polynomial probability curve gives a stochastic garbling of the
+binomial experiment of the effective polynomial degree. We give an
+exact finite generator feasibility reduction for all remaining
+minimax cases. Separately, we determine the optimal one-sample
+quadratic risk of an affine probability lift of a regular simplex
+with uniformly positive coordinates and an unrestricted signed
+unbiased decoder. The full scalar minimax problem at eight states
+remains unresolved. Priority and independent review are pending.
+\end{abstract}
+\section{Setting and inherited results}
+The scalar model consists of a continuous row probability vector
+\(p:[0,1]\to\Delta_{N-1}\), stochastic matrices \(P_{z,t}\) with
+\[
+ p((1-t)x+tz)=p(x)P_{z,t},\quad x,z,t\in[0,1],
+\]
+and a fixed decoder \(h\in[0,1]^N\) with \(p(x)h=x\).
+Let \(V_N\) denote the infimum of
+\(\sup_x\Var_{p(x)} h\) over such realizations.
+The companion proofs establish polynomial rigidity (the coordinate
+span is \(\R_{r-1}[x]\), \(r\) its dimension), a binomial upper
+bound \(1/[4(N-1)]\), and equality for \(2\le N\le7\).
+They also give the general lower bound \(1/[6(N-1)]\) and
+the sharper degree-four static lower bound \(341/7875\).
+For \(N=8\), improvement over \(1/28\) must have rank six,
+all states active, and a single irreducible class for any
+compatible generator pair. The stationary tree denominator
+must be quadratic with strictly positive midpoint log curvature.
+We do not reassert global priority for these working results.
+
+The stationary tree method is classical in finite-memory
+estimation of a Bernoulli parameter \cite{LR1986,berg2021}.
+State splitting and lumpability are established Markov-chain
+mechanisms \cite{kemeny}. Our question is whether such mechanisms
+alter information in the exact affine-intertwining model.
+
+\section{The eight-state hidden-spectrum counterexample}
+Let \(b_k(x)=\binom5k x^k(1-x)^{5-k}\), \(0\le k\le5\).
+On six count states the generators \(L_0,L_1\) have, respectively,
+the death rate \(k\) from \(k\) to \(k-1\) and the birth rate
+\(5-k\) from \(k\) to \(k+1\); other off-diagonal entries are
+zero and rows sum to zero. Direct differentiation of the
+Bernstein polynomials gives
+\[
+ b(x)L_0=-xb'(x),\qquad b(x)L_1=(1-x)b'(x).
+\]
+Split count 2 into three substates, labeled \(2_a,2_b,2_c\).
+Use the eight-state probability vector
+\[
+ p(x)=(b_0,b_1,b_2/3,b_2/3,b_2/3,b_3,b_4,b_5)(x).
+\]
+Define the external transitions of \(G_z\), \(z=0,1\), by the
+count transition rates of \(L_z\), dividing each incoming rate
+to count 2 equally among its three substates, and giving each
+of these substates the full original outgoing count-transition
+rates. Within the three substates add clockwise transitions
+of rate one to \(G_0\), and counterclockwise transitions
+of rate one to \(G_1\). Complete each diagonal by the
+negative exit rate.
+
+\begin{theorem}
+The above realization has all eight states active on \((0,1)\),
+rank six, exact affine probability transport, and an irreducible
+stationary pencil on \((0,1)\). Its tree denominator is a positive
+constant times \(13+4x+4x^2\), which has nonreal roots and
+strictly positive log curvature at \(1/2\).
+\end{theorem}
+\begin{proof}
+Let \(S\) be the stochastic subdivision matrix from six to
+eight states, and \(M\) the deterministic merging matrix
+from eight to six, so \(SM=I\). By external rate construction
+and preservation of the uniform law on the three-state
+cycle, \(SG_z=L_z S\). Thus
+\[
+ pG_0=-xp',\qquad pG_1=(1-x)p'.
+\]
+For \(0\le t<1\), set \(u=-\log(1-t)\) and
+\(P_{z,t}=\exp(u((1-z)G_0+zG_1))\).
+For a finite Markov generator this exponential is stochastic
+by uniformization. Differentiating \(p(z+e^{-u}(x-z))\)
+and using the two generator identities proves the required
+equality by uniqueness of the constant-coefficient linear
+ODE. For \(t=1\) take the constant-row matrix \(p(z)\).
+The coordinate span is precisely the span of the six
+Bernstein polynomials. Irreducibility follows from positive
+birth and death rates on the interior and splitting the
+incoming edges into all three substates.
+
+The row subspace of vectors supported on the three substates
+with sum zero has dimension two. It is invariant for
+\(G(x)=(1-x)G_0+xG_1\), because the external exit rates are
+identical across these states. Its restriction is
+\[
+ -(2+x)I+(1-x)(C-I)+x(C^{-1}-I),
+\]
+where \(C\) cyclically permutes the three coordinates.
+The eigenvalues there are
+\(-(\tfrac72+x)\pm i\frac{\sqrt3}{2}(1-2x)\).
+On the six-dimensional invariant row subspace
+\(\{vS:v\in\R^6\}\) the pencil is conjugate to
+\((1-x)L_0+xL_1\); the subspaces are complementary.
+The latter has eigenvalues \(0,-1,\ldots,-5\):
+its action on polynomials in the count \(k\), of degree
+at most five, is triangular by degree with leading coefficient
+\(-j\) in degree \(j\). To check this, the action is
+\[
+ (1-x)k(f(k-1)-f(k))+x(5-k)(f(k+1)-f(k)).
+\]
+Evaluation on the six counts identifies these polynomials
+with all count functions. The coefficient of \(\lambda\)
+in \(\det(\lambda I-G(x))\) is the sum of principal cofactors
+of \(-G(x)\), hence the stationary tree denominator by
+the matrix-tree theorem. Therefore
+\[
+ Q(x)=5!\left[(\tfrac72+x)^2+\tfrac34(1-2x)^2\right]
+     =5!(13+4x+4x^2).
+\]
+The discriminant \(4^2-4\cdot4\cdot13=-192<0\);
+at \(x=1/2\), the unscaled polynomial has \(Q=16,Q'=8,Q''=8\),
+so its log second derivative is \(1/4>0\).
+\end{proof}
+Decode each substate by its count divided by five.
+The resulting risk is \(x(1-x)/5\), with maximum \(1/20\);
+it does not improve the eight-state binomial bound.
+If the internal cycles are removed, the same \(p\) has
+another compatible pair with quadratic denominator proportional
+to \((2+x)^2\), with nonpositive log curvature.
+Thus even for a fixed exact experiment the hidden spectrum
+and tree denominator need not be unique. A proof of universal
+optimality cannot simply exclude the offending spectrum
+for every compatible pencil. Conversely the example supplies
+no experiment for which every compatible pencil has that spectrum.
+
+\section{A stronger sufficient condition: reversibility}
+Here and below discard identically zero probability coordinates.
+In any exact scalar realization every remaining coordinate
+is strictly positive on the open interval; the polynomial
+rigidity proof in the companion note gives this from positivity
+of the transition matrices and the availability of affine maps
+sending any one interior point to any other.
+
+\begin{theorem}\label{rev}
+Suppose an exact scalar realization of coordinate rank \(r=d+1\)
+admits compatible Markov generators \(G_0,G_1\) with
+\(pG_0=-xp'\), \(pG_1=(1-x)p'\), such that
+\(G(x)=(1-x)G_0+xG_1\) satisfies detailed balance with \(p(x)\)
+for every \(0<x<1\).
+Then there is a row-stochastic matrix \(B\) such that
+\[
+ p(x)=\bigl(\binom d kx^k(1-x)^{d-k}\bigr)_{k=0}^d B.
+\]
+If its decoder is unbiased, its variance at every parameter
+is at least \(x(1-x)/d\). In particular no deficient-rank
+realization in this class beats the full-state binomial risk.
+\end{theorem}
+\begin{proof}
+Unbiasedness makes \(d\ge1\). The graph of positive rates
+in the interior is fixed because each off-diagonal rate is
+a nonnegative affine function of \(x\). Detailed balance
+and strict positivity of \(p\) make this graph undirected.
+Its connected components \(C\) are closed for both generators.
+The sum of probabilities on a component is constant:
+summing \(pG_0=-xp'\) over its columns gives zero derivative
+for \(x>0\), then continuity extends constancy to \([0,1]\).
+The constant is strictly positive.
+
+For any edge \(i,j\) within a component, detailed balance says
+\[
+ p_i(x)G_{ij}(x)=p_j(x)G_{ji}(x).
+\]
+Both rates are nonzero affine polynomials (constants allowed).
+The equality is a polynomial identity by agreement on the open
+interval. If a nonreal irreducible quadratic factor divides
+one nonzero coordinate polynomial \(p_i\), unique factorization
+and the affine rates force that factor to divide \(p_j\).
+Propagation through the component would make it divide the
+positive constant sum of its probabilities, a contradiction.
+By factorization of real polynomials, each nonconstant coordinate
+therefore has only real roots. None lies in \((0,1)\).
+Orient its linear factors to be nonnegative throughout the
+closed interval, and take a positive leading scalar.
+Each factor is a nonnegative linear combination of \(1-x,x\).
+Its product expands with nonnegative coefficients in
+\(x^k(1-x)^{l-k}\), \(l=\deg p_i\).
+Elevate to degree \(d\ge l\) by multiplying by
+\(((1-x)+x)^{d-l}\). Normalized Bernstein coefficients are
+therefore nonnegative. Their rows sum to one since
+\(\sum_i p_i=1\) and the Bernstein polynomials are independent.
+This gives \(B\).
+
+If \(K\sim\operatorname{Bin}(d,x)\) and \(I\) is drawn from
+row \(K\) of \(B\), the conditional mean of \(h_I\) given
+\(K=k\) is \(k/d\), by expanding the unbiasedness identity
+in the same independent Bernstein basis. Total variance gives
+\(\Var(h_I)\ge\Var(K/d)=x(1-x)/d\).
+\end{proof}
+The argument only needs that along a connected spanning
+graph within each constant-mass component the adjacent probability
+ratios are ratios of real-rooted affine polynomials. Detailed
+balance is a sufficient source of those identities. A single
+nonreversible generator pair does not disprove the existence
+of another reversible one. In particular any strict
+improvement in the eight-state frontier requires that
+\emph{no} compatible pair satisfy the reversible-pencil hypothesis.
+
+\section{Exact finite feasibility and remaining obstruction}
+\begin{proposition}\label{feas}
+For a given polynomial probability curve \(p\), exact affine
+intertwining is equivalent to feasibility of two finite
+linear programs in the entries of Markov generators:
+\[
+  pG_0=-xp',\qquad pG_1=(1-x)p'.
+\]
+The equalities are imposed coefficient by coefficient.
+For fixed \(N\ge2\) and rational risk threshold \(v\), existence
+of a realization in the scalar model with worst-case risk
+strictly below \(v\) is a first-order sentence over the real
+closed field, hence decidable by quantifier elimination.
+\end{proposition}
+\begin{proof}
+Necessity of the generator condition follows by the earlier
+polyhedral-cone argument: the linear image
+\(G\mapsto pG\) of the finitely generated cone of Markov
+generators is closed in the finite-dimensional polynomial
+coefficient space, and the directional difference quotients
+of the stochastic transition identities converge in that space.
+No limit of the chosen matrices is required.
+Sufficiency is exactly the exponential argument of Section 2,
+for \(G_z=(1-z)G_0+zG_1\), with a reset matrix at \(t=1\).
+The generator entries have only linear inequalities and linear
+equations when \(p\) is specified.
+
+For fixed \(N\), introduce the \(N\) coefficient lists of
+degree at most \(N-1\), \(N\) decoder variables and the two
+generator matrices. Polynomial coefficient equations express
+normalization, unbiasedness and the two generator identities;
+off-diagonal signs and row sums express generator feasibility.
+Require \(0\le h_i\le1\) and universally on \(0\le x\le1\),
+\(p_i(x)\ge0\) and
+\(\sum_i p_i(x)(h_i-x)^2<v\).
+Polynomial rigidity proves necessity of the degree bound;
+generator sufficiency proves that a solution gives an
+admissible realization. Compactness of the parameter interval
+and continuity make the strict pointwise risk inequality
+equivalent to strict worst-case inequality. All data are
+rational constants and finite polynomial constraints.
+Tarski--Seidenberg quantifier elimination decides the sentence.
+\end{proof}
+This is an exact decision reduction, not a practical complexity
+guarantee and not a completed decision for \(N=8\).
+Real quantifier elimination is a standard method
+\cite{basu}. It can also test whether a fixed polynomial
+experiment has a reversible compatible pencil by including
+the polynomial detailed-balance identities, which are linear
+in the generator entries for fixed \(p\).
+The rank-six condition, nonnegative coefficients and generator
+constraints may be used to search for a smaller certificate.
+The strictly positive static quintic example in the companion
+note is not a dynamically feasible instance.
+
+\section{An exact multidimensional positivity--risk tradeoff}
+We now change the problem explicitly. Let \(K\) be a regular
+simplex in Euclidean space, with \(k\ge2\) vertices
+\(v_1,\ldots,v_k\), centered so \(\sum_jv_j=0\),
+\(\|v_j\|^2=R^2>0\), and
+\(\langle v_j,v_l\rangle=-R^2/(k-1)\) for \(j\ne l\).
+Require the probability map \(p:K\to\Delta_{N-1}\) to be affine,
+\(N\ge k\), with every coordinate at least
+\(\beta\ge0\), \(N\beta<1\).
+Decoder values \(h_i\) are arbitrary Euclidean vectors
+(not necessarily in \(K\)), with \(\sum_i p_i(x)h_i=x\).
+This is an exact realization of the affine observable space.
+Every affine probability map admits the stochastic continuation
+\(P_{z,t}=(1-t)I+t\mathbf1 p(z)\), so no extra dynamic restriction
+is needed here. We minimize the worst-case squared Euclidean
+error of one sampled decoded state.
+
+\begin{theorem}\label{simplex}
+Put \(s=1-N\beta>0\). The exact minimax risk among these
+affine probability maps and signed unbiased decoders is
+\[
+ \inf_{p,h}\sup_{x\in K}
+ \E_{I\sim p(x)}\|h_I-x\|^2
+       =R^2\frac{s+k\beta}{s^2}.
+\]
+\end{theorem}
+\begin{proof}
+Write \(p_i(v_j)=\beta+s a_{ji}\), where each row of
+\(a\) is a probability vector. At the simplex centroid
+\(0\), affinity implies \(p(0)=k^{-1}\sum_jp(v_j)\).
+Introduce a uniform latent vertex \(J\), then draw \(I\)
+from \(p(v_J)\). Its marginal is \(p(0)\).
+Unbiasedness at each vertex gives
+\[
+ \E\langle h_I,v_J\rangle=R^2.
+\]
+Let \(m(I)=\E[v_J\mid I]\). Cauchy--Schwarz yields
+\[
+ R^4\le \E\|h_I\|^2\ \E\|m(I)\|^2.
+\]
+We bound the second factor:
+\[
+ \E\|m(I)\|^2
+ =\frac{s^2}{k}\sum_i
+       \frac{\|\sum_j a_{ji}v_j\|^2}{k\beta+s\sum_j a_{ji}} .
+\]
+A term with zero denominator is defined as zero.
+The quadratic-over-linear function \((u,w)\mapsto\|u\|^2/w\)
+is convex for \(w>0\), by Cauchy--Schwarz, and extends
+convexly to these zero terms since the numerator vanishes
+and the quotient is bounded by a constant times \(\sum_j a_{ji}\)
+when \(\beta=0\).
+The expression is convex in the row-stochastic matrix \(a\).
+Every such matrix is a convex combination of deterministic
+row assignments (choose each row's label independently).
+Thus its maximum is attained among deterministic assignments.
+For an output label assigned \(l\) distinct vertices,
+\(\|\sum_{j\in S}v_j\|^2=R^2l(k-l)/(k-1)\).
+For \(l\ge1\),
+\[
+ \frac{k-l}{k\beta+sl}\le\frac{k-1}{k\beta+s}.
+\]
+Summing over the groups, whose cardinalities add to \(k\),
+gives \(\E\|m(I)\|^2\le s^2 R^2/(s+k\beta)\).
+The required lower bound follows at \(x=0\).
+
+For equality let \(\ell_j(x)\) be the simplex barycentric
+coordinates, and assign distinct labels \(1,\ldots,k\) to
+the vertices. Set \(p_j(x)=\beta+s\ell_j(x)\) on those
+labels, \(p_i=\beta\) on the other \(N-k\) labels.
+Take \(h_j=v_j/s\) for the first \(k\) labels and zero
+on the rest. The decoder is unbiased since the vertices sum
+to zero. Moreover
+\[
+ \E\|h_I-x\|^2
+ =\frac{R^2}{s^2}(k\beta+s)-\|x\|^2.
+\]
+Its maximum is attained at the centroid. This realizes
+the lower bound and has an affine stochastic continuation.
+\end{proof}
+For the interval \([0,1]\) take \(k=2,R=1/2\) and translate
+back by \(1/2\). The exact risk under affinity and uniform
+positivity is
+\((s+2\beta)/(4s^2)\).
+For \(N=k\), the value is \(R^2/(1-k\beta)^2\).
+This is a sharp tradeoff, unlike the earlier general
+overlap lower bound. It concerns a fixed lower bound on
+all probabilities, signed decoders and affine probability
+coordinates. It does not settle positive realizations of
+arbitrary higher-degree spaces or the original bounded-decoder
+scalar minimax problem. If \(N\beta=1\), all laws are uniform
+and no nonconstant unbiased observable is possible.
+
+Researcher A's internal-decoding classification uses the
+polynomial barycentric-coordinate theorem of Baumbach and
+Winter \cite{winter}. It requires decoder values in the
+original convex body and does not permit the inflated
+decoder values used here. On a product of simplices with
+vertex-only decoding and degree at most the number of
+factors, the canonical product probabilities are unique:
+each vertex coordinate vanishes on the opposite facet
+in every factor, hence is divisible by the product of those
+distinct linear factors. Degree and the value one at that
+vertex fix the scalar multiple. This is a separate structural
+consequence of the facet-divisibility argument.
+
+\section{Status}
+The eight-state construction excludes a proposed universal
+spectral obstruction but does not disprove binomial optimality.
+The reversible criterion and the affine signed-decoder tradeoff
+are complete working proofs. The finite feasibility sentence
+has not been decided at \(N=8\). The generator, tree, polynomial
+factorization and simplex proofs are not fully kernel formalized.
+No claim of global priority or publication is made.
+\begin{thebibliography}{9}
+\bibitem{LR1986} F. T. Leighton and R. L. Rivest,
+Estimating a probability using finite memory,
+\emph{IEEE Trans. Inform. Theory} 32 (1986), 733--742.
+doi:10.1109/TIT.1986.1057250.
+\bibitem{berg2021} T. Berg, O. Ordentlich, O. Shayevitz,
+Deterministic finite-memory bias estimation, COLT 2021,
+PMLR 134, 566--585.
+\bibitem{kemeny} J. G. Kemeny and J. L. Snell,
+\emph{Finite Markov Chains}, Van Nostrand, 1960,
+Chapter VI.
+\bibitem{basu} S. Basu, R. Pollack, M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed.,
+Springer, 2006.
+\bibitem{winter} T. Baumbach and M. Winter,
+Rational barycentric coordinates and low degree adjoints,
+arXiv:2611.02110v1 (2026), Theorem 1.2.
+\end{thebibliography}
+\end{document}

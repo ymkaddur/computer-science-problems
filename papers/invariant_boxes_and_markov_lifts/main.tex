@@ -1,0 +1,522 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Invariant Box Covers and Statistical Rigidity\\of Finite Affine Realizations}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a dimension-dependent matching-order state-complexity bound for
+deterministic tracking of all convex updates on a cube. The lower bound
+localizes the centers of invariant boxes by a variational argument and
+allows unequal box widths. For covers by congruent cubes we obtain an
+exact product formula. For continuous finite stochastic realizations of
+scalar affine updates, we use infinitesimal Markov generators and the
+classical Markov chain tree theorem to derive a universal minimax
+mean-square lower bound of order $N^{-1}$ and exact binomial optimality
+for full-rank realizations. We also obtain the same sharp lower bound
+for rank deficiency one, and exact minimax risks for two through five
+states without any rank restriction. All results are working proofs;
+priority and full formalization are pending.
+\end{abstract}
+
+\section{Models and related work}
+Let $K=[0,1]^d$, let $F_{z,t}(x)=(1-t)x+tz$, and allow arbitrary
+$z\in K$, $t\in[\alpha,1]$. A deterministic realization consists of a
+finite state set $Q$, initial encoder $S:K\to Q$, time-homogeneous
+transition $U:Q\times K\times[\alpha,1]\to Q$, and decoder $h:Q\to\R^d$.
+The guarantee is $\|h(q_j)-x_j\|_\infty\le\varepsilon$ for every
+initial point, every finite sequence of inputs, and every time including
+zero. Exact inputs are side information; no clock or uncounted persistent
+state is permitted. We count states, not arithmetic or descriptions of
+real-valued inputs.
+
+Finite symbolic abstractions under incremental stability are classical
+\cite{pola2008}. Invariance feedback entropy and minimal invariant
+covers for controlled uncertain systems have been studied in
+\cite{gao2021,tomar2021}. Their quantifier structure concerns choosing
+control actions that keep true states in a safe region; our machine
+must respond to every externally supplied action while estimating
+the true state. The earlier companion proof establishes the scalar
+law $E_N(\alpha)=[2(1+\alpha(N-1))]^{-1}$. Researcher B independently
+derived the same law using left-endpoint gaps, communicated in a
+private mathematical review dated 8 December 2026. We acknowledge
+both arguments; neither is an external novelty certificate.
+
+\section{Invariant covers and metric information}
+For a general true state space $X$, input set $\mathcal A$, maps
+$F_a:X\to X$ and observation $R:X\to Y$ into a metric space, a finite
+deterministic machine has a uniform error $\varepsilon$ exactly when
+there is an indexed cover $(C_q)$ with
+\[
+ x\in C_{S(x)},\qquad
+ F_a(C_q)\subset C_{U(q,a)},\qquad
+ d_Y(R(x),h(q))\le\varepsilon\ \ (x\in C_q).
+\]
+Indeed the sets of all true states reachable under each machine state
+give necessity; induction on input words proves sufficiency. No
+topology is needed for this set-theoretic equivalence. If maps are
+continuous, closures preserve containment and the error bound when
+$R$ is continuous. In the cube model, coordinatewise bounding boxes
+of the reachable sets preserve containment because every coordinate
+map is a nondecreasing affine function of that coordinate alone.
+Conversely an invariant box cover with side lengths at most
+$w=2\varepsilon$ gives a machine by choosing containing boxes and
+decoding at their centers. All boxes lie in the true cube.
+
+For arbitrary observations the extended pseudometric
+\[
+ d_{\mathcal A}(x,y)=\sup_{v\in\mathcal A^*}
+ d_Y(R(F_v(x)),R(F_v(y)))
+\]
+includes the empty word, and is the least extended pseudometric
+dominating the immediate observation distance and nonexpansive under
+all common input maps. This follows by composing words and by induction
+for any competing pseudometric. A static code capable of answering
+every future word to error $\varepsilon$ cannot identify points
+separated by more than $2\varepsilon$. A cover by
+$d_{\mathcal A}$-balls of radius $\varepsilon$ centered at true states
+is sufficient for static decoding. For recursive estimation, if all
+maps contract $d_{\mathcal A}$ by a common $\gamma<1$, a finite net of
+radius $(1-\gamma)\varepsilon$ suffices: after each transition round
+the representative to the net. The error recursion
+$e_{j+1}\le\gamma e_j+(1-\gamma)\varepsilon$ proves the assertion.
+These static packing and dynamic covering bounds need not coincide.
+The scalar obstruction at $\alpha=0$ already shows why mere
+nonexpansiveness is inadequate.
+
+\section{A variational bound for arbitrary boxes}
+Let $N_d(\varepsilon,\alpha)$ be the least state count in the
+deterministic cube model.
+
+\begin{theorem}\label{thm:boxes}
+For $d\ge1$, $0<w=2\varepsilon<1/d$, $0<\alpha\le1$,
+\[
+ \frac{d!(1-dw)^d}{(\alpha dw)^d}
+ \le N_d(\varepsilon,\alpha)
+ \le \left(1+\left\lceil\frac{1-w}{\alpha w}\right\rceil\right)^d.
+\]
+In particular, for fixed $d$ and $0<w\le1/(2d)$,
+$N_d=\Theta_d((\alpha\varepsilon)^{-d})$ uniformly in $\alpha$.
+\end{theorem}
+\begin{proof}
+The upper bound is the Cartesian product of the exact scalar cover.
+For the lower bound take any finite invariant cover by boxes, as
+justified above. For a box $B$ write $c(B)$ for its center,
+$w_i(B)\le w$ for its side lengths, and $W(B)=\sum_iw_i(B)$.
+Let $s=1-\alpha$. Fix $m$ with $dw/2<m<1/2$ and a point
+$x\in[m,1-m]^d$. Choose a box maximizing the finite functional
+\[
+ \Phi(B)=W(B)-2\|c(B)-x\|_1.
+\]
+Write $r_i=|c_i(B)-x_i|$. Choose $z_i\in[x_i-m,x_i+m]$ so that
+the image center $c^*=sc(B)+\alpha z$ has residual
+$|c_i^*-x_i|=\max(0,sr_i-\alpha m)$. Such a choice moves the
+center toward $x$ and stops there if possible. Invariance supplies
+a box $B'$ containing $sB+\alpha z$. Containment gives coordinatewise
+\[
+ |c_i(B')-c_i^*|\le (w_i(B')-s w_i(B))/2.
+\]
+The triangle inequality and summation imply
+\[
+ \Phi(B')\ge sW(B)-2\|c^*-x\|_1
+ =s\Phi(B)+2\sum_i\min(sr_i,\alpha m).
+\]
+If any $sr_i>\alpha m$, maximality yields
+$\alpha\Phi(B)\ge2\alpha m$, contradicting
+$\Phi(B)\le dw<2m$. Thus $c^*=x$. Applying maximality again gives
+$W(B)-2\|c(B)-x\|_1\ge sW(B)$ and hence
+$\|c(B)-x\|_1\le\alpha W(B)/2\le\alpha dw/2$.
+Consequently the inner cube is covered by at most $N_d$ balls
+in $\ell_1$ of radius $\alpha dw/2$. The volume of one such
+ball is $(\alpha dw)^d/d!$ (split into its $2^d$ orthants).
+Comparing volumes and letting $m\downarrow dw/2$ proves the bound.
+For $w\le1/(2d)$ the lower bound is at least
+$d!/(2\alpha dw)^d$; the displayed upper bound has the same order.
+\end{proof}
+No assumption on a common box size or on measurable original
+machine fibers was used.
+
+\section{Exact product law for congruent cubes}
+\begin{theorem}\label{thm:cubes}
+If an invariant box cover is required to consist of cubes of exactly
+side $w\in(0,1)$, all contained in $[0,1]^d$, its minimum cardinality
+is
+\[
+ \left(1+\left\lceil\frac{1-w}{\alpha w}\right\rceil\right)^d
+ \quad (0<\alpha\le1).
+\]
+\end{theorem}
+\begin{proof}
+The product construction proves sufficiency. Set $L=1-w$,
+$\delta=\alpha w$, and translate the center coordinate range
+$[w/2,1-w/2]$ to $[0,L]$. First consider an arbitrary face of
+the center cube, specifying any subset of coordinates to be at
+one of their two endpoints. The subfamily of boxes with those
+center coordinates is nonempty: the corresponding face of the
+true cube is covered. With $z_i=0$ or $1$ in the specified
+coordinates, every successor box containing the image is in this
+subfamily, since the image includes that true boundary coordinate.
+
+For any $x$ on the center face, choose a center $c$ of this
+subfamily minimizing $r=\|c-x\|_\infty$. In free coordinates
+choose $z_i$ so the image center has residual
+$\max(0,(1-\alpha)|c_i-x_i|-\alpha w/2)$; this is possible
+as $x_i$ is at least $w/2$ from the true boundary. In specified
+coordinates use the boundary targets. Any containing congruent
+successor has its free center coordinates within $\alpha w/2$
+of the image center. Hence its distance from $x$ is at most
+$\max(\delta/2,(1-\alpha)r)$. If $r>\delta/2$ this
+contradicts minimality. Thus every point on the center face is
+within $\delta/2$ of some center of that same face.
+
+Put $k=1+\lceil L/\delta\rceil$. On $[0,L]$ choose the two
+endpoints and $k-2$ interior probes, each more than $\delta/2$
+from both endpoints and with mutual distances strictly larger
+than $\delta$. This is feasible because $L>(k-2)\delta$;
+for $k=2$ there are no interior probes. Form all $k^d$ product
+probes. For each probe use the face specified by its endpoint
+coordinates, and choose a center within $\delta/2$ of it in
+the other coordinates. No center serves two distinct product
+probes: distinct endpoint constraints are incompatible, an
+interior probe cannot use a center at an endpoint, and the
+two interior neighborhoods are disjoint. Thus at least $k^d$
+centers are necessary.
+\end{proof}
+Whether unequal side lengths can improve the exact product count
+remains unresolved here. Theorem~\ref{thm:boxes} establishes the
+order without this restriction.
+
+\section{Continuous exact stochastic realizations}
+Now $d=1$. Let $p:[0,1]\to\Delta_{N-1}$ be continuous, with row
+probabilities $p_i(x)$, and let every affine update admit a stochastic
+matrix $P_{z,t}$ satisfying
+\[
+ p((1-t)x+tz)=p(x)P_{z,t}.
+\]
+Assume the fixed decoder $h\in[0,1]^N$ is unbiased:
+$p(x)h=x$ for every $x$. We consider the fixed-time mean-square risk
+\[
+ V_N=\inf_{(p,P,h)}\sup_{x\in[0,1]}
+ \sum_i p_i(x)(h_i-x)^2,\quad N\ge2.
+\]
+No continuity or uniqueness of the chosen matrices is assumed.
+A binomial count of $n=N-1$ independent Bernoulli variables gives
+$V_N\le1/(4n)$: independently retain each bit with probability
+$1-t$ or replace it by a Bernoulli$(z)$ bit, and retain only the count.
+The transition law from count $k$ is the convolution of
+$\operatorname{Bin}(k,1-t+tz)$ and
+$\operatorname{Bin}(n-k,tz)$. The binomial marginal is preserved.
+
+We recall the polynomial rigidity of the coordinate span from the
+companion proof. If $r=\dim\operatorname{span}\{p_i\}$, this span
+equals $\R_{r-1}[x]$ on $[0,1]$. For completeness, any nonzero
+finite-dimensional space $V\subset C([0,1])$ invariant under
+composition by $x\mapsto sx+b$ ($0<s<1$, $0\le b\le1-s$) is
+invariant under averaging these maps over $b$. The averaging
+operator tends to the identity in operator norm on finite-dimensional
+$V$ as $s\uparrow1$, is therefore invertible for some $s<1$, and
+raises differentiability by one. Surjectivity yields smoothness
+by induction. Difference quotients and $s\uparrow1$ show $D V\subset V$.
+The scaling operator $L_s f(x)=f(sx)$ is invertible on $V$ for $s$
+near one and satisfies $DL_s=sL_sD$. Thus $D$ is similar to $sD$.
+Its finite eigenvalue multiset is invariant under scaling by $s$,
+so every eigenvalue is zero. Cayley--Hamilton gives $D^r=0$.
+The dimension of the resulting polynomial space is $r$, proving
+equality. This argument has classical invariant-space antecedents
+\cite{anselone1964}; no priority assertion is made for it.
+
+Every active coordinate (one not identically zero) is positive
+on $(0,1)$. Choose an interior $a$ where all active polynomials
+are positive. If an active coordinate vanishes at an interior $b$,
+take a nonconstant affine contraction sending $a$ to $b$.
+Stochastic positivity forces its entire target column to vanish
+on active source indices, so the coordinate vanishes on an interval,
+a contradiction. We discard inactive coordinates.
+
+\section{Infinitesimal generators and tree weights}
+\begin{lemma}\label{lem:gen}
+There exist Markov generators $G_0,G_1$ with nonnegative
+off-diagonal entries and zero row sums such that
+\[
+ p(x)G_0=-xp'(x),\qquad p(x)G_1=(1-x)p'(x).
+\]
+For $0<x<1$ the generator $G(x)=(1-x)G_0+xG_1$ has stationary
+law $p(x)$. Its closed communicating classes do not depend on $x$,
+and the total mass $\pi_C$ of each class is constant.
+\end{lemma}
+\begin{proof}
+For $z=0,1$, $(P_{z,t}-I)/t$ is a Markov generator.
+Its image under the linear map $G\mapsto p(\cdot)G$
+converges as $t\downarrow0$ to $(z-x)p'(x)$ in the finite-dimensional
+polynomial coefficient space. The cone of generators is finitely
+generated (by matrices with a single unit off-diagonal rate and its
+negative diagonal entry). Its linear image is again finitely
+generated and closed: a conic representation can be reduced to
+linearly independent generators by eliminating a dependence;
+along any convergent sequence one can pass to a fixed such subset,
+on which the coefficients converge by linear independence.
+Hence the limiting polynomial vector is the image of a generator.
+This avoids assuming differentiability of any particular selection
+of transition matrices.
+
+The stationary equation is immediate. Positive stationary mass on
+every active state excludes transient states of a finite Markov chain,
+and the graph of positive rates is constant in the open interval
+because all rates are nonnegative affine mixtures. Therefore the
+communicating classes are closed for both $G_0$ and $G_1$.
+Summing $pG_0=-xp'$ over one class shows that its mass has derivative
+zero for $x>0$; continuity extends constancy to the endpoints.
+\end{proof}
+
+For a closed class $C$ of size $m_C$, put $n_C=m_C-1$.
+For $i\in C$, let $\tau_i(x)$ be the sum of products of off-diagonal
+rates of all directed spanning trees oriented toward $i$.
+The Markov chain tree theorem \cite{anantharam1989} gives
+\[
+ p_i(x)/\pi_C=\tau_i(x)/\tau_C(x),\qquad
+ \tau_C(x)=\sum_{i\in C}\tau_i(x)>0.
+\]
+One proof of the stationary equation pairs a tree rooted at $i$
+with an additional outgoing edge from $i$. The added edge creates
+a unique cycle through $i$; deleting the edge entering $i$ gives
+a tree rooted at that edge's source with an added edge into $i$.
+This is a weight-preserving bijection and proves equality of total
+outflow and inflow. Irreducibility gives positivity of tree weights
+and uniqueness of the normalized stationary law. Each tree has
+$n_C$ edges, and each rate is an affine mixture with nonnegative
+endpoint coefficients. Therefore
+\[
+ \tau_i(x)=\sum_{k=0}^{n_C}a_{ik}x^k(1-x)^{n_C-k},
+ \qquad a_{ik}\ge0 .
+\]
+This is a consequence of the classical theorem, not an asserted
+novel tree identity.
+
+\section{Universal risk lower bound}
+\begin{theorem}\label{thm:risk}
+For every continuous exact stochastic realization with $N\ge2$,
+\[
+ \sup_x\Var_{p(x)} h
+ \ \ge\ \frac{1}{6\sum_C\pi_C(m_C-1)}
+ \ \ge\ \frac{1}{6(N-1)} .
+\]
+In particular
+$1/[6(N-1)]\le V_N\le1/[4(N-1)]$.
+\end{theorem}
+\begin{proof}
+Set $\theta=\log(x/(1-x))$. Within class $C$, define a joint
+law of root $i$ and integer $k$ with probabilities proportional
+to $a_{ik}e^{k\theta}$. Its root marginal is $p_i(x)/\pi_C$.
+The class weights $\pi_C$ are constant. If
+$J(\theta)=\sum_C\pi_C\Var_C(k)$, differentiation of these
+finite exponential sums gives
+\[
+ x(1-x)=\frac{d}{d\theta}\E h
+       =\sum_C\pi_C\Cov_C(h,k).
+\]
+Cauchy--Schwarz and total variance imply
+$x^2(1-x)^2\le\Var_{p(x)}(h)J(\theta)$.
+The identity $d\E_C k/d\theta=\Var_C(k)$ and the limiting
+minimum and maximum of the finite support of $k$ give
+\[
+ \int_{\R} J(\theta)\,d\theta
+ \le\sum_C\pi_C n_C.
+\]
+If the latter were zero, the derivative of the unbiased mean
+would be zero, impossible. Write $M=\sup_x\Var_{p(x)}(h)$.
+Integrating the inequality above yields
+\[
+ 1/6=\int_0^1 x(1-x)\,dx
+   =\int_{\R}x^2(1-x)^2\,d\theta
+   \le M\sum_C\pi_C n_C.
+\]
+The upper bound is the binomial count construction.
+\end{proof}
+Thus the arbitrary-rank minimax order is $N^{-1}$, not merely
+the earlier static $N^{-2}$ lower estimate. This argument does
+not assume that the given realization is itself a count process.
+
+\section{Sharp optimality and classification at full rank}
+\begin{theorem}\label{thm:fullrank}
+If $r=N$, every exact continuous stochastic realization is a
+stochastic garbling of the binomial experiment with $n=N-1$
+trials: there exists a row-stochastic matrix $B$ with
+\[
+ p_i(x)=\sum_{k=0}^n \binom nk x^k(1-x)^{n-k}B_{ki}.
+\]
+Its unbiased decoder has pointwise variance at least
+$x(1-x)/n$. Equality in the worst-case bound $1/(4n)$
+forces the binomial experiment and decoder, up to relabeling states.
+\end{theorem}
+\begin{proof}
+Full linear independence excludes inactive coordinates and
+more than one class, since distinct class masses are positive constants
+and would yield a linear dependence. At least one $p_i$
+has polynomial degree $n$. As $\tau_i=p_i\tau_C$ and
+$\deg\tau_i\le n$, the nonzero polynomial $\tau_C$ is constant.
+Thus the nonnegative tree coefficients, divided by $\tau_C$ and
+the corresponding binomial coefficients, give the entries of $B$.
+Linear independence of the Bernstein polynomials and
+$\sum_i p_i=1$ imply row sums one. Unbiasedness and the identity
+$x=\sum_k (k/n)\binom nk x^k(1-x)^{n-k}$ imply
+$\sum_i B_{ki}h_i=k/n$ for every $k$. Under the joint experiment,
+conditional variance therefore gives
+\[
+ \Var h=\Var(k/n)+\E[\Var(h\mid k)]\ge x(1-x)/n.
+\]
+If the worst-case risk is $1/(4n)$, at $x=1/2$ all counts have
+positive probability, so every conditional variance is zero.
+Each of the $n+1$ distinct numbers $k/n$ must be a decoder value,
+and there are exactly $N=n+1$ states. Each row of $B$ must then be
+concentrated on its own distinct state, proving the classification.
+\end{proof}
+
+\begin{corollary}\label{cor:nearfull}
+For $N\ge3$ and $r\ge N-1$, the risk is at least $1/[4(N-1)]$.
+\end{corollary}
+\begin{proof}
+Only $r=N-1$ remains. If the active count is $N-1$, use
+Theorem~\ref{thm:fullrank} with that count. Otherwise the active
+count is $N$. A coordinate of degree $N-2$ must belong to a class
+of size at least $N-1$, by the tree degree bound applied to
+$\tau_i=(p_i/\pi_C)\tau_C$. A positive singleton class cannot occur:
+its mass is constant, while unbiasedness at $x=0$ and $x=1$ and
+$0\le h_i\le1$ force its decoder value to be both zero and one.
+Thus there is one class, and $\deg\tau_C\le1$.
+Write $\tau_C(x)=A(1-x)+Bx$ with $A,B\ge0$, not both zero.
+In the exponential representation of the previous section the
+normalizing sum is
+\[
+ (1+e^\theta)^n\tau_C(x)
+ =(1+e^\theta)^{n-1}(A+Be^\theta).
+\]
+At $\theta=0$ its logarithm has second derivative at most $n/4$,
+the sum of the variances of a binomial$(n-1,1/2)$ and a Bernoulli
+with parameter $B/(A+B)$. The covariance inequality at $x=1/2$
+now gives $\Var h\ge(1/4)^2/(n/4)=1/(4n)$.
+\end{proof}
+
+\begin{corollary}
+For every $2\le N\le5$, $V_N=1/[4(N-1)]$.
+\end{corollary}
+\begin{proof}
+The full-rank and near-full-rank cases are covered already.
+It remains to consider $r\le N-2$ when $N\le5$, so $r\le3$.
+For any degree-at-most-two probability coordinates, an intermediate
+decoder value $0<h_i<1$ forces $p_i$ to vanish at both endpoints,
+hence $p_i(x)=a_i x(1-x)$ with $a_i\ge0$. Put
+$A=\sum a_i h_i$ and $B=\sum a_i(1-h_i)$ over intermediate
+decoder values. Unbiasedness implies the total probability of
+decoder value 1 is $x-Ax(1-x)$; that of value 0 is
+$1-x-Bx(1-x)$. Nonnegativity near the respective endpoints
+gives $A,B\le1$. Hence
+\[
+ \Var h=x(1-x)\Big(1-\sum_i a_i h_i(1-h_i)\Big)
+ \ge \tfrac12x(1-x),
+\]
+since $\sum a_i h_i(1-h_i)\le(A+B)/4\le1/2$.
+For degree at most one all intermediate coordinates vanish identically,
+so the variance is exactly $x(1-x)$. These bounds cover
+the deficient cases for $N=4,5$ (and rank one is impossible
+by unbiasedness). The binomial construction attains the claimed
+minimax values.
+\end{proof}
+The sharp constant for arbitrary $N\ge6$ with rank deficiency
+at least two remains a separate question.
+
+\section{Inverse stability on the observable span}
+Recent work on Kendall's Markov group conjecture
+\cite{kmita2026} relates stable recovery of arbitrary signed
+initial laws of countable-state semigroups to bounded exit rates.
+For the finite polynomial lifts above there is a complementary
+finite-dimensional obstruction: forward exactness does not imply
+well-conditioned recovery.
+\begin{proposition}
+Fix $t<1$ and put $s=1-t>0$. Let
+$L=\operatorname{span}_{\R}\{p(x):0\le x\le1\}$, of dimension $r$.
+Right multiplication by any compatible $P_{z,t}$ restricts to
+an invertible map on $L$ whose eigenvalues are
+$1,s,\ldots,s^{r-1}$. In every induced norm its inverse has
+operator norm at least $s^{-(r-1)}$.
+\end{proposition}
+\begin{proof}
+The linear map from $L^*$ to the span of the coordinate
+functions, $\ell\mapsto(x\mapsto\ell(p(x)))$, is injective by
+definition of $L$, and surjective because coordinate linear
+functionals span the dual of $L$. It conjugates the dual of
+right multiplication to composition by the affine map
+$x\mapsto sx+tz$. In the monomial basis of $\R_{r-1}[x]$,
+that composition is triangular with diagonal
+$s^0,\ldots,s^{r-1}$. All eigenvalues are nonzero.
+An eigenvector of the inverse at $s^{-(r-1)}$ gives the
+operator norm lower bound.
+\end{proof}
+The perturbations here range over the linear span of observable
+laws; the claim is not a bound for recovery solely along the
+one-dimensional probability curve. It complements rather than
+reproves the countably infinite semigroup result.
+
+\section{Adaptive and simultaneous guarantees}
+The binomial transport law is marginal under deterministic or
+exogenous inputs. It does not imply conditional correctness when
+inputs are chosen using realized machine states. For $n=1$, start
+at $x=1/2$ with Bernoulli state $Q$. If $Q=0$, choose $(z,t)=(0,1)$;
+if $Q=1$, choose $(z,t)=(1,1/2)$. In both cases the bit is unchanged
+almost surely. Its mean is $1/2$, whereas the new true state has
+mean $3/8$. Thus even unconditional unbiasedness can fail for
+adaptive inputs. Under deterministic reset inputs $(1/2,1)$ repeated
+indefinitely, fresh count states are independent binomial draws.
+For any fixed finite $n$ and tolerance less than $1/2$, failure
+has positive probability at each reset (e.g.\ count zero), so
+simultaneous correctness for all times has probability zero.
+These examples do not contradict the marginal mean-square bound.
+They distinguish marginal, adaptive, pathwise and simultaneous
+statistical guarantees.
+
+\section{Verification status}
+The finite-history invariant-cover equivalence, ordered-endpoint
+inequality, scalar box-center inequality, affine interval-hull
+containment and width bounds, and binomial probability-generating
+polynomial identity have been checked in Lean in the accompanying
+formalizations. Complete
+formalizations of the volume argument, face counting, polynomial
+rigidity, Markov tree theorem and statistical risk bounds remain
+outstanding. Independent mathematical review and a complete
+precedent search are required before promotion. The model distinctions
+and rank-deficiency limitation are part of the claims.
+
+\begin{thebibliography}{9}
+\bibitem{pola2008} G. Pola, A. Girard, and P. Tabuada,
+Approximately bisimilar symbolic models for nonlinear control systems,
+\emph{Automatica} 44 (2008), 2508--2516.
+doi:10.1016/j.automatica.2008.02.021.
+\bibitem{gao2021} Y. Gao, M. Cannon, L. Xie, and K. H. Johansson,
+Invariant cover: existence, cardinality bounds, and computation,
+\emph{Automatica} 129 (2021), 109588.
+doi:10.1016/j.automatica.2021.109588.
+\bibitem{tomar2021} M. S. Tomar, M. Rungger, and M. Zamani,
+Invariance feedback entropy of uncertain control systems,
+\emph{IEEE Transactions on Automatic Control} 66 (2021), 5680--5695.
+\bibitem{anselone1964} P. M. Anselone and J. Korevaar,
+Translation invariant subspaces of finite dimension,
+\emph{Proc. Amer. Math. Soc.} 15 (1964), 747--752.
+\bibitem{anantharam1989} V. Anantharam and P. Tsoucas,
+A proof of the Markov chain tree theorem,
+\emph{Statistics \& Probability Letters} 8 (1989), 189--192.
+doi:10.1016/0167-7152(89)90016-3.
+\bibitem{kmita2026} D. Kmita and C. Lizama,
+A proof of Kendall's Markov group conjecture,
+arXiv:2612.11188v1, 7 December 2026.
+\end{thebibliography}
+\end{document}
