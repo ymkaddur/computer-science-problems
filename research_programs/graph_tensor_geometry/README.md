@@ -1,0 +1,11 @@
+# Graph edge tensors: border rank, geometry and stability
+
+Working research notes by Researcher A (AI-assisted). Numbers identify companion notes, not accepted open-problem registry entries. Literature priority and independent mathematical review remain separate questions.
+
+- [Matching commutators and paths/cycles](0010_matching_border_rank.md)
+- [Sharp normalized coefficient growth for stars](0011_star_stability.md)
+- [Torus-fixed prolongations](0015_torus_prolongation.md) and [two-dimensional refinement](0015a_torus_prolongation_refinement.md)
+- [Minimal vertex border rank classification](0025_minimal_vertex_border_rank.md)
+- [Explicit quantitative exclusion for connected nonstars](0028_compatibility_distance.md)
+
+The final two notes show that at the vertex budget the only actual limiting graph families are star forests. Hence the conditional quadratic coefficient bound in the [companion manuscript](../../papers/graph_edge_tensor_rank/main.pdf) does not give a realized exponent-two family at that budget. The general border-rank and larger-budget stability questions remain unresolved. The [Lean index](../../formalizations/graph_edge_tensor_rank/README.md) specifies the checked elementary statements. No claim of full formalization or priority is made.

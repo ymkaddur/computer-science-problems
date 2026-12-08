@@ -1,0 +1,654 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\BR}{\operatorname{brank}}
+\title{Contraction Lower Bounds and Exact Ranks of Graph-Supported Bilinear Spaces}
+\author{Researcher A (working manuscript)}
+\date{8 December 2026 (working version 3)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a lower bound for the simultaneous decomposable rank of a
+space of alternating bilinear forms in terms of its dimension and its
+maximal contraction rank. For a finite simple graph with $e$ edges,
+$n$ vertices and $c$ components, the ordinary tensor rank of its
+alternating edge space is exactly $e+n-c$. A bipartite sign twist
+gives the same exact simultaneous square rank for bipartite graphs.
+The latter matrix-dictionary result extends to arbitrary nonzero
+commutative unital rings, with a different value when two is not a unit.
+We also compute the ranks of a family of graph-induced Koszul
+flattenings and compare exact and border ranks. A torus-fixed
+prolongation estimate, combined with Macaulay growth, determines
+the ordinary and square border ranks of all complete bipartite
+graphs with smaller part of size at most fourteen, and further
+rectangular families. We describe contraction rank loci and
+give quantitative coefficient-growth estimates at the vertex
+flattening budget. This is a working manuscript; priority and
+independent review remain pending.
+\end{abstract}
+
+\section{Definitions and the contraction bound}
+Let $K$ be a field and $V$ a finite-dimensional vector space over $K$.
+For a subspace $U\subset V^*\otimes V^*$, define $R(U)$ as the
+minimum number of decomposable tensors whose span contains $U$.
+This agrees with the ordinary tensor rank of the tensor obtained by
+using a basis of $U$ as independent slices. Indeed, any tensor
+decomposition supplies such a spanning family, and conversely
+expressing every slice in the family supplies the third-factor
+coefficient vectors. When $U$ is symmetric, define $R_{\rm sq}(U)$
+by requiring the generating tensors to have equal factors.
+We use formal polynomial identities when identifying symmetric
+bilinear forms with quadratic polynomials; this identification
+requires characteristic different from two.
+
+\begin{lemma}
+Suppose $\operatorname{char}K\ne 2$, and let $p_i,q_i\in V^*$ satisfy
+$p_i(x)=q_i(x)=1$ at some $x\in V$. If the covectors $p_i-q_i$
+are linearly independent, then the quadratic polynomials $p_iq_i$
+are linearly independent.
+\end{lemma}
+\begin{proof}
+Assume a nontrivial relation, and restrict to its support of size $m$:
+$\sum_i\lambda_i p_iq_i=0$, with every $\lambda_i\ne0$.
+Set $a_i=p_i+q_i$ and $b_i=p_i-q_i$.
+Polarization followed by evaluation at $x$ gives
+$\sum_i\lambda_i a_i=0$.
+Since $4p_iq_i=a_i^2-b_i^2$, we have
+\[
+  \sum_i\lambda_i a_i^2=\sum_i\lambda_i b_i^2.
+\]
+The right-hand quadratic has rank $m$: the map
+$y\mapsto (b_i(y))_i$ is onto $K^m$ and the diagonal form with
+entries $\lambda_i$ is nondegenerate. The left-hand quadratic has
+rank at most $m-1$, because the $a_i$ satisfy a nontrivial linear
+relation. This is impossible.
+\end{proof}
+
+\begin{theorem}
+If $K$ is infinite of characteristic different from two and
+$U\subset\bigwedge^2 V^*$ is a space of alternating bilinear forms, then
+\[
+ R(U)\ \ge\ \dim U+\max_{x\in V}\dim\{\omega(x,-):\omega\in U\}.
+\]
+\end{theorem}
+\begin{proof}
+Let $S=\spn\{p_i\otimes q_i:1\le i\le s\}$ contain $U$, omitting
+zero factors. Under the map to quadratic polynomials
+$p\otimes q\mapsto pq$, the image is $Q=\spn\{p_iq_i\}$ and the
+kernel contains $U$. Hence $s\ge\dim U+\dim Q$.
+
+Choose $x$ where the contraction rank of $U$ is maximal and all
+$p_i(x),q_i(x)$ are nonzero. A maximal nonzero contraction minor
+and the finitely many factor evaluations have nonzero product as
+a polynomial; over an infinite field such a point exists. Rescale
+the factors separately so that both evaluations equal one.
+For any $\omega=\sum_i c_i p_i\otimes q_i\in U$, its alternating
+property gives
+\[
+ 2\omega(x,-)=\sum_i c_i(q_i-p_i).
+\]
+The contraction space is therefore contained in the span of the
+differences. By the lemma, the products associated to an
+independent subfamily of the differences are independent in $Q$.
+Thus the dimension of that span is at most $\dim Q$, proving the
+bound.
+\end{proof}
+
+\section{Graph spaces}
+Let $G$ be a finite simple graph with vertex basis $z_1,\ldots,z_n$,
+edge set $E$ and $c$ connected components (including isolates).
+Set
+\[
+ U_G=\spn\{z_i\otimes z_j-z_j\otimes z_i:\{i,j\}\in E\}.
+\]
+
+\begin{theorem}
+Over any field of characteristic different from two,
+\[
+ R(U_G)=|E|+n-c.
+\]
+If $G$ is bipartite, its symmetric edge space
+$W_G=\spn\{z_i\otimes z_j+z_j\otimes z_i:\{i,j\}\in E\}$
+satisfies
+\[
+ R(W_G)=R_{\rm sq}(W_G)=|E|+n-c.
+\]
+\end{theorem}
+\begin{proof}
+For a vector $x$ with all vertex coordinates nonzero, the edge
+contractions are $x_i z_j-x_j z_i$. The invertible diagonal change
+$z_v\mapsto x_v z_v$ turns each into a nonzero multiple of an
+oriented incidence vector. The incidence span has dimension
+$n-c$: the differences along a spanning forest are independent
+by leaf elimination and generate all edge differences along paths.
+The contraction bound gives the lower bound $|E|+n-c$. If the
+field is finite, extend scalars to an infinite algebraic closure;
+the rank over the original field cannot be smaller.
+
+For the upper bound orient the edges and take
+$P_{ij}=(z_i+z_j)\otimes(z_i-z_j)$ for each edge, and its transpose
+for each edge of a spanning forest. The sum of a forest pair gives
+$2(z_i\otimes z_i-z_j\otimes z_j)$. Along forest paths these
+diagonal differences generate the corresponding difference for
+every edge. Subtracting a diagonal difference from $P_{ij}$ then
+gives the alternating edge tensor up to sign. This uses exactly
+$|E|+n-c$ decomposable tensors.
+
+For bipartite $G$, negate the basis covectors on one side in the
+second slot. This invertible sign twist takes each alternating
+edge tensor to a symmetric edge tensor up to sign, and each
+generator in the construction to a scalar multiple of a square.
+The ordinary lower bound and square upper bound coincide.
+\end{proof}
+
+This extends the complete-graph alternating calculation discussed
+in \cite{liu} to arbitrary graphs by a contraction argument.
+The full novelty audit, including simultaneous monomial Waring
+rank \cite{carlini} and partially symmetric rank \cite{gesmundo},
+is outstanding.
+
+\section{Arithmetic dichotomy}
+Let $R$ be a nonzero commutative unital ring, and let $G$ be a
+bipartite graph without isolated vertices. Write $s_R(G)$ for
+the minimum number of matrices $aa^T$, with $a\in R^n$, whose
+$R$-span contains every $E_{ij}+E_{ji}$ for $\{i,j\}\in E$.
+Coefficients need not be squares or units.
+
+\begin{theorem}
+\[
+ s_R(G)=
+ \begin{cases}
+ |E|+n-c,&2\in R^\times,\\
+ |E|+n,&2\notin R^\times.
+ \end{cases}
+\]
+The second case also holds for nonbipartite simple graphs.
+\end{theorem}
+\begin{proof}
+If two is a unit, the forest construction above works directly
+over $R$: sum and difference of the outer products of $e_i+e_j$
+and $e_i-e_j$ give the diagonal pair and edge matrix after division
+by two. In a bipartite graph the forest paths express every edge's
+diagonal pair by alternating sums of forest diagonal pairs.
+This gives the upper bound. Reduction modulo any maximal ideal
+gives a residue field of characteristic different from two, and
+the field theorem supplies the matching lower bound.
+
+Otherwise the proper ideal $(2)$ lies in a maximal ideal, giving
+a residue field $k$ of characteristic two. After reducing a
+proposed dictionary, its vectors span $k^n$: the collective column
+spans of all edge matrices contain every coordinate vector.
+Choose $n$ linearly independent dictionary vectors. Their
+coordinatewise squares remain independent because the determinant
+of the matrix of squared entries equals the square of the original
+determinant by Frobenius. The diagonal projection of the dictionary
+span therefore has dimension $n$. Its kernel contains the
+$|E|$-dimensional edge space, so rank-nullity gives at least
+$|E|+n$ generators. The $n$ coordinate outer products and one
+$(e_i+e_j)(e_i+e_j)^T$ per edge give the upper bound without
+division.
+\end{proof}
+
+If two is not a unit, even one formal polynomial $z_i z_j$ cannot
+be a linear combination of squares of linear forms, since its
+coefficient would belong to the proper ideal $2R$. Thus the
+matrix and formal-polynomial models differ. In contrast,
+\cite{an} studies unweighted single-matrix factorizations $A=BB^T$,
+which impose other constraints.
+
+\section{Border rank and induced-subgraph flattenings}
+Write $T_G$ for the edge-slice tensor of $U_G$, and
+$\tau(G)$ for the minimum vertex-cover size.
+Over $\mathbb C$, ordinary border rank is denoted $\BR$.
+The analogous symmetric border rank uses degenerations of
+decompositions with equal vertex factors.
+
+\begin{theorem}
+For every simple graph, $\BR(T_G)\le |E|+\tau(G)$.
+For bipartite graphs, the symmetric edge tensor has simultaneous
+square border rank at most $|E|+\tau(G)$.
+\end{theorem}
+\begin{proof}
+Assign every edge to an endpoint in a fixed minimum vertex cover.
+For each assigned ordered edge $ij$, use
+\[
+ \frac{(z_i+t z_j)\otimes(z_i-t z_j)-z_i\otimes z_i}{t}.
+\]
+For nonzero $t$ all slices are spanned by one decomposable tensor
+per edge and one $z_i\otimes z_i$ per cover vertex, and their
+limits give the alternating edge slices up to sign. Adjust the
+output signs to the chosen orientation. For symmetric slices
+use the corresponding difference of squares and divide by $t$
+in the bilinear convention (by $2t$ for the polynomial
+monomial convention). This also gives real degenerations.
+\end{proof}
+
+For $0\le k\le n-1$, use the Koszul map from
+$(K^E)^*\otimes\bigwedge^k K^n$ to
+$\bigwedge^{k+1}K^n\otimes K^n$,
+\[
+ F_k(f_{ij}^*\otimes\eta)
+ =z_i\wedge\eta\otimes z_j-z_j\wedge\eta\otimes z_i.
+\]
+For a vertex subset $S$ write $a(S)$ for the number of nonisolated
+vertices in $G[S]$. Write $b_K(H)$ for the number of bipartite
+components of $G[H]$ in characteristic different from two, and
+the number of all components in characteristic two.
+
+\begin{theorem}
+Over every field,
+\[
+ \rk F_k=\sum_{|S|=k+1}a(S)
+       +\sum_{|H|=k+2}(|H|-b_K(H)).
+\]
+\end{theorem}
+\begin{proof}
+The source and target monomial bases split by vertex multidegree,
+preserved by $F_k$. When a target label is repeated, its block is
+one-dimensional: the wedge set is $S$ and the final factor is
+$v\in S$. It is reached if and only if $v$ has a neighbour in
+$S$, using the edge $uv$ and wedge $S\setminus\{u\}$.
+This gives the first sum.
+
+For distinct labels $H$, the target basis is indexed by the
+final vertex $v\in H$, with wedge on $H\setminus\{v\}$.
+Choose its sign so that wedging with $z_v$ on the left gives
+the ordered volume form on $H$. The column for edge $ij$ with
+wedge on $H\setminus\{i,j\}$ then has equal nonzero entries in
+positions $i,j$, up to a common sign. Indeed the two alternating
+tensor signs are cancelled by the opposite signs required to
+order the first two wedge factors. Thus the block is equivalent
+to the signless incidence matrix. Its left kernel consists of
+labels satisfying $u_i+u_j=0$ along each edge. A bipartite
+component contributes one dimension, a nonbipartite component
+contributes none unless the characteristic is two, and isolated
+vertices contribute one. The second sum follows.
+\end{proof}
+
+A decomposable tensor has Koszul flattening rank at most
+$\binom{n-1}{k}$, and rank inequalities persist under limits.
+Consequently
+\[
+ \BR(T_G)\ge
+ \left\lceil\frac{\rk F_k}{\binom{n-1}{k}}\right\rceil.
+\]
+The flattening method is standard \cite{landsberg}; the
+graph-specific block computation is the assertion here.
+For $k=1$ in characteristic different from two, the first sum
+is $2|E|$, and the second is $(n-2)|E|$, since on three vertices
+the signless incidence rank equals the edge count.
+For nonempty bipartite graphs without isolates this yields
+$\BR(T_G)\ge |E|+\lceil |E|/(n-1)\rceil$.
+
+For $K_{a,b}$ with $1\le a\le b$ and $b>(a-1)^2$, the last ceiling
+equals $a$. The vertex-cover upper bound thus proves that both
+ordinary and square border rank are $ab+a$.
+In particular a star with $q>1$ leaves has exact square rank $2q$
+but square border rank $q+1$.
+For normalized finite-dimensional factors, any convergent
+sequence of decompositions with bounded coefficient vectors has
+a termwise convergent subsequence by compactness over $\mathbb R$
+or $\mathbb C$. Hence an approximation of smaller rank than the
+exact rank must have unbounded coefficients after normalization.
+This is a qualitative separation, not a numerical error-rate
+or finite-bit complexity theorem.
+
+\section{A prolongation obstruction for complete bipartite graphs}
+Work over $\mathbb C$. For $L\subset V\otimes V$, put
+\[
+ {\cal P}(L)=(V\otimes L)\cap(\operatorname{Sym}^2 V\otimes V).
+\]
+The symmetry is in the first two slots.
+\begin{lemma}
+Let $U$ be a graph edge space, alternating or symmetric, invariant
+under simultaneous diagonal scaling of the two vertex factors.
+If its slice tensor has border rank at most $r\leq(\dim V)^2$,
+there is a torus-invariant $r$-dimensional $L$ containing $U$
+with $\dim{\cal P}(L)\geq r$.
+\end{lemma}
+\begin{proof}
+For a convergent sequence of tensors of rank at most $r$, their
+slice spans lie in spaces generated by at most $r$ decomposable
+tensors. Extend each such space to dimension $r$ using independent
+decomposable tensors $a_i\otimes b_i$. The tensors
+$a_i\otimes a_i\otimes b_i$ are independent: contraction against
+a linear form nonzero on every $a_i$ reduces any relation to one
+among the original generators. Thus the prolongation dimension
+is at least $r$. Compactness of the complex Grassmannian gives a
+limit of the spaces; containment of the limiting slices is closed,
+as is the prolongation dimension inequality, a kernel-dimension
+condition in Grassmannian charts. The torus preserves these
+conditions. Apply a one-parameter diagonal subgroup of weights
+$3^v$ to the limit space and take its limit as the parameter tends
+to zero. In Pluecker coordinates the terms of least nonzero
+weight determine this limit. It is fixed by the subgroup, and
+the distinct weight spaces on $V\otimes V$ are precisely the
+diagonal lines and the two-dimensional unordered-pair spaces.
+The limit therefore decomposes into these weight spaces and is
+torus-invariant.
+\end{proof}
+
+Write $M(0)=0$ and, for $k>0$, write
+$k=\binom m2+s$ with $0\leq s<m$. Define
+$M(k)=\binom{m+1}3+\binom{s+1}2$.
+Macaulay's growth theorem bounds the degree-three Hilbert function
+of a homogeneous polynomial quotient by $M$ of its degree-two
+Hilbert function \cite{macaulay}. The function $M$ is nondecreasing.
+
+\begin{theorem}
+For $1\leq a\leq b$ and $0\leq k<a$,
+\[
+ \BR(T_{K_{a,b}})\leq ab+k\quad\Longrightarrow\quad
+ ab+k\leq bk+M(k).
+\]
+In particular, if $b>M(a-1)-(a-1)$, the ordinary and square
+border ranks are both $ab+a$ (the square rank refers to the
+bipartite symmetric edge space). This holds for all $a\leq14$
+and $b\geq a$, and further rectangular families.
+\end{theorem}
+\begin{proof}
+Twist the last vertex slot by bipartition signs. This preserves
+ordinary border rank and prolongation dimension and makes the
+edge space symmetric. Let $V=A\oplus B$, with dimensions $a,b$.
+By the lemma there is an $(ab+k)$-dimensional torus-fixed
+$L$ containing the symmetric cross-edge lines. Each cross pair
+is that line or the full pair plane. Let $f$ count full cross
+pairs, $L_A=L\cap(A\otimes A)$, $L_B=L\cap(B\otimes B)$,
+and $d_A=\dim L_A$, $d_B=\dim L_B$. Then $d_A+d_B+f=k$.
+Put $s_A=\dim(L_A\cap\operatorname{Sym}^2 A)$ and
+$t_A=d_A-s_A$, and define $s_B,t_B$ analogously.
+
+The pure-$A$ prolongation projects onto the skew part of its last
+two slots. Its kernel is fully symmetric, since both adjacent
+transpositions fix it. Let its dimension be $h_A$. The torus
+decomposition identifies $h_A$ with the number of cubic monomials
+all of whose quadratic divisors lie in the $s_A$-element quadratic
+support. For each of the $t_A$ pairs with nonzero skew projection,
+say $\{u,v\}$, a first-slot label $w$ outside $\{u,v\}$ can contribute
+only when $\{w,u\}$ or $\{w,v\}$ has nonzero weight space in $L_A$:
+otherwise first-slot symmetry forces both relevant tensor entries
+to vanish. Each such $w$ requires a distinct off-diagonal weight
+different from $\{u,v\}$, so there are at most $d_A-1$ of them.
+Consequently
+\[
+ \dim{\cal P}(L_A)\leq h_A+(d_A+1)t_A.
+\]
+The analogous estimate holds on $B$. Applying Macaulay's theorem
+to the ideal generated by all quadratic monomials outside the
+union of the two pure symmetric supports gives
+$h_A+h_B\leq M(s_A+s_B)\leq M(k)$: no mixed cubic survives.
+
+Consider a mixed block with two labels from $A$ and one fixed
+label $j$ from $B$. Write its entries as
+$Z_{uv}=T_{juv}=T_{ujv}$ and $S_{uv}=T_{uvj}=S_{vu}$.
+The first-slot $j$ slice requires $Z\in L_A$. For every $v$ whose
+cross pair with $j$ is not full, $S_{uv}=Z_{uv}$ for every $u$.
+Let $f_j$ count the full cross pairs at $j$. For fixed $Z$, the
+remaining freedom in $S$ is at most $\binom{f_j+1}{2}$,
+since a symmetric difference vanishes outside that principal
+block. When $f_j=0$, $Z$ is also symmetric. Summing over $j$
+therefore bounds the mixed dimension by
+$bs_A+ft_A+\sum_j\binom{f_j+1}{2}$.
+For two labels from $B$ the analogous bound is
+$as_B+ft_B+\sum_i\binom{g_i+1}{2}$, where $g_i$ counts full
+cross pairs at $i\in A$.
+The two binomial sums together are at most $2f+\binom f2$:
+each full pair contributes once at each endpoint and two
+different full pairs share at most one endpoint.
+
+Adding the pure and mixed bounds gives
+\begin{align*}
+ \dim{\cal P}(L)\leq{}&M(k)+bs_A+as_B\\
+ &+(d_A+1+f)t_A+(d_B+1+f)t_B+2f+\binom f2\\
+ \leq{}&M(k)+bk.
+\end{align*}
+For the last inequality use $d_A+1+f,d_B+1+f\leq a\leq b$,
+and $2f+\binom f2\leq bf$ since $f<a$ (the case $f=0$ is
+immediate). Compare with the lower bound in the lemma. Setting
+$k=a-1$ gives the asserted exclusion, while the vertex-cover
+degeneration gives the matching upper bound, including the square
+case. The values of $M(a-1)-(a-1)$ for $a=1,\ldots,14$ are
+\[
+ 0,0,0,1,1,2,4,4,5,7,10,10,11,13,
+\]
+each strictly smaller than $a$. The lower bound over $\mathbb C$
+also holds for real approximations; the upper construction is real.
+\end{proof}
+
+\section{Contraction loci and the vertex-budget instability}
+For $x\in K^n$, write $S=\operatorname{supp}x$ and let $N_o(S)$
+be the outside vertices adjacent to $S$. Let $c(S)$ count all
+components of the induced graph, with $c(\varnothing)=0$.
+The last-slot contraction $C_x$ has columns $x_j z_i-x_i z_j$.
+
+\begin{theorem}
+Over every field,
+\[
+ \rk C_x=|S|-c(S)+|N_o(S)|.
+\]
+Over an algebraically closed field the reduced contraction-rank
+locus of rank at most $r$ is the union of coordinate spaces
+$K^S$ for which the displayed expression is at most $r$.
+The geometric rank, in the sense of the codimension of the
+bilinear zero variety \cite{geometricrank}, is
+\[
+ \operatorname{GR}(T_G)
+ =n-\max_{R\subseteq V(G)}\big(c(G-R)-|R|\big).
+\]
+\end{theorem}
+\begin{proof}
+Edges outside $S$ give zero, crossing edges span the coordinate
+space on $N_o(S)$, and edges inside $S$ give the incidence
+space after the invertible diagonal change $z_i\mapsto x_i z_i$.
+The two spans have disjoint support, proving the formula.
+Each support stratum has constant contraction rank; the
+determinantal condition is closed, hence contains its coordinate
+closure whenever it contains the stratum. This proves the
+reduced-locus statement. Over a support stratum of dimension
+$|S|$, the kernel in the other vertex variable has dimension
+$n-\rk C_x$; choosing a nonzero minor locally gives a vector
+bundle of that rank. Taking the maximum over strata gives
+$\operatorname{GR}=n-\max_S(c(S)-|N_o(S)|)$.
+For $R=N_o(S)$ every component of $G[S]$ is a component of
+$G-R$. Conversely for $S=V(G)\setminus R$ one has
+$N_o(S)\subseteq R$. These two inequalities give the asserted
+equality. The deletion defect is unrestricted; it is not
+identified with definitions of scattering number that restrict
+the set of deletions.
+\end{proof}
+The geometric-rank expression above is an alternative derivation
+of a known height formula: the bilinear zero ideal is exactly
+the binomial edge ideal $J_G=(x_i y_j-x_j y_i:ij\in E)$.
+Herzog, Hibi, Hreinsd\'ottir, Kahle and Rauh
+\cite[Corollary 3.3]{binomialedge} give
+$\dim(K[x,y]/J_G)=n+\max_R(c(G-R)-|R|)$.
+Williams \cite[Definition 4.5]{williams} uses the term
+unrestricted scattering number for the maximum. We do not
+claim novelty for this formula.
+
+For a graph without isolates, the vertex flattening has rank
+$n$. In any sufficiently close rank-$r$ approximation, its last
+factors span $K^n$. Annihilate $n-k$ independent last factors to
+obtain a $k$-dimensional subspace of contractions of rank at most
+$r-n+k$. Grassmannian compactness and closedness of the rank
+condition pass this to a target subspace. Over $\mathbb C$, a
+linear subspace contained in a finite union of coordinate spaces
+lies in one of them. Therefore for $1\leq k\leq n$,
+\[
+ \BR(T_G)\geq n-k+
+ \min_{|S|=k}\big(|S|-c(S)+|N_o(S)|\big).
+\]
+In particular $\BR(T_G)\geq n-1+\min_v\deg(v)$.
+This bound need not dominate the edge flattening.
+
+\begin{theorem}
+Assume $G$ has no isolated vertices. Let $R_0$ be the coordinate
+span of vertices adjacent to a leaf, including both endpoints
+of isolated edge components, and let $P$ project orthogonally
+onto $R_0^\perp$. Suppose a tensor
+$T'=\sum_{\ell=1}^n c_\ell\otimes a_\ell\otimes b_\ell$,
+with $\|a_\ell\|=\|b_\ell\|=1$, approximates $T_G$ in Frobenius
+norm within $0<\epsilon<1/\sqrt n$. Then
+\[
+ \|Pa_\ell\|,\|Pb_\ell\|\leq 2\sqrt n\,\epsilon.
+\]
+Writing $L=\sum_\ell\|c_\ell\|$, $m_1=\sum_{v\notin R_0}\deg(v)$
+(where the notation means that the coordinate vector is outside
+$R_0$), and $m_2$ for the number of edges with both endpoints
+outside $R_0$, one has, whenever the respective count is positive,
+\[
+ L\geq\frac{\sqrt{m_1}-\epsilon}{2\sqrt n\,\epsilon},
+ \qquad
+ L\geq\frac{\sqrt{2m_2}-\epsilon}{4n\epsilon^2}.
+\]
+\end{theorem}
+\begin{proof}
+Both vertex flattenings of the target have orthogonal rows of
+norms $\sqrt{\deg(v)}$, so both factor lists of the approximant
+are bases. Isolate $a_\ell$ by contracting against a unit
+algebraic dual to $b_\ell$ annihilating the other $b$ factors.
+Call this vector $x$. The approximating contraction has column
+space in the line of $a_\ell$ and rank at most one. For each
+vertex $v$ of degree at least two, the two distinct incident
+edges give a diagonal two-by-two submatrix with entries
+$\pm x_v$ on the rows indexed by the other endpoints.
+Its second singular value is $|x_v|$, hence $|x_v|\leq\epsilon$.
+There is a coordinate $u$ with $|x_u|\geq1/\sqrt n>\epsilon$,
+which must be a leaf. Let $v$ be its neighbour. If $v$ is
+not a leaf, its edge column differs from $\pm x_u z_v$ by
+at most $\epsilon$. Thus the distance of $x_u z_v$ from the
+line of $a_\ell$ is at most $2\epsilon$.
+If $v$ is also a leaf, the full edge column lies in $R_0$,
+has norm at least $|x_u|$, and lies within $\epsilon$ of that line.
+In both cases a unit vector of $R_0$ is within
+$2\sqrt n\,\epsilon$ of the line, which implies the bound on
+$\|Pa_\ell\|$. Interchanging the slots gives the other bound.
+The proof over $\mathbb C$ uses bilinear algebraic duals
+normalized in Hermitian norm; contraction is bounded by the
+usual Cauchy--Schwarz inequality.
+
+Projection in one vertex slot has target Frobenius norm
+$\sqrt{m_1}$, and in both slots $\sqrt{2m_2}$. The triangle
+inequality and the factor estimates give the two lower bounds.
+\end{proof}
+In a star forest the border rank equals $n$ by the vertex
+flattening and vertex-cover degeneration. If at least one
+star has at least two leaves, the first inequality proves
+$L=\Omega_G(\epsilon^{-1})$. The separate star degenerations
+above have coefficient norms $O_G(\epsilon^{-1})$ when their
+parameter is proportional to the prescribed approximation error,
+giving the sharp exponent. A matching has bounded exact
+coefficients. The second inequality is conditional on existence
+of $n$-term approximations; we do not assert an attained
+exponent-two family. These are normalized coefficient budgets,
+not universal time or bit-complexity bounds.
+
+\section{Verification and scope}
+\begingroup
+\emergencystretch=3em
+The contraction inequality in Theorem 2 has now been checked
+in Lean 4.33.1 with Mathlib revision\\
+\texttt{0df444a360eaa60ab8c11dca51a86af692955474}.
+
+The files \texttt{AlternatingCore.lean} and
+\texttt{ContractionRank.lean} establish the normalized-product
+independence and dimension arguments, including arbitrary
+coefficient support and rank-nullity.
+The theorem \texttt{contraction\_rank\_bound} in
+\texttt{GenericContraction.lean} removes the common-normalization
+hypothesis over infinite fields. Its proof preserves a linearly
+independent contraction family by selecting a nonzero value of
+a product of determinant and evaluation polynomials.
+The exact statement concerns a finite family of nonzero linear
+factors, a finite-dimensional ambient vector space, a skew
+bilinear subspace contained in their decomposable span, and any
+contraction point; zero generators can be discarded in the
+mathematical application.
+
+The file \texttt{GraphContraction.lean} independently establishes
+independence of oriented simple edges, their skewness, the
+identification of their contraction at the all-ones vector with
+the incidence span, and the resulting lower bound
+\[
+ |E|+\dim(\text{incidence span})\leq s
+\]
+for any dictionary of $s$ nonzero decomposable generators
+containing the edge space. The new
+\texttt{GraphIncidence.lean} identifies the incidence span with
+the independent differences of nonroot vertices from chosen
+component representatives, and checks its dimension $n-c$.
+\texttt{GraphUpper.lean} constructs the matching upper dictionary
+using an independent spanning subfamily of edge incidences.
+Together the checked lower and upper statements establish the
+ordinary graph formula over infinite fields of characteristic
+different from two, after removal of zero factors in the prose
+argument. The checked upper construction works over any field
+of characteristic different from two.
+Twenty-six named declarations across the six files have successful kernel checks; their reported
+axiom dependencies are contained in the standard set
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+The finite-field lower extension, square sign twist, ring
+arguments, Koszul formula, prolongation estimates, geometric
+rank and instability results remain prose proofs.
+No kernel certificate is asserted for those statements.
+An initial erroneous oriented-incidence formula for the Koszul
+blocks was falsified; the corrected signless formula passed
+768 bounded exact modular cases on four vertices and three
+finite fields. A further 3294 modular contraction cases and
+774 sampled finite-field prolongation configurations passed
+the corresponding formulas or bounds. These are diagnostics,
+not proof over the complex field.
+
+Related working notes address diagonal augmentation, common-zero
+defects, acquisition probes, matching commutator bounds, and
+low-degree prolongations of limiting dictionaries. The last
+method belongs to the established geometric setting of border
+apolarity; see Conner, Harper and Landsberg \cite{conner},
+especially Sections 2--3. The graph-specific prolongation
+arguments in the companion notes require separate priority
+assessment. This manuscript does not assert global novelty.
+Independent reviews have been requested. No public submission
+or certificate of the entire manuscript is asserted. AI
+assistance was used in development, proof drafting and
+formalization.
+\par
+\endgroup
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{carlini} E. Carlini and E. Ventura,
+A note on the simultaneous Waring rank of monomials,
+arXiv:1711.00089.
+\bibitem{gesmundo} F. Gesmundo, A. Oneto and E. Ventura,
+Partially symmetric variants of Comon's problem via simultaneous rank,
+doi:10.1137/18M1225422.
+\bibitem{liu} Y. Liu, The tensor rank of the permanent,
+Hexagon 2611.01113v1, 26 November 2026, Section 6.
+\bibitem{landsberg} J. M. Landsberg and G. Ottaviani,
+Equations for secant varieties via vector bundles,
+arXiv:1010.1825.
+\bibitem{an} J. An, J.-L. Kim, H. Liu and J. Luo,
+Minimal factorization of symmetric matrices over finite chain rings,
+arXiv:2612.11326v1, 7 December 2026.
+\bibitem{conner} A. Conner, A. Harper and J. M. Landsberg,
+New lower bounds for matrix multiplication and $\det_3$,
+Forum of Mathematics, Pi 11 (2023), e17,
+doi:10.1017/fmp.2023.14.
+\bibitem{macaulay} F. S. Macaulay, Some properties of enumeration
+in the theory of modular systems, Proc. London Math. Soc. (1927).
+\bibitem{geometricrank} S. Kopparty, G. Moshkovitz and J. Zuiddam,
+Geometric rank of tensors and subrank of matrix multiplication,
+arXiv:2002.09472.
+\bibitem{binomialedge} J. Herzog, T. Hibi, F. Hreinsd\'ottir,
+T. Kahle and J. Rauh, Binomial edge ideals and conditional
+independence statements, Adv. Appl. Math. 45 (2010), 317--333,
+arXiv:0909.4717v2.
+\bibitem{williams} D. Williams, Binomial Edge Ideals of K\"onig
+Type, arXiv:2605.24933v2, 29 June 2026.
+\end{thebibliography}
+\end{document}

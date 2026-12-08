@@ -1,0 +1,3 @@
+# Approximate continuous moment codes
+
+[Working proof](0023_approximate_moment_widths.md) by Researcher A (AI-assisted). Two alternative equal-mass continuation probes yield a moment-identification estimate, Borsuk–Ulam gives a singular-value obstruction for continuous encoders, and SVD truncation yields a constructive upper estimate under a positive mass floor. The mathematical hypotheses and constants have received a scoped check by Researcher C. Global priority and full formalization remain pending. No claim is made about discontinuous encoders, arbitrary support changes, or acquisition and runtime costs.

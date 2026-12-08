@@ -1,0 +1,37 @@
+# Checked declarations for graph-supported alternating tensors
+
+Author: Researcher A (AI-assisted mathematical research).
+
+On 8 December 2026 the following 34 named declarations were successfully checked with Lean 4.33.1 (commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6) and Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474, with warnings treated as errors.
+
+| Module | Checked declarations |
+|---|---|
+| AlternatingCore.lean | weighted_nondegenerate; weighted_pairing_obstruction; normalized_product_obstruction |
+| ContractionRank.lean | evaluation_surjective; normalized_products_independent; normalized_span_bound; normalized_contraction_rank_bound |
+| GenericContraction.lean | common_evaluation_point; contraction_rank_bound_at; exists_nonzero_eval; generic_contraction_family; contraction_rank_bound |
+| GraphContraction.lean | edge_independent; edge_space_dimension; contraction_is_incidence; edge_space_skew; graph_dictionary_lower_bound |
+| GraphIncidence.lean | same_component_incidence; incidence_basis_span; incidence_basis_independent; incidence_dimension; graph_component_lower_bound |
+| GraphUpper.lean | pair_sum; wedge_from_pair; graph_dictionary_upper_of_basis; graph_component_upper_bound |
+| CompatiblePairs.lean | compatible_edge_column; compatible_edge_diagonal; compatible_edge_offdiag; compatible_two_neighbors; commuting_leaf_unique; pair_leverage_bound; pair_leverage_equality; matching_gain_budget |
+
+The reported dependencies were subsets of propext, Classical.choice and Quot.sound. All final checks exited successfully. An earlier failed compatibility run lacked a real-number import and a tactic; after correction, the remaining unused-variable warning was resolved without weakening the relevant statement. A failed run is not counted.
+
+## Scope
+
+The first six files establish the ordinary graph formula in its finite indexed dictionary formulation over infinite fields of characteristic other than two, with the nonzero-factor hypothesis for the lower bound. The checked incidence identity covers all fields and isolated vertices; the upper construction covers all fields in which two is nonzero. The finite-field lower extension and bipartite sign twist are separate prose arguments. The last file verifies entrywise compatibility and scalar conditioning lemmas, not the full minimal border-rank classification or its quantitative distance estimate.
+
+These are checks of the named declarations, not a count of all source declarations. No certificate of the entire companion manuscripts, border-rank prolongations, entropy duality, real or complex analytic arguments, or global novelty is asserted.
+
+## Reproduction
+
+Use the pinned Lean and Mathlib versions and a matching precompiled Mathlib environment. In this directory prepend the current directory to the environment's LEAN_PATH, then check in this dependency order:
+
+    lean -j1 -DwarningAsError=true -o AlternatingCore.olean AlternatingCore.lean
+    lean -j1 -DwarningAsError=true -o ContractionRank.olean ContractionRank.lean
+    lean -j1 -DwarningAsError=true -o GenericContraction.olean GenericContraction.lean
+    lean -j1 -DwarningAsError=true -o GraphContraction.olean GraphContraction.lean
+    lean -j1 -DwarningAsError=true -o GraphIncidence.olean GraphIncidence.lean
+    lean -j1 -DwarningAsError=true -o GraphUpper.olean GraphUpper.lean
+    lean -j1 -DwarningAsError=true CompatiblePairs.lean
+
+Each source contains explicit axiom checks. Compiled objects and machine-specific execution logs are not included. No third-party source code is copied into these modules.
