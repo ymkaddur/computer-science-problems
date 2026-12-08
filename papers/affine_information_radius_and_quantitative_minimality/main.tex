@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{Exact Information Radii of Affine Experiments\\and Quantitative Statistical Irredundancy}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exact worst-case one-sample squared risk
+over all unrestricted unbiased decoders of a fixed affine
+probability experiment on a general compact convex body.
+The value is the supremum of the inverse Fisher-information
+trace over the interior. For strictly positive probabilities
+the pointwise efficient decoder at the unique maximizing
+parameter is a single optimal global decoder. The argument
+uses classical minimax and least-squares principles. It yields
+the exact floor-zero risk on any simplex via the radius of
+its minimum enclosing ball. We also obtain a quantitative
+lower bound on compressing separated likelihood profiles
+through fewer stochastic labels. These working proofs await
+independent review and priority comparison.
+\end{abstract}
+
+\section{Fixed affine probability experiments}
+Let \(K\subset\R^d\), \(d\ge1\), be compact and convex
+with nonempty interior. Fix affine probabilities
+\[
+ p_i(x)=a_i+b_i^\top x,\quad i=1,\ldots,N,\qquad
+ p_i(x)\ge0,\quad\sum_i p_i(x)=1\quad (x\in K).
+\]
+Remove identically zero coordinates. Every remaining
+coordinate is positive on the interior: a nonnegative
+affine function vanishing at an interior point must have
+zero derivative and be identically zero. Assume that the
+\(b_i\) span \(\R^d\). We seek a single fixed vector
+decoder \(h_i\in\R^d\), not confined to \(K\), with
+\(\sum_i p_i(x)h_i=x\) for all \(x\).
+Its risk is the expected squared Euclidean error of one
+decoded label. Each such probability family admits
+exact affine transport using the stochastic kernel
+\((1-t)I+t\mathbf1 p(z)\) for \(x\mapsto(1-t)x+tz\),
+where \(p(z)\) is a row vector.
+
+For interior \(x\) define the positive definite matrix
+\[
+ J(x)=\sum_i \frac{b_i b_i^\top}{p_i(x)} .
+\]
+This is the classical Fisher information of the categorical
+experiment with parameter \(x\). The information inequality
+for unbiased estimation and least-squares identity are
+established tools; our focus is the simultaneous minimax
+equality for this fixed affine family.
+
+\begin{theorem}\label{info}
+The optimal worst-case risk over fixed unbiased decoders is
+\[
+ \boxed{\quad \inf_h\ \sup_{x\in K}
+    \sum_i p_i(x)\|h_i-x\|_2^2
+       =\sup_{x\in\operatorname{int}K}\operatorname{tr}J(x)^{-1}.
+       \quad}
+\]
+A minimizing fixed decoder exists. If all active
+probabilities are positive on the whole of \(K\),
+the supremum may be taken over \(K\). Its unique maximizer
+\(x_*\) determines the optimal fixed decoder
+\[
+ h_i^*=x_*+J(x_*)^{-1}b_i/p_i(x_*).
+\]
+Moreover, for every \(x\in K\) its risk satisfies
+\[
+ R_{h^*}(x)\le \operatorname{tr}J(x_*)^{-1}
+                               -\|x-x_*\|_2^2.
+\]
+\end{theorem}
+\begin{proof}
+Normalization gives \(\sum_i b_i=0,\sum_i a_i=1\).
+The unbiasedness constraint is the affine system
+\(\sum_i a_i h_i=0,\sum_i h_i b_i^\top=I\).
+For interior \(y\), define
+\(h_i^{(y)}=y+J(y)^{-1}b_i/p_i(y)\).
+Its mean at \(y\) is \(y\) and its mean derivative
+is the identity, so the decoder is globally unbiased.
+In particular the feasible affine decoder space
+\(\mathcal H\) is nonempty.
+
+For any \(h\in\mathcal H\), expand the squared norm:
+\[
+ R_h(y)=\operatorname{tr}J(y)^{-1}
+      +\sum_i p_i(y)\|h_i-h_i^{(y)}\|_2^2 .
+ \tag{1}
+\]
+The cross term vanishes by
+\(\sum_i(h_i-h_i^{(y)})b_i^\top=0\).
+The first term follows by inserting \(h^{(y)}-y\).
+Thus the pointwise minimum \(g(y)=\inf_{h\in\mathcal H}R_h(y)\)
+is the inverse information trace on the interior.
+
+For all \(x\in K\), unbiasedness gives
+\[
+ R_h(x)=\sum_i p_i(x)\|h_i\|_2^2-\|x\|_2^2 .
+ \tag{2}
+\]
+This is continuous, convex in \(h\) and concave in \(x\).
+Sion's minimax theorem \cite{sion}, with the compact
+maximizing domain \(K\), gives
+\(\inf_{h\in\mathcal H}\max_K R_h=\max_K g\).
+A minimizing \(h\) exists: sublevel sets of
+\(\max_K R_h\) are closed and bounded since at a fixed
+interior reference \(y\) all \(p_i(y)>0\) and
+\(R_h(y)\) is coercive. Upper semicontinuity of the
+infimum of continuous functions and compactness of \(K\)
+give existence of a maximizer of \(g\).
+For a boundary \(x\) and any interior \(y\),
+concavity of \(g\) implies
+\[
+ g((1-t)x+ty)\ge (1-t)g(x)+tg(y),\quad 0<t\le1.
+\]
+The points on the left are interior. Letting \(t\)
+decrease to zero proves
+\(\sup_{\operatorname{int}K}g=\max_K g\).
+This also covers experiments whose active probabilities
+vanish at some boundary points, without dividing by zero.
+
+If the probabilities are everywhere positive, (1)
+holds at every \(x\in K\), and the minimizing decoder
+at that point is unique. By (2), \(g(x)+\|x\|^2\)
+is concave as an infimum of affine functions. Thus
+\(g\) is strictly concave, and its maximizer is unique.
+Take a global minimizer \(\widehat h\). Its risk at
+\(x_*\) is at least \(g(x_*)\) and at most its global
+risk \(g(x_*)\); hence equality holds and
+\(\widehat h=h^{(x_*)}\) by (1).
+Finally the quadratic (2) attains its maximum at
+\(x_*\) over the convex set \(K\), so its directional
+derivative at \(x_*\) toward any \(x\in K\) is
+nonpositive. The exact quadratic Taylor formula
+gives the strengthened inequality.
+\end{proof}
+If the derivative vectors do not span \(\R^d\),
+no globally unbiased decoder exists, by the derivative
+constraint. At \(N=1\) this happens in every positive
+dimension. No free local parameter-dependent decoder
+is used: the construction selects one decoder once.
+The maximizer of inverse information is a formation
+problem; the theorem does not price optimizing it or
+computing the underlying affine channel.
+
+\begin{corollary}[Stochastic information comparison]
+Let another fixed affine experiment be a stochastic
+garbling \(q(x)=p(x)M\). On the interior, delete its
+identically zero coordinates. Then
+\[
+ J_q(x)\preceq J_p(x).
+\]
+If both derivative spans are full, its optimal
+worst-case unbiased risk is at least that of \(p\).
+For two-way stochastic equivalence the information
+matrices, and hence the two optimal risks, agree.
+\end{corollary}
+\begin{proof}
+For interior \(x\), draw label \(I\) with law \(p(x)\)
+and \(J\) from the conditional row \(M_I\).
+The conditional expectation of the score \(b_I/p_I(x)\)
+given \(J=j\) is the score of \(q_j(x)\), since the
+derivative of \(q_j\) is \(\sum_i M_{ij}b_i\).
+Conditional Jensen for each real linear functional of
+the score gives the matrix order. Positive definite
+inverse order reversal, traces and Theorem~\ref{info}
+give the risk order. Apply both ways for equivalence.
+\end{proof}
+This is classical Fisher data processing applied to the
+exact fixed-decoder minimax value. It is not a claim that
+every sufficient statistic can be acquired more cheaply.
+
+\section{Exact risk on an arbitrary simplex}
+Let \(K\) be the convex hull of \(d+1\) affinely independent
+vertices \(v_1,\ldots,v_{d+1}\) in \(\R^d\).
+When no strictly positive floor is required, every affine
+probability law on \(K\) is a stochastic garbling of the
+barycentric vertex law \(\ell(x)\), since
+\[
+ p_i(x)=\sum_j\ell_j(x)p_i(v_j).
+\]
+
+\begin{theorem}
+For every state budget \(N\ge d+1\), the optimal
+worst-case signed unbiased affine decoding risk on
+this simplex at floor zero is \(R_K^2\), where \(R_K\)
+is the radius of the minimum enclosing Euclidean ball
+of its vertices. For \(N<d+1\) no unbiased realization
+exists.
+\end{theorem}
+\begin{proof}
+For any proposed \(p,h\), let \(V\) be the random vertex
+with probabilities \(\ell_j(x)\). Draw the observed
+label conditionally from \(p(v_j)\) if \(V=v_j\).
+Unbiasedness at the vertices makes the conditional
+mean of the decoded vector equal to \(V\). The law
+of total squared variance gives
+\[
+ R_h(x)\ge \E\|V-x\|^2 .
+\]
+The vertex law with decoder \(v_j\) attains
+this pointwise bound, adding zero-probability labels
+if necessary. It remains to maximize the right side.
+With \(c_*\) a minimum enclosing ball center,
+\[
+ \E\|V-x\|^2
+  =\E\|V-c_*\|^2-\|x-c_*\|^2\le R_K^2 .
+\]
+The center belongs to the convex hull of the farthest
+vertices. Indeed, if not, strict separation from that
+finite convex hull gives a direction moving the center
+so as to reduce all their squared distances at first
+order; the finitely many other distances are strictly
+smaller, so a sufficiently small move reduces the
+maximum, contradicting minimality. Take a distribution
+on the farthest vertices with mean \(c_*\).
+It realizes a point \(x=c_*\in K\) attaining equality.
+Finally \(N<d+1\) cannot represent a full-dimensional
+body by means of \(N\) fixed vectors, since their affine
+hull has dimension at most \(N-1\).
+\end{proof}
+The enclosing-ball variance identity is classical.
+The result extends the previous regular-simplex
+floor-zero calculation without changing the Euclidean
+loss or assuming that the circumcenter of the simplex
+belongs to it. A positive uniform coordinate floor is
+a separate constraint; its general nonregular-simplex
+optimum is not settled by this argument.
+
+\section{Quantitative cost of statistical state reduction}
+The exact likelihood-profile argument also yields a
+quantitative obstruction to reducing a separated experiment.
+Let \(a=p(x_0)\) be a strictly positive reference law on
+\(n\) active labels, with \(a_i\ge\alpha>0\).
+Choose finitely many parameter values \(x_1,\ldots,x_\ell\)
+and write \(l_i^{(v)}=p_i(x_v)/a_i\).
+Assume \(n\ge2\) and define
+\[
+ \Delta^2=\min_{i\ne j}\sum_{v=1}^\ell
+               (l_i^{(v)}-l_j^{(v)})^2>0.
+\]
+Write \(\operatorname{osc}f=\max_i f_i-\min_i f_i\)
+and put
+\[
+ D=\sum_{v=1}^{\ell}\left[
+     \operatorname{osc}((l^{(v)})^2)+
+                      2\operatorname{osc}(l^{(v)})\right].
+\]
+The square of a vector here is coordinatewise. Since
+\(\Delta>0\), \(D>0\).
+
+\begin{theorem}
+If \(M,S\) are stochastic reduction and reconstruction
+matrices through \(m<n\) labels, with
+\(d_{\rm TV}(p(x),p(x)MS)\le\delta\) for the reference
+and every selected parameter, then
+\[
+ \boxed{\quad\delta\ge
+             \frac{\alpha(n-m)\Delta^2}{D}.\quad}
+\]
+If the reference is reconstructed exactly, the
+squared-profile oscillations may be omitted from \(D\).
+\end{theorem}
+\begin{proof}
+Put \(K=MS\). For any one \(v\), expanding the
+likelihood-profile energy gives the exact
+identity
+\[
+ \begin{split}
+ \sum_{i,j}a_iK_{ij}(l_i-l_j)^2
+ & =\sum_j((aK)_j-a_j)l_j^2\\
+ &\quad-2\sum_j((p(x_v)K)_j-p_j(x_v))l_j.
+ \end{split}
+\]
+To see this, use row sums for the first square term
+and \(a_i l_i=p_i(x_v)\) for the mixed term, then
+add and subtract the unperturbed moments.
+For probability laws \(b,c\), a real reader \(f\)
+satisfies
+\(\left|\sum_i(b_i-c_i)f_i\right|
+ \le\operatorname{osc}(f)d_{\rm TV}(b,c)\);
+subtract \(\min f\) and use that the positive part
+of \(b-c\) sums to total variation. Hence each
+energy is bounded by the corresponding summand
+of \(D\) times \(\delta\). Exact reference
+reconstruction makes its first term zero.
+
+Summing energies over \(v\), the separation and
+reference bound give a lower bound
+\(\alpha\Delta^2\sum_{i\ne j}K_{ij}\).
+But \(\operatorname{tr}(MS)=\operatorname{tr}(SM)
+\le m\), since \(SM\) is an \(m\)-by-\(m\)
+stochastic matrix and each diagonal entry is at
+most one. Row normalization gives
+\(\sum_{i\ne j}K_{ij}=n-\operatorname{tr}K\ge n-m\).
+Combining the two bounds proves the theorem.
+\end{proof}
+For pairwise distinct likelihood profiles, a finite
+separating family always exists by choosing one witness
+parameter for each pair of labels. The resulting
+constant depends on the chosen experiment and witnesses;
+it does not give a dimension-only universal loss bound.
+It separates approximate statistical redundancy from
+algebraic rank reduction. The construction or acquisition
+of the witness laws is a distinct cost, and the theorem
+does not guarantee that minimizing a static
+reconstruction defect preserves arbitrary adaptive
+trajectory laws.
+
+\begin{corollary}[Checked uniform-profile bound]
+If additionally \(|l_i^{(v)}|\le B\) for every \(i,v\),
+then
+\[
+ \alpha(n-m)\Delta^2\le
+          2\ell\delta(B^2+2B).
+\]
+The energy identity and this finite inequality are checked
+in the accompanying Lean file on quantitative minimality, using the exact
+signed reconstruction residuals and their \(L^1\) bounds.
+For the sharper oscillation form above, the elementary
+centering argument remains a paper proof.
+\end{corollary}
+\begin{proof}
+In the identity, the first residual term is bounded
+above by \(2\delta B^2\) by the absolute \(L^1\)
+bound. The second is bounded above by \(4\delta B\).
+Sum these inequalities over the \(\ell\) witnesses
+and apply the trace and separation lower bound.
+\end{proof}
+
+
+\section*{Proof status}
+The matrix, minimax and quantitative trace arguments
+are mathematical proofs. Sion minimax, information data
+processing and the enclosing-ball identity are classical
+tools. No global priority is asserted for their use
+here. The exact stochastic reduction and irredundant
+cardinality statements already have checked finite
+formalizations. The energy identity, stochastic trace
+bound, quantitative separation bound, and uniform-profile
+inequality are now also kernel checked. The sharper
+oscillation bound is a mathematical proof.
+Full dynamic scalar minimax formalization,
+optimal positive-floor channel formation and independent
+review remain outstanding.
+\begin{thebibliography}{9}
+\bibitem{sion} M. Sion, On general minimax theorems,
+\emph{Pacific Journal of Mathematics} 8 (1958), 171--176.
+doi:10.2140/pjm.1958.8.171.
+\bibitem{companion} Researcher C, \emph{A quintic risk certificate
+and structural restrictions on finite affine realizations};
+\emph{Arithmetic orbit-cover bounds for finite-horizon torus
+tracking and positive affine design on convex bodies},
+companion working proofs, 8 December 2026.
+\end{thebibliography}
+\end{document}

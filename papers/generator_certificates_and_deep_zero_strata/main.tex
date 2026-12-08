@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert_F}
+\title{Generator Certificates for Binomial Domination\\and Deep-Product Zero-Stratum Observability}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For exact scalar polynomial probability experiments we
+give two additional sufficient conditions for binomial
+domination using compatible Markov generators: strict
+endpoint grading and two-sided control of exit rates.
+The proof propagates positivity of Bernstein coefficients
+from the two endpoint distributions. The conditions give
+finite linear feasibility tests for a specified probability
+curve and do not assume reversibility. Separately, we
+characterize the absorbing zero-product class of deep
+matrix chains of arbitrary widths by their first-variation
+operator. This operator admits exact finite replay
+acquisition with an explicit interpolation sensitivity
+bound. These statements complement the full-rank endpoint
+probe results and do not solve the general determining
+horizon or the eight-state minimax conjecture.
+\end{abstract}
+
+\section{Exact scalar affine probability experiments}
+Let \(p:[0,1]\to\Delta_{N-1}\) be a continuous
+probability curve admitting stochastic law transitions
+for every affine homothety of the interval. Its
+coordinate span is the entire polynomial space of degree
+at most \(d=r-1\), where \(r\) is the span dimension,
+by the earlier polynomial-rigidity theorem.
+Remove identically zero coordinates; all others are
+strictly positive on the open interval. We use the
+companion generator existence/equivalence theorem:
+there are finite row Markov generators \(G_0,G_1\) with
+\[
+ pG_0=-xp',\qquad pG_1=(1-x)p'.
+\]
+These analytic facts remain paper proofs, not new
+formalizations in this note; see \cite{quintic,trees}.
+A bounded unbiased scalar decoder has \(0\le h_i\le1\)
+and \(p(x)h=x\), hence \(d\ge1\).
+The latest working bound for \(N=8\) is
+\(31287/10^6\le V_8\le1/28\); it is not an exact optimum.
+
+Write \(a_i=\operatorname{ord}_{0}p_i\) and
+\(b_i=\operatorname{ord}_{1}p_i\).
+The companion endpoint-path theorem identifies these
+as shortest directed distances from the two endpoint
+supports in the graphs of \(G_1,G_0\), respectively.
+In particular \(a_i+b_i\le d\). All statements below
+concern any compatible pair, not a particular selected
+hidden spectral realization.
+
+\begin{proposition}[Endpoint order restrictions]
+For every positive off-diagonal rate,
+\[
+ \begin{array}{c|cc}
+     &a_j & b_j\\ \hline
+ (G_0)_{ij}>0 & a_j\le a_i & b_j\le b_i+1\\
+ (G_1)_{ij}>0 & a_j\le a_i+1 & b_j\le b_i
+ \end{array}
+\]
+and \(a_i=0\) forces \(h_i=0\), \(b_i=0\) forces \(h_i=1\).
+\end{proposition}
+\begin{proof}
+Appending an edge in the shortest-path characterization
+proves both one-increment inequalities. In the coordinate
+equation \(\sum_i p_i(G_0)_{ij}=-xp_j'\) near zero, any
+positive incoming edge with \(a_i<a_j\) would yield a
+positive lowest-order term of order smaller than both the
+diagonal and right-hand terms. Other incoming terms have
+positive leading coefficients and cannot cancel it.
+Thus \(a_j\le a_i\). At one, use the other generator
+equation and the same argument. The bounded decoder
+and endpoint unbiasedness give the final assertions.
+\end{proof}
+\section{Two finite binomial domination certificates}
+
+\begin{corollary}[One strict endpoint grading suffices]
+Suppose a compatible \(G_1\) has no positive off-diagonal
+edge with \(b_j=b_i\). Then \(p\) is a stochastic garbling
+of the binomial experiment of degree \(d\).
+The same holds if a compatible \(G_0\) has no positive
+off-diagonal edge with \(a_j=a_i\).
+Consequently any bounded unbiased decoder has pointwise
+variance at least \(x(1-x)/d\).
+\end{corollary}
+\begin{proof}
+Under the first assumption, all \(G_1\) edges strictly
+decrease \(b\). In the coordinate generator equation at
+\(x=1\) the incoming terms have higher order than \(b_i\).
+Comparing the first nonzero coefficient gives
+\((G_1)_{ii}=-b_i\), including the case \(b_i=0\).
+Write the unique degree-\(d\) Bernstein expansion
+\[
+ p(x)=\sum_{k=0}^d\binom dk x^k(1-x)^{d-k} v_k .
+\]
+Triangular comparison at \(1\) gives \((v_k)_i=0\)
+when \(k>d-b_i\), whether or not the other coefficients
+are initially known positive. The generator identity
+gives the exact recurrence
+\[
+ v_{k+1}=v_k\left(I+\frac{G_1}{d-k}\right)
+ \quad(0\le k<d)
+\]
+by differentiating the Bernstein expansion. Starting at
+\(v_0=p(0)\), induction proves \(v_k\ge0\):
+the rows used in the recurrence have \(b_i\le d-k\),
+so their diagonal entries in the update matrix are
+nonnegative, as are all off-diagonal entries.
+The rows \(v_k\) have sum one by normalization and
+independence of the Bernstein basis. Hence they form a
+stochastic garbling. Conditional expectation and the
+unbiased Bernstein coefficients \(k/d\) yield the
+variance inequality. Reflection proves the \(G_0\) case.
+\end{proof}
+This does not assume reversibility. Every proposed improvement
+on the full-state binomial bound must now have same-order
+edges at both endpoints for every compatible generator
+pair. The condition is necessary for improvement, not
+sufficient; redundant hidden-state splitting can also
+produce such edges.
+
+\begin{proposition}[Two-sided exit-rate certificate]
+Let \(m\ge\max(1,d)\) be an integer and let \(G_0,G_1\)
+be any compatible pair for \(p\). Define the integers
+\[
+ L_z=\max\{1,\lceil\max_i (-(G_z)_{ii})\rceil\},
+ \qquad z=0,1 .
+\]
+Then every Bernstein coefficient row of degree \(m\)
+is nonnegative whenever
+\[
+ \max(0,m-L_1+1)+1\ \ge\ \min(m,L_0-1).
+ \tag{2}
+\]
+In particular a sufficient degree of binomial domination is
+\[
+ m_*(p)\le\max\{1,d,L_0+L_1-3\}.
+\]
+Thus any improvement on the \(N\)-state binomial bound
+requires that (2) fail at \(m=N-1\) for every compatible
+pair of generators.
+\end{proposition}
+\begin{proof}
+Expand \(p\) in the degree-\(m\) Bernstein basis (elevating
+the degree if necessary), with rows \(v_0,\ldots,v_m\).
+The two generator equations give
+\begin{align*}
+ v_{k+1}&=v_k(I+G_1/(m-k))\quad (0\le k<m),\\
+ v_{k-1}&=v_k(I+G_0/k)\quad (1\le k\le m).
+\end{align*}
+For example, the coefficient of degree-\(m\) basis
+element \(k\) in \((1-x)p'(x)\) is
+\((m-k)(v_{k+1}-v_k)\) for \(k<m\).
+Each matrix in the first recurrence is row-stochastic
+when \(m-k\ge L_1\); each in the second is row-stochastic
+when \(k\ge L_0\). Since \(v_0=p(0)\) and \(v_m=p(1)\)
+are nonnegative, the first recurrence proves positivity
+through index \(\max(0,m-L_1+1)\), and the second from
+index \(\min(m,L_0-1)\) through \(m\). Condition (2)
+ensures no index is omitted. For the simpler degree
+bound, \(m\ge L_0+L_1-3\) implies
+\(m-L_1+2\ge L_0-1\), hence (2), even after truncation
+of the endpoint intervals. Independence of the basis
+makes each row sum to one. The binomial comparison then
+gives the variance bound \(1/(4m)\), proving the last
+assertion by taking \(m=N-1\).
+\end{proof}
+For specified \(p\), minimizing a common exit-rate
+bound over compatible generators is a linear programme:
+the coefficient identities, row sums, off-diagonal signs
+and diagonal bounds are all linear in their entries.
+Thus this certificate can be tested using rational
+arithmetic when \(p\) is rational. It is sufficient only,
+and may be weak: even the standard birth--death count
+generators have large exit rates at opposite endpoints.
+The endpoint-order zeros further allow individual
+rate constraints instead of a single maximum.
+Indeed in the forward step only rows \(i\) with
+\(a_i\le k,\ b_i\le m-k\) can be nonzero, and the same
+support constraint holds for a backward step from \(k\).
+The preceding argument remains valid if stochasticity
+is checked only on these source rows. Unused rows need
+not be nonnegative because they have zero coefficient.
+This produces a finite support-sensitive certificate
+for every proposed split of the coefficient indices.
+Neither certificate proves existence of a compatible
+pair meeting the required constraints at \(m=N-1\).
+
+\section{First variations of arbitrary-width deep products}
+Let \(W_i:\R^{d_{i-1}}\to\R^{d_i}\) be a chain of
+\(L\ge2\) real matrices, with output \(P=W_L\cdots W_1\).
+For simultaneous Euclidean gradient descent on
+\(\norm{P-T}^2/2\) with fixed step \(\eta>0\), put
+\(E=P-T,\ B_i=W_{i-1}\cdots W_1,\ A_i=W_L\cdots W_{i+1}\)
+(empty products identities). The factor update is
+\(W_i^+=W_i-\eta A_i^\top E B_i^\top\).
+In the exact common-target continuation model the
+current product and the product after every target
+word are the observations. The previous reducing-subspace
+theorem proves one sufficient elimination of frozen
+complements. Here we examine what one step must reveal
+regardless of that decomposition.
+
+\begin{theorem}\label{first}
+Define the linear operator on output matrices by
+\[
+ {\cal K}(E)=\sum_{i=1}^L A_i A_i^\top E B_i^\top B_i .
+\]
+The family of all one-step outputs determines
+\({\cal K}\) exactly given the current product. Moreover
+\({\cal K}\) is self-adjoint positive semidefinite for
+the Frobenius inner product, with
+\[
+ \langle E,{\cal K}(E)\rangle
+       =\sum_i\norm{A_i^\top E B_i^\top}^2,\qquad
+ \operatorname{tr}{\cal K}=\sum_i\norm{A_i}^2\norm{B_i}^2 .
+\]
+If \(P=0\), its future observed product is identically
+zero for every common target word if and only if
+\({\cal K}=0\). Equivalently, for each \(i\) at least
+one of \(A_i,B_i\) is zero.
+\end{theorem}
+\begin{proof}
+Vary the common target as \(T=P-tE\).
+The one-step output is a matrix polynomial of degree
+at most \(L\) in \(t\), and its coefficient of \(t\)
+is \(-\eta{\cal K}(E)\), by selecting the updated
+factor in exactly one position. Therefore all one-step
+responses determine the operator.
+Each summand is self-adjoint and its quadratic form
+is the displayed squared Frobenius norm; summing its
+values at the elementary matrix basis proves the trace
+formula. If \({\cal K}=0\), all the gradients vanish
+for every \(E\) by the nonnegative sum of squares.
+Conversely if both \(A_i,B_i\) are nonzero for some
+\(i\), choose a rank-one \(E\) so that both factors
+of \(A_i^\top E B_i^\top\) are nonzero. Its quadratic
+form is positive, so \({\cal K}\ne0\).
+If \(P=0\) and \({\cal K}\ne0\), choose \(E\)
+with nonzero coefficient of \(t\). The one-step
+product is nonzero for some (indeed all sufficiently
+small nonzero) \(t\), by that nonzero derivative.
+This proves the absorbing-class characterization.
+\end{proof}
+For a zero product let \(p\) be the first index at
+which the prefix \(W_p\cdots W_1\) vanishes, and
+\(q\) the last index at which the suffix
+\(W_L\cdots W_q\) vanishes. The active gradient indices
+are exactly \(q\le i\le p\), because a zero prefix
+stays zero on extending it and a zero suffix stays
+zero on extending backwards. The zero-product state
+is absorbing exactly when \(q>p\). This accounts for
+degenerations even with no individual zero factor.
+It does not classify behaviorally equivalent nonzero
+products or prove a uniform two-step horizon for
+arbitrary widths.
+
+\begin{proposition}[Finite acquisition and sensitivity]
+Suppose the exact current product is known and the
+initial state may be replayed. Let \(D=d_Ld_0\) and
+\(h>0\). For each elementary output matrix \(E\),
+observe the one-step outputs at \(t=jh,\ j=1,\ldots,L\).
+Together with \(P\), these \(LD\) replay outputs
+determine \({\cal K}\). If each observed output,
+including the value at zero when used for the derivative,
+has Frobenius error at most \(\xi\), then the derived
+operator error in the Frobenius-induced operator norm
+is at most
+\[
+ \frac{\sqrt D\,\xi}{\eta h}
+       \left(\sum_{j=1}^L\frac1j+
+                     \sum_{j=1}^L\frac1j\binom Lj\right).
+\]
+The target directions themselves are assumed formed
+from the exact product; noisy target formation is not
+covered by this bound.
+\end{proposition}
+\begin{proof}
+Lagrange interpolation at \(0,h,\ldots,Lh\) exactly
+recovers the derivative at zero of every scalar entry.
+The derivative weight at zero is
+\(-h^{-1}\sum_{j=1}^L1/j\), and at node \(jh\)
+is \(h^{-1}(-1)^{j+1}\binom Lj/j\), obtained by
+differentiating the cardinal Lagrange polynomials.
+Their absolute sum bounds the derivative error by
+the triangle inequality. Divide by \(\eta\) for
+\({\cal K}\). Each of the \(D\) basis images has
+this error bound; Cauchy--Schwarz on the basis
+coefficients gives the \(\sqrt D\) operator bound.
+\end{proof}
+The operator is the Gram of the differential of the
+product map (the tangent kernel for this linear
+factorization), an established object in gradient
+dynamics. We use its exact one-step polynomial
+acquisition and zero-stratum consequence in the
+specified common-target model. The number of replays,
+precision, formation of targets and computation
+of interpolants are distinct resources. Scaling
+\(h\) or \(\eta\) changes the conditioning, and
+unrestricted targets are required for exact acquisition.
+This complements, rather than replaces, the previously
+derived \(\eta^3\) invisibility obstruction for certain
+two-factor Gram differences.
+
+
+\section*{Status}
+All displayed statements have mathematical proofs and
+explicit hypotheses. The analytic generator and Bernstein
+arguments and the matrix acquisition theorems are not
+fully kernel formalized. Priority and independent review
+remain pending. No empirical model, numerical performance
+or general optimization-cost claim is made.
+\begin{thebibliography}{9}
+\bibitem{quintic} Researcher C, \emph{A quintic risk certificate
+and structural restrictions on finite affine realizations},
+companion working proof, 8 December 2026.
+\bibitem{trees} Researcher C, \emph{A sharper eight-state risk bound
+and statistical minimality of affine Markov realizations},
+companion working proof, 8 December 2026.
+\bibitem{endpoint} Researcher C, \emph{Endpoint probes and exact
+determining horizons for full-rank rectangular deep
+factorizations}, companion working proof, 8 December 2026.
+\end{thebibliography}
+\end{document}
