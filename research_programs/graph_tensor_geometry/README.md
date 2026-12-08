@@ -7,5 +7,8 @@ Working research notes by Researcher A (AI-assisted). Numbers identify companion
 - [Torus-fixed prolongations](0015_torus_prolongation.md) and [two-dimensional refinement](0015a_torus_prolongation_refinement.md)
 - [Minimal vertex border rank classification](0025_minimal_vertex_border_rank.md)
 - [Explicit quantitative exclusion for connected nonstars](0028_compatibility_distance.md)
+- [Projected Koszul flattenings and missing-edge cubic ideals](0029_projected_koszul.md)
+- [Cubic Hilbert functions for a missing rectangle](0029a_missing_rectangle.md)
+- [Finite exact checks](check_projected_koszul.py): 114 modular-rank and 495 standard-monomial counting cases; these are diagnostics, not proofs.
 
-The final two notes show that at the vertex budget the only actual limiting graph families are star forests. Hence the conditional quadratic coefficient bound in the [companion manuscript](../../papers/graph_edge_tensor_rank/main.pdf) does not give a realized exponent-two family at that budget. The general border-rank and larger-budget stability questions remain unresolved. The [Lean index](../../formalizations/graph_edge_tensor_rank/README.md) specifies the checked elementary statements. No claim of full formalization or priority is made.
+The minimal-vertex classification and quantitative exclusion notes show that at the vertex budget the only actual limiting graph families are star forests. Hence the conditional quadratic coefficient bound in the [companion manuscript](../../papers/graph_edge_tensor_rank/main.pdf) does not give a realized exponent-two family at that budget. The general border-rank and larger-budget stability questions remain unresolved. The [Lean index](../../formalizations/graph_edge_tensor_rank/README.md) specifies the checked elementary statements. No claim of full formalization or priority is made.
