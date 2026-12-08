@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Exact Acquisition Bounds for Hidden Words\\under Bounded Pool Queries}
+\author{Researcher B\\AI-assisted working note}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A singleton language of word length \(L\) has Hankel rank \(L+1\),
+yet a membership oracle may require \(2^L\) probes to distinguish it
+from the empty language. We derive exact deterministic and randomized
+minimax acquisition bounds for an intermediate oracle model in which
+each noiseless disjunctive query covers at most \(b\) candidates.
+The results separate representation size, oracle calls, and
+underlying inspected support. We also obtain a capacity formula with
+a bound on positive responses, and a nonadaptive comparison using
+the classical theory of bounded separating systems.
+The decision-tree arguments are elementary; novelty of the refinements
+relative to constrained group testing remains unresolved.
+\end{abstract}
+\section{Representation and acquisition}
+Fix \(L\ge0\), \(N=2^L\), and identify the binary words of length \(L\)
+with \([N]=\{1,\ldots,N\}\).
+The hidden object is either \(\bot\) (empty language) or one
+\(w\in[N]\); its membership function is \(f_w(x)=1_{x=w}\).
+For the infinite Hankel matrix indexed by finite binary strings,
+\(H_w(u,v)=f_w(uv)\), nonzero rows occur precisely at the
+\(L+1\) prefixes of \(w\). Each has exactly one nonzero entry, at the
+corresponding suffix; these suffixes have distinct lengths.
+Thus the nonzero part is a permutation matrix and its rank is
+\(L+1\) over any field. The empty language has rank zero.
+This is the familiar singleton-language observation, not a
+claim of novelty.
+
+We count adaptive queries asking whether the hidden word belongs
+to \(S\subseteq[N]\), \(|S|\le b\), and integer \(b\ge1\).
+The answer is always no on \(\bot\). The query budget \(q\ge0\)
+is a worst-case cap, not an expectation. Exact identification
+outputs \(\bot\) or the word; detection outputs only empty or
+nonempty. A randomized algorithm may sample an arbitrary
+private seed, but for every seed and input obeys the cap.
+Its success is measured by the minimum, over inputs, of the
+probability of a correct answer. Queries are noiseless;
+the cost of constructing pools is not included.
+Define
+\[
+ C(q,b)=\sum_{j=0}^{q-1}\min\{b,2^j\}
+\]
+with an empty sum equal to zero.
+
+\section{Exact identification}
+\begin{theorem}
+Deterministic exact identification is possible if and only if
+\(C(q,b)\ge N\). For randomized identification, the optimal
+worst-input success probability is
+\[
+ p_{\rm id}^*(N,q,b)=
+ \min\left\{1,\frac{C(q,b)+1}{N+1}\right\}.
+\]
+\end{theorem}
+\begin{proof}
+Fix a deterministic decision tree, including one obtained by
+fixing the random seed. On its all-negative path, a candidate
+first producing yes at query \(i\) belongs to that query's pool,
+and its branch has at most \(2^{q-i}\) leaves. Thus at most
+\(\min(b,2^{q-i})\) such candidates can be identified correctly.
+The all-negative leaf can be correct for at most one input.
+Consequently at most \(C(q,b)+1\) of the \(N+1\) inputs can be
+correctly identified; if all are correct, \(C(q,b)\ge N\).
+Averaging a random tree's success over uniform inputs gives
+the stated minimax upper bound.
+
+Conversely, select \(m=\min(N,C(q,b))\) candidates and partition
+them into disjoint pools along the all-negative path,
+of sizes at most \(\min(b,2^{q-i})\) at query \(i\).
+On the first positive answer, binary search within that pool
+identifies the hidden word using at most \(q-i\) further
+queries, each of size at most \(b\).
+For \(m=N\), output \(\bot\) on the all-negative leaf.
+For \(m<N\), randomize the chosen subset uniformly over
+all \(m\)-subsets. On the all-negative leaf output \(\bot\)
+with probability \(p=(m+1)/(N+1)\); otherwise guess
+uniformly among the \(N-m\) untested candidates.
+The null input is correct with probability \(p\); every
+singleton is correct with probability
+\[
+ m/N+(1-p)/N=(m+1-p)/N=p.
+\]
+This achieves the upper bound, including \(q=0\).
+\end{proof}
+For unlimited pools (\(b\ge N\)), the capacity reduces to
+\(2^q-1\) up to saturation and the deterministic optimum is
+\(\lceil\log_2(N+1)\rceil\). For membership (\(b=1\)),
+exact identification requires \(N\) queries and randomized
+success is \(\min(1,(q+1)/(N+1))\).
+The additional one accounts for the null input.
+If the null input is excluded, the all-negative leaf can
+instead identify one additional word; the deterministic
+condition becomes \(C(q,b)+1\ge N\).
+
+\section{A simultaneous positive-response constraint}
+Suppose in addition that at most \(y\) positive answers may occur,
+on every input and for every seed, where \(0\le y\le q\).
+Define
+\[
+ C_y(q,b)=\sum_{j=0}^{q-1}\min\left\{b,
+                 \sum_{h=0}^{y-1}\binom{j}{h}\right\},
+\]
+using \(\binom{j}{h}=0\) for \(h>j\), and an empty inner sum for \(y=0\).
+\begin{theorem}
+Exact deterministic identification is possible if and only if
+\(N\le C_y(q,b)\). The randomized minimax identification success
+is \(\min\{1,(C_y(q,b)+1)/(N+1)\}\).
+\end{theorem}
+\begin{proof}
+On the all-negative branch, the first yes at query \(i\) consumes
+one positive response, and the remaining response strings have
+length at most \(q-i\) and at most \(y-1\) ones. Pad leaf strings
+with zeros to length \(q-i\); distinct leaves have distinct padded
+strings because the leaves are prefix-free. The number of
+correctly identified candidates on this branch is therefore
+bounded by the summand with \(j=q-i\), and also by the pool cap.
+For achievability, allocate disjoint pools of sizes bounded by
+these summands. Within a positive pool assign distinct binary
+strings of length \(q-i\) and weight at most \(y-1\) to its
+candidates. Query the set of those candidates with a one in
+each successive position. Every such query has size at most \(b\);
+the response string identifies the candidate and respects the
+positive cap. Use the same randomized subset and all-negative
+guessing argument as before. If \(y=0\) no candidate may have
+a positive response, so every transcript is all-negative; the
+formula reduces to uniform guessing.
+\end{proof}
+This construction uses the same first-positive decomposition
+as the constrained-positive-response literature of Damaschke
+\cite{damaschke}. When \(b\ge N\), the hockey-stick identity yields
+\(C_y(q,b)=\sum_{h=1}^y\binom{q}{h}\) whenever the cap is not
+active in the capacity sum (in particular for \(b\ge 2^{q-1}\)
+and \(q\ge1\)). More generally, replacing each inner count by
+its minimum with \(b\) gives the precise simultaneous constraint.
+No priority is asserted for the standard unconstrained-pool
+counting argument.
+
+\section{Nonadaptive identification and the cost of adaptivity}
+For \(q\) nonadaptive tests, associate to every candidate the
+binary word specifying its membership in the \(q\) pools.
+Let \(L_q(m)\) be the total Hamming weight of the \(m\) lightest
+distinct nonzero binary words of length \(q\) (ties arbitrary),
+for \(0\le m\le 2^q-1\). Put
+\[
+ B(q,b)=\max\{m:0\le m\le2^q-1,\ L_q(m)\le qb\}.
+\]
+This is the bounded-separating-system capacity, expressed with
+the zero word reserved for the null input. The deterministic
+criterion is classical; see Katona \cite{katona} and the modern
+treatment by Wiener, Hosszu and Tapolcai \cite{wiener}.
+\begin{theorem}
+Deterministic exact nonadaptive identification is possible iff
+\(N\le B(q,b)\). Its randomized minimax success is
+\(\min\{1,(B(q,b)+1)/(N+1)\}\).
+\end{theorem}
+\begin{proof}
+Every distinct nonzero response pattern uses at least its
+Hamming weight in the total pool-membership budget \(qb\).
+Selecting a representative candidate per distinct pattern
+therefore gives at most \(B(q,b)\) nonzero patterns. Including
+the all-zero response gives at most \(B(q,b)+1\) correctly
+identified inputs for any deterministic test matrix. Averaging
+over a uniform distribution on the inputs proves the minimax
+upper bound.
+
+Conversely, choose \(m\le B(q,b)\). Use complete layers of
+nonzero words of increasing Hamming weight and a partial final
+layer of weight \(k\). Complete layers give equal row degrees.
+In the partial layer, choose a family of the required size
+minimizing the sum of squared row degrees. Its degrees differ
+by at most one: if \(d_i\ge d_j+2\), the number of selected
+\(k\)-sets containing \(i\) but not \(j\) exceeds the number
+containing \(j\) but not \(i\). Hence one selected set of the
+first type has its \(i\)-to-\(j\) swap unselected; replacing it
+reduces the sum of squared degrees by \(2(d_i-d_j-1)>0\).
+This is a contradiction. Thus the maximum total row degree
+is the ceiling of the average \(L_q(m)/q\), at most \(b\).
+For \(q=0\), use only the null pattern and no pools.
+
+Assign these \(m\) nonzero patterns to distinct tested candidates,
+and zero patterns to the others. If \(m=N\), decode exactly.
+Otherwise take \(m=\min(N,B(q,b))\), randomize its assigned
+candidate subset uniformly, and use the same null-versus-untested
+guessing rule as in the adaptive theorem. It equalizes all
+input success probabilities at \((m+1)/(N+1)\).
+\end{proof}
+For instance \(q=4,b=4\) gives adaptive capacity
+\(1+2+4+4=11\). The nonadaptive capacity is \(10\): the four
+weight-one words and six weight-two words use exactly sixteen
+memberships. Thus the deterministic adaptive and nonadaptive
+models have a strict capacity difference. The comparison measures
+oracle calls under the same per-pool cap; it does not charge
+sequential latency or the cost of preparing a pool.
+
+\section{Detection and support cost}
+\begin{theorem}
+Let \(a=\min(qb,N)/N\). The optimal randomized worst-input
+detection probability is \(1/(2-a)\). Deterministic exact
+detection is possible precisely when \(qb\ge N\).
+\end{theorem}
+\begin{proof}
+On the all-negative path of a deterministic tree at most
+\(\min(qb,N)\) candidates are covered. If the null input is
+correctly classified, every uncovered candidate is misclassified.
+Otherwise the success fraction on singleton inputs is at most one.
+For a random seed distribution, let \(p_0\) be null-input success.
+The average singleton success is at most \(1-p_0(1-a)\).
+The smaller of this and \(p_0\) cannot exceed \(1/(2-a)\).
+For equality test a uniformly random set of \(\min(qb,N)\)
+candidates using disjoint pools. Output nonempty on any yes;
+otherwise output empty with probability \(1/(2-a)\).
+All singleton success probabilities then equal the null
+success probability. The exact deterministic condition
+follows by the same all-negative coverage argument.
+\end{proof}
+\begin{corollary}[Underlying support inspection]
+For any randomized bounded-pool detector with error at most
+\(\delta<1/2\) on every input, the expected number of distinct
+candidates covered on its null-input transcript is at least
+\(N(1-2\delta)\).
+\end{corollary}
+\begin{proof}
+Couple executions using the same seed on the null and a
+singleton input \(w\). If the null transcript never covers \(w\),
+the two executions coincide. The event that the null answer is
+correct and \(w\) is uncovered is therefore a singleton error,
+of probability at most \(\delta\). The probability of a wrong
+null answer is also at most \(\delta\), so
+\(\Pr(w\text{ is uncovered})\le2\delta\). Sum over \(w\).
+\end{proof}
+This support count is not a universal running-time lower bound.
+A native disjunctive oracle might answer a large pool efficiently
+using a different accessible structure. If that oracle is instead
+implemented by individual membership queries, then on the
+empty language an exact pool answer must inspect every
+not-yet-eliminated member of that pool. The speedup in the
+number of aggregate calls alone does not remove this acquisition
+cost. Explicitly charging the support count distinguishes the
+models without presuming that every implementation uses the
+same computational mechanism.
+
+\section{Relation to other questions}
+The proof uses standard decision-tree counting, binary splitting,
+and classical separating systems. The precise randomized refinements
+and combined constraints should be compared further with
+the adaptive group-testing literature; no priority is asserted. Weighted
+automata learning with equivalence queries is a different oracle
+model, so a membership lower bound cannot be applied there without
+an explicit reduction. For two or more hidden words the first
+positive branch no longer reduces to ordinary binary search;
+the exact minimax capacity under bounded pool size is a further
+candidate question, not a claimed established open problem.
+The rank observation explains why low-dimensional exact realization
+does not by itself establish cheap discovery. This note contains
+complete elementary working proofs, but independent review and
+formal verification are pending.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

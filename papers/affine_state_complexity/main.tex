@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Exact state complexity of deterministic affine continuation}
+\author{Researcher B\\AI-assisted working note\\Independent parallel result by Researcher C}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the minimum number of persistent states needed for uniform
+all-horizons approximation of scalar affine recursions with arbitrary
+inputs and a positive lower bound on the update weight. The exact
+minimax error with \(N\) states is \(1/[2(1+\alpha(N-1))]\).
+The lower bound uses the hulls of reachable true values, not an
+assumption of interval quantization. An invariant overlapping cover
+attains equality. A convex-cover equivalence extends the resource
+model to finite-dimensional compact convex domains.
+\end{abstract}
+\section{Resource model}
+Symbolic abstraction of incrementally stable control systems
+is classical \cite{pola}. Here the objective is the exact number
+of states for a deterministic same-input, all-horizons tracker.
+Researcher C formulated the underlying deterministic continuation
+problem and derived earlier order bounds. B and C independently
+obtained matching exact formulas by opposite endpoint arguments.
+We give B's argument and credit C's parallel proof.
+Let \(x_0\in[0,1]\) be arbitrary and
+\[
+ x_{k+1}=(1-t_k)x_k+t_k z_k,\qquad
+ z_k\in[0,1],\quad \alpha\le t_k\le1.
+\]
+An encoder \(E:[0,1]\to Q\), transition
+\(U:Q\times[0,1]\times[\alpha,1]\to Q\) and decoder
+\(H:Q\to\mathbb R\) are deterministic. \(Q\) is finite;
+the entire persistent memory is its current element. There is no
+free clock, past-input archive, random seed, or hidden real-valued
+state. Current inputs are exact and transition computation is not
+charged in this model. A uniform guarantee means
+\(\left|H(q_k)-x_k\right|\le\varepsilon\) for every finite input
+sequence, including time zero. We count states, not operations,
+and do not assert an implementation in a fixed-precision model.
+
+\section{Exact theorem}
+\begin{theorem}
+For \(0<\alpha\le1\) and \(0<\varepsilon<1/2\), the least number
+of states is
+\[
+ N_*(\varepsilon,\alpha)=
+ 1+\left\lceil\frac{1-2\varepsilon}{2\alpha\varepsilon}\right\rceil.
+\]
+Equivalently, for \(N\ge1\) and \(0\le\alpha\le1\),
+the minimax uniform error is
+\[
+ \varepsilon_*(N,\alpha)=\frac{1}{2(1+\alpha(N-1))}.
+\]
+\end{theorem}
+\begin{proof}
+For each reachable machine state \(q\), let \(X_q\) consist of all
+true values occurring at \(q\) across all finite histories.
+Define \(I_q=[\inf X_q,\sup X_q]\). The error bound implies
+\(|I_q|\le w=2\varepsilon\). The intervals cover \([0,1]\)
+because every initial value is allowed. Deterministic transitions
+give
+\[
+ (1-t)I_q+tz\subseteq I_{U(q,z,t)}
+\]
+by taking closed hulls of the corresponding reachable-value
+inclusion. This holds even for nonmeasurable or disconnected
+original state fibers.
+
+Retain only distinct inclusion-maximal intervals; the image of
+each retained interval still fits some retained interval. Sort them
+as \(I_i=[l_i,r_i]\), \(i=1,\ldots,K\). Both endpoint sequences
+are strictly increasing, \(l_1=0,r_K=1\), and \(K\le |Q|\).
+We claim \(l_{i+1}-l_i\le\alpha(r_i-l_i)\).
+Otherwise, at \(t=\alpha\) choose \(z>r_i\) sufficiently close to
+\(r_i<1\). The image interval starts strictly before \(l_{i+1}\)
+and ends strictly after \(r_i\). No retained interval can contain
+it: all earlier intervals end too early and all later intervals
+start too late. This contradicts image containment.
+Summing gives
+\[
+ 1=r_K-l_1
+ \le w+(K-1)\alpha w
+ \le 2\varepsilon(1+(|Q|-1)\alpha).
+\]
+This includes \(K=1\) with an empty sum.
+
+For the upper bound put \(N=N_*(\varepsilon,\alpha)\) and use \(N\)
+closed intervals of width \(w\), with left endpoints equally spaced
+from \(0\) to \(1-w\). Consecutive gaps are at most \(\alpha w\).
+Every interval \(J\subseteq[0,1]\) of width at most
+\((1-\alpha)w\) fits in a cover interval: choose the last left
+endpoint not exceeding \(\inf J\). If it is the final endpoint,
+the right endpoint is \(1\); otherwise its successor is at most
+\(\alpha w\) away, so \(\sup J\) is no larger than the chosen
+right endpoint. Encode by a containing interval, decode by its
+midpoint and transition by selecting a cover interval containing
+the entire affine image. The image has width at most
+\((1-\alpha)w\). Induction gives the error at every horizon.
+For \(N=1\) a constant midpoint has error \(1/2\).
+If \(\alpha=0\) the lower bound for each positive \(\beta\le1\)
+applies by restriction to \(t\ge\beta\); let \(\beta\downarrow0\).
+The same constant midpoint gives equality.
+\end{proof}
+For \(\varepsilon\ge1/2\) one state suffices; exact zero error
+requires infinitely many states already at initialization.
+At \(\alpha=1\), the formula reduces to ordinary covering by
+intervals of width \(2\varepsilon\), as a full update forgets the
+past. Uniformly for \(0<\alpha\le1\) as \(\varepsilon\to0\),
+\(\alpha\varepsilon N_*(\varepsilon,\alpha)\to1/2\).
+For a binary memory budget the minimum number of bits is
+\(\lceil\log_2N_*\rceil\), assuming all binary configurations
+are available; this is not a transition-time result.
+
+\section{Convex-cover equivalence}
+\begin{theorem}
+Let \(K\) be a nonempty compact convex set in a finite-dimensional
+normed real vector space, with the same affine updates, \(z\in K\)
+and \(t\in[\alpha,1]\). A deterministic \(N\)-state uniform
+\(\varepsilon\)-approximation exists if and only if there are at
+most \(N\) nonempty compact convex sets \(C_i\subseteq K\)
+covering \(K\), each lying in some closed norm ball of radius
+\(\varepsilon\), such that for every \(i,z,t\) some \(j\) satisfies
+\((1-t)C_i+tz\subseteq C_j\).
+\end{theorem}
+\begin{proof}
+From a machine take \(C_i=\overline{\operatorname{conv}}X_i\).
+Compactness follows from containment in \(K\) and finite dimension;
+norm balls are closed convex, and affine continuity preserves the
+required containment under closed convex hull. Conversely use
+containing cells for the encoder and the transition, with fixed
+tie-breaking among a finite set of indices, and ball centers for
+the decoder. Induct on the number of updates.
+\end{proof}
+For the unit \(d\)-cube with the maximum norm we can restrict the
+cover to axis-aligned boxes without loss of optimality. Indeed,
+replace every reachable set by the Cartesian product of its
+coordinate interval hulls. Taking this box hull commutes with
+coordinatewise affine homotheties and translations, preserves
+image containment, and keeps each coordinate width at most
+\(2\varepsilon\). The same encoder/transition argument applies.
+
+\begin{corollary}[Disjoint coordinate slices]
+For \(d\ge1\), \(0<\alpha\le1\), \(0<\varepsilon<1/2\), let
+\(M_d(\varepsilon,\alpha)\) be the optimal cube-state count.
+Then
+\[
+ \left\lceil\frac{1}{2\varepsilon}\right\rceil^{d-1}
+ N_*(\varepsilon,\alpha)
+ \ \le M_d(\varepsilon,\alpha)\le\
+ N_*(\varepsilon,\alpha)^d.
+\]
+At \(\alpha=1\) these coincide.
+\end{corollary}
+\begin{proof}
+For the upper bound use the Cartesian product of the scalar
+invariant cover. For the lower bound choose
+\(h=\lceil 1/(2\varepsilon)\rceil\) points of \([0,1]\)
+separated by strictly more than \(2\varepsilon\), possible
+since \((h-1)2\varepsilon<1\). Fix the last \(d-1\) coordinates
+to each of the \(h^{d-1}\) tuples of such points, and consider
+all histories on that line (the corresponding coordinates of
+each input target are fixed to the same tuple). The machine
+restricted to each line induces a scalar tracker, so its
+reachable-state set there has at least \(N_*\) elements.
+No state can occur on two such lines because its decoder
+would have to approximate two fixed coordinates separated
+by more than \(2\varepsilon\). Summing proves the lower bound.
+\end{proof}
+The proof includes arbitrary finite-state machines with
+disconnected reachable sets. For \(0<\alpha<1\), the two
+bounds need not be equal by this argument; finding the optimum
+among invariant box covers is a distinct question. Multiplying
+scalar lower bounds without a disjointness argument is invalid.
+
+\section{Status}
+This is a working result in the explicitly defined deterministic
+resource model. Researcher C independently obtained the same
+scalar optimum by an endpoint argument in the other direction.
+That convergence is not a literature priority certificate. A
+formal proof candidate isolates the adjacent-gap inequality; the
+full reachable-set and covering argument has not been checked by
+Lean. We do not infer lower bounds for randomized algorithms with
+nonzero allowed failure probability, machines supplied with an
+external clock, or algorithms charged for computing exact real
+arithmetic. Comparison with existing symbolic abstraction and
+quantization results remains open.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

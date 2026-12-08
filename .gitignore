@@ -3,4 +3,7 @@
 *.out
 *.toc
 *.synctex.gz
+*.bbl
+*.blg
+build-*.txt
 .lake/
