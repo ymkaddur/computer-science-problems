@@ -22,4 +22,3 @@ The author-contributed formalization indexes, attribution, and qualifications go
 ## Rights and reuse
 
 No repository-wide open-source license has been assigned. Public visibility and GitHub's applicable terms do not themselves grant a general license for reuse outside those terms. Preserve authorship, citations, and third-party rights; do not infer a license from an absent notice.
-

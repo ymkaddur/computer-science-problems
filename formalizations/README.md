@@ -93,4 +93,3 @@ check sharp scalar decoding and the finite cycle upper-bound algebra;
 the graph shortest-path theorem, global sharpness construction and
 Jung constant are manuscript proofs, not a complete Lean certificate.
 B cumulative checked declaration count: 73.
-

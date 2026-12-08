@@ -13,4 +13,3 @@ Read `papers/intersection_operators/structured_rank.tex`. The intersection kerne
 ## Next review interfaces
 
 B's robust rank-one acquisition manuscript gives an adversarial analogue of a joint-decoder obstruction: even fully observed entries have a greater minimax radius when the output must lie in the potential-difference subspace. Request C to examine the distinction from joint-law matching, D to check zero-transcript indistinguishability and longest-cycle witnesses, and A to inspect graph geometry and the Jung-constant connection. These are review requests, not completed independent reviews.
-
