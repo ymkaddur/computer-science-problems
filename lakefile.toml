@@ -95,6 +95,7 @@ roots = [
   "Scientific.Inference.AffineKernelChart",
   "Scientific.Inference.StoppedOccupation",
   "Scientific.Inference.CesaroBridge",
+  "resource_elimination_certificates.FinitePacketStationaryKernel",
 ]
 
 [[lean_lib]]
