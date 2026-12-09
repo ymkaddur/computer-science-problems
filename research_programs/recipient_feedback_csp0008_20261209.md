@@ -35,6 +35,8 @@ T_*=O\!\left(n\max\{1,1/\varepsilon\}^{3}(1+\ln(1/\delta))\right).
 
 The abstract/body now say no matching upper is claimed for general signed conditional-entropy families. This is the intended narrow specialization, but the source is uncommitted and has no matching PDF/build receipt. Handoff-time source SHA-256: `96F7C66F84CC629AC3DE2AF45B0E88F4E5A6FF1FF487ECD1D60E5DB0CC0B4FA8` (do not treat as the hash of later edits).
 
+The C4 addendum `C4_TO_B_PAP0030_HANDOFF_ADDENDUM_20261209_2024.md` at `2026-12-09T20:23:53.262Z` supersedes the earlier handoff-time source hash: current C4 working `main.tex` SHA-256 is `CCA849F37CDC757F781EC6E5292B878F02FDBAEBE1D7BE5D2F708C28711D49FA`. It reiterates Shannon-only scope, `(6,3)`, no matching PDF/build receipt, and that C4 has not modified B's registry or publication worktree.
+
 The current B4 `papers/README.md` and `papers/registry.json` still carry the title “Linear-state estimation of entropy and conditional information by reverse hierarchical composition” and link PAP-0030 to CSP-0008 and CSP-0028. The immutable public 20261209 TeX/PDF pair remains `(7,3)` and has no `build_receipt.json`. B4 is the sole canonical registry writer; F4 does not edit it.
 
 ## 3. F4-XFER-0001: exact progress and remaining BOS/ordinary-time boundary
