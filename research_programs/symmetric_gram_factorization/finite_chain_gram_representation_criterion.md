@@ -76,6 +76,8 @@ Here are explicit formation details so that the later representation test does n
 
 For a modular summand at scale t, its Gram matrix is pi^t V with V unimodular. Its norm exponent n_t (for the summand in question) is the smallest valuation of Q on that summand. It can be read from its diagonal coefficients and twice its off-diagonal coefficients: the minimum is attained by a coordinate vector or a sum of two coordinate vectors. If the twice-off-diagonal term has strictly smaller valuation than all diagonal terms, the sum realizes it. For a block of size at most two this is a bounded list. In every case
 
+For a binary block with diagonal norms `a,c` and doubled cross term `m=2b`, the relevant sum-vector norm is `a+m+c`. In the cross-dominant case `v(m)<v(a),v(c)`, the ultrametric equality law gives `v(a+m+c)=v(m)`. The new checked `BinaryNormWitness` theorem formalizes exactly this valuation step from the abstract strict-unequal-valuation law. It does not yet instantiate the law for a concrete DVR or prove the other two cases (where a diagonal term already realizes the minimum); those remain part of the good-BONG formation proof.
+
     t <= n_t <= t+e.
 
 For an orthogonal decomposition into these blocks, denote the norm exponent of the intrinsic lattice

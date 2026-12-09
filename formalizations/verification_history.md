@@ -364,6 +364,28 @@ local-field representation test. Backend completeness and the soundness of the
 direct factor predicate remain explicit contracts. This is implementation
 validation, not a local-field experiment or a Lean theorem.
 
+## Generation-3 A continuation: binary good-BONG norm witness
+
+`Scientific/Algebra/BinaryNormWitness.lean` was checked with the pinned Lean
+4.33.1 executable, one thread, warning-as-error, a 28-second wall/CPU ceiling,
+768 MiB systemd cgroup, no swap and the existing prebuilt cache. No package
+build or dependency download occurred.
+
+| Declaration | Scope | Axiom report |
+|---|---|---|
+| `cross_term_survives` | If the valuation of the doubled cross term is strictly below both diagonal valuations, the valuation of the binary sum norm equals the cross-term valuation. | `propext`, `Quot.sound`; no `sorryAx`. |
+| `binary_norm_realizes_minimum_when_cross_is_strict` | In the same strict case, the sum norm realizes the minimum of the three coefficient valuations. | `propext`, `Quot.sound`; no `sorryAx`. |
+
+The successful run was `2026-12-09T17:55:03.771310756Z` through
+`17:55:03.997124968Z`, exit 0. Earlier runs exposed a missing strict-case
+proof and equality orientation errors; they receive no theorem credit. The
+final theorem uses only the exact strict-unequal-valuation law in the
+`ValuedAdditive` structure. Instantiating that law with a concrete dyadic DVR,
+identifying the cross term as `2b`, proving the diagonal-dominant alternatives,
+and formalizing orthogonal projection/induction remain unproved. This is one
+checked lattice-motivated algebraic component, not a formalization of good-BONG
+formation as a whole.
+
 ## Generation-3 B: finite recursive selector ranks
 
 The Init-only source `Scientific/Inference/FiniteSelectorLaw.lean`

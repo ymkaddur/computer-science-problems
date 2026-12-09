@@ -114,6 +114,7 @@ roots = [
   "Scientific.Algebra.BongAlternation",
   "Scientific.Algebra.AdjoinTransport",
   "Scientific.Algebra.DiagonalGramRecovery",
+  "Scientific.Algebra.BinaryNormWitness",
 ]
 
 [[lean_lib]]
