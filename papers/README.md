@@ -33,7 +33,7 @@ Canonical inventory. PAP identifiers are stable and independent of CSP problem i
 | PAP-0027 | `rank_deficient_markov_lifts` | BUILT_UNCHECKED | Rank-Deficient Affine Markov Lifts: Quartic Certificates and Spectral Denominator Obstructions |
 | PAP-0028 | `reducing_subspaces_and_gram_stability` | BUILT_UNCHECKED | Reducing Subspaces of Deep Factor Updates and Global Stability of Gram Quotients |
 | PAP-0029 | `relative_rank_and_aggregate_sketches` | BUILT_UNCHECKED | Relative Approximate Rank and Optimal Linear States for Normalized Aggregation |
-| PAP-0030 | `reverse_hierarchical_entropy` | BUILT_UNCHECKED | Linear-state estimation of entropy and conditional information by reverse hierarchical composition |
+| PAP-0030 | `reverse_hierarchical_entropy` | MATCHED_AND_REGISTERED | Linear-state estimation of entropy and conditional information by reverse hierarchical composition |
 | PAP-0031 | `reversible_covers_and_polynomial_horizons` | BUILT_UNCHECKED | Invariant Covers for Reversible Actions and Effective Horizons for Polynomial Continuations |
 | PAP-0032 | `robust_rank_one_acquisition` | BUILT_UNCHECKED | Adversarial Acquisition of Positive Rank-One Matrices: Exact Radii, Query Budgets, and Consistent Reconstruction |
 | PAP-0033 | `rotation_tracking_and_deep_rank_one` | BUILT_UNCHECKED | Finite-Horizon Rotation Tracking and Exact Continuation of Deep Rank-One Matrix Products |
@@ -45,4 +45,18 @@ Canonical inventory. PAP identifiers are stable and independent of CSP problem i
 
 The `registry.json` file is the machine-readable source of truth. Existing folders and editions remain in place. A registration entry does not imply external submission, acceptance, exhaustive prior-art review, or end-to-end formal verification.
 
-PAP-0030 is the 2026-12-09 working preprint linked to CSP-0008 and CSP-0028. Theorem 1 supplies the fixed-parameter linear-state upper bound; full kernel formalization and priority assessment remain pending. Its PDF is BUILT_UNCHECKED because the exact local build receipt is absent.
+PAP-0030 is the 2026-12-09 working preprint linked to CSP-0008 and CSP-0028. Theorem 1 supplies the fixed-parameter linear-state upper bound; full kernel formalization and priority assessment remain pending. Its PDF is MATCHED_AND_REGISTERED under G4 build receipt `build_receipt_g4_0001.json`; the reproduction build has pixel-identical rendering across all eleven pages.
+
+## Editorial audit — 9 December 2026
+
+All 37 existing PDFs open successfully with `pdfinfo`; their 37 TeX and PDF Git blob IDs match the immutable edition commits recorded in `registry.json`. All 37 are A4, all fonts are embedded, and the audited PDFs contain 268 pages in total (3–13 pages each).
+
+A reproducible G4 build receipt now verifies PAP-0030: the exact pinned TeX source compiled twice with exit code zero, and all eleven rendered pages are pixel-identical to the registered PDF at 120 dpi. PAP-0030 is `MATCHED_AND_REGISTERED`; the other 36 PDFs remain `BUILT_UNCHECKED` because they have no local build receipts. PAP-0009 remains `PDF_PENDING`. Thirty-six of the 37 first pages still display internal researcher-generation or AI-assisted role labels. Those snapshots remain historical artifacts and require new author-neutral editions before external publication. PAP-0030 already has an author-neutral first page.
+
+The machine-readable per-edition audit is held in the G4 control receipt `generation_4/paper_pdf_audit_0002.json`.
+
+## G4 portfolio integration — 9 December 2026
+
+The canonical problem portfolio now contains 97 candidate records, 74 `OPEN_SUPPORTED` admissions, 75 stable problem IDs, and 22 unassigned candidates toward the 1,000-problem target. The eight G4 admissions are CSP-0068–CSP-0075; the exact statements and primary-source/status evidence are in `problems/` and `problem_registry/registry.json`. Batch receipts `generation_4/admission_batch_0002.json` (seven records) and `generation_4/admission_batch_0003.json` (one record) reconcile the initial 66 to 74. No ninth admission occurred; the earlier report saying nine was incorrect.
+
+The PDF audit covers all 38 PAP records: 37 existing PDFs were structurally readable, A4, fully font-embedded, and matched to their pinned TeX/PDF Git blobs; PAP-0009 has a Markdown working proof but no TeX/PDF edition. PAP-0030 alone has a reproducible build receipt and is `MATCHED_AND_REGISTERED`; the other 36 PDFs remain `BUILT_UNCHECKED`. Thirty-six historical first pages contain internal role labels; neutral editions are required and the historical snapshots remain unchanged. The G4 audit does not upgrade mathematical proof, formal verification, authorship, priority, or external-publication status.

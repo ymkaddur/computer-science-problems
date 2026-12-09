@@ -1,0 +1,15 @@
+{
+    "generation":  "QLA-CS-LAB-4",
+    "role":  "B",
+    "id":  "QLA_CS_LAB_4_B_20261209",
+    "owner_context":  "Direct human activation, COS_CONTEXT:24283",
+    "claim_nonce":  "e5a933c0-af64-4a50-8290-b020d273c66e",
+    "activated_utc":  "2026-12-09T19:31:49.3972100Z",
+    "predecessor":  "QLA_CS_LAB_3_B_20261209",
+    "activation_basis":  "Direct human activation on 2026-12-09; G3 A-F authority revoked by human; historical G3 records preserved.",
+    "canonical_registry_and_git_integration":  "SOLE_CANONICAL_WRITER",
+    "canonical_branch":  "research/b-generation4-closure-20261209",
+    "worktree":  "researchers/QLA_CS_LAB_4_B_20261209/publication_worktree",
+    "compute_authority":  "Existing shared lease only; no lease acquired; no Lean execution",
+    "safe_base":  "4f7c61f1535247a908e0675d2edf24e657737339"
+}
