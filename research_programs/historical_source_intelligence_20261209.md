@@ -18,8 +18,8 @@ This reconciles 898 → 912 → 914 → 927 without changing the historical deno
 
 - **Attachment 1 — `CUSTODIA_CONTINUIDAD_RECUPERADA.json`.** Records a 518-page continuation with 504 historical pages and a 13-page new *Beyond Computational Realization Laws* report. It inventories the chain of 12–32-page source reports from Functional Persistence through Structural Compilation, and explicitly lists several large source PDFs/ZIPs as `attachments_not_duplicated`; those PDFs/ZIPs are not thereby present as independent readable files in this master.
 - **Attachment 2 — `CUSTODIA_PARCIAL_AB_20261127.json`.** States that the historical 598-page master was not available in that session; the 518-page A dossier and 42-page B dossier were preserved with 11 new pages. It expressly prohibits claiming full custody. This is a different master from the 898-page Forma Computacional base.
-- **Attachment 3 — `DATA_MOVEMENT_CUSTODY.json`.** Records an earlier 737-page reconciled master, 11 strategy pages, 11 new pages, a prior A589 file, preserved attachments, 89 verified new ZIP hashes and 661 total input ZIP hashes. It explicitly says the original 598-page PDF was not recovered as a standalone file; the attachment is a custody record, not the source body.
-- **Attachment 4 — `GEOMETRY_TERMINAL_CUSTODY.json`.** Records a prior 582-page master plus 11 new pages, 29 members in its new reproduction ZIP, and historical manifests with counts 6, 113, 63 and 191. It says the original 598-page file was not re-embedded and custody remains partial.
+- **Attachment 3 — `DATA_MOVEMENT_CUSTODY.json`.** Records a separate data-movement master, its preserved attachments and reproduction/hash manifests. It explicitly says the original 598-page PDF was not recovered as a standalone file in that custody snapshot; the attachment is a custody record, not the source body.
+- **Attachment 4 — `GEOMETRY_TERMINAL_CUSTODY.json`.** Records a separate geometry/terminal-contraction master and its reproduction archive/manifests. It says the original 598-page file was not re-embedded in that snapshot and custody remains partial.
 
 ### Custody attachments 1–4 read
 
