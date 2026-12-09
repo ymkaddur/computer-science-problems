@@ -1,16 +1,16 @@
 {
-    "checked_utc":  "2026-12-09T23:26:18.9778473Z",
+    "checked_utc":  "2026-12-09T23:32:55.2782460Z",
     "version":  "G4-C1",
     "source_path":  "papers/reverse_hierarchical_entropy/editions/20261209_g4_c1/main.tex",
-    "source_sha256":  "ec13ca92f6d9fb38d5e482a598ba0b877a887e4fa5ce5e6ffde9881ba3145c73",
-    "root_source_sha256":  "ec13ca92f6d9fb38d5e482a598ba0b877a887e4fa5ce5e6ffde9881ba3145c73",
+    "source_sha256":  "03a6bdfcd7aa20153a5fa8b3721498025b32d9b9fd0f0fca9111f4d06dd48d2e",
+    "root_source_sha256":  "03a6bdfcd7aa20153a5fa8b3721498025b32d9b9fd0f0fca9111f4d06dd48d2e",
     "source_copy_match":  true,
     "brace_balance":  true,
     "environment_balance":  true,
     "label_count":  5,
     "reference_count":  3,
     "bibliography_item_count":  6,
-    "citation_count":  5,
+    "citation_count":  6,
     "author_neutral":  true,
     "issues":  [
 

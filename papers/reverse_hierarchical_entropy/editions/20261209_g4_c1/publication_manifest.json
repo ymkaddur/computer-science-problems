@@ -22,9 +22,9 @@
                              "The harmonic disagreement supplement is a separate unproved mechanism and is not used in this edition."
                          ],
     "source":  {
-                   "git_blob":  "ad8fda311932cf8a4578661daefb03bf1ba3d6a0",
+                   "git_blob":  "86e73c2c702a4baa1b00a295017496966438ce4d",
                    "path":  "papers/reverse_hierarchical_entropy/editions/20261209_g4_c1/main.tex",
-                   "sha256":  "ec13ca92f6d9fb38d5e482a598ba0b877a887e4fa5ce5e6ffde9881ba3145c73",
+                   "sha256":  "03a6bdfcd7aa20153a5fa8b3721498025b32d9b9fd0f0fca9111f4d06dd48d2e",
                    "root_working_source":  "papers/reverse_hierarchical_entropy/main.tex"
                },
     "pdf":  {
