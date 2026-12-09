@@ -562,35 +562,42 @@ The reusable local candidates now separate the proof into exact interfaces:
 
 | Interface | Candidate declarations | Remaining formal work |
 |---|---|---|
-| stopped finite episode | `StoppedOccupation.truncated_balance`, `regenerative_defect` | instantiate the product path and stopping-time measurability, then pass to the integrable real limit |
+| stopped finite episode | `StoppedOccupation.truncated_balance`, `regenerative_defect`; separately attributed stopped-bit source | formalize the concrete first-hit source selected from C's isolated branch and connect its PMF/history law to the whole-layer compiler |
 | trace/recurrent law | `trace_stationary_lift`, `trace_stationary_restrict` | form nonnegative resolvents or use the positive-path route in the actual graph |
-| transient chart | `Occupation.occupation_prefix_eq`, `occupation_eq_of_dominated_solution` | formalize real monotone convergence and the graph/path witnesses |
-| sparse endpoint | `SparseFiber.sparse_of_feature_count`, `sparse_positive_segments_of_feature_count` | connect the concrete chart rows and fixed-tail slice to the feature family; formalize the dyadic entropy-of-mixture bound |
-| finite Cesàro algebra | `StoppedOccupation.trajectoryPrefix_balance` | formalize compactness and classwise convergence of real probability rows |
-| reverse hierarchy | the separately attributed isolated arithmetic, composition and stopped-bit declarations at commit `b2440dd` | integrate with attribution; instantiate the concrete `StoppedBitProtocol`; formalize the binomial bias, conditional Hoeffding event, explicit transition system/state inventory, envelope premises, terminal bad-event inclusion and alignment with the BOS structures |
+| transient chart / finite packet | `Occupation.occupation_prefix_eq`, `occupation_eq_of_dominated_solution`, `FinitePacketAlgebra`, `AffineKernelChart` | formalize finite-dimensional formation of `x` and the class rows, then instantiate the actual graph, chart and exact finite deficits |
+| sparse endpoint | `SparseFiber.sparse_of_feature_count`, `sparse_positive_segments_of_feature_count` | formalize the fixed-tail slice and the written support/mixture entropy inequalities |
+| finite packet / class-shape algebra | `FinitePacketAlgebra`, `StoppedOccupation.trajectoryPrefix_balance`, checked `FiniteReachability.ListedPath.propagate_bound`, and `StationaryResidual.deviation_le_of_listedPath` | formalize finite-dimensional packet formation, the reverse-kernel identity, ordered-field scalar specialization and finite-horizon event bound |
+| reverse hierarchy | the separately attributed isolated arithmetic, composition and stopped-bit declarations at commit `b2440dd`, plus later observed C-owned first-hit, exact-coin, bias, marked-word, stopped-concentration, shared-register, trial and BOS candidates | connect the exact committed C sources; formalize the PMF/history law, binomial moment/bias and stopped-Hoeffding call, shared-register sequential scheduler, exponent-six envelope, terminal bad-event inclusion and BOS 4.36 compiler. The earlier reviewed exponent-seven machine remains a sufficient fallback. |
 | final decisions | `equal_law_estimate_gap`, `threshold_from_estimate` | formalize the support-entropy and entropy-of-mixture inequalities |
 
-The ordinary mathematical implications used by the two working results are
-proved above. The genuinely unresolved obligations are formal and
-scientific-certification obligations: a compatible source port for the stopped
-product theorem and BOS model, formal construction of the explicit hierarchy
-machine and its concentration premises, local or external kernel elaboration,
-complete priority comparison, and independent review tied to these exact
-revisions.
+The subsequent
+[concrete closure](concrete_entropy_and_positive_forest_closure.md) proves the
+first-hit, binomial bias, conditional concentration, homogeneous machine,
+pathwise residual, finite packet and entropy-mixture implications in full
+ordinary mathematical detail.  B's
+[finite packet refinement](finite_horizon_packet_separation.md) removes the
+candidate-input real limit and takes the lower contradiction at one finite
+averaging horizon.  D's
+[independent lower review](../../peer_review/entropy_level_lower_composition.md)
+is favorable for B's exact Section 9 revision and its finite-packet addendum.
+The genuinely unresolved
+obligations are now formal and scientific-certification obligations: exact
+C-source selection and integration, PMF/history and shared-register whole-layer
+compiler linkage, finite-dimensional packet and entropy formalization, the BOS 4.36 port,
+kernel elaboration and external priority clearance.  The observed live C
+refinement is uncommitted and receives no review or verification transfer from
+the pinned earlier source.
 The current host has not completed even a minimal pinned Mathlib import within
 the authorized ceiling, so repeating the same execution conditions would not
 constitute materially improved verification.
 
-For the finite real-limit layer, a from-scratch development is optional rather
-than required. The source-intelligence record pins PaperLib commit
-`5db6070952aefa02768874818dcfe51087ffacb2`, whose absorbing-chain modules prove
-uniform transient contraction, the nonnegative fundamental series and
-absorption probabilities, and whose `CesaroLimit.lean` proves Cesàro convergence
-for every finite stochastic matrix, including reducible and periodic cases.
-The exact remaining task is a Lean 4.36-to-4.33.1 port or a compatible import,
-plus the concrete reachable-class/block reassembly. This source stack replaces
-an unnecessary new general Markov-chain convergence proof; it does not replace
-the model-specific graph and chart instantiation.
+The source-intelligence record also pins PaperLib commit
+`5db6070952aefa02768874818dcfe51087ffacb2`, whose absorbing-chain and Cesàro
+modules provide a reusable general finite-chain limit theorem.  That port is no
+longer a dependency of the CSP-0028 lower proof because the finite packet route
+uses only one sufficiently large horizon.  It remains useful for other readers
+that genuinely require a limiting state law, and should be ported only when
+such a caller appears rather than rebuilt for this theorem.
 
 ## 8. Sources and attribution boundary
 

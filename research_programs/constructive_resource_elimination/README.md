@@ -28,6 +28,7 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Direct finite-state entropy bounds from occupation charts and stopped acquisition](finite_state_entropy_end_to_end.md)
 - [Causal rank separation by low-overlap address codes](causal_rank_selector_codes.md)
 - [Finite algebraic packet formation and horizon separation](finite_horizon_packet_separation.md)
+- [Concrete entropy acquisition, quantitative Cesàro closure, and positive forest normal forms](concrete_entropy_and_positive_forest_closure.md)
 
 The fixed-moment manuscript strengthens the earlier working argument's conditional support bound from 3d to 2d by preserving an optimal scalar second moment, rather than all coordinate second moments. It also gives an aggregate parametric LP cutoff, a midpoint certificate for a proposed minimizer, and an exact max-flow oracle for incidence cones. The two support bounds are stages of the same result, not independent problem resolutions. The manuscript attributes the earlier moment, hinge, and advisory contributions.
 
@@ -38,6 +39,25 @@ The deterministic reflecting-expander manuscript builds on the [deterministic ex
 The [reverse hierarchical entropy construction](../../papers/reverse_hierarchical_entropy/main.tex) and [harmonic-disagreement supplement](../../papers/reverse_hierarchical_entropy/harmonic_disagreement_supplement.md) are integrated as attributed working sources from the author's public commit a9c6329aad39c5ea45c30764e95e06a357c23e02. The main construction and harmonic supplement have favorable scoped mathematical reviews. The sparse entropy argument (including its intermediate-level application), finite-state information budget, and counter-free quadrature also have scoped favorable reviews. The exact attribution and scope are preserved in [the provenance record](../../PROVENANCE.md); these reviews do not establish full independent verification, formal certification, or priority.
 
 The entropy review addresses a specific separately attributed reverse-hierarchy construction; it is not an announcement of a certified answer. The intermediate entropy-level testing problem is [CSP-0028](../../problems/CSP-0028.md), distinct from [CSP-0008](../../problems/CSP-0008.md). Neither is counted as a certified resolution.
+
+The concrete entropy closure supplies the first-hit, binomial bias,
+concentration, homogeneous-machine and ordinary-time implications at written
+proof level, while retaining C's source ownership and B's canonical Section 9
+lower proof. Its sharper pathwise residual theorem gives a quantitative
+class-shape bound under explicit positive paths rather than a named spectral
+or aperiodicity hypothesis. B's finite packet refinement then removes the
+candidate-input limit from the lower proof entirely by taking the contradiction
+at one finite averaging horizon. The same closure gives a maximum-forest
+positive-polynomial normal form for unrestricted finite observers and an
+architecture-free `Omega(1/epsilon)` log-odds obstruction for CSP-0033; it also
+shows why polynomial degree alone cannot prove the stronger serial-class term.
+It records C's later uncommitted exact-coin/shared-register exponent-six
+refinement by source hash without publishing, reviewing or verifying that
+source; the earlier reviewed exponent-seven machine still proves the stated
+fixed-parameter order. The associated lower review and Lean source remain
+separately scoped. D's generic Init-only shared-register invariant has a
+successful bounded kernel receipt, but the concrete hierarchy still has to
+prove its accumulator bound, schedule factorization and reachability premises.
 
 The weighted local-ratio construction improves the deterministic TV upper bound to O(n/epsilon*(1+log(1/delta))) states in the original Cesaro model. Its restricted local-star lower bound does not establish an unrestricted product lower bound; no new sample-time bound is claimed.
 

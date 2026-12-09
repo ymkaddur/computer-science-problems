@@ -346,10 +346,14 @@ arguments can therefore consume a finite linear certificate directly.
 
 The reset parameter, tree-formula uniform limit, and rational-function
 elimination in the earlier Abel route are unnecessary for this lower proof.
-The remaining obligations are exactly the graph and positive-path
-instantiation, formation of the reference occupation certificate,
-irreducible-class stationary uniqueness, real-limit formalization, sparse
-endpoint formation, and the entropy/threshold separation. Candidate-point
+The subsequent complete written argument forms the graph and reference packet,
+and the quantitative residual calculation controls every finite Cesaro row
+without aperiodicity or a uniform mixing assumption.  B's finite packet
+refinement then takes the decision contradiction at one sufficiently large
+finite horizon, so a candidate-input limit is no longer required.  The
+remaining obligations at this revision are formal linkage of the finite
+formation and residual statements, sparse/entropy declarations and the
+source-model instantiation. Candidate-point
 matrix inversion is not among them. These obligations are not hidden inside
 the occupation theorem.
 
@@ -372,10 +376,16 @@ rows. The trace block uses \(H:T\to E\), matching the
 notation correction in Section 2. The companion
 [`CesaroBridge`](../../formalizations/Scientific/Inference/CesaroBridge.lean)
 adds the exact finite trajectory-prefix identity used before real compactness
-and convergence enter.
+and convergence enter.  The later
+[`StationaryResidual`](../../formalizations/Scientific/Inference/StationaryResidual.lean)
+isolates the exact recursive backward amplification of a one-sided residual
+along a supplied reverse path under a common positive lower bound on its
+weights.  It needs neither a spectral-gap premise nor irreducibility as a named
+hypothesis; those are replaced by the actual path certificate consumed by the
+proof.  The sharper variable-weight formula remains at manuscript level.
 
 The module deliberately stops before measure-theoretic stopping-time
-semantics and infinite limits. The recovered `WalkRestart.after_stopping`
+semantics and ordered-field packet formation. The recovered `WalkRestart.after_stopping`
 theorem is the preferred source for future freshness; the historical
 `regenerative_occupation_balance` declaration is the downstream algebraic
 special case of (6). The new module exposes the finite bridge between them
@@ -386,7 +396,7 @@ instead of duplicating either source.
 | stopped fresh future | recovered `WalkRestart.after_stopping` | port and instantiate the actual finite input/history types |
 | finite stopped balance | Theorem 1 and `truncated_balance` | prove the survival/exit recurrence and integrable limit |
 | recurrent ordinary-time readout | (6)--(8), (22)--(23) | discharge the estimator-specific reward and mean-time bounds |
-| direct reducible limiting law | Theorem 3 and Corollary 4, composed with `Occupation.occupation_prefix_eq` and `Occupation.occupation_eq_of_dominated_solution` | instantiate graph/positive-path hypotheses, form class stationary rows, and formalize the real limit |
+| direct reducible packet law | Theorem 3 and Corollary 4, composed with `Occupation.occupation_prefix_eq`, `Occupation.occupation_eq_of_dominated_solution`, `FinitePacketAlgebra`, checked `FiniteReachability.ListedPath.propagate_bound`, `CesaroBridge.trajectoryPrefix_balance`, and `StationaryResidual.deviation_le_of_listedPath` | formalize finite-dimensional packet formation, the reverse kernel, ordered-field scalar specialization and actual source-model event bound |
 | sparse endpoint | `Scientific.Inference.SparseFiber` | connect the chart matrix, protected atom and entropy deficit to the actual input law |
 | redundant chart equations | `Occupation.total_exit`, `exit_chart_complete`, `stationary_chart_complete` | connect chart coefficients to the actual input-dependent blocks |
 
@@ -398,6 +408,11 @@ not turn these downstream consequences into separate problem resolutions.
 The full composition with the canonical feature-count bridge, stopped-product
 acquisition interface, reverse-hierarchy arithmetic, and both entropy consequences is given in
 [Direct finite-state entropy bounds from occupation charts and stopped acquisition](finite_state_entropy_end_to_end.md).
+The later [finite packet refinement](finite_horizon_packet_separation.md) and
+[concrete closure](concrete_entropy_and_positive_forest_closure.md) supply the
+finite-horizon decision route, explicit first-hit/trial mathematics, sharp
+pathwise residual constant, entropy mixture and maximum-forest structural
+consequences.
 
 ## 6. Sources and limits
 

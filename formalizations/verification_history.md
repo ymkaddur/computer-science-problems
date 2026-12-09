@@ -438,3 +438,83 @@ nine new declarations. The last theorem uses monotonicity only along
 the iterated bound, not a global expansiveness assumption. The
 ordered-field scalar instantiation and `FinitePacketAlgebra.lean`
 are working candidates; no heavy Mathlib replay was performed.
+## Pathwise residual extension: no repeated Mathlib run
+
+`Scientific/Inference/StationaryResidual.lean` was added after the preceding
+diagnostic boundary.  It imports B's checked `FiniteReachability` path
+interface and adds only the ordered-field specialization of its abstract
+propagation theorem: the local residual inequality, the common-weight scalar
+iterate and its caller-supplied coarse envelope.  Loop erasure and path-length
+control are therefore not duplicated.  The sharper actual-weight formula
+remains in the mathematical note.  The file is a working candidate and was not sent to
+another Lean process.  The authorized environment still has no compliant
+prebuilt artifact that completes the minimal real/Mathlib import under the
+one-thread, one-GiB and thirty-second ceiling, so repeating the same invocation
+would not be a materially changed verification condition.
+
+Static validation checked its imports, Lake root, theorem names, scoped
+allowlist, absence of proof placeholders and declared axioms, and Git
+whitespace.  This adds zero kernel-checked declarations.  Two separate
+successful Init-only receipts were observed in C's isolated worktree and remain
+C's evidence at their exact hashes:
+
+- `EntropyTrialMachine.lean`, SHA-256
+  `29F227CBE0A766BD0F5094D65B6107FF40151FD832A23ABF44647319927CE442`,
+  for `trialTransition_done` and `allocatedStateCount_formula`, both axiom-free;
+- `SharedLayerRegister.lean`, SHA-256
+  `1BA110077F3A7BCEC886CC57B98EDE350CA0009FAED79B6C33BD4B50C3033EF5`,
+  for `registerAfter_eq` (depending on `propext`) and the axiom-free
+  `sharedLayerStateCount_formula`.
+
+Those receipts are not verification of the PMF/history law, padded hierarchy,
+concrete estimator, exact cardinality theorem, BOS compiler, principal risk
+theorem, or this residual module, and they add nothing to D's checked count.
+
+## Generation-3 D: shared-register invariant
+
+The new Init-only source
+`Scientific/Inference/SharedRegisterInvariant.lean` was checked with the
+existing Lean 4.33.1 executable after the successful Init-only evidence made
+this a materially changed verification condition.  Both attempts used the
+single shared atomic lease, one Lean thread, warning-as-error, a 28-second
+wall/CPU ceiling, a systemd user cgroup with `MemoryMax=805306368`,
+`MemorySwapMax=0` and `TasksMax=32`, and an exact source copy whose SHA-256 was
+verified before invocation.  No package build, dependency download or
+toolchain installation occurred.
+
+The first source version, SHA-256
+`3AB757F23E46F3DD8928B3BEF2DD879B3F372CB223A8D8162F3910F33412FCD8`,
+ran from `2026-12-09T17:55:41.155391164Z` through
+`2026-12-09T17:55:43.459887889Z` and exited one.  It exposed three local
+arithmetic proof defects and unused simp arguments.  No declaration from that
+source version is counted.
+
+The corrected source, SHA-256
+`A06E551634CA005BA4F1147156108AF2D9A6DBC22812ADD34AB450A97A15052A`,
+ran from `2026-12-09T17:56:13.312903632Z` through
+`2026-12-09T17:56:15.516256044Z` and exited zero.  Its axiom prints were:
+
+| Declaration | Axioms |
+|---|---|
+| `register_lt_bound` | `propext` |
+| `register_after_bit_lt_bound` | `propext`, `Quot.sound` |
+| `next_register_eq` | `propext` |
+| `next_register_lt_bound` | `propext` |
+
+No `sorryAx` occurs.  Both owned leases were released only after the observed
+wrapper exits.  The successful check certifies the generic arithmetic facts:
+valid shared-register values and post-bit values lie below the literal finite
+bound, and an exact denominator factor transports the accumulator into the
+next layer without truncation or wrap.  It does not certify the caller-side
+hierarchy hypotheses, the PMF law, target identity, state reachability, whole
+estimator or risk theorem.  The two exact private receipts preserve both the
+failed and successful source histories.
+
+After rebasing onto the later canonical graph/packet commit, the staged Git
+blob was rehashed byte-for-byte as
+`A06E551634CA005BA4F1147156108AF2D9A6DBC22812ADD34AB450A97A15052A`.
+The staged canonical `FiniteReachability.lean` blob likewise rehashes as
+`F90C45744D630845764FBFAE2D9ED63FE1287CE903B5D64F275F480BEF939CF5`.
+Different hashes observed on the Windows checkout were solely CRLF working-tree
+renderings and are not the published Git source bytes or the checked source
+versions.
