@@ -18,7 +18,19 @@ Such a representation exists if and only if there are direct decoders
 
 with `L=D_i A_i` for every sensor. Necessity follows by taking `D_i=D C_i`. For sufficiency choose the target itself as the carrier: `Z=Y`, `B=L`, `D=id`, and `C_i=D_i`.
 
-Thus a shared carrier cannot create information absent from any individual modality. Equivalently, `L` must be constant on every fiber of every `A_i`. The checked module [CommonQuotient.lean](../../formalizations/Scientific/Foundations/CommonQuotient.lean) proves this equivalence and the fiber consequence without choice or linear algebra.
+Thus a shared carrier cannot create information absent from any individual modality. Equivalently, `L` must be constant on every fiber of every `A_i`. The original checked module [CommonQuotient.lean](../../formalizations/Scientific/Foundations/CommonQuotient.lean) proves the common-carrier/decoder equivalence and the necessary fiber condition without choice or linear algebra.
+
+## 1.1 Exact factorization through a sensor quotient
+
+For a single sensor `A:S→X` and target `L:S→Y`, the fiber condition is also sufficient for a decoder on the sensor image. More precisely, there is a total map `D:X→Option Y` such that
+
+    D(A(s)) = some(L(s))
+
+for every state `s` if and only if
+
+    A(s)=A(t)  implies  L(s)=L(t).
+
+The option value `none` is reserved for observations outside the image of `A`; on the image, the decoder is well-defined by choosing any preimage. This is the exact set-theoretic quotient property, not merely a one-way necessary condition. The new Lean theorem `sensorFactorsThrough_iff_fiberConstant` proves both directions and explicitly requires `none` off-image. Its decoder is noncomputably defined using classical choice to select a preimage on each nonempty fiber; the axiom report is `propext`, `Classical.choice`, and `Quot.sound`. No linear structure, finite-dimensionality or measurable selection is assumed.
 
 ## 2. Finite-dimensional linear specialization
 
