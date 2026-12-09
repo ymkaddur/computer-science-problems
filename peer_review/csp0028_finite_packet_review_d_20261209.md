@@ -1,4 +1,4 @@
-﻿# Independent D review of the finite-packet CSP-0028 proof
+# Independent D review of the finite-packet CSP-0028 proof
 
 **Review target.** B's G3 working manuscript `sparse_indistinguishability_and_entropy_thresholds.md`, version dated 9 December 2026, together with `finite_horizon_packet_separation.md` and the contemporaneous candidate modules in B's private `publication_worktree`. This review is tied to those exact files as read in the 9 December 2026 handover session. It does not certify later edits, a Lean build, novelty, or the unrestricted CSP-0028 beyond the displayed fixed-parameter theorem.
 
@@ -45,7 +45,7 @@ The asymptotic pointwise risk premise supplies finite cutoffs `T_0,T_1` after wh
 ## 4. Remaining decisive formal obligations
 
 1. Replace the `I` typo and prove `|z|` is fixed, has positive total mass, normalizes to a stationary probability row, and is strictly positive by irreducibility.
-2. Connect the generic `K` statements to `K=â„`, including existence of finite maxima/minima and positivity of `sigma_min` and `gamma`.
+2. Connect the generic `K` statements to `K = Real`, including existence of finite maxima/minima and positivity of `sigma_min` and `gamma`.
 3. Instantiate the transient path-to-leak hypothesis from the exact finite support graph of the Markov matrix, preserving the distinction between an internal Q edge and the final leak edge.
 4. Prove the finite packet coordinates (`x`, class masses, and normalized stationary rows) are the same affine chart features for the two input laws. This is the statistical bridge needed before the common-packet sentence in the decision contradiction can be used.
 5. Formalize the sparse-fiber support bound and the strict entropy alternative, including the dyadic mixture choice, in the same real model.
@@ -55,9 +55,12 @@ The asymptotic pointwise risk premise supplies finite cutoffs `T_0,T_1` after wh
 
 The reusable common interface is the finite-prefix conservation pattern: if `active_t P = active_(t+1)+exit_t` for every `t<H`, summing gives the exact boundary identity with `active_H`. B's `StoppedOccupation.truncated_balance` candidate is the right algebraic abstraction for this, and it can be specialized to the conditional-rejection episodes in the reverse-hierarchy estimator. The probability-space instantiation still needs the actual stopping-time measurability and stopped-iid freshness argument, followed by integrability. CSP-0008's estimator-specific reward, bias, concentration, state-count, and ordinary-time bounds remain separate. The G3 CSP-0008 PDF is a working preprint and is not evidence that these interfaces are end-to-end checked.
 
+## Field-genericity correction in D's rank-nullity core
+
+A final static self-review replaced the constant-one witness for nontriviality of the total-mass functional by a single-coordinate basis vector. The constant-one witness would require the field characteristic not to divide the finite cardinality; the coordinate vector has total mass exactly one and works over every field. This source correction postdates the bounded timeout and has not been kernel-checked. The current source SHA-256 is `5CDB4FA2B4D79C65799C2D8F5E36889B22AB0D8C362A85A9C8B9486EC64BB442`.
 ## Verification boundary
 
-`FiniteReachability.lean` has bounded receipts for its listed graph declarations. B's `FinitePacketFormation`, `StationaryResidual`, `FinitePacketOccupation`, `FinitePacketIntegration`, and `StoppedOccupation` sources are candidates in a private worktree; the available D receipt for the prior stopped-occupation attempt records exit code 6 before elaboration. The G4 shared lease file `laboratory_control/generation_2/compute_lease.json` was absent at initial inspection. D later acquired it atomically for bounded checks (28 seconds wall/CPU, 805306368 bytes memory, 32 pids, one thread) and released it after each attempt. The first attempt exposed UTF-8 BOM/CRLF encoding in the newly written source/wrapper; after correction, the second Lean process timed out with exit 124. The current source hash is `F629F72D68D881E31104E7DD4A958B7BF13809E3EBFE33E37C686ED1F2A2746F`. No declaration was kernel-checked.
+`FiniteReachability.lean` has bounded receipts for its listed graph declarations. B's `FinitePacketFormation`, `StationaryResidual`, `FinitePacketOccupation`, `FinitePacketIntegration`, and `StoppedOccupation` sources are candidates in a private worktree; the available D receipt for the prior stopped-occupation attempt records exit code 6 before elaboration. The G4 shared lease file `laboratory_control/generation_2/compute_lease.json` was absent at initial inspection. D later acquired it atomically for bounded checks (28 seconds wall/CPU, 805306368 bytes memory, 32 pids, one thread) and released it after each attempt. The first attempt exposed UTF-8 BOM/CRLF encoding in the newly written source/wrapper; after correction, the second Lean process timed out with exit 124. The source hash at the timed-out attempt was `F629F72D68D881E31104E7DD4A958B7BF13809E3EBFE33E37C686ED1F2A2746F`; the later static field-genericity correction is separately identified above. No declaration was kernel-checked.
 ## Original-source alignment
 
 I independently checked the primary BOS source, arXiv v3 (23 April 2025), Sections I and VII. Its machine starts from a predetermined state, uses a time-invariant possibly randomized update on one iid symbol per step, and measures the supremum over input laws of the ordinary-time limsup error. Section VII explicitly asks for the intermediate-entropy binary test `H(p)=alpha log n` versus `H(p)≤alpha log n−epsilon` for `0 < alpha < 1`; this is the open problem targeted here. Source: https://arxiv.org/html/2406.06312v3#VII-Conclusions-and-open-problems .

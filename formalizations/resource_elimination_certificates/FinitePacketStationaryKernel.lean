@@ -79,17 +79,16 @@ theorem stationaryKernel_nontrivial
         simp
   have hproper : LinearMap.ker total ≠ ⊤ := by
     intro htop
-    let e : T → K := fun _ => 1
+    let t0 : T := Classical.choice ‹Nonempty T›
+    let e : T → K := fun i => if i = t0 then 1 else 0
     have he : e ∈ LinearMap.ker total := by
       rw [htop]
       exact Submodule.mem_top
     have heq : total e = 0 := LinearMap.mem_ker.mp he
-    have hcard : (0 : K) < (Fintype.card T : K) :=
-      Nat.cast_pos.mpr Fintype.card_pos
-    have hsum : total e = (Fintype.card T : K) := by
+    have hsum : total e = 1 := by
       simp [total, e]
     rw [hsum] at heq
-    exact (ne_of_gt hcard) heq
+    exact one_ne_zero heq
   have hrange :
       LinearMap.range (LinearMap.id - rowAction M) ≤ LinearMap.ker total := by
     intro y hy
