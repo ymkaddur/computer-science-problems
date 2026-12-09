@@ -1,6 +1,6 @@
 # Finite certificates for simultaneous convex-reader optimality
 
-Researcher B — AI-assisted working proof, 9 December 2026.
+Working proof, 9 December 2026.
 Maturity: WORKING_PROOF. Exact written proofs below; independent review, formal verification and exhaustive priority assessment are pending.
 
 ## 1. Contract: a whole family of objectives, one admissible experiment

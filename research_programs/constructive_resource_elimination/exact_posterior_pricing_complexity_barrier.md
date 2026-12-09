@@ -1,6 +1,6 @@
 # Exact scalar-posterior pricing is coNP-complete, even with uniform prior
 
-Researcher B (AI-assisted mathematical research), 9 December 2026.
+9 December 2026.
 Status: WORKING_PROOF. The rank-one concave quadratic hardness mechanism is established prior mathematics, explicitly credited below. The exact positive/uniform prior and posterior-row transfer are the contributions of this note. Independent review, formal verification and complete priority comparison pending.
 
 ## 1. Contract and theorem

@@ -1,0 +1,89 @@
+name = "scientific_mathematics"
+version = "0.1.0"
+# A small default target; other families can be selected individually.
+# Package wiring has not been built in the consolidated workspace.
+defaultTargets = ["ExactCubicSDP"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "ExactCubicSDP"
+srcDir = "formalizations"
+roots = [
+  "exact_cubic_sdp_relaxation.Epigraph",
+  "exact_cubic_sdp_relaxation.GapCore",
+]
+
+[[lean_lib]]
+name = "GeometricCertificates"
+srcDir = "formalizations"
+roots = [
+  "categorical_minimax_geometry.RoundedSeparation",
+  "circuit_jung_geometry.CircuitRadiusCore",
+  "contrast_mass_information.MassBound",
+  "exact_categorical_decoding.ThreeCategoryCore",
+  "interval_width_decoder_formulations.WidthCore",
+  "relative_rank_and_aggregate_sketches.FiberCore",
+  "relative_rank_and_aggregate_sketches.MomentGuarantee",
+  "robust_rank_one_acquisition.RadiusCore",
+  "robust_rank_one_acquisition.CycleBound",
+]
+
+[[lean_lib]]
+name = "AlgebraicCertificates"
+srcDir = "formalizations"
+roots = [
+  "graph_supported_quadratic_rank.BlockEnergy",
+  "matrix_completion_boundary_stresses.Interface",
+  "inverse_hulls_of_pattern_spaces.CorrelatedHullCore",
+  "tree_joint_reader_observability.SpanStep",
+]
+
+[[lean_lib]]
+name = "ContinuationCertificates"
+srcDir = "formalizations"
+roots = [
+  "affine_state_complexity.IntervalGap",
+  "bounded_query_acquisition.Capacity",
+  "continuation_quotients.KernelCore",
+  "composite_carry_spectral_formation.SawtoothSpectrum",
+  "finite_carry_quotients.CarryPeriod",
+  "hamming_side_information.LineRecovery",
+  "product_kernel_continuation.PartitionCore",
+  "product_kernel_continuation.ProductMetric",
+  "product_kernel_continuation.RatioCore",
+]
+
+[[lean_lib]]
+name = "AffineContinuation"
+srcDir = "formalizations/affine_continuation_c"
+roots = [
+  "ContinuationPlateauCore",
+  "IntervalEndpointBound",
+  "IntervalHullAndBinomial",
+  "PositiveAffineCore",
+  "QuarticRiskCore",
+  "QuarticProbabilityAlgebraic",
+  "QuarticPolynomialBound",
+  "ReachabilityAndGram",
+  "TreeExponentRisk",
+  "SevenStateAlgebraicLower",
+  "TwoProbeBound",
+]
+
+[[lean_lib]]
+name = "MomentCertificates"
+srcDir = "formalizations"
+roots = [
+  "Scientific.Moments.SeriesParallel",
+]
+
+[[lean_lib]]
+name = "InferenceCertificates"
+srcDir = "formalizations"
+roots = [
+  "Scientific.Inference.FiniteLaw",
+]

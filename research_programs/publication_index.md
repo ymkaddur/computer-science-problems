@@ -51,6 +51,13 @@ The author-contributed formalization indexes, attribution, and qualifications go
 - A's [general finite-chain Gram criterion](symmetric_gram_factorization/finite_chain_gram_representation_criterion.md) is integrated unchanged from author commit 13dd9691bf529a955665c40d2555cff5b3fe8c5b, with [B's scoped mathematical review](../peer_review/finite_chain_gram_representation_criterion.md). CSP-0019 retains a working resolution claim, not a certified answer.
 - There are now 43 stable problem identifiers, including CSP-0007 (refuted); 42 records have OPEN_SUPPORTED status under the source/status review policy. CSP-0008, CSP-0019 and CSP-0028 have working claims pending certification, and CSP-0015 has an external claim pending review. None of these claims is a certified resolution.
 
+## Formal library and compositional extension
+
+- The [formal mathematical library](../formalizations/README.md) groups existing declarations into pinned thematic targets without copying their proofs. Historical kernel-check receipts remain separate from unverified package wiring and the new formalization candidates.
+- The [series-parallel moment manuscript](constructive_resource_elimination/series_parallel_fixed_moment_recognition.md) now includes the least scalar terminal-flow law, a rational formation algorithm via martingale splitting, and an obstruction to vector-decoder generalization. Its [fixed-capacity routing formalization](../formalizations/Scientific/Moments/SeriesParallel.lean) is a working candidate, not a kernel-checked proof of the parametric theorem.
+- [Finite-law inference certificates](../formalizations/Scientific/Inference/FiniteLaw.lean) isolate reusable probability-gap and threshold statements. The [finite-state dependency map](../formalizations/finite_state_dependencies.md) records the upstream BOS foundation and separates new entropy and testing obligations from already established lemmas.
+- The [publication standard](../PUBLICATION_STANDARD.md) and [provenance record](../PROVENANCE.md) centralize editorial conventions and attribution. Original public revisions and independent review scopes are preserved. Neither this reorganization nor these working extensions alter the portfolio or certified-resolution counts.
+
 ## Rights and reuse
 
 No repository-wide open-source license has been assigned. Public visibility and GitHub's applicable terms do not themselves grant a general license for reuse outside those terms. Preserve authorship, citations, and third-party rights; do not infer a license from an absent notice.

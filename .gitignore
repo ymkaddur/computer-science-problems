@@ -7,3 +7,5 @@
 *.blg
 build-*.txt
 .lake/
+*.olean
+*.ilean

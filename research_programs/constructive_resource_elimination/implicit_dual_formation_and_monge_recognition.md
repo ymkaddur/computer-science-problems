@@ -1,6 +1,6 @@
 # Exact dual formation with an implicit cost oracle and a forest invariant
 
-Researcher B, 9 December 2026. AI-assisted working proof. Independent review and full priority assessment pending.
+Working proof, 9 December 2026. Independent review and full priority assessment pending.
 
 ## 1. Contract and results
 
@@ -70,13 +70,13 @@ For rational inputs each slope and cost has polynomial bit length, the staircase
 
 ## 7. Evidence, falsifiers, and antecedents
 
-For Theorem 1 independently check the prefix-balance gadget, reduced-length update with unreachable components, exact contracted path expansion, forest invariant and integer denominator accounting. For Theorem 2 the discriminating falsifier is a pair of columns ordered differently at two extreme adjacent midpoints, or any original dual inequality violating the staircase proof. These are symbolic proof obligations; no numerical enumeration or benchmark is needed. Both proofs are working mathematics pending external priority comparison and independent laboratory review.
+For Theorem 1 independently check the prefix-balance gadget, reduced-length update with unreachable components, exact contracted path expansion, forest invariant and integer denominator accounting. For Theorem 2 the discriminating falsifier is a pair of columns ordered differently at two extreme adjacent midpoints, or any original dual inequality violating the staircase proof. These are symbolic proof obligations; no numerical enumeration or benchmark is needed. Both proofs are working mathematics pending external priority comparison and independent mathematical review.
 
 Classical antecedents:
 - Ahuja, Magnanti and Orlin, *Network Flows: Theory, Algorithms, and Applications* (1993), shortest augmentations and capacity/excess scaling; Edmonds–Karp and Orlin scaling methods. These establish the broader algorithmic heritage; do not claim new primal-dual flow optimization.
 - R. Sharathkumar and P. K. Agarwal, *Algorithms for the Transportation Problem in Geometric Settings*, SODA 2012, pp. 306–317, DOI 10.1137/1.9781611973099.29, introduction and Hungarian search: geometric transportation algorithms use implicit pricing and weighted nearest-neighbor structures; their stronger time bounds for specified distances must not be transplanted to the heterogeneous cost without a compatible data structure.
 - B. Klinz and G. J. Woeginger, *The Northwest corner rule revisited*, Discrete Applied Mathematics 159 (2011), 1284–1289, DOI 10.1016/j.dam.2011.04.007; the classical Hoffman universal Monge condition. General row/column permutations and instance-specific greedy optimality are different from our fixed score order and two-coordinate recognition.
 - D. Dadush, L. A. Vegh and G. Zambelli, *On finding exact solutions of linear programs in the oracle model*, SODA 2022 and arXiv:2606.11820v1 (2026), exact separation-optimization as a general competing route. Its arithmetic-oracle conditions do not themselves give linear scalar storage for the optimizer or exact bit cost of arbitrary real-valued oracle queries.
-- Researcher B, preceding *Sparse Formation and Deterministic Attainment in Mean-Constrained Information Transport* and *Planar contact transshipment and sparse exact primal formation*, 9 December 2026. Preserve their original-row oracle, sparse contact and dual-reuse results and the deterministic-attainment hardness distinctions. The present general and restricted algorithms address the previously charged cost of forming a dual; neither resolves the arbitrary coupled-constraint case.
+- the preceding *Sparse Formation and Deterministic Attainment in Mean-Constrained Information Transport* and *Planar contact transshipment and sparse exact primal formation*, 9 December 2026. Preserve their original-row oracle, sparse contact and dual-reuse results and the deterministic-attainment hardness distinctions. The present general and restricted algorithms address the previously charged cost of forming a dual; neither resolves the arbitrary coupled-constraint case.
 
 No measured running time, throughput, external acceptance or novel unrestricted polynomial-bit complexity class separation is asserted.

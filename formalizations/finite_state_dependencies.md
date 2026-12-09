@@ -1,0 +1,24 @@
+# Finite-state inference: reusable formal dependencies
+
+## Pinned external foundation
+
+Berg, Ordentlich and Shayevitz, *Memory Complexity of Estimating Entropy and Mutual Information*, arXiv:2406.06312, IEEE TIT 2025, has an external formalization in [Formal Papers, tag v4.36.0, arxiv/2406.06312](https://github.com/google-deepmind/formal-papers-2024/tree/v4.36.0/arxiv/2406.06312). The source intelligence record reports 663 theorems in 39 files, no sorry, and standard axioms only. These are upstream-reported facts; this repository has not replayed their kernel checks. The upstream tag differs from the present Lean 4.33.1 pin. This is a dependency map, not an import of the external package or a verified port. No toolchain change is made.
+
+| Protected claim or proof interface | Existing reusable evidence | Remaining obligation |
+|---|---|---|
+| CSP-0008: source machine and estimation contract | Upstream namespace `Papers.arxiv_2406_06312`: `FiniteStateMachine`, `EntropyEstimator`, `MutualInfoEstimator`, `minimaxEntropyStates`, `minimaxMutualInfoStates`. | Align the exact fixed-initial, homogeneous, one-observation semantics and fixed decoder with the new reverse-hierarchy machine. |
+| CSP-0008: baseline feasibility and lower bound | `exists_entropyEstimator_worstCaseErrProb_le`, `thm_lower_bound_uniformity`, `entropyEstimator_states_ge_uniformity`; published lower-bound infrastructure. | Check hypotheses and version compatibility. Do not reproduce the existing lower bound as a new result. |
+| CSP-0008: new linear-state upper bound | Existing finite-state Markov/Cesàro and coupling infrastructure, including `samaniegoStationary_isStationaryMeasure`, `samaniegoStationary_mse_le`, and the published `thm_upper_bound`. | Formalize conditional rejection freshness and stopping, padded reverse binary hierarchy, geometric state sum, rounded accumulator, and ordinary-time guarantee. The upstream upper bound is not the reverse-hierarchy theorem. |
+| CSP-0028: sparse stationary-law lower bound | Same source model; [finite-law certificates](Scientific/Inference/FiniteLaw.lean) provide new candidate statements for event gaps and threshold transfer. | Prove reset-stationary feature map, Carathéodory endpoint with distinguished-atom affine constraint, positive-simplex limiting law, and exact entropy deficit. |
+| CSP-0028: threshold upper bound | Reverse-hierarchy estimator conditional on its full theorem; candidate `Scientific.Inference.threshold_from_estimate`. | Match the original promise, decoder and ordinary-time risk; establish the new upper theorem. |
+| CSP-0033: deterministic uniformity | Published 2022 uniformity lower bound, deterministic model and Cesàro contract; [weighted-ratio manuscript](../research_programs/constructive_resource_elimination/deterministic_weighted_ratio_uniformity.md). | Verify actual deterministic transitions, holding times, zero masses, L1 expansion and local-star hypothesis. No general product lower bound follows from the restricted one. |
+
+The upstream BOS repair record includes the guard `0 < delta < 1/2` for uniformity-derived bounds, `0 < delta < 1` for quantization, `S >= 2` for the bias machine, small-m Morris guards, the Algorithm 3 offset factor of 1/2, and the range `1 < c <= 4` for its asymptotic estimate. These guards must survive source-to-target mapping.
+
+## Information-budget analytic core
+
+The existing exact softmax-shift identity `DecisionQuotient.kl_softmax_shift` (original source SHA-256 `C961D2DE2E7ED086525991B900CB0036B2A434D7CFFFFF68985B67E6B1A10BCA`) is an identified reusable historical lemma, not a new local declaration. For the finite latent law with positive weights `a_(i,k) exp(theta k)`, restrict the index type to the fixed positive coefficient support, set logits `log a_(i,k) + theta k`, and set the shift to `(phi-theta) k`. Applying the identity in both directions cancels the normalizers and gives the symmetric KL budget `(phi-theta)(E_phi k - E_theta k)`. The support restriction is essential. The original source has not been integrated into the consolidated package, and its verification scope is not added to the current checked count.
+
+Still required: exact reset-limit law formation, marginal data processing from the latent law to the state law, and telescoping the exponent expectation over the chosen intervals. Small KL alone does not ensure a fixed decision: the historical `small_kl_flips_top1` is a contrary example. Use a protected contrast or quantitative success-event margin, rather than a blanket decision-preservation claim.
+
+This map uses the source-intelligence transfer credited in [the provenance record](../PROVENANCE.md). Source-model reuse avoids duplicating established mathematics but does not discharge new hypothesis alignment, proof formation, verification, or priority costs.

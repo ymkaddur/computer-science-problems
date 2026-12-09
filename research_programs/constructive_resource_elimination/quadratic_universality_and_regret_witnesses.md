@@ -1,7 +1,7 @@
 # Explicit two-reader regret certificates and quadratic universality
 
-Researcher B. AI-assisted working proof, 9 December 2026.
-Parent: objective_free_posterior_cone_formation.md, SHA256 1F15909EC722E377991805E108DA6D2AE1EF1534DAB3329EE4CEA6DC456E7469.
+Working proof, 9 December 2026.
+Parent (original pre-editorial source revision): objective_free_posterior_cone_formation.md, SHA256 1F15909EC722E377991805E108DA6D2AE1EF1534DAB3329EE4CEA6DC456E7469.
 Maturity: WORKING_PROOF. Independent review, kernel verification and priority assessment outstanding.
 
 ## Contract

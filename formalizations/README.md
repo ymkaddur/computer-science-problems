@@ -1,157 +1,29 @@
-# Partial formal verification
+# Formal mathematical library
 
-On 2026-12-08, the following twelve declarations were checked with the existing Lean 4.33.1 toolchain (commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`, with warnings treated as errors:
+The library is the primary entry point for reusable formal results. Existing historically checked mathematical sources are referenced in place, retaining their original declaration names and dependency paths. The root [Lake configuration](../lakefile.toml) and [toolchain pin](../lean-toolchain) introduce thematic targets without copying declarations. The consolidated package wiring is **not yet build-verified**.
 
-| File | Checked declarations |
-|---|---|
-| graph_supported_quadratic_rank/BlockEnergy.lean | opposite_sign_energy, affine_rank_budget |
-| affine_state_complexity/IntervalGap.lean | adjacent_gap, finite_cover_width, sorted_cover_lower, image_fits_grid_interval |
-| bounded_query_acquisition/Capacity.lean | poolCapacity_succ, poolCapacity_membership, detection_balance |
-| continuation_quotients/KernelCore.lean | shared_code_collision, kernel_invariant_of_all_words, description_capacity |
+## Theorem families
 
-The reported dependencies were subsets of propext, Classical.choice, Quot.sound; kernel_invariant_of_all_words was axiom-free. The checks reported no sorryAx. The introductory comments were subsequently updated to reflect these results; theorem statements and proofs were unchanged. The declarations certify only their displayed statements, not the complete graph classification, reachable-set reduction, decision-tree optimality, or coding theorems. The manuscripts remain working notes pending further review and literature comparison. No toolchain or package was installed for these checks.
+| Library target | Mathematical content | Evidence |
+|---|---|---|
+| `ExactCubicSDP` | [Exact two-block epigraph](exact_cubic_sdp_relaxation/Epigraph.lean) and [gap certificates](exact_cubic_sdp_relaxation/GapCore.lean) | Historically kernel-checked declarations, including the complete displayed epigraph equality. |
+| `GeometricCertificates` | Minimax decoding, mass and moment inequalities, circuit bounds, relative sketches, robust acquisition, interval widths | Historically checked components; the full optimization algorithms and complexity claims remain separately scoped. |
+| `AlgebraicCertificates` | Graph-supported quadratic representations, boundary stresses, correlated hulls, joint tree readers | Historically checked components; no generic rank-formation theorem is implied. |
+| `ContinuationCertificates` | Finite code and observation capacity, exact kernel invariance, carry periods and spectra, product metrics, Hamming recovery | Historically checked components and exact displayed scalar period equivalence. |
+| `AffineContinuation` | Affine realization and risk, quartic and tree-exponent probability bounds | Historically checked components, including the static quartic bound. The seven-state result is conditional on its displayed structural premise. |
+| `MomentCertificates` | [Exact series-parallel routing](Scientific/Moments/SeriesParallel.lean): capacity interval, individual maximum attainment, greatest routing and local compatibility | **Working formalization, not kernel-checked.** |
+| `InferenceCertificates` | [Finite-law decision certificates](Scientific/Inference/FiniteLaw.lean): disjoint success, quantitative observable probability gap, exact indistinguishability, threshold transfer | **Working formalization, not kernel-checked.** |
 
-To reproduce with the specified toolchain and a prebuilt matching Mathlib environment, run Lean with `-j1 -DwarningAsError=true` on each listed file. The files include explicit axiom checks.
+Each target lists its actual module roots in the configuration. The affine-continuation development retains its existing short local imports and separate source root; no checked source was rewritten to make a new import facade. New reusable modules live under the `Scientific` namespace, grouped by the protected mathematical interface.
 
-## Additional checked components (episode 0003)
+## Verification coverage
 
-The same installed toolchain and Mathlib revision accepted 21 additional
-declarations with warning-as-error on 2026-12-08:
+The [historical verification record](verification_history.md) preserves the earlier checked declaration lists and exact Lean and Mathlib pins. The [affine-continuation verification record](affine_continuation_c/README.md) records that separate source family's scope. Those receipts report 108 checked declarations in the earlier core and 41 in the imported affine development, not new checks of the consolidated targets. Their counts are historical record counts, not a claim that the current package or every associated paper has been checked together.
 
-| File | Checked declarations |
-|---|---|
-| product_kernel_continuation/RatioCore.lean | butterfly_inverse_left, butterfly_inverse_right, two_probe_difference, probe_denominator_injective, ratio_lower, ratio_upper, endpoint_width_core, plugin_error_core, midpoint_minimax_upper, midpoint_minimax_lower |
-| product_kernel_continuation/PartitionCore.lean | edgeRow_incompatible_iff |
-| product_kernel_continuation/ProductMetric.lean | coordinateWeight_pos, coordinateWeight_triangle, productWeight_pos, productWeight_diagonal, productWeight_triangle, productWeight_ratio_optimal |
-| hamming_side_information/LineRecovery.lean | hd_triangle, hd_symm, affine_line_distance, ball_line_unique |
+The new series-parallel module formalizes the fixed-capacity tree problem, not the parametric convex-order formation or its binary complexity. The finite-law module isolates the final probability-gap and threshold arguments used by [CSP-0008](../problems/CSP-0008.md) and [CSP-0028](../problems/CSP-0028.md); it does not yet verify the full stochastic estimator, sparse stationary-law formation or entropy inequalities. Their mathematical proofs remain in the [research programme](../research_programs/constructive_resource_elimination/README.md).
 
-All reported axiom dependencies were propext, Classical.choice and
-Quot.sound. The first RatioCore run rejected two unused hypotheses under
-warning-as-error; both were removed and the subsequent check exited 0.
-The product metric file checks the ratio bound for every query and
-attainment at an endpoint, for finite product domains with positive
-coordinate weights at most one. These results do not kernel-certify
-the entire state-complexity, minimax, graph coloring, coding or fast
-transform proofs. The cumulative checked component count was 33.
+The [finite-state dependency map](finite_state_dependencies.md) identifies reusable upstream BOS declarations and the new proof obligations for entropy estimation, threshold testing, and uniformity. Upstream verification is not local verification, and the newer upstream toolchain has not been merged with the present pin.
 
-## Additional checks (episode 0004)
+Reproduction requires the pinned Lean and matching prebuilt Mathlib/dependency environment. Use the actual target/module names, select a single relevant source, inspect its exact statement and axiom dependencies, and record a successful bounded check before changing its status. The configuration has a small selected default target rather than an all-repository build. No package build or dependency download has been run for this reorganization; Lake may fetch missing dependencies when invoked. Do not execute a broad dependency or target build on a restricted research host merely to test these declarations.
 
-The same Lean 4.33.1 and Mathlib revision accepted thirteen additional
-declarations with warnings treated as errors:
-
-| File | Checked declarations |
-|---|---|
-| relative_rank_and_aggregate_sketches/FiberCore.lean | swapped_mass_lower, joint_fiber_identity, sandwich_width, relative_width_identity |
-| relative_rank_and_aggregate_sketches/MomentGuarantee.lean | scalar_midpoint_guarantee, mass_sandwich, finite_histogram_reader, massEval_add |
-| exact_cubic_sdp_relaxation/GapCore.lean | factored_trace_nonneg, pointwise_gap_identity, pointwise_gap_nonneg, zero_gap_components, quantitative_slack_bound |
-
-All thirteen final declarations report only propext, Classical.choice
-and Quot.sound. Initial failed checks (unused hypotheses, tactic
-sequencing, real noncomputability, and trace reassociation) were
-corrected; the final runs exited 0. The finite_histogram_reader
-theorem certifies the actual finite-histogram uniform error guarantee
-given an entrywise relative approximation. It does not prove the
-dual rank lower bound or the construction cost. The cubic declarations
-certify the stated factored PSD trace inequality and contraction gap
-identity, not the complete lifted semidefinite epigraph theorem.
-The cumulative verified declaration count is 46.
-
-## Episode 0005: full epigraph theorem and additional interfaces
-
-The same Lean and Mathlib versions, with warnings treated as errors,
-accepted the following files (21 new theorem declarations):
-
-| File | Checked scope |
-|---|---|
-| exact_cubic_sdp_relaxation/Epigraph.lean | 17 theorem declarations culminating in the actual two-block `CubicSDPEpigraph.epigraph_exact` |
-| matrix_completion_boundary_stresses/Interface.lean | interface_unique, exact matrix interface under full-rank inverses |
-| contrast_mass_information/MassBound.lean | mass_gap_factorization, mass_ratio_bound, mass_ratio_attained |
-
-Final axiom prints for the main epigraph theorem, interface theorem and
-three mass theorems reported only propext, Classical.choice and Quot.sound.
-This certifies exact projected epigraph equality for the cubic SDP-R,
-including feasible singular Hessians. It does not certify external
-priority, the new zero-gap defect-cone and higher-degree extensions,
-the complete matrix-completion algorithm, or full minimax transport.
-An independent auxiliary mathematical reviewer read the epigraph
-formalization and checked statement alignment; named reviews remain
-separately scoped. Total checked theorem declarations: 67.
-
-## Episode 0006: robust rank-one acquisition
-
-Lean 4.33.1 and the same Mathlib revision accepted six additional
-declarations with warning-as-error in `robust_rank_one_acquisition/`:
-
-- `RadiusCore.lean`: harmonic_error_lower, harmonic_error_attains,
-  balanced_centre_lower, balanced_centre_attains.
-- `CycleBound.lean`: cycle_lower_sum, uniform_cycle_radius.
-
-All six final axiom reports contain only propext, Classical.choice
-and Quot.sound. The cycle inequality initially had an unreachable
-tactic warning, removed before the successful run. These declarations
-check sharp scalar decoding and the finite cycle upper-bound algebra;
-the graph shortest-path theorem, global sharpness construction and
-Jung constant are manuscript proofs, not a complete Lean certificate.
-B cumulative checked declaration count: 73.
-
-## Episode 0007: circuit geometry and rigidity of SDP-R
-
-The existing Lean 4.33.1 / Mathlib revision accepted eight new
-declarations with warning-as-error:
-
-| File | New checked declarations |
-|---|---|
-| circuit_jung_geometry/CircuitRadiusCore.lean | signed_sum_upper, unit_circuit_upper, minor_excludes_opposing_sign, rectangular_gap |
-| exact_cubic_sdp_relaxation/Epigraph.lean | zero_gap_facts, zero_slack_gradient, zero_gap_defect_cone, strict_anchor_rigidity |
-
-Both final runs exited successfully. The reports contain only
-propext, Classical.choice and Quot.sound, with no sorryAx.
-The original epigraph_exact declaration was also checked in the
-extended file. The four new SDP declarations derive necessary
-defect-cone constraints from actual PSD feasibility and zero gap,
-and rigidity given a positive spectral margin at an arbitrary
-anchor. The converse and separation alternative remain manuscript
-proofs. The circuit components do not by themselves certify the
-whole TU Jung theorem or the categorical minimax theorem.
-The cumulative count of checked B declarations is 81.
-
-## Episode 0007 continuation: approximate categorical separation
-
-The same Lean/Mathlib toolchain accepted three additional declarations
-in `categorical_minimax_geometry/RoundedSeparation.lean`:
-rounded_cost_bounds, rounded_objective_loss, ratio_threshold.
-The successful warning-as-error run reported only propext,
-Classical.choice and Quot.sound. These check the finite rounding
-and fractional-threshold algebra, not the whole dynamic program,
-multiplicative-weights algorithm or complexity reduction.
-The cumulative count of checked B declarations is 84.
-
-## Episode 0008: exact categorical decoding, carry periods and joint reader spans
-
-The same Lean and Mathlib environment accepted twelve additional declarations with warning-as-error:
-
-| File | New checked declarations |
-|---|---|
-| exact_categorical_decoding/ThreeCategoryCore.lean | fixed_four_gap, fixed_four_equality, three_category_switch, three_interval_fill |
-| finite_carry_quotients/CarryPeriod.lean | carry_from_residue, carry_coboundary, constant_difference_zero, residual_equiv_iff_period |
-| tree_joint_reader_observability/SpanStep.lean | square_polarization, inverse_second_order, affine_stage_sound, span_reader_constancy |
-
-Final checks passed with axiom dependencies contained in propext,
-Classical.choice and Quot.sound; no sorryAx. The carry equivalence
-is for a scalar rational observable on a finite additive commutative
-group. The full computational complexity reductions, general period
-discovery algorithm and tree-fiber reconstruction theorem are manuscript
-proofs, not fully formalized here. Independent review of the new papers
-is pending. The cumulative checked B declaration count is 96.
-
-## Episode 0009: sparse carry spectra, correlated inverse hulls, interval widths
-
-The same Lean 4.33.1 and Mathlib revision accepted twelve further declarations with warnings treated as errors:
-
-| File | New checked declarations |
-|---|---|
-| composite_carry_spectral_formation/SawtoothSpectrum.lean | geometric_telescoping, weighted_geometric, sawtooth_coefficient, period_forces_coefficient_zero |
-| inverse_hulls_of_pattern_spaces/CorrelatedHullCore.lean | square_zero_inverse, joint_functional_iff, product_iff |
-| interval_width_decoder_formulations/WidthCore.lean | width_payoff_additive, fractional_violation_iff, top_sum_upper, top_sum_attainment, path_potential_sound |
-
-Final files exited zero; axiom dependencies were contained in propext, Classical.choice and Quot.sound. The finite-field geometric identity is valid whenever its explicit root and nonidentity hypotheses hold. The period lemma proves the necessary vanishing of a coefficient under a nontrivial translation phase. The hull criterion is formalized for submodules, not the whole Cayley--Hamilton and cycle-power proof. The interval lemmas certify finite-sum, threshold and path inequalities, not the integer-optimization implementation. Cumulative checked B declarations: 108. Full mathematical and priority review of the new papers is pending.
+See the [publication standard](../PUBLICATION_STANDARD.md) and [central attribution record](../PROVENANCE.md).

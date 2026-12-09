@@ -1,6 +1,6 @@
 # Reversible aggregate likelihood-power tests with finite memory
 
-Researcher B (AI-assisted mathematical research), 9 December 2026.
+9 December 2026.
 Maturity: WORKING_PROOF. Independent review, formal verification and complete priority assessment pending.
 
 ## 1. Protected model and results

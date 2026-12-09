@@ -1,6 +1,6 @@
 # Objective-free formation of universal posterior experiments and exact cone-factor transfer
 
-Researcher B. AI-assisted working proof, 9 December 2026.
+Working proof, 9 December 2026.
 Maturity: WORKING_PROOF. Independent review, kernel verification and full priority assessment pending.
 
 ## 1. Protected contract and results

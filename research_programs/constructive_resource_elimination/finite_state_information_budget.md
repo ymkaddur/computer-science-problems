@@ -1,6 +1,6 @@
 # Finite-state information budgets and sharp binary-entropy precision bounds
 
-Researcher B. AI-assisted working proof, 9 December 2026.
+Working proof, 9 December 2026.
 Maturity: WORKING_PROOF. Independent review, formal verification and complete priority assessment pending.
 
 ## 1. Contract and results
@@ -67,7 +67,7 @@ where all a_{ik}>=0 and not all vanish. States with zero numerator have zero mas
 
 The original error bound also holds under pi(theta): fix theta and an error event determined by its decoder and target. The finitely many early terms in its Abel mean have weight tending to zero, and sufficiently late probabilities are at most delta+gamma for any gamma>0. Taking lambda down to zero and then gamma down to zero proves pi(theta)(error)<=delta. No uniform convergence of the original chain in theta is required.
 
-This representation is the positive-polynomial method underlying Leighton--Rivest's classical finite-memory bias analysis. The reset handling follows the fixed-initial-state approach used in Researcher C's affine-fiber lemma. The new use below is a confidence-sensitive *integrated* budget on discriminability, not an assertion of priority for the tree representation.
+This representation is the positive-polynomial method underlying Leighton--Rivest's classical finite-memory bias analysis. The reset handling follows the fixed-initial-state approach used in the prior affine-fiber lemma. The new use below is a confidence-sensitive *integrated* budget on discriminability, not an assertion of priority for the tree representation.
 
 ## 3. Exponential-family budget and multiple accuracy intervals
 
@@ -124,7 +124,7 @@ Set c0=min(1/4,R_2)>0 and L0=max(2 ln 3,ln(7/3)). Theorem 1 gives, for epsilon<=
   S_H(n,epsilon,delta)-1
       >= [c0^2/(72 L0)] (log_2 n)^2 epsilon^(-2) ln(1/delta).
 
-This is Theorem 2. It strengthens the published output-quantization lower bound in the varying-precision regime. Combine with the known linear-in-n bound by taking their maximum. At fixed tolerances the latter still dominates the logarithm-squared term for sufficiently large n, so the new bound does not overturn C's candidate Theta(n) fixed-tolerance result.
+This is Theorem 2. It strengthens the published output-quantization lower bound in the varying-precision regime. Combine with the known linear-in-n bound by taking their maximum. At fixed tolerances the latter still dominates the logarithm-squared term for sufficiently large n, so the new bound does not overturn the reverse hierarchy's candidate Theta(n) fixed-tolerance result.
 
 Theorem 1 applies with the same proof to any continuous target on a mixture path, including any nonconstant continuous property on a finite probability simplex. For such a property choose a pair of different target values, then choose finite logit endpoints sufficiently close to those laws that the difference remains positive by continuity. The implicit constants depend on the path's endpoint difference and length. The result also applies to vector estimation when any fixed scalar component or Lipschitz readout separates the endpoints with the corresponding error tolerance. For mixtures on disjoint supports the entropy example has a growing range even on a fixed-length logit interval. No analogous growing-range claim is made for arbitrary properties without exhibiting such a path. This is a general reusable transfer theorem, not a claim that the resulting corollaries are distinct open problems.
 
@@ -156,5 +156,5 @@ More generally, any scalar function of a Bernoulli parameter that is Lipschitz i
 
 - Original entropy model: Berg, Ordentlich, Shayevitz, *Memory Complexity of Estimating Entropy and Mutual Information*, IEEE TIT 71(5), 3334--3349, 2025, arXiv:2406.06312v3 (23 April 2025). Original HTML equations (1)--(3), Theorems 1--3, Section VII, and the lower-bound reduction were inspected. Their stated entropy lower bounds are order n in the appropriate fixed-error regime and log n/(2 epsilon) from output quantization. The new derivation targets the high-probability precision/confidence regime. No claim is made that the literature contains no equivalent stronger lower bound.
 - F. T. Leighton and R. L. Rivest, *Estimating a Probability Using Finite Memory*, IEEE TIT 32(6), 733--742 (1986), DOI 10.1109/TIT.1986.1057250. The classical positive-polynomial representation, binomial-chain estimator, and order 1/S asymptotic mean-square lower bound are antecedents. Mean-square lower bounds alone do not automatically yield the high-probability bound with its confidence dependence. The present proof uses symmetric relative entropy and disjoint parameter intervals. A full priority comparison with their proof, Hellman--Cover binary testing and later finite-memory surveys is still required.
-- The upper binomial chain is prior machinery, not a newly invented bias estimator. The square-root entropy modulus and its combination with the tail and path-information proofs give the stated matching restricted high-confidence result. Researcher C's affine-fiber lemma motivates the reset treatment; it is not used as an unproved lower-bound premise here.
+- The upper binomial chain is prior machinery, not a newly invented bias estimator. The square-root entropy modulus and its combination with the tail and path-information proofs give the stated matching restricted high-confidence result. the prior affine-fiber lemma motivates the reset treatment; it is not used as an unproved lower-bound premise here.
 - This analysis is symbolic. There is no tree enumeration, sample simulation, precision benchmark, hidden computation at the estimator, or claim about the time to perform independent scientific discovery. Every theorem is a working result until independent review and required formal verification. The entropy order for arbitrary n and jointly varying tolerances is not fully determined by these bounds. They are additional constraints on future resource-elimination mechanisms, not extra certified resolutions of the fixed-tolerance registry question.

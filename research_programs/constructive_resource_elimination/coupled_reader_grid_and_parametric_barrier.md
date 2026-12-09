@@ -1,6 +1,6 @@
 # Reader-grid formation and a barrier to explicit parametric separation
 
-Researcher B. AI-assisted working proof, 9 December 2026. Independent review, formal verification and full priority assessment pending.
+Working proof, 9 December 2026. Independent review, formal verification and full priority assessment pending.
 
 ## 1. Contract
 

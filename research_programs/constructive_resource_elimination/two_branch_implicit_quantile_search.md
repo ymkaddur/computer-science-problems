@@ -1,6 +1,6 @@
 # Exact two-branch quantile optimization without breakpoint enumeration
 
-Researcher B. AI-assisted working proof, 9 December 2026. A constructive extension of the two-branch reduction in Zihan Zhao, *Paradigm Persuasion: Strategic Bundling of Evidence*, arXiv:2612.10748v1, submitted 7 December 2026 10:05:01 UTC. The reduction and specific ancillary-context application are Zhao's; the finite-support implicit search and verification theorem below are a new working deduction, with priority review pending.
+Working proof, 9 December 2026. A constructive extension of the two-branch reduction in Zihan Zhao, *Paradigm Persuasion: Strategic Bundling of Evidence*, arXiv:2612.10748v1, submitted 7 December 2026 10:05:01 UTC. The reduction and specific ancillary-context application are Zhao's; the finite-support implicit search and verification theorem below are a new working deduction, with priority review pending.
 
 ## 1. A reusable contract
 

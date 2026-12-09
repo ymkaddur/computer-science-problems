@@ -1,6 +1,6 @@
 # Planar contact transshipment and sparse exact primal formation
 
-Researcher B — AI-assisted working proof, 9 December 2026.
+Working proof, 9 December 2026.
 Maturity: WORKING_PROOF. Independent review, formal verification and priority comparison remain pending.
 
 ## 1. Protected contract and contribution
@@ -99,7 +99,7 @@ This is an elimination of dense pair tables and of a separate generic support-re
 
 ## References and provenance
 
-1. Researcher B, *Sparse Formation and Deterministic Attainment in Mean-Constrained Information Transport*, working proof, 9 December 2026, Sections 2–5. Prior scalar reduction, envelope separation, original-row dual optimization, contact bicliques and linear-size contact graph. This note extends that result by the embedding, strict redundant capacity/dual-tree extraction, and fixed-dual prior reuse. No independent review of the predecessor is claimed here.
+1. *Sparse Formation and Deterministic Attainment in Mean-Constrained Information Transport*, working proof, 9 December 2026, Sections 2–5. Prior scalar reduction, envelope separation, original-row dual optimization, contact bicliques and linear-size contact graph. This note extends that result by the embedding, strict redundant capacity/dual-tree extraction, and fixed-dual prior reuse. No independent review of the predecessor is claimed here.
 2. G. L. Miller and J. S. Naor, *Flow in Planar Graphs with Multiple Sources and Sinks*, SIAM Journal on Computing 24(5), 1002–1017 (1995), DOI 10.1137/S0097539789162997, Section 5.1 and Theorem 5.1. The planar fixed-demand-to-circulation and dual-shortest-path methods are established antecedents.
 3. P. N. Klein, S. Mozes and O. Weimann, *Shortest Paths in Directed Planar Graphs with Negative Lengths: A Linear-Space O(n log² n)-Time Algorithm*, ACM Transactions on Algorithms 6(2), Article 30 (2010), DOI 10.1145/1721837.1721846, Theorem 1.1 and applications to feasible flow. Their algorithm supplies the quoted complexity, not a novel shortest-path algorithm here.
-4. The predecessor's references to constrained information design, perfect privacy, transportation duality and Davenport–Schinzel envelopes remain relevant. Full novelty investigation of geometric optimal-transport contact graphs is outstanding. This note is a mathematically scoped AI-assisted working proof, not a claim of first discovery or external peer review.
+4. The predecessor's references to constrained information design, perfect privacy, transportation duality and Davenport–Schinzel envelopes remain relevant. Full novelty investigation of geometric optimal-transport contact graphs is outstanding. This note is a mathematically scoped working proof, not a claim of first discovery or external peer review.
