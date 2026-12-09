@@ -1,0 +1,53 @@
+{
+    "owner":  "QLA_CS_LAB_4_D_20261209",
+    "source":  "publication_worktree/formalizations/resource_elimination_certificates/FinitePacketStationaryPositive.lean",
+    "current_source_sha256":  "418A75387E5E83BE41E96C66EA42AD1FFD752B3F720F148238F4524155511D8A",
+    "current_source_checked":  false,
+    "toolchain":  "leanprover/lean4:v4.33.1",
+    "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+    "limits":  {
+                   "wall_seconds":  28,
+                   "cpu_seconds":  28,
+                   "memory_bytes":  805306368,
+                   "memory_swap_bytes":  0,
+                   "pids":  32,
+                   "threads":  1,
+                   "warning_as_error":  true,
+                   "controller":  "systemd-user-cgroup-v2"
+               },
+    "attempts":  [
+                     {
+                         "started_utc":  "2026-12-09T19:56:22.507845975Z",
+                         "source_sha256":  "8127839CEECD4D7D98AEC439823CA09EA9B6B8977D36428189E4DAF57089F2F5",
+                         "exit_code":  255,
+                         "status":  "LEAN_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true
+                     },
+                     {
+                         "started_utc":  "2026-12-09T19:58:25.525409777Z",
+                         "source_sha256":  "DE21425DCECF4D7D98AEC439823CA09EA9B6B8977D36428189E4DAF57089F2F5",
+                         "exit_code":  255,
+                         "status":  "LEAN_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true
+                     },
+                     {
+                         "started_utc":  "2026-12-09T20:00:41.684806534Z",
+                         "source_sha256":  "5B38BCA2F318C02B35062875E4A00D349DDF26901F2176D80257926B617B3ABD",
+                         "exit_code":  255,
+                         "status":  "LEAN_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true
+                     },
+                     {
+                         "started_utc":  "2026-12-09T20:01:13.364562523Z",
+                         "source_sha256":  "997A947E243892B036C7AA9028D655FE5DE7C45FF448239223BF4FD2ECD40BA5",
+                         "exit_code":  255,
+                         "status":  "LEAN_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true
+                     }
+                 ],
+    "checked_declarations":  [
+
+                             ],
+    "overall_status":  "NOT_KERNEL_VERIFIED",
+    "note":  "Current source hash postdates all attempts. Mathlib import closure exceeded the configured interpreter memory budget before elaboration. The final source, including the recurrent-class family adapter, has not been run."
+}
