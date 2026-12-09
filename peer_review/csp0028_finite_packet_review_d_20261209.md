@@ -58,6 +58,38 @@ The reusable common interface is the finite-prefix conservation pattern: if `act
 ## Field-genericity correction in D's rank-nullity core
 
 A final static self-review replaced the constant-one witness for nontriviality of the total-mass functional by a single-coordinate basis vector. The constant-one witness would require the field characteristic not to divide the finite cardinality; the coordinate vector has total mass exactly one and works over every field. This source correction postdates the bounded timeout and has not been kernel-checked. The current source SHA-256 is `5CDB4FA2B4D79C65799C2D8F5E36889B22AB0D8C362A85A9C8B9486EC64BB442`.
+## Verified declarations versus working candidates
+
+The only directly reusable checked Lean component in the finite-packet chain is the graph interface below. Its source hash exactly matches B's working tree. The verification record is the G3-B section of `formalizations/verification_history.md` in the G4-F evidence tree; it records Lean 4.33.1, a successful bounded run, and the same exact source hash.
+
+| Source | SHA-256 | Evidence and status |
+|---|---|---|
+| `FiniteReachability.lean` | `F90C45744D630845764FBFAE2D9ED63FE1287CE903B5D64F275F480BEF939CF5` | **Verified, bounded exit 0.** Six graph declarations plus three bounded-path/propagation declarations printed; no `sorryAx`. |
+| `FinitePacketFormation.lean` | `48DB950E926D27799B5A485FD08C6477FF48B337C44F06A83CB53B0EB87296CC` | Candidate, untracked in B's worktree; no successful receipt. |
+| `FinitePacketOccupation.lean` | `A3D28A06F669AC7E32D40647F39B78C5D2538AD931BAC189FBABD756B681956C` | Candidate, untracked; contains the undeclared `I` identifier in `stationaryKernel_nontrivial`; no successful receipt. |
+| `StationaryResidual.lean` | `C07A8E4582FB3EF287E155622FF534D80ED2204053186F9F1EC95154E7BF4519` | Candidate, untracked; no successful receipt. |
+| `FinitePacketIntegration.lean` | `F9C6EF2A35D31AC691D4D809CAC9079641546B723F6CE96AB920DA5949CF81B9` | Candidate, untracked; no successful receipt. |
+| `AffineKernelChart.lean` | `A9AE03FCB81185087D79F669C695F5E6F960D994A6A62AD434D0F7C1DD79168D` | Tracked working candidate; explicitly recorded uncompiled. |
+| `SparseFiber.lean` | `A192F8FD2643F4D62A8226226B7A6B7C2567D6C3DF7AD44A95C15BBA5C6F53E9` | Working candidate; no successful receipt for this CSP-0028 composition. |
+| `SparseFiberDimension.lean` | `81EDAF42097385C29F33398D3949732969E1263305198EA6FB5D7B75E5ED80` | Working candidate; verification history explicitly says the bridge remains uncompiled. |
+| `StoppedOccupation.lean` | `7C6D7258AA246DC3CA02ACCECB2251AD60160C39590CB6C6535A24D131567876` | Working algebraic candidate; its own module says not kernel-checked. A separate prior G3-D attempt exited 6 before elaboration. |
+| `FinitePacketAlgebra.lean` | `F55706C42E510AAAC438709924A341A20F247073E4D37EDC9D19ED09C9CDE750` | Working candidate; no successful receipt. |
+
+The nine representative checked declarations in `FiniteReachability.lean` have these printed dependencies:
+
+| Declaration | Printed axioms |
+|---|---|
+| `path_iff_of_edge_iff` | none |
+| `terminal_edge_closed` | none |
+| `terminal_class_internal_paths` | none |
+| `reaches_terminal` | `propext`, `Classical.choice`, `Quot.sound` |
+| `transient_path_to_exit` | `propext`, `Classical.choice`, `Quot.sound` |
+| `transient_subtype_exit` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Path.exists_bounded_list` | `propext`, `Classical.choice`, `Quot.sound` |
+| `ListedPath.propagate_bound` | none |
+| `uniform_propagation_to_target` | `propext`, `Classical.choice`, `Quot.sound` |
+
+B's exact worktree at review time was dirty: the two manuscripts and `lakefile.toml` were modified; the four packet modules above were untracked. The hash pins above therefore define the reviewed version more accurately than its base commit alone.
 ## Verification boundary
 
 `FiniteReachability.lean` has bounded receipts for its listed graph declarations. B's `FinitePacketFormation`, `StationaryResidual`, `FinitePacketOccupation`, `FinitePacketIntegration`, and `StoppedOccupation` sources are candidates in a private worktree; the available D receipt for the prior stopped-occupation attempt records exit code 6 before elaboration. The G4 shared lease file `laboratory_control/generation_2/compute_lease.json` was absent at initial inspection. D later acquired it atomically for bounded checks (28 seconds wall/CPU, 805306368 bytes memory, 32 pids, one thread) and released it after each attempt. The first attempt exposed UTF-8 BOM/CRLF encoding in the newly written source/wrapper; after correction, the second Lean process timed out with exit 124. The source hash at the timed-out attempt was `F629F72D68D881E31104E7DD4A958B7BF13809E3EBFE33E37C686ED1F2A2746F`; the later static field-genericity correction is separately identified above. No declaration was kernel-checked.
