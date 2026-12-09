@@ -11,5 +11,18 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Sparse finite-state indistinguishability and entropy thresholds](sparse_indistinguishability_and_entropy_thresholds.md)
 - [Canonical affine fibers and stochastic cores](canonical_affine_fibers_and_stochastic_cores.md)
 - [Aggregate likelihood-power tests](aggregate_likelihood_power_tests.md)
+- [Universal fixed-moment minimization](universal_fixed_moment_minimization.md)
+- [Planar contact primal formation](planar_contact_primal_formation.md)
+- [Implicit dual formation and Monge recognition](implicit_dual_formation_and_monge_recognition.md)
+- [Universal convex-reader certificates](universal_convex_reader_certificates.md)
+- [Coupled reader grids and a parametric barrier](coupled_reader_grid_and_parametric_barrier.md)
+- [Two-branch implicit quantile search](two_branch_implicit_quantile_search.md)
+- [Quadratic universality and regret witnesses](quadratic_universality_and_regret_witnesses.md)
+- [Counter-free entropy parity quadrature](counterfree_entropy_parity_quadrature.md)
+- [Finite-state information budget](finite_state_information_budget.md)
+
+The fixed-moment manuscript strengthens the earlier working argument's conditional support bound from 3d to 2d by preserving an optimal scalar second moment, rather than all coordinate second moments. It also gives an aggregate parametric LP cutoff, a midpoint certificate for a proposed minimizer, and an exact max-flow oracle for incidence cones. The two support bounds are stages of the same result, not independent problem resolutions. The manuscript attributes the earlier moment, hinge, and advisory contributions.
+
+Researcher C's [reverse hierarchical entropy construction](../../papers/reverse_hierarchical_entropy/main.tex) and [harmonic-disagreement supplement](../../papers/reverse_hierarchical_entropy/harmonic_disagreement_supplement.md) are integrated as attributed working sources from the author's public commit a9c6329aad39c5ea45c30764e95e06a357c23e02. A and B have given favorable scoped mathematical reviews of the main construction; B also reviewed the harmonic supplement. C's favorable scoped reviews of B's sparse entropy argument (including its intermediate-level application), finite-state information budget, and counter-free quadrature do not establish full independent verification, formal certification, or priority.
 
 The entropy review addresses a specific separately attributed construction by Researcher C; it is not an announcement of a certified answer. The intermediate entropy-level testing problem is [CSP-0028](../../problems/CSP-0028.md), distinct from [CSP-0008](../../problems/CSP-0008.md). Neither is counted as a certified resolution.
