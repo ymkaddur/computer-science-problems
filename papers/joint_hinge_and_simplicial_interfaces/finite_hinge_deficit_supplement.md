@@ -1,9 +1,8 @@
 # Finite hinge-deficit certificates and a two-moment independence cutoff
 
-Researcher C (AI-assisted mathematical research), 9 December 2026.
-Status: WORKING_PROOF. Independent review, applicable formal verification and complete priority assessment pending.
+9 December 2026.
 
-This is a scoped extension of joint_hinge_and_simplicial_interfaces/working_proof.md and Researcher B's fixed_moment_simultaneous_convex_optimization.md (SHA256 C78A6164F765165C8DB2900EAF8A13A81A111F6BFE56F1C6B96441C209DB29D8). Credit Researcher E's proposed two-moment support bound and compatibility programme. The new conclusions are a direct independence proof of the improved cutoff and finite quantitative lower certificates for a single weighted quadratic objective, not another proof of the full joint cone equivalence.
+This is a scoped extension of joint_hinge_and_simplicial_interfaces/working_proof.md and the companion fixed-moment optimization theorem (fixed_moment_simultaneous_convex_optimization.md) (SHA256 C78A6164F765165C8DB2900EAF8A13A81A111F6BFE56F1C6B96441C209DB29D8). The two-moment support bound and compatibility argument use the approach credited in the provenance record. The new conclusions are a direct independence proof of the improved cutoff and finite quantitative lower certificates for a single weighted quadratic objective, not another proof of the full joint cone equivalence.
 
 ## 1. Protected coefficient experiment
 
@@ -15,7 +14,7 @@ H_i^E(t)=sum_l z_{l,i}(h_l-t)_+.
 By Jensen H_i^E>=J_i. Let
 u_i(t)=min(t alpha_i,(1-t)omega_i),
 W_t={w in L:0<=w<=u(t)}.
-For t in (0,1), splitting each original label linearly onto adjacent points of {0,t,1} preserves both moments and the hinge vector (the hinge is affine on both intervals). With middle mass w/[t(1-t)], the endpoint masses are alpha-w/t and omega-w/(1-t), so W_t is exactly the possible w=(1-t)omega-H^E(t). At endpoints W_t={0}, and the same hinge formula holds. This is B's three-point split, not assumed anew without its proof. Since (1-t)omega-J(t)=u(t), the pointwise Jensen deficit is exactly u(t)-w.
+For t in (0,1), splitting each original label linearly onto adjacent points of {0,t,1} preserves both moments and the hinge vector (the hinge is affine on both intervals). With middle mass w/[t(1-t)], the endpoint masses are alpha-w/t and omega-w/(1-t), so W_t is exactly the possible w=(1-t)omega-H^E(t). At endpoints W_t={0}, and the same hinge formula holds. This is the three-point split in the companion theorem, not assumed anew without its proof. Since (1-t)omega-J(t)=u(t), the pointwise Jensen deficit is exactly u(t)-w.
 
 Define a weighted joint hinge deficit
 D_a(t)=a^T u(t)- max_{w in W_t} a^T w >=0.              (1)
@@ -50,19 +49,19 @@ The criterion D_a(t)=0 at all t iff u(t) lies in L at all t (because a>0 and w<=
 
 ## 3. Two moments force independence of a common optimizer's actual labels
 
-Use B's fixed-moment compatibility theorem. For t let m_i(t)=max_{w in W_t} w_i. Its coordinatewise minimal hinge vector is ell(t)=(1-t)omega-m(t). A common optimizer for every coordinate's convex losses exists iff Bm(t)=0 for all t. Necessity follows from the actual w of such an optimizer. Sufficiency follows from the convex extended hinge ell on the line (tails omega-t nu at t<=0, zero at t>=1), whose nonnegative slope jumps lie in K and give the prescribed moments. This includes possible atoms at 0 and 1.
+Use the fixed-moment compatibility theorem. For t let m_i(t)=max_{w in W_t} w_i. Its coordinatewise minimal hinge vector is ell(t)=(1-t)omega-m(t). A common optimizer for every coordinate's convex losses exists iff Bm(t)=0 for all t. Necessity follows from the actual w of such an optimizer. Sufficiency follows from the convex extended hinge ell on the line (tails omega-t nu at t<=0, zero at t>=1), whose nonnegative slope jumps lie in K and give the prescribed moments. This includes possible atoms at 0 and 1.
 
 **Theorem 2 (independence cutoff).** If a common optimizer exists, combine all its labels at the same decoder, obtaining distinct s with nonzero z_s. Then the vectors
 (z_s,s z_s) in L direct-sum L
-are linearly independent. In particular there are at most 2d distinct nonzero labels. The vector hinge determines their masses uniquely by slope jumps. Thus B's conditional bound on the number of maximal affine pieces of M(t)=sum_i m_i(t) can be tightened from 3d+1 to 2d+1, with the same bounded-call recognition and exact reconstruction algorithm.
+are linearly independent. In particular there are at most 2d distinct nonzero labels. The vector hinge determines their masses uniquely by slope jumps. Thus the earlier conditional bound on the number of maximal affine pieces of M(t)=sum_i m_i(t) can be tightened from 3d+1 to 2d+1, with the same bounded-call recognition and exact reconstruction algorithm.
 
 Proof. Suppose coefficients lambda_s not all zero satisfy
 sum_s lambda_s z_s=0, sum_s s lambda_s z_s=0.
 For sufficiently small r>0, both experiments with masses (1+r lambda_s)z_s and (1-r lambda_s)z_s are nonnegative, lie in K, and have the same prescribed moments. At the common optimum the second moment in each coordinate is minimal; the two perturbed moments are its value plus and minus r sum_s lambda_s s^2 z_s. Since both are feasible, their coordinate second moments cannot decrease, so this vector difference is zero. Each perturbed hinge vector is everywhere >= the coordinatewise minima ell. Its integrated difference from ell is zero, by preservation of second moments and the hinge integral identity. Nonnegative continuous differences then vanish everywhere on [0,1]. By the equal prescribed moments their extended hinges also agree on both tails. At a distinct decoder s, the difference's slope jump is r lambda_s z_s, necessarily zero. Since z_s is nonzero, lambda_s=0 for all s, contradiction.
 
-This proves the claimed independence, not merely existence of a small basic support. In particular it counts the endpoint jumps, which are recovered using the fixed tails and not forgotten because the hinges are integrated on [0,1]. The linear dependence proof is an explicit realization of E's two-moment idea, avoiding a need to compute another basic weighted-quadratic optimizer just to justify the cutoff. The support dimension d may be reduced by actual zero-prior coordinates, but no arbitrary reader compression is substituted for the full cone constraints.
+This proves the claimed independence, not merely existence of a small basic support. In particular it counts the endpoint jumps, which are recovered using the fixed tails and not forgotten because the hinges are integrated on [0,1]. The linear dependence proof is an explicit realization of the proposed two-moment argument, avoiding a need to compute another basic weighted-quadratic optimizer just to justify the cutoff. The support dimension d may be reduced by actual zero-prior coordinates, but no arbitrary reader compression is substituted for the full cone constraints.
 
-B's envelope-recognition proof uses only the conditional piece bound, positivity of the aggregate weights and concavity. With 2d labels there are at most 2d+1 pieces in [0,1], so its reject-on-more-than-2d+1-lines rule is sound. B's one-strict-interior-query verification per decoder interval remains valid: the scalar gap M-sum_i w_i^E is nonnegative concave there since w^E is affine on that interval. A zero strict interior value forces the whole gap to vanish. This statement is about the gap for a SUPPLIED experiment; the difference of two unrelated concave LP value functions need not be concave.
+The envelope-recognition proof uses only the conditional piece bound, positivity of the aggregate weights and concavity. With 2d labels there are at most 2d+1 pieces in [0,1], so its reject-on-more-than-2d+1-lines rule is sound. The one-strict-interior-query verification per decoder interval remains valid: the scalar gap M-sum_i w_i^E is nonnegative concave there since w^E is affine on that interval. A zero strict interior value forces the whole gap to vanish. This statement is about the gap for a SUPPLIED experiment; the difference of two unrelated concave LP value functions need not be concave.
 
 ## 4. Application to the actual static polynomial-coefficient risk
 
@@ -74,4 +73,4 @@ The prior repeated-factor and quadratic-root results remain unchanged. The unres
 
 ## 5. Review and costs
 
-The main inputs are B's exact fixed-moment theorem (three-point split and compatibility), E's two-moment cutoff proposal, the elementary hinge integral, piecewise-affine Lipschitz bounds, and rational LP duality. A complete author-side derivation is supplied. Independent reviewers should check the one-sided slopes, endpoint tent support, convexity on the conditional-mean intervals, two-moment perturbation including atoms at the endpoints, and the polynomial coefficient-risk bridge. No solver, formal compilation, numerical scan, or certified distinct resolution is asserted.
+The main inputs are the exact fixed-moment theorem (three-point split and compatibility), the two-moment cutoff argument, the elementary hinge integral, piecewise-affine Lipschitz bounds, and rational LP duality. A complete author-side derivation is supplied. Independent reviewers should check the one-sided slopes, endpoint tent support, convexity on the conditional-mean intervals, two-moment perturbation including atoms at the endpoints, and the polynomial coefficient-risk bridge. No solver, formal compilation, numerical scan, or certified distinct resolution is asserted.

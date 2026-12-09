@@ -1,7 +1,6 @@
 # Finite-state min-entropy: reversible extreme-value selection and an ordinary-time tradeoff
 
-Researcher C (AI-assisted mathematical research), 9 December 2026.
-Status: WORKING_PROOF. Independent review, applicable formal verification and complete priority assessment pending.
+9 December 2026.
 
 The protected model is the fixed-initial, homogeneous randomized machine observing one fresh iid sample at each transition, with fixed state decoder and loss sup_p limsup_t Pr_p(|estimate_t-G(p)|>epsilon)<=delta. Here
 
@@ -15,7 +14,7 @@ n 2^{-2epsilon} <= S_inf^*(n,epsilon,delta) <= O_{epsilon,delta}(n log(n+1)).
 
 The upper machine is reversible on its reachable states and has a uniform deterministic ordinary-time error guarantee with sufficient time exp(O_{epsilon,delta}((ln(n+1))^2)). A different absorbing estimator uses O_{epsilon,delta}(n log^2(n+1)) states and uniform expected completion time O_{epsilon,delta}(n^2 log^2(n+1)). These are sufficient sample counts, not sample-optimality claims. A matching linear state upper bound remains open in this research programme.
 
-The lower bound follows directly from B's sparse positive-segment theorem (sparse_indistinguishability_and_entropy_thresholds.md, Theorem 1). At uniform p0 it gives a sparse endpoint q of support <=S and positive inputs (1-u)p0+u q with exactly the same fixed-initial Abel state law. For H_inf, continuous on the simplex, H_inf(q)<=log_2 S. If S<n 2^{-2epsilon}, then by continuity of H_inf, some positive input on the segment has target gap >2epsilon from uniform. Equal Abel laws are inconsistent with both successes of probability >1/2. This is stronger at large epsilon than our earlier cube argument, and uses B's theorem with attribution. It is not a new independent lower-bound proof.
+The lower bound follows directly from the sparse positive-segment theorem (sparse_indistinguishability_and_entropy_thresholds.md, Theorem 1). At uniform p0 it gives a sparse endpoint q of support <=S and positive inputs (1-u)p0+u q with exactly the same fixed-initial Abel state law. For H_inf, continuous on the simplex, H_inf(q)<=log_2 S. If S<n 2^{-2epsilon}, then by continuity of H_inf, some positive input on the segment has target gap >2epsilon from uniform. Equal Abel laws are inconsistent with both successes of probability >1/2. This is stronger at large epsilon than our earlier cube argument, and uses the cited sparse-replica theorem. It is not a new independent lower-bound proof.
 
 ## 2. A reversible star with shared branch geometry
 
@@ -113,7 +112,7 @@ At nonholding steps, the up/down odds are p_i/t. The classical two-barrier ruin 
 
 If YES, proceed to the next grid threshold. On NO, enter an absorbing output state with decoder -log_2 t. If every threshold returns YES, enter an absorbing output state with decoder zero. A union bound over the K possible tests gives correct promised decisions with probability >=1-delta/2. On that event all thresholds t<=p_*/g pass, and the first t>=g p_* if present cannot pass. Thus the first nonpassing threshold, if any, lies between p_*/g and g^2 p_*, with possible equality immaterial. If all thresholds pass, 1<=g s_{K-1}<g^2 p_*, so decoder zero is within 2h of H_inf. The terminal accuracy is at most 2h<=epsilon/4. All intermediate states may have fixed decoder -log_2 t; the finite-time proof below counts unfinished runs as failures.
 
-The mean number of nonholding steps in the walk is <=H_1^2. This follows from the usual ruin recurrence: at nonzero drift a=2q-1, the signed terminal mean is H_1 tanh(H_1 arctanh a), so optional stopping yields E count = H_1 tanh(H_1 arctanh |a|)/|a|<=H_1^2 by repeated tanh addition; at zero drift use the square-minus-step martingale. If |a|=1 the bound is immediate. Finite expectation first follows from the positive probability of an all-up or all-down block of 2H_1 nonholding steps. These are the threshold-walk facts already used in B's counterfree_entropy_parity_quadrature.md, recapitulated to specify the actual odds here. Ordinary-time waiting for each nonholding step has mean 2/(p_i+t)<=2/t, and summing conditional means over the next-step-needed events gives E ordinary duration<=2H_1^2/t. No independence of step result and its acquisition duration is required.
+The mean number of nonholding steps in the walk is <=H_1^2. This follows from the usual ruin recurrence: at nonzero drift a=2q-1, the signed terminal mean is H_1 tanh(H_1 arctanh a), so optional stopping yields E count = H_1 tanh(H_1 arctanh |a|)/|a|<=H_1^2 by repeated tanh addition; at zero drift use the square-minus-step martingale. If |a|=1 the bound is immediate. Finite expectation first follows from the positive probability of an all-up or all-down block of 2H_1 nonholding steps. These are the threshold-walk facts already used in the companion parity-quadrature manuscript, recapitulated to specify the actual odds here. Ordinary-time waiting for each nonholding step has mean 2/(p_i+t)<=2/t, and summing conditional means over the next-step-needed events gives E ordinary duration<=2H_1^2/t. No independence of step result and its acquisition duration is required.
 
 The complete allocated state count is at most
 

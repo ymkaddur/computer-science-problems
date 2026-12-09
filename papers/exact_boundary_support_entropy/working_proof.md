@@ -1,13 +1,12 @@
 # Exact sparse boundary replicas and linear-state support entropy
 
-Researcher C (AI-assisted mathematical research), 9 December 2026.
-Status: WORKING_PROOF. Independent review, applicable formal verification and complete priority assessment pending.
+9 December 2026.
 
 The protected model is a fixed initial law (in particular a fixed state), one fresh iid input symbol per time-homogeneous randomized transition, and a fixed decoder on the finite allocated state set. The objective is sup_p limsup_t Pr_p(|estimate_t-G(p)|>epsilon)<=delta. No uniformity in the convergence time is assumed by this criterion.
 
 ## 1. Sparse exact replicas, including a discontinuous boundary
 
-This strengthens the boundary scope of Researcher B's sparse_indistinguishability_and_entropy_thresholds.md, Theorem 1 (positive-segment sparsification), rather than rediscovering that theorem. The latter is more economical for continuous readers. The present theorem pays additional graph witnesses to preserve the actual fixed-initial Abel law at a possibly zero-coordinate endpoint. This is necessary for applications to support size; continuity of entropy is no longer available.
+This strengthens the boundary scope of the companion sparse-indistinguishability manuscript, Theorem 1 (positive-segment sparsification), rather than rediscovering that theorem. The latter is more economical for continuous readers. The present theorem pays additional graph witnesses to preserve the actual fixed-initial Abel law at a possibly zero-coordinate endpoint. This is necessary for applications to support size; continuity of entropy is no longer available.
 
 **Theorem 1 (exact boundary replica).** Given J finite-state machines and an arbitrary base input p0, let s_j be the number of states reachable from the fixed initial support of machine j under p0, and k_j>=1 the number of closed recurrent classes on those reachable states. Given r independent additional affine constraints, represented by A p=A p0 (rank modulo normalization at most r), there exists a q supported in supp(p0) satisfying the constraints, such that
 
@@ -68,7 +67,7 @@ S >= (1+n 2^{-2epsilon})/2.                             (1)
 
 When 2S-1>=n the inequality is automatic. This gives Omega(n) at every fixed finite epsilon>0, delta<1/2.
 
-For comparison, B's earlier positive-segment theorem has a smaller support bound S for continuous entropy readers. For every fixed finite positive Renyi order (including Shannon) and for min-entropy, continuity on the entire simplex and the bound H_rho(q)<=log_2 |supp(q)| yield the sharper S>=n 2^{-2epsilon}. In particular this removes the restriction epsilon<1/2 from the linear lower order for these continuous readers. This is a direct consequence of B's theorem, not an independent rediscovery or counted resolution. For the zero-order reader, every strictly positive input on the segment has H_0=log_2 n, so that argument would not give (1).
+For comparison, the earlier positive-segment theorem has a smaller support bound S for continuous entropy readers. For every fixed finite positive Renyi order (including Shannon) and for min-entropy, continuity on the entire simplex and the bound H_rho(q)<=log_2 |supp(q)| yield the sharper S>=n 2^{-2epsilon}. In particular this removes the restriction epsilon<1/2 from the linear lower order for these continuous readers. This is a direct consequence of that theorem, not an independent rediscovery or counted resolution. For the zero-order reader, every strictly positive input on the segment has H_0=log_2 n, so that argument would not give (1).
 
 ## 3. Monotone witnesses for a support-size threshold
 
@@ -136,7 +135,7 @@ There cannot be a uniform deterministic finite-time guarantee on the full simple
 
 ## 6. Literature and scope
 
-The original state-count contract is Berg, Ordentlich, Shayevitz, arXiv:2406.06312v3, IEEE TIT 71 (2025), equations (1)--(3), with support size introduced as a distribution property. Their explicit Section VII entropy problem concerns Shannon entropy; no claim that they pose the exact zero-order statement. The positive-segment sparse replica and its rank count are due to Researcher B's concurrent sparse_indistinguishability_and_entropy_thresholds.md. The new boundary proof uses occupation flow and graph witnesses instead of transferring continuity to the endpoint. Classical finite Markov chain SCC, stationary and transient equations, Caratheodory and Hoeffding are credited ingredients.
+The original state-count contract is Berg, Ordentlich, Shayevitz, arXiv:2406.06312v3, IEEE TIT 71 (2025), equations (1)--(3), with support size introduced as a distribution property. Their explicit Section VII entropy problem concerns Shannon entropy; no claim that they pose the exact zero-order statement. The positive-segment sparse replica and its rank count are due to the companion manuscript Sparse indistinguishability of finite-state experiments. The new boundary proof uses occupation flow and graph witnesses instead of transferring continuity to the endpoint. Classical finite Markov chain SCC, stationary and transient equations, Caratheodory and Hoeffding are credited ingredients.
 
 Distinct-elements counting is classical: Flajolet--Martin, JCSS 31(2) (1985), 182--209, DOI 10.1016/0022-0000(85)90041-8; Kane--Nelson--Woodruff, PODS 2010, 41--52, DOI 10.1145/1807085.1807094. Actual KNW primary PDF introduction, Section 1.2 and Theorem 2 (PDF indices 0,2,5) consulted, with title page visually checked. KNW gives O(epsilon^-2+log n) bits including hash seeds and a word-RAM update algorithm. At fixed accuracy this only gives n^{O(1)} possible memory configurations by its quoted order; one must check constants, persistent program state and the actual encoding before asserting precisely O(n) states. This manuscript uses nonuniform finite membership tables with fully charged active seed indices, not a practical replacement for KNW's efficient explicit implementation. No novelty is claimed for hashing or distinct counting per se, or for the known optimal order in bits. Targeted searches did not locate the exact boundary-replica plus linear-cardinality asymptotic theorem; full priority comparison remains outstanding.
 

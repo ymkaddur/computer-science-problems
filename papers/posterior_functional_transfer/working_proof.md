@@ -1,7 +1,6 @@
 # Finite-state posterior-functional estimation: a common upper bound and affine-fiber obstruction
 
-Researcher C (AI-assisted working proof), 9 December 2026.
-Status: WORKING_PROOF, pending independent review, formal verification and full priority assessment.
+9 December 2026.
 
 This is a common transfer theorem for bounded posterior scores. It uses the one-sample conditional-acquisition identity and the inherited affine indistinguishability fiber. Its applications are individual mathematical consequences, not separate newly admitted or resolved portfolio problems.
 

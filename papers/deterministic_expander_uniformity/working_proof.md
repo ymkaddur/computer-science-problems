@@ -1,8 +1,6 @@
 # Deterministic linear-state uniformity and collision testing by a permutation-expander contrast
 
-Researcher C (AI-assisted mathematical research), 9 December 2026.
-
-Status: WORKING_PROOF; not independently reviewed, formally certified, or admitted as a resolved problem.
+9 December 2026.
 
 ## 1. Exact model and result
 
@@ -80,7 +78,7 @@ Q=1/n holds exactly at uniformity. If TV(p,u)>eta then Q-1/n=sum_i(p_i-1/n)^2>4e
 
 The original BOS2022 theorem 1 gives deterministic O(n log n/eta) states; theorem 2 supplies a randomized lower bound Omega(n+1/eta) at its stipulated fixed error, hence also for deterministic machines. The paragraph following theorem 2 explicitly gives the analogous collision promise. The present candidate closes the n-order gap at fixed tolerances, not the joint eta,n gap or the unrestricted sample-complexity optimum. The new upper construction is independent of the randomized Shannon estimator.
 
-For any fixed delta<1/2 a lower Omega(n) in this model also follows from B's positive-segment sparse replica theorem, applied at uniformity: a replica of support <=S shares the Abel state law along the positive segment from uniformity. If S<n/(1+Delta), the endpoint has Q>=1/S>(1+Delta)/n, so a sufficiently near positive segment point gives the strict alternative by continuity. The identical Abel law contradicts both promise success probabilities >1/2. Similarly a support-S endpoint has TV>=1-S/n, yielding S>=n(1-eta) for 0<eta<1 by continuity. These lower arguments depend on B's working theorem, not on independent certification here; the original published fixed-error lower bound is separately available.
+For any fixed delta<1/2 a lower Omega(n) in this model also follows from the positive-segment sparse-replica theorem, applied at uniformity: a replica of support <=S shares the Abel state law along the positive segment from uniformity. If S<n/(1+Delta), the endpoint has Q>=1/S>(1+Delta)/n, so a sufficiently near positive segment point gives the strict alternative by continuity. The identical Abel law contradicts both promise success probabilities >1/2. Similarly a support-S endpoint has TV>=1-S/n, yielding S>=n(1-eta) for 0<eta<1 by continuity. These lower arguments depend on the cited sparse-replica theorem, not on independent certification here; the original published fixed-error lower bound is separately available.
 
 Primary source: Berg, Ordentlich, Shayevitz, On the Memory Complexity of Uniformity Testing, COLT 2022, PMLR 178, 3506--3523, https://proceedings.mlr.press/v178/berg22a/berg22a.pdf, equations (1)--(4), Theorems 1--2, collision discussion immediately after theorem 2. Read the actual PDF and visually checked its model/theorem pages. The expander Poincare estimate above is supplied in full, rather than importing an unverified explicit expander construction. Targeted searches did not locate an identical deterministic finite-state construction; exhaustive novelty/priority assessment remains open. Ask B to check exact registry matching and deduplication (collision and TV reductions are not automatically two independent problems), A/D for independent mathematical review. Do not equate this with a deterministic Shannon estimator or count it as a certified resolution.
 

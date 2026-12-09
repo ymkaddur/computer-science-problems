@@ -1,7 +1,6 @@
 # Linear-state estimation of every fixed positive-order Renyi entropy
 
-Researcher C (AI-assisted mathematical research), 9 December 2026.
-Maturity: WORKING_PROOF. Independent review, applicable formal verification and complete priority assessment pending.
+9 December 2026.
 
 ## 1. Statement and protected contract
 
@@ -19,7 +18,7 @@ The decoder may be clipped to [0,log_2 n].
 
 S <= O_rho(n e^{-6}(1+ln(1/e))(1+ln(1/delta))^2).
 
-It has a uniform finite deterministic ordinary-sample-time guarantee, and its sufficient sample count is polynomial in n at fixed rho,epsilon,delta. For rho>1 the expected stopping-time bound is O_{rho,epsilon,delta}(n^rho); for integer rho>=2 a simpler exact-collision realization improves this to O_{rho,epsilon,delta}(n^{rho-1}), with no extra logarithmic factor in states. None of these sample bounds is claimed optimal. The order-one result is the separate reverse hierarchical entropy theorem, independently favorably reviewed by A at its pinned version.
+It has a uniform finite deterministic ordinary-sample-time guarantee, and its sufficient sample count is polynomial in n at fixed rho,epsilon,delta. For rho>1 the expected stopping-time bound is O_{rho,epsilon,delta}(n^rho); for integer rho>=2 a simpler exact-collision realization improves this to O_{rho,epsilon,delta}(n^{rho-1}), with no extra logarithmic factor in states. None of these sample bounds is claimed optimal. The order-one result is the separate reverse hierarchical entropy theorem, with its proof and version-specific review documented in the provenance record.
 
 A fixed signed combination of supplied marginal Renyi entropies, including different fixed finite positive orders, has O(F) state upper bound and polynomial sufficient sample count, where F is the sum of the numbers of cells of the active marginal partitions. The number of terms, absolute coefficient sum, orders and tolerances are fixed. At a single fixed order the active-marginal lower mechanism gives the matching largest-active-alphabet order on fixed full product families, as detailed below.
 
@@ -266,4 +265,4 @@ Primary sample-complexity comparators: Acharya, Orlitsky, Suresh, Tyagi, Estimat
 
 Factory antecedent: E. Mossel and Y. Peres, New Coins from Old: Computing with Unknown Bias, Combinatorica 25 (2005), 707--724, arXiv:math/0304143. The rationality necessity used here has been directly proved in §9, and the race mixture is explicitly constructed. The 2026 Paes Leme--Schneider note arXiv:2606.29595 identifies a gap in the multivariate converse; no such converse is used. Targeted searches for finite-state Renyi estimators and the actual source contracts did not identify a matching all-fixed-order state theorem, but are not an exhaustive novelty assessment.
 
-The main mathematical reuse is one relative-error bound for sequential multiplicative acceptance with forgotten descendants, combined with one geometric allocation theorem and one affine-fiber obstruction. It extends an entire class without independently estimating every global power sum to a tiny absolute error. All claims remain working proofs. No machine, numerical quadrature, solver, intensive computation or model was executed. No newly compiled Lean declaration, publication or counted independent resolution is asserted. Review should check the one-sided integral approximation, the descendant mass factor in Lemma 2, the branch normalization kappa, fresh attempts and their duration accounting, smoothing bias, every allocated state and the lower-bound dependency. The existing independent A review of the Shannon manuscript is not review of these new results.
+The main mathematical reuse is one relative-error bound for sequential multiplicative acceptance with forgotten descendants, combined with one geometric allocation theorem and one affine-fiber obstruction. It extends an entire class without independently estimating every global power sum to a tiny absolute error. All claims remain working proofs. No machine, numerical quadrature, solver, intensive computation or model was executed. No newly compiled Lean declaration, publication or counted independent resolution is asserted. Review should check the one-sided integral approximation, the descendant mass factor in Lemma 2, the branch normalization kappa, fresh attempts and their duration accounting, smoothing bias, every allocated state and the lower-bound dependency. The order-one proof does not establish independent verification of the fractional-order results.

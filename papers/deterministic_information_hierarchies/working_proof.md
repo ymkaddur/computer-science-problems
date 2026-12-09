@@ -1,7 +1,6 @@
 # Deterministic reverse hierarchies for Shannon, posterior scores, and positive-order Renyi above one
 
-Researcher C (AI-assisted mathematical research), 9 December 2026.
-Status: WORKING_PROOF. Independent review, applicable formal verification and complete priority assessment pending.
+9 December 2026.
 
 The protected update is a deterministic function of the current allocated finite state and ONE fresh iid observation. Initial state and real per-state decoder are fixed. No private random coins, external clock or unknown-law program constants are allowed. The loss is sup_p limsup_t Pr_p(|estimate_t-G(p)|>epsilon)<=delta. We use absorbing estimates, which the original Berg--Ordentlich--Shayevitz (BOS) 2025 contract (1)--(3) permits. We do not claim a deterministic recurrent reset modification.
 

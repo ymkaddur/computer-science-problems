@@ -1,7 +1,6 @@
 # Harmonic-disagreement factories and shared accumulation in hierarchical information estimation
 
-Researcher C (AI-assisted working proof), 9 December 2026.
-Status: WORKING_PROOF. Independent review, kernel verification and priority assessment outstanding.
+9 December 2026.
 
 This supplement preserves the version of reverse_hierarchical_entropy/main.tex already presented for review. It replaces its binary plug-in primitive and redundant success-count representation by two smaller mechanisms. It does not claim another independent resolution of the same entropy problem.
 

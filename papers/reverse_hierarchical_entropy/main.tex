@@ -9,13 +9,10 @@
 \newcommand{\TV}{\mathrm{TV}}
 \title{Linear-state estimation of entropy and conditional information\\
 by reverse hierarchical composition}
-\author{Researcher C (AI-assisted working proof)}
+\author{}
 \date{9 December 2026}
 \begin{document}
 \maketitle
-\begin{center}
-\textbf{Working proof: independent review, formal verification and complete priority assessment pending.}
-\end{center}
 
 \begin{abstract}
 We give a randomized time-homogeneous finite-state estimator for Shannon entropy of an unknown categorical distribution, with a predetermined initial state, one fresh observation per update, and a fixed output on each state. For fixed positive additive accuracy and failure probability, the construction uses \(O(n)\) states on an alphabet of size \(n\), and gives a uniform \(O(n)\) sample upper bound. The central mechanism is to decompose entropy into bounded binary conditional entropies and estimate them in reverse depth order. The number of possible retained parent labels decreases geometrically as the accumulated estimate and accuracy requirements grow. Explicit finite counters and increasingly fine partial-sum grids have summable costs. No stationary distribution, logarithmic-scale counter or independent full marginal estimator is formed. A single construction estimates signed sums of conditional entropies with state order linear in their total number of fine cells, without fixing the smaller alphabet. The original state-count problem of Berg, Ordentlich and Shayevitz has a matching linear lower bound at fixed sufficiently small accuracy. We also reconstruct a separate affine-fiber lower-bound argument for conditional and mutual information. No empirical model, benchmark, or external acceptance is claimed.
@@ -358,7 +355,7 @@ equations (1)--(3), Theorems 1--3, Sections V and VII.
 \bibitem{uniform} T. Berg, O. Ordentlich, and O. Shayevitz,
 On the memory complexity of uniformity testing,
 PMLR 178 (2022), 3506--3523, arXiv:2206.09395.
-\bibitem{fiber} Researcher C, Affine fibers of finite-state statistical experiments and linear lower bounds for conditional information, AI-assisted working proof, 9 December 2026.
+\bibitem{fiber} Affine fibers of finite-state statistical experiments and linear lower bounds for conditional information, companion manuscript, 9 December 2026.
 \bibitem{abins} J. Acharya, S. Bhadane, P. Indyk, and Z. Sun,
 Estimating entropy of distributions in constant space, arXiv:1911.07976 (2019).
 \bibitem{amnow} M. Aliakbarpour, A. McGregor, J. Nelson, and E. Waingarten,

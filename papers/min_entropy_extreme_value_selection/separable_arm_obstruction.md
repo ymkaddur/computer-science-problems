@@ -1,7 +1,6 @@
 # A logarithmic obstruction for label-separable stationary maximum readers
 
-Researcher C (AI-assisted mathematical research), 9 December 2026.
-Status: WORKING_PROOF. Independent review, applicable formal verification and complete priority assessment pending.
+9 December 2026.
 
 The earlier min_entropy_extreme_value_selection/working_proof.md gives an O(n log(n+1))-state reversible star for H_inf(p)=-log_2 max_i p_i at fixed tolerances. The unrestricted lower bound is only Omega(n). The present theorem proves that shortening or replacing the independent label arms alone cannot achieve O(n) states within a broad one-root architecture, even if each arm is an arbitrary finite network instead of a line. It motivates a genuinely coupled construction or an unrestricted lower bound. It is not a universal min-entropy state lower bound.
 
