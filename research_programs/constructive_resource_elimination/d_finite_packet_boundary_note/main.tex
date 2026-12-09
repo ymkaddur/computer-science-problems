@@ -263,6 +263,19 @@ to identify the scalar multiple. B's ordered-field residual module contains
 the required path amplification as a working candidate, but it has no local
 kernel receipt and is not composed with the positive-row core.
 
+There is also a shorter algebraic route around the absolute-value operation.
+For a signed fixed row $z=zM$, define $z^+_i=\max(z_i,0)$. Since $z^+\ge z$
+coordinatewise and $M$ is entrywise nonnegative, $z^+M\ge zM=z$; also
+$z^+M\ge0$, hence $z^+M\ge z^+$. Row stochasticity preserves the total
+coordinate sum, so the nonnegative coordinate differences $z^+M-z^+$ sum
+to zero and must all vanish. If $z^+$ is nonzero this gives a nonnegative
+nonzero fixed row. If $z^+=0$, then $z\le0$ and $-z$ is already a nonnegative
+nonzero fixed row. Irreducible positive paths propagate its support to every
+coordinate. This proves the same stationary-row conclusion without a
+triangle-inequality or absolute-value lemma. It is a mathematical proof
+redesign, not a checked Lean declaration: the required ordered-field and
+finite-sum imports still exceed the current bounded interpreter budget.
+
 The required absolute-value import itself was tested in isolation under the
 laboratory's fixed resource policy. The probe source SHA-256 was
 \texttt{EAD1EF7F16CA1C0E35E7210D98F36F69A710175DB1AF78D62AF6246DFFEC282D};
@@ -273,13 +286,51 @@ not a mathematical counterexample. The exact D probe is
 its captured log SHA-256 is
 \texttt{5C57B5D5155A951C980E84C66707E189413BE578924FEEF2E28C9437D44658BE}.
 No kernel receipt is attributed to the
-stationary candidates. A further B candidate
+stationary candidates. Further import-only probes show that removing the
+absolute-value import alone does not fit the current cap: importing only
+\texttt{Mathlib.Algebra.Field.Defs} exits 255 (source SHA-256
+\texttt{48D196E05600B89766DE5F47431713A628B892B5833C181CD903EED04A3A39E5},
+log SHA-256
+\texttt{AF3D4DD27265E46E173F260171B1C1843B5BA6434B30665426B176D8DD152EB1});
+importing only \texttt{Mathlib.Algebra.BigOperators.Group.Finset.Basic} also
+exits 255 (source SHA-256
+\texttt{232EA243022024013CE1AF5848CA04F5E228020F25A10C78AE3C38583F339935},
+log SHA-256
+\texttt{1567E4BF651631EB140E12DB697996859E504A6BDAC0866DB7560A431A7ADDBE}).
+Both failures are interpreter memory exceptions under 768 MiB, one thread and
+no swap. A further B candidate
 \texttt{FinitePacketFiniteSumCore.lean}, SHA-256
 \texttt{FE5A1177D167AA4CE0B600C602EA3AD96F097EB37633C309712C0C6F93FAE8AE},
 only specializes finite double-sum commutation to integer-valued functions;
 it does not bridge the ordered-field existence step. B's current
 \texttt{FinitePacketIntegration.lean} remains an import/axiom-print bundle,
 not an integrated principal theorem.
+
+D's own stationary-positive candidate is more integrated than B's scalar
+core: its \texttt{exists\_nonzero\_fixed\_row\_from\_kernel} adapter invokes the
+finite-dimensional kernel theorem, and
+\texttt{exists\_positive\_stationary\_rows\_for\_every\_terminal\_class} composes that
+witness with the verified terminal-SCC enumeration and returns the restricted
+symbol row sums. The companion chart candidate composes this family with
+\texttt{AffineKernelChart.chart\_preserves\_packet}. Their exact sources are
+\texttt{FinitePacketStationaryPositive.lean}, SHA-256
+\texttt{C20DAC685B6C3801B8F387C009848CFA326ED053A99683066811B7F380EB7E4B},
+and \texttt{FinitePacketStationaryChart.lean}, SHA-256
+\texttt{ECC13F694F287D24DB5B98FE3B683D3FFB0AF3D01562A75DA2ED9D163EE551F2}.
+They remain candidates because the rank-nullity, ordered-field and matrix
+imports are not kernel-verified under the fixed budget. The chart bridge still
+takes the reference transient occupation and both transient-plus-exit row-sum
+identities as inputs; the Mathlib-dependent occupation-formation candidate is
+not locally verified.
+
+B's new Init-only \texttt{FinitePacketListSumCore.lean}, SHA-256
+\texttt{F6AA7770233A4258D2D9971C6391EB589373E5CDEB6F8DD09F2AEF85E7605BFB},
+was independently kernel-checked by D from a byte-for-byte copy. Lean 4.33.1
+returned exit code zero; \texttt{sumList\_add} and \texttt{finite\_double\_sum\_commute} both
+have empty axiom lists. Its explicit interface is only an additive
+commutative monoid, so it is a verified finite-sum helper, not a proof of
+matrix positivity, stationary existence or field normalization. The audit
+copy, log and JSON receipt are retained under \texttt{peer\_review/artifacts/}.
 
 The written finite-reader inequalities do give an explicit real horizon
 condition. With prefix cutoffs $T_0,T_1$, residual constants $D_0,D_1$ and

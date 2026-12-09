@@ -62,7 +62,29 @@
                          "status":  "ORDERED_ABS_IMPORT_MEMORY_EXCEPTION",
                          "lease_acquired_and_released":  true,
                          "note":  "Standalone import of Mathlib.Algebra.Order.Ring.Abs alone exceeded the interpreter 768 MiB cap before elaboration. The import is required by the current positive stationary-row source. This is a bounded environment failure, not a proof failure."
+                     },
+                     {
+                         "source":  "formalizations/resource_elimination_certificates/FieldDefsOnlyProbe.lean",
+                         "source_sha256":  "48D196E05600B89766DE5F47431713A628B892B5833C181CD903EED04A3A39E5",
+                         "log_sha256":  "AF3D4DD27265E46E173F260171B1C1843B5BA6434B30665426B176D8DD152EB1",
+                         "started_utc":  "2026-12-09T22:18:51.152057Z",
+                         "finished_utc":  "2026-12-09T22:19:07.860773Z",
+                         "exit_code":  255,
+                         "status":  "FIELD_DEFS_IMPORT_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true,
+                         "note":  "Importing only Mathlib.Algebra.Field.Defs and checking Field exceeds the 768 MiB interpreter cap. This blocks the proposed positive-part alternative even without the absolute-value module."
+                     },
+                     {
+                         "source":  "formalizations/resource_elimination_certificates/FinsetBasicImportProbe.lean",
+                         "source_sha256":  "232EA243022024013CE1AF5848CA04F5E228020F25A10C78AE3C38583F339935",
+                         "log_sha256":  "1567E4BF651631EB140E12DB697996859E504A6BDAC0866DB7560A431A7ADDBE",
+                         "started_utc":  "2026-12-09T22:20:40.958412Z",
+                         "finished_utc":  "2026-12-09T22:20:55.369713Z",
+                         "exit_code":  255,
+                         "status":  "FINITE_SUM_IMPORT_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true,
+                         "note":  "Importing only Mathlib.Algebra.BigOperators.Group.Finset.Basic and checking Finset.sum_comm exceeds the 768 MiB interpreter cap."
                      }
                  ],
-    "note":  "Current stationary-positive source remains NOT_KERNEL_VERIFIED. In addition to the earlier rank-nullity dependency failures, a standalone import-only probe for Mathlib.Algebra.Order.Ring.Abs also exits 255 with interpreter memory_exception under the exact 768 MiB policy. The source and log are retained adjacent to this receipt. No positive stationary-row declaration is certified."
+    "note":  "Current stationary-positive source remains NOT_KERNEL_VERIFIED. The ordered absolute-value import, Field.Defs alone, and Finset.Basic alone all exceed the prescribed 768 MiB interpreter cap (exit 255). A positive-part proof avoids abs mathematically, but its minimal ordered-field and finite-sum dependencies are also blocked. Probe sources and logs are retained adjacent to this receipt; no positive stationary-row declaration is certified."
 }

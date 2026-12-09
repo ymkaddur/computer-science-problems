@@ -22,6 +22,8 @@ The `InferenceCertificates` target also includes [FiniteSelectorLaw](Scientific/
 
 The ordered-field stationary-row attempt remains explicitly unverified. A retained import-only probe, [`OrderedAbsImportProbe.lean`](resource_elimination_certificates/OrderedAbsImportProbe.lean), shows that `Mathlib.Algebra.Order.Ring.Abs` alone exceeds the prescribed 768 MiB interpreter cap (exit 255); its source hash and failure log are recorded in the stationary-positive receipt. This is a resource failure before theorem elaboration, not a proof failure or a successful kernel check.
 
+A positive-part reformulation (`z⁺ = max(z,0)`) avoids absolute values mathematically, but its minimal imports are also blocked: importing only `Mathlib.Algebra.Field.Defs` and only `Mathlib.Algebra.BigOperators.Group.Finset.Basic` each exits 255 with an interpreter memory exception under the same cap. The exact probes and logs are retained beside the stationary-positive source and listed in its receipt. No new ordered-field declaration is thereby kernel-verified.
+
 Each target lists its actual module roots in the configuration. The affine-continuation development retains its existing short local imports and separate source root; no checked source was rewritten to make a new import facade. New reusable modules live under the `Scientific` namespace, grouped by the protected mathematical interface.
 
 ## Verification coverage
