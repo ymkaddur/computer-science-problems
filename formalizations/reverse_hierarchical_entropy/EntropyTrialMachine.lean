@@ -1,0 +1,123 @@
+import Init
+
+/-!
+# Finite-state transducer for one reverse-hierarchical entropy trial
+
+The transition system is parametric in a functor with `pure`.  This keeps the
+finite-state proof independent of the heavy probability stack; instantiating
+the functor with `PMF` gives the BOS transition kernel.
+
+The machine allocates one selection state, a Cartesian block of collection
+states, and two absorbing output states.  Invalid Cartesian counter
+combinations are harmless unreachable states.  Charging them makes the state
+count literal and avoids hiding representation costs.
+-/
+
+namespace ReverseHierarchicalEntropy
+
+/-- Program data for one layer/pair trial.  `parentOf` is used only on the
+selecting observation.  While collecting, `accepts` decides membership in the
+retained parent and `childOne` records the accepted child.  `terminalCoin k`
+implements the fixed program probability `h#(k/m)`. -/
+structure TrialSpec (Dist : Type → Type) [Pure Dist] [Functor Dist]
+    (Input Parent : Type) (sampleCount : Nat) where
+  parentOf : Input → Option Parent
+  accepts : Parent → Input → Bool
+  childOne : Parent → Input → Bool
+  terminalCoin : Fin (sampleCount + 1) → Dist Bool
+
+/-- Allocated trial state:
+
+* one selection state;
+* `Parent × Fin m × Fin (m+1)` collection states; and
+* two absorbing output states.
+-/
+abbrev TrialState (Parent : Type) (sampleCount : Nat) :=
+  Unit ⊕ ((Parent × Fin sampleCount × Fin (sampleCount + 1)) ⊕ Bool)
+
+def selectState {Parent : Type} {sampleCount : Nat} :
+    TrialState Parent sampleCount :=
+  Sum.inl ()
+
+def collectState {Parent : Type} {sampleCount : Nat}
+    (parent : Parent) (accepted : Fin sampleCount)
+    (ones : Fin (sampleCount + 1)) : TrialState Parent sampleCount :=
+  Sum.inr (Sum.inl (parent, accepted, ones))
+
+def doneState {Parent : Type} {sampleCount : Nat} (output : Bool) :
+    TrialState Parent sampleCount :=
+  Sum.inr (Sum.inr output)
+
+private def zeroAccepted {sampleCount : Nat} (hpositive : 0 < sampleCount) :
+    Fin sampleCount :=
+  ⟨0, hpositive⟩
+
+private def zeroOnes (sampleCount : Nat) : Fin (sampleCount + 1) :=
+  ⟨0, Nat.succ_pos sampleCount⟩
+
+/-- Increase the child-one counter when possible.  The fallback branch occurs
+only in invalid allocated Cartesian states and is unreachable from the stated
+initial state under the transition invariant. -/
+def bumpOnes {sampleCount : Nat} (ones : Fin (sampleCount + 1))
+    (childOne : Bool) : Fin (sampleCount + 1) :=
+  if childOne then
+    if h : ones.val < sampleCount then
+      ⟨ones.val + 1, Nat.succ_lt_succ h⟩
+    else ones
+  else ones
+
+/-- One homogeneous update using exactly one new input.  The only non-pure
+transition is the final fixed terminal coin. -/
+def trialTransition {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) :
+    TrialState Parent sampleCount → Input → Dist (TrialState Parent sampleCount)
+  | Sum.inl _, input =>
+      match spec.parentOf input with
+      | none => pure (doneState false)
+      | some parent => pure
+          (collectState parent (zeroAccepted hpositive) (zeroOnes sampleCount))
+  | Sum.inr (Sum.inl (parent, accepted, ones)), input =>
+      if spec.accepts parent input then
+        let nextOnes := bumpOnes ones (spec.childOne parent input)
+        if hnext : accepted.val + 1 < sampleCount then
+          pure (collectState parent ⟨accepted.val + 1, hnext⟩ nextOnes)
+        else
+          doneState <$> spec.terminalCoin nextOnes
+      else
+        pure (collectState parent accepted ones)
+  | Sum.inr (Sum.inr output), _ => pure (doneState output)
+
+theorem trialTransition_done {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (output : Bool) (input : Input) :
+    trialTransition spec hpositive (doneState output) input =
+      pure (doneState output) := rfl
+
+/-- Terminal output carried by a state. -/
+def trialOutput? {Parent : Type} {sampleCount : Nat} :
+    TrialState Parent sampleCount → Option Bool
+  | Sum.inr (Sum.inr output) => some output
+  | _ => none
+
+@[simp] theorem trialOutput_done {Parent : Type} {sampleCount : Nat}
+    (output : Bool) :
+    trialOutput? (doneState (Parent := Parent) (sampleCount := sampleCount) output) =
+      some output := rfl
+
+/-- Literal allocation formula.  `EntropyTrialCardinality.lean` identifies it
+with `Fintype.card (TrialState Parent sampleCount)` when Mathlib's cardinality
+library is available. -/
+def allocatedStateCount (parentCount sampleCount : Nat) : Nat :=
+  1 + parentCount * sampleCount * (sampleCount + 1) + 2
+
+theorem allocatedStateCount_formula (parentCount sampleCount : Nat) :
+    allocatedStateCount parentCount sampleCount =
+      1 + parentCount * sampleCount * (sampleCount + 1) + 2 := rfl
+
+end ReverseHierarchicalEntropy
+
+#print axioms ReverseHierarchicalEntropy.trialTransition_done
+#print axioms ReverseHierarchicalEntropy.allocatedStateCount_formula

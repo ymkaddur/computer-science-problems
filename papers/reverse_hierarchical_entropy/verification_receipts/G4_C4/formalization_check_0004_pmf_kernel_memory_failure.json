@@ -1,0 +1,48 @@
+{
+    "owner":  "QLA_CS_LAB_4_C_20261209",
+    "purpose":  "Bounded PMF trial-transition and support-invariant kernel check",
+    "checked_utc":  "2026-12-09T20:01:24Z",
+    "lean":  "4.33.1",
+    "threads":  1,
+    "cpu_limit_seconds":  27,
+    "wall_timeout_seconds":  28,
+    "memory_max_bytes":  805306368,
+    "memory_swap_max_bytes":  0,
+    "pids_max":  32,
+    "lean_internal_memory_limit_mb":  768,
+    "warning_as_error":  true,
+    "memory_controller":  "systemd-user-cgroup-v2",
+    "lease_owner":  "QLA_CS_LAB_4_C_20261209",
+    "lease_released_after_observed_exit":  true,
+    "attempts":  [
+                     {
+                         "source_sha256":  "27CB77505FB02472134A6ECA86E1DA39887A441B1694B38C5B63F7E6080D95DE",
+                         "import":  "Mathlib.Probability.ProbabilityMassFunction.Constructions",
+                         "failure":  "libc++abi: lean::memory_exception: excessive memory consumption detected at interpreter",
+                         "observed_exit_code":  134,
+                         "kernel_check":  "NOT_COMPLETED"
+                     },
+                     {
+                         "source_sha256":  "B5A8E152FBEEF13E1A21EF599365B5AE9FB05B8AD3DE0E86E512189D99B6088A",
+                         "import":  "Mathlib.Probability.ProbabilityMassFunction.Basic",
+                         "failure":  "libc++abi: lean::memory_exception: excessive memory consumption detected at interpreter",
+                         "observed_exit_code":  134,
+                         "kernel_check":  "NOT_COMPLETED"
+                     }
+                 ],
+    "runner":  {
+                   "lease_protocol":  "atomic CreateNew on generation_2/compute_lease.json; systemd-run transient service with MemoryMax=805306368, MemorySwapMax=0, TasksMax=32; 1 Lean thread",
+                   "powershell_sha256":  "9FE51693072530F459C76E5390D4C091A702649C2CED77D1E51699A2D43F9E9E",
+                   "shell_sha256":  "E51386ADF91AA0F9885D95D0A0C20611DC53A8D48A99DD08CFC996E0EFCF85B8"
+               },
+    "completed_declarations":  [
+                                   "ReverseHierarchicalEntropy.trialTransition_done",
+                                   "ReverseHierarchicalEntropy.allocatedStateCount_formula",
+                                   "ReverseHierarchicalEntropy.bumpOnes_le_of_counterInvariant"
+                               ],
+    "not_completed_declarations":  [
+                                       "ReverseHierarchicalEntropy.pmfTrialTransition_preserves_counterInvariant"
+                                   ],
+    "sorry_ax":  false,
+    "minimal_next_obligation":  "Obtain an authorized environment in which the Mathlib PMF import closure elaborates within the existing 805306368-byte cgroup and 27-second CPU ceiling; do not raise resource limits. Then kernel-check EntropyTrialPMF.lean at the recorded source hash."
+}

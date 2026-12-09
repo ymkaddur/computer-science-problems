@@ -1,0 +1,43 @@
+{
+    "owner":  "QLA_CS_LAB_4_C_20261209",
+    "purpose":  "Bounded kernel check of generic accepted/one counter invariant, triangular-to-rectangular bridge and reused shared-register arithmetic",
+    "checked_utc":  "2026-12-09T20:01:03.7676251Z",
+    "lean":  "4.33.1",
+    "mathlib_revision":  "not imported; Init-only dependency closure",
+    "threads":  1,
+    "cpu_limit_seconds":  27,
+    "wall_timeout_seconds":  28,
+    "memory_max_bytes":  805306368,
+    "memory_swap_max_bytes":  0,
+    "pids_max":  32,
+    "warning_as_error":  true,
+    "memory_controller":  "systemd-user-cgroup-v2",
+    "observed_exit_code":  0,
+    "kernel_check":  "COMPLETED",
+    "source_hashes":  {
+                          "SharedRegisterInvariant.lean":  "A06E551634CA005BA4F1147156108AF2D9A6DBC22812ADD34AB450A97A15052A",
+                          "EntropyTrialMachine.lean":  "29F227CBE0A766BD0F5094D65B6107FF40151FD832A23ABF44647319927CE442",
+                          "EntropyTrialCounterInvariant.lean":  "4FFBDA501CF7B9BC80180D4DDCF8A1E3160454A4765D514F5CA0CA3CC723CD4D",
+                          "ReverseHierarchyCounterBridge.lean":  "ABFDC5B58310DBEC7473C7517B4AAC271F3FB26530FDDA88FDE8DDA4C25A55A9"
+                      },
+    "checked_declarations":  [
+                                 "ReverseHierarchicalEntropy.trialTransition_done",
+                                 "ReverseHierarchicalEntropy.allocatedStateCount_formula",
+                                 "ReverseHierarchicalEntropy.bumpOnes_le_of_counterInvariant",
+                                 "ReverseHierarchicalEntropy.hierarchyTriangularOnes_rectangular",
+                                 "ReverseHierarchicalEntropy.hierarchyRectangularOnes_le_accepted",
+                                 "ReverseHierarchicalEntropy.hierarchyRegisterAfterBit_lt_bound",
+                                 "ReverseHierarchicalEntropy.hierarchyNextRegister_eq",
+                                 "ReverseHierarchicalEntropy.hierarchyNextRegister_lt_bound"
+                             ],
+    "axioms":  [
+                   "propext",
+                   "Quot.sound"
+               ],
+    "sorry_ax":  false,
+    "reused_receipts":  [
+                            "QLA_CS_LAB_3_C_20261209/formalization_check_0012.json",
+                            "QLA_CS_LAB_3_D_20261209/formalization_check_0002_shared_register_invariant_success.json"
+                        ],
+    "limitations":  "Init-only checks establish counter arithmetic and generic register bounds. PMF transition support preservation, the concrete PMF/measure adapter, reverseHierarchyTransition simulation, concrete register schedule, state count, risk, ordinary-time bound and BOS theorem remain unchecked."
+}

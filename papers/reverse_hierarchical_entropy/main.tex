@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\title{Linear-state estimation of Shannon entropy\\
+by reverse hierarchical composition}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a randomized time-homogeneous finite-state estimator for Shannon entropy of an unknown categorical distribution, with a predetermined initial state, one fresh observation per update, and a fixed output on each state. For fixed positive additive accuracy and failure probability, the construction uses \(O(n)\) states on an alphabet of size \(n\), and gives a uniform \(O(n)\) sample upper bound. The central mechanism decomposes entropy along one complete padded binary tree and estimates its bounded binary contributions in reverse depth order. The number of possible retained parent labels decreases geometrically as the accumulated estimate and accuracy requirements grow. Explicit finite counters and increasingly fine partial-sum grids have summable costs. No stationary distribution, logarithmic-scale counter or independent full marginal estimator is formed. The original state-count problem of Berg, Ordentlich and Shayevitz has a matching linear lower bound at fixed sufficiently small accuracy. Separate affine-fiber lower bounds for conditional and mutual information are recorded as lower-bound results only; no matching upper construction for general signed families of partitions is claimed here. No empirical model, benchmark, or external acceptance is claimed.
+\end{abstract}
+
+\section{Exact contract and main result}
+Let \(X_1,X_2,\ldots\) be independent identically distributed samples on a finite alphabet \(\mathcal X\), with unknown law \(p\). A machine has a finite state set, a predetermined initial state, a randomized time-invariant transition rule using the next observation, and a fixed real decoder on every state. All persistent counters, phase labels and stored data are included in its state set. We use entropy in bits and the criterion
+\[
+ \sup_p\limsup_{t\to\infty}
+ \Prb_p\{|\widehat H(M_t)-H(p)|>\varepsilon\}\le\delta .
+ \tag{1}
+\]
+For entropy, this is precisely equation (3), with the update rule (1)--(2), of Berg--Ordentlich--Shayevitz \cite{bos}. Their Theorem 1 gives \(O(n\log^4 n)\) states at fixed tolerances in its stated regime above the positive accuracy floor; their Theorem 2 gives a linear lower bound for sufficiently small fixed accuracy and failure probability below one half. Section VII explicitly asks about the intervening logarithmic gap. Their contract imposes neither irreducibility nor a requirement to keep changing the estimate indefinitely. An absorbing output state is permitted. We do not change the sample model or error event.
+
+Let \(\mathcal X=\{1,\ldots,n\}\), with unknown law \(p\), and write
+\[
+ H(p)=-\sum_{x=1}^n p(x)\log_2 p(x),
+ \]
+with \(0\log_2 0=0\). The single complete binary tree used below is fixed by the public enumeration of \(\mathcal X\); its padded leaves are program data and do not depend on \(p\).
+
+\begin{theorem}[Uniform reverse hierarchical estimator]\label{main}
+For every \(\varepsilon>0,\ 0<\delta<1\), there is a machine of the above form with at most
+\[
+ O\left(n\max\{1,1/\varepsilon\}^{6}
+                 (1+\ln(1/\delta))^2\right)
+ \tag{2}
+\]
+states. The implicit constant is universal. It reaches an absorbing output state in a stopping time \(T\) that is finite almost surely for every \(p\), and
+\[
+ \sup_p\E_p T\le T_*,\qquad
+ T_*=O\left(n\max\{1,1/\varepsilon\}^{3}
+                 (1+\ln(1/\delta))\right),
+ \tag{3}
+\]
+where the displayed proof below supplies an explicit, distribution-independent upper bound \(T_*\). At every deterministic ordinary sample time \(t\ge 2T_*/\delta\), its error probability is at most \(\delta\), uniformly over all input laws, including all zero-mass cases. Its asymptotic error also satisfies (1).
+
+In particular, at fixed accuracy and confidence, both the state count and sufficient sample count are \(O(n)\). No estimate of the full probability vector is constructed.
+\end{theorem}
+
+\section{A binary entropy-contribution primitive}
+Write \(h(q)=-q\log_2 q-(1-q)\log_2(1-q)\), with \(0\log 0=0\).
+\begin{lemma}[Uniform plug-in bias]\label{bias}
+If \(K\sim\operatorname{Bin}(m,q)\), \(m\ge1\), then
+\[
+ 0\le h(q)-\E h(K/m)\le \frac{1}{m\ln 2}
+ \quad (0\le q\le 1).
+ \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+At the endpoints the sample fraction equals \(q\) almost surely. For \(0<q<1\), let \(U=K/m\). The binary relative entropy identity gives
+\[
+ (\ln2)\bigl(h(q)-\E h(U)\bigr)
+   =\E D_{\rm nat}(\operatorname{Bern}(U)\|
+                           \operatorname{Bern}(q)).
+\]
+Indeed, the cross-entropy terms are linear in \(U\) and \(\E U=q\). Nonnegativity gives the left inequality. The elementary inequality \(\ln x\le x-1\), with endpoint terms interpreted by continuity, bounds the divergence by
+\[
+ U^2/q+(1-U)^2/(1-q)-1=(U-q)^2/[q(1-q)].
+\]
+Use \(\operatorname{Var}(U)=q(1-q)/m\). No lower bound on \(q\) or \(1-q\) is needed.
+\end{proof}
+
+A binary parent \(U\subseteq\mathcal X\) has disjoint children \(U_0,U_1\) whose union is \(U\), with empty children permitted. Its contribution is \(p(U)h(p(U_1)/p(U))\) for \(p(U)>0\) and zero otherwise.
+
+Suppose the \(P\) parent events form a disjoint partition of \(\mathcal X\). The following trial generates a bit with mean close to the sum of their contributions. Use one fresh sample to select its unique containing parent and retain its label. Continue reading independent samples, ignoring each that is outside \(U\), until exactly \(m\) subsequent samples in \(U\) have been read. Let \(k\) be the number of these in \(U_1\). Output a randomized bit with the fixed success probability
+\[
+ h(k/m),\qquad m=\lceil 4/\alpha\rceil,
+ \quad 0<\alpha\le1 .
+ \tag{5}
+\]
+This is permitted directly by the original finite-state model: for fixed \(m\), the finitely many real transition probabilities \(h(k/m)\) are program constants. No value depending on the unknown law is a program constant. A finite-bit implementation may approximate these constants separately, but that is not needed for the state-cardinality theorem.
+
+\begin{lemma}[Selection, conditional sampling and acquisition cost]\label{trial}
+Every trial ends almost surely. Its bit mean differs from the sum of the binary contributions by at most \(\alpha/2\). The expected number of actual input samples in the trial is at most \(1+mP\), uniformly over \(p\).
+\end{lemma}
+\begin{proof}
+The selected parent has probability \(p(U)\); no zero-mass parent is selected. Given any positive selected parent, the sequence of subsequent accepted child bits is iid Bernoulli with parameter \(q=p(U_1)/p(U)\). For the first such accepted bit this follows by summing the geometric probabilities of the number of rejected observations. Repeat using the iid fresh future after each almost surely finite stopping time. Its expected waiting time for each accepted sample is \(1/p(U)\). Thus conditional on the parent, the number of successes is binomial and the expected number of subsequent ordinary samples is \(m/p(U)\). Equation (4), \(\ln 2>1/2\), and (5) give bias at most \(2/m\le\alpha/2\). Weighted summation with \(\sum_U p(U)=1\) proves the bit-mean assertion. The unconditional expected duration is
+\[
+ 1+\sum_{U:p(U)>0} p(U)\frac{m}{p(U)}
+ =1+m|\{U:p(U)>0\}|\le1+mP.
+ \tag{6}
+\]
+The iid stopping-time property is valid also with independent private randomness: condition on each finite stopping time and the completed history, and use independence of the future input and future coins. Consequently successive fresh trials are independent for fixed \(p\), although their durations may be correlated with their bits.
+\end{proof}
+The cancellation in (6) is essential. There is no uniform bound on the conditional waiting time of a given rare parent. It is the selection-weighted mean, not the conditional bound, that is uniform.
+
+\section{Geometrically shrinking layers}
+Let \(R=\lceil\log_2 n\rceil\), and pad the alphabet to \(2^R\) leaves by adding zero-mass symbols. The ordinary binary chain rule on this one complete tree gives
+\[
+ H(p)=\sum_{U\text{ internal}}p(U)h\bigl(p(U_1)/p(U)\bigr),
+ \tag{7}
+\]
+where \(h(q)=-q\log_2q-(1-q)\log_2(1-q)\) and zero-mass parents contribute zero. For \(0\le r<R\), layer \(r\) contains all parents at depth \(R-1-r\). Thus layer zero is the deepest, most numerous layer. Its parents are disjoint and cover the padded alphabet. Let \(E_r(p)\in[0,1]\) be the sum of their binary contributions, and let \(P_r\) be their number. Then
+\[
+ P_r=2^{R-r-1}\le n2^{-r}\quad(0\le r<R).
+ \tag{8}
+\]
+Since \(2^{R-1}<n\) unless \(n\) is a power of two, the inequality is valid with the displayed weak bound in all cases. Equation (7) becomes \(H(p)=\sum_{r=0}^{R-1}E_r(p)\). Set \(z_r(p)=E_r(p)\); no signed shift or pair mixture is needed. A trial selects the unique parent containing its first observation and then uses rejection sampling inside that parent as in Lemma \ref{trial}. Its expected actual sample cost is at most \(1+mP_r\).
+
+\section{The time-homogeneous machine and all its states}
+Let \(u=\min(1,\varepsilon)\). Choose a positive dyadic number \(\alpha_0\) with
+\[
+ u/256<\alpha_0\le u/128 ,
+\]
+where equality at the lower endpoint can instead be allowed. For example take
+\(\alpha_0=2^{-\lceil\log_2(128/u)\rceil}\).
+Define
+\[
+ \alpha_r=\alpha_0\,2^{-\lfloor r/16\rfloor},\qquad
+ \ell=\lceil\log_2(1/\delta)\rceil,\qquad
+ \beta_r=\delta\,2^{-r-2},
+\]
+\[
+ m_r=4/\alpha_r,\qquad
+ N_r=2\alpha_r^{-2}(\ell+r+3).
+ \tag{10}
+\]
+Here \(m_r,N_r\) are integers because \(\alpha_r\) is a power of two. These are fixed constants determined before observing \(p\). Perform layer \(r\) by generating exactly \(N_r\) fresh trials with the preceding primitive at tolerance \(\alpha_r\) and taking their sample mean \(\widehat z_r=s/N_r\). Hoeffding's inequality and Lemma \ref{trial} imply
+\[
+ \Prb_p\{|\widehat z_r-z_r(p)|>\alpha_r\}
+ \le 2\exp(-N_r\alpha_r^2/2)
+ \le \delta 2^{-r-2}=\beta_r .
+ \tag{11}
+\]
+This holds conditional on the completed previous layers, because the new input and coins are fresh at their stopping times. The inequality uses \(e^{-L}\le2^{-L}\) for \(L=\ell+r+3\). It does not impose an external observation counter.
+
+The rounded accumulator starts with \(a_0=0\). At the start of layer \(r\), let \(s\) be the number of successful completed trials in that layer and retain only the shared integer
+\[
+ A=N_r a_r+s .
+ \tag{12}
+\]
+There is no separately stored \(a_r\) or \(s\). This is an integer because \(a_r\) lies on the coarser dyadic grid from the previous layer, \(\alpha_r^{-1}\) is an integer, and \(N_r\alpha_r=2\alpha_r^{-1}(\ell+r+3)\) is an integer. A completed trial increments \(A\) by its bit. At the final trial transition of layer \(r\), with the updated shared register, set
+\[
+ a_{r+1}=\alpha_r\left\lfloor
+               \frac{A}{N_r\alpha_r}\right\rfloor .
+ \tag{13}
+\]
+Indeed \(A/N_r=a_r+\widehat z_r\), so this is exactly the previous rounded update. Thereafter move to the next layer with its local counters reset and initialize its shared register to \(N_{r+1}a_{r+1}\). The accumulator is nonnegative, at most \(r+1\), and on the \(\alpha_r\) grid. After the last layer, round \(a_R\) down again to the fixed \(\alpha_0\) grid, denoting the result by \(a_{\rm out}\), and enter the absorbing output state associated to this grid index. The decoder at that state is \(a_{\rm out}\), clipped to the known entropy range \([0,\log_2 n]\). At intermediate states any fixed decoder in the allowed range, for example zero, suffices.
+
+On the simultaneous good event in (11), of probability at least \(1-\sum_r\beta_r\ge1-\delta/2\), the estimate error is bounded by the triangle inequality and the grid error:
+\[
+ \begin{split}
+ \left|a_{\rm out}-\sum_{r=0}^{R-1} z_r(p)\right|
+ &\le \sum_{r=0}^{R-1}
+          (|\widehat z_r-z_r(p)|+\alpha_r)+\alpha_0\\
+ &\le 2\sum_{r\ge0}\alpha_r+\alpha_0
+ =65\alpha_0 .
+ \end{split}
+ \tag{14}
+\]
+The infinite geometric grouping gives \(\sum_{r\ge0}\alpha_r=16\alpha_0\sum_{k\ge0}2^{-k}=32\alpha_0\).
+Since \(H(p)=\sum_r z_r(p)\), this yields \(|a_{\rm out}-H(p)|\le65\alpha_0<\varepsilon\); clipping cannot increase error.
+
+For clarity, the complete list of allocated states in layer \(r\), for each shared-register value, is:
+\begin{itemize}
+\item a selection state indexed by the completed-trial count \(0\le i<N_r\) and the shared integer \(A\);
+\item a collection state indexed by \(i,A\), a tagged parent \(U\), the number \(v\) of accepted observations in this trial and their child-one count \(k\), with \(0\le v<m_r,\ 0\le k\le v\).
+\end{itemize}
+On a selection transition, use the fresh observation to select its unique parent in the layer partition. On a collection transition, ignore an observation outside the retained parent; otherwise update \(v,k\), and if this is the last required accepted observation, toss the prescribed fixed coin for the updated count and complete the trial. A completed trial increments \(A\) by its bit and either enters the next selection state or, when \(i+1=N_r\), performs (13) and starts the next layer (or enters the absorbing output state). These are all parts of one sample-conditioned randomized transition. Intermediate variables used to describe that transition need not persist. All bounds below count even the states that are unreachable for particular laws.
+
+Since \(0\le a_r\le r\) and \(0\le s\le N_r\), the shared register has at most \((r+1)N_r+1\) allocated values. The trial index has \(N_r\) values. For each parent, the valid pairs \((v,k)\) number \(m_r(m_r+1)/2\). Thus the layer has at most
+\[
+ S_r\le N_r((r+1)N_r+1)
+            \left[1+P_r\frac{m_r(m_r+1)}2\right]
+ \le 88 P_r(r+1)\alpha_r^{-6}(\ell+r+3)^2 .
+ \tag{15}
+\]
+The second inequality uses \((r+1)N_r+1\le2(r+1)N_r\), \(N_r=2\alpha_r^{-2}(\ell+r+3)\), \(m_r+1\le5/\alpha_r\), and
+\(1+P_rm_r(m_r+1)/2\le11P_r/\alpha_r^2\). It is deliberately an upper bound on the allocated Cartesian sets, not a count that assumes impossible combinations are free. The layer label \(r\) is encoded by the disjoint set of its states, so this is a single time-invariant machine.
+
+Sum (15) with (8):
+\[
+ \sum_{r=0}^{R-1} S_r
+ \le 88 n\alpha_0^{-6}(\ell+3)^2
+       \sum_{r=0}^{\infty}(r+1)^3\,2^{-r+6\lfloor r/16\rfloor}.
+ \tag{16}
+\]
+Here \(\alpha_r^{-6}=\alpha_0^{-6}2^{6\lfloor r/16\rfloor}\) and
+\(\ell+r+3\le(\ell+3)(r+1)\).
+For an explicit rational bound, write \(r=16k+j,\ 0\le j<16\).
+Then \(r+1\le16(k+1)\), \(k+1\le2^k\) by induction, and
+\(\sum_{j=0}^{15}2^{-j}<2\). The series in (16) is bounded by
+\(2\cdot16^3\sum_{k\ge0}2^{-7k}<16384\).
+The number of absorbing states is at most \(1+\lfloor R/\alpha_0\rfloor\le 1+n/\alpha_0\).
+In particular \(88\cdot16384\,n\alpha_0^{-6}(\ell+3)^2+1+n/\alpha_0\) is a conservative explicit state upper bound. This proves (2). No stored full original alphabet label is multiplied by the number of all possible accumulated entropy values. Instead the expensive finest layer occurs with an initially empty shared register; later, its already consumed parent labels are not part of the current representation.
+
+\section{Stopping and the ordinary-time guarantee}
+Every trial finishes almost surely by Lemma \ref{trial}. There are a fixed finite number of trials over the layers, and no free timeout counter. Let \(T\) be the total number of actual input samples until absorption. Using the conditional duration bound at every trial start,
+\[
+ \begin{split}
+ \E_p T
+ &\le\sum_{r=0}^{R-1} N_r(1+m_rP_r)\\
+ &\le10n\alpha_0^{-3}(\ell+3)
+           \sum_{r=0}^\infty(r+1)2^{-r+3\lfloor r/16\rfloor}\\
+ &\le640n\alpha_0^{-3}(\ell+3)=:T_* .
+ \end{split}
+ \tag{17}
+\]
+Indeed \(1+m_rP_r\le5P_r/\alpha_r\),
+\(N_r=2\alpha_r^{-2}(\ell+r+3)\) and
+\(\alpha_r^{-3}=\alpha_0^{-3}2^{3\lfloor r/16\rfloor}\).
+The last inequality follows by the same block grouping, which bounds the series by \(2\cdot16\sum_{k\ge0}2^{-12k}<64\).
+This is uniform in \(p\), including rare and zero-mass parents. The estimator at a deterministic ordinary time \(t\) can be bad only if the terminal estimate is bad or the machine has not yet finished. By (14) and Markov's inequality,
+\[
+ \Prb_p\{|\widehat H(M_t)-H(p)|>\varepsilon\}
+ \le \delta/2+T_*/t .
+ \tag{18}
+\]
+This proves the finite-time assertion and (1), and completes Theorem \ref{main}. In particular this is not an accuracy guarantee only at unobserved trial boundaries.
+
+\begin{corollary}[Recurrent version without additional states]\label{recurrent}
+Theorem \ref{main} also admits a machine whose chain is irreducible and aperiodic on the states reachable for each input law, with the same state-count bound and uniform \(O(n)\) sufficient sample count at fixed tolerances.
+\end{corollary}
+\begin{proof}
+If \(R=0\) the one-state constant machine suffices. Otherwise modify each transition of the absorbing construction: independently with probability \(\lambda=\min\{1/2,\delta/(4T_*)\}\), ignore the current sample and reset to the original initial state, and with probability \(1-\lambda\) run the original transition. This is a fixed randomized transition with no additional state. On the reachable states, reset followed by a positive original path gives irreducibility; the reset self-loop at the initial state gives aperiodicity. Its stationary law is the geometric-age mixture
+\[
+ \pi_\lambda=\lambda\sum_{t\ge0}(1-\lambda)^t\xi P(p)^t,
+\]
+where \(P(p)\) is the original absorbing machine's transition kernel and \(\xi\) its fixed initial law. This identity follows by summing the geometric series and multiplying by the reset kernel. The original terminal error is at most \(\delta/2\), so the bad mass in this mixture is bounded by
+\[
+ \delta/2+\lambda\sum_{t\ge0}(1-\lambda)^t\Prb_p(T>t)
+ \le\delta/2+\lambda\E_pT\le3\delta/4.
+\]
+Here the integer stopping-time tail sum is exactly \(\E_pT\). The reset mixture is thus valid even when episode length and output are dependent. Two copies of the reset chain, one from the fixed initial state and one from stationarity, can use the same reset coins and thereafter the same observations and private randomness. At the first reset they agree, so total variation distance is at most \((1-\lambda)^t\). At every deterministic \(t\ge\lambda^{-1}\ln(4/\delta)\), the error probability is at most \(\delta\). By (17) this sufficient sample bound is \(O(n)\) at fixed tolerances. The finite-bit variant can choose a dyadic \(\lambda\) between one half of the stated value and the stated value. This version continually regenerates the estimator for a fixed iid law; it is not a guarantee under changing laws.
+\end{proof}
+
+\section{Consequences in the original models}
+\begin{corollary}[The entropy state order]
+For \(n\ge2,\ \varepsilon=0.1,\ \delta=0.1\), the minimax state complexity of the model (1) for Shannon entropy satisfies
+\[
+ S^*(n,0.1,0.1)=\Theta(n).
+ \tag{19}
+\]
+The upper bound is attained with a uniform \(O(n)\) sufficient sample count.
+\end{corollary}
+\begin{proof}
+Theorem \ref{main} supplies the upper bound. The lower bound is Theorem 2, equation (7), of \cite{bos}, in its uniformity-testing regime \(\delta<1/2\): \(n(1-2\sqrt{\varepsilon\ln2})\) has a positive constant coefficient at the specified accuracy.
+\end{proof}
+More generally the same linear order holds for fixed \(0<\varepsilon<1/(4\ln2)\), \(0<\delta<1/2\). The upper bound itself holds for all positive accuracies and confidence parameters in Theorem \ref{main}. No uniform claim about the sharp exponents of \(\varepsilon^{-1}\), \(\ln(1/\delta)\), or the optimal sample/state tradeoff is made.
+
+The affine-fiber argument below records separate lower bounds for conditional entropy and mutual information. No matching upper construction for those functionals is claimed in this paper. In particular, a general signed sum of conditional entropies over supplied partition pairs requires a pair-tagged transducer with an explicit inactive-parent outcome and a separate formal proof; the single-tree machine above does not provide that interface.
+
+For completeness the following lower-bound argument reconstructs the earlier affine-fiber working result \cite{fiber}, relying on the stationary nullspace and cube-section method of \cite{uniform}. Its proof is included to make the lower-bound dependency explicit. It is not an independent review of the earlier result.
+
+\begin{lemma}[An affine indistinguishability fiber]\label{fiber}
+Let a fixed-initial-state homogeneous randomized machine have \(S\) states and use one iid categorical input per update. At any positive input \(p^0\), in any \(d\)-dimensional real subspace \(W\) of zero-sum perturbations of the input law, there is a subspace \(V\subset W\) with dimension at least \(\max(0,d-S+1)\) on which all positive \(p^0+v\) share the same Abel limiting state law as \(p^0\). This holds without an irreducibility or aperiodicity assumption on the original machine.
+\end{lemma}
+\begin{proof}
+Write \(P(p)=\sum_i p_i P_i\) for its transition matrix. Restrict to states reachable in the union of input graphs from the fixed initial state, with their number \(s\le S\). The graph is fixed in the positive simplex. For \(0<\lambda<1\), consider the proof-only reset kernel \(Q_\lambda(p)=(1-\lambda)P(p)+\lambda{\bf1}\xi\), where \(\xi\) is the initial law. It is irreducible on these states. Its unique positive stationary law is
+\[
+ \pi_\lambda(p)=\lambda\sum_{t\ge0}(1-\lambda)^t\xi P(p)^t.
+\]
+By the finite Markov chain tree theorem its coordinates are normalized sums of tree weights. Each unnormalized weight has the form
+\(\sum_{j=0}^{s-1}\lambda^j(1-\lambda)^{s-1-j}A_{ij}(p)\)
+with nonnegative-coefficient polynomials \(A_{ij}\). Take the least \(j_0\) for which at least one such polynomial is nonzero. Its sum over roots is strictly positive in the positive simplex. Divide numerator and denominator by \(\lambda^{j_0}\). This proves continuity of the limit \(\pi_*(p)\) and uniform convergence on compact positive subsets; no boundary continuity is asserted.
+
+At fixed \(\lambda\), the map \(v\mapsto\pi_\lambda(p^0)\sum_i v_iP_i\) on \(W\) has rank at most \(s-1\) because its image has zero coordinate sum. Its kernel \(V_\lambda\) has dimension at least \(k=\max(0,d-S+1)\), and along that kernel \(\pi_\lambda(p^0)\) stays stationary for \(Q_\lambda(p^0+v)\) whenever the latter input is positive. Uniqueness gives equality of the reset laws. Along a sequence \(\lambda\downarrow0\) take convergent orthonormal \(k\)-frames in these kernels (compactness of the finite-dimensional Stiefel space); the limit spans \(V\). For each fixed \(v\in V\) with \(p^0+v\) positive, the corresponding frame-coordinate vectors \(v_\lambda\in V_\lambda\) converge to \(v\) and eventually remain in a compact positive subset. Uniform convergence of reset laws there gives \(\pi_*(p^0+v)=\pi_*(p^0)\). For \(k=0\) the assertion is trivial.
+\end{proof}
+
+For a machine satisfying (1), the failure probability under \(\pi_*(p)\) is at most \(\delta\) at each positive \(p\): finitely many early terms in the Abel sum have total weight tending to zero, and sufficiently late error probabilities are at most \(\delta+\gamma\) for any \(\gamma>0\). If \(\delta<1/2\), any two inputs in a fiber must have targets within \(2\varepsilon\), since disjoint success intervals under the common state law cannot both have probability \(1-\delta>1/2\).
+
+At the uniform input on \(N\) symbols, use relative perturbation coordinates \(p_i^\pm=(1\pm v_i)/N\). For \(0<a<1\) the intersection of a \(k\)-dimensional fiber subspace with the cube \([-a,a]^N\) has a vertex with at least \(k\) saturated coordinates: otherwise a nonzero direction in the subspace fixing all saturated coordinates would allow small opposite moves, contradicting extremality. Both signs are strictly positive. Averaging their relative entropies in bits from the uniform input \(u_N\) gives
+\[
+ \frac{D_2(p^+\|u_N)+D_2(p^-\|u_N)}2
+ =\frac{1}{2N}\sum_i[(1+v_i)\log_2(1+v_i)
+                      +(1-v_i)\log_2(1-v_i)]
+ \ge \frac{k}{N}[1-h((1+a)/2)].
+ \tag{20}
+\]
+Every summand is nonnegative by convexity and the saturated ones give the displayed constant. At least one sign has that large a divergence. If the property gap from the uniform reference on the chosen subspace equals this divergence (possibly with sign), indistinguishability requires it to be at most \(2\varepsilon\). Let \(a\uparrow1\) in the inequality, without claiming equal laws at a boundary point. Thus \(S\ge1+d-2\varepsilon N\).
+
+For entropy take the zero-sum subspace \(d=N-1\); for \(H(Y\mid X)\) fix row sums, \(d=n(m-1)\); for \(I(X;Y)\) fix row and column sums, \(d=(n-1)(m-1)\); for \(I(X;Y\mid Z)\) fix those sums separately on each \(Z\) slice, \(d=r_0(n-1)(m-1)\). These are linear subspaces of the claimed dimensions (one may freely choose the upper-left \((n-1)\)-by-\((m-1)\) block in a slice with both margins fixed). The relevant target gap equals the divergence from uniform by the entropy chain rule with the specified marginals. Hence
+\[
+ \begin{array}{ll}
+ S_H\ge N(1-2\varepsilon),&
+ S_{H(Y\mid X)}\ge1+n(m-1)-2\varepsilon nm,\\
+ S_{I(X;Y)}\ge1+(n-1)(m-1)-2\varepsilon nm,&
+ S_{I(X;Y\mid Z)}\ge1+r_0(n-1)(m-1)-2\varepsilon nmr_0 .
+ \end{array}
+ \tag{21}
+\]
+For fixed \(0<\varepsilon<1/8,\ 0<\delta<1/2,\ n,m\ge2,\ r_0\ge1\), the corresponding orders are \(\Theta(nm)\) or \(\Theta(nmr_0)\), with constants uniform over alphabet sizes. If a principal alphabet is trivial, the corresponding zero information cases are excluded from the lower assertion. In particular these consequences use the earlier affine-fiber lower bound, not a claimed new proof of all open questions about mutual information.
+
+\section{General composition principle and limitations}
+The essential sufficient representation is an accumulated scalar on a stage-dependent grid. The following abstract version identifies the transferable condition rather than relying on entropy-specific logarithms.
+
+\begin{proposition}[Reverse size composition]
+Suppose \(G=\sum_{r=0}^{R-1} z_r\) with \(z_r\in[0,1]\). For each \(r\), suppose a time-homogeneous one-sample finite-state subroutine starts from a fixed state, reaches a designated terminal state almost surely, has terminal error at most \(\alpha\) with failure probability at most \(\beta\) uniformly over the input laws, uses at most \(A d_r\alpha^{-a}(1+\ln(1/\beta))^b\) states, and has uniform expected sample cost at most \(D d_r\alpha^{-c}(1+\ln(1/\beta))^e\). Assume \(a,b,c,e\) are fixed nonnegative exponents, \(1\le d_r\le d_0 2^{-r}\), and iid fresh inputs/private coins at the subroutine boundaries. Then for fixed global accuracy and confidence there is a single homogeneous finite-state estimator of \(G\) with \(O(d_0)\) states, uniform \(O(d_0)\) expected terminal sample cost and the ordinary-time guarantee (1).
+\end{proposition}
+\begin{proof}
+Use the same disjoint layer state sets indexed by the rounded accumulator, and redirect terminal transitions to the next layer; if an initial state is already terminal, use one sample-ignoring transition. Clip each subroutine's terminal estimate to \([0,1]\) before accumulation; this cannot increase its error. Use \(\beta_r=\delta2^{-r-2}\), choose an integer \(q>\max(a+1,c,1)\), let \(\alpha_r=\alpha_0 2^{-\lfloor r/q\rfloor}\), and choose \(0<\alpha_0\le1\) sufficiently small that \((4q+1)\alpha_0\le\varepsilon\). The proof of (14) holds because \(\sum\alpha_r\le2q\alpha_0\). The state sum is bounded by a constant times \(d_0\sum_r(r+1)^{b+1}2^{-r(1-(a+1)/q)}\), and the time sum by a constant times \(d_0\sum_r(r+1)^e 2^{-r(1-c/q)}\), plus at most \(R\) boundary transitions. Both series converge. Since \(1\le d_0 2^{-(R-1)}\), the final grid and boundary overhead are \(O(d_0)\). Use the same terminal-event union bound and Markov bound as in (18). Freshness ensures the uniform subroutine guarantee applies after each previous stopping time.
+\end{proof}
+
+The same proof gives a more general sufficient budget criterion: for nonincreasing positive layer tolerances \(\alpha_r\le1\) and failure budgets \(\beta_r\), the summed state bound is controlled by
+\[
+ \sum_r w_r\alpha_r^{-p},\qquad
+ p=a+1,\quad
+ w_r=2A(r+1)d_r(1+\ln(1/\beta_r))^b ,
+\]
+plus the final grid; the summed expected time is controlled by the separate corresponding time sum. For a positive total tolerance budget \(E\), the unconstrained minimizer of \(\sum_r w_r\alpha_r^{-p}\) under \(\sum_r\alpha_r=E\) is
+\[
+ \alpha_r=\frac{E w_r^{1/(p+1)}}{\sum_jw_j^{1/(p+1)}},
+ \qquad
+ \min\sum_r w_r\alpha_r^{-p}
+ =E^{-p}\left(\sum_rw_r^{1/(p+1)}\right)^{p+1}.
+\]
+Hölder's inequality applied to
+\(w_r^{1/(p+1)}=(w_r\alpha_r^{-p})^{1/(p+1)}
+\alpha_r^{p/(p+1)}\)
+proves the lower bound on this budget expression, with equality at the displayed allocation. For \(E\le1\) and nonincreasing \(w_r\) the allocation meets the grid monotonicity condition. Otherwise one may replace the weights by their nonincreasing upper envelope, at its explicit cost. This is optimal allocation for the stated sufficient state-budget expression, not a lower bound for arbitrary machines or a joint optimizer of sample time.
+
+The composition proposition is an abstract transfer lemma; it does not instantiate a family of signed conditional entropies. Such a generalization needs a separate transducer whose state carries the partition-pair tag, whose selection transition includes the inactive-parent outcome, and whose own risk and duration theorem is proved. No such family-indexed transducer or independent formal result is claimed here. A chain rule alone is insufficient. If all layers have comparable size, or earlier output must be retained with unbounded precision, or the input is not fresh at the new subroutine's start, the abstract proposition does not automatically give a linear bound. It also does not give an estimator for online changing distributions or deterministic transitions without randomization. Corollary \ref{recurrent} covers the recurrent fixed-iid variant when a uniform expected completion bound is available.
+
+\section{Formation, precision, and scientific scope}
+The single complete tree and its node-membership predicates are formed from the public enumeration of the \(n\)-symbol alphabet, with fewer than \(2n\) leaves including padding and fewer than \(2n\) allocated tree nodes. A literal transition table can be much larger than the state count, with \(O(Sn)\) entries for the one-symbol input alphabet. A compact implementation uses the specified transition formulas and membership predicates. The state theorem charges all persistent labels but does not equate state cardinality with table size or with CPU running time. A state label can be represented in \(\lceil\log_2 S\rceil\) bits; input access, temporary computation of transitions, and storage of program data are separate resources.
+
+The entropy terminal coin uses the exact fixed probability \(h(k/m)\). This is an ordinary program constant in the Berg--Ordentlich--Shayevitz model, whose transition rule is an arbitrary probability mass function; it is unrelated to the unknown law. Consequently the state theorem needs neither logarithm approximation nor an additional terminal-coin error budget. A finite-bit implementation can instead evaluate
+\(\ln y=2\sum_{v\ge0}((y-1)/(y+1))^{2v+1}/(2v+1)\)
+after range reduction and round the finitely many probabilities, at the explicit cost of restoring an approximation allowance. No approximation of the unknown distribution is used. At fixed tolerances, \(r<R=O(\log n)\), so counter and accumulator-grid bit lengths are \(O(\log n)\).
+
+The proof is symbolic. No numerical search or simulation was used. The accompanying formal sources include a kernel-checked `Init`-only generic trial transducer and checked natural-number arithmetic for the shared-register schedule and triangular state-count envelope. The PMF instantiation, concrete first-hit adapter, full transition invariant, terminal concentration, ordinary-time bound and principal BOS theorem are not yet end-to-end kernel checked. The formal provenance records the exact bounded-check results and the memory failure on the PMF layer. The prior interleaved stationary constructions remain working results with separate scope, but the simpler reverse hierarchy does not require their proofs. The key ingredients are the classical entropy chain rule, the binomial plug-in bias identity, iid stopping-time independence, Hoeffding's inequality, explicit rounded accumulation, and the geometric ordering of representation cost. A targeted priority comparison with the original 2025 paper and finite-memory entropy literature has not established exhaustive novelty. Acharya et al.\ \cite{abins}, Sections 1.1 and 1.3, work in a constant number of words of length \(\log k+\log(1/\varepsilon)\) and partition the probability-value range to control bias and variance. Aliakbarpour et al.\ \cite{amnow}, Sections 1--2, refine the held-symbol method via negative-binomial waiting times, bias correction and probability-range bucketing; they already obtain linear sample dependence on alphabet size at fixed accuracy with constant words of memory. Thus linear sample dependence alone is not claimed new. The present comparison is the joint explicit \(O(n)\)-state and \(O(n)\)-sample upper bound under (1), yielding \(\log_2 n+O_{\varepsilon,\delta}(1)\) persistent bits at fixed tolerances, rather than a bound on the number of words or merely the order of the number of bits. The two word-model papers have not been exhaustively audited for priority. Independent mathematical review should check the original quantifiers, binary decomposition, variable precision schedules, stage transitions, state count, terminal guarantee, and the separate lower-bound dependencies before any resolution is recorded.
+
+\begin{thebibliography}{9}
+\bibitem{bos} T. Berg, O. Ordentlich, and O. Shayevitz,
+Memory complexity of estimating entropy and mutual information,
+IEEE Transactions on Information Theory 71(5), 3334--3349 (2025),
+doi:10.1109/TIT.2025.3547871, arXiv:2406.06312v3,
+equations (1)--(3), Theorems 1--3, Sections V and VII.
+\bibitem{uniform} T. Berg, O. Ordentlich, and O. Shayevitz,
+On the memory complexity of uniformity testing,
+PMLR 178 (2022), 3506--3523, arXiv:2206.09395.
+\bibitem{fiber} Affine fibers of finite-state statistical experiments and linear lower bounds for conditional information, companion manuscript, 9 December 2026.
+\bibitem{abins} J. Acharya, S. Bhadane, P. Indyk, and Z. Sun,
+Estimating entropy of distributions in constant space, arXiv:1911.07976 (2019).
+\bibitem{amnow} M. Aliakbarpour, A. McGregor, J. Nelson, and E. Waingarten,
+Estimation of entropy in constant space with improved sample complexity,
+arXiv:2205.09804 (2022).
+\end{thebibliography}
+\end{document}

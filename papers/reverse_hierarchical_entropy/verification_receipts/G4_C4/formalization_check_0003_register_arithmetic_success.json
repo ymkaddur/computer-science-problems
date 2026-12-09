@@ -1,0 +1,51 @@
+{
+    "owner":  "QLA_CS_LAB_4_C_20261209",
+    "purpose":  "Bounded kernel check of the concrete reverse-hierarchy shared-register schedule, non-wrap conversions, and triangular state-count envelope",
+    "checked_utc":  "2026-12-09T20:09:23.5117970Z",
+    "lean":  "4.33.1",
+    "mathlib_revision":  "not imported; Init-only dependency closure",
+    "threads":  1,
+    "cpu_limit_seconds":  27,
+    "wall_timeout_seconds":  28,
+    "memory_max_bytes":  805306368,
+    "memory_swap_max_bytes":  0,
+    "pids_max":  32,
+    "warning_as_error":  true,
+    "memory_controller":  "systemd-user-cgroup-v2",
+    "observed_exit_code":  0,
+    "kernel_check":  "COMPLETED",
+    "source_hashes":  {
+                          "ReverseHierarchyRegisterArithmetic":  "FAACD0A057EA1374807AA3AC39765AB84495035F07CE420F938BE4BF7707DE64",
+                          "SharedRegisterInvariant":  "A06E551634CA005BA4F1147156108AF2D9A6DBC22812ADD34AB450A97A15052A"
+                      },
+    "reused_dependency":  {
+                              "source_sha256":  "A06E551634CA005BA4F1147156108AF2D9A6DBC22812ADD34AB450A97A15052A",
+                              "sorry_ax":  false,
+                              "owner":  "QLA_CS_LAB_3_D_20261209",
+                              "axioms":  [
+                                             "propext",
+                                             "Quot.sound"
+                                         ],
+                              "receipt":  "formalization_check_0002_shared_register_invariant_success.json"
+                          },
+    "checked_declarations":  [
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.gridDenominator_dvd_trialCount",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.gridDenominator_dvd_nextTrialCount",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.accumulatorIndex_le",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.scheduledNextLayerRegister_lt_bound",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.outputIndex_lt_bound",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.registerAfterBit_lt_bound",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.registerRepresents_after_bit",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.finalAccumulatorIndex_le",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.finalOutputIndex_lt_bound",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.initialRegisterRepresents",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.scheduledNextLayerRegisterRepresents",
+                                 "Scientific.Inference.ReverseHierarchyRegisterArithmetic.layerStateCount_le"
+                             ],
+    "axioms":  [
+                   "propext",
+                   "Quot.sound"
+               ],
+    "sorry_ax":  false,
+    "limitations":  "This check proves the arithmetic schedule and the layer polynomial envelope under stated natural-number invariants. It does not prove those invariants for every reachable state of reverseHierarchyTransition, nor PMF transition simulation, terminal risk, duration, BOS ordinary-time bound or the principal theorem."
+}
