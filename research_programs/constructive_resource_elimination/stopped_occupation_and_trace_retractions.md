@@ -103,8 +103,11 @@ The one-way lift above becomes an exact correspondence for a genuine trace
 chain. Partition the finite state set into a nonempty entry set \(E\) and a
 transient complement \(T\), and write the ordinary kernel in blocks
 \[
- P=\begin{pmatrix}D&C\\ B&Q\end{pmatrix}.              \tag{9}
+ P=\begin{pmatrix}D&C\\ H&Q\end{pmatrix}.              \tag{9}
 \]
+The letter \(H\) denotes the transient-to-entry block. This corrects the
+earlier overloading of \(B\), which already denotes the stopped exit-state row
+in Section 1.
 Assume every state in \(T\) reaches \(E\) almost surely. Equivalently, in the
 finite setting, the nonnegative fundamental matrix
 \[
@@ -119,7 +122,7 @@ Start an episode at \(e\in E\) and stop at the first positive return to
 \(E\). Its expected occupation and exit kernel are
 \[
                    V=(I,\ CN),\qquad
-                   K=D+CNB.                            \tag{12}
+                   K=D+CNH.                            \tag{12}
 \]
 The \(I\) block records the initial entry visit. The \(CN\) block records all
 visits to \(T\), and \(K\) is the first-return trace kernel.
@@ -143,7 +146,7 @@ on the full invariant row spaces as well.
 
 **Proof.** On the entry block,
 \[
- (VP)_E=D+CNB=K=(V-A+KA)_E.
+ (VP)_E=D+CNH=K=(V-A+KA)_E.
 \]
 On the transient block, the first identity in (11) gives
 \[
@@ -152,7 +155,7 @@ On the transient block, the first identity in (11) gives
 This proves item 1; item 2 follows from the entry block of \(V\). Item 3 is
 the defect factorization (6). It can also be read blockwise:
 \[
- (\pi V)P=(\pi D+\pi CNB,\ \pi C+\pi CNQ)
+ (\pi V)P=(\pi D+\pi CNH,\ \pi C+\pi CNQ)
           =(\pi K,\pi CN).
 \]
 
@@ -163,13 +166,13 @@ For the converse, write the transient stationarity equation as
 Right-multiply by \(N\) and use \((I-Q)N=I\), the second equality in
 (11), to obtain \(\mu_T=\mu_ECN\). The entry stationarity equation then gives
 \[
- \mu_E=\mu_ED+\mu_TB
-      =\mu_E(D+CNB)=\mu_EK.
+ \mu_E=\mu_ED+\mu_TH
+      =\mu_E(D+CNH)=\mu_EK.
 \]
 This proves (13) and all remaining assertions. \(\square\)
 
 The theorem gives a literal retraction, rather than a comparison of ranks or
-an analogy between two chains. Positivity is inherited from \(C,N,B\). The
+an analogy between two chains. Positivity is inherited from \(C,N,H\). The
 kernel \(K\) is stochastic: this follows either from its first-return
 interpretation or by applying the balance identity to the all-ones column.
 
@@ -357,10 +360,19 @@ The companion module
 contains working declarations for:
 
 - the finite-horizon identity (3) from the survival/exit recurrence (2);
+- reward and total-mass evaluation of an occupation lift;
 - the defect factorization (6) and stationary occupation lift;
 - the right-resolvent transient trace balance;
 - the left-resolvent solution of \(z=w+zQ\);
 - the forward and converse trace stationary calculations.
+
+The declarations are scalar-generic over a commutative ring; no order or
+division hypothesis is used, and they are no longer restricted to rational
+rows. The trace block uses \(H:T\to E\), matching the
+notation correction in Section 2. The companion
+[`CesaroBridge`](../../formalizations/Scientific/Inference/CesaroBridge.lean)
+adds the exact finite trajectory-prefix identity used before real compactness
+and convergence enter.
 
 The module deliberately stops before measure-theoretic stopping-time
 semantics and infinite limits. The recovered `WalkRestart.after_stopping`
@@ -382,6 +394,10 @@ The proof compression is structural. One telescoping identity supplies the
 regenerative stationary law, the trace-chain correspondence, the transient
 absorption packet, and the exact data preserved by the sparse chart. It does
 not turn these downstream consequences into separate problem resolutions.
+
+The full composition with the canonical feature-count bridge, stopped-product
+acquisition interface, reverse-hierarchy arithmetic, and both entropy consequences is given in
+[Direct finite-state entropy bounds from occupation charts and stopped acquisition](finite_state_entropy_end_to_end.md).
 
 ## 6. Sources and limits
 

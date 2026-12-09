@@ -244,3 +244,19 @@ The ordered-field mixture, numerical occupation and affine chart, real-limit
 argument, entropy deficit and full statistical decision statement remain
 outside this kernel check. The new `AffineKernelChart.lean` is an uncompiled
 working candidate. The existing Mathlib import timeout has not been resolved.
+
+## Generation-3 inference extensions: static validation only
+
+The scalar-generic stopped-occupation revision and `CesaroBridge.lean` were
+not submitted to another local Lean invocation. The
+execution conditions had not materially improved: a separate authorized
+generation-3 diagnostic reached the pinned executable under a 1 GiB cgroup but
+timed out even for a three-line file importing only `Mathlib.Data.Real.Basic`.
+Repeating a heavier source under the same one-thread and 30-second ceiling
+would not distinguish theorem elaboration from dependency loading.
+
+Static checks verified the scoped source allowlist, resolved Lake roots,
+absence of `sorry`, `admit` and declared axioms, exact Mathlib declaration
+names used by the new algebra, relative documentation links, and clean Git
+whitespace. These checks are not kernel verification and add zero checked
+declarations.
