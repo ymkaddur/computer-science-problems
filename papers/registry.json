@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.0",
-    "updated_utc":  "2026-12-09T19:44:01.7511186Z",
+    "updated_utc":  "2026-12-09T19:54:11.3486286Z",
     "canonical_main_commit":  "7a86e5a09f165828e25725dd14268ac00780826a",
     "entries":  [
                     {
@@ -25,9 +25,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -106,9 +106,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -187,9 +187,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -267,9 +267,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -347,9 +347,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -427,9 +427,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -508,9 +508,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -588,9 +588,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -668,9 +668,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "PDF_PENDING",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -746,9 +746,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -826,9 +826,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -906,9 +906,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -986,9 +986,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1067,9 +1067,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1148,9 +1148,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1229,9 +1229,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1309,9 +1309,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1389,9 +1389,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1469,9 +1469,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1549,9 +1549,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1629,9 +1629,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1709,9 +1709,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1789,9 +1789,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1869,9 +1869,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -1949,9 +1949,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2030,9 +2030,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2110,9 +2110,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2190,9 +2190,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2270,9 +2270,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2473,9 +2473,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2553,9 +2553,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2633,9 +2633,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2713,9 +2713,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2793,9 +2793,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2873,9 +2873,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -2953,9 +2953,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
@@ -3033,9 +3033,9 @@
                         "prior_art_state":  "UNKNOWN",
                         "pdf_state":  "BUILT_UNCHECKED",
                         "external_status":  "UNKNOWN",
-                        "linked_problem_ids":  {
+                        "linked_problem_ids":  [
 
-                                               },
+                                               ],
                         "claims":  [
 
                                    ],
