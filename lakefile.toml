@@ -87,4 +87,5 @@ srcDir = "formalizations"
 roots = [
   "Scientific.Inference.FiniteLaw",
   "Scientific.Inference.OccupationChart",
+  "Scientific.Inference.SparseFiber",
 ]

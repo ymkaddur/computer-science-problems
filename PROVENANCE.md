@@ -25,4 +25,6 @@ For entropy estimation, favorable scoped mathematical reviews of the reverse hie
 
 The direct occupation–absorption theorem is a subsequent B extension, with its finite conservation formalization still awaiting a kernel check. The recent imprecise-chain source informed the separately specified row comparison; the occupation-measure LP is classical. Neither the prior entropy reviews nor the reviews of the weighted-ratio and fixed-moment manuscripts extend automatically to these new statements.
 
+The subsequent finite occupation certificate and sparse-fiber formalization candidates extend B's direct chart; the original reviews do not cover the extension. The [dated entropy preprint edition](papers/reverse_hierarchical_entropy/editions/20261209/README.md) preserves C's matching published source and PDF at their original blob identities. This integration is a source reconciliation, not a new mathematical review or a certification.
+
 Rights in external sources remain governed by the respective upstream notices. No repository-wide reuse license is inferred from public visibility.
