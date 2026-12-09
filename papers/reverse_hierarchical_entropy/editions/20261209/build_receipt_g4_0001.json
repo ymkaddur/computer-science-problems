@@ -1,0 +1,80 @@
+{
+    "paper_id":  "PAP-0030",
+    "receipt_id":  "G4-BUILD-0001",
+    "status":  "MATCHED_AND_REGISTERED",
+    "built_utc":  "2026-12-09T20:29:15.0820371Z",
+    "source":  {
+                   "git_blob":  "7ddcf4bedd6d57e50286dc0d2d021681d4f9ca45",
+                   "main_tex":  "papers/reverse_hierarchical_entropy/editions/20261209/main.tex",
+                   "local_sha256":  "be84e0a2252b3808211ec058ab9bb8ec73b897e3af599688ba54674beddd6d1c",
+                   "published_source_sha256":  "23c2a36d00a9787114c6a1b135da2dc796e846a514706d25560162fa4298bb15",
+                   "edition_commit":  "4f7c61f1535247a908e0675d2edf24e657737339"
+               },
+    "published_pdf":  {
+                          "git_blob":  "58ed1f155594bf7840a73c1c397738495c394f92",
+                          "path":  "papers/reverse_hierarchical_entropy/editions/20261209/main.pdf",
+                          "sha256":  "fdd739b56bee75a9b5980717440bffd89398ef92088f83ffa8b6205ef21fe00d",
+                          "bytes":  267942
+                      },
+    "reproduction_build":  {
+                               "exit_codes":  [
+                                                  0,
+                                                  0
+                                              ],
+                               "artifact_sha256":  "058e749bb9726ec65ae00e2e7119b8bf5da0a786802785b0968a53efc9c9e8d1",
+                               "log_sha256":  "698960143d08f637acc4897dc56308ebba60e1b94652bcbcfc0c4856bd9b3c55",
+                               "package_installation":  "DISABLED; no package installation or network access",
+                               "engine":  "MiKTeX-pdfTeX 4.23.0 (MiKTeX 25.12)",
+                               "source_date_epoch":  1796831849,
+                               "artifact":  "generation_4/builds/PAP-0030-reproduction-0002/main.pdf",
+                               "artifact_bytes":  267930,
+                               "command":  "pdflatex --disable-installer -interaction=nonstopmode -halt-on-error -file-line-error main.tex (run twice)"
+                           },
+    "comparison":  {
+                       "unembedded_fonts":  0,
+                       "raster_dpi":  120,
+                       "published_fonts":  17,
+                       "page_count":  11,
+                       "byte_identical":  false,
+                       "page_image_sha256":  [
+                                                 "29da38b4d485ef3ddaf1b443df01d058a9d10b53af265d36efece761f25ef17d",
+                                                 "3fb7f3b0b2464882760b373d658ab0611107166b1158cc93b72d9d3da7ac3740",
+                                                 "ce81c8344aeb9f5c56330f53b706ab4661e971a88bfd451ced5a8a22e8636119",
+                                                 "cbbaa6a987a47d3de5b548a822e4024ddf6118365c3568ba3d6347e794cf3952",
+                                                 "5109ef05767ca16dfb5665c7d7ce651c9b6ec724f3f48654abd50b456d4516b2",
+                                                 "1f97ac7f93be2e0b8242fa753a65fbd0872226c2f2818dbfba0f38f74ae6ee38",
+                                                 "3d0082e50bfab72a34cb17b19fc12a46d76cb5b9602818d0ebde91ba226036e4",
+                                                 "f7553273e4ee6085c1e2b214e769eb7831af898e370784e716d924b9ea2f4dab",
+                                                 "22dda42bfc55ec46a4a63a0a68ff69bf33f79314d22e160631c19ebc0837e5c9",
+                                                 "4103b4921ce73e23ff0ed1921e87cc8a48747b6f682a0af43c11d6f8ede2209b",
+                                                 "c558c2d8767650eab1c14b69d8fb2d816d469c970d0c22739d734e676094d631"
+                                             ],
+                       "normalized_text_identical":  true,
+                       "build_fonts":  17,
+                       "a4":  true,
+                       "rendered_page_images_identical":  true,
+                       "published_page_image_sha256":  [
+                                                           "29da38b4d485ef3ddaf1b443df01d058a9d10b53af265d36efece761f25ef17d",
+                                                           "3fb7f3b0b2464882760b373d658ab0611107166b1158cc93b72d9d3da7ac3740",
+                                                           "ce81c8344aeb9f5c56330f53b706ab4661e971a88bfd451ced5a8a22e8636119",
+                                                           "cbbaa6a987a47d3de5b548a822e4024ddf6118365c3568ba3d6347e794cf3952",
+                                                           "5109ef05767ca16dfb5665c7d7ce651c9b6ec724f3f48654abd50b456d4516b2",
+                                                           "1f97ac7f93be2e0b8242fa753a65fbd0872226c2f2818dbfba0f38f74ae6ee38",
+                                                           "3d0082e50bfab72a34cb17b19fc12a46d76cb5b9602818d0ebde91ba226036e4",
+                                                           "f7553273e4ee6085c1e2b214e769eb7831af898e370784e716d924b9ea2f4dab",
+                                                           "22dda42bfc55ec46a4a63a0a68ff69bf33f79314d22e160631c19ebc0837e5c9",
+                                                           "4103b4921ce73e23ff0ed1921e87cc8a48747b6f682a0af43c11d6f8ede2209b",
+                                                           "c558c2d8767650eab1c14b69d8fb2d816d469c970d0c22739d734e676094d631"
+                                                       ]
+                   },
+    "diagnostics":  {
+                        "undefined_reference_or_citation_count":  0,
+                        "note":  "One non-fatal underfull hbox (badness 5359, source lines 102-103); no overfull boxes or unresolved references. PDF byte hashes differ, but all eleven rendered pages and normalized extracted text are identical.",
+                        "underfull_hbox_messages":  [
+                                                        "Underfull \\hbox (badness 5359) in paragraph at lines 102--103"
+                                                    ],
+                        "underfull_hbox_count":  1,
+                        "overfull_hbox_count":  0
+                    },
+    "conclusion":  "The exact pinned TeX source compiles successfully. The registered published PDF has the same normalized text and pixel-identical A4 pages at 120 dpi, with all fonts embedded. The historical PDF bytes remain unchanged; the reproduction PDF is retained as a separate audit artifact."
+}

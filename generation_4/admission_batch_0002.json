@@ -1,0 +1,90 @@
+{
+    "generation":  "QLA-CS-LAB-4",
+    "writer":  "QLA_CS_LAB_4_B_20261209",
+    "batch_id":  "0002",
+    "recorded_utc":  "2026-12-09T20:20:54.9863609Z",
+    "previous_registry_sha256":  "45fec7c427febd708d78e91e428eda23b10a581b418a35d087bfa4821d7d6ec5",
+    "backup_path":  "generation_4/problem_registry_pre_admission_batch_0002_20261209.json",
+    "backup_sha256":  "45fec7c427febd708d78e91e428eda23b10a581b418a35d087bfa4821d7d6ec5",
+    "registry_sha256":  "a071d11af1aa801436b24a05fdc2de6e308ffac7ea3cf2c77c99b16a14fd3bad",
+    "records_before":  89,
+    "records_after":  96,
+    "open_before":  66,
+    "open_after":  73,
+    "stable_ids_before":  67,
+    "stable_ids_after":  74,
+    "unassigned_candidates":  22,
+    "target_distinct_problems":  1000,
+    "admissions":  [
+                       {
+                           "candidate_id":  "B4-PORT-001",
+                           "problem_id":  "CSP-0068",
+                           "title":  "Infinitely many solutions to 2^n congruent to k modulo n",
+                           "source":  "Primary: P. Erdős and R. L. Graham, Old and New Problems and Results in Combinatorial Number Theory (1980), printed p. 96, scan https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf. Current source/status: https://www.erdosproblems.com/479 and https://www.erdosproblems.com/history/479. LeftToSolve: https://lefttosolve.com/p/Erdos479.erdos_479. Formal statement: google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/479.lean, blob 6b59e229476f7af6e58589d8bee1ed1ac8090d2c.",
+                           "status_evidence":  "The current Erdős Problems entry labels the full fixed-k statement open and records no claimed proof. LeftToSolve also lists the main problem as open. Known special families, including k=0, -1, -2 and powers of two (with further negative-power cases), do not establish the assertion for every fixed k != 1. Targeted searches through 9 December 2026 found no universal resolution.",
+                           "distinctness_evidence":  "No existing CSP asks for infinitude of solutions to this fixed-target exponential congruence. Solved special families and finite search records are not separate open problems."
+                       },
+                       {
+                           "candidate_id":  "B4-PORT-002",
+                           "problem_id":  "CSP-0069",
+                           "title":  "Asymptotic increments of the triangle Ramsey number R(3,k)",
+                           "source":  "Primary: P. Erdős, Some new problems and results in graph theory and other branches of combinatorial mathematics, Combinatorics and Graph Theory (Calcutta, 1980), Lecture Notes in Mathematics 885 (1981), pp. 9-17. Exact source transcription and bibliography: https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/R3nBehavior.html. Current status: https://www.erdosproblems.com/544 and https://www.erdosproblems.com/search_bib/Er81c?sources_only=1. Formal statement: google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/544.lean, blob f3eab5ca5570b9964f3133de96476bb207fbdef9.",
+                           "status_evidence":  "The current Erdős Problems entry labels both increment questions open and records no claimed partial or complete solution. LeftToSolve lists the o(k) question as open. Known R(3,k) asymptotics and the bound R(3,k+1)-R(3,k) \u003c\u003c k^(-c)R(3,k) do not imply either required increment conclusion.",
+                           "distinctness_evidence":  "No current CSP asks for the asymptotic first difference of R(3,k). This is distinct from Ramsey problems with different graph pairs and from CSP-0028."
+                       },
+                       {
+                           "candidate_id":  "B4-PORT-003",
+                           "problem_id":  "CSP-0070",
+                           "title":  "Near-square-root error for extremal Sidon sets",
+                           "source":  "Primary antecedent: P. Erdos and P. Turan, On a problem of Sidon in additive number theory, and on some related problems, Journal of the London Mathematical Society 16 (1941), 212-215. Current problem/history: https://www.erdosproblems.com/30 and https://www.erdosproblems.com/history/30. 2025 partial result: Carter, Hunter and O\u0027Bryant, https://doi.org/10.1007/s10474-024-01499-8. 2026 partial result: Carter, O\u0027Bryant and Tao, arXiv:2610.36207, https://arxiv.org/abs/2610.36207. Formal statement: google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/30.lean, blob 407b746f2953b2366e7f700cbd61fe7ab8301dda.",
+                           "status_evidence":  "The current Erdős Problems entry and LeftToSolve list the main error-term problem as open. Carter-Hunter-O\u0027Bryant (2025) obtained coefficient 0.98183 in the N^(1/4) error; Carter-O\u0027Bryant-Tao (26 October 2026) improved this to h(N) \u003c= sqrt(N)+0.945N^(1/4)+0.447. This remains an N^(1/4) error and does not imply O_epsilon(N^epsilon) for every positive epsilon.",
+                           "distinctness_evidence":  "No current CSP asks for the extremal Sidon error term. The admission is the full O_epsilon(N^epsilon) problem, not known N^(1/4) variants or the stronger O(1) speculation."
+                       },
+                       {
+                           "candidate_id":  "B4-PORT-004",
+                           "problem_id":  "CSP-0071",
+                           "title":  "Sublinear deficit in C4-star Ramsey numbers",
+                           "source":  "Primary: S. A. Burr, P. Erdős, R. J. Faudree, C. C. Rousseau and R. H. Schelp, Some complete bipartite graph-tree Ramsey numbers, Annals of Discrete Mathematics 41 (1989), 79-89, https://doi.org/10.1016/S0167-5060(08)70452-7. Current status: https://www.erdosproblems.com/552. Latest progress: https://aixiv.online/problems/erdos-552. Formal statement: google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/552.lean, blob a22b80880f6536ad2aecb7c6c27e285fe3f6d521.",
+                           "status_evidence":  "The current Erdős Problems entry labels the problem open. The aiXiv ledger as of 3 December 2026 says it is not resolved. A new equivalence reduces the infinitude question to perfect-square n, and a separate bound improves a special sequence n=(d-1)^2+2; neither proves the required infinite family.",
+                           "distinctness_evidence":  "No current CSP studies the C4-versus-star Ramsey deficit. This differs from R(3,k) increments and other Ramsey problems with different forbidden graphs."
+                       },
+                       {
+                           "candidate_id":  "B4-PORT-005",
+                           "problem_id":  "CSP-0072",
+                           "title":  "Hypercubes in very dense graphs",
+                           "source":  "Primary: P. Erdős, Some of my favorite solved and unsolved problems in graph theory, Quaestiones Mathematicae 16 (1993), 333-350, p. 345, https://doi.org/10.1080/16073606.1993.9631741. Current status: https://www.erdosproblems.com/1035 and https://www.erdosproblemaday.com/report/1035. Formal statement: google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/1035.lean, blob adc4fc780059c50daea410a51a536fed9f93ad32.",
+                           "status_evidence":  "The current Erdős Problems entry and its literature/status report retain the exact minimum-degree assertion as open. The report surveys partial extremal results but records no proof or disproof of the stated spanning hypercube assertion.",
+                           "distinctness_evidence":  "The source distinguishes this minimum-degree question from Erdős Problem #576, an edge-count threshold. No current CSP asks either formulation."
+                       },
+                       {
+                           "candidate_id":  "B4-PORT-006",
+                           "problem_id":  "CSP-0073",
+                           "title":  "Three-summand countable partition-ordinal case",
+                           "source":  "Primary: R. Schipperus, Countable partition ordinals, Annals of Pure and Applied Logic 161 (2010), 1195-1215, especially pp. 1196 and 1212-1215, https://doi.org/10.1016/j.apal.2009.12.007. Current problem/status: https://www.erdosproblems.com/592. Theorem-level audit: https://erdosproblems.ai/wiki/library/set_theory/schipperus_2010_countable_partition_ordinals. Related formal source: google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/592.lean, blob 6c3198c9e455df49894a5de3b6dad6ccbdc6e68f.",
+                           "status_evidence":  "Schipperus Theorem 28 proves the positive relation for one or two indecomposable summands; Theorem 29(3) proves failure for four or more. For exactly three, the paper proves failure for the stronger blue-K4 relation but leaves the blue-K3 relation undecided. The Erdős Problems status page identifies exactly this as the remaining open case. The catalogue/formal-conjecture exponent notation is inconsistent with the original paper; this admission uses the paper\u0027s corrected omega^(omega^gamma) formulation.",
+                           "distinctness_evidence":  "No current CSP concerns countable ordinal partition relations. This record isolates the one remaining three-summand case, not the largely classified full ordinal family. The mismatched upstream formalization is explicitly not treated as an exact statement."
+                       },
+                       {
+                           "candidate_id":  "B4-PORT-007",
+                           "problem_id":  "CSP-0074",
+                           "title":  "Erdos-Lovasz-Tihany splitting conjecture",
+                           "source":  "Primary origin: P. Erdős, Problem 2, Theory of Graphs (1968), p. 361; general Erdős-Lovász Tihany formulation. Partial primary results: W. G. Brown and H. A. Jung, On odd circuits in chromatic graphs (1969); Balogh, Kostochka, Prince and Stiebitz, The Erdős-Lovász Tihany conjecture for quasi-line graphs (2009). Current status: https://www.erdosproblems.com/628 and https://www.erdosproblemaday.com/report/628. Formal statement: google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/628.lean, blob c1f05c5f5589c5625b89917424b656ce93be4d2e.",
+                           "status_evidence":  "The current Erdős Problems page labels the general conjecture FALSIFIABLE, meaning a finite counterexample would refute it; no such counterexample or general proof is known. LeftToSolve continues to list the main problem as open. Known cases include a=b=3, quasi-line graphs, independence number two, and even-hole-free graphs (Song 2026); these do not settle the general statement.",
+                           "distinctness_evidence":  "No existing CSP asks for the full (a,b)-splittability assertion over all finite graphs with omega(G)\u003cchi(G). Solved parameter pairs and graph classes are partial results, not duplicate admissions."
+                       }
+                   ],
+    "rejected_near_misses":  [
+                                 {
+                                     "id":  "Erdos-81",
+                                     "reason":  "Conflicting status evidence: a newer report records proof claims and a proved status; not admitted."
+                                 },
+                                 {
+                                     "id":  "Erdos-545",
+                                     "reason":  "The historical source and current formalized near-clique statement do not align cleanly; exact primary-source formulation requires resolution."
+                                 },
+                                 {
+                                     "id":  "Erdos-212",
+                                     "reason":  "A claimed resolution depends on an announced, unpublished uniform Bombieri-Lang theorem; not admitted."
+                                 }
+                             ]
+}

@@ -1,0 +1,34 @@
+{
+    "generation":  "QLA-CS-LAB-4",
+    "writer":  "QLA_CS_LAB_4_B_20261209",
+    "batch_id":  "0003",
+    "recorded_utc":  "2026-12-09T20:36:22.1423415Z",
+    "previous_registry_sha256":  "a071d11af1aa801436b24a05fdc2de6e308ffac7ea3cf2c77c99b16a14fd3bad",
+    "backup_path":  "generation_4/problem_registry_pre_admission_batch_0003_20261209.json",
+    "backup_sha256":  "a071d11af1aa801436b24a05fdc2de6e308ffac7ea3cf2c77c99b16a14fd3bad",
+    "registry_sha256":  "e1910d4ef21c6f22daf89acf65bbc1d4d20a3665725acd95b61aa39085b7e719",
+    "admissions":  [
+                       {
+                           "candidate_id":  "B4-PORT-008",
+                           "problem_id":  "CSP-0075",
+                           "title":  "Unbounded representation function of every asymptotic basis of order two",
+                           "exact_statement":  "Let A be an asymptotic additive basis of order two and r_A(n)=#{(a,b) in A^2 : a\u003c=b and a+b=n}. Must limsup_{n→∞} r_A(n)=∞?",
+                           "source":  "Primary: P. Erdos, On a problem of Sidon in additive number theory, Journal of the London Mathematical Society (2) 28 (1953), no. 4, 255-259, DOI https://doi.org/10.1112/jlms/s1-28.4.255. The conjecture with Turan is stated on p. 255. Current status: https://www.erdosproblems.com/28 and https://www.erdosproblemaday.com/report/28. Formal statement: google-deepmind/formal-conjectures, FormalConjectures/ErdosProblems/28.lean.",
+                           "status_evidence":  "The current Erdős Problems entry and report retain the unboundedness assertion as open. Erdős constructed an order-two basis with representation function O(log n), and later thin-basis constructions reduce the upper growth to sublogarithmic scales; these results remain compatible with unboundedness. No bounded-representation counterexample or proof of the conjecture was found in the current literature review.",
+                           "research_program":  "Additive number theory, asymptotic bases and representation functions",
+                           "research_route":  "Derive a lower bound on the maximal representation count over long intervals from the cofinite order-two basis condition, allowing highly sparse and nonuniform bases. Existing logarithmic and sublogarithmic upper constructions show that any proof must accommodate arbitrarily slow divergence.",
+                           "proposed_by":  "QLA_CS_LAB_4_B_20261209 (literature selection)",
+                           "current_status":  "OPEN_SUPPORTED",
+                           "status_as_of_utc":  "2026-12-09",
+                           "distinctness_evidence":  "This differs from CSP-0070: the Sidon problem asks for maximal cardinality under unique pair sums, while this conjecture asks whether every order-two asymptotic basis has an unbounded pair-sum representation function."
+                       }
+                   ],
+    "records_before":  96,
+    "records_after":  97,
+    "open_before":  73,
+    "open_after":  74,
+    "stable_ids_before":  74,
+    "stable_ids_after":  75,
+    "unassigned_candidates":  22,
+    "target_distinct_problems":  1000
+}

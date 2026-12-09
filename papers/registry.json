@@ -1,7 +1,7 @@
-{
+﻿{
     "schema_version":  "1.0",
-    "updated_utc":  "2026-12-09T19:54:11.3486286Z",
-    "canonical_main_commit":  "7a86e5a09f165828e25725dd14268ac00780826a",
+    "updated_utc":  "2026-12-09T20:43:34.9902693Z",
+    "canonical_main_commit":  "c2ae2b293f37fe490efcf56deafd637180a82803",
     "entries":  [
                     {
                         "paper_id":  "PAP-0001",
@@ -42,7 +42,7 @@
                                         "main_pdf":  "papers/affine_state_complexity/main.pdf",
                                         "pdf_sha256":  "322b97d0d55df3b1e8ddfdd12ab7855cd6705dea59edd78bd506c6f97e6017ec",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  4,
                                         "tex_git_blob":  "9e03877ea398d2d9c87a48cf5d163ac4f8c44e75",
                                         "pdf_git_blob":  "07f29a70f9b1338875126a0944ae297b01e36bca",
                                         "bib_git_blob":  "4a2e8731c724dbc9546f12146bbf312a63b20adf"
@@ -73,7 +73,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -81,7 +83,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -123,7 +125,7 @@
                                         "main_pdf":  "papers/bounded_query_acquisition/main.pdf",
                                         "pdf_sha256":  "36874fd1ad8b8e03236ecc0fc4322dcd9756420c26388f5546a5a6d27d22fad8",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  6,
                                         "tex_git_blob":  "cf5a13b3f35befba2fe8701421ed1274e4db8e1b",
                                         "pdf_git_blob":  "21ce495710662c93e9540bf2eb8e06ba6c4947f6",
                                         "bib_git_blob":  "44d8c54995f049a92da311577b5eeed79331415c"
@@ -154,7 +156,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -162,7 +166,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -204,7 +208,7 @@
                                         "main_pdf":  "papers/categorical_minimax_geometry/main.pdf",
                                         "pdf_sha256":  "f66164aa1ef1f92b3a39ac3d924d27b93c4f7ba8afc46ac3a86fd5d7539a0809",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  8,
                                         "tex_git_blob":  "759bcd8815f971ad2cf4dfe8aa8cfe3276cba7a3",
                                         "pdf_git_blob":  "2cfee8713022d3d5a4e6abd0638be0765d49a5bf"
                                     },
@@ -234,7 +238,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -242,7 +248,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -284,7 +290,7 @@
                                         "main_pdf":  "papers/circuit_jung_geometry/main.pdf",
                                         "pdf_sha256":  "d915e5f284ea80bd7c65c2a0f68c2be6a203387670a160721d55d1b4eb8a39fb",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  9,
                                         "tex_git_blob":  "b82e56f050bece12672ec62e2d7bc65f7b1a3a53",
                                         "pdf_git_blob":  "126d0a3218178b88303e4058979bade6c2ecca47"
                                     },
@@ -314,7 +320,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -322,7 +330,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -364,7 +372,7 @@
                                         "main_pdf":  "papers/composite_carry_spectral_formation/main.pdf",
                                         "pdf_sha256":  "03bffa9b093d5cc416b1b6d889b590fb6231719f011a2375d907418a451360ef",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  6,
                                         "tex_git_blob":  "3cd0989c54b2bc538fccec829bbe19264421608a",
                                         "pdf_git_blob":  "55ec95f6e07a7677c66dc46e62503039043b214d"
                                     },
@@ -394,7 +402,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -402,7 +412,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -444,7 +454,7 @@
                                         "main_pdf":  "papers/continuation_quotients/main.pdf",
                                         "pdf_sha256":  "b383b5b66f646aaed9f13bb19f8fa6481a2f72790ab44aecc7e6656e6a165ef1",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  7,
                                         "tex_git_blob":  "4213f61156f2615080b78b80a6440735fcc80fbb",
                                         "pdf_git_blob":  "99add8b2cc172e0bcde18b26ebe7881d8c5108fb",
                                         "bib_git_blob":  "29e9a9a76d511ef4075f75020ac305b5ddeefd8a"
@@ -475,7 +485,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -483,7 +495,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -525,7 +537,7 @@
                                         "main_pdf":  "papers/contrast_mass_information/main.pdf",
                                         "pdf_sha256":  "8c7f2e317fdd24ac386f601c4ac245dcadf97ffc62258205361378bc1e7a129e",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  6,
                                         "tex_git_blob":  "51e24f4692c122ba4223985c937bb06d06705063",
                                         "pdf_git_blob":  "049f2b8b4110cdaafdf114129e557d0a6933211f"
                                     },
@@ -555,7 +567,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -563,7 +577,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -605,7 +619,7 @@
                                         "main_pdf":  "papers/coupled_graph_diagonal_rank/main.pdf",
                                         "pdf_sha256":  "5d65c783b110598416317fd0b7dff07bc1c49ff6b35ef5073c0f40a08cd0bc76",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  6,
                                         "tex_git_blob":  "6355fb44b0ad25d44ca0ba80a840b8767e6085bb",
                                         "pdf_git_blob":  "5c80244a7bc284389a6efbe5fb014381519f2471"
                                     },
@@ -635,7 +649,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -643,7 +659,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -763,7 +779,7 @@
                                         "main_pdf":  "papers/exact_categorical_decoding/main.pdf",
                                         "pdf_sha256":  "897189e3bb1c95a721242117f9d0fab34a290650166765b8c130947fe5cb07a4",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  7,
                                         "tex_git_blob":  "821f60fccc5bd01be613974dc1b1d29699dcc6f3",
                                         "pdf_git_blob":  "7279bd69bf667b1426b9f41edc73e1f6565028d8"
                                     },
@@ -793,7 +809,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -801,7 +819,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -843,7 +861,7 @@
                                         "main_pdf":  "papers/exact_cubic_sdp_relaxation/main.pdf",
                                         "pdf_sha256":  "e79b60b892ec79aa420736ddaef3d9392faa5e047bc0f5ecb482e4539dd2b049",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  8,
                                         "tex_git_blob":  "5e207a76d59c0b3ede17f0737c526d9b0643d979",
                                         "pdf_git_blob":  "e8a2c4a9b65ec247350d887c78fe3d4c0d755ef1"
                                     },
@@ -873,7 +891,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -881,7 +901,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -923,7 +943,7 @@
                                         "main_pdf":  "papers/finite_carry_quotients/main.pdf",
                                         "pdf_sha256":  "fbcf839c9e6bc4486690ddca07ff97509cd47d7f4fa4e7443f1f569c2c33170d",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  6,
                                         "tex_git_blob":  "2aad24cc0f0e211850a358586ae33bc765072dca",
                                         "pdf_git_blob":  "1cae6bb006e3c5dc523f8f00680ac436dd5aec43"
                                     },
@@ -953,7 +973,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -961,7 +983,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1003,7 +1025,7 @@
                                         "main_pdf":  "papers/finite_state_continuation/main.pdf",
                                         "pdf_sha256":  "9af789c513a1edc5084c5adf45fe340bb7db4add0115ef65b71e421334a41dbb",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  10,
                                         "tex_git_blob":  "045e4ca063d75762c47681f5af5b20d5915d774d",
                                         "pdf_git_blob":  "fa8cd75ab218b587662283599c46dc5678f84b53",
                                         "bib_git_blob":  "1e3b97571b8bf5ee3e454309d7af1bea65a5ec1f"
@@ -1034,7 +1056,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1042,7 +1066,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1084,7 +1108,7 @@
                                         "main_pdf":  "papers/graph_supported_quadratic_rank/main.pdf",
                                         "pdf_sha256":  "2ae5c041838bb5f61b4a46b0688fead0071470e7a8d7da749eb764692fe36651",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  11,
                                         "tex_git_blob":  "fc963462f1742dd8e8432eb3ac2bb188525682eb",
                                         "pdf_git_blob":  "36208ea88a22404295a3b4e57c9a99f0590deeff",
                                         "bib_git_blob":  "d1260125b60479cb6d85d55c4b82cf69c2323c36"
@@ -1115,7 +1139,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1123,7 +1149,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1165,7 +1191,7 @@
                                         "main_pdf":  "papers/hamming_side_information/main.pdf",
                                         "pdf_sha256":  "da215cb4fab35b70c0c2d0e4ad2671c6b306c3223f1bcf25d8df2ecace2de1a0",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  7,
                                         "tex_git_blob":  "54c025c6ede2374fb2be67ae425b6b61a89c8ba8",
                                         "pdf_git_blob":  "22f1d949cb7bb420d9e7232df33887fd3684b97e",
                                         "bib_git_blob":  "1c1297a303ab814d9cfe8b192f4262c5526229d2"
@@ -1196,7 +1222,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1204,7 +1232,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1246,7 +1274,7 @@
                                         "main_pdf":  "papers/hidden_spectra_and_positive_decoding/main.pdf",
                                         "pdf_sha256":  "f563167205eb68220064d88ff2e13bae55a810611192fda6ef2ba162a17bb0bd",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  8,
                                         "tex_git_blob":  "74bd01839f999a8423f1e49eb704d9cf6021ac55",
                                         "pdf_git_blob":  "d8d0ef5c54e8c16def019b261cdacd82d980ed84"
                                     },
@@ -1276,7 +1304,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1284,7 +1314,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1326,7 +1356,7 @@
                                         "main_pdf":  "papers/interval_width_decoder_formulations/main.pdf",
                                         "pdf_sha256":  "e5a296c265289dcf4c9f8b8513cbcdd2dc322006ce3d5d30b0fee5c356d80d49",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  7,
                                         "tex_git_blob":  "937b1bc350755962f897ac73eafd91747e25eca0",
                                         "pdf_git_blob":  "e50ea38325ae09762cc722a0afe3ecad8c8c1dd4"
                                     },
@@ -1356,7 +1386,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1364,7 +1396,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1406,7 +1438,7 @@
                                         "main_pdf":  "papers/invariant_boxes_and_markov_lifts/main.pdf",
                                         "pdf_sha256":  "c12cf3aac0067fe385c3ddb1ca5a901478a12f349d4c9a67c7ae71f5c6e40838",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  11,
                                         "tex_git_blob":  "005f96e0e884bf45fe6030554515fb55314bd413",
                                         "pdf_git_blob":  "3b316017bea7d1824e0bbb9a721c498e3ac86f02"
                                     },
@@ -1436,7 +1468,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1444,7 +1478,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1486,7 +1520,7 @@
                                         "main_pdf":  "papers/inverse_hulls_of_pattern_spaces/main.pdf",
                                         "pdf_sha256":  "55590fc104aee83c4d72085905b1355313fba7c64d779e69741328a8822520fb",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  6,
                                         "tex_git_blob":  "d2aa1c8bf4008a058e4c044ca4127549335ca75c",
                                         "pdf_git_blob":  "69582b0386f1810bdf5447ce7e81fb298bfae9c5"
                                     },
@@ -1516,7 +1550,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1524,7 +1560,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1566,7 +1602,7 @@
                                         "main_pdf":  "papers/joint_reader_perception_tradeoff/main.pdf",
                                         "pdf_sha256":  "edaa67335fe970f0e12d975fb790fea631dd29f2363a0ce83428bd4206da537c",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  3,
                                         "tex_git_blob":  "e5b960926fa948e260bd6e6a1191b646859015ee",
                                         "pdf_git_blob":  "492ebfb29bb39ff45e28a950b014d4992bd6fd70"
                                     },
@@ -1596,7 +1632,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1604,7 +1642,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1646,7 +1684,7 @@
                                         "main_pdf":  "papers/matrix_completion_boundary_stresses/main.pdf",
                                         "pdf_sha256":  "83a4440a68dae41bf8d7153666090d682fddddc835faf41be109d85f2426d4a7",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  5,
                                         "tex_git_blob":  "2bc62cebe90dda7d4baf4e94108b4762d0a31224",
                                         "pdf_git_blob":  "5bc960d22c76802ccccfbb9129798bdaba279b26"
                                     },
@@ -1676,7 +1714,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1684,7 +1724,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1726,7 +1766,7 @@
                                         "main_pdf":  "papers/multi_element_acquisition/main.pdf",
                                         "pdf_sha256":  "c2f07cfd6ad3edaa37cc288d97ee1663a89d015241bc0236d8aed9d37b2f85e0",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  6,
                                         "tex_git_blob":  "f9a1e23cd20cb6f5193e86aeae89ecf02697e10c",
                                         "pdf_git_blob":  "fdb247a541c269569a87910e565ea3faf2111824"
                                     },
@@ -1756,7 +1796,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1764,7 +1806,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1806,7 +1848,7 @@
                                         "main_pdf":  "papers/optimization_quotients_and_access/main.pdf",
                                         "pdf_sha256":  "1b7dd2ad68a4d282a286f293d4a626417c0b0955fd065bae27cf378566f45500",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  7,
                                         "tex_git_blob":  "40e32e550c4ee641f03161fb467b1fea39d3da53",
                                         "pdf_git_blob":  "4763492b6d29bc6e43400965ee65258cfb182aaa"
                                     },
@@ -1836,7 +1878,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1844,7 +1888,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1886,7 +1930,7 @@
                                         "main_pdf":  "papers/positive_affine_realizations/main.pdf",
                                         "pdf_sha256":  "15c765767a2a676540e6bcbde37cfe5af93571d85733713d027c778e83ab43f3",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  6,
                                         "tex_git_blob":  "0dbd7032f48e5acacc7095e5b18da02042b60148",
                                         "pdf_git_blob":  "5a780f858f8e148efff35e490195b2c68d4eb79d"
                                     },
@@ -1916,7 +1960,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -1924,7 +1970,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -1966,7 +2012,7 @@
                                         "main_pdf":  "papers/product_kernel_continuation/main.pdf",
                                         "pdf_sha256":  "a10c9237a92d6a59baad95c9196d8cac5b7bac4fb7a1e8958ee311f4977c665c",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  13,
                                         "tex_git_blob":  "baeb75574b454256be3252a27badf43727e65990",
                                         "pdf_git_blob":  "678374064a0b59ad9751bd1b3850459146873cb8",
                                         "bib_git_blob":  "2807e0b862e3ce3baafe68e6350b758b44aec9d7"
@@ -1997,7 +2043,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2005,7 +2053,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2047,7 +2095,7 @@
                                         "main_pdf":  "papers/quantitative_query_transport/main.pdf",
                                         "pdf_sha256":  "87f27bdff88bc4de92870d14b3542bd2c348e9f3c4bab1bc448576a0f6bed94e",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  4,
                                         "tex_git_blob":  "e8b5b2a77a636c02935bf84bc78d5bca8ec201b6",
                                         "pdf_git_blob":  "5f53c06b56532ecab7da99bb9e8869373c6d0b4d"
                                     },
@@ -2077,7 +2125,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2085,7 +2135,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2127,7 +2177,7 @@
                                         "main_pdf":  "papers/rank_deficient_markov_lifts/main.pdf",
                                         "pdf_sha256":  "1be20367685c24552e803fff45bacca7dfdd2083c10201492d4ac467cecbe100",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  9,
                                         "tex_git_blob":  "ccd3f20339af7c2cb3509ac5a805b1fc034e9edf",
                                         "pdf_git_blob":  "135be65a27ca19aadbe0b2f2f4ea85949c5a5bca"
                                     },
@@ -2157,7 +2207,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2165,7 +2217,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2207,7 +2259,7 @@
                                         "main_pdf":  "papers/reducing_subspaces_and_gram_stability/main.pdf",
                                         "pdf_sha256":  "c735e4d8198533f4c4f139d4d1a2adbd8a97044f8767f1e3ee4e7ef4d1e99888",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  5,
                                         "tex_git_blob":  "c6b78a325c3ffa8d2b65113c81989d37ab9d5150",
                                         "pdf_git_blob":  "51bc7eb4b9d702379cf8c2fa4dcb238a9d0bdc4c"
                                     },
@@ -2237,7 +2289,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2245,7 +2299,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2287,7 +2341,7 @@
                                         "main_pdf":  "papers/relative_rank_and_aggregate_sketches/main.pdf",
                                         "pdf_sha256":  "3cee707875ce856c44ee329ee258d5c02d23fb93451191bfc709c64c3dd30a32",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  8,
                                         "tex_git_blob":  "d444e84caa1d3048efb359694201b5de911f57fb",
                                         "pdf_git_blob":  "084e0d40d0a49a3b241592209470bf93a07357b8"
                                     },
@@ -2317,7 +2371,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2325,7 +2381,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2348,7 +2404,7 @@
                         "mathematical_review_state":  "PASSED_WITH_SCOPE",
                         "formal_review_state":  "UNKNOWN",
                         "prior_art_state":  "PARTIAL",
-                        "pdf_state":  "BUILT_UNCHECKED",
+                        "pdf_state":  "MATCHED_AND_REGISTERED",
                         "external_status":  "UNKNOWN",
                         "linked_problem_ids":  [
                                                    "CSP-0008",
@@ -2373,8 +2429,8 @@
                                         "bib_sha256":  null,
                                         "main_pdf":  "papers/reverse_hierarchical_entropy/editions/20261209/main.pdf",
                                         "pdf_sha256":  "fdd739b56bee75a9b5980717440bffd89398ef92088f83ffa8b6205ef21fe00d",
-                                        "build_receipt":  null,
-                                        "page_count":  null,
+                                        "build_receipt":  "papers/reverse_hierarchical_entropy/editions/20261209/build_receipt_g4_0001.json",
+                                        "page_count":  11,
                                         "tex_git_blob":  "7ddcf4bedd6d57e50286dc0d2d021681d4f9ca45",
                                         "pdf_git_blob":  "58ed1f155594bf7840a73c1c397738495c394f92",
                                         "original_published_commit":  "a0410b904b6907afda614ceda15d7a2fbc164e7e",
@@ -2440,7 +2496,8 @@
                                         }
                                     ],
                         "limitations":  [
-                                            "Working preprint; full principal theorem is not end-to-end kernel checked. Priority assessment remains partial. The preserved 20261209 edition README records matching published Git blobs and SHA-256 values; this Windows checkout has CRLF-normalized TeX bytes, while the canonical Git blob matches the published source. No local build receipt exists, so PDF state remains BUILT_UNCHECKED. Byline basis is unknown."
+                                            "Working preprint; full principal theorem is not end-to-end kernel checked. Priority assessment remains partial. The preserved 20261209 edition README records matching published Git blobs and SHA-256 values; this Windows checkout has CRLF-normalized TeX bytes, while the canonical Git blob matches the published source. G4 build receipt G4-BUILD-0001 verifies the exact pinned TeX source and rendered PDF.. Byline basis is unknown.",
+                                            "The G4 reproduction PDF differs from the historical PDF by metadata/object bytes; all eleven A4 rendered pages and normalized text are identical at 120 dpi, with all fonts embedded. The historical PDF remains untouched. One non-fatal underfull hbox warning remains at source lines 102-103."
                                         ],
                         "related_paper_ids":  [
 
@@ -2448,7 +2505,8 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED.",
+                                          "G4-2026-12-09: exact pinned TeX source compiled twice with exit code zero; eleven rendered pages and normalized extracted text match; all fonts embedded; see build_receipt_g4_0001.json."
                                       ]
                     },
                     {
@@ -2490,7 +2548,7 @@
                                         "main_pdf":  "papers/reversible_covers_and_polynomial_horizons/main.pdf",
                                         "pdf_sha256":  "eccab4066c4b819dbdeaa2fc68a149d99ef5ff98fb9ecb2e558806b664f33a3f",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  7,
                                         "tex_git_blob":  "6d3cb879d7a9345a00545da1da701e0c7bda97c2",
                                         "pdf_git_blob":  "3fdb375b3ec793fbaeb6b835df0e1416551fd26f"
                                     },
@@ -2520,7 +2578,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2528,7 +2588,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2570,7 +2630,7 @@
                                         "main_pdf":  "papers/robust_rank_one_acquisition/main.pdf",
                                         "pdf_sha256":  "0ea99f0f62b3c407bc04f1b5f83a4b2f1581cce029202dae4b915d5f6a528ec4",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  11,
                                         "tex_git_blob":  "372ce5c327b758554408e4c58a8e1e711aec3334",
                                         "pdf_git_blob":  "0ab7d0b5c7fdf48734ada1efe8f13bb165794d59"
                                     },
@@ -2600,7 +2660,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2608,7 +2670,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2650,7 +2712,7 @@
                                         "main_pdf":  "papers/rotation_tracking_and_deep_rank_one/main.pdf",
                                         "pdf_sha256":  "d0200130919813a7211fd52dabe0c82fa5730d544cf40d0d8d6e2ca97bf0d00e",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  7,
                                         "tex_git_blob":  "b68fc61b670a38c7b6ebb38ce078b627ceb95220",
                                         "pdf_git_blob":  "b54c926b5b8fa89868224589d524fa0f616d7042"
                                     },
@@ -2680,7 +2742,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2688,7 +2752,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2730,7 +2794,7 @@
                                         "main_pdf":  "papers/stable_gram_quotients_and_jet_ranks/main.pdf",
                                         "pdf_sha256":  "1999958bcfc58fe8ff62865bfc96f24ebde0e4bfedb2442fb9e496cd1db28323",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  6,
                                         "tex_git_blob":  "4ecb2af79fea5ab5e2a7332b8b56cd28a1687c5d",
                                         "pdf_git_blob":  "845950acdc8abf3b039e01264c5230c1b6e936df"
                                     },
@@ -2760,7 +2824,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2768,7 +2834,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2810,7 +2876,7 @@
                                         "main_pdf":  "papers/structured_partitions_beyond_perfect_codes/main.pdf",
                                         "pdf_sha256":  "a0640f86abef4870d9200183cc4007dd56178d8f924a915b2187d476d36724fb",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  8,
                                         "tex_git_blob":  "b96e84695bda18a7fbcb5522d8f3dc038f080560",
                                         "pdf_git_blob":  "c5fed60d9f9402560e9e4368f57c115cad2ffa12"
                                     },
@@ -2840,7 +2906,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2848,7 +2916,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2890,7 +2958,7 @@
                                         "main_pdf":  "papers/torus_tracking_and_ball_risk/main.pdf",
                                         "pdf_sha256":  "8e1be2cca8a11a171408f44a069f6dfe804d6ad0aa7fb080b57cefbb97317e55",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  5,
                                         "tex_git_blob":  "c6c9972cf9ca2130e6cf1e02f81535f6be1afcf1",
                                         "pdf_git_blob":  "ec9e4d73779ba6af2648f3c9ffa407d40f586038"
                                     },
@@ -2920,7 +2988,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -2928,7 +2998,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -2970,7 +3040,7 @@
                                         "main_pdf":  "papers/tree_exponent_and_statistical_minimality/main.pdf",
                                         "pdf_sha256":  "4dc16eea3b3cec40945e76fdb8550724b811c5a774931b72a088f953b3b16d04",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  7,
                                         "tex_git_blob":  "361317ef60f5c7b75bba752a6cc3f2fd8f6ddb3b",
                                         "pdf_git_blob":  "c81d934bb721cc0042d883dc856b71972b5cfe0e"
                                     },
@@ -3000,7 +3070,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -3008,7 +3080,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     },
                     {
@@ -3050,7 +3122,7 @@
                                         "main_pdf":  "papers/tree_joint_reader_observability/main.pdf",
                                         "pdf_sha256":  "c9b4f3fe7a5ddde8c4bf3a06a721b9c1e550815b2c54cecc9616ea3e21a01bc9",
                                         "build_receipt":  null,
-                                        "page_count":  null,
+                                        "page_count":  7,
                                         "tex_git_blob":  "3cc9dfe594b1385ecd04a95e3330f10710b78227",
                                         "pdf_git_blob":  "8e8afd9d8362a09c7ba61d69bea62615b54c054c"
                                     },
@@ -3080,7 +3152,9 @@
 
                                     ],
                         "limitations":  [
-                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location."
+                                            "Legacy inventory: authorship, version, dates, theorem scope, formal receipts and review provenance remain unverified unless separately documented. PDF/source build match is not inferred from co-location.",
+                                            "2026-12-09 structural audit: pdfinfo and pdffonts pass; A4 page size; all fonts embedded; recorded TeX/PDF Git blobs match the immutable edition commit. No local build receipt exists, so PDF remains BUILT_UNCHECKED.",
+                                            "Editorial issue: first page still contains internal researcher-generation or AI-assisted role provenance. Prepare a new author-neutral edition before external publication; preserve this matched historical edition."
                                         ],
                         "related_paper_ids":  [
 
@@ -3088,7 +3162,7 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-
+                                          "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED."
                                       ]
                     }
                 ]
