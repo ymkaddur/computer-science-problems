@@ -66,8 +66,11 @@ The disjointness of the parents gives `Σ_U w_U≤1`; zero-mass parents contribu
 zero. This is strictly more general than the probability-mixture version
 requiring `Σ_Uw_U=1`. For a signed pair `j`, choose it with probability
 `|c_j|/C`, complement the output for negative `c_j`, and output zero outside
-its active parents. The mixture weights sum to one, so (1) remains valid with
-`z_r=(G_r+C_-)/C` and `C=Σ_j|c_j|`.
+its active parents. The mixture weights sum to one, so the signed mixture
+satisfies the absolute bias bound
+`|z_r-e_r|≤1/(m_r ln 2)`, with `z_r=(G_r+C_-)/C` and
+`C=Σ_j|c_j|`. The one-sided sign in (1) is asserted only for an unsigned
+fixed-pair trial; complementing a negative pair reverses that sign.
 
 The current C candidate `EntropyTrialMean.parentEntropyTarget_sub_trialMean`
 uses `Σ_Uw_U=1`. That is valid for a complete padded partition (in particular
@@ -223,8 +226,8 @@ This is the required ordinary-time BOS guarantee, not merely a guarantee at
 trial boundaries.
 
 **Principal theorem (parameterized form).** Under the explicit hypotheses:
-(i) a finite complete reverse binary decomposition with `P_r≤F2^{-r}` and
-`R≤F`; (ii) the stopped first-hit accepted-word law for each positive selected
+(i) a finite complete reverse binary decomposition with `R≥1`, `P_r≥1`,
+`P_r≤F2^{-r}` and `R≤F`; (ii) the stopped first-hit accepted-word law for each positive selected
 parent; (iii) a fresh iid future after every finite stopping time; (iv) the
 endpoint-safe plug-in bias inequality; (v) exact fixed transition coins;
 (vi) the reverse-layer target identity `Σ_{r<R} z_r=H(p)` (or the corresponding
@@ -301,14 +304,20 @@ The reference packet is then formed by finite operations:
 \pi=(0,\beta_1\sigma_1,\ldots,\beta_c\sigma_c).
 \]
 
-The occupation equation and row stochasticity give `Σ_j β_j=1`. For every
-finite horizon, `v_H=Σ_{t<H}ξ_TQ^t` satisfies `v_H+xQ^H=x`, so `v_H≤x`.
-The exact finite class deficits sum to the transient mass. The reverse-kernel
-identity and positive-path residual estimate bound each class shape by
-`κ_j(X+1)/(H σ_{j,min})`; hence
+The occupation equation and row stochasticity give `Σ_j β_j=1`. Let
+`μ_t=ξP^t`, `\bar μ_H=H^{-1}Σ_{t<H}μ_t`, and
+`v_H=Σ_{t<H}ξ_TQ^t`. The exact finite identity
+`v_H+xQ^H=x` gives `v_H≤x`, hence the transient mass of `\bar μ_H` is at most
+`X/H`. The finite class-mass deficits
+`β_j-\bar μ_H(C_j)` are nonnegative and sum exactly to that transient mass.
+Let `σ_{j,min}` be the smallest coordinate of `σ_j`, and `κ_j` a common
+upper bound on the pathwise reverse-kernel residual amplification within
+class `j` (as defined by the path residual theorem in the preceding D closure).
+The reverse-kernel identity and positive-path residual estimate bound each
+class shape by `κ_j(X+1)/(H σ_{j,min})`; hence
 
 \[
-\|b_H-\pi\|_1\le
+\|\bar μ_H-\pi\|_1\le
 {2X+(X+1)\sum_j κ_j/σ_{j,min}\over H}.
 \tag{12}
 \]
@@ -324,6 +333,40 @@ is Mathlib-dependent and unchecked. Formal closure still requires the exact
 steps, the actual BOS block/chart instantiation, ordered-field residual
 specialization, entropy inequalities and event linkage; no Mathlib kernel
 receipt is claimed here.
+
+**Finite-horizon event contradiction.** Let `A` be the fixed set of states
+declaring the null promise. Choose `ζ=(1-2δ)/4>0`. The pointwise ordinary-time
+limsup risk bounds give finite burn-in times `T_0,T_1` such that, for all
+`t≥T_i`, the null/alternative error probability is at most `δ+ζ`.
+Consequently, for every `H`,
+
+\[
+\bar μ_H^0(A)\ge1-\delta-\zeta-T_0/H,
+\qquad
+\bar μ_H^1(A)\le\delta+\zeta+T_1/H.
+\tag{13}
+\]
+
+Both inputs have the same finite packet `π`, so (12) also gives
+
+\[
+|\bar μ_H^0(A)-\bar μ_H^1(A)|
+\le(D_0+D_1)/H.
+\tag{14}
+\]
+
+Combining (13)--(14) forces
+`1-2δ-2ζ ≤ (T_0+T_1+D_0+D_1)/H`. Since
+`1-2δ-2ζ=(1-2δ)/2>0`, any integer
+
+\[
+H>{2(T_0+T_1+D_0+D_1)\over1-2\delta}
+\tag{15}
+\]
+
+is a contradiction. This uses one finite horizon and the original pointwise
+limsup promise; it does not exchange a supremum and a limit or assume uniform
+mixing near the sparse endpoint.
 
 ## 3. CSP-0033: realizable maximum-forest supports
 
@@ -343,7 +386,7 @@ For a fixed maximum in-forest `F`, its weight expands as
 =\sum_{\phi:F\to[n]}
 \left(\prod_{e\in F}c_{e,\phi(e)}\right)
 \prod_a p_a^{|\phi^{-1}(a)|}.
-\tag{13}
+\tag{16}
 \]
 
 Thus a monomial exponent vector is the symbol-count vector of a labeling of
@@ -397,8 +440,15 @@ Kernel-checked interfaces reused, without reattribution:
   exact B receipt hash;
 - D's four `SharedRegisterInvariant` declarations at SHA
   `A06E551634CA005BA4F1147156108AF2D9A6DBC22812ADD34AB450A97A15052A`;
+- D's three finite dyadic risk-allocation declarations at SHA
+  `03B427D7760FA1F502C5E7940DD881FB4E6C8D5723F36B66534F551148DD6AC7`;
 - C's generic one-trial operational declarations and shared-layer register
   identities at their separate recorded hashes.
+
+B's `FiniteReachability.lean` is reused at its exact checked source SHA
+`F90C45744D630845764FBFAE2D9ED63FE1287CE903B5D64F275F480BEF939CF5` for
+`ListedPath.propagate_bound` and `uniform_propagation_to_target`; no new path
+search or propagation theorem is introduced here.
 
 Unchecked: the actual C transition/PMF bridge, selected-parent stopped law,
 target identity, exact Fintype state count, concrete accumulator reachability,
