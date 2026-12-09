@@ -1,0 +1,53 @@
+{
+    "paper_id":  "PAP-0009",
+    "edition":  "20261209_g4_neutral",
+    "status":  "MATCHED_AND_REGISTERED",
+    "built_utc":  "2026-12-09T20:55:17.5242737Z",
+    "source":  {
+                   "git_blob":  "c5bf5c8dff9c051cc3d94f90ef63470b5424fed4",
+                   "path":  "papers/deterministic_expander_uniformity/editions/20261209_g4_neutral/main.tex",
+                   "sha256":  "eba0c8ec0e7c86026e06534b044e9a8d69cabb1dce71130482ccd992d704fd8b",
+                   "original_source":  "papers/deterministic_expander_uniformity/working_proof.md",
+                   "original_source_sha256":  "f30cc2447848ae5cf882836fcce5ed73aad07884b7fd4e6f979e7f173d6ea8be"
+               },
+    "build":  {
+                  "exit_codes":  [
+                                     0,
+                                     0
+                                 ],
+                  "log_sha256":  "94bd213c9ce425c528064a71596b5e456f49b3846b3ed6a6e7206184642f47fa",
+                  "command":  "pdflatex --disable-installer -interaction=nonstopmode -halt-on-error -file-line-error main.tex (run twice)",
+                  "package_installation":  "DISABLED",
+                  "source_date_epoch":  "1796849100",
+                  "engine":  "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)"
+              },
+    "pdf":  {
+                "page_size":  "A4",
+                "unembedded_font_count":  0,
+                "page_count":  5,
+                "git_blob":  "d759b59ad5917f4b51dd16e8688cad7e2b0e27a1",
+                "font_count":  6,
+                "path":  "papers/deterministic_expander_uniformity/editions/20261209_g4_neutral/main.pdf",
+                "bytes":  171623,
+                "sha256":  "5b462337dbb002902fb62855704032725b31582bda19955e982042952969785b",
+                "rendered_page_sha256":  [
+                                             "9baac03ef805443934ea24c68ffd76fa8e1530f29d9569c8767d86d1c3675e60",
+                                             "abd9f0ec460d17eb02b06be70cdbb54f9bcc77dcabc2b43554cb2e3632745a14",
+                                             "2e9ae1c32e479214073557df747c820331c3a419029d436cb322129a2acc6354",
+                                             "1688f67f19a7f649a1e445cd4fd97aca87cf5ae25813d43d082328835276430b",
+                                             "4c293d48adf4981ba9c00818ba77439d21cd333578ac189451d69f52c14c0f8a"
+                                         ],
+                "rendered_dpi":  100
+            },
+    "checks":  {
+                   "unresolved_references":  0,
+                   "pdffonts":  true,
+                   "pdfinfo":  true,
+                   "raster_dpi":  100,
+                   "first_page_author_neutral":  true,
+                   "all_pages_rasterized":  true,
+                   "role_labels_absent_from_all_pdf_text":  true,
+                   "all_fonts_embedded":  true
+               },
+    "note":  "First typeset edition generated from the existing Markdown working proof. Markdown source preserved; authorship/priority unknown; mathematical review pending."
+}

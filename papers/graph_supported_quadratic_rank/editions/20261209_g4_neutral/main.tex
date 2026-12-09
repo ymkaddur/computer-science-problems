@@ -1,0 +1,518 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spanof}{\operatorname{span}}
+\title{Exact Rank of Graph-Supported Matrix Spaces\\with Diagonal Constraints}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We distinguish ordinary tensor rank from the rank of simultaneous symmetric
+rank-one representations. For connected bipartite graphs with any
+number of prescribed diagonal slices including the identity, both ranks
+are exactly the number of edges plus the number of vertices, minus one
+if and only if the two partite convex hulls have intersecting relative
+interiors, over the reals. An analogous full-support kernel criterion
+holds over algebraically closed fields of characteristic unequal to two.
+The proof uses an equality refinement of the alternating contraction
+bound: the common zeros of the symmetrized products must span the
+ambient space. As a particular case,
+in particular a path on \(n\ge4\) vertices with consecutive diagonal
+entries has rank \(2n-2\). We also obtain a field-dependent rank gap,
+vertex-deletion bounds, exact clique and triangle-block examples, and a
+common-isotropic obstruction for simultaneous symmetric generators.
+These are working mathematical results, not assertions of literature
+priority or machine-checked formalization.
+\end{abstract}
+
+\section{Models and scope}
+Let \(F\) have characteristic different from two. For a subspace \(S\)
+of \(n\)-by-\(n\) matrices let \(R_F(S)\) be the least number of
+rank-one matrices \(a_i b_i^T\) whose linear span contains \(S\).
+If \(S\) is symmetric let \(s_F(S)\) denote the analogous number with
+generators \(a_i a_i^T\). Thus \(R_F(S)\le s_F(S)\). Choosing a basis of
+\(S\) makes \(R_F(S)\) the ordinary three-factor tensor rank, since
+coefficients of the basis elements can be grouped into the third factor.
+No border-rank, general-circuit, or bit-complexity conclusion follows
+merely from these definitions.
+
+For a finite simple graph \(G=(V,E)\), let \(n=|V|\), \(e=|E|\), and
+\(c\) be its number of components (including isolates). Put
+\begin{align*}
+ W_G&=\spanof_F\{E_{ij}+E_{ji}:ij\in E\},\\
+ S_G(d)&=W_G+\spanof_F\{I,D\},\quad D=\operatorname{diag}(d_1,\dots,d_n).
+\end{align*}
+Here \(E_{ij}\) denotes a matrix unit. The main results use connected
+graphs with at least two vertices; disconnected examples are separately
+specified. Our exact-rank arguments are related to classical tensor
+substitution and matrix completion \cite{derksen}, simultaneous Waring
+rank \cite{carlini,gesmundo}, and commuting-extension obstructions
+\cite{koiran,koiran2}. Priority relative to the full literature remains
+under investigation.
+
+\section{A vertex-deletion bound}
+\begin{lemma}
+If \(v\) is nonisolated, then
+\(R_F(W_G)\ge 2+R_F(W_{G-v})\).
+\end{lemma}
+\begin{proof}
+Use the tensor \(T_G=\sum_{ij\in E}(e_i\otimes e_j+
+e_j\otimes e_i)\otimes f_{ij}\), with independent edge basis vectors
+\(f_{ij}\). In any rank-\(r\) decomposition select a term whose first
+factor has nonzero \(v\)-coordinate, which exists because the
+\(v\)-slice is nonzero. Apply a linear map on the first factor fixing
+every \(e_u\) with \(u\ne v\) and sending \(e_v\) to the unique vector
+that annihilates this selected first factor. At least one term
+disappears. The second-factor \(v\)-slice remains
+\(\sum_{u:uv\in E}e_u\otimes f_{uv}\), hence is nonzero.
+Apply a corresponding map on the second factor killing a surviving
+term with nonzero second \(v\)-coordinate. Finally project the edge
+factor onto the nonincident edge basis vectors. All remaining
+nonincident contributions are unchanged; all incident contributions
+vanish. The resulting tensor is \(T_{G-v}\), with a decomposition
+of length at most \(r-2\).
+\end{proof}
+\begin{corollary}
+For every graph \(R_F(W_G)\ge 2(n-c)\). If \(G\) is a forest,
+\(R_F(W_G)=s_F(W_G)=2e\).
+\end{corollary}
+\begin{proof}
+Root a spanning forest and delete vertices in reverse rooted order
+until one vertex per component remains. Every deleted vertex still
+has a neighbor. For a forest the upper bound follows from the two
+squares \((e_i+e_j)(e_i+e_j)^T\) and
+\((e_i-e_j)(e_i-e_j)^T\) per edge.
+\end{proof}
+The same elimination applies until any nonempty connected induced
+core in each component remains, by deleting vertices in decreasing
+distance to the cores. No general additivity of tensor rank is used.
+
+\section{Bipartite pure edge spaces}
+The following alternating-space inequality is due to a companion working manuscript,
+whose independent argument we reproduce with attribution for the
+subsequent diagonal theorem. The vertex-deletion proof above was
+developed independently and requires no genericity.
+\begin{lemma}[A's contraction inequality]
+Over an infinite field of characteristic different from two, an
+alternating matrix space \(U\) satisfies
+\[
+ R_F(U)\ge\dim U+\max_x\dim\{\omega(x,-):\omega\in U\}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(T=\spanof\{p_i\otimes q_i\}_{i=1}^r\supseteq U\), with nonzero
+linear factors. The image \(Q\) under multiplication of linear forms
+has kernel containing \(U\); hence \(r\ge\dim U+\dim Q\).
+Choose \(x\) attaining maximal contraction rank and outside all
+factor hyperplanes, using a nonzero polynomial product of a maximal
+minor and the linear forms. Normalize \(p_i(x)=q_i(x)=1\).
+Set \(a_i=p_i+q_i,\ b_i=p_i-q_i\).
+An independent subset of the \(b_i\) gives independent products
+\(p_iq_i\): otherwise a relation with all coefficients nonzero on its
+support of size \(m\), polarized and evaluated at \(x\), implies
+\(\sum_i\lambda_i a_i=0\). The identity
+\(4p_iq_i=a_i^2-b_i^2\) would give
+\(\sum_i\lambda_i a_i^2=\sum_i\lambda_i b_i^2\).
+The right side has quadratic rank \(m\) (independent forms and
+nonzero weights), whereas the left has rank at most \(m-1\).
+Thus \(\dim Q\ge\dim\spanof\{b_i\}\).
+Contraction of an alternating member of \(T\) is half the difference
+of its two slot contractions, hence belongs to this latter span.
+\end{proof}
+
+\begin{theorem}[A's pure-edge equality]
+For every finite simple bipartite graph over \(F\),
+\[
+ R_F(W_G)=s_F(W_G)=e+n-c.
+\]
+\end{theorem}
+\begin{proof}
+For the alternating edge space generated by
+\(z_i\otimes z_j-z_j\otimes z_i\), contraction at the all-ones vector
+has rank \(n-c\), by the incidence matrix of a spanning forest.
+The preceding lemma gives \(e+n-c\) over an infinite field; for a
+finite field use its algebraic closure, since rank cannot increase
+on extending scalars. A diagonal sign change in the second factor
+on one side of the bipartition turns the alternating edge space
+into the symmetric one, preserving ordinary rank.
+For the upper bound take one plus square on every edge and one
+minus square on every spanning-forest edge. Their diagonal sums
+span all diagonal edge pairs: an alternating sum of pairs along
+the odd-length forest path joining the endpoints of any edge
+equals that edge's diagonal pair. Subtraction recovers every
+symmetric edge generator. This construction is valid over \(F\).
+\end{proof}
+
+\section{Adding diagonal slices: real classification}
+\begin{lemma}[Affine rank obstruction]
+For a matrix space \(W\) of dimension \(e\) and a matrix \(M\),
+\[
+ R_F(W+FM)\ge e+\min_{A\in W}\rk(M+A).
+\]
+\end{lemma}
+\begin{proof}
+Choose a linear lift of \(W+FM\) into the coefficient space of a
+rank-one spanning family of length \(r\). The lift is injective.
+On the \(e\)-dimensional image of \(W\) choose \(e\) coordinate
+positions giving a nonsingular minor. Some element of \(W\)
+therefore cancels the coefficients of the lift of \(M\) on all
+these positions. The resulting matrix is a sum of at most
+\(r-e\) rank-one matrices.
+\end{proof}
+
+Let \(G\) be connected and bipartite with nonempty parts \(P,Q\).
+Write \(H_P=\operatorname{conv}\{d_i:i\in P\}\) and \(H_Q\)
+similarly, as intervals in \(\R\). Relative interior is taken
+within the affine hull, so a singleton is its own relative interior.
+
+\begin{theorem}
+For real \(d\), the following formulas hold:
+\[
+ R_\R(S_G(d))=s_\R(S_G(d))=
+ \begin{cases}
+ e+n-1,&\operatorname{relint}H_P\cap\operatorname{relint}H_Q
+          \ne\varnothing,\\
+ e+n,&H_P\cap H_Q=\varnothing.
+ \end{cases}
+\]
+If all \(d_i\) are distinct these cases exhaust the possibilities.
+\end{theorem}
+\begin{proof}
+In the first case choose strictly positive weights \(w_i\) on each
+part, with total one on each and a common weighted average of \(d_i\).
+Every point of the relative interior of a finite interval is a
+strictly positive convex combination of the listed points: reserve
+a sufficiently small positive weight on every point and distribute
+the remainder between the two extremes. The singleton case is
+immediate. Put \(\theta_i=w_i^{-1/2}\).
+Use A's construction with scaled vectors
+\(\theta_i e_i+\theta_j e_j\) on all edges and
+\(\theta_i e_i-\theta_j e_j\) on spanning-tree edges.
+The diagonal pairs \(\theta_i^2 E_{ii}+\theta_j^2 E_{jj}\)
+on the tree are linearly independent (eliminate leaves) and span
+the \(n-1\) dimensional hyperplane
+\[
+ \sum_{i\in P}w_i h_i-\sum_{j\in Q}w_j h_j=0
+\]
+of diagonal vectors \(h\). Both \(I\) and \(D\) lie in it.
+The alternating-path argument recovers every edge matrix. Thus
+\(s_\R(S_G(d))\le e+n-1\); the pure-edge lower bound proves equality.
+
+In the second case choose a threshold \(a\) strictly between the
+intervals. After a possible sign reversal \(M=\pm(D-aI)\) has
+positive diagonal on \(P\) and negative diagonal on \(Q\).
+Every matrix in \(M+W_G\) is invertible: in block form it is
+\(\left(\begin{smallmatrix}P_0&B\\B^T&-Q_0\end{smallmatrix}\right)\)
+with \(P_0,Q_0\) positive definite. The two kernel equations,
+multiplied by \(x^T,y^T\) and subtracted, yield
+\(x^TP_0x+y^TQ_0y=0\), so \(x=y=0\).
+The affine obstruction gives \(R_\R(S_G(d))\ge e+n\).
+The upper bound \(e+n\) uses the \(n\) coordinate squares and one
+plus square per edge. Distinct entries rule out a shared endpoint
+of the two hulls and handle singleton parts as well.
+\end{proof}
+
+\begin{corollary}
+For a tree with distinct real diagonal values the rank is
+\(2n-2\) or \(2n-1\) according to the preceding two cases.
+For \(P_n\), \(n\ge4\), and \(d_i=i-1\), it is exactly \(2n-2\).
+\end{corollary}
+\begin{proof}
+The parts of a path are the odd and even indices. For \(n\ge4\),
+their intervals have overlapping interiors; use \(e=n-1\).
+\end{proof}
+
+\begin{lemma}[A necessary condition at a shared endpoint]
+Suppose the real partite intervals meet only in a single point
+\(a\), which is an endpoint of both. If no graph edge joins two
+vertices with \(d_i=d_j=a\), then both ranks of \(S_G(d)\) equal
+\(e+n\).
+\end{lemma}
+\begin{proof}
+If an ordinary decomposition had length \(e+n-1\), cancel the
+same \(e\) coefficient positions on both \(I\) and \(D\) by the
+affine-obstruction construction. The two resulting matrices
+\(I+A,D+B\), \(A,B\in W_G\), share a nonzero right kernel
+vector \((x,y)\), since only \(n-1\) right factors remain.
+Their kernel equations give
+\(\|x\|^2=\|y\|^2>0\) and
+\(\sum_{i\in P}d_ix_i^2=\sum_{j\in Q}d_jy_j^2\).
+Consequently both vectors are supported on vertices with value
+\(a\), by the extremal property of the endpoint. The absence of
+an edge between those supports makes \(x^TAy=0\), contradicting
+the first block equation of \(I+A\). The general upper bound
+\(e+n\) completes the proof.
+\end{proof}
+The next section removes the restrictions on shared endpoints and
+distinct entries, and treats arbitrarily many diagonal slices.
+
+\section{Exact classification for arbitrary diagonal slices}
+Let \(G\) be connected and bipartite with \(n\ge2\) vertices.
+Given diagonal matrices \(D_1,\ldots,D_k\), put
+\[
+ d_i=(D_1(i,i),\ldots,D_k(i,i)),\qquad
+ S=W_G+\spanof_F\{I,D_1,\ldots,D_k\}.
+\]
+The following equality refinement of A's contraction argument is
+the additional step needed to handle every relative-interior case.
+
+\begin{lemma}[Spanning common zeros at equality]\label{lem:zeros}
+Let \(F\) be infinite, of characteristic different from two.
+Suppose a space \(T\) spanned by rank-one bilinear forms
+\(p_i\otimes q_i\) contains the alternating edge space of a connected
+graph on \(n\) vertices. If the polynomial space
+\(Q_0=\spanof_F\{p_iq_i\}\) has dimension \(n-1\), then its common
+zero set in \(F^n\) spans \(F^n\).
+\end{lemma}
+\begin{proof}
+Discard zero factors. For any vector \(x\) outside all the factor
+hyperplanes and all coordinate hyperplanes, normalize
+\(p_i(x)=q_i(x)=1\) and put \(b_i=p_i-q_i\).
+The alternating edge space contracts at \(x\) to a space of
+dimension \(n-1\): multiplying contraction coordinates by the
+corresponding nonzero coordinates of \(x\) identifies the span
+with the incidence-vector space of the graph. Every contraction
+is a linear combination of the \(b_i\), and all \(b_i\) annihilate
+\(x\). Thus some \(n-1\) of the \(b_i\) are a basis of \(x^\perp\).
+By the independent-differences argument in A's contraction lemma,
+their associated products are independent and hence a basis of \(Q_0\).
+Let \(Z\) be the common zero set of \(Q_0\). Suppose a linear form
+\(h\) vanishes on \(Z\). From each of the chosen basis products
+choose either of its two linear factors. The common kernel of
+these \(n-1\) factors lies in \(Z\), so \(h\) is in their linear span.
+In particular, the determinant of their coefficient vectors together
+with \(h\) is zero for every one of the \(2^{n-1}\) choices.
+Multilinearity implies the same determinant with the \(n-1\)
+differences \(b_i\) is zero. Therefore \(h(x)=0\).
+The common zero set is independent of \(x\) and of the normalizations.
+The argument holds for every \(x\) outside a finite union of proper
+hyperplanes. A nonzero \(h\) cannot vanish on that entire set over an
+infinite field. Hence its annihilator is zero and \(Z\) spans \(F^n\).
+\end{proof}
+
+\begin{theorem}[All real diagonal slices]\label{thm:allreal}
+Let \(H_P=\operatorname{conv}\{d_i:i\in P\}\) and
+\(H_Q=\operatorname{conv}\{d_i:i\in Q\}\). Over the reals,
+\[
+ R_\R(S)=s_\R(S)=
+ \begin{cases}
+ e+n-1,&\operatorname{relint}H_P\cap\operatorname{relint}H_Q
+             \ne\varnothing,\\
+ e+n,&\text{otherwise}.
+ \end{cases}
+\]
+There are no restrictions on repetitions, dimension of the hulls,
+or the number of diagonal slices.
+\end{theorem}
+\begin{proof}
+The upper bound \(e+n\) and the pure-edge lower bound \(e+n-1\)
+hold as before. If the relative interiors intersect, choose
+strictly positive convex weights on each part representing the
+same point. For a finite list of points, every point in the relative
+interior of the convex hull has such a representation: take their
+average \(u\); for a relative-interior point \(v\), the point
+\(v+\eta(v-u)\) still belongs to the hull for sufficiently small
+\(\eta>0\). Express it as a convex combination and combine it with
+a positive fraction of \(u\). Conversely, a strictly positive
+combination belongs to the relative interior, since no proper
+supporting hyperplane of the hull can contain it. These arguments
+also cover a singleton hull. The scaled spanning-tree construction
+in the preceding section represents every \(D_j\), giving equality.
+
+Conversely, suppose the ordinary rank is \(e+n-1\). Change signs in
+the second input factor using \(J=\operatorname{diag}(\sigma_i)\),
+where \(\sigma_i=1\) on \(P\) and \(-1\) on \(Q\).
+The transformed rank-one span \(T\) contains the alternating
+edge space and the diagonal matrices \(J,D_jJ\).
+The symmetrized polynomial image \(Q_0\) has dimension at most
+\(n-1\), because the kernel contains the \(e\)-dimensional
+alternating edge space. A's contraction proof gives the reverse
+inequality. By Lemma~\ref{lem:zeros}, the common zero set contains
+a basis \(y^{(1)},\ldots,y^{(n)}\) of \(\R^n\).
+Each basis vector satisfies
+\(\sum_i\sigma_i y_i^2=0\) and
+\(\sum_i\sigma_i d_i y_i^2=0\), the latter vector-valued.
+Put \(w_i=\sum_{a=1}^n(y_i^{(a)})^2>0\).
+The strict positivity follows from the basis property.
+These weights satisfy the same balance equations; dividing by
+their common positive total on either part gives strictly positive
+convex weights with the same average. Thus the relative interiors
+intersect, as required.
+\end{proof}
+
+\begin{theorem}[Algebraically closed fields]\label{thm:algclosed}
+Over an algebraically closed field \(F\) of characteristic different
+from two, define
+\[
+ L=\left\{w\in F^n:\sum_i\sigma_i w_i=0,\
+                         \sum_i\sigma_i d_iw_i=0\right\}.
+\]
+Both ranks of \(S\) equal \(e+n-1\) if and only if \(L\) is not
+contained in any coordinate hyperplane. Otherwise both equal \(e+n\).
+\end{theorem}
+\begin{proof}
+The same rank sandwich holds. At its lower endpoint the transformed
+space and Lemma~\ref{lem:zeros} yield a spanning common zero set.
+For each coordinate \(i\) some zero \(y\) has \(y_i\ne0\).
+Its vector of squared coordinates belongs to \(L\) and has
+nonzero \(i\)-th coordinate, proving necessity.
+For sufficiency choose \(w\in L\) outside the union of coordinate
+hyperplanes; this is possible over the infinite field \(F\).
+Choose \(\theta_i\) with \(\theta_i^2=w_i^{-1}\), possible by
+algebraic closure. The scaled spanning-tree construction applies
+without any positivity assumption and yields the lower endpoint.
+\end{proof}
+For other infinite fields, full support of \(L\) is necessary by
+the same argument. It is sufficient if \(L\) contains a vector
+whose entries are nonzero squares, up to a common nonzero factor;
+this is not claimed to be necessary over every field.
+The real criterion reduces to convex feasibility. In a separated
+instance with rational data it can be checked by linear programming:
+maximize a common lower bound on the weights subject to their
+normalization and balance constraints. A strictly positive optimal
+lower bound certifies the smaller rank. This is a decision procedure
+for this structured family, not a polynomial algorithm for arbitrary
+tensor rank. Exact coefficient encoding and evaluation of the
+constructed factors remain separate costs.
+
+\section{Field dependence and additional graph families}
+\begin{theorem}
+Over an algebraically closed field \(F\) of characteristic different
+from two, if \(G\) is connected and bipartite, \(n\ge3\), and all
+\(d_i\) are distinct, then both ranks of \(S_G(d)\) equal \(e+n-1\).
+\end{theorem}
+\begin{proof}
+Put \(\sigma_i=1\) on \(P\) and \(-1\) on \(Q\).
+The linear equations \(\sum_i\sigma_i w_i=0\) and
+\(\sum_i\sigma_i d_iw_i=0\) have a solution with every \(w_i\ne0\):
+the solution space is not contained in any coordinate hyperplane,
+as the dependence of any three columns has all three coefficients
+nonzero. A finite union of proper subspaces does not cover a vector
+space over an infinite field. Choose square roots
+\(\theta_i^2=w_i^{-1}\) and use the same scaled spanning-tree
+construction. The pure-edge equality supplies the lower bound.
+\end{proof}
+Thus strictly separated real examples with distinct entries and
+\(n\ge3\) have a real/complex exact-rank gap of one. No analogous
+statement for border rank is asserted.
+
+For a clique \(K_m\), \(m\ge2\), the pure-edge space has both ranks
+\(e+1\): a decomposition of length \(e\) would have every rank-one
+generator in the symmetric zero-diagonal edge space, which contains
+no nonzero rank-one matrix. For the upper bound, all sign vectors
+with first coordinate \(+1\) have squares spanning \(I\) and all
+edges. Indeed the constant and distinct pair-sign characters are
+orthogonal under summation over the sign cube, with invertible
+power-of-two normalization. Select a basis of \(e+1\) such squares.
+Attaching trees to a clique core adds exactly two per added vertex
+by vertex deletion and the two-square edge construction. Graphs
+assembled by joining triangle and bridge blocks at articulation
+vertices have pure-edge rank \(2(n-c)\): the vertex-deletion lower
+bound matches four sign squares per triangle and two per bridge.
+
+\section{Common-isotropic commutator obstruction}
+We record the earlier independent argument, reviewed algebraically
+by Researchers A and D. Its relation to Strassen's commutator
+inequalities and Koiran's commuting extensions is substantial
+\cite{koiran,koiran2}; no novelty is claimed for the general
+commutator mechanism. For a space \(\mathcal C\) of alternating
+matrices, let \(\alpha(\mathcal C)\) be the maximum dimension of a
+subspace \(L\) on which every form in \(\mathcal C\) vanishes.
+
+\begin{theorem}
+If \(S\) is symmetric and \(M_0\in S\) invertible, then for \(X\in S\),
+\[
+ s_F(S)\ge 2n-\alpha(\{XM_0^{-1}Y-YM_0^{-1}X:Y\in S\}).
+\]
+\end{theorem}
+\begin{proof}
+In a square representation of length \(s\), split the \(t\)
+generators with nonzero coefficients in \(M_0\) from the others.
+Write \(M_0=BEB^T\) with diagonal invertible \(E\), and
+\(M=BD_M B^T+ZF_M Z^T\) for any represented matrix \(M\), with
+diagonal coefficients. Invertibility implies \(B\) has full
+row rank. Set \(H=B^TM_0^{-1}B\), \(K=E^{-1}-H\).
+Since \(EH\) is idempotent of rank \(n\), \(K\) is symmetric
+of rank \(t-n\). Set
+\(L=(\operatorname{im}(BD_XK)+\operatorname{im}Z)^\perp\);
+then \(\dim L\ge2n-s\).
+In the commutator bilinear form evaluated on \(L\times L\),
+all terms with \(Z\) on either exterior side vanish. The rest is
+\(B(D_XHD_Y-D_YHD_X)B^T
+=B(D_YKD_X-D_XKD_Y)B^T\).
+It vanishes because both input vectors annihilate \(BD_XK\).
+The same \(L\) works for every \(Y\).
+\end{proof}
+
+For \(S_G(d)\) with adjacent \(d_i\ne d_j\), \(M_0=I\) and \(X=D\)
+give the alternating graph space. Its maximal common isotropic
+dimension is the independence number of \(G\), a graph-to-form
+correspondence studied by Bei et al.~\cite{bei}. For completeness,
+coordinate spaces of independent sets are isotropic; conversely
+project an isotropic space of dimension \(h\) onto \(h\)
+coordinates giving an invertible basis minor. An edge between two
+of these coordinates contradicts vanishing of the corresponding
+alternating form. The resulting bound is \(s_F(S_G(d))\ge n+\tau(G)\),
+where \(\tau\) is the minimum vertex-cover number.
+
+For a disjoint union of \(k\) triangles with \(d=(0,1,2)\) in each
+block, the bound is \(5k\). Over \(\mathbb Q\) or \(\R\), it is exact:
+four sign squares per block span \(I_3\) and its three edges; the
+square of \((7,5,1)\) supplies, after subtracting the off-diagonal
+part, the diagonal \(49I_3-24D\). Each separate commutator has
+rank at most \(2k\) and its single-form obstruction gives at most
+\(4k\). This illustrates the difference between common isotropy
+and individual commutator ranks.
+
+For a star with \(m\ge2\) distinct leaf diagonal values, a related working manuscript
+also verified the field-sensitive refinement of the earlier
+star proof: over any field of characteristic different from two
+the rank \(s_F\) is \(2m\) precisely when there exist
+\(b_i\ne0\) with \(\sum_i b_i^2=1\) and
+\(\sum_i d_i b_i^2=d_0\); otherwise it is \(2m+1\).
+To see necessity, project the span of \(2m\) square generators
+onto the leaf principal block. Its kernel contains the \(m\)
+edges and its image contains \(I_m,D_{\rm leaf}\); the latter
+requires at least \(m\) independent squares by matrix rank.
+Thus both dimensions equal \(m\). A basis of \(m\) leaf square
+directions diagonalizes \(I_m,D_{\rm leaf}\) by congruence;
+their ratio has distinct eigenvalues, forcing coordinate
+directions. Every generator's leaf projection therefore lies
+on a coordinate axis. Each leaf requires at least two generators
+to produce its pure edge; normalize those two vectors as
+\(b_i e_0+e_i\), \(c_i e_0+e_i\). Their difference lies in the
+pure-edge kernel, hence \(b_i^2=c_i^2\), and nonzero edge
+requires \(c_i=-b_i\ne0\). Representing the two diagonals gives
+the stated equations. Sufficiency uses these pairs directly,
+and the coordinate-plus-edge bound gives \(2m+1\) otherwise.
+Over \(\R\) this recovers the strict convex-average condition.
+
+\section{Limitations and attribution}
+A's pure-edge theorem and weighted construction, D's field-sensitive
+star refinement, and B's vertex deletion, affine rank obstruction
+application, spanning-common-zero lemma and diagonal classification are distinguished
+above. The elementary affine obstruction is a substitution-type
+argument, not a claim of a novel generic tensor-rank technique.
+The special formulas are working results pending full priority
+comparison and independent review of the new diagonal and
+elimination proofs. Earlier commutator, triangle and star arguments
+received independent internal algebraic review; that does not
+constitute external peer review. No executable Lean verification of
+these full statements has been performed. In particular these exact
+rank statements cannot be substituted for border-rank bounds;
+a coefficient-cancellation proof need not survive degeneration.
+General nonbipartite diagonal slices, fields with square-class
+constraints, and stronger comparisons with flattenings remain
+research questions. Arithmetic operation count, coefficient
+encoding, and the cost of constructing a decomposition must be
+measured separately.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
