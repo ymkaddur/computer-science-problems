@@ -58,9 +58,13 @@ The checked module
 [`Scientific.Foundations.ProtectedReduction`](../../formalizations/Scientific/Foundations/ProtectedReduction.lean)
 formalizes the action, decision and witness-pullback part of this contract once
 the source/target states, exact projection laws and local pullback maps are
-supplied. It proves that projection commutes with every finite protected action
+supplied. The interface now also carries explicit source- and target-witness
+validity predicates and requires each local pullback to preserve validity.
+Composition requires the intermediate witness-validity predicates to agree;
+the composition theorem then proves that the composed pullback preserves
+validity. It proves that projection commutes with every finite protected action
 word, that decision exactness survives the whole word, and that two such
-reductions compose while composing their witness pullbacks. Actual
+reductions compose while preserving witness validity. Actual
 representative selection, predecessor formation and a terminal constructor are
 separate inputs; for finite strict descent they are formalized by
 [`FiniteSaturation`](../../formalizations/Scientific/Algebra/FiniteSaturation.lean).

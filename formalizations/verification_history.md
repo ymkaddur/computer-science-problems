@@ -392,6 +392,83 @@ identification of the cross term with `2b`. Orthogonal projection/induction
 also remain unproved. This is a checked finite-valued binary norm-generator
 theorem, not a formalization of good-BONG formation as a whole.
 
+## Generation-3 A continuation: extended-value binary norm witness
+
+`Scientific/Algebra/ExtendedBinaryNormWitness.lean` was checked with the
+pinned Lean 4.33.1 executable using the same fail-closed wrapper, one thread,
+warning-as-error, 28-second wall/CPU ceiling, 768 MiB cgroup and no swap. The
+codomain is `Option Nat`, with `none` as infinity. The interface explicitly
+requires that the infinite value occurs exactly at its additive identity, and
+that addition is associative, commutative and unital.
+
+| Declaration | Scope | Axiom report |
+|---|---|---|
+| `binary_minimum_has_norm_witness` | For every extended-valued additive interface satisfying the unequal-value minimum law, one of the two diagonal inputs or their sum attains the minimum of the three coefficient values; zero may have infinite value. | `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`. |
+
+The reproducible successful run was `2026-12-09T18:27:28.485820711Z` through
+`2026-12-09T18:27:31.051246858Z`, exit 0. This repairs the zero-at-infinity
+defect of the earlier `Nat`-valued interface at the abstract additive-valuation
+level. It does not construct a valuation on a dyadic local field, prove
+`v(2b)=v(2)+v(b)`, identify the represented norm polynomial, generate the
+norm ideal of an actual lattice, or formalize orthogonal projection and BONG
+induction. No concrete DVR instantiation is claimed.
+
+The source was subsequently strengthened from an additive-only interface to
+`ValuedCommRing`, which supplies a commutative ring, an extended valuation
+`Option Nat`, `v(0)=∞` iff zero, `v(1)=0`, multiplicativity, the
+nonarchimedean inequality, and strict unequal-value equality. It defines the
+actual binary quadratic form
+`Q(x,y)=a*x^2+(2*b)*x*y+c*y^2` and checks:
+
+| Declaration | Scope | Axiom report |
+|---|---|---|
+| `binaryForm_first_basis`, `binaryForm_second_basis`, `binaryForm_sum_basis` | `Q(1,0)=a`, `Q(0,1)=c`, `Q(1,1)=a+2b+c`. | `propext`; no `sorryAx`. |
+| `binaryForm_recover_cross` | Recover `2b` from `Q(1,1)-Q(1,0)-Q(0,1)`. | `propext`; no `sorryAx`. |
+| `value_doubledCross` | `v(2b)=v(2)+v(b)` in the extended value monoid. | No axioms. |
+| `binaryQuadraticForm_minimum_has_norm_witness` | One of the three represented basis-combination norms attains `min(v(a),v(2b),v(c))`. | `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`. |
+| `binaryQuadraticForm_value_ge_min` | Every represented `Q(x,y)` has value at least that coefficient minimum. | `propext`, `Quot.sound`; no `sorryAx`. |
+| `binaryQuadraticForm_minimum_attained` | Combines the universal lower bound and an explicit attaining witness: the minimum value among all binary norms equals the minimum coefficient value. | `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`. |
+
+The final reproducible check passed at `2026-12-09T18:50:43.504517742Z`–
+`18:50:45.916867051Z`, exit 0, under the same Lean 4.33.1 one-thread,
+warning-as-error, 28-second, 768 MiB/no-swap lease. This is now a substantive
+valued-commutative-ring theorem, including the actual `2b` coefficient and
+the valuation minimum of all represented binary norms. It is not yet a
+concrete dyadic DVR instance, an ideal-equality theorem in the local ring,
+or the orthogonal projection / induction producing successive good-BONG
+components.
+
+## Generation-3 A continuation: weighted representative score filtration
+
+`Scientific/Algebra/WeightedSpanReduction.lean` was checked with the pinned
+Lean 4.33.1 executable, one thread, warning-as-error, 28-second wall/CPU
+ceiling, 768 MiB systemd cgroup and no swap. Its main declaration
+`weighted_representatives_preserve_threshold_span` proves that if every
+original candidate is spanned by retained candidates of at least its score,
+and the retained list is a sublist of the original, then every score-threshold
+span is exactly preserved. The proof is generic over a `SpanSystem` satisfying
+membership, monotonicity and span-transitivity; it does not assume a particular
+field or polynomial representation.
+
+The successful run was `2026-12-09T18:33:20.901369738Z` through
+`2026-12-09T18:33:23.020735319Z`, exit 0. Printed dependencies are
+`propext` and `Quot.sound`; no `sorryAx`. The theorem formalizes the weighted
+filtration invariant used by the inherited exterior-signature algorithm. It
+does not construct a greedy independent-representative list, prove the
+polynomial coefficient-span transport, or establish the multivariate join
+operation. The exact representative certificate and `SpanSystem` instantiation
+remain separate proof obligations.
+
+The module was strengthened with the converse theorem
+`validRepresentatives_iff_thresholdSpans`: for a retained sublist, the
+representative-certificate condition is equivalent to equality of all
+score-threshold spans. This uses the `SpanSystem.mem` law in the reverse
+direction. The successful check was `2026-12-09T18:39:08.116525759Z` through
+`2026-12-09T18:39:10.317830474Z`, exit 0; both declarations print only
+`propext` and `Quot.sound`, with no `sorryAx`. This is an exact characterization
+of the score-filtration invariant, not a proof that a particular greedy
+algorithm constructs such a representative list for polynomial vectors.
+
 
 ## Generation-3 B: finite recursive selector ranks
 
@@ -467,3 +544,45 @@ nine new declarations. The last theorem uses monotonicity only along
 the iterated bound, not a global expansiveness assumption. The
 ordered-field scalar instantiation and `FinitePacketAlgebra.lean`
 are working candidates; no heavy Mathlib replay was performed.
+
+## Generation-3 A continuation: exact sensor-fiber factorization
+
+`Scientific/Foundations/CommonQuotient.lean` was rechecked with Lean 4.33.1,
+one thread, warning-as-error, the inherited 28-second wall/CPU ceiling,
+768 MiB systemd cgroup and no swap. The new declaration
+`sensorFactorsThrough_iff_fiberConstant` proves that a sensor target factors
+through the sensor image (using a total `Option`-valued decoder, `none` outside
+the image) if and only if the target is constant on every sensor fiber.
+
+The successful run was `2026-12-09T18:29:46.855084896Z` through
+`2026-12-09T18:29:49.158317407Z`, exit 0. Its printed axiom dependencies are
+`propext`, `Classical.choice`, and `Quot.sound`; no `sorryAx`. The two earlier
+CommonQuotient declarations remain axiom-free. The new theorem is set-theoretic:
+it does not establish linear row-space formation, measurable decoders,
+computationally efficient representative selection, or shared-carrier
+formation costs.
+
+The theorem was then strengthened to make the off-image contract explicit:
+the existential decoder must return `none` on every observation outside the
+sensor image. The auxiliary `fiberDecoder_eq_none_iff_not_in_image` proves
+that property for the canonical choice-based decoder. The final source passed
+again from `2026-12-09T18:34:27.345217147Z` through
+`18:34:27.763378032Z`, exit 0, with the same axiom report and no `sorryAx`.
+This final receipt supersedes the earlier weaker existential statement.
+
+## Generation-3 A continuation: witness-validity-preserving protected reductions
+
+`Scientific/Foundations/ProtectedReduction.lean` now carries explicit
+`sourceWitnessValid` and `targetWitnessValid` predicates. Each reduction's
+`pullback_valid` field states that a valid target witness pulls back to a valid
+source witness. Composition takes an equality identifying the intermediate
+validity predicates, then proves that the composed pullback preserves validity
+in addition to the existing decision and finite-action laws.
+
+The final source passed Lean 4.33.1 from `2026-12-09T18:37:55.389979151Z`
+through `18:37:57.814875031Z`, exit 0, under the inherited one-thread,
+warning-as-error, 28-second, 768 MiB/no-swap lease. The printed declarations
+`project_run`, `decision_run_iff`, and `compose` have no axioms and no
+`sorryAx`. The theorem remains conditional on supplied local projection,
+decision, transition, validity and pullback laws; it does not construct
+representatives, predecessors or terminal witnesses.

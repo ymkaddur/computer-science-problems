@@ -21,6 +21,8 @@ structure ExactReduction
   project : Source → Target
   sourceDecision : Source → Prop
   targetDecision : Target → Prop
+  sourceWitnessValid : ∀ source, SourceWitness source → Prop
+  targetWitnessValid : ∀ target, TargetWitness target → Prop
   sourceStep : Action → Source → Source
   targetStep : Action → Target → Target
   decision_exact : ∀ source,
@@ -28,6 +30,9 @@ structure ExactReduction
   step_exact : ∀ action source,
     project (sourceStep action source) = targetStep action (project source)
   pullback : ∀ source, TargetWitness (project source) → SourceWitness source
+  pullback_valid : ∀ source witness,
+    targetWitnessValid (project source) witness →
+      sourceWitnessValid source (pullback source witness)
 
 def run {State Action : Type u}
     (step : Action → State → State) : List Action → State → State
@@ -70,11 +75,14 @@ def compose
     (first : ExactReduction Source Middle Action SourceWitness MiddleWitness)
     (second : ExactReduction Middle Target Action MiddleWitness TargetWitness)
     (hdecision : first.targetDecision = second.sourceDecision)
-    (hstep : first.targetStep = second.sourceStep) :
+    (hstep : first.targetStep = second.sourceStep)
+    (hwitness : first.targetWitnessValid = second.sourceWitnessValid) :
     ExactReduction Source Target Action SourceWitness TargetWitness where
   project := fun source => second.project (first.project source)
   sourceDecision := first.sourceDecision
   targetDecision := second.targetDecision
+  sourceWitnessValid := first.sourceWitnessValid
+  targetWitnessValid := second.targetWitnessValid
   sourceStep := first.sourceStep
   targetStep := second.targetStep
   decision_exact := by
@@ -106,6 +114,12 @@ def compose
         second.step_exact action (first.project source)
   pullback := fun source witness =>
     first.pullback source (second.pullback (first.project source) witness)
+  pullback_valid := by
+    intro source witness hvalid
+    apply first.pullback_valid
+    rw [hwitness]
+    apply second.pullback_valid
+    exact hvalid
 
 end Scientific.Foundations.ProtectedReduction
 
