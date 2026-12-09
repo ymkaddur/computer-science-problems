@@ -1,0 +1,15 @@
+{
+    "version":  "G4-C1",
+    "status":  "BLOCKED_NO_AUTHORIZED_TEX_ENGINE",
+    "checked_utc":  "2026-12-09T23:07:56.5772876Z",
+    "wsl_pdflatex_present":  false,
+    "windows_miktex_present":  true,
+    "windows_miktex_version":  "MiKTeX-pdfTeX 4.23",
+    "required_controller":  "systemd-user-cgroup-v2",
+    "windows_process_under_required_controller":  false,
+    "build_attempted":  false,
+    "pdf_created":  false,
+    "build_receipt_created":  false,
+    "reason":  "The only available TeX engine is a Windows process, which is not constrained by the required WSL systemd user cgroup. WSL has no pdflatex. The historical public PDF receipt applies to the old source only.",
+    "next_step":  "Run build_g4_c1.sh in an approved WSL environment with pdflatex, pdfinfo, pdffonts, pdftotext and pdftoppm installed, under an atomic shared lease and the existing 805306368-byte/27-second limits. The script writes build_receipt.json only after successful validation."
+}

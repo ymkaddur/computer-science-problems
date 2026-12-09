@@ -48,11 +48,11 @@ def doneState {Parent : Type} {sampleCount : Nat} (output : Bool) :
     TrialState Parent sampleCount :=
   Sum.inr (Sum.inr output)
 
-private def zeroAccepted {sampleCount : Nat} (hpositive : 0 < sampleCount) :
+def zeroAccepted {sampleCount : Nat} (hpositive : 0 < sampleCount) :
     Fin sampleCount :=
   ⟨0, hpositive⟩
 
-private def zeroOnes (sampleCount : Nat) : Fin (sampleCount + 1) :=
+def zeroOnes (sampleCount : Nat) : Fin (sampleCount + 1) :=
   ⟨0, Nat.succ_pos sampleCount⟩
 
 /-- Increase the child-one counter when possible.  The fallback branch occurs
@@ -89,6 +89,181 @@ def trialTransition {Dist : Type → Type} [Pure Dist] [Functor Dist]
         pure (collectState parent accepted ones)
   | Sum.inr (Sum.inr output), _ => pure (doneState output)
 
+/-- Deterministic realization of one ordinary-sample update after fixing the
+private terminal-coin outcome.  `none` is used on every nonterminal update;
+`some bit` is supplied only when the last accepted child sample is processed.
+The input sample is consumed in every case, including a rejection self-loop. -/
+def trialStepWithCoin {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (terminalOutcome : Option Bool) :
+    TrialState Parent sampleCount → Input → TrialState Parent sampleCount
+  | Sum.inl _, input =>
+      match spec.parentOf input with
+      | none => doneState false
+      | some parent =>
+          collectState parent (zeroAccepted hpositive) (zeroOnes sampleCount)
+  | Sum.inr (Sum.inl (parent, accepted, ones)), input =>
+      if spec.accepts parent input then
+        let nextOnes := bumpOnes ones (spec.childOne parent input)
+        if hnext : accepted.val + 1 < sampleCount then
+          collectState parent ⟨accepted.val + 1, hnext⟩ nextOnes
+        else
+          match terminalOutcome with
+          | some output => doneState output
+          | none => doneState false
+      else
+        collectState parent accepted ones
+  | Sum.inr (Sum.inr output), _ => doneState output
+
+/-- Exact one-step coupling: every ordinary-sample update is deterministic
+except for the terminal coin, and the terminal PMF is mapped through the
+actual terminal-state constructor.  This identity exposes the private coin
+separately without changing the implemented transition kernel. -/
+theorem trialTransition_eq_fixedCoinStep {Dist : Type → Type}
+    [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount)
+    (state : TrialState Parent sampleCount) (input : Input) :
+    trialTransition spec hpositive state input =
+      match state with
+      | Sum.inr (Sum.inl (parent, accepted, ones)) =>
+          if spec.accepts parent input then
+            let nextOnes := bumpOnes ones (spec.childOne parent input)
+            if accepted.val + 1 < sampleCount then
+              pure (trialStepWithCoin spec hpositive none state input)
+            else
+              (fun output => trialStepWithCoin spec hpositive (some output)
+                state input) <$> spec.terminalCoin nextOnes
+          else pure (trialStepWithCoin spec hpositive none state input)
+      | _ => pure (trialStepWithCoin spec hpositive none state input) := by
+  cases state with
+  | inl _ =>
+      cases hparent : spec.parentOf input <;>
+        simp [trialTransition, trialStepWithCoin, hparent,
+          collectState, zeroAccepted, zeroOnes]
+  | inr rest =>
+      cases rest with
+      | inl collecting =>
+          rcases collecting with ⟨parent, accepted, ones⟩
+          by_cases haccept : spec.accepts parent input
+          · by_cases hnext : accepted.val + 1 < sampleCount
+            · simp [trialTransition, trialStepWithCoin, haccept, hnext,
+                bumpOnes]
+            · simp [trialTransition, trialStepWithCoin, haccept, hnext,
+                bumpOnes]
+          · simp [trialTransition, trialStepWithCoin, haccept, collectState]
+      | inr output =>
+          simp [trialTransition, trialStepWithCoin, doneState]
+
+/-- Run the deterministic realization on a finite ordinary input word.  The
+list length, not the number of accepted samples, is its elapsed time. -/
+def trialRunWithCoin {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (terminalOutcome : Option Bool) :
+    TrialState Parent sampleCount → List Input → TrialState Parent sampleCount
+  | state, [] => state
+  | state, input :: rest =>
+      trialRunWithCoin spec hpositive terminalOutcome
+        (trialStepWithCoin spec hpositive terminalOutcome state input) rest
+
+theorem trialRunWithCoin_done {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (terminalOutcome : Option Bool)
+    (output : Bool) (inputs : List Input) :
+    trialRunWithCoin spec hpositive terminalOutcome (doneState output) inputs =
+      doneState output := by
+  induction inputs with
+  | nil => rfl
+  | cons input rest ih =>
+      have hstep : trialStepWithCoin spec hpositive terminalOutcome
+          (doneState output) input = doneState output := rfl
+      change trialRunWithCoin spec hpositive terminalOutcome
+        (trialStepWithCoin spec hpositive terminalOutcome (doneState output) input)
+        rest = doneState output
+      rw [hstep]
+      exact ih
+
+theorem trialRunWithCoin_rejections {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (terminalOutcome : Option Bool)
+    (parent : Parent) (accepted : Fin sampleCount)
+    (ones : Fin (sampleCount + 1)) (inputs : List Input)
+    (hreject : ∀ input ∈ inputs, spec.accepts parent input = false) :
+    trialRunWithCoin spec hpositive terminalOutcome
+      (collectState parent accepted ones) inputs =
+        collectState parent accepted ones := by
+  induction inputs with
+  | nil => rfl
+  | cons input rest ih =>
+      have hhead := hreject input (by simp)
+      have htail : ∀ x ∈ rest, spec.accepts parent x = false := by
+        intro x hx
+        exact hreject x (by simp [hx])
+      have hstep : trialStepWithCoin spec hpositive terminalOutcome
+          (collectState parent accepted ones) input =
+            collectState parent accepted ones := by
+        simp [trialStepWithCoin, collectState, hhead]
+      change trialRunWithCoin spec hpositive terminalOutcome
+        (trialStepWithCoin spec hpositive terminalOutcome
+          (collectState parent accepted ones) input) rest =
+            collectState parent accepted ones
+      rw [hstep]
+      exact ih htail
+
+@[simp] theorem trialStepWithCoin_done {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (terminalOutcome : Option Bool)
+    (output : Bool) (input : Input) :
+    trialStepWithCoin spec hpositive terminalOutcome (doneState output) input =
+      doneState output := rfl
+
+theorem trialStepWithCoin_reject_self_loop {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type}
+    {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (terminalOutcome : Option Bool)
+    (parent : Parent) (accepted : Fin sampleCount)
+    (ones : Fin (sampleCount + 1)) (input : Input)
+    (hreject : spec.accepts parent input = false) :
+    trialStepWithCoin spec hpositive terminalOutcome
+      (collectState parent accepted ones) input =
+        collectState parent accepted ones := by
+  simp [trialStepWithCoin, collectState, hreject]
+
+theorem trialStepWithCoin_accept_before_last {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type}
+    {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (terminalOutcome : Option Bool)
+    (parent : Parent) (accepted : Fin sampleCount)
+    (ones : Fin (sampleCount + 1)) (input : Input)
+    (haccept : spec.accepts parent input = true)
+    (hnext : accepted.val + 1 < sampleCount) :
+    trialStepWithCoin spec hpositive terminalOutcome
+      (collectState parent accepted ones) input =
+        collectState parent ⟨accepted.val + 1, hnext⟩
+          (bumpOnes ones (spec.childOne parent input)) := by
+  simp [trialStepWithCoin, collectState, haccept, hnext]
+
+theorem trialStepWithCoin_accept_last {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type}
+    {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (output : Bool)
+    (parent : Parent) (accepted : Fin sampleCount)
+    (ones : Fin (sampleCount + 1)) (input : Input)
+    (haccept : spec.accepts parent input = true)
+    (hlast : accepted.val + 1 = sampleCount) :
+    trialStepWithCoin spec hpositive (some output)
+      (collectState parent accepted ones) input = doneState output := by
+  simp [trialStepWithCoin, collectState, doneState, haccept, hlast]
+
 theorem trialTransition_done {Dist : Type → Type} [Pure Dist] [Functor Dist]
     {Input Parent : Type} {sampleCount : Nat}
     (spec : TrialSpec Dist Input Parent sampleCount)
@@ -120,4 +295,10 @@ theorem allocatedStateCount_formula (parentCount sampleCount : Nat) :
 end ReverseHierarchicalEntropy
 
 #print axioms ReverseHierarchicalEntropy.trialTransition_done
+#print axioms ReverseHierarchicalEntropy.trialTransition_eq_fixedCoinStep
+#print axioms ReverseHierarchicalEntropy.trialStepWithCoin_reject_self_loop
+#print axioms ReverseHierarchicalEntropy.trialStepWithCoin_accept_before_last
+#print axioms ReverseHierarchicalEntropy.trialStepWithCoin_accept_last
+#print axioms ReverseHierarchicalEntropy.trialRunWithCoin_done
+#print axioms ReverseHierarchicalEntropy.trialRunWithCoin_rejections
 #print axioms ReverseHierarchicalEntropy.allocatedStateCount_formula

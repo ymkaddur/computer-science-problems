@@ -1,0 +1,93 @@
+{
+    "paper_id":  "PAP-0030",
+    "version":  "G4-C1",
+    "version_date":  "2026-12-09",
+    "status":  "WORKING_DRAFT_PDF_PENDING_LEAN_PARTIAL",
+    "title":  "Linear-state estimation of Shannon entropy by reverse hierarchical composition",
+    "scope":  "Single complete padded binary tree; Shannon entropy only; plug-in trial machine",
+    "claims":  [
+                   "For fixed positive epsilon and delta, O(n) states and O(n) ordinary samples at fixed tolerances.",
+                   "Explicit state bound 88*16384*n*alpha0^(-6)*(ell+3)^2 + 1 + n/alpha0.",
+                   "Uniform expected duration bound T*=640*n*alpha0^(-3)*(ell+3).",
+                   "Terminal error at most delta/2 and deterministic-time error at most delta for t \u003e= 2*T*/delta."
+               ],
+    "exponents":  {
+                      "expected_time_extra_log_factor":  false,
+                      "expected_time_polynomial":  3,
+                      "state_polynomial":  6
+                  },
+    "scope_exclusions":  [
+                             "No upper bound for general signed families of partition pairs.",
+                             "No upper construction for conditional entropy or mutual information is claimed.",
+                             "The harmonic disagreement supplement is a separate unproved mechanism and is not used in this edition."
+                         ],
+    "source":  {
+                   "git_blob":  "ad8fda311932cf8a4578661daefb03bf1ba3d6a0",
+                   "path":  "papers/reverse_hierarchical_entropy/editions/20261209_g4_c1/main.tex",
+                   "sha256":  "ec13ca92f6d9fb38d5e482a598ba0b877a887e4fa5ce5e6ffde9881ba3145c73",
+                   "root_working_source":  "papers/reverse_hierarchical_entropy/main.tex"
+               },
+    "pdf":  {
+                "path":  null,
+                "sha256":  null,
+                "status":  "NOT_BUILT"
+            },
+    "build_receipt":  {
+                          "path":  null,
+                          "sha256":  null,
+                          "status":  "PENDING"
+                      },
+    "formalization":  {
+                          "successful_receipts":  [
+                                                      "formalization_check_0001_counter_bridge_success.json",
+                                                      "formalization_check_0002_counter_invariant_success.json",
+                                                      "formalization_check_0003_register_arithmetic_success.json",
+                                                      "formalization_check_0005_trial_core_semantics_success.json"
+                                                  ],
+                          "branch":  "research/c4-csp0008-principal-20261209",
+                          "failure_receipt":  "formalization_check_0004_pmf_kernel_memory_failure.json",
+                          "unchecked":  [
+                                            "PMF support instantiation",
+                                            "augmented whole-trial marked kernel with theta_r(p)",
+                                            "full reachable shared-register invariant",
+                                            "exact Fintype.card of the concrete hierarchy",
+                                            "layer risk/concentration and expected-duration composition",
+                                            "BOS ordinary-time/minimax compiler bridge",
+                                            "ReverseHierarchyPrincipalTheorem.lean"
+                                        ],
+                          "toolchain":  "Lean 4.33.1",
+                          "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+                          "status":  "PARTIAL"
+                      },
+    "bos":  {
+                "formal_papers_dependency":  "Papers.arxiv_2406_06312",
+                "source":  "Berg, Ordentlich, Shayevitz, arXiv:2406.06312v3",
+                "required_toolchain":  "Lean 4.36.0",
+                "availability":  "Lean 4.36.0 binary installed; matching Mathlib 4.36 and Formal Papers source/olean unavailable locally"
+            },
+    "supplement":  {
+                       "sha256":  "d2789885c9f0f92a6d314ae0b0eda3121b484a20eb45cfe10353f75ec4e6f2ef",
+                       "bounds":  "State exponent 5; expected-time polynomial exponent 2 with an additional logarithmic factor in inverse accuracy",
+                       "formalization":  "No matching G4 Lean transducer/receipt",
+                       "path":  "papers/reverse_hierarchical_entropy/supplements/harmonic_disagreement_supplement.md",
+                       "mechanism":  "First-bit/harmonic-hazard trial; distinct transition system",
+                       "status":  "PRESERVED_SEPARATELY_NOT_PART_OF_G4_C1"
+                   },
+    "historical_public_edition":  {
+                                      "commit":  "a0410b904b6907afda614ceda15d7a2fbc164e7e",
+                                      "tex_sha256":  "23c2a36d00a9787114c6a1b135da2dc796e846a514706d25560162fa4298bb15",
+                                      "expected_time_exponent":  3,
+                                      "build_receipt":  "B G4-BUILD-0001; valid only for the historical public edition",
+                                      "pdf_sha256":  "fdd739b56bee75a9b5980717440bffd89398ef92088f83ffa8b6205ef21fe00d",
+                                      "state_exponent":  7,
+                                      "build_receipt_path":  "B integration worktree: papers/reverse_hierarchical_entropy/editions/20261209/build_receipt_g4_0001.json",
+                                      "build_receipt_sha256":  "892c9018c6031387caa33cfeec0c6f9b14f53cf42f4c746e260239bed9ecde31",
+                                      "status":  "HISTORICAL_PUBLIC_EDITION_MATCHED_AND_REPRODUCED"
+                                  },
+    "g3_c_working_source":  {
+                                "scope":  "Broad signed partition-family formulation; no matching PDF/build receipt",
+                                "state_exponent":  6,
+                                "expected_time_exponent":  3
+                            },
+    "build_blocker":  "No WSL pdflatex; Windows MiKTeX process is not controlled by the required systemd-user-cgroup-v2 lease. No G4-C1 build was run."
+}

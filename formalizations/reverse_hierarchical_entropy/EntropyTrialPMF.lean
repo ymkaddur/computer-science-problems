@@ -69,3 +69,4 @@ end
 end ReverseHierarchicalEntropy
 
 #print axioms ReverseHierarchicalEntropy.pmfTrialTransition_done
+#print axioms ReverseHierarchicalEntropy.pmfTrialTransition_preserves_counterInvariant

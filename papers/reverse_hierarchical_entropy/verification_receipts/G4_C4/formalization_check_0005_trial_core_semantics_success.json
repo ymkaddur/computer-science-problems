@@ -1,0 +1,77 @@
+{
+    "owner":  "QLA_CS_LAB_4_C_20261209",
+    "purpose":  "Kernel check of exact generic trial-step decomposition into deterministic ordinary-input updates plus the terminal private coin, and counter-invariant preservation for every coin outcome",
+    "checked_utc":  "2026-12-09T23:03:31.4338361Z",
+    "lean":  "4.33.1",
+    "mathlib_revision":  "none; Init-only dependency closure",
+    "threads":  1,
+    "cpu_limit_seconds":  27,
+    "wall_timeout_seconds":  28,
+    "memory_max_bytes":  805306368,
+    "memory_swap_max_bytes":  0,
+    "pids_max":  32,
+    "lean_internal_memory_limit_mb":  768,
+    "warning_as_error":  true,
+    "memory_controller":  "systemd-user-cgroup-v2",
+    "lease_owner":  "QLA_CS_LAB_4_C_20261209",
+    "lease_released_after_observed_exit":  true,
+    "observed_exit_code":  0,
+    "kernel_check":  "COMPLETED",
+    "source_hashes":  {
+                          "EntropyTrialCounterInvariant":  "7992b624f0c469f1950143ef39d5ed488677c833b6571e1da2f665df8c4576fe",
+                          "EntropyTrialMachine":  "bd228dda205984c724e46cf4f2a344681cabe769b661f64eaef96b7401b4f6ae"
+                      },
+    "runner_hashes":  {
+                          "powershell":  "20965b1ba0e3ca3a5c03a527ae669f4ed7571786abb5a4b90933322eaeaf954e",
+                          "shell":  "4f8d2ce01536e7c5d8307570971d20495452a3ec80ceaf0477a7fb837e2470a8"
+                      },
+    "checked_declarations":  [
+                                 "ReverseHierarchicalEntropy.trialTransition_done",
+                                 "ReverseHierarchicalEntropy.trialTransition_eq_fixedCoinStep",
+                                 "ReverseHierarchicalEntropy.trialStepWithCoin_reject_self_loop",
+                                 "ReverseHierarchicalEntropy.trialStepWithCoin_accept_before_last",
+                                 "ReverseHierarchicalEntropy.trialStepWithCoin_accept_last",
+                                 "ReverseHierarchicalEntropy.trialRunWithCoin_done",
+                                 "ReverseHierarchicalEntropy.trialRunWithCoin_rejections",
+                                 "ReverseHierarchicalEntropy.bumpOnes_le_of_counterInvariant",
+                                 "ReverseHierarchicalEntropy.trialStepWithCoin_preserves_counterInvariant",
+                                 "ReverseHierarchicalEntropy.allocatedStateCount_formula"
+                             ],
+    "axioms":  {
+                   "trialRunWithCoin_done":  [
+
+                                             ],
+                   "bumpOnes_le_of_counterInvariant":  [
+                                                           "propext"
+                                                       ],
+                   "allocatedStateCount_formula":  [
+
+                                                   ],
+                   "trialStepWithCoin_accept_before_last":  [
+                                                                "propext"
+                                                            ],
+                   "trialTransition_done":  [
+
+                                            ],
+                   "trialStepWithCoin_reject_self_loop":  [
+                                                              "propext"
+                                                          ],
+                   "trialTransition_eq_fixedCoinStep":  [
+                                                            "propext",
+                                                            "Quot.sound"
+                                                        ],
+                   "trialStepWithCoin_accept_last":  [
+                                                         "propext"
+                                                     ],
+                   "trialStepWithCoin_preserves_counterInvariant":  [
+                                                                        "propext",
+                                                                        "Quot.sound"
+                                                                    ],
+                   "trialRunWithCoin_rejections":  [
+                                                       "propext"
+                                                   ]
+               },
+    "sorry_ax":  false,
+    "theorem_scope":  "Generic Dist-polymorphic one-step identity: all nonterminal updates are pure deterministic steps, collection rejection is a self-loop, accepted updates increment the accepted/one counters, and the terminal distribution is mapped through the actual done-state constructor. Deterministic finite-word semantics prove that rejected ordinary inputs still consume one list position and that completed states are absorbing. The accepted/one invariant is preserved for every fixed terminal-coin outcome.",
+    "limitations":  "This Init-only result does not instantiate Dist=PMF in the concrete hierarchy, prove PMF support preservation, compute the augmented marked whole-trial mass theta_r(p), prove the finite stopped-history disjointness with the terminal coin, establish full reachable shared-register invariance, or compose risk/duration/BOS. It is a checked transition core, not the complete machine theorem."
+}

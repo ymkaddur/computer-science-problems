@@ -66,6 +66,56 @@ theorem trace_measure (ν : Measure α) [IsProbabilityMeasure ν]
         _ = wordMass p bits := by
           simp [wordMass, bit, tail, Fin.prod_univ_succ]
 
+/-- Finite-horizon version of `trace_measure`.  The validity predicate is
+indexed by the number of outputs still to be generated.  This is essential for
+layer composition: after the last trial the actual hierarchy machine advances
+to the next layer, so validity need only be preserved while at least one more
+trial remains.  No artificial absorbing layer state is inserted. -/
+theorem trace_measure_finite (ν : Measure α) [IsProbabilityMeasure ν]
+    (K : Kernel α σ ι) (valid : Nat → σ → Prop) (p : Bool → ℝ≥0∞)
+    (hmass : ∀ n b z, valid (n + 1) z → K.mass ν b z = p b)
+    (hpreserves : ∀ n b z i, valid (n + 1) z →
+      K.label b z i ≠ ∅ → valid n (K.next b z i)) :
+    ∀ n (bits : Fin n → Bool) z, valid n z →
+      WalkRestart.law ν (K.trace n bits z) = wordMass p bits := by
+  intro n
+  induction n with
+  | zero =>
+      intro bits z hz
+      simp [Kernel.trace, wordMass, measure_univ]
+  | succ n ih =>
+      intro bits z hz
+      let bit := bits 0
+      let tail : Fin n → Bool := fun j => bits j.succ
+      have hdisj : Pairwise fun i j : ι => Disjoint
+          (WalkRestart.past (K.time bit z i) ⁻¹' K.label bit z i)
+          (WalkRestart.past (K.time bit z j) ⁻¹' K.label bit z j) := by
+        intro i j hij
+        exact K.disj z (fun h => hij (congrArg Prod.snd h))
+      rw [Kernel.trace, WalkRestart.after_stopping ν
+        (K.time bit z) (K.label bit z)
+        (fun i => K.trace n tail (K.next bit z i))
+        (K.meas bit z)
+        (fun i => K.measurable_trace n tail (K.next bit z i)) hdisj]
+      calc
+        (∑' i : ι, WalkRestart.law ν
+              (WalkRestart.past (K.time bit z i) ⁻¹' K.label bit z i) *
+            WalkRestart.law ν (K.trace n tail (K.next bit z i))) =
+            ∑' i : ι, WalkRestart.law ν
+              (WalkRestart.past (K.time bit z i) ⁻¹' K.label bit z i) *
+                wordMass p tail := by
+          apply tsum_congr
+          intro i
+          by_cases hlabel : K.label bit z i = ∅
+          · simp [hlabel]
+          · rw [ih tail (K.next bit z i)
+              (hpreserves n bit z i hz hlabel)]
+        _ = K.mass ν bit z * wordMass p tail := by
+          rw [Kernel.mass, ENNReal.tsum_mul_right]
+        _ = p bit * wordMass p tail := by rw [hmass n bit z hz]
+        _ = wordMass p bits := by
+          simp [wordMass, bit, tail, Fin.prod_univ_succ]
+
 theorem trace_disjoint (K : Kernel α σ ι) :
     ∀ n (left right : Fin n → Bool) z, left ≠ right →
       Disjoint (K.trace n left z) (K.trace n right z) := by
@@ -199,4 +249,5 @@ end
 end ReverseHierarchicalEntropy
 
 #print axioms MarkedRestart.trace_measure
+#print axioms MarkedRestart.trace_measure_finite
 #print axioms ReverseHierarchicalEntropy.StoppedBitProtocol.markedTrace_measure

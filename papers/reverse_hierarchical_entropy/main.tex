@@ -10,7 +10,7 @@
 \title{Linear-state estimation of Shannon entropy\\
 by reverse hierarchical composition}
 \author{}
-\date{9 December 2026}
+\date{9 December 2026\\[0.4em]\small Working draft G4-C1; end-to-end Lean/BOS verification and matching PDF build pending}
 \begin{document}
 \maketitle
 
@@ -25,7 +25,7 @@ Let \(X_1,X_2,\ldots\) be independent identically distributed samples on a finit
  \Prb_p\{|\widehat H(M_t)-H(p)|>\varepsilon\}\le\delta .
  \tag{1}
 \]
-For entropy, this is precisely equation (3), with the update rule (1)--(2), of Berg--Ordentlich--Shayevitz \cite{bos}. Their Theorem 1 gives \(O(n\log^4 n)\) states at fixed tolerances in its stated regime above the positive accuracy floor; their Theorem 2 gives a linear lower bound for sufficiently small fixed accuracy and failure probability below one half. Section VII explicitly asks about the intervening logarithmic gap. Their contract imposes neither irreducibility nor a requirement to keep changing the estimate indefinitely. An absorbing output state is permitted. We do not change the sample model or error event.
+For entropy, this is precisely equation (3), with the update rule (1)--(2), of Berg--Ordentlich--Shayevitz \cite{bos}. Their Theorem 1 gives \(O(n\log^4 n/(\beta^2\delta))\) states at accuracy \(\varepsilon=10^{-5}+\beta+\psi_c(n)\), for the parameter range specified there; their Theorem 2 gives the linear lower bound in its stated small-accuracy, \(\delta<1/2\) regime. Section VII explicitly asks about the intervening logarithmic gap. Their contract imposes neither irreducibility nor a requirement to keep changing the estimate indefinitely. An absorbing output state is permitted. We do not change the sample model or error event.
 
 Let \(\mathcal X=\{1,\ldots,n\}\), with unknown law \(p\), and write
 \[
@@ -90,7 +90,13 @@ This is permitted directly by the original finite-state model: for fixed \(m\), 
 Every trial ends almost surely. Its bit mean differs from the sum of the binary contributions by at most \(\alpha/2\). The expected number of actual input samples in the trial is at most \(1+mP\), uniformly over \(p\).
 \end{lemma}
 \begin{proof}
-The selected parent has probability \(p(U)\); no zero-mass parent is selected. Given any positive selected parent, the sequence of subsequent accepted child bits is iid Bernoulli with parameter \(q=p(U_1)/p(U)\). For the first such accepted bit this follows by summing the geometric probabilities of the number of rejected observations. Repeat using the iid fresh future after each almost surely finite stopping time. Its expected waiting time for each accepted sample is \(1/p(U)\). Thus conditional on the parent, the number of successes is binomial and the expected number of subsequent ordinary samples is \(m/p(U)\). Equation (4), \(\ln 2>1/2\), and (5) give bias at most \(2/m\le\alpha/2\). Weighted summation with \(\sum_U p(U)=1\) proves the bit-mean assertion. The unconditional expected duration is
+The selected parent has probability \(p(U)\); no zero-mass parent is selected. Given any positive selected parent, the sequence of subsequent accepted child bits is iid Bernoulli with parameter \(q=p(U_1)/p(U)\). For the first such accepted bit this follows by summing the geometric probabilities of the number of rejected observations. Repeat using the iid fresh future after each almost surely finite stopping time. Its expected waiting time for each accepted sample is \(1/p(U)\). Thus conditional on the parent, the number of successes is binomial and the expected number of subsequent ordinary samples is \(m/p(U)\). Equation (4), \(\ln 2>1/2\), and (5) give bias at most \(2/m\le\alpha/2\). Weighted summation with \(\sum_U p(U)=1\) proves the bit-mean assertion. More explicitly, the success mass of the **whole trial**, including the terminal private coin, is
+\[
+ \theta_r(p)=\sum_{U:p(U)>0}p(U)
+   \sum_{k=0}^{m}\binom{m}{k}q_U^k(1-q_U)^{m-k}h(k/m),
+ \qquad q_U=\frac{p(U_1)}{p(U)}.
+\]
+The first-hit mass \(q_U\) or \(1-q_U\) describes one accepted child bit only; it is not the whole-trial success mass \(\theta_r(p)\). The binomial sum first aggregates all accepted words with \(k\) ones, and \(h(k/m)\) is the independent terminal-coin probability. The unconditional expected duration is
 \[
  1+\sum_{U:p(U)>0} p(U)\frac{m}{p(U)}
  =1+m|\{U:p(U)>0\}|\le1+mP.
@@ -254,7 +260,30 @@ Theorem \ref{main} supplies the upper bound. The lower bound is Theorem 2, equat
 \end{proof}
 More generally the same linear order holds for fixed \(0<\varepsilon<1/(4\ln2)\), \(0<\delta<1/2\). The upper bound itself holds for all positive accuracies and confidence parameters in Theorem \ref{main}. No uniform claim about the sharp exponents of \(\varepsilon^{-1}\), \(\ln(1/\delta)\), or the optimal sample/state tradeoff is made.
 
-The affine-fiber argument below records separate lower bounds for conditional entropy and mutual information. No matching upper construction for those functionals is claimed in this paper. In particular, a general signed sum of conditional entropies over supplied partition pairs requires a pair-tagged transducer with an explicit inactive-parent outcome and a separate formal proof; the single-tree machine above does not provide that interface.
+The affine-fiber argument below records separate lower bounds for conditional entropy and mutual information. No matching upper construction for those functionals is claimed in this paper.
+
+\paragraph{Status of the earlier signed-partition extension.}
+An earlier working formulation considered a family of nested partition pairs
+\((\mathcal A_j,\mathcal B_j)\) and fixed signed coefficients \(c_j\), with
+\[
+ G(p)=\sum_{j=1}^J c_j H_p(\mathcal B_j\mid\mathcal A_j),\qquad
+ F=\sum_j |\mathcal B_j|,\qquad C=\sum_j|c_j|.
+\]
+That family statement is **not** a theorem of the present single-tree Shannon
+edition.  The current transducer has one global padded tree and a total parent
+map; it has no partition-pair tag, coarse-cell tag, independent coefficient
+selection coin, or signed output complement.  A valid upper theorem for \(G\)
+would require its own family-indexed transducer, including an explicit inactive
+parent outcome for a selected pair whose first symbol lies outside its active
+coarse-cell partition, and a separate proof of its transition law, risk,
+duration and state cardinality.  The historical public edition stated the
+broader family claim with state/time exponents \((7,3)\); the preserved G3 C
+working draft sharpened that broad-family proposal to \((6,3)\).  Neither
+family bound is asserted by Theorem~\ref{main}.  The harmonic-disagreement
+supplement is a third, different first-bit/hazard trial mechanism; it proposes
+state exponent five and expected-time polynomial exponent two with an
+additional logarithmic factor in inverse accuracy.  It is not implemented by
+the plug-in machine and none of its bounds is used in the proof here.
 
 For completeness the following lower-bound argument reconstructs the earlier affine-fiber working result \cite{fiber}, relying on the stationary nullspace and cube-section method of \cite{uniform}. Its proof is included to make the lower-bound dependency explicit. It is not an independent review of the earlier result.
 
@@ -334,14 +363,14 @@ The entropy terminal coin uses the exact fixed probability \(h(k/m)\). This is a
 \(\ln y=2\sum_{v\ge0}((y-1)/(y+1))^{2v+1}/(2v+1)\)
 after range reduction and round the finitely many probabilities, at the explicit cost of restoring an approximation allowance. No approximation of the unknown distribution is used. At fixed tolerances, \(r<R=O(\log n)\), so counter and accumulator-grid bit lengths are \(O(\log n)\).
 
-The proof is symbolic. No numerical search or simulation was used. The accompanying formal sources include a kernel-checked `Init`-only generic trial transducer and checked natural-number arithmetic for the shared-register schedule and triangular state-count envelope. The PMF instantiation, concrete first-hit adapter, full transition invariant, terminal concentration, ordinary-time bound and principal BOS theorem are not yet end-to-end kernel checked. The formal provenance records the exact bounded-check results and the memory failure on the PMF layer. The prior interleaved stationary constructions remain working results with separate scope, but the simpler reverse hierarchy does not require their proofs. The key ingredients are the classical entropy chain rule, the binomial plug-in bias identity, iid stopping-time independence, Hoeffding's inequality, explicit rounded accumulation, and the geometric ordering of representation cost. A targeted priority comparison with the original 2025 paper and finite-memory entropy literature has not established exhaustive novelty. Acharya et al.\ \cite{abins}, Sections 1.1 and 1.3, work in a constant number of words of length \(\log k+\log(1/\varepsilon)\) and partition the probability-value range to control bias and variance. Aliakbarpour et al.\ \cite{amnow}, Sections 1--2, refine the held-symbol method via negative-binomial waiting times, bias correction and probability-range bucketing; they already obtain linear sample dependence on alphabet size at fixed accuracy with constant words of memory. Thus linear sample dependence alone is not claimed new. The present comparison is the joint explicit \(O(n)\)-state and \(O(n)\)-sample upper bound under (1), yielding \(\log_2 n+O_{\varepsilon,\delta}(1)\) persistent bits at fixed tolerances, rather than a bound on the number of words or merely the order of the number of bits. The two word-model papers have not been exhaustively audited for priority. Independent mathematical review should check the original quantifiers, binary decomposition, variable precision schedules, stage transitions, state count, terminal guarantee, and the separate lower-bound dependencies before any resolution is recorded.
+The proof is symbolic. No numerical search or simulation was used. The accompanying formal sources now include a kernel-checked `Init`-only generic one-step decomposition that isolates the private terminal coin, proves rejection self-loops and accepted-counter updates, and preserves the accepted/one invariant for every terminal outcome. A separate bounded receipt checks the natural-number shared-register schedule and per-layer state envelope. These results do not yet check the PMF support instantiation, the augmented whole-trial first-hit kernel, the reachable concrete register invariant, the exact `Fintype.card` of the full hierarchy, terminal concentration, the ordinary-time/BOS composition, or the principal theorem. Two PMF import attempts exited with Lean's excessive-memory exception under the existing cgroup; the Formal Papers v4.36 dependencies used for the BOS and concentration interfaces are not present in the local Lean 4.33.1 project. The historical public edition has a matching build receipt, but this G4-C1 source does not yet have a PDF or build receipt. The prior interleaved stationary constructions remain working results with separate scope, but the simpler reverse hierarchy does not require their proofs. The key ingredients are the classical entropy chain rule, the binomial plug-in bias identity, iid stopping-time independence, Hoeffding's inequality \cite{hoeffding}, explicit rounded accumulation, and the geometric ordering of representation cost. A targeted priority comparison with the original 2025 paper and finite-memory entropy literature has not established exhaustive novelty. Acharya et al.\ \cite{abins}, Sections 1.1 and 1.3, work in a constant number of words of length \(\log k+\log(1/\varepsilon)\) and partition the probability-value range to control bias and variance. Aliakbarpour et al.\ \cite{amnow}, Sections 1--2, refine the held-symbol method via negative-binomial waiting times, bias correction and probability-range bucketing; they already obtain linear sample dependence on alphabet size at fixed accuracy with constant words of memory. Thus linear sample dependence alone is not claimed new. The present comparison is the joint explicit \(O(n)\)-state and \(O(n)\)-sample upper bound under (1), yielding \(\log_2 n+O_{\varepsilon,\delta}(1)\) persistent bits at fixed tolerances, rather than a bound on the number of words or merely the order of the number of bits. The two word-model papers have not been exhaustively audited for priority. Independent mathematical review should check the original quantifiers, binary decomposition, variable precision schedules, stage transitions, state count, terminal guarantee, and the separate lower-bound dependencies before any resolution is recorded.
 
 \begin{thebibliography}{9}
 \bibitem{bos} T. Berg, O. Ordentlich, and O. Shayevitz,
 Memory complexity of estimating entropy and mutual information,
 IEEE Transactions on Information Theory 71(5), 3334--3349 (2025),
 doi:10.1109/TIT.2025.3547871, arXiv:2406.06312v3,
-equations (1)--(3), Theorems 1--3, Sections V and VII.
+equations (1)--(3), Theorems 1--2, and Section VII.
 \bibitem{uniform} T. Berg, O. Ordentlich, and O. Shayevitz,
 On the memory complexity of uniformity testing,
 PMLR 178 (2022), 3506--3523, arXiv:2206.09395.
@@ -351,5 +380,8 @@ Estimating entropy of distributions in constant space, arXiv:1911.07976 (2019).
 \bibitem{amnow} M. Aliakbarpour, A. McGregor, J. Nelson, and E. Waingarten,
 Estimation of entropy in constant space with improved sample complexity,
 arXiv:2205.09804 (2022).
+\bibitem{hoeffding} W. Hoeffding,
+Probability inequalities for sums of bounded random variables,
+Journal of the American Statistical Association 58(301), 13--30 (1963).
 \end{thebibliography}
 \end{document}

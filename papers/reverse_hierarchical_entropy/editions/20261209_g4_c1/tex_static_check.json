@@ -1,0 +1,21 @@
+{
+    "checked_utc":  "2026-12-09T23:26:18.9778473Z",
+    "version":  "G4-C1",
+    "source_path":  "papers/reverse_hierarchical_entropy/editions/20261209_g4_c1/main.tex",
+    "source_sha256":  "ec13ca92f6d9fb38d5e482a598ba0b877a887e4fa5ce5e6ffde9881ba3145c73",
+    "root_source_sha256":  "ec13ca92f6d9fb38d5e482a598ba0b877a887e4fa5ce5e6ffde9881ba3145c73",
+    "source_copy_match":  true,
+    "brace_balance":  true,
+    "environment_balance":  true,
+    "label_count":  5,
+    "reference_count":  3,
+    "bibliography_item_count":  6,
+    "citation_count":  5,
+    "author_neutral":  true,
+    "issues":  [
+
+               ],
+    "status":  "STATIC_CHECK_PASSED_NOT_A_TEX_BUILD",
+    "pdf_created":  false,
+    "build_receipt_created":  false
+}
