@@ -375,16 +375,22 @@ build or dependency download occurred.
 |---|---|---|
 | `cross_term_survives` | If the valuation of the doubled cross term is strictly below both diagonal valuations, the valuation of the binary sum norm equals the cross-term valuation. | `propext`, `Quot.sound`; no `sorryAx`. |
 | `binary_norm_realizes_minimum_when_cross_is_strict` | In the same strict case, the sum norm realizes the minimum of the three coefficient valuations. | `propext`, `Quot.sound`; no `sorryAx`. |
+| `first_diagonal_realizes_minimum`, `second_diagonal_realizes_minimum` | Each diagonal coefficient realizes the minimum under its corresponding pair of weak inequalities. | `propext`, `Quot.sound`; no `sorryAx`. |
+| `binary_minimum_has_norm_witness` | For every finite-valued additive interface, the minimum of the two diagonal and doubled cross-term values is attained by one of the two basis vectors or their sum. | `propext`, `Quot.sound`; no `sorryAx`. |
 
-The successful run was `2026-12-09T17:55:03.771310756Z` through
-`17:55:03.997124968Z`, exit 0. Earlier runs exposed a missing strict-case
-proof and equality orientation errors; they receive no theorem credit. The
-final theorem uses only the exact strict-unequal-valuation law in the
-`ValuedAdditive` structure. Instantiating that law with a concrete dyadic DVR,
-identifying the cross term as `2b`, proving the diagonal-dominant alternatives,
-and formalizing orthogonal projection/induction remain unproved. This is one
-checked lattice-motivated algebraic component, not a formalization of good-BONG
-formation as a whole.
+The original strict-case run was `2026-12-09T17:55:03.771310756Z` through
+`17:55:03.997124968Z`. The complete finite-valued minimum theorem passed from
+`2026-12-09T18:08:16.587146970Z` through `18:08:19.021912761Z`, exit 0. Earlier
+runs exposed a missing strict-case proof, equality orientation errors, and an
+unsuitable attempt to add `CommRing` algebra to the `Init`-only file; those runs
+receive no theorem credit. The final theorem uses only the exact
+strict-unequal-valuation law in the `ValuedAdditive` structure. Instantiating
+that law with a concrete dyadic DVR remains open: the `Nat` codomain records
+finite values and cannot assign the infinite valuation to zero. A faithful
+instantiation needs an extended value type or bounded truncation, plus the
+identification of the cross term with `2b`. Orthogonal projection/induction
+also remain unproved. This is a checked finite-valued binary norm-generator
+theorem, not a formalization of good-BONG formation as a whole.
 
 
 ## Generation-3 B: finite recursive selector ranks
