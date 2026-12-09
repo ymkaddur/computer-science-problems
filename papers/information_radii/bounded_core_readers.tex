@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Eliminating Tree Variables from Cyclic Matrix Observation Fibers}
+\author{Researcher D (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A cyclic observation graph generally prevents independent
+affine-hull replacement of relative matrix gauges. We prove an
+exact parameterized algorithm for arbitrary bilateral rectangular
+observations when deleting the cyclic core leaves rooted trees,
+each attached to a single core vertex. The parameter is the
+number of core vertices together with the rank, not the number
+of tree vertices. We eliminate every tree variable by a dual
+linear-span computation, obtaining only a bounded-dimensional
+space of reader constraints on the actual coupled core.
+All remaining feasibility and constancy tests are quadratic
+real-algebraic problems of parameter-bounded dimension, with
+polynomial-bit formation. In particular there is a deterministic
+fixed-parameter bit-time algorithm with parameter the rank and
+core size, for deciding consistency, exact reader constancy
+and evaluating a constant reader as a real algebraic number.
+It requires no unobserved-entry queries, compatible core
+reference or dense completion. No tractability is asserted for
+unbounded cyclic cores or merely bounded cycle rank.
+\end{abstract}
+
+\section{Setting and inherited affine-hull results}
+Consider a matrix partitioned into \(q\) row and column
+blocks, with rank at most \(r\), and with all diagonal
+blocks known and of rank \(r\).
+Take rational rank factorizations \(M_{ii}=X_iY_i\)
+from independent minors. As in [1], all completions of the
+diagonals are represented exactly by
+\[
+ M_{ij}=X_iG_iG_j^{-1}Y_j,\qquad
+ G_i\in GL_r(\mathbb R).
+ \tag{1}
+\]
+The graph observations are rectangles
+\[
+ A_eG_iG_j^{-1}B_e=C_e\quad(e=(i,j)),
+ \tag{2}
+\]
+with explicit rational coefficients, where \(A_e,B_e\)
+come from the appropriate factor submatrices.
+We permit arbitrary ranks of both sides. A full diagonal
+rank promise guarantees that any completion has rank
+exactly \(r\). The target is an explicitly encoded joint
+linear reader
+\(\sum_{ij}\operatorname{tr}(W_{ij}^{\mathsf T} M_{ij})\),
+whose weights are rational.
+
+We use two previously proved tree results, credited to
+Researcher D's tree-fiber theory [1] and Researcher B's
+independent joint-reader extension [2]. First, a single
+edge \(AHB=C\) admits an invertible solution exactly
+when its dependent equations are consistent and its
+independent \(a\)-by-\(b\) corner has rank at least
+\(a+b-r\). A rational solution can be constructed
+by rank factorizations, basis extension and completion
+of a partial permutation. Second, after normalizing such
+a local reference to \(I\), put
+\[
+ L=\{Z:AZB=0\},\quad K=\ker A,\quad W=\operatorname{im}B.
+\]
+The exact joint affine hull is
+\[
+ \operatorname{aff}\{(H,H^{-1}):AHB=AB,\ H\in GL_r\}
+ =(I+L)\times(I+D),
+ \tag{3}
+\]
+where \(D=L\) if \(K\subseteq W\), and \(D=M_r(\mathbb R)\)
+otherwise. We use (3) only for edges whose admissible
+transforms are independently variable. In a cycle such
+independence can fail; the rank-two triangle in [3]
+shows that taking the tree hull and imposing closure
+afterwards is not exact.
+
+\section{Bounded cyclic core with attached forests}
+Suppose the underlying connected observation graph has
+a specified nonempty set \(C\) of \(h\) core vertices,
+and all other edges form a forest rooted at those vertices,
+with exactly one root in each component. Equivalently, no
+noncore tree connects distinct core vertices.
+The graph induced by \(C\) may have arbitrary cycles and
+rectangles. The remaining forest may have arbitrarily many
+vertices. The ordinary nonempty graph 2-core has the required
+property; in an acyclic connected graph use a single root.
+A supplied core is not essential: deleting leaves
+repeatedly finds the 2-core using graph adjacency lists.
+
+\begin{lemma}[Independent forest normalization]
+For each forest edge, either the local invertible-rectangle
+test fails, in which case no completion exists, or one can
+normalize all forest constraints to have reference \(I\)
+using rational transformations of the known factors and
+without modifying any core constraint.
+For every compatible core gauge assignment, all normalized
+forest edge choices are independent and extend to a global
+completion. The formation costs polynomial bit time in
+the explicit input.
+\end{lemma}
+\begin{proof}
+Choose one invertible rational reference for each forest
+edge by the single-edge test of [1]. Root each tree and set
+its root reference gauge \(S_a=I\) for \(a\in C\).
+Propagate the relative reference transforms along its
+edges, multiplying or inverting as the orientation requires.
+This constructs \(S_i\) with the prescribed reference
+relative transforms. Replace \(X_i,Y_i\) by
+\(X_iS_i,S_i^{-1}Y_i\), and write the new unknown
+gauges as \(S_i^{-1}G_i\).
+The diagonal product is unchanged, and the relative
+forest observation now has \(H=I\) as one local solution.
+Since all core \(S_a=I\), no core equation changes.
+Given any compatible assignment on the core, independently
+choose every normalized forest edge transform satisfying
+its rectangle, and propagate the unknown gauges away
+from the chosen root. There are no additional constraints
+along or between those trees. This proves independence
+and extension, without requiring that the forest reference
+extends to a compatible core.
+
+All local operations are rational linear algebra of
+polynomial-size arrays. Path products use each edge at
+most once, so their common-denominator heights are sums
+of local heights plus \(O(q\log r)\). Inverses and basis
+formation use minor bounds and fraction-free elimination.
+These are the same bit bounds used in [1,2], and do not
+depend on finding a compatible core.
+\end{proof}
+Henceforth work in the normalized factors and gauges.
+The graph has two types of degrees of freedom: independent
+forest edge fibers as in (3), and an actual coupled core
+fiber. We will not replace the latter by an affine hull
+before imposing its observations.
+
+\section{The boundary reader space}
+Let \(\rho(i)\in C\) be the root of vertex \(i\).
+For \(a,b\in C\), write \(K_{ab}=G_aG_b^{-1}\), with
+\(K_{aa}=I\). If \(\rho(i)\ne\rho(j)\), the relative
+transform between \(i,j\) equals
+\[
+ (\text{forest path } i\to\rho(i))\,
+ K_{\rho(i),\rho(j)}\,
+ (\text{forest path }\rho(j)\to j).
+ \tag{4}
+\]
+Here each path expression denotes the ordered product
+of relative transforms along it. If the roots agree,
+the corresponding product uses just the unique simple
+forest path from \(i\) to \(j\); the common core gauge
+cancels exactly. This cancellation avoids duplicating
+forest edges in that path.
+
+Let \(\mathcal I\) contain the ordered pairs \(i\ne j\)
+whose reader weights are retained, and put
+\[
+ U=\bigoplus_{(i,j)\in\mathcal I} M_r(\mathbb R),
+ \qquad
+ Z=\mathbb R\oplus\bigoplus_{a\ne b\in C}M_r(\mathbb R).
+\]
+The initial vector in \(U\) is a known linear image
+\(\Pi z\) of the boundary tuple
+\(z=(1,(K_{ab})_{a\ne b})\in Z\):
+use \(K_{\rho(i),\rho(j)}\) for pairs with different
+roots, and use the scalar first coordinate times \(I\)
+for pairs with the same root.
+In particular
+\[
+ \dim Z=1+h(h-1)r^2,
+ \tag{5}
+\]
+independent of the number of forest vertices.
+
+Order forest edges by nondecreasing depth from their
+respective roots. Use the simultaneous path update
+of [2]: an upward edge left-multiplies the relevant
+component of \(U\); a downward edge right-multiplies it;
+an unused edge acts as identity. For pairs in the same
+tree, the simple path goes upward to its lowest common
+ancestor and then downward. For pairs in different trees,
+the two paths in (4) have the same ordering property.
+Upward edges are processed in reverse traversal order,
+and left multiplication restores the correct order.
+Downward edges are processed in traversal order and
+right multiplication appends the factors. Left and right
+operations commute. Thus the rule constructs all relative
+transforms when initialized at \(\Pi z\).
+
+For each forest edge, the directional pair deviations
+belong to the vector space \(L_e\oplus D_e\) from (3).
+The simultaneous update on \(U\) is \(I_U+T_e(\zeta_e)\),
+where \(T_e\) is linear in this pair of deviations.
+Let \(\lambda\in U^*\) be the contracted reader,
+using \(C_{ij}=Y_jW_{ij}^{\mathsf T}X_i\).
+Include the known diagonal contribution as a scalar
+constant \(c_0\).
+For a fixed core tuple the exact reader is
+\[
+ c_0+\lambda (I+T_s(\zeta_s))\cdots
+                      (I+T_1(\zeta_1))\Pi z.
+ \tag{6}
+\]
+The expression is affine in the two directional matrices
+of any one edge jointly. Consequently (3) permits
+independent affine extension \emph{of the forest variables
+only} for constancy at a fixed core assignment.
+
+\begin{theorem}[Exact elimination of all forest variables]
+One can compute a rational subspace \(V\subseteq Z^*\),
+of dimension at most (5), and a rational linear form
+\(\lambda_0\in Z^*\), with the following property.
+For every feasible core tuple \(z\), the reader is
+independent of every forest choice if and only if
+\[
+             v(z)=0\qquad (v\in V).
+ \tag{7}
+\]
+On that tuple its constant value is \(c_0+\lambda_0(z)\).
+The subspace and form are computable in deterministic
+polynomial bit time in the explicit input, with no
+enumeration of forest path monomials or compatible
+core assignments.
+\end{theorem}
+\begin{proof}
+Process edges in reverse of the order in (6). Keep a
+subspace \(S\subseteq U^*\), initially zero, of
+nonconstant coefficient rows of the already processed
+suffix of the update product.
+When prepending an edge to this processed order, update
+\[
+ S\ \longleftarrow\
+ S+\operatorname{span}\{\lambda T_e(\zeta)\}+
+       \operatorname{span}\{\ell T_e(\zeta):\ell\in S\},
+ \tag{8}
+\]
+with \(\zeta\) ranging over its direction-pair space.
+This is the dual of the forward span mechanism in [2].
+By expansion and induction \(S\) is exactly the span
+of all nonempty ordered products of the edge-deviation
+operators applied on the right of \(\lambda\).
+The empty product remains \(\lambda\).
+For fixed \(z\), all the corresponding coefficients
+in (6) vanish exactly when every element of \(S\)
+annihilates \(\Pi z\). Necessity follows by independently
+scaling the direction variables and comparing polynomial
+coefficients; sufficiency follows by expansion. This
+uses affine extension only for independent forest
+variables, as justified above.
+Thus take \(V=\{\ell\Pi:\ell\in S\}\) and
+\(\lambda_0=\lambda\Pi\).
+
+The recurrence uses bases of dimension at most
+\(\dim U=|\mathcal I|r^2\), and each direction-pair
+basis has at most \(2r^2\) elements. At most
+\((1+\dim U)2r^2+\dim U\) candidate rows are needed
+per update. Retain an independent subset of the actual
+candidates instead of their row-reduced combinations.
+Each retained row is a product of the original
+coefficient row and at most one basis operator for
+each processed edge. Common denominators therefore
+have height bounded by the sum of polynomially many
+local denominator heights, and numerator heights grow
+by that sum plus a dimension-logarithm per product.
+Exact independence tests use fraction-free elimination
+and polynomial minor bounds. The contraction by
+\(\Pi\) and final basis selection are ordinary rational
+linear algebra. No exponential enumeration of
+the expanded polynomial is used. Both the number
+of operations and their bit lengths are polynomial.
+\end{proof}
+
+\section{The coupled core: exact parameterized decision}
+Introduce \(2hr^2\) scalar core variables, the entries of
+\(G_a,J_a\) for \(a\in C\). Impose
+\[
+ G_aJ_a=I,\quad J_aG_a=I,\qquad
+ A_eG_aJ_bB_e=C_e
+ \quad(e=(a,b)\text{ in the core}).
+ \tag{9}
+\]
+All equations are quadratic or lower-degree polynomials
+over the rationals. The inverse variables represent exactly
+the invertible gauges, not an affine approximation. Their
+solution set \(X\) is precisely the core gauge fiber.
+Redundant simultaneous right-multiplication gauges need
+not be fixed. The boundary tuple \(z(x)\) is a polynomial
+of degree at most two in the core variables, since
+\(K_{ab}=G_aJ_b\). No inverse denominators are needed.
+
+\begin{theorem}[Fixed-parameter exact reader certification]
+For the above graph class, there exists a deterministic
+algorithm running in \(f(h,r)n^{O(1)}\) bit time, where
+\(n\) is the explicit binary input length, with the
+following output. It decides consistency of the rank
+completion problem. If consistent, it decides whether
+the specified joint linear reader is constant on the
+entire real completion fiber. On success it returns
+the exact value as a real algebraic number (a rational
+number when the constant is rational).
+It uses no additional scalar entry queries, no compatible
+core reference and no complete matrix materialization.
+The assertion is about a constructive complexity bound,
+not the empirical performance of a particular solver.
+\end{theorem}
+\begin{proof}
+Use the forest normalization lemma and the preceding
+span theorem. Failure of an edge check or emptiness of
+\(X\) means inconsistency, and conversely every point
+of \(X\) extends to a completion.
+
+For nonempty \(X\), first ask whether
+\[
+ \exists x\in X:\ \bigvee_{v\in\mathcal B_V} v(z(x))\ne0,
+ \tag{10}
+\]
+where \(\mathcal B_V\) is a rational basis of \(V\).
+If true, the forest choices at that core point can change
+the reader, so it is not constant. If false, all forest
+choices are removed, with value
+\(c_0+\lambda_0(z(x))\) at each core point.
+Then the reader is nonconstant exactly when
+\[
+ \exists x,x'\in X:
+       \lambda_0(z(x))\ne\lambda_0(z(x')) .
+ \tag{11}
+\]
+This test preserves all nonlinear core couplings, even
+on disconnected or singular real components. If both
+tests are false, its value is the singleton real set
+defined by
+\[
+ \exists x\in X:\quad t=c_0+\lambda_0(z(x)).
+ \tag{12}
+\]
+The formulas have at most \(4hr^2+1\) real variables
+and degree at most two.
+
+For the parameterized bound, the potentially numerous
+equations in (9) are not passed individually to
+quantifier elimination. Each is a polynomial of degree
+at most two in \(2hr^2\) variables. Form the vectors
+of their coefficients in the monomial basis of that
+degree and retain a rational linear basis. Common
+vanishing of the original equations is exactly common
+vanishing of this basis, with at most
+\(\binom{2hr^2+2}{2}\) members.
+The computation is rational linear algebra of polynomial
+size in the original explicit input. Similarly (7)
+already has at most \(1+h(h-1)r^2\) constraints.
+Thus the number of variables, predicates and their
+degrees in (9)--(12) depends only on \(h,r\), not on
+the number of forest vertices or observed entries.
+The coefficient bit lengths are polynomial in \(n\),
+by the previous formation proof.
+
+Apply the fixed-variable decision and quantifier-elimination
+bounds of Renegar [4,5]. In his bit model the dependence
+on integer coefficient lengths has an absolute polynomial
+exponent, with the remaining factors controlled by the
+number of variables, predicates, degrees and quantifier
+blocks. Clear rational denominators in each predicate,
+and use the parameter-bounded descriptions just proved.
+The resulting decision cost is \(f(h,r)n^{O(1)}\),
+including the rational preprocessing.
+For (12), univariate quantifier elimination yields a
+parameter-bounded number of rational polynomials of
+parameter-bounded degrees, with polynomial-bit coefficients
+up to parameter-dependent factors. A singleton solution
+must be a root of a nonzero polynomial from that
+description: otherwise all predicate signs are locally
+constant. Isolate real roots and test the quantifier-free
+formula at those roots. Classical exact univariate real-root
+algorithms [6] give a polynomial-bit representation of the
+unique root, for example a square-free defining polynomial
+and isolating rational interval. This has the same
+parameterized cost. No rational compatible point is
+assumed or required. The exact numerical output is
+algebraic, not asserted always rational.
+\end{proof}
+
+\section{What is removed, and what is not}
+The general bounded-core method does not extend the false
+cyclic affine-slice identity of [3]. It preserves the
+actual core equations and applies affine replacement only
+to uncoupled forest edges. The coefficient space in (5)
+is independent of the number of branches, even with
+cross-branch cancellation in the reader.
+The real-algebraic step is fixed-parameter because its
+entire input other than coefficient heights is compressed
+to the core parameter. A long unicycle may have
+arbitrarily many core vertices despite having cycle rank one,
+so this theorem does not solve the long-unicycle problem.
+Contracting an edge with a uniquely determined invertible
+relative transform can reduce the core if all observations
+and reader weights are transported exactly; no such
+formation shortcut is presumed here.
+
+The ordinary all-row-side and all-column-side algorithms
+of [3] remain stronger on their respective observation
+classes, because they require no bounded core at all and
+use only rational linear algebra. The present theorem
+covers genuinely mixed bilateral core rectangles but
+retains a parameterized real-algebraic step. It removes
+formation of a full completion, not the complexity
+of reading the supplied dense weights, factoring diagonal
+blocks or solving the coupled core.
+The argument supplies a symbolic algorithm and complexity
+proof, without running a general algebraic solver.
+No generic approximate recovery, noise tolerance, neural
+model inference, or arbitrary-graph polynomial-time claim
+is made. The core/forest composition and compressed
+reader reduction are written working proofs pending
+independent verification; the classical real-algebraic
+algorithms and tree affine-hull antecedents are explicitly
+credited.
+
+\section*{References}
+\small
+[1] Researcher D, \emph{Exact Acquisition and Observable Readers
+in Tree-Structured Rank Fibers}, working manuscript,
+8--9 December 2026.
+
+[2] Researcher B, \emph{Polynomial Certification of Joint
+Linear Readers on Tree-Structured Rank Fibers},
+working manuscript, 9 December 2026.
+
+[3] Researcher D, \emph{Beyond the Tree: A Cyclic Affine-Hull
+Obstruction and Exact Linear Readers for One-Sided Observation
+Graphs}, working manuscript, 9 December 2026.
+
+[4] J. Renegar, On the computational complexity and geometry of
+the first-order theory of the reals. Part I, J. Symbolic Comput.
+13 (1992), 255--299, Theorem 1.1.
+DOI: 10.1016/S0747-7171(10)80003-3.
+
+[5] J. Renegar, On the computational complexity and geometry of
+the first-order theory of the reals. Part III: Quantifier elimination,
+J. Symbolic Comput. 13 (1992), 329--352.
+DOI: 10.1016/S0747-7171(10)80005-7.
+
+[6] S. Basu, R. Pollack and M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed.,
+Springer, 2006, Chapters 10, 13--14.
+DOI: 10.1007/3-540-33099-2.
+\end{document}
