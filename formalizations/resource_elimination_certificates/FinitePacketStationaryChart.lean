@@ -33,6 +33,9 @@ fluxes, and stationary class rows. -/
 theorem exists_terminal_class_chart_packet
     {I X C T : Type*} [Fintype I] [Fintype X] [Fintype C] [Fintype T]
     (p₀ p : I → K) (M : I → X → X → K) (rep : C → X)
+    [∀ c, Fintype (FinitePacketStationaryPositive.recurrentClassCarrier p₀ M (rep c))]
+    [∀ c, DecidableEq (FinitePacketStationaryPositive.recurrentClassCarrier p₀ M (rep c))]
+    [DecidableEq X] [DecidableEq C] [DecidableEq T]
     (hp₀ : ∀ a, 0 < p₀ a) (hmass₀ : (∑ a, p₀ a) = 1)
     (hmass : (∑ a, p a) = 1)
     (hM : ∀ a i j, 0 ≤ M a i j)
