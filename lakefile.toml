@@ -98,4 +98,7 @@ srcDir = "formalizations"
 roots = [
   "Scientific.Algebra.GramLifting",
   "Scientific.Algebra.FinitePrecision",
+  "Scientific.Algebra.FiniteSaturation",
+  "Scientific.Algebra.DefectCoset",
+  "Scientific.Algebra.MinimumTransfer",
 ]

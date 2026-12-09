@@ -202,3 +202,21 @@ or axiom print was produced. The owned shared computation lease was released
 after observed exit. No verification credit is assigned. The dependent
 `SparseFiberDimension.lean` bridge remains uncompiled; no repeated or
 larger-budget check is inferred or authorized by this receipt.
+
+## Generation-3 A continuation: saturation traces and defect cosets
+
+Three further `Init`-only modules were checked under the same Lean 4.33.1, one-thread, warning-as-error, 28-second and 768 MiB cgroup policy:
+
+| File | Representative axiom prints | Result |
+|---|---|---|
+| `Scientific/Algebra/FiniteSaturation.lean` | `Trace.length_le_defect`, `buildTrace_length_le_defect`, `terminal_of_no_represented_step` | Exit 0; all three depend on no axioms. |
+| `Scientific/Algebra/DefectCoset.lean` | `sameAt_refl`, `sameAt_symm`, `sameAt_trans` | Exit 0; all three depend on no axioms. |
+| `Scientific/Algebra/MinimumTransfer.lean` | `minimumFactor`, `feasible_iff` | Exit 0; both depend on no axioms. |
+
+The successful saturation run was `2026-12-09T16:36:49.699455438Z` through `16:36:50.100789022Z`. Its first run exposed only an over-general universe declaration and unavailable `Init` tactics; those interface defects were removed before the successful check. The defect-coset run was `2026-12-09T16:42:03.048520810Z` through `16:42:05.107700339Z`. The minimum-transfer run was `2026-12-09T16:45:37.096278296Z` through `16:45:37.431119235Z`; its first run exposed only the same universe linter and an unavailable `Nonempty.map` convenience declaration.
+
+After adding the reusable `SplitCorrection` package, `GramLifting.lean` was rechecked from `2026-12-09T16:44:29.332400597Z` through `16:44:31.279495680Z`. The original four declarations and the new `split_gram_correction` and `split_gram_lift_square_zero` all printed as axiom-free.
+
+The full `MatrixGramLifting.lean` candidate and the reduced `MatrixSplitCross.lean` bridge were each tried once with one thread, 28 seconds, `MemoryMax=1073741824`, no swap, and Lean allocator bound 960 MiB. They timed out at `2026-12-09T16:39:34.271582734Z` and `16:41:30.548188522Z` respectively, without a theorem or axiom result. The limit was not raised beyond the common-charter ceiling. These timeouts do not alter the unchecked status of the concrete matrix specialization.
+
+`FiniteSaturation` certifies the generic well-founded recursion only after a domain supplies a complete represented successor selector, strict defect decrease, terminal constructor and witness pullback. `DefectCoset` certifies the abstract quotient relation only after a domain supplies the exponent-two squareclass laws and defect-threshold closure. `MinimumTransfer` assumes the factor-to-lift and lift-to-factor maps. None of these modules proves the corresponding dyadic lattice hypotheses.
