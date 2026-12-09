@@ -112,3 +112,33 @@ No source in this crosswalk is being transferred to meet a quota. The useful out
 ## 6. Integrity and authority
 
 No Lean, compiler, script, solver, benchmark, model, weight, inference, training, CUDA, or experiment was run. No canonical problem identifier, canonical status, `main`, or canonical registry was edited. No third-party corpus was retained in this branch. No historical pass is closed; both remain `PARTIAL_OPEN`.
+
+## 7. Resumption cut — 9 December 2026, 21:54:05 UTC
+
+The work resumed from the existing F4 identity, source records and open PR; no historical counter was reset. The following additional original bodies were personally read:
+
+- NEXUS 898-page master, pages 221–230: finite-state observable quotient, compact-law compilation, the 2^64-class construction and rare-action adversarial refutation, miter factor elimination, and the real-fibre/routing counterexample.
+- NEXUS 927-page master, pages 271–300: multi-reader union cost and metadata-overhead counterexamples, function-level expert-code exchange, end-to-end scan/debt accounting, latent K/V source representation, and the restricted first-layer RoPE causal-convolution theorem with its alphabet/stationarity/numerical/physical boundaries.
+- Selected original V150 A1/B1/C1/D1 T0, result and source-delta bodies are listed in `coverage/historical_live_delta_0004.md`; this is not complete V150 family coverage.
+
+### New primary-source reconstruction
+
+- **CSP-0003:** Tyomkyn, arXiv:2609.16747v2, Theorem 1.2/Corollary 1.4 and star-basis proof; BCDZ, arXiv:2510.13777v1, Section 5, potential matroid and conditional deterministic algorithm; Nicklasson–Tsakiris, arXiv:2502.18222v2, Section 5 dependence criteria. The new dossier `csp0003_prior_art_dossier_20261209.md` identifies linear representability of BCDZ's potential matroid `P_{2,2}(m,n)` as a sufficient missing premise. No representability proof or Ingleton counterexample is claimed; CSP-0003 remains `PARTIALLY_SOLVED`.
+- **CSP-0019:** An–Kim–Liu–Luo, arXiv:2612.11326v1, Lemma 2.4/Remark 1/Proposition 4.4/Theorem 4.10, read against E4's complete 189-line minimum-factor theorem and both scoped review records. The universal DVR quotient lemma shows that every finite commutative chain ring in the registered domain admits the `O/(π^L)` form used by E4's exact theorem. Thus the supplied-presentation restriction is an algorithmic input limitation, not a mathematical domain limitation. F4's private adjudication is `SOLVED_EXACT` for the mathematical minimum at written-proof level (medium confidence); arbitrary-encoding presentation recovery, fresh comprehensive review, Lean coverage, priority and canonical certification remain open. No canonical registry edit was made. See `csp0019_prior_art_and_adjudication_20261209.md` and `F4-SRC-0008`.
+
+### RECENT48 resumption cut
+
+The resumption timestamp is 2026-12-09T21:54:05Z, so the 48-hour window begins 2026-12-07T21:54:05Z. Two additional primary v1 sources submitted 8 December were read at proof level and qualify:
+
+- Alberti–Sanna–Santacesaria, arXiv:2612.13517v1, submitted 8 Dec 17:07:23Z. The pairwise input-derivative rank condition `mr>2d` gives almost-sure identifiability of finite-dimensional model classes; tangent-rank conditions give compact Lipschitz stability. This is inverse-problem mathematics, not a direct theorem for the registered CSPs.
+- Najmias–Tetali, arXiv:2612.13484v1, submitted 8 Dec 16:43:57Z. The lazy random-transposition chain on Dyck paths mixes in `Θ(n log n)`; the proof uses Catalan-matroid completion cliques, two-ended entropy reveals and a spectral-gap finish. It is a fixed reversible chain, not the arbitrary unknown-i.i.d. machine class of CSP-0008/0028.
+
+At the new 21:54Z cut, Sieve arXiv:2612.11674v1 (7 Dec 18:49:45Z) is outside the 48-hour window by 3h04m20s; the earlier 20:01:40Z cut's 1h11m55s figure is not reused as the current debt calculation. Neither recent paper is promoted to a direct A/B/C/D/E transfer. RESEARCH45/RECENT48 remains `PARTIAL_OPEN` because the intake does not complete the full independent circuit or family coverage.
+
+### Transfer and publication status
+
+- F4-XFER-0006, the Tyomkyn/BCDZ representability gate, was dispatched to E4 at 21:38:27Z; no acknowledgement observed.
+- F4-XFER-0007, the universal DVR domain bridge, was dispatched to A4 and B4 at 21:57:58Z. A4 is asked to verify the quotient/predicate/factor pullback; B4 is asked for an independent canonical adjudication. No acknowledgement or incorporation is assumed.
+- PR #11 remains OPEN at head `eadafb32e9c7563465a4d5c4ca62ce1be8e0d015`, zero reviews/comments at the latest check. New bibliography/dossier files are being added only to F4's authorized source-intelligence branch. No `main`, canonical registry, CSP/PAP record or owner worktree is edited.
+
+The complete exact read scopes, denominator and negative boundaries are recorded in `coverage/historical_live_delta_0004.md`. Both comprehensive historical passes, LIVE35, RESEARCH45 and RECENT48 remain `PARTIAL_OPEN`; no background activity or effective active seconds are claimed.
