@@ -1,0 +1,404 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Relative Approximate Rank and\\Optimal Linear States for Normalized Aggregation}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive finite kernel, we characterize the exact worst-case
+error of any common linear moment map applied separately to two
+nonnegative mass histograms, even when the reader is arbitrary and
+nonlinear. The optimum error is half the weighted uniform distance
+of the kernel row to the moment row space. Consequently the minimum
+per-histogram dimension is precisely entrywise relative approximate
+rank at twice the requested error. The lower bound is an exact
+indistinguishability construction; the upper bound uses a computable
+interval midpoint rather than an unrestricted optimization over
+histories. We also give a necessary and sufficient fiber test for
+arbitrary joint linear sketches, and an exponential separation
+between general moment maps and every partition-based representation,
+with an explicit polynomial-cost streaming construction.
+Classical optimal recovery duality and polynomial kernel approximation
+are essential antecedents; priority of the combined sharp results
+remains to be established.
+\end{abstract}
+
+\section{Model and terminology}
+Let \(X,Y\) be finite nonempty sets and \(K\in\R^{X\times Y}\)
+have strictly positive entries. A history of weighted records
+with keys in \(Y\), positive weights, and scalar values in \([0,1]\)
+is summarized by two nonnegative mass vectors \(u,v\in\R^Y\):
+a record of weight \(a\) and value \(w\) contributes \(aw\)
+to \(u\) and \(a(1-w)\) to \(v\) at its key. All pairs
+\(u,v\ge0\), \(u+v\ne0\), are realizable by value-one and
+value-zero records. The desired reader for \(x\in X\) is
+\[
+ R_x(u,v)=\frac{k_x u}{k_x(u+v)},\qquad k_x=K(x,:).
+\]
+Here row-vector products are ordinary scalar products.
+Histories grow by exact appends. Their stored representation
+must answer every query at every nonempty prefix with a
+uniform absolute error bound. Real arithmetic is exact in
+this model; later we account for rational bit costs in an
+explicit example.
+
+For a real matrix \(A\) with columns indexed by \(Y\), a
+common moment state is \((Au,Av)\). It needs at most twice
+the row rank of \(A\) real scalars after choosing a row basis.
+No positivity restriction is placed on \(A\). The decoder
+can be arbitrary, knows \(K,A,x\), and receives only this
+state. It is not assumed to be a normalized linear
+estimator. Appends update the two moments by addition.
+For a row \(k>0\) write
+\[
+ d_A(k)=\inf_{h\in{\rm row}(A)}
+        \max_{y\in Y}\frac{|h_y-k_y|}{k_y}.
+\]
+It lies in \([0,1]\), because \(h=0\) is available; the
+infimum is attained since this is distance to a
+finite-dimensional closed subspace in a norm.
+
+The exact partition result in our earlier note on product
+kernels is the special case where the row space consists
+of functions constant on each cell. The relation below
+allows overlapping signed moments. It uses standard
+finite-dimensional duality of a distance to a subspace.
+Relative entrywise polynomial kernel approximations are
+established tools, notably in Alman and Song
+\cite{alman}, Definition 3.1, Corollary 2.2 and Lemma 3.2;
+they use relative entrywise approximation and polynomial
+factorizations for fast batch evaluation. We do not claim
+novelty for those approximations or for norm duality itself.
+Our additional question is the exact minimax state cost for
+arbitrary nonnegative masses and arbitrary decoders in the
+specified common separate linear-moment model.
+
+\section{A sharp distance law}
+\begin{theorem}[Exact moment error]\label{thm:moment}
+For a fixed \(A\), the optimal uniform reader error is
+\[
+                   E_A(K)=\tfrac12\max_{x\in X}d_A(k_x).
+\]
+This holds with arbitrary deterministic readers and the
+same-input append-only, all-horizons guarantee. In particular
+the minimum number of independent moments per histogram
+at tolerance \(0\le\varepsilon<1/2\) is
+\[
+ \min\left\{\rk H:\ H\in\R^{X\times Y},\
+       |H_{xy}-K_{xy}|\le2\varepsilon K_{xy}
+       \text{ for every }x,y\right\}.
+\]
+This is a characterization for common separate moment
+maps, not an asserted optimum among all joint linear or
+nonlinear states.
+\end{theorem}
+\begin{proof}
+Fix a row \(k\). The weighted uniform norm
+\(\|h\|_{\infty,k}=\max_y|h_y|/k_y\)
+has dual norm \(\|z\|_{1,k}=\sum_y k_y|z_y|\).
+The finite-dimensional distance-to-subspace duality gives
+\[
+ d_A(k)=\max\{|kz|: Az=0,\ \textstyle\sum_y k_y|z_y|\le1\}.
+\]
+For completeness, every such \(z\) annihilates the row
+space and bounds the distance from below by the dual norm
+inequality. For positive distance, the norm-one functional
+on the quotient by the row space that norms the coset of
+\(k\) extends by Hahn--Banach; pulling it back gives the
+reverse inequality. For zero distance the identity is
+immediate. Compactness gives attainment on the dual unit
+ball.
+
+If \(d=d_A(k)>0\), choose a maximizing \(z\) normalized
+to \(\|z\|_{1,k}=1\); change its sign if necessary so \(kz=d\).
+Write \(z=z_+-z_-\) with disjoint nonnegative parts.
+The two histories \((z_+,z_-)\) and \((z_-,z_+)\)
+have identical stored states since \(Az_+=Az_-\).
+Their denominators are both one, and their outputs
+differ by \(d\). Any common output must err by at least
+\(d/2\) on one of them. This includes \(d=1\);
+if \(d=0\) the lower bound is trivial.
+
+For the upper bound, take a best approximating row \(h\)
+and \(d<1\). Then \(h>0\), and the available numbers
+\(P=hu,Q=hv\) satisfy \(P+Q>0\). Put
+\(p=P/(P+Q)\) and \(a=(1-d)/(1+d)\).
+From \((1-d)k\le h\le(1+d)k\) entrywise,
+monotonicity of the normalized ratio gives
+\[
+ \frac{ap}{ap+1-p}\le R_x(u,v)\le
+                  \frac{p}{p+a(1-p)}.
+\]
+Let \(z_0=p(1-p)\). The width of this interval is
+\[
+ \frac{(1-a^2)z_0}{a+(1-a)^2z_0}
+ \le\frac{1-a}{1+a}=d,
+\]
+because \(0\le z_0\le1/4\) and the displayed rational
+function is nondecreasing. Return the midpoint.
+It needs only the two row evaluations and a constant
+number of scalar operations once \(h\) and its error
+bound are known. If \(d=1\), return \(1/2\).
+A separate reader is permitted for each query, so the
+worst error is half the maximum distance. Exact append
+updates preserve the stored linear moments, with no
+error accumulation in this same-input model.
+
+Finally a row space of dimension \(r\) meeting the relative
+boxes contains one approximating row for every \(x\);
+stack them to obtain a matrix \(H\) of rank at most \(r\).
+Conversely take a row basis of any such \(H\) as \(A\).
+This gives both directions of the minimum-rank formula.
+\end{proof}
+In particular the partition formula follows without a new
+combinatorial argument: on a cell with minimum \(m>0\)
+and maximum \(M\), the best constant for the weighted
+uniform norm is \(2mM/(m+M)\), with relative error
+\((M-m)/(M+m)\). Taking the maximum over queries and cells
+recovers the earlier minimax law.
+
+\paragraph{Different spaces for the two masses.}
+If the state is \((Au,Bv)\) and \(d_A(k),d_B(k)<1\), define
+\(g_A=(1+d_A)/(1-d_A)\) and \(g_B=(1+d_B)/(1-d_B)\).
+The exact uniform error for that row is
+\[
+ \frac{\sqrt{g_Ag_B}-1}{2(\sqrt{g_Ag_B}+1)}.
+\]
+Indeed on any fixed moment fiber the ratio of the maximum
+to minimum possible positive \(k\)-mass is at most \(g_A\)
+or \(g_B\), by the relative row approximation. If a fiber
+admits zero mass, positivity of the approximating row
+makes its mass identically zero. Positive fibers are
+compact because a strictly positive row in the moment
+space bounds every coordinate. Write their ranges
+\([a_0,b_0]\), \([c_0,d_0]\). The ratio range has width
+\(b_0/(b_0+c_0)-a_0/(a_0+d_0)\), bounded by the maximum
+over \(t=a_0/c_0>0\) of
+\[
+ \frac{(g_Ag_B-1)t}{(g_A t+1)(t+g_B)}.
+\]
+Its maximum occurs at \(t=\sqrt{g_B/g_A}\), by the
+arithmetic--geometric mean inequality for the denominator
+divided by \(t\). The dual maximizers in the preceding
+proof give fibers attaining the two distortion ratios
+(\(d=0\) permits any fixed positive mass); scaling the
+two fibers independently attains this value of \(t\).
+The midpoint gives the optimum. If either distance is
+one, the dual maximizer hides a nonzero nonnegative mass
+in a zero moment fiber. Adding arbitrarily large such
+mass to one histogram, with a fixed positive mass in the
+other and comparing with the zero hidden mass, makes
+the output width arbitrarily close to one. Hence in that
+case the optimum uniform error is \(1/2\).
+
+\section{Exact test for arbitrary joint linear states}
+We next drop the common-moment restriction. Let
+\(L:\R^Y\oplus\R^Y\to\R^s\) be any linear map.
+For a row \(k>0\) and a vector \((h,g)\in\ker L\), write
+\begin{gather*}
+ a=kh_+,\quad b=kg_+,\quad c=kh_-,\quad d=kg_-,\\
+ e=a+b,\quad f=c+d,\quad n_0=ad-bc .
+\end{gather*}
+These scalars are nonnegative except \(n_0\).
+
+\begin{theorem}[Joint-kernel criterion]\label{thm:joint}
+Fix \(0<\varepsilon<1/2\), and put \(\delta=2\varepsilon\).
+A joint state \(L(u,v)\) admits uniform error at most
+\(\varepsilon\) for the row \(k\) if and only if for every
+\((h,g)\in\ker L\), every
+\(\alpha\in\{a-c,d-b\}\) and \(\sigma\in\{-1,1\}\),
+\[
+ \begin{split}
+ C&=\delta ef-\sigma n_0\ \ge0,\\
+ B&=\delta(e+f)-\sigma\alpha\ \ge-2\sqrt{\delta C}.
+ \end{split}
+\]
+The condition must hold for every row of \(K\) for a
+common state. It is an exact feasibility condition, not
+an efficient algorithm for choosing the minimum joint rank.
+\end{theorem}
+\begin{proof}
+A pair in a common fiber is exactly of the form
+\((h_++u_0,g_++v_0)\), \((h_-+u_0,g_-+v_0)\)
+for some kernel vector \((h,g)\) and common nonnegative
+\(u_0,v_0\). Put \(P=ku_0,Q=kv_0\).
+Because \(k>0\) and \(Y\ne\varnothing\), the possible
+\(P,Q\) are precisely all nonnegative reals. The absolute
+reader difference is
+\[
+ \frac{|n_0+(d-b)P+(a-c)Q|}
+           {(e+P+Q)(f+P+Q)}
+\]
+when both histories are nonempty.
+Fix \(t=P+Q\). The numerator's absolute value is a
+convex function of \(P\in[0,t]\), so its maximum is at
+one endpoint. The diameter is therefore at most
+\(\delta\) exactly when
+\[
+ \delta t^2+[\delta(e+f)-\sigma\alpha]t
+             +\delta ef-\sigma n_0\ge0
+ \quad(t\ge0)
+\]
+for the stated choices. If a denominator vanishes at
+\(t=0\), the inequality there follows by continuity from
+\(t>0\), so no invalid history is used.
+A quadratic with positive leading coefficient \(\delta\)
+is nonnegative on \([0,\infty)\) exactly when its constant
+\(C\ge0\) and its linear coefficient
+\(B\ge-2\sqrt{\delta C}\), by minimizing it on that ray.
+Finally an arbitrary decoder succeeds with error
+\(\varepsilon\) exactly when each feasible output fiber
+has diameter at most \(2\varepsilon\); the midpoint of
+its infimum and supremum works even for noncompact fibers.
+\end{proof}
+At zero error, the earlier two-probe continuation
+theorem gives minimum joint linear dimension \(2\rk K\).
+For positive error the joint criterion leaves a
+subspace optimization question. One universal lower bound
+is the relative approximate rank of \(K\) at \(2\varepsilon\):
+restrict to kernel vectors of the form \((z,-z)\), so
+\((L_u-L_v)z=0\), and repeat the swapped-mass lower
+bound in Theorem~\ref{thm:moment}. Then
+\(\rk(L_u-L_v)\le s\), and the distance law applies.
+This does not prove a factor of two for arbitrary
+joint sketches.
+
+\section{Exponential separation from all key partitions}
+\begin{theorem}[Low-degree moments versus partitions]\label{thm:gap}
+Let \(Y=X=\{0,1\}^d\), \(d\ge2\), and
+\(K(x,y)=(1-1/d)^{d_H(x,y)}\).
+At uniform error tolerance \(1/16\), a common moment
+state uses at most
+\(2[1+d+\binom d2]\) real scalars, with polynomial
+formation, updates and query evaluation in \(d\).
+Every key-partition representation storing the two
+cell masses at the same tolerance needs exponentially
+many cells in \(d\), even if its partition is nonlinear.
+The exact kernel has rank \(2^d\).
+\end{theorem}
+\begin{proof}
+Set \(t=1-1/d\), \(c=(1+t)/2\) and \(b=(1-t)/2\).
+For each \(S\subseteq[d]\) let \(\chi_S(x)\) be the sign
+\((-1)^{\sum_{i\in S}x_i}\).
+The kernel expansion is
+\[
+ K(x,y)=\sum_{S\subseteq[d]}c^{d-|S|}b^{|S|}
+                   \chi_S(x)\chi_S(y).
+\]
+Since \(0<t<1\), its Walsh eigenvalues are all nonzero.
+Truncate to \(|S|\le2\), obtaining \(H\) of rank at most
+\(1+d+\binom d2\). The absolute tail is at most
+\(\Pr(B_0\ge3)\), where \(B_0\) has binomial law
+with \(d\) trials of success probability \(b=1/(2d)\).
+By the third factorial moment,
+\[
+ \Pr(B_0\ge3)\le {\mathbb E}\binom{B_0}3
+             =\binom d3(2d)^{-3}\le1/48 .
+\]
+The smallest entry of \(K\) is \(t^d\ge1/4\).
+For example the function \(x\log(1-1/x)\) increases
+for \(x>1\), as follows from
+\(-\log(1+z)+z>0\) for \(z=1/(x-1)>0\).
+Thus the relative error of \(H\) is at most \(1/12\).
+The explicit midpoint decoder in
+Theorem~\ref{thm:moment}, using the supplied bound
+\(1/12\), has error at most \(1/24<1/16\).
+
+For a partition, its error guarantee forces every
+cell to have Hamming diameter at most \(D\) with
+\(t^{-D}\le9/7\), by the exact incompatibility metric
+and the partition minimax law. Because
+\(-\log t\ge1/d\), \(D\le d\log(9/7)<d/2\).
+Every cell lies inside a ball of radius \(D\) around
+any member. For \(\beta=\log(9/7)\in(0,1/2)\),
+the number of cube points in a radius-\(\lfloor\beta d\rfloor\)
+ball is at most \(2^{dH_2(\beta)}\), where \(H_2\)
+is binary entropy. To see this, for \(j\le\beta d\)
+the weight \(\beta^j(1-\beta)^{d-j}\) is at least
+\(\beta^{\beta d}(1-\beta)^{(1-\beta)d}\); sum the
+binomial probabilities to at most one.
+Since \(H_2(\beta)<1\), every partition requires at least
+\(2^{(1-H_2(\beta))d}\) cells. This bound does not require
+a complete anticode classification.
+\end{proof}
+
+\paragraph{Inclusive algorithmic cost.}
+Store the moments \(\sum_y u_y\chi_S(y)\) and
+\(\sum_y v_y\chi_S(y)\) for \(|S|\le2\).
+All signs for a record or query are obtained using its
+\(d\) coordinates and pairwise products in \(O(d^2)\)
+elementary work. Each record updates the moments in
+\(O(d^2)\) arithmetic operations. A query evaluates
+\(P,Q\) using the truncated coefficients, then the
+explicit midpoint. With \(T\) records and \(J\) queries
+the total is \(O((T+J)d^2+d^2)\) arithmetic and
+bit-coordinate work, with \(O(d^2)\) working scalars.
+The common factor \(c^d\) in the truncated coefficients
+cancels from \(p\); the remaining weights are
+\((2d-1)^{-|S|}\). Consequently for integer masses of
+total at most \(M\) the moments use \(O(\log(M+1))\)
+bits each, and a common denominator \((2d-1)^2\)
+makes the query sums integer combinations with bit
+length \(O(\log(M+1)+\log d)\).
+The midpoint uses a constant number of rational
+operations at comparable bit lengths. Arbitrary
+rational records require their own denominator budget.
+Neither a full histogram nor a dense kernel table is
+formed, not even transiently. The comparison with
+partition states charges the number of independent
+cell masses, not the description length of a real
+coordinate of unlimited precision.
+
+\section{Further rank bounds and scope}
+The characterization in Theorem~\ref{thm:moment} also
+transfers general approximation lower bounds.
+If \(H\) has relative error at most \(\eta=2\varepsilon\),
+then \(\|H-K\|_F\le\eta\|K\|_F\). By orthogonal
+projection onto the column space of \(H\), the squared
+error is at least the sum of squared singular values of
+\(K\) beyond \(\rk H\). Thus every moment dimension
+must satisfy that spectral-tail condition. For the
+product kernel the exact spectrum above gives explicit
+binomial tails. The lower bound need not be tight for
+entrywise approximation; a small Frobenius error alone
+does not suffice for the uniform reader contract.
+
+The result identifies an exact relation between one
+representation cost and weighted approximation of
+functions. It does not assert that a minimum-rank
+approximant can be constructed efficiently on arbitrary
+inputs. The low-degree feature example is constructive
+and includes all formation and reader work. For other
+families, determining the complexity of finding the
+approximant and the minimum joint sketch rank are
+separate mathematical problems. Optimal recovery,
+uniform approximation and relative low-rank kernel
+methods provide the comparison literature
+\cite{optimal,alman}. The proofs here are working
+mathematical arguments pending independent review
+and full precedent assessment. The accompanying Lean
+declarations check the algebraic fiber steps and the
+constructive finite-histogram reader guarantee, including
+mass sandwich inequalities and additivity. The general
+duality, rank characterization and
+asymptotic separation are not fully kernel-certified.
+
+\begin{thebibliography}{9}
+\bibitem{optimal} G.~G. Magaril-Il'yaev, K.~Yu. Osipenko,
+and V.~M. Tikhomirov,
+\emph{Optimal recovery and extremum theory},
+Computational Methods and Function Theory 2 (2002), 87--112.
+\bibitem{alman} J. Alman and Z. Song,
+\emph{Fast Attention Requires Bounded Entries},
+Advances in Neural Information Processing Systems 36 (2023),
+arXiv:2302.13214v2.
+\end{thebibliography}
+\end{document}

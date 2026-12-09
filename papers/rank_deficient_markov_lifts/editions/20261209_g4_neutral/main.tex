@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\title{Rank-Deficient Affine Markov Lifts:\\Quartic Certificates and Spectral Denominator Obstructions}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study continuous finite-state probability representations of scalar
+affine updates with bounded unbiased decoders. A rational
+positive-quadratic certificate gives a worst-case variance lower bound
+of $341/7875$ for all probability coordinates of degree at most four.
+Together with the full- and near-full-rank bounds in the companion
+work, this establishes the exact seven-state minimax risk $1/24$.
+A strictly positive degree-five static probability family has
+smaller worst-case risk than the eight-state binomial target but
+fails exact dynamic realizability; hence low polynomial degree and
+positivity alone cannot settle the next case. For arbitrary state
+count, we prove sharp binomial lower bounds whenever the stationary
+tree denominators admit real linear factors. A prospective
+rank-deficiency-two improvement must have a positive log curvature
+of a quadratic tree denominator. We also quantify the variance
+penalty imposed by uniform interior positivity in minimal positive
+realizations. Global priority and independent review remain open.
+\end{abstract}
+
+\section{Model and priority}
+Let $p:[0,1]\to\Delta_{N-1}$ be continuous. We require for every
+$z,t\in[0,1]$ a row-stochastic matrix $P_{z,t}$ with
+\[
+ p((1-t)x+tz)=p(x)P_{z,t}\qquad(0\le x\le1).
+\]
+The decoder is $h\in[0,1]^N$ and satisfies $p(x)h=x$ identically.
+Define
+\[
+ V_N=\inf_{(p,P,h)}\sup_{x\in[0,1]}
+ \sum_i p_i(x)(h_i-x)^2,\quad N\ge2.
+\]
+Only the sampled state is counted in this statistical loss. Exact
+transport refers to the entire law along exogenous updates; it is
+not an adaptive pathwise guarantee. The binomial count with $N-1$
+trials gives the upper bound $1/[4(N-1)]$.
+
+The companion results on polynomial rigidity, generator existence,
+tree denominators and full/near-full rank are proved in
+\cite{companion,positive}. Their hypotheses are retained here.
+A particularly important historical antecedent is
+Leighton and Rivest \cite{LR1986}, whose Sections II and IV--V
+already use the Markov chain tree theorem and ratios of positive
+homogeneous polynomials for finite-memory estimation of an
+unknown Bernoulli parameter. They also describe a binomial
+stationary count construction, attributed to Samaniego, and a
+linear birth-death comparison. Berg, Ordentlich and Shayevitz
+\cite{berg2021} treat deterministic finite-memory estimation
+and close the earlier order gap. These are not new mechanisms
+of the present work. Our model requires exact simultaneous
+affine-law intertwining and bounded unbiased decoding for every
+parameter, not merely an asymptotic estimator from Bernoulli
+samples. The exact seven-state certificate and the further
+conditional bounds below require their own priority assessment.
+
+\section{A rational quartic certificate}
+For the next result, no transition kernel is assumed.
+\begin{theorem}\label{quartic}
+Let $p_i$ be nonnegative polynomials on $[0,1]$ of degree at most
+four, summing to one, and let $0\le h_i\le1$ with
+$\sum_i h_i p_i(x)=x$. Then
+\[
+ \sup_{0\le x\le1}\Var_{p(x)} h
+ \ge \frac{\Var_{p(1/3)}h+\Var_{p(2/3)}h}{2}
+ \ge \frac{341}{7875}>\frac1{24}.
+\]
+\end{theorem}
+\begin{proof}
+Throughout the following sums retain only intermediate decoder
+values $0<h_i<1$. The endpoints of the unbiasedness identity
+give $p_i(0)=p_i(1)=0$ for these indices. Write
+$p_i(x)=x(1-x)q_i(x)$, where $q_i$ is a nonnegative quadratic
+on the closed interval. Since the total probability assigned
+decoder value 1 is $x-\sum_i h_i p_i(x)\ge0$, and similarly
+for value 0, we have
+\begin{align*}
+ \sum_i h_i q_i(0)&\le1,&
+ \sum_i(1-h_i)q_i(1)&\le1,\\
+ \sum_i h_i q_i(3/10)&\le10/7,&
+ \sum_i(1-h_i)q_i(7/10)&\le10/7 .
+\end{align*}
+The endpoint inequalities follow by continuity after division
+by $x$ or $1-x$ on the open interval.
+
+Every nonnegative quadratic $q$ on $[0,1]$ has the form
+\[
+ q(x)=((1-x)u+xv)^2+c\,x(1-x),\qquad c\ge0.
+\]
+Indeed express it as $A(1-x)^2+B x^2+C x(1-x)$, where
+$A,B\ge0$. If $A,B>0$, dividing by $(1-x)^2$ gives the
+quadratic $A+C y+B y^2\ge0$ for $y=x/(1-x)\ge0$,
+so $C\ge-2\sqrt{AB}$. If one endpoint coefficient is zero,
+the same inequality follows by taking $y\downarrow0$ or
+$y\to\infty$. Take $u=\sqrt A$, $v=-\sqrt B$ and
+$c=C+2\sqrt{AB}$.
+
+For every such $q$ and real $h$ the following inequality holds:
+\begin{align}
+ h(1-h)\frac{q(1/3)+q(2/3)}2
+ &\le\frac3{125}\{h q(0)+(1-h)q(1)\}\nonumber\\
+ &\quad+\frac{53}{200}\{h q(3/10)+(1-h)q(7/10)\}.
+ \label{dual}
+\end{align}
+To verify it, the difference between right and left sides for
+the square term in $q$, multiplied by $180000$, is
+$A_h u^2+2B_huv+C_hv^2$, where
+\[
+ \begin{split}
+ A_h&=50000h^2-26600h+4293,\\
+ B_h&=40000h^2-40000h+10017,\\
+ C_h&=50000h^2-73400h+27693.
+ \end{split}
+\]
+Direct completion of squares yields
+\[
+ A_h=50000(h-133/500)^2+3776/5>0,
+\]
+\[
+ A_h C_h-B_h^2=
+ 900000000\big(h(1-h)-1391/10000\big)^2+1131831>0.
+\]
+Thus the quadratic form is positive semidefinite by completing
+its square in $u$. For the term $c\,x(1-x)$ the difference is
+\[
+ c\left(\frac{53}{200}\frac{21}{100}
+              -\frac29 h(1-h)\right)\ge0
+\]
+since $h(1-h)\le1/4$. This proves \eqref{dual} algebraically
+with no grid approximation.
+
+Summing \eqref{dual} and applying the four mass constraints gives
+\[
+ \sum_i h_i(1-h_i)\frac{q_i(1/3)+q_i(2/3)}2
+ \le 2\frac3{125}+\frac{20}{7}\frac{53}{200}
+ =\frac{1409}{1750}.
+\]
+Finally $\Var h=x(1-x)-\sum_i h_i(1-h_i)p_i(x)$.
+At $x=1/3,2/3$ the factor $x(1-x)$ is $2/9$, proving
+the claimed average bound.
+\end{proof}
+
+\begin{corollary}
+In the dynamic model of Section 1, $V_7=1/24$.
+\end{corollary}
+\begin{proof}
+Let $r$ be the dimension of the probability coordinate span.
+Polynomial rigidity makes the coordinates polynomials of degree
+at most $r-1$. For $r\ge6$ the companion full- and near-full-rank
+theorem gives risk at least $1/[4(7-1)]$. For $r\le5$,
+Theorem~\ref{quartic} gives a strictly larger lower bound.
+The six-trial binomial count attains $1/24$.
+\end{proof}
+The same quartic inequality excludes improvement on the
+binomial bound for any $N\ge7$ with coordinate rank at most five.
+It does not classify the full seven-state set of minimizers.
+
+\section{A degree-five obstruction to a static proof}
+\begin{proposition}\label{static}
+There exists a six-coordinate polynomial probability family of
+degree at most five, strictly positive in $(0,1)$, with a bounded
+unbiased decoder and worst-case variance at most $413/12000<1/28$.
+It cannot satisfy exact affine intertwining, even after any
+fixed proportional subdivision of its coordinates.
+\end{proposition}
+\begin{proof}
+First define
+\[
+ \begin{split}
+ a&=113/1000,\quad b=189/500,\\
+ P(x)&=(25/2)x(1-x)^2(x-17/25)^2,\\
+ Q(x)&=(137/5)x^2(1-x)(x-43/50)^2 .
+ \end{split}
+\]
+Use the four intermediate decoder values $a,b,1-b,1-a$
+with probabilities $P(x),Q(x),Q(1-x),P(1-x)$.
+Define the probability $P_1(x)$ of decoder 1 by
+\[
+ P_1(x)=x-aP(x)-bQ(x)-(1-b)Q(1-x)-(1-a)P(1-x)
+\]
+and the probability of decoder 0 by $P_0(x)=P_1(1-x)$.
+These choices enforce unbiasedness and normalization.
+The following polynomial identities are direct expansions:
+\begin{align*}
+ P_1(x)/x={}&
+ \big(18683750x^4-17196875x^3\\
+ &\quad+5484264x^2-801271x+80132\big)/6250000,\\
+ W(x)={}&\frac{x(1-x)}{6250000000}\\
+ &\cdot\big(4247449975x^2-4247449975x+1839988271\big).
+\end{align*}
+where $W$ is the variance of this candidate. The quotient at
+zero is interpreted by polynomial extension.
+
+Here is an exact finite positivity certificate, reproducible by
+rational arithmetic. For a degree-at-most-four polynomial $f$,
+on $[j/8,(j+1)/8]$ put
+\[
+ c_i=\frac{f^{(i)}(j/8)}{8^i i!},\qquad
+ b_k=\sum_{i=0}^k c_i\frac{\binom{k}{i}}{\binom{4}{i}},
+ \qquad 0\le k\le4 .
+\]
+The binomial theorem gives
+$f((j+s)/8)=\sum_{k=0}^4 b_k\binom4k s^k(1-s)^{4-k}$.
+For $j=0,\ldots,7$, the smallest coefficient across these
+40 coefficients is respectively
+\[
+ \begin{array}{c|c}
+ f&\min b_k\\\hline
+ P_1(x)/x&27509943/12800000000\\
+ 1/30-W(x)&25633134481/19200000000000
+ \end{array}
+\]
+Both numbers are positive. The accompanying exact rational
+certificate script expands these identities and evaluates the
+finite formulas; it is not a floating-point optimization.
+Thus all six probabilities are nonnegative and $W\le1/30$.
+
+To remove the intermediate interior zeros, mix this family
+with weight $1/200$ of the following degree-two family on the
+same decoder values: endpoint probabilities $(1-x)^2,x^2$,
+and each intermediate probability $x(1-x)/2$.
+This family is normalized, unbiased, and strictly positive
+in the interior, since the four intermediate decoder values
+sum to 2. Its variance is at most $x(1-x)\le1/4$.
+Since both families have mean $x$, variance is affine in
+their mixture. The new family has variance at most
+\[
+ \frac{199}{200}\frac1{30}+\frac1{200}\frac14
+ =\frac{413}{12000}.
+\]
+
+The already proved six-state dynamic lower bound is $1/20$.
+Consequently this static family cannot admit exact stochastic
+affine transitions. Subdividing coordinates in fixed proportions
+cannot circumvent this obstruction: if $L$ is the row-stochastic
+subdivision map and $M$ the deterministic merging map with
+$LM=I$, an intertwiner $\widetilde P$ for $pL$ would yield
+$p(F(x))=p(x)L\widetilde P M$. The matrix
+$L\widetilde P M$ is stochastic on the original six states.
+This contradicts their lower bound.
+\end{proof}
+In particular the static degree and positivity conditions
+alone, even with eight coordinates obtained by subdivision,
+do not imply the conjectured eight-state lower bound.
+This is not a counterexample to the dynamic conjecture.
+It locates a genuine gap that requires the transition law.
+
+\section{Real-rooted tree denominators}
+We recall the generator consequence of exact affine
+intertwining, proved in the companion paper. There exist
+Markov generators $G_0,G_1$ with
+$p(x)G_0=-xp'(x)$ and $p(x)G_1=(1-x)p'(x)$.
+For clarity, these are obtained by taking the finite-dimensional
+linear image of the polyhedral cone of generators, which
+is closed, and passing to the infinitesimal limits of
+$(P_{z,t}-I)/t$ for $z=0,1$. No differentiable choice of
+the original transition matrices is assumed.
+Discard identically zero coordinates. Every remaining
+coordinate is positive on $(0,1)$ by the earlier
+polynomial-rigidity and stochastic-contraction argument.
+
+For the pencil $G(x)=(1-x)G_0+xG_1$, its irreducible
+closed classes $C$ are fixed for $x\in(0,1)$ and have
+constant positive masses $\pi_C$. Let $n_C=|C|-1$,
+$\tau_i$ be the sum of directed tree weights rooted at
+$i\in C$, and $Q_C=\sum_{i\in C}\tau_i$. The classical
+Markov chain tree theorem gives $p_i=\pi_C\tau_i/Q_C$
+and $Q_C>0$ in $(0,1)$; each $\tau_i$ is a nonnegative
+linear combination of $x^k(1-x)^{n_C-k}$.
+In particular $\deg Q_C+\deg p_i\le n_C$ whenever
+$p_i$ is not zero. This last assertion is polynomial degree
+additivity, since $\pi_C\tau_i=p_i Q_C$ as polynomials.
+The constants $\pi_C$ are independent of $x$.
+
+\begin{theorem}\label{roots}
+If each $Q_C$ is constant or real-rooted, then the worst-case
+variance is at least $1/[4(N-1)]$. More precisely
+\[
+ \Var_{p(1/2)}h\ge \frac1{4\sum_C\pi_C n_C}.
+\]
+The same conclusion holds if every $Q_C$ satisfies
+$(\log Q_C)''(1/2)\le0$, with derivatives in $x$.
+\end{theorem}
+\begin{proof}
+Write $\theta=\log(x/(1-x))$. Expand the tree weights as
+$\tau_i=\sum_k a_{ik}x^k(1-x)^{n_C-k}$, $a_{ik}\ge0$.
+Within class $C$ the joint law of $(i,k)$ is proportional
+to $a_{ik}e^{k\theta}$, and the normalizer is
+\[
+ Z_C(\theta)=(1+e^\theta)^{n_C}
+       Q_C(e^\theta/(1+e^\theta)).
+\]
+Its $i$ marginal is $p_i/\pi_C$, and
+$J_C(\theta)=(\log Z_C)''(\theta)=\Var_C k$.
+Differentiation of the unbiased mean gives
+\[
+ x(1-x)=\sum_C\pi_C\operatorname{Cov}_C(h,k).
+\]
+Cauchy--Schwarz and total variance imply
+$x^2(1-x)^2\le\Var_{p(x)}h\,\sum_C\pi_C J_C$.
+At $x=1/2$, using $x'=1/4$ and $x''=0$ under $\theta$,
+\[
+ J_C(0)=n_C/4+\frac1{16}(\log Q_C)''(1/2).
+\]
+The assumed curvature inequality proves the claim; if the
+sum of $n_C$ were zero the mean derivative would vanish.
+
+If $Q_C$ is real-rooted and positive on $(0,1)$, each
+linear factor may be oriented to be positive there,
+so its endpoint coefficients are nonnegative. Constant
+factors are harmless. Equivalently $Z_C$ is a constant
+times a product of $n_C$ factors of the form
+$A+B e^\theta$, $A,B\ge0$, not both zero. Its tilted
+count is a sum of independent Bernoulli variables,
+including deterministic terms, and $J_C(0)\le n_C/4$.
+Alternatively the logarithm of each positive affine
+factor is concave in $x$. Finally $\sum_C\pi_C n_C\le N-1$.
+\end{proof}
+This conclusion includes all full- and near-full-rank
+irreducible cases but is a structural sufficient condition
+for every $N$, not a proof that every pencil has real roots.
+
+\begin{corollary}\label{deftwo}
+For a probability family on $N\ge4$ states of coordinate
+rank exactly $N-2$, a strict improvement over the binomial
+minimax bound requires all $N$ coordinates to be active,
+one irreducible class, and a genuinely quadratic $Q$ with
+\[
+ Q(x)=a+b(x-1/2)+c(x-1/2)^2,\quad
+ a>0,\quad 2ac>b^2.
+\]
+In particular $Q$ must have a nonreal conjugate pair of roots.
+\end{corollary}
+\begin{proof}
+If an inactive state exists, the active count $M$ satisfies
+$N-2\le M\le N-1$ and the rank is full or near-full
+relative to $M$. The corresponding lower bound is at least
+the desired one. Otherwise, polynomial rigidity gives at
+least one coordinate of degree $N-3$. Its class must have
+at least $N-2$ states by the tree degree bound.
+A positive singleton class cannot occur, since its constant
+mass would require its fixed decoder to be both zero and one
+at the endpoints of unbiasedness. Thus if more than one
+class exists, the sizes are $N-2$ and 2, the first denominator
+is constant, and the second has degree at most one.
+Theorem~\ref{roots} excludes improvement. In the irreducible
+case $\deg Q\le2$. To evade that theorem its log curvature
+must be positive at $1/2$, which is precisely $2ac>b^2$.
+This implies $c>0$ and $b^2-4ac<0$.
+\end{proof}
+The remaining eight-state frontier can therefore be specified
+by a rank-six irreducible polynomial lift with a quadratic
+denominator of this kind: lower ranks are excluded by the
+quartic bound, and higher ranks by the prior theorem.
+Whether that frontier is feasible and can improve the
+risk remains unresolved.
+
+\section{Uniform positivity and decoder stability}
+\begin{proposition}
+Let $p(x)$ be probability vectors on $r$ states with
+$p_i(x)\ge\beta$ for every $i,x$, where $0<r\beta<1$.
+Suppose a real-valued linear decoder $h$ is unbiased for
+a scalar observable $f(x)$ with range diameter $D<\infty$.
+Then
+\[
+ \operatorname{osc} h\ge D/(1-r\beta),\qquad
+ \sup_x\Var_{p(x)} h\ge
+             \frac{r\beta}{4(1-r\beta)}D^2.
+\]
+\end{proposition}
+\begin{proof}
+Put $\lambda=r\beta$. Each $p(x)$ decomposes as
+$\lambda$ times the uniform distribution plus
+$(1-\lambda)$ times a residual probability distribution.
+The mean of the uniform component is the fixed
+$\bar h=r^{-1}\sum_i h_i$. The first inequality follows
+from the range of the residual mean. By total variance,
+the between-component variance alone is
+$\lambda(f(x)-\bar h)^2/(1-\lambda)$.
+The supremum of $|f(x)-\bar h|$ is at least $D/2$,
+whether or not extreme values are attained. This proves
+the second bound.
+\end{proof}
+If $r\beta=1$ the laws are constant and every representable
+observable is constant. The earlier minimal positive
+realization gives $\beta\ge1/(2r)$, which ensures a
+uniform overlap but necessarily allows decoder sensitivity
+for nonconstant observables. These constraints concern
+one sampled state and do not price exact evaluation of
+the entire probability vector. They complement the
+degree-scaled construction rather than imply a universal
+minimax lower bound on all possible stochastic lifts.
+
+\section{Verification status}
+The matrix positivity certificate \eqref{dual} and its
+finite-sum consequence have corresponding Lean
+declarations. The quotient-to-polynomial rigidity,
+nonnegative quadratic decomposition, full dynamic
+minimax theorem, generator and tree-root arguments
+remain mathematical proofs, not fully kernel formalized.
+The degree-five certificate is a finite rational computation
+with explicit formulas. All novelty claims remain provisional.
+
+\begin{thebibliography}{9}
+\bibitem{LR1986} F. T. Leighton and R. L. Rivest,
+Estimating a probability using finite memory,
+\emph{IEEE Transactions on Information Theory}
+32 (1986), 733--742.
+doi:10.1109/TIT.1986.1057250.
+\bibitem{berg2021} T. Berg, O. Ordentlich, and O. Shayevitz,
+Deterministic finite-memory bias estimation,
+\emph{Proceedings of COLT}, PMLR 134 (2021), 566--585.
+\bibitem{companion} a parallel working manuscript, Invariant box covers and
+statistical rigidity of finite affine realizations,
+companion working proof, 8 December 2026.
+\bibitem{positive} a parallel working manuscript, Minimal positive realizations
+of affine-invariant polynomial spaces,
+companion working proof, 8 December 2026.
+\end{thebibliography}
+\end{document}

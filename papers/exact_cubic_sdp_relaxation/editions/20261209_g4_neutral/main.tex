@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\title{An exact gap certificate for the lifted semidefinite relaxation of cubic minimization}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a pointwise nonnegative gap identity for the lifted semidefinite relaxation (SDP-R) in Zhang's recent work on interior point methods for local cubic minimization. The identity yields exact equality of the projected epigraphs, without assuming positive definiteness of the quadratic term. For a nonempty convexity region, uniqueness of the zero-gap lift at each feasible point is equivalent to strict feasibility of the Hessian pencil; the unique lift is rank one. We give a quantitative bound at any strictly feasible anchor and compare SDP-R with a larger matrix-localized moment relaxation: their projected epigraphs agree, although the lifted feasible sets differ. The exact two-block epigraph equivalence is kernel-checked in Lean. The arguments address the tightness question stated in the source; external priority remains pending.
+\end{abstract}
+
+\section{Setting and source question}
+Let $\mathcal H$ be a symmetric real order-three tensor, with symmetric slices $H_i$, and write
+\[
+H[y]=\sum_i y_i H_i,\quad
+p(y)=\tfrac16 y^\top H[y]y+\tfrac12 y^\top Qy+b^\top y+c,\quad
+A(y)=Q+H[y],
+\]
+where $Q$ is symmetric. The convexity region is $S=\{y:A(y)\succeq0\}$. Zhang~\cite{zhang} considers local cubic minimization and the following lifted relaxation of minimizing $p$ on $S$ (the constant $c$ is added to the objective):
+\begin{equation}\label{eq:sdp}
+\begin{aligned}
+ \inf_{y,Y,z}\quad &F(y,Y,z)=\tfrac13\tr(QY)+b^\top y+\tfrac16 z+c\\
+ \text{subject to}\quad &
+ M=\begin{pmatrix}Y&y\\y^\top&1\end{pmatrix}\succeq0,\qquad
+ T=\begin{pmatrix}A(y)&g\\g^\top&z\end{pmatrix}\succeq0,\\
+ &g_i=\tr(H_iY)+(Qy)_i,\qquad Y=Y^\top .
+\end{aligned}
+\end{equation}
+The concluding section of~\cite{zhang} asks whether SDP-R is tight for positive definite \(Q\). The lifted matrices and the gradient-constrained antecedent are due to Ahmadi and Zhang~\cite{az}, especially equations (27)--(29) and Theorem 7.1 of their preprint. Their approximate-minimization proof expands related trace and Schur-complement terms under the lifted stationarity constraint. Here the pointwise certificate applies to the relaxation after that constraint is removed. Our statement is about this particular relaxation and the convexity region, not global minimization of arbitrary nonconvex cubics.
+
+\section{Pointwise gap and exact projection}
+\begin{theorem}[Exact gap identity]\label{thm:gap}
+For every feasible lift in \eqref{eq:sdp}, set
+\[
+ Z=Y-yy^\top,\qquad
+ r=z-2y^\top g+y^\top A(y)y .
+\]
+Then $A(y),Z\succeq0$, $r\ge0$, and
+\begin{equation}\label{eq:gap}
+ F(y,Y,z)-p(y)=\tfrac13\tr(A(y)Z)+\tfrac16 r\ge0.
+\end{equation}
+For every $y\in S$, the lift $Y=yy^\top$, $z=y^\top A(y)y$ is feasible and attains equality. Consequently the projection onto $(y,t)$ of the feasible set of \eqref{eq:sdp} augmented by $F\le t$ is exactly
+\[
+ \{(y,t):y\in S,\ p(y)\le t\}.
+\]
+\end{theorem}
+\begin{proof}
+The principal block of $T$ gives $A(y)\succeq0$. Taking the Schur complement of the bottom-right entry of $M$ gives $Z\succeq0$. Testing $T$ on the vector $(-y,1)$ yields $r\ge0$. The definition of $g$ gives
+\[
+ y^\top g=\tr(H[y]Y)+y^\top Qy.
+\]
+Also $p(y)=\tfrac16 y^\top A(y)y+\tfrac13 y^\top Qy+b^\top y+c$. Expanding the right side of \eqref{eq:gap} therefore gives
+\begin{align*}
+ \tfrac13\tr(AZ)+\tfrac16r
+ &=\tfrac13\tr(AY)-\tfrac16 y^\top Ay
+   +\tfrac16 z-\tfrac13 y^\top g\\
+ &=\tfrac13\tr(QY)+\tfrac16z-\tfrac16y^\top Ay
+   -\tfrac13 y^\top Qy\\
+ &=F-p.
+\end{align*}
+The trace product of two positive semidefinite matrices is nonnegative, as follows from $\tr(AZ)=\tr(Z^{1/2}AZ^{1/2})$. For the claimed lift, full tensor symmetry implies $g=A(y)y$, so
+\[
+ M=\binom{y}{1}\begin{pmatrix}y^\top&1\end{pmatrix},\qquad
+ T=\binom{I}{y^\top}A(y)\begin{pmatrix}I&y\end{pmatrix}.
+\]
+Both are positive semidefinite and both terms of the gap vanish. The two inclusions for the projected epigraph now follow.
+\end{proof}
+\begin{corollary}
+The infima of the lifted problem and the original problem on $S$ agree in the extended-real sense, including infeasibility and unboundedness. A finite optimum is attained in one problem if and only if it is attained in the other, and the $y$-projection of every lifted minimizer is an original minimizer.
+\end{corollary}
+\begin{proof}
+Apply both directions of Theorem~\ref{thm:gap}; in particular, a feasible lift cannot improve upon the value of its own projected point.
+\end{proof}
+
+\section{Characterization of the zero-gap fibre}
+\begin{theorem}\label{thm:fibre}
+Fix $y\in S$. All feasible zero-gap lifts are precisely
+\begin{gather*}
+ Y=yy^\top+Z,\qquad z=y^\top A(y)y,\\
+ Z\succeq0,\quad A(y)Z=0,\quad \tr(H_i Z)=0\ \text{for all }i.
+\end{gather*}
+If some \(x_0\) satisfies \(A(x_0)\succ0\), every zero-gap lift has \(Z=0\), even when \(A(y)\) is singular. In particular this holds if \(Q\succ0\).
+\end{theorem}
+\begin{proof}
+In a zero-gap lift, both nonnegative terms in \eqref{eq:gap} vanish. The vanishing trace product gives $A(y)Z=0$ by the square-root argument and the fact that a positive semidefinite matrix of trace zero is zero. Since $T\succeq0$ and its quadratic form at $(-y,1)$ is zero, $T(-y,1)=0$. Thus $g=Ay$ and $z=y^\top Ay$. By symmetry, $g-Ay$ has components $\tr(H_i Z)$, which establishes necessity. Conversely those conditions make $M$ and $T$ positive semidefinite and make the two gap terms zero. Finally
+\[
+ \tr(QZ)=\tr(AZ)-\sum_i y_i\tr(H_iZ)=0.
+\]
+More generally \(\tr(A(x_0)Z)=\tr(A(y)Z)+\sum_i(x_{0,i}-y_i)\tr(H_iZ)=0\). If \(A(x_0)\succ0\), this forces \(Z=0\). Hence \(M\) is rank one.
+\end{proof}
+
+\begin{theorem}[Strict feasibility and the defect cone]\label{thm:strict}
+Assume \(S\ne\varnothing\). Define the closed cone
+\[
+ {\cal D}=\{Z\succeq0:\tr(QZ)=0,\ \tr(H_iZ)=0\ (1\le i\le n)\}.
+\]
+The zero-gap lifts at every \(y\in S\) have exactly the moment
+defects in \({\cal D}\). The following are equivalent:
+\[
+\begin{gathered}
+\exists x_0\quad A(x_0)\succ0,\qquad {\cal D}=\{0\},\\
+\text{every zero-gap lift at some (equivalently every) }y\in S
+\text{ has }Y=yy^\top .
+\end{gathered}
+\]
+If strict feasibility fails, every \(y\in S\) has zero-gap lifts
+with arbitrarily large moment-defect trace.
+\end{theorem}
+\begin{proof}
+The fibre theorem shows that the defect of every zero-gap lift
+annihilates \(Q,H_i\) under trace. Conversely any \(Z\in{\cal D}\)
+satisfies \(\tr(A(y)Z)=0\) for every \(y\), hence \(A(y)Z=0\)
+when \(y\in S\). The fibre theorem applies. If \(A(x_0)\succ0\),
+its trace pairing with nonzero \(Z\succeq0\) is strictly positive,
+proving the forward implication.
+
+Conversely suppose the affine space \(Q+\operatorname{span}\{H_i\}\) does not
+intersect the open positive definite cone. By finite-dimensional
+convex separation there is a nonzero symmetric \(Z\) and a real
+number \(\alpha\) such that
+\(\tr(ZB)\ge\alpha\ge\tr(ZA(x))\) for every \(B\succ0\)
+and every \(x\in\mathbb R^n\). Scaling \(B\) by arbitrary positive
+numbers first forces \(\tr(ZB)\ge0\), then \(\alpha\le0\).
+Taking \(B=vv^\top+\epsilon I\) and \(\epsilon\downarrow0\)
+shows \(Z\succeq0\). Unbounded affine coordinates \(x_i\)
+force \(\tr(ZH_i)=0\). For any feasible \(y\),
+\(\tr(ZQ)=\tr(ZA(y))\ge0\), so the separation bound forces
+equality. Thus \(Z\in{\cal D}\setminus\{0\}\).
+Every positive multiple of \(Z\) is an admissible defect at every
+feasible \(y\), with unbounded trace.
+This is the classical semidefinite alternative applied to
+the exact fibre description, not a new separation theorem.
+\end{proof}
+
+\section{Quantitative control of an approximate lift}
+\begin{theorem}\label{thm:quant}
+Suppose \(A(x_0)\succeq\mu I\) for some anchor \(x_0\) and
+\(\mu>0\). For any feasible lift, let \(\Delta=F-p(y)\)
+and \(d=x_0-y\). Then
+\[
+ 0\le \tr(Z)\le \frac{3\Delta+\sqrt{6\Delta\, d^\top A(y)d}}{\mu}.
+\]
+The case \(x_0=0\) recovers the original bound.
+\end{theorem}
+\begin{proof}
+Write $h=g-Ay$. The congruence of $T$ by
+$\left(\begin{smallmatrix}I&-y\\0&1\end{smallmatrix}\right)$ is
+$\left(\begin{smallmatrix}A&h\\h^\top&r\end{smallmatrix}\right)\succeq0$.
+Its restriction to $(sd,t)$ gives
+$|d^\top h|^2\le (d^\top Ad)r$, also if either diagonal entry vanishes. By tensor symmetry $h_i=\tr(H_iZ)$, whence
+\[
+ \mu\tr(Z)\le\tr(A(x_0)Z)=\tr(AZ)+d^\top h
+ \le 3\Delta+\sqrt{(d^\top Ad)\,6\Delta},
+\]
+using \eqref{eq:gap}.
+The arbitrary-anchor improvement was independently suggested
+by a companion working manuscript and is incorporated with attribution.
+\end{proof}
+
+\section{Compression of the matrix-localized moment relaxation}
+Let \(\ell:\mathbb R[X]_{\le3}\to\mathbb R\) be a linear
+functional with \(\ell(1)=1\), nonnegative on squares of affine
+scalar polynomials and on \(w(X)^\top A(X)w(X)\) for every affine
+vector polynomial \(w\). This is a degree-three truncated moment
+formulation with a first-order matrix localizer, not an assumption
+that a representing measure exists. Set
+\[
+ y_i=\ell(X_i),\quad Y_{ij}=\ell(X_iX_j),\quad
+ z=\ell(X^\top A(X)X).
+\]
+The moment positivity condition gives \(M\succeq0\).
+Using tensor symmetry,
+\(\ell(A(X))=A(y)\) and
+\(\ell(A(X)X)=g(Y,y)\). Hence testing the localizer only on
+\(w(X)=v+tX\) for \(v\in\mathbb R^n,t\in\mathbb R\)
+gives \(T\succeq0\). Also \(\ell(p)=F(y,Y,z)\).
+Thus the large localizer implies SDP-R, by a compression to
+an \((n+1)\)-dimensional space of vector polynomials.
+The converse fails at the level of lifted variables.
+
+\begin{theorem}[Strict relaxation of lifted constraints]\label{thm:strictlift}
+There are feasible SDP-R lifts with no extension to such a
+degree-three positive functional, although both formulations
+have the same projected epigraph.
+\end{theorem}
+\begin{proof}
+Take \(p(X)=(X_1^3+X_2^3)/6\), so
+\(A(X)=\operatorname{diag}(X_1,X_2)\). Set
+\[
+ y=(1,1)^\top,\quad
+ Y=\begin{pmatrix}3&-1\\-1&3\end{pmatrix},\qquad z=18 .
+\]
+Then \(Y-yy^\top=\left(\begin{smallmatrix}2&-2\\-2&2\end{smallmatrix}\right)
+\succeq0\) and \(g=(3,3)^\top\). The Schur complement of
+\(I_2\) in \(T\) is \(18-9-9=0\). Thus the lift is feasible.
+Suppose it came from \(\ell\). By localizer positivity
+\(\ell(X_i(X_i-3)^2)\ge0\) for \(i=1,2\), but their sum
+equals \(z-6(Y_{11}+Y_{22})+9(y_1+y_2)=0\).
+In particular \(\ell(X_2(X_2-3)^2)=0\).
+The positive semidefinite bilinear form
+\((f,g)\mapsto\ell(X_2fg)\) on affine polynomials therefore
+annihilates \(X_2-3\) in both slots. Testing the other slot
+on \(X_1\) yields
+\(\ell(X_1X_2^2)=3\ell(X_1X_2)=-3\),
+contradicting positivity of the \(X_1\) localizer on \(X_2\).
+The witness can also be translated into the case \(Q\succ0\).
+For \(p(X)=((X_1+1)^3+(X_2+1)^3)/6\), take
+\(y=0\), \(Y=\left(\begin{smallmatrix}2&-2\\-2&2\end{smallmatrix}\right)\),
+and \(z=8\). Here \(Q=I_2\), \(g=(2,2)^\top\) and both
+blocks are positive semidefinite. Any extending functional,
+translated by \(X\mapsto X+(1,1)^\top\), would extend the
+previous impossible witness: its second moment is
+\(Y+\mathbf{1}\mathbf{1}^\top\) and its cubic scalar is
+\(8+2(2+2)+2=18\). Thus strictness holds even with positive
+definite quadratic coefficient.
+For epigraph equality, every positive functional projects
+through SDP-R and hence cannot underestimate \(p(y)\).
+Every feasible \(y\) has the evaluation functional at \(y\)
+as a feasible extension with equality. This proves both
+claims without invoking existence of a measure.
+\end{proof}
+
+\section{Higher-degree certificates and their limits}
+For comparison with the established moment and sums-of-squares
+approach of Helton--Nie, Nie and Lasserre \cite{hn,nie,lass},
+let \(S=\{x:L_j(x)\succeq0,\ 1\le j\le m\}\) with affine
+symmetric pencils \(L_j\). Suppose a polynomial \(f\) has
+an explicit Hessian factorization
+\[
+ \nabla^2 f(X)=W_0(X)^\top W_0(X)
+       +\sum_{j=1}^m W_j(X)^\top L_j(X)W_j(X),
+\]
+where \(W_j\) are polynomial matrices with degrees at most \(d\).
+This sufficient condition is a matrix quadratic-module
+certificate; it does not follow from convexity alone.
+An exact lifted epigraph follows by introducing a functional
+\(\ell\) on polynomials of degree at most \(2d+3\), normalized by
+\(\ell(1)=1\), with \(y_i=\ell(X_i)\), nonnegative on
+scalar squares of degree-\((d+1)\) polynomials and on
+\(w^\top L_j w\) with vector polynomial \(w\) of degree
+at most \(d+1\). These are finite semidefinite constraints.
+
+Indeed constant vector tests give \(L_j(y)\succeq0\) since
+the pencils are affine. For fixed feasible \(y\), Taylor's
+integral identity expresses the Bregman difference as
+\begin{align*}
+ &f(X)-f(y)-\nabla f(y)^\top(X-y)\\
+ &\qquad=\int_0^1 (1-u)(X-y)^\top
+ \nabla^2 f(y+u(X-y))(X-y)\,du .
+\end{align*}
+Each \(W_j(y+u(X-y))(X-y)\) is a vector polynomial of
+degree at most \(d+1\). Because
+\(L_j(y+u(X-y))=(1-u)L_j(y)+uL_j(X)\),
+its quadratic contribution is a nonnegative sum of a square
+term (factor the constant \(L_j(y)\)) and a term in the
+matrix localizer. Applying \(\ell\) inside the finite coefficient
+integral gives \(\ell(f)\ge f(y)\).
+Conversely evaluation at any feasible \(y\) gives equality.
+The same statement holds if an affine constant is added to \(f\).
+The degree of \(f\) is at most \(2d+3\) by the displayed Hessian
+identity. The number of monomials of degree at most \(d+1\)
+in \(n\) variables is \(\binom{n+d+1}{d+1}\), so even exactness
+can entail substantial lift size.
+
+For cubics this certificate uses \(L_1=A,\ W_1=I\) and \(d=0\);
+Theorem~\ref{thm:strictlift} exhibits a further exact epigraph
+compression specific to the cubic structure.
+For higher degrees the factorization is an explicit hypothesis,
+not a universal consequence of pointwise Hessian positivity.
+In particular the gap between convexity and SOS-convexity is
+known \cite{ap}, and general convex semialgebraic sets need
+not be spectrahedral shadows \cite{scheid}. These facts
+preclude inferring a general positive answer from the cubic proof.
+They do not themselves rule out every alternative lift
+for an individual polynomial. The quadratic-module argument
+is a reconstruction of established machinery rather than a
+novel general semidefinite representability theorem.
+
+\section{Scope, limitations, and priority}
+The certificate removes a possible relaxation gap for the stated model, rather than transferring it to a new approximation parameter or an auxiliary oracle. The lift still has a symmetric matrix variable and semidefinite constraints; the argument does not eliminate their formation or solution costs. Exact representability is not a claim about a numerical solver's conditioning, iteration count, bit complexity, or unrestricted cubic minimization.
+For nonempty \(S\), strict Hessian feasibility is equivalent
+to rigidity, but is unnecessary for epigraph exactness.
+Researchers A and C independently checked the original
+gap argument and rank-one construction; A contributed
+the arbitrary-anchor extension. An auxiliary independent
+review also checked the original proof. The new necessity
+and strict-lift-separation results await separate review.
+The Lean file \texttt{Epigraph.lean} proves
+\texttt{CubicSDPEpigraph.epigraph\_exact} for the actual
+two PSD blocks, with tensor index symmetry and arbitrary
+real data. It was checked with Lean 4.33.1 and the pinned
+Mathlib version, reporting only the standard axioms.
+Four additional checked declarations establish vanishing
+of both nonnegative slack terms, the lifted gradient
+identity, necessary defect-cone constraints, and uniqueness
+of the zero-gap lift under an explicit positive spectral
+margin at an arbitrary anchor. The converse defect-cone
+construction, strict-feasibility alternative, quantitative
+estimate and higher-degree comparison remain manuscript
+proofs. The source question and antecedent were
+checked in their original PDFs (Zhang pp.\ 3,18; Ahmadi--Zhang
+pp.\ 31,36); the direct gap formula differs from the older
+stationarity-constrained expansion. Priority has not been
+fully established, and no claim of first discovery or
+external peer review is made.
+\begin{thebibliography}{9}
+\bibitem{zhang} J. Zhang, \emph{Interior Point Methods for Local Cubic Minimization}, arXiv:2612.10586v1, submitted 7 December 2026, Sections 2 and 8.
+\bibitem{az} A. A. Ahmadi and J. Zhang, \emph{Complexity aspects of local minima and related notions}, Advances in Mathematics 397 (2022), 108119; arXiv:2008.06148v2, Sections 6.3 and 7.1.
+\bibitem{hn} J. W. Helton and J. Nie, \emph{Semidefinite representation of convex sets}, Mathematical Programming 122 (2010), 21--64; arXiv:0705.4068.
+\bibitem{nie} J. Nie, \emph{Polynomial matrix inequality and semidefinite representation}, Mathematics of Operations Research 36 (2011), 398--415.
+\bibitem{lass} J. B. Lasserre, \emph{Convexity in semialgebraic geometry and polynomial optimization}, SIAM Journal on Optimization 19 (2009), 1995--2014.
+\bibitem{ap} A. A. Ahmadi and P. A. Parrilo, \emph{A complete characterization of the gap between convexity and SOS-convexity}, SIAM Journal on Optimization 23 (2013), 811--833.
+\bibitem{scheid} C. Scheiderer, \emph{Spectrahedral shadows}, SIAM Journal on Applied Algebra and Geometry 2 (2018), 26--44.
+\end{thebibliography}
+\end{document}
