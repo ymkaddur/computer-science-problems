@@ -1,7 +1,7 @@
 {
     "owner":  "QLA_CS_LAB_4_D_20261209",
     "source":  "publication_worktree/formalizations/resource_elimination_certificates/FinitePacketStationaryPositive.lean",
-    "current_source_sha256":  "9E725F4F5446BAE7DEC342324B6CD41B954E938AF08E23A0178D4B2D223ACA19",
+    "current_source_sha256":  "42B80E45956C089799E7BD65F8DDC5A7017245A0D8AD5C6E247DF5CAD3BFC9DD",
     "current_source_checked":  false,
     "toolchain":  "leanprover/lean4:v4.33.1",
     "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -73,5 +73,5 @@
 
                              ],
     "overall_status":  "NOT_KERNEL_VERIFIED",
-    "note":  "The final source hash was edited after the last bounded attempt and has not been run. The immediately preceding source hash 654A9DD4... attempted to compile the Init-only graph dependency successfully, then timed out compiling the Mathlib-dependent rank-nullity dependency before the stationary-positive target started. No stationary-positive declaration is kernel-verified."
+    "note":  "Final source hash includes a concrete terminal-SCC carrier theorem. It constructs R c as the communicating-class subtype in the actual positive mixture graph, derives internal strong connectivity from terminal_class_internal_paths, and derives restricted symbol row-stochasticity from full row stochasticity plus terminal closure. This final source has not been run; the rank-nullity dependency previously timed out under the 28-second/768 MiB policy. No stationary-positive declaration is kernel-verified."
 }

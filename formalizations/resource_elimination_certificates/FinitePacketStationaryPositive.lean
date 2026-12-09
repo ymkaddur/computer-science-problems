@@ -268,9 +268,107 @@ theorem exists_positive_stationary_rows_for_classes_from_kernel
   intro c
   exact exists_nonzero_fixed_row_from_kernel
     (mixedClassKernel p₀ M c) (hrows c)
+
+/-- The actual terminal communicating-class carrier in the positive-support
+mixture graph. -/
+def recurrentClassCarrier {I X : Type*} [Fintype I]
+    (p : I → K) (M : I → X → X → K) (rep : X) : Type :=
+  {x : X // Communicates (fun a b => 0 < mixedKernel p M a b) rep x}
+
+/-- Construct positive normalized stationary rows on an explicitly enumerated
+family of terminal SCCs of the actual symbol-mixture support graph. The class
+carrier is the real communicating-class subtype from `FiniteReachability`;
+strong connectivity is discharged by `terminal_class_internal_paths`. The
+row-sum premise for each restricted symbol kernel is derived from its full
+stochastic row sum and terminal closure: positive mixture edges cannot leave
+a terminal class, and strictly positive reference weights force every
+symbol-kernel entry outside the class to vanish.
+
+`hcover` and `hseparated` certify that `rep` enumerates all terminal SCCs
+exactly once. -/
+theorem exists_positive_stationary_rows_for_terminal_classes
+    {I X C : Type} [Fintype I] [Fintype X] [Fintype C]
+    (p₀ : I → K) (M : I → X → X → K) (rep : C → X)
+    (hp₀ : ∀ a, 0 < p₀ a) (hmass : (∑ a, p₀ a) = 1)
+    (hM : ∀ a i j, 0 ≤ M a i j)
+    (hrowsM : ∀ a i, (∑ j, M a i j) = 1)
+    (hterminal : ∀ c, Terminal (fun i j => 0 < mixedKernel p₀ M i j) (rep c))
+    (hcover : ∀ x, Terminal (fun i j => 0 < mixedKernel p₀ M i j) x →
+      ∃ c, Communicates (fun i j => 0 < mixedKernel p₀ M i j) (rep c) x)
+    (hseparated : ∀ c d, c ≠ d →
+      ¬ Communicates (fun i j => 0 < mixedKernel p₀ M i j) (rep c) (rep d)) :
+    ∃ sigma : ∀ c, recurrentClassCarrier p₀ M (rep c) → K,
+      (∀ c, (∀ i, 0 < sigma c i) ∧
+        (∑ i, sigma c i) = 1 ∧
+        ∀ j, rowStep
+          (mixedClassKernel p₀
+            (fun a c i j => M a i.val j.val) c) (sigma c) j = sigma c j) ∧
+      (∀ x, Terminal (fun i j => 0 < mixedKernel p₀ M i j) x →
+        ∃ c, Communicates (fun i j => 0 < mixedKernel p₀ M i j) (rep c) x) ∧
+      (∀ c d, c ≠ d →
+        ¬ Communicates (fun i j => 0 < mixedKernel p₀ M i j) (rep c) (rep d)) := by
+  classical
+  let edge : X → X → Prop := fun i j => 0 < mixedKernel p₀ M i j
+  let R : C → Type := fun c => recurrentClassCarrier p₀ M (rep c)
+  letI : ∀ c, Fintype (R c) := fun c => Fintype.ofFinite (R c)
+  let Mclass : I → ∀ c, R c → R c → K := fun a c i j => M a i.val j.val
+  have hMclass : ∀ a c i j, 0 ≤ Mclass a c i j := by
+    intro a c i j
+    exact hM a i.val j.val
+  have hrowClass : ∀ a c i, (∑ j : R c, M a i.val j.val) = 1 := by
+    intro a c i
+    let P : X → Prop := fun j => Communicates edge (rep c) j
+    have hzero : ∀ j, ¬ P j → M a i.val j = 0 := by
+      intro j hj
+      by_contra hne
+      have hpos : 0 < M a i.val j := lt_of_le_of_ne (hM a i.val j) (Ne.symm hne)
+      have hterm : p₀ a * M a i.val j ≤ mixedKernel p₀ M i.val j :=
+        Finset.single_le_sum
+          (fun b _ => mul_nonneg (le_of_lt (hp₀ b)) (hM b i.val j))
+          (Finset.mem_univ a)
+      have hedge : edge i.val j := lt_of_lt_of_le (mul_pos (hp₀ a) hpos) hterm
+      have hpath : Path edge (rep c) j := i.property.1.trans (Path.single hedge)
+      have hback : Path edge j (rep c) := hterminal c j hpath
+      exact hj ⟨hpath, hback⟩
+    have hsplit :
+        (∑ j : R c, M a i.val j.val) +
+          (∑ j : {x : X // ¬ P x}, M a i.val j.val) =
+            ∑ j : X, M a i.val j := by
+      simpa [R, recurrentClassCarrier, P, edge] using
+        Fintype.sum_subtype_add_sum_subtype P (fun j => M a i.val j)
+    have hcomplement : (∑ j : {x : X // ¬ P x}, M a i.val j.val) = 0 := by
+      apply Finset.sum_eq_zero
+      intro j hj
+      exact hzero j.val j.property
+    rw [hcomplement, hrowsM a i.val] at hsplit
+    simpa using hsplit
+  have hrowsClass : ∀ c i, (∑ j, mixedClassKernel p₀ Mclass c i j) = 1 := by
+    intro c i
+    calc
+      (∑ j, mixedClassKernel p₀ Mclass c i j) =
+          ∑ a, p₀ a * (∑ j : R c, M a i.val j.val) := by
+        unfold mixedClassKernel Mclass
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro a ha
+        rw [Finset.mul_sum]
+      _ = ∑ a, p₀ a := by
+        apply Finset.sum_congr rfl
+        intro a ha
+        rw [hrowClass a c i, mul_one]
+      _ = 1 := hmass
+  have hirr : ∀ c i j, Path
+      (fun a b => 0 < mixedClassKernel p₀ Mclass c a b) i j := by
+    intro c i j
+    exact terminal_class_internal_paths (hterminal c) i j
+  let repClass : ∀ c, R c := fun c => ⟨rep c, communicates_refl edge (rep c)⟩
+  obtain ⟨sigma, hsigma⟩ := exists_positive_stationary_rows_for_classes_from_kernel
+    (R := R) repClass p₀ Mclass hp₀ hMclass hrowsClass hirr
+  exact ⟨sigma, hsigma, hcover, hseparated⟩
 end ResourceEliminationCertificates.FinitePacketStationaryPositive
 
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.absRow_fixed
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_row_of_nonzero_fixed
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_rows_for_classes
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_rows_for_classes_from_kernel
+#print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_rows_for_terminal_classes
