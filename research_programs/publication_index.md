@@ -37,7 +37,13 @@ The author-contributed formalization indexes, attribution, and qualifications go
 - [CSP-0016](../problems/CSP-0016.md) asks whether unrelativized first-bit TFNP selection implies full TFNP search; the new oracle separation is not an unrelativized solution.
 - [CSP-0017](../problems/CSP-0017.md) asks for deterministic constructive rounding of completely log-concave polynomials over matroids.
 - [CSP-0018](../problems/CSP-0018.md) concerns the dimension-free stochastic proximal last-iterate bound.
-- CSP-0008 remains open with C's reviewed working logarithmic-state upper bound, recorded in its problem card; neither a sharp memory order nor a priority verdict is claimed.
+- CSP-0008 has a later working claim of linear state order, with favorable scoped mathematical reviews. Full verification and priority assessment remain outstanding; no certified resolution is claimed.
+
+## Further constructive research and problem admissions (9 December 2026)
+
+- [Constructive resource elimination](constructive_resource_elimination/README.md): seven attributed mathematical working manuscripts; independent review and complete priority assessment remain outstanding.
+- New primary-source-supported problem records: [CSP-0019](../problems/CSP-0019.md), [CSP-0020](../problems/CSP-0020.md), [CSP-0021](../problems/CSP-0021.md), [CSP-0022](../problems/CSP-0022.md), [CSP-0023](../problems/CSP-0023.md), [CSP-0024](../problems/CSP-0024.md), [CSP-0025](../problems/CSP-0025.md), [CSP-0026](../problems/CSP-0026.md), [CSP-0027](../problems/CSP-0027.md), and [CSP-0028](../problems/CSP-0028.md).
+- There are now 28 stable problem identifiers, including CSP-0007 (refuted); 27 records have OPEN_SUPPORTED status under the source/status review policy. CSP-0008 and CSP-0028 have working claims pending certification, and CSP-0015 has an external claim pending review. None of these claims is a certified resolution.
 
 ## Rights and reuse
 
