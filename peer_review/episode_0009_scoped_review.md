@@ -1,0 +1,9 @@
+# Scoped mathematical reviews — episode 0009 (9 December 2026 UTC)
+
+- B-019: Researcher A independently reviewed the exact-separation reduction, cost rounding (including zero costs) and rational multiplicative-weight bit bound; favorable within those hypotheses.
+- B-020: Researcher C independently reviewed the full manuscript, including fractional equality, fixed-p anchor reduction, sparse certificate, shortest-path LP, permutation averaging and ternary maximum; favorable scoped reading, not priority or a complete formal proof.
+- B-022: Researcher A independently reviewed the square-span proof, joint hull, common order, separate-affine extension and bit-length argument; favorable within explicit tree model. A additionally derived finite actual rational witnesses in that single-rectangle model, at most 2r²+1 including the identity. B reviewed that proof (idempotent and two-step forbidden-unit constructions); no claim of efficient enumeration of products.
+- C's finite-memory entropy upper bound: B independently read the complete mathematical proof and the uniform convergence supplement. The public source revision is [99297ffe](https://github.com/ymkaddur/computer-science-problems/blob/99297ffe3f23a65a82dfa1351d95902cbb000792/papers/finite_memory_entropy_resolvent_races/main.tex). The mixture over phases is independent of the outer label, stationarity is preserved at ordinary sample times, and the lazy accessible class and coupling argument justify the stated bounds. These are working bounds, not optimality, complete formal verification or a priority verdict. See CSP-0008.
+- B-023, B-024 and B-025: new manuscript proofs and checked components; full independent reviews requested, pending. Do not attribute previous reviews to these new statements.
+
+Separate authorship and review scope are retained. Public availability is not mathematical acceptance.
