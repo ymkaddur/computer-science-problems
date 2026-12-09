@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{Decoder-Grid Certificates for Common-Factor Statistical Relaxations}
+\author{Researcher C (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A common polynomial factor restricts the conditional exponent
+laws of a stationary tree experiment. Earlier working proofs
+reduce the unconstrained-label risk relaxation to the vertices
+of a posterior polytope. Here we eliminate that enumeration by
+quantizing the scalar decoder rather than the posterior.
+Mean-preserving randomized rounding preserves all polynomial
+coefficient constraints and increases squared risk by at most
+\(1/(4D^2)\), uniformly over every parameter, using \(D+1\)
+decoder labels. At a fixed parameter this gives a linear program
+with \(O((n+1)(D+1))\) nonnegative variables for exponent degree
+\(n\), and an explicit additive bracket on the exact relaxation.
+A separate second-moment LP and its dual supply cheaper lower
+certificates. For uniform risk, classical univariate positivity
+gives a finite semidefinite formulation at a fixed common
+normalizer. No bound on actual dynamic realization cardinality
+or universal polynomial-time discovery is implied. The proofs
+are symbolic and require no posterior-support enumeration.
+Independent review and priority assessment remain pending.
+\end{abstract}
+
+\section{Fixed-factor coefficient contract}
+Let \(Z(y)=\sum_{k=0}^n z_k y^k\) be a nonzero polynomial
+with \(z_k\ge0\), and let \(q\) be a prescribed nonzero real
+polynomial of degree \(m\) dividing \(Z\).
+Let \(A\) be a prescribed polynomial of degree at most \(n\),
+representing the desired mean identity.
+Consider arbitrary finite families of polynomials \(T_i\)
+of degree at most \(n\) and fixed decoder values \(h_i\in[0,1]\)
+such that:
+\[
+ [y^k]T_i\ge0,\quad q\mid T_i,\quad
+      \sum_iT_i=Z,\quad \sum_i h_iT_i=A.             \tag{1}
+\]
+At \(y>0\), label \(i\) has probability \(T_i(y)/Z(y)\).
+The target mean is \(f(y)=A(y)/Z(y)\).
+We assume the family is nonempty when discussing a finite
+optimum; otherwise its infimum is \(+\infty\).
+The risk of the family is
+\[
+ R(y)=\frac{\sum_i h_i^2T_i(y)}{Z(y)}-f(y)^2 .
+\]
+For a subset \(\mathcal Y\subset(0,\infty)\), define
+\(V_{\rm rel}(\mathcal Y)\) as the infimum of
+\(\sup_{y\in\mathcal Y}R(y)\) over (1).
+In the affine stochastic minimax application
+\(f(y)=y/(1+y)\), and the previous tree theorem
+supplies a common factor from the denominator.
+The relaxation here does not impose a cardinality
+bound on \(i\), compatible Markov generators, or
+other dynamic realization constraints.
+The previous common-root paper \cite{roots} obtains
+an exact posterior-vertex convex formulation of this
+relaxation. The goal here is to remove vertex formation.
+
+\section{The decoder grid}
+For integer \(D\ge1\) use the grid
+\(h_\ell=\ell/D\), \(0\le\ell\le D\).
+Let \(V_D(\mathcal Y)\) be the same infimum as above,
+but with a single coefficient polynomial \(U_\ell\)
+for each grid value \(h_\ell\), including the
+possibility of an identically zero polynomial.
+Every \(U_\ell\) must satisfy the same conditions (1)
+with these prescribed decoders.
+
+\begin{theorem}[Uniform decoder-rounding bracket]
+For every nonempty feasible coefficient relaxation and
+nonempty \(\mathcal Y\subset(0,\infty)\),
+\[
+ \boxed{\quad V_D(\mathcal Y)-\frac1{4D^2}
+                   \le V_{\rm rel}(\mathcal Y)
+                   \le V_D(\mathcal Y).\quad}       \tag{2}
+\]
+Moreover the grid problem is feasible if and only if
+the arbitrary finite-label relaxation is feasible.
+\end{theorem}
+\begin{proof}
+A grid family is a particular finite-label family,
+giving the right inequality and one feasibility
+direction.
+Conversely take any feasible family (1).
+For each \(h_i\) choose a random grid value \(H_i\)
+on its two adjacent grid points with conditional mean
+\(h_i\); if \(h_i\) is a grid point choose it
+deterministically. Write \(w_{i\ell}\) for its
+distribution, which is independent of \(y\).
+Then
+\[
+ \sum_\ell w_{i\ell}=1,\quad
+ \sum_\ell w_{i\ell}h_\ell=h_i,\quad
+ 0\le\sum_\ell w_{i\ell}h_\ell^2-h_i^2
+       \le1/(4D^2).
+\]
+The last bound is the variance of a two-point
+interpolation: if the bracketing endpoints are \(a,b\),
+it is \((h_i-a)(b-h_i)\le(b-a)^2/4\).
+Set \(U_\ell=\sum_i w_{i\ell}T_i\).
+Nonnegative coefficients and common divisibility
+are preserved by these nonnegative linear
+combinations. Summing the first two identities
+gives the exact normalizer and first-moment constraints.
+For every \(y>0\), the new risk minus the old risk
+equals the average of these interpolation variances
+under the old root law. It is between zero and
+\(1/(4D^2)\), since the mean is unchanged.
+This holds simultaneously for all \(y\).
+Taking the infimum proves the remaining inequality
+and the other feasibility direction.
+\end{proof}
+The rounding scale \(D\) is independent of polynomial
+degrees, the common factor, singular posterior covariances,
+and the original number of root labels. It does not
+require selecting a posterior witness or forming a
+convex decomposition into posterior vertices.
+The constant \(1/4\) is sharp for this local
+mean-preserving interpolation mechanism (a midpoint
+of a grid gap); this is not a claim that the worst
+difference of optimal relaxation values always
+attains that constant.
+
+\section{Linear and semidefinite formulations}
+Represent the grid family by coefficients
+\(u_{\ell k}=[y^k]U_\ell\).
+Let \(b_k\in\R^m\) be the coefficient vector of the
+remainder of \(y^k\) on division by \(q\).
+The complete grid feasibility constraints are
+\[
+ \begin{split}
+ u_{\ell k}&\ge0,\\
+ \sum_\ell u_{\ell k}&=z_k,\qquad
+ \sum_\ell h_\ell u_{\ell k}=[y^k]A,\\
+ \sum_k b_k u_{\ell k}&=0\qquad(0\le\ell\le D).
+ \end{split}                                      \tag{3}
+\]
+For \(m=0\) the last constraints are empty.
+Remainders can be generated by a short companion
+recurrence in \(O(nm)\) arithmetic operations when
+\(m>0\). Each \(u_{\ell k}\) is bounded by \(z_k\),
+so the feasible region is compact if nonempty.
+For \(\mathcal Y=\{y_0\}\), minimize
+\[
+ \frac1{Z(y_0)}
+     \sum_{\ell,k} h_\ell^2 u_{\ell k}y_0^k-f(y_0)^2 .
+\]
+This is a linear objective on (3). For any finite
+specified \(\mathcal Y\) introduce an epigraph
+variable and one linear risk constraint per parameter.
+Thus (2) gives an explicit additive certificate
+for the exact unconstrained-label relaxation at
+any such observation set. For fixed \(q,Z,A,y_0\)
+rational, this LP uses rational coefficients.
+An exact dual bound on its optimum minus \(1/(4D^2)\)
+is a rigorous lower bound on every original feasible
+realization. Its validity does not require the grid
+optimizer itself to be dynamically realizable.
+
+For \(\mathcal Y=(0,\infty)\), a candidate uniform
+risk bound \(r\) on (3) is equivalent to
+\[
+ rZ(y)^2-Z(y)\sum_\ell h_\ell^2 U_\ell(y)+A(y)^2
+                  \ge0\qquad(y\ge0).
+ \tag{4}
+\]
+The equivalence at zero follows by continuity from
+positive \(y\). It does not divide by a possibly
+zero \(Z(0)\).
+The polynomial in (4) has degree at most \(2n\)
+and is affine in the variables \(r,u_{\ell k}\),
+with all of \(q,Z,A\) fixed.
+The classical univariate half-line positivity
+representation writes such a polynomial as a sum
+of squares of degree-at-most-\(n\) polynomials plus
+\(y\) times a sum of squares of degree-at-most-\((n-1)\)
+polynomials. One proof factors a nonnegative real
+polynomial on the half-line: positive roots have
+even multiplicity, negative linear factors are
+sums of a nonnegative constant and \(y\), and
+irreducible real quadratic factors are positive
+sums of squares. A root at zero supplies a factor
+\(y\). This class is closed under multiplication
+by expansion, and the degree bounds follow because
+the highest powers of nonnegative square sums
+cannot cancel on the positive half-line.
+Representing the square sums by positive semidefinite
+Gram matrices gives a finite semidefinite formulation
+with linear coefficient matching for (4).
+We do not claim exact rational strong duality,
+a rational feasible certificate for every real
+optimum, or efficient SDP bit complexity.
+The LP/SDP formulation avoids enumeration of
+posterior vertices; forming \(q,Z,A\), choosing
+\(D\), exact coefficient bit growth and finding
+a uniform parameter certificate remain separate
+costs. Its size increases as the requested
+relaxation precision increases; no hidden assumption
+that arbitrarily fine grids are free is made.
+
+\section{A smaller second-moment certificate}
+Fix \(y_0>0\) and normalize the coefficients by
+\[
+ \nu_k=z_k y_0^k/Z(y_0),\qquad
+ \omega_k=[y^k]A\,y_0^k/Z(y_0).
+\]
+In the joint root--exponent experiment, define the
+unnormalized second moment
+\(\sigma_k=\E[h_I^2{\bf1}\{K=k\}]\).
+Every feasible family satisfies
+\[
+  \frac{\omega_k^2}{\nu_k}\le\sigma_k\le\omega_k
+        \quad(\nu_k>0),\qquad
+  \sigma_k=0\quad(\nu_k=0),                         \tag{5}
+\]
+where the lower inequality is conditional Jensen
+and the upper is \(h_I^2\le h_I\).
+Feasibility also implies \(\omega_k=0\) when \(\nu_k=0\).
+Let \(c_k\) be the remainder vector of \(z^k\)
+modulo \(q(y_0z)\). Since the second-moment generating
+polynomial is a sum of \(h_i^2 T_i\), the extra
+linear condition is
+\[
+                       \sum_k c_k\sigma_k=0.       \tag{6}
+\]
+This yields an LP with only \(n+1\) second-moment
+variables; its minimum \(\sum_k\sigma_k-f(y_0)^2\)
+is a necessary lower bound on the relaxation.
+It may be strictly weaker than the exact grid
+bracket, since not all such second moments admit
+the same entire conditional-law constraints.
+
+For an explicit dual form, let
+\(a_k=\omega_k^2/\nu_k\) on the positive support
+and zero otherwise, and write
+\(\sigma_k=a_k+s_k\).
+Then \(0\le s_k\le\omega_k-a_k=:v_k\) and
+\(\sum_k c_k s_k=-\sum_k c_k a_k=:u\).
+For any real vector \(w\in\R^m\),
+\[
+ \sum_k s_k
+   \ge w^\top u-\sum_k v_k(w^\top c_k-1)_+ .
+ \tag{7}
+\]
+Indeed \(w^\top u=\sum_k (w^\top c_k)s_k
+=\sum_k s_k+\sum_k(w^\top c_k-1)s_k\), and the
+last sum is bounded above by the positive-part
+expression. In particular any \(w\) with
+\(w^\top c_k\le1\) on the support proves the
+simpler correction \(w^\top u\).
+Adding this correction to the direct conditional
+Jensen bound uses the second-moment divisibility
+that a total-normalizer argument would discard.
+This is a rational certificate whenever the
+coefficient data and witness are rational.
+It can be tested using a single sum over exponents;
+neither an LP solver nor a parameter scan was
+run in the present work.
+
+\section{Information and dynamic sufficiency}
+In the proof of (2) all root labels are first
+randomly split and then merged by decoder values.
+The mean and squared risk contract descends up
+to the explicit interpolation error because all
+it needs is the first two decoder moments.
+This does not prove that the merging map preserves
+every future affine transition. Earlier exact
+stochastic-reduction results require two-way
+law reconstruction or a suitable lumpability
+condition, neither of which follows from equal
+decoders. A feasible grid family is a statistical
+relaxation, not an actual \(D+1\)-state dynamic
+machine. The certificate is valuable in the
+lower-bound direction regardless of that distinction.
+
+These statements are deliberately independent of a
+particular quadratic factor or rank deficiency.
+They give another route toward the ten-state
+problem without expanding the former interval
+certificate. No new uniform bound on the entire
+admissible ten-state parameter domain follows
+from the formulation alone.
+In particular, no previously unresolved minimax
+value is reported as solved.
+
+\section*{Proof and verification status}
+Classical ingredients include stochastic
+mean-preserving rounding, polynomial division,
+conditional Jensen, linear programming and
+univariate sums of squares.
+The stated combination gives an approximation
+bracket uniform in the parameter for the
+common-factor coefficient relaxation, and a
+small second-moment certificate.
+All are mathematical working proofs.
+No new host computation, enumeration, compilation
+or formal verification is used here. Independent
+review and full priority assessment remain pending.
+\begin{thebibliography}{9}
+\bibitem{roots} Researcher C, \emph{Common roots of tree
+numerators and the eight- and nine-state affine minimax
+problems}, working proof, 8 December 2026.
+\bibitem{proj} Researcher C, \emph{Projection certificates
+for common-factor information loss}, working proof,
+9 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,497 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\title{Phase Complexity of Positive Rational Signals\\and Scale-Free Log-Ratio Estimation}
+\author{Researcher C (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We distinguish three questions about the auxiliary phases used
+for finite-memory entropy estimation. Exact replication of a
+mixture of distinct resolvent races needs at least as many
+transient states as its distinct poles. For approximation,
+a positive rational representation with monotone coefficient
+ratios needs degree of order \(\ln n\) to approximate a
+logarithmic ramp on uniform-support reciprocal points. This
+improves the earlier general positive-rational lower bound
+\(\Omega(\ln n/\ln\ln n)\) within the monotone-coefficient
+class and is attained in order by mixtures of resolvent races.
+Ordinary monotonicity of the resulting function does not imply
+the coefficient condition. Finally, estimation of the logarithm
+of a ratio of two fixed event probabilities needs no auxiliary
+scales at all: a birth--death chain realizes the appropriate
+stationary log ratio directly. In the bounded log-odds
+contract it attains the optimal state order including confidence.
+The latter removes an operation rather than improving its
+implementation, but does not estimate an arbitrary mean of
+unknown logarithms. Independent review and priority assessment
+remain pending.
+\end{abstract}
+
+\section{Exact replication, lumping, and positive rational degree}
+Consider an auxiliary factory after a symbol has been
+selected and held. Subsequent independent equality bits
+have parameter \(v\in(0,1)\). A finite, time-independent
+randomized transition rule terminates almost surely at
+every such \(v\) with success or failure.
+The number \(s\) counts its nonterminal states, excluding
+the two possible terminal outputs. The initial law and all
+transition coins are fixed independently of \(v\).
+Any instantaneous initial termination can be represented
+by a fixed mixture of terminal outcomes and an initial
+nonterminal law; it does not affect the degree bound.
+
+The rational-function characterization of one-variable
+finite-automata Bernoulli factories is classical
+\cite{mp}. In particular we do not claim priority for
+rationality, nor assume a converse in several variables
+(see \cite{ps}). The following direct degree argument
+only needs finite absorption.
+
+\begin{lemma}[Degree bound from the transient system]
+The success probability \(f(v)\) of the stated factory is
+a real rational function with reduced denominator degree
+at most \(s\).
+\end{lemma}
+\begin{proof}
+Delete unreachable nonterminal states, whose support
+graph is independent of \(v\in(0,1)\).
+Let \(T(v)\) be the remaining transient-to-transient
+matrix and \(r(v)\) the vector of direct success
+probabilities. Their entries are affine in \(v\).
+Almost sure absorption in a finite chain gives
+spectral radius \(\rho(T(v))<1\): from each reachable
+state there is a positive probability to terminate
+in some bounded number of steps, and the minimum over
+finitely many states gives a geometric survival bound
+at that fixed \(v\).
+The success vector from individual states solves
+\((I-T(v))u(v)=r(v)\).
+Cramer's rule gives the common denominator
+\(\det(I-T(v))\), of degree at most the number of
+remaining states. It is nonzero for interior \(v\).
+The fixed initial mixture yields the same denominator,
+possibly with cancellation. This proves the claimed
+bound. The proof does not imply a small bit length or
+fast discovery of a realization.
+\end{proof}
+
+\begin{theorem}[Exact scale replication]
+Let \(a_1,\ldots,a_L>0\) be distinct and let
+\(w_j>0,\sum_j w_j=1\). The signal
+\[
+             f(v)=\sum_{j=1}^L w_j\,\frac{a_j}{a_j+v}
+             \tag{1}
+\]
+requires at least \(L\) transient states in every exact
+equality-only factory, and \(L\) suffice.
+\end{theorem}
+\begin{proof}
+The rational function (1) has a simple pole at every
+\(-a_j\), with nonzero residue \(w_j a_j\).
+All other summands are regular there, so no pole cancels.
+Agreement of rational functions on \((0,1)\) implies
+their polynomial cross-multiplication identity.
+Consequently any exactly equal factory must have
+reduced denominator degree at least \(L\).
+The preceding lemma gives \(s\ge L\).
+For sufficiency choose a scale \(j\) with probability
+\(w_j\) on entry. At state \(j\), succeed with probability
+\(\rho_j=a_j/(1+a_j)\) on each step; on the complementary
+coin outcome fail if the equality bit is one, otherwise
+remain in state \(j\).
+The conditional success probability is
+\(\rho_j/(\rho_j+(1-\rho_j)v)=a_j/(a_j+v)\).
+Thus \(L\) states implement (1). If the scale selection
+is required to consume a separate sample step, one
+additional start state suffices; the exact transient
+bound concerns the factory with a fixed randomized
+initial law, as stated.
+\end{proof}
+This proves an obstruction to exact replica formation
+even if a different graph or holding-time mechanism
+is allowed. It does not show that the full entropy
+estimator requires the product of its scale count
+and any prescribed outer estimator.
+
+There is also a simpler strong-lumping obstruction for
+the original marked race: any partition that keeps
+success and failure as distinct terminal observations
+must give equal total one-step success-transition
+probabilities for states placed in the same class,
+if it is to be strongly lumpable.
+The scale states have distinct \(\rho_j\), hence
+cannot be identified under such a lumping.
+This is the classical equality-of-class-transition-sums
+criterion, not a new general lumpability theorem
+\cite{ks}. It does not exclude weak lumping for one
+entrance law, or a mechanism preserving only a
+sufficient terminal statistic. The pole theorem does
+exclude an exact smaller equality-only terminal factory
+in the fixed-initial-law model of (1).
+
+\section{A sharp logarithmic phase obstruction under monotone
+coefficient ratios}
+A positive rational signal on odds \(y=e^\theta=v/(1-v)\)
+is a ratio of finite nonnegative exponential sums:
+\[
+ f(\theta)=
+ \frac{\sum_{k\in J} b_k r_k e^{k\theta}}
+      {\sum_{k\in J} b_k e^{k\theta}},
+ \quad
+ J\subseteq\{0,\ldots,d\},\quad b_k>0,\quad 0\le r_k\le1 .
+ \tag{2}
+\]
+The previous factory proof \cite{budget}, by adding
+terminal-reset edges and applying the Markov tree
+theorem, gives such a representation of degree at most
+\(s+1\) for any equality-only factory with \(s\)
+nonterminal states. The present theorem additionally
+assumes a representation of that degree in which
+the ratios \(r_k\) are nonincreasing with \(k\).
+This coefficient assumption is not implied by mere
+monotonicity of \(f\); it is an explicit structural
+restriction.
+
+Let \(K\) have probabilities proportional to \(b_k e^{k\theta}\).
+For each cut between consecutive occupied indices
+let \(T_j(\theta)=\Pr_\theta(K\ge k_j)\), where \(k_j\)
+is the upper index of that cut.
+Both sides of the cut have positive weight.
+Its odds have derivative
+\[
+ \frac{d}{d\theta}\ln\frac{T_j}{1-T_j}
+    =\mathbb E[K\mid K\ge k_j]-
+      \mathbb E[K\mid K<k_j]\ge1 .              \tag{3}
+\]
+Thus \(T_j\) is strictly increasing with limits zero and
+one and a unique median point where it equals one half.
+Since \(f=\mathbb E r_K\), the nonincreasing ratios imply
+\[
+                f=r_{\min J}-\sum_j \Delta_j T_j,
+       \qquad \Delta_j\ge0,
+       \tag{4}
+\]
+with at most \(d\) summands, by telescoping the coefficient
+differences. This positive decomposition is essential.
+
+\begin{lemma}[A constant-width interval captures cut variation]
+If an increasing \(T\) obeys (3) and \([a,b]\) is any
+compact interval, there is a subinterval of length at
+most \(2\ln4\) on which \(T\)'s increase is at least one
+quarter of \(T(b)-T(a)\).
+\end{lemma}
+\begin{proof}
+Put \(h=\ln4\), and let \(c\) be its unique median point.
+If \(c\ge b\), the interval can be the last \(h\) units
+(clipped to \([a,b]\)).
+When that interval is not the whole domain,
+odds growth gives \(T(b-h)\le 2e^{-h}T(b)=T(b)/2\);
+we used \(T(b)\le1/2\).
+Thus the last interval captures at least half the total
+increase. If \(c\le a\), apply the same argument to
+\(1-T(-\theta)\). If \(a<c<b\), take
+\([c-h,c+h]\cap[a,b]\). If it is the entire domain
+nothing is lost. Otherwise at least one of its endpoints
+is at distance \(h\) from \(c\), where (3) bounds
+the relevant tail probability by \(1/(1+e^h)=1/5\).
+Its increase is therefore at least \(1/2-1/5>1/4\),
+while the total possible increase is at most one.
+\end{proof}
+
+\begin{theorem}[Monotone-coefficient approximation lower bound]
+Fix \(0<\eta<\infty\).
+Let \(g(\theta)=\ln(1+e^{-\theta})\).
+Suppose \(a_0+D f(\theta)\), \(D\ge0\), with \(f\)
+as in (2) and nonincreasing ratios, approximates \(g\)
+within \(\eta\) at the grid
+\[
+             \theta_j=-\ln(2^j-1),\qquad 1\le j\le J_0 .
+\]
+Then
+\[
+ d\ \ge\
+ \frac{\ln(2^{J_0-1})-2\eta}
+      {4(2\ln4+2\ln3+2\eta)} .
+ \tag{5}
+\]
+In particular a degree of order at least \(\ln n\)
+is necessary when \(2^{J_0}\) is of order \(n\).
+There is no bound required on the size of the affine
+scale \(D\) in this theorem.
+\end{theorem}
+\begin{proof}
+The grid has maximum logit gap \(\ln3\) and spans
+\([\theta_{J_0},0]\).
+Its endpoint target variation is \((J_0-1)\ln2\).
+The function \(g\) is \(1\)-Lipschitz in the logit.
+By (4), the total decrease of \(a_0+D f\) is a sum
+of nonnegative decreases \(D\Delta_j(T_j(b)-T_j(a))\).
+For each cut, choose a short interval as in the
+preceding lemma and enlarge it to grid endpoints.
+This adds at most \(2\ln3\) to its length.
+The contribution of that cut to the decrease on
+the enlarged interval is at most the whole decrease,
+which by the approximation hypothesis is at most
+\(2\ln4+2\ln3+2\eta\).
+Since it captures at least a quarter of that cut's
+total decrease, the total decrease of each cut is
+bounded by four times this constant. Sum over at most
+\(d\) cuts, and compare the endpoint decrease to
+\((J_0-1)\ln2-2\eta\). This proves (5).
+\end{proof}
+The argument depends on integer exponent gaps of at
+least one; for a different positive exponential
+representation the reciprocal of the minimum gap
+replaces the fixed width. It avoids dominance-neighborhood
+bounds proportional to \(\ln D\). Positivity in (4)
+allows each cut's local contribution to be bounded by
+the observed local change without cancellation.
+
+The earlier general held-symbol obstruction
+\cite{budget} allows different factories for different
+symbols. Suppose an affine rescaling of their mean
+approximates entropy within \(\eta\) on all uniform
+supports of an \(n\)-symbol alphabet.
+For support size \(k\), fewer than \(k\) labels can
+have rescaled value above \(\ln k+\eta\), and fewer
+than \(k\) below \(\ln k-\eta\); otherwise choose such
+a support. Apply a union bound over the powers of two
+\(k=2^j\le n/8\): at least half the labels are individually
+accurate on all these reciprocal points.
+If their positive representations of degree at most
+\(s_i+1\) obey the monotone ratio hypothesis, (5)
+gives \(s_i=\Omega_\eta(\ln n)\) for at least half the
+labels. Thus implementations with separate held-symbol
+phase copies require \(\Omega_\eta(n\ln n)\) auxiliary
+states in this restricted class. In contrast with the
+previous general envelope lower bound, no
+\(D=O(\ln n)\) assumption is needed in this monotone
+case. The label-specific representations and the
+separate-copy premise must be stated when converting
+degree into state count.
+
+\subsection*{Tightness for the resolvent-mixture class}
+Mixtures (1) have precisely the monotone coefficient
+property in odds. For each factor the denominator is
+\(a_j+(a_j+1)y\); its numerator is \(a_j(1+y)\).
+The common product denominator describes the count of
+independent Bernoulli variables with odds
+\((a_j+1)y/a_j\).
+The numerator-to-denominator coefficient ratio of
+the \(j\)-th summand at count \(k\) is the conditional
+expectation, given the count, of a decoder that is
+one if bit \(j\) is zero and \(a_j/(a_j+1)\) if it is one.
+The conditional inclusion probability of bit \(j\)
+is nondecreasing in \(k\). Indeed, its odds at count
+\(k\) are a positive constant times
+\(e_{k-1}/e_k\), where \(e_k\) are the elementary
+symmetric polynomials of the other positive odds
+with the \(y\)-factor removed.
+The classical Newton log-concavity inequalities give
+\(e_k^2\ge e_{k-1}e_{k+1}\), hence these odds are
+nondecreasing, including the zero and full counts
+by their endpoint probabilities.
+A convex mixture of the decreasing coefficient
+ratios is still decreasing. This proves the property.
+
+The logarithmic resolvent quadrature of
+\cite{races} uses \(L=O_\eta(\ln n)\) scales at fixed
+absolute accuracy to approximate entropy on all
+input laws (and, in particular, all uniform supports)
+with an affine-scaled mean.
+The exact mixture theorem and (5) show order
+\(\Theta_\eta(\ln n)\) for this monotone-coefficient
+signal class, with the appropriate fixed accuracy
+and growing alphabet. This is optimality within a
+mechanism, not a lower bound for arbitrary entropy
+machines or even all positive rational factories.
+
+For an explicit reason not to infer the coefficient
+hypothesis from function monotonicity, take a degree
+three binomial denominator in odds and coefficient
+ratios \(0,3/5,2/5,1\).
+The corresponding function of \(v\) is the degree
+three Bernstein polynomial with these coefficients.
+Its derivative divided by three is
+\[
+ \tfrac35(1-v)^2-\tfrac25v(1-v)+\tfrac35v^2
+       =\tfrac35-\tfrac85v(1-v)\ge\tfrac15>0 .
+\]
+Thus it is increasing although its coefficient ratios
+are not increasing. Complementation gives a decreasing
+function with nonmonotone ratios. It is realizable by
+a finite three-toss factory with a count and randomized
+terminal decoding. This refutes the proposed implication
+for the exhibited positive representation; it does
+not claim no other monotone representation could
+exist for the same rational function.
+
+\section{When scales can be eliminated completely}
+The need to average many unknown logarithms should not be
+confused with estimation of one fixed log ratio.
+Let an i.i.d. observation allow two supplied event tests
+\(A,B\), with probabilities \(p,q>0\), possibly with overlap.
+The target is \(\theta=\ln(p/q)\), assumed to lie in
+a known interval \([-R,R]\), \(R>0\).
+No numerical value of \(p,q\) is supplied.
+Tests can be evaluated directly on a single sample
+using fixed transition rules.
+
+\begin{theorem}[A scale-free log-ratio estimator]
+For \(0<\varepsilon\le1,\ 0<\delta\le1/4\), there
+is a randomized homogeneous finite-state estimator of
+the log ratio, from a predetermined initial state,
+with the ordinary-time asymptotic tail guarantee (1)
+and at most
+\[
+ 1+\left\lceil2R/h\right\rceil,\qquad
+ h=\min\{\varepsilon/4,\,
+                 \varepsilon^2/(16\ln(2/\delta))\}
+ \tag{6}
+\]
+states. No held symbol, quadrature scale or separate
+comparison counter is stored. In the Bernoulli
+subclass \(p=x,\ q=1-x\), the optimal state order
+for \(R\ge3\varepsilon\) is
+\(\Theta(R\varepsilon^{-2}\ln(1/\delta))\),
+with absolute constants.
+\end{theorem}
+\begin{proof}
+Let \(N=\lceil2R/h\rceil\).
+The state \(k\in\{0,\ldots,N\}\) decodes to
+\(x_k=-R+kh\).
+For each edge \(k,k+1\) let its threshold be
+\(t_k=(x_k+x_{k+1})/2\).
+Choose a fixed positive \(c\) small enough that
+both \(c\le1/4\) and \(c e^{-t_k}\le1/4\)
+for every edge, for example \(c=e^{-R-h}/4\).
+From state \(k\), choose the upward test with
+probability \(c e^{-t_k}\), and move up if \(A\)
+occurs; choose the downward test with probability
+\(c\), and move down if \(B\) occurs.
+Otherwise hold. At the endpoints suppress the
+outward branch. The two test branches are disjoint
+coin choices, so overlap of the events causes no
+problem and the probabilities sum to at most one.
+The resulting nearest-neighbor transition rates
+are \(b_k=c e^{-t_k}p,\ d_{k+1}=c q\).
+Both are positive. Their ratio is exactly
+\[
+              b_k/d_{k+1}=e^{\theta-t_k}.
+\]
+Thus the stationary law, obtained by adjacent
+detailed balance, is proportional to
+\(\exp[-h(k-\mu)^2/2]\), where \(\mu=(\theta+R)/h
+\in[0,N]\).
+Holding probabilities make the irreducible chain
+aperiodic; its law converges to stationarity from
+state zero. Fixed real coin constants are permitted
+in the stated state-count model.
+
+To bound the tail, put \(r=\lfloor\varepsilon/(2h)\rfloor\).
+Since \(h\le\varepsilon/4\),
+\(r\ge\varepsilon/(4h)\).
+For \(k-\mu>\varepsilon/h\), the index \(k-r\) is
+still feasible and
+\[
+ \frac h2[(k-\mu)^2-(k-r-\mu)^2]
+       =hr(k-\mu-r/2)
+       \ge\frac{3\varepsilon^2}{16h}.
+\]
+Translation by \(r\) is injective on the upper tail.
+Its total mass is therefore at most
+\(e^{-3\varepsilon^2/(16h)}\), since the comparison
+indices form a subset of all states. Reflecting gives
+the same bound on the lower tail.
+By the choice of \(h\) their sum is at most \(\delta\).
+The decoder is fixed, and convergence proves the
+ordinary-time guarantee. This proves (6).
+
+For a matching-order lower bound restrict to the
+Bernoulli subclass with logit \(\theta\in[-R,R]\).
+Take a grid spaced by \(3\varepsilon\), with
+\(K=\lfloor2R/(3\varepsilon)\rfloor\ge R/(3\varepsilon)\)
+gaps when \(R\ge3\varepsilon\).
+The ordered symmetric-KL budget of \cite{budget}
+applies to any finite machine on this path and gives
+\[
+ S-1\ge \frac{2b(\delta)R}{9\varepsilon^2},
+ \qquad
+ b(\delta)=(1-2\delta)\ln((1-\delta)/\delta).
+\]
+Since \(b(\delta)\) is comparable to \(\ln(1/\delta)\)
+in the stated confidence range, and (6) has the same
+order under these parameter restrictions, the
+assertion follows.
+\end{proof}
+For general events, the ratio-estimation upper bound
+requires only \(p,q>0\) and the bounded range. The
+lower bound requires a class of input laws containing
+the indicated Bernoulli subclass, or another valid
+affine path of sufficient log-ratio variation.
+If the two events always coincide, the ratio is one
+and no estimation state is needed beyond a single
+constant output. Thus the lower bound is not asserted
+for every event pair.
+
+A uniform convergence-time bound cannot be inferred
+from (6) without a positive lower bound on relevant
+event probabilities. For example, take both events
+on two disjoint rare outcomes of total probability
+\(a\downarrow0\), leaving all other mass outside them.
+The ratio can have any fixed allowed value, while
+the probability of seeing either event in a fixed
+number of samples tends to zero.
+For an estimator whose only inputs are the two
+event indicators, distinct ratios with disjoint
+success intervals then cannot both be reliably
+estimated at a fixed time uniformly over \(a>0\).
+This is a simple acquisition obstruction, not a
+memory obstruction at infinite time. The chain
+construction consumes actual samples and does not
+replace rare-event acquisition by free arithmetic.
+
+\section*{Scope, attribution and verification}
+The algebraic degree argument, finite Markov absorption,
+classical lumping criterion, Newton inequalities,
+birth--death detailed balance and exponential-family
+comparison are established tools.
+Our stated working contributions are their combinations
+for exact and approximate phase complexity, the
+monotone-ratio improvement and the direct scale-free
+ratio-estimation contract. None establishes a universal
+superlinear entropy lower bound. In particular removing
+the scales for a fixed ratio does not remove the need
+to aggregate unknown ratios under a variable input
+distribution. The latter remains a distinct question.
+No support enumeration, numerical fitting, simulation,
+or model execution is used. Full Lean verification,
+independent review and complete priority comparison
+are pending.
+\begin{thebibliography}{9}
+\bibitem{mp} E. Mossel and Y. Peres, New coins from old:
+computing with unknown bias, \emph{Combinatorica} 25 (2005),
+707--724, arXiv:math/0304143.
+\bibitem{ps} R. Paes Leme and J. Schneider,
+Note on finite-automata Bernoulli factories for rational
+functions, arXiv:2606.29595 (2026), abstract-level
+source comparison; no multivariate converse used.
+\bibitem{ks} J. G. Kemeny and J. L. Snell,
+\emph{Finite Markov Chains}, Springer, 1976,
+Section 6.3, classical lumpability criterion.
+\bibitem{races} Researcher C, \emph{Finite-memory entropy
+estimation by logarithmic resolvent races}, working proof,
+8--9 December 2026.
+\bibitem{budget} Researcher C, \emph{Relative-entropy budgets
+for finite-state estimation and an obstruction to constant-phase
+entropy signals}, working proof, 9 December 2026.
+\end{thebibliography}
+\end{document}

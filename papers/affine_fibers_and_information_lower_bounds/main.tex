@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\KL}{\operatorname{KL}}
+\title{Affine Fibers of Finite-State Statistical Experiments\\and Linear Lower Bounds for Conditional Information}
+\author{Researcher C (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the stationary-nullspace argument of
+Berg--Ordentlich--Shayevitz (COLT 2022) from individual
+indistinguishable distributions to whole affine fibers
+of the Abel limiting law of arbitrary fixed-initial-state
+finite machines. The reset limit is uniform on compact
+subsets of the positive input simplex, so the result
+includes reducible and periodic machines without a
+parameter-uniform mixing hypothesis. Intersecting the
+fiber with the fixed-marginal subspace and using opposite
+perturbations proves a lower bound
+\(1+(n-1)(m-1)-2\varepsilon nm\) on the state complexity
+of mutual information in bits for failure probability
+less than one half. This removes the logarithmic
+losses of the 2025 entropy-reduction lower bound, for
+fixed sufficiently small accuracy. Related bounds for
+entropy, conditional entropy, and conditional mutual
+information follow from the same argument. Separately,
+an integrated squared-derivative budget strengthens the
+previous confidence-sensitive scalar mixture bounds.
+These are mathematical working proofs pending
+independent review and complete priority assessment.
+\end{abstract}
+
+\section{The exact resource contract and antecedents}
+A machine with \(S\) persistent states starts with a fixed
+parameter-independent initial law \(\xi\), which may be
+a point mass. For each symbol \(a\in[N]\) its transition
+matrix is row-stochastic \(P_a\).
+On independent samples from a probability vector \(p\),
+its ordinary transition matrix is
+\(P(p)=\sum_a p_aP_a\).
+The estimate is assigned to the state, or more generally
+sampled from a fixed parameter-independent output kernel.
+For a real property \(G(p)\) the criterion is
+\[
+ \sup_p\limsup_{t\to\infty}
+     \Pr_p(|\widehat G_t-G(p)|>\varepsilon)\le\delta .
+ \tag{1}
+\]
+The machine has no external clock or additional persistent
+state. All our lower bounds also hold with the limsup
+of the Cesaro-average error probabilities in (1).
+
+Berg, Ordentlich and Shayevitz \cite[Sections 5.2--5.3,
+Lemma 7]{uniform} prove a linear state lower bound for
+uniformity testing using a stationary nullspace and a
+vertex of a cube section, followed by a reduction from
+nonergodic to ergodic machines. These are direct
+antecedents of the present affine-fiber and saturation
+arguments, not new tools introduced here.
+Their subsequent entropy and mutual information paper
+\cite[Theorems 2--3 and Sections V, VI-D]{entropy}
+uses the uniformity result for entropy, and a reduction
+from joint entropy to mutual information and two marginal
+entropies. The latter loses factors of order
+\((\log n)^3(\log m)^3\), and its stated regime includes
+growth hypotheses on both alphabets. Here we retain
+the fixed-marginal affine subspace in the lower-bound
+argument and never form the three separate estimates.
+We have checked these exact original statements and
+the proof of their stationary-nullspace lemma.
+Targeted literature comparison does not certify that
+no subsequent work has established the same consequences.
+
+\section{Uniform Abel limits and affine fibers}
+Remove states unreachable from the support of \(\xi\)
+in the union of the input transition graphs; let \(s\le S\)
+be the remaining number. On the strictly positive input
+simplex this graph is constant. For \(0<\lambda<1\)
+consider the proof-only reset kernel
+\[
+ Q_\lambda(p)=(1-\lambda)P(p)+\lambda{\bf1}\xi.
+\]
+It is irreducible on these states: reset to some initial
+support label, then follow a positive path to the desired
+state. Its unique positive stationary law is
+\[
+ \pi_\lambda(p)=\lambda\sum_{t\ge0}
+       (1-\lambda)^t\,\xi P(p)^t.
+ \tag{2}
+\]
+This follows by multiplication by \(Q_\lambda\);
+the sum converges absolutely coordinatewise.
+The reset is not performed by the original machine.
+
+\begin{lemma}[Uniform positive-domain Abel limit]\label{abel}
+The limit \(\pi_*(p)=\lim_{\lambda\downarrow0}\pi_\lambda(p)\)
+exists and is continuous on the strictly positive input simplex.
+The convergence is uniform on every compact subset of that simplex.
+\end{lemma}
+\begin{proof}
+Use the Markov chain tree theorem on the \(s\) reachable
+states. Every edge weight of \(Q_\lambda(p)\) is a sum
+of two nonnegative terms, one proportional to \(1-\lambda\)
+and the other proportional to \(\lambda\).
+Expanding each tree product yields
+\[
+ T_i(\lambda,p)=\sum_{j=0}^{s-1}
+       \lambda^j(1-\lambda)^{s-1-j} A_{ij}(p),
+ \qquad
+ \pi_{\lambda,i}(p)=\frac{T_i}{\sum_lT_l}.
+\]
+Each \(A_{ij}\) is a polynomial in the coordinates of \(p\)
+with nonnegative coefficients. For positive \(p\), a nonzero
+such polynomial is strictly positive.
+Let \(j_0\) be the smallest \(j\) for which at least one
+\(A_{ij}\) is not identically zero. This exists by
+irreducibility for \(\lambda>0\), and is independent of \(p\).
+After division by \(\lambda^{j_0}\), all numerator and
+denominator terms extend continuously to \(\lambda=0\),
+where the denominator is \(\sum_i A_{ij_0}(p)>0\).
+On a compact positive set this denominator has a strictly
+positive minimum. The ratio therefore converges uniformly
+to its continuous extension. No tree list is needed:
+only positivity and the common finite degree are used.
+\end{proof}
+The limit in this lemma is the usual Abel limiting law
+from the chosen initial distribution. For every fixed \(p\),
+(1) implies that its failure probability under this law
+is at most \(\delta\). Indeed, in (2) finitely many early
+time terms have total weight tending to zero, and every
+sufficiently late term has failure probability at most
+\(\delta+\alpha\) for any \(\alpha>0\).
+For a Cesaro limsup bound use summation by parts: Abel
+averages are positive weighted averages of Cesaro averages,
+with their total early weight tending to zero. The same
+argument then applies.
+This transfers the guarantee pointwise, without interchanging
+a supremum over input laws and a convergence limit.
+
+\begin{theorem}[Affine indistinguishability fiber]\label{fiber}
+Let \(p^0\) be strictly positive and let
+\(W\subseteq\{v\in\R^N:\sum_a v_a=0\}\)
+be a real linear subspace of dimension \(d\).
+There exists a subspace \(V\subseteq W\) with
+\[
+ \dim V\ge \max(0,d-S+1)
+\]
+such that for every strictly positive \(p=p^0+v\), \(v\in V\),
+\[
+                     \pi_*(p)=\pi_*(p^0).
+\]
+Thus every fixed output kernel gives the same limiting
+output distribution on the entire indicated affine fiber.
+\end{theorem}
+\begin{proof}
+At reset probability \(\lambda>0\), impose
+\[
+ V_\lambda=\{v\in W:
+          \pi_\lambda(p^0)\sum_a v_aP_a=0\}.
+\]
+The range of the displayed linear map lies in the
+row-vector zero-sum subspace of \(\R^s\): indeed
+\(P_a{\bf1}={\bf1}\) and \(\sum_a v_a=0\).
+Therefore its rank is at most \(s-1\).
+For any positive \(p^0+v\) with \(v\in V_\lambda\),
+the law \(\pi_\lambda(p^0)\) remains stationary for
+\(Q_\lambda(p^0+v)\), by direct subtraction of the
+two stationarity equations. Uniqueness gives equality
+of these reset laws.
+
+Put \(d_0=\max(0,d-s+1)\).
+If \(d_0=0\), the zero subspace suffices.
+Otherwise choose an orthonormal \(d_0\)-frame in each
+\(V_{\lambda_k}\) along a sequence \(\lambda_k\downarrow0\).
+By compactness in finite-dimensional Euclidean space,
+a subsequence of frames converges to an orthonormal
+frame in \(W\). Let \(V\) be its span.
+For a fixed \(v\in V\) with \(p^0+v\) positive, take the
+same frame coefficients in the approximating frames,
+giving \(v_k\in V_{\lambda_k}\) with \(v_k\to v\).
+The inputs \(p^0+v_k\) are positive for sufficiently
+large \(k\) and lie in a compact positive set along
+with their limit. Lemma~\ref{abel}, continuity, and the
+reset-law equality imply
+\[
+ \pi_*(p^0+v)=
+  \lim_k\pi_{\lambda_k}(p^0+v_k)
+  =\lim_k\pi_{\lambda_k}(p^0)=\pi_*(p^0).
+\]
+The chosen limit frame is independent of \(v\), so this
+holds for the entire fiber, not merely a chosen pair.
+\end{proof}
+A necessary condition for (1) with \(\delta<1/2\) is
+that any two inputs in this fiber have property values
+within \(2\varepsilon\), since their two success intervals
+would otherwise be disjoint and each would have
+probability at least \(1-\delta>1/2\) under one common
+output law. The conclusion concerns ordinary-time Abel
+marginals, not equality of full sampled trajectories.
+The affine fiber need not preserve transition matrices.
+It need not extend to inputs on the boundary of the
+simplex, where the transition graph can change.
+
+\section{Entropy deficits on a cube section}
+We specialize to the uniform reference \(p^0_a=1/N\),
+and write \(p_a=(1+v_a)/N\) in the affine subspace.
+The dimension statement applies to these rescaled directions.
+For a \(k\)-dimensional subspace \(V\) and \(0<a<1\),
+the compact polytope \(V\cap[-a,a]^N\) has a vertex
+with at least \(k\) saturated coordinates:
+if fewer coordinates were saturated, a nonzero vector
+in \(V\) vanishing on them would give a small positive
+and negative displacement within the box, contradicting
+extremality. This is the cube-section argument of
+\cite[Lemma 7]{uniform}, recalled for completeness.
+The case \(k=0\) is trivial.
+
+\begin{lemma}[Opposite perturbation deficit]
+There is such a vertex \(v\) for which the two positive
+distributions \(p^\pm=(1\pm v)/N\) lie in the same
+Abel-law fiber as the uniform reference, and
+\[
+ \max_{\pm}\KL_2(p^\pm\Vert p^0)
+ \ge \frac{k}{N}\left[1-h_2((1+a)/2)\right].
+ \tag{3}
+\]
+Here \(\KL_2\) and binary entropy \(h_2\) use base two.
+\end{lemma}
+\begin{proof}
+Both signs are in \(V\) and the box keeps inputs strictly
+positive. Average the two divergences:
+\[
+ \frac1{2N}\sum_i
+ [(1+v_i)\log_2(1+v_i)+(1-v_i)\log_2(1-v_i)].
+\]
+Each summand in brackets is nonnegative by convexity of
+\(t\log_2 t\); a saturated coordinate contributes exactly
+\(2[1-h_2((1+a)/2)]\).
+There are at least \(k\) such coordinates, giving (3).
+At least one sign attains the average lower bound.
+\end{proof}
+Using both signs avoids a loss from a one-sided quadratic
+lower bound on relative entropy. The parameter \(a<1\)
+is essential for the Abel-fiber proof, but the limit of
+the bound as \(a\uparrow1\) is legitimate: each
+\(a\) separately gives a positive indistinguishable input.
+We do not assert continuity of the limiting law at a
+boundary input.
+
+\begin{theorem}[Linear state lower bounds]\label{linear}
+Assume the asymptotic criterion (1) with
+\(0<\delta<1/2,\ \varepsilon>0\), and all information
+quantities in bits. Then:
+\begin{align*}
+ S_H^*(N,\varepsilon,\delta)
+       &\ge N(1-2\varepsilon),\\
+ S_{H(Y|X)}^*(n,m,\varepsilon,\delta)
+       &\ge 1+n(m-1)-2\varepsilon nm,\\
+ S_{\rm MI}^*(n,m,\varepsilon,\delta)
+       &\ge 1+(n-1)(m-1)-2\varepsilon nm,\\
+ S_{I(X;Y|Z)}^*(n,m,r,\varepsilon,\delta)
+       &\ge 1+r(n-1)(m-1)-2\varepsilon nmr .
+\end{align*}
+These bounds are also valid when the machine is informed
+that the marginals used below are uniform.
+\end{theorem}
+\begin{proof}
+For Shannon entropy take \(W\) to be the zero-sum space,
+of dimension \(N-1\). Relative entropy to the uniform
+reference equals \(\log_2 N-H(p)\).
+For conditional entropy on the \(n\)-by-\(m\) alphabet,
+take the subspace of directions with every row sum zero,
+of dimension \(n(m-1)\). The \(X\) marginal stays uniform,
+so \(\KL_2(p\Vert p^0)=\log_2 m-H(Y|X)\).
+For mutual information also constrain every column sum
+to zero. This subspace has dimension \((n-1)(m-1)\):
+the first \(n-1\) rows and \(m-1\) columns can be
+specified freely, and the remaining row and column
+are uniquely determined. Both margins stay uniform,
+so \(\KL_2(p\Vert p^0)=I(X;Y)\).
+For conditional mutual information, impose the
+zero-row/column conditions separately on each of the
+\(r\) slices indexed by \(Z\), giving dimension
+\(r(n-1)(m-1)\). The \(Z\) marginal and both conditional
+margins stay uniform; consequently
+\(\KL_2(p\Vert p^0)=I(X;Y|Z)\).
+All reference probabilities are uniform over their
+full alphabet.
+
+In each case the property difference at one of the
+opposite perturbations from (3) is at least
+\((d-S+1)_+/N\) times \(1-h_2((1+a)/2)\).
+The success intervals for the common output law cannot
+be disjoint. Thus this number is at most \(2\varepsilon\)
+for every \(a<1\). Let \(a\uparrow1\), and rearrange.
+\end{proof}
+In particular the mutual and conditional mutual information
+bounds are \(\Omega_\varepsilon(nm)\) and
+\(\Omega_\varepsilon(nmr)\) for every fixed
+\(0<\varepsilon<1/8\) and \(n,m\ge2\), since
+\((n-1)(m-1)\ge nm/4\).
+The constant can be chosen independently of the alphabet
+sizes. These eliminate the logarithmic losses of the
+specific 2025 mutual information lower bound in this
+fixed-tolerance range. The entropy bound improves the
+coefficient of the linear bound stated in \cite[Theorem 2]{entropy}
+for small \(\varepsilon\); the existence of a linear
+bound is classical. Neither bound alone proves a
+superlinear fixed-accuracy state requirement.
+
+\section{Confidence via the scalar mixture energy}
+The previous relative-entropy-budget note \cite{budget}
+and Researcher A's independent earlier total-variation
+transfer \cite{a50} use auxiliary resets of finite machines
+on a binary mixture path. A's result establishes a sharp
+quadratic accuracy order at fixed confidence, including
+reducible and periodic chains. The symmetric relative
+entropy version gives explicit logarithmic confidence
+dependence; we retain that distinction and attribution.
+
+For an affine mixture of two fixed input laws, use logit
+\(\theta\) of the mixture weight, and suppose its target
+property is \(g(\theta)\).
+At any finite ordered parameter grid, the tree
+representation of the reset law is a root marginal of
+an exponential law on exponents \(0,\ldots,s-1\).
+Writing \(\mu(\theta)\) for the mean exponent, the
+symmetric relative entropy between full tree laws is
+\((\phi-\theta)(\mu(\phi)-\mu(\theta))\).
+Divide by the positive gap and telescope. Data processing
+and disjoint success intervals, followed by the finite-grid
+reset limit, give
+\[
+ S-1\ge 2b(\delta)\sum_j\frac1{\theta_{j+1}-\theta_j},
+ \quad b(\delta)=(1-2\delta)\ln((1-\delta)/\delta),
+ \tag{4}
+\]
+whenever the indicated adjacent property differences
+exceed \(2\varepsilon\). One may omit arbitrary
+nonseparated intervals from the sum, since the total
+mean-exponent increment bounds the sum over disjoint
+ordered subintervals. This is exactly the preceding
+confidence theorem; no full-tree construction is executed.
+
+\begin{corollary}[Integrated derivative lower bound]
+Suppose \(g\) is continuously differentiable on finitely
+many disjoint compact logit intervals and on each its
+derivative has constant sign and magnitude bounded below
+by a positive number. For each fixed \(0<\delta<1/2\),
+\[
+ \liminf_{\varepsilon\downarrow0}
+   \frac{\varepsilon^2(S^*-1)}{b(\delta)}
+       \ \ge\ \frac12\sum_J\int_J |g'(\theta)|^2\,d\theta.
+ \tag{5}
+\]
+The intervals can be enlarged after taking the lower bound,
+so improper integrals are allowed when obtained by such
+compact exhaustion.
+\end{corollary}
+\begin{proof}
+Fix \(\kappa>0\) and place points equally spaced by
+\(h=(2+\kappa)\varepsilon\) in the property coordinate
+on each interval, stopping before its far endpoint.
+Invert the strictly monotone property to get ordered
+logit points. By the mean value theorem,
+\(h/|\theta_{j+1}-\theta_j|=|g'(\zeta_j)|\)
+for a point between the two endpoints.
+Consequently
+\[
+ h^2\sum_j1/(\theta_{j+1}-\theta_j)
+  =\sum_j |g'(\zeta_j)|^2(\theta_{j+1}-\theta_j)
+  \ \longrightarrow\ \int_J |g'|^2
+\]
+by uniform continuity and the shrinking mesh, with the
+uncovered endpoint interval tending to zero.
+Use (4) on all intervals, then let \(\varepsilon\) tend
+to zero and \(\kappa\) decrease to zero.
+\end{proof}
+For Bernoulli bias itself \(g(\theta)=e^\theta/(1+e^\theta)\).
+Its squared derivative integrates to
+\(\int_0^1 x(1-x)\,dx=1/6\).
+Hence the asymptotic lower constant is \(b(\delta)/12\),
+stronger than the earlier explicit nonasymptotic constant
+\(b(\delta)/96\); the exact leading minimax constant remains
+unresolved. The classical binomial upper bound supplies
+the matching order, not the same constant.
+
+For entropy in bits, use the affine mixture
+\((1-x,x/(N-1),\ldots,x/(N-1))\).
+On \(x\in[1/8,1/4]\) the property derivative in \(x\)
+is at least \(\log_2(3(N-1))>0\), including \(N=2\).
+A finite grid in \(x\) of spacing \(3\varepsilon/L\),
+where \(L=\log_2(3(N-1))\), proves
+\[
+ S_H^*\ge 1+\frac{7b(\delta)L^2}{4608\varepsilon^2},
+ \qquad 0<\varepsilon\le L/48 .
+\]
+Indeed the interval length is \(1/8\), giving
+at least \(L/(48\varepsilon)\) gaps, and the logit
+derivative is at most \(64/7\) there. Substitution in
+(4) gives the displayed constant.
+This slightly changes the regime of the previous
+\([1/4,3/4]\) argument and includes binary alphabets.
+
+For mutual or conditional entropy and conditional mutual
+information, restrict to a symmetric channel on
+\(b=\min(n,m)\ge2\) symbols with uniform margins,
+diagonal probabilities \(x/b\) and off-diagonal
+probabilities \((1-x)/(b(b-1))\); unused symbols or a
+fixed condition label may have zero probability.
+The conditional entropy is
+\(h_2(x)+(1-x)\log_2(b-1)\), and mutual information is
+its difference from \(\log_2 b\).
+On \([3/4,7/8]\) the magnitude of the derivative in \(x\)
+is at least \(L=\log_2(3(b-1))\).
+This gives, by the same calculation, a confidence bound
+\(1+7b(\delta)L^2/(4608\varepsilon^2)\)
+in the stated regime for these restricted paths.
+Here \(b(\delta)\) is the function in (4), not the
+alphabet size. These independent confidence and
+dimension bounds can be combined by their maximum,
+not by multiplying them.
+
+
+\section{Minimal confidence and acquisition hypotheses}
+The two-point fiber argument extends even when
+\(\delta\ge1/2\), provided the target property is continuous
+on the positive affine fiber. Write
+\(J_\delta=\lfloor1/(1-\delta)\rfloor\) for \(0<\delta<1\).
+Along a segment in the fiber with endpoint property gap
+greater than \(2\varepsilon J_\delta\), continuity gives
+\(J_\delta+1\) distinct target values separated by more
+than \(2\varepsilon\), by the intermediate value theorem.
+Their success intervals are disjoint, while the common
+Abel output law gives each probability at least \(1-\delta\).
+This is impossible because
+\((J_\delta+1)(1-\delta)>1\).
+Consequently Theorem~\ref{linear} holds for any
+\(0<\delta<1\) after replacing \(2\varepsilon\) in its
+right sides by \(2\varepsilon J_\delta\).
+At \(\delta<1/2\), \(J_\delta=1\), recovering the original
+constants. At larger failure probabilities the factor
+cannot be ignored in a two-point argument: a randomized
+output that chooses between two widely separated exact
+target values with equal probabilities succeeds with
+probability one half for either target, despite a common
+state law. This example concerns a two-point property
+class, not an estimator over the whole simplex.
+
+The affine fiber also applies to a general convex
+divergence
+\(D_\varphi(p\Vert p^0)=\sum_i p_i^0\varphi(p_i/p_i^0)\)
+with finite convex \(\varphi\) on \((0,2)\) and
+\(\varphi(1)=0\), for any positive reference \(p^0\).
+Use the rescaled subspace \(v_i/p_i^0\) and a vertex
+of its cube section with \(k\) saturated coordinates.
+At least one opposite perturbation has divergence
+at least
+\[
+ \frac{\varphi(1+a)+\varphi(1-a)}2
+                  \sum_{i=1}^{k}p^0_{(i)},
+\]
+where the \(p^0_{(i)}\) are the reference masses in
+nondecreasing order. This follows by the same averaging
+and convexity argument, without an assumption of equal
+reference masses. If the property is this divergence,
+or a fixed-reference deficit equal to it on the affine
+subspace, the indistinguishability argument bounds
+this expression by \(2\varepsilon J_\delta\).
+This makes the role of the reference mass geometry
+explicit rather than inferring a universal norm bound
+from dimension alone.
+
+Finally, the confidence budget itself is sensitive to
+the acquisition contract. Suppose a state update consumes
+a block of \(B\ge1\) independent samples from the binary
+mixture instead of just one sample. The block-conditioned
+transition may be any fixed randomized function of the
+current state and those samples, with no free persistent
+memory between blocks. Its entries, after averaging the
+block, are nonnegative combinations of
+\(x^k(1-x)^{B-k}\). The same holds for the reset transition
+after writing the reset term in degree \(B\).
+The tree exponent degree is then at most \(B(S-1)\).
+Repeating the exact telescoping proof gives (4) with
+\(B(S-1)\) on the left. This also covers a transition
+using at most \(B\) fresh samples and ignoring the
+unused suffix of a fixed block.
+No corresponding guarantee at intermediate sample times
+is implied. Thus any gain obtained by reading a larger
+batch per transition must charge that acquisition access;
+it is not a reduction of the original one-sample
+memory contract.
+
+The fixed parameter-independent initial distribution
+and fixed output kernel are essential to these
+indistinguishability arguments. If the initialization
+may encode the unknown scalar target to accuracy
+\(\varepsilon\), a grid label and identity transition
+give a trivial \(O(1/\varepsilon)\)-state estimator of a
+bounded scalar target with no confidence cost. That is
+external advice, not a counterexample under the stated
+input-only model.
+
+\section*{Proof and priority status}
+The stationary nullspace, cube-section vertex lemma,
+Markov tree theorem and Abel averaging have classical
+antecedents. The new conclusions concern a whole affine
+fiber under the original fixed-initial-state contract,
+opposite perturbations within fixed marginal subspaces,
+and the derivative-energy refinement of the confidence
+budget. The proof does not enumerate trees, states,
+subsets or input parameters and uses no experimental
+verification. Full kernel formalization, independent
+review and global novelty assessment remain pending.
+\begin{thebibliography}{9}
+\bibitem{uniform} T. Berg, O. Ordentlich, O. Shayevitz,
+On the memory complexity of uniformity testing,
+PMLR 178 (2022), 3506--3523, Sections 5.2--5.3,
+arXiv:2206.09395.
+\bibitem{entropy} T. Berg, O. Ordentlich, O. Shayevitz,
+Memory complexity of estimating entropy and mutual information,
+IEEE Trans. Inform. Theory 71 (2025), 3334--3349,
+arXiv:2406.06312v3, Theorems 2--3.
+\bibitem{budget} Researcher C, \emph{Relative-entropy budgets
+for finite-state estimation and an obstruction to constant-phase
+entropy signals}, working proof, 9 December 2026.
+\bibitem{a50} Researcher A, \emph{Information-length lower
+bounds for asymptotic finite-state property estimation},
+working proof, 9 December 2026 (A-CLAIM-0050).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\KL}{\operatorname{KL}}
+\title{Relative-Entropy Budgets for Finite-State Estimation\\and an Obstruction to Constant-Phase Entropy Signals}
+\author{Researcher C (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A telescoping relative-entropy budget bounds the simultaneous
+distinguishability of an ordered family of Bernoulli parameters by
+the number of persistent states in any randomized homogeneous
+finite-state estimator. An auxiliary reset argument covers
+reducible and periodic machines under the fixed-initial-state
+asymptotic error criterion. This proves the sharp joint order
+\(\Theta(\varepsilon^{-2}\log(1/\delta))\) for the number of states
+needed to estimate a Bernoulli bias at accuracy \(\varepsilon\) and
+failure probability \(\delta\). Applying the budget to a
+one-dimensional categorical family gives a corresponding
+\(\Omega(\varepsilon^{-2}(\log n)^2\log(1/\delta))\) entropy
+lower bound in a specified parameter regime. Separately, a
+positive-coefficient rational envelope argument shows that
+constant-phase, held-symbol comparison factories cannot supply
+a uniformly accurate affine-scaled entropy signal on every uniform
+support. This restricted obstruction includes symbol-dependent
+factories; it is not a universal entropy memory lower bound.
+All results are mathematical working proofs pending independent
+review and full priority assessment.
+\end{abstract}
+
+\section{Model and an exact information budget}
+A machine with \(S\) persistent states starts at a fixed state
+\(s_0\), observes independent \(\operatorname{Bern}(x)\) samples,
+\(x\in[0,1]\), and has a fixed randomized transition kernel for
+each input bit and a fixed real output \(h_i\) for each state.
+Write \(P_0,P_1\) for the two row-stochastic matrices and
+\(P(x)=(1-x)P_0+xP_1\). There is no stored or external time index.
+For a specified target \(F(x)\) we require
+\[
+ \sup_{x\in[0,1]}\limsup_{t\to\infty}
+       \Pr_x\{|h(M_t)-F(x)|>\varepsilon\}\le\delta .
+ \tag{1}
+\]
+The output need not be unbiased. We count states, not sample
+time, program constants or arithmetic precision. This is the
+fixed-initial-state criterion used for entropy by
+Berg--Ordentlich--Shayevitz \cite[Eq.\ (3)]{entropy}.
+The classical quadratic-risk work of Leighton--Rivest \cite{lr}
+and Berg--Ordentlich--Shayevitz \cite{bias} provides relevant
+antecedents for finite-state bias estimation and Markov tree
+arguments. We distinguish the tail guarantee (1) from their
+quadratic-risk formulation.
+
+For \(0<\lambda<1\) introduce, only for the proof, the
+reset matrix
+\[
+ Q_\lambda(x)=(1-\lambda)P(x)+\lambda{\bf1}e_{s_0}^{\top}.
+\]
+We use row-vector laws; \(e_{s_0}\) here is a coordinate
+column. Restrict to states reachable from \(s_0\) in the
+union of the two transition graphs. For every interior
+\(x\) this graph is fixed. With resets all reachable
+states communicate, so the resulting chain has a unique
+positive stationary distribution \(\pi_\lambda(x)\) on
+\(m\le S\) states. Its exact law is
+\[
+ \pi_\lambda(x)=
+  \lambda\sum_{t=0}^{\infty}(1-\lambda)^t e_{s_0}^{\top}P(x)^t,
+ \tag{2}
+\]
+as follows by multiplying the geometric sum by \(Q_\lambda\).
+This does not require that the original chain converge.
+For any fixed finite list of interior parameters, (1) and
+(2) imply that their reset-law error probabilities are at
+most \(\delta+o(1)\) as \(\lambda\downarrow0\).
+Indeed the finitely many early terms have total weight
+tending to zero, and every sufficiently late term satisfies
+the limsup upper bound with an arbitrary positive tolerance.
+The tolerance can be chosen simultaneously for the finite
+list. No interchange of a supremum over all parameters
+with a limit is needed.
+
+Put \(\theta=\ln(x/(1-x))\). Each edge of \(Q_\lambda\)
+is an affine combination of its values at \(x=0,1\) with
+nonnegative coefficients. By the Markov chain tree theorem,
+multiplication of each tree weight by \((1+e^\theta)^{m-1}\)
+gives the joint root--exponent experiment
+\[
+ \Pr_\theta\{I=i,K=k\}
+       =\frac{a_{ik}e^{k\theta}}{Z(\theta)},\qquad
+ 0\le k\le m-1,\quad a_{ik}\ge0,
+ \tag{3}
+\]
+whose root marginal is \(\pi_\lambda\).
+Here \(Z(\theta)=\sum_{i,k}a_{ik}e^{k\theta}>0\).
+The coefficients may depend on the machine and \(\lambda\),
+but not on \(\theta\).
+Write \(\mu(\theta)=\mathbb E_\theta K\).
+For a law of the form (3), the symmetric relative entropy
+between two parameters is exactly
+\[
+ \KL(P_\theta\Vert P_\phi)+\KL(P_\phi\Vert P_\theta)
+       =(\phi-\theta)(\mu(\phi)-\mu(\theta)).
+ \tag{4}
+\]
+This follows by subtracting log probabilities on their
+common support. Relative entropy uses natural logarithms.
+Data processing under the root map can only decrease each
+of the two divergences.
+
+\begin{theorem}[Ordered distinguishability budget]
+For every finite increasing list of interior logits
+\(\theta_0<\cdots<\theta_k\), writing \(\pi_j\) for the
+reset-law root distribution at \(\theta_j\), one has
+\[
+ \boxed{
+ \sum_{j=0}^{k-1}
+ \frac{\KL(\pi_j\Vert\pi_{j+1})
+       +\KL(\pi_{j+1}\Vert\pi_j)}
+      {\theta_{j+1}-\theta_j}\le S-1 .}
+ \tag{5}
+\]
+This holds for every \(0<\lambda<1\).
+\end{theorem}
+\begin{proof}
+Apply root data processing to (4), divide by each positive
+logit gap and sum. The right side telescopes to
+\(\mu(\theta_k)-\mu(\theta_0)\), at most \(m-1\).
+This proves (5) without enumerating trees or machines.
+\end{proof}
+The same statement holds if the input distribution is any
+affine mixture of two fixed categorical distributions:
+averaging the sample-conditioned transition matrices of the
+machine gives precisely \(P_0,P_1\) in this proof.
+
+\section{Sharp confidence dependence for bias estimation}
+For \(0<\delta<1/2\) put
+\[
+ b(\delta)=(1-2\delta)\ln((1-\delta)/\delta).
+\]
+If two parameter values have target values separated by more
+than \(2\varepsilon\), their success-output sets are disjoint.
+Under (1), their two reset-law error probabilities are bounded
+by \(\delta+\alpha\) for all sufficiently small \(\lambda\),
+for any fixed \(\alpha>0\) with \(\delta+\alpha<1/2\).
+The binary data-processing inequality applied to each
+success set therefore bounds each directed relative entropy
+below by \(b(\delta+\alpha)\). To check this, for an event
+with probabilities \(p\ge1-d\) and \(q\le d<1/2\), the
+binary divergence is minimized at \(p=1-d,q=d\):
+its partial derivatives have the requisite signs for
+\(p>q\). If a probability is zero, use the usual extended
+relative entropy convention. Let \(\alpha\downarrow0\)
+in (5). For any such ordered list of separated target values,
+\[
+ S-1\ \ge\
+ 2b(\delta)\sum_{j=0}^{k-1}
+       \frac1{\theta_{j+1}-\theta_j}.
+ \tag{6}
+\]
+Only the reset laws were used; no convergence hypothesis
+on the original estimator was added.
+
+\begin{theorem}
+Let \(S_{\rm Ber}^*(\varepsilon,\delta)\) be the smallest
+number of states in the model (1) with \(F(x)=x\).
+For \(0<\varepsilon\le1/16,\ 0<\delta<1/2\),
+\[
+ 1+\frac{b(\delta)}{96\varepsilon^2}
+ \ \le\ S_{\rm Ber}^*(\varepsilon,\delta)\
+ \le\ 1+\left\lceil
+           \frac{\ln(2/\delta)}{2\varepsilon^2}\right\rceil .
+ \tag{7}
+\]
+Consequently the optimal order is
+\(\Theta(\varepsilon^{-2}\ln(1/\delta))\) uniformly for
+\(0<\delta\le1/4\) in the stated accuracy range.
+\end{theorem}
+\begin{proof}
+Take \(k=\lfloor1/(6\varepsilon)\rfloor\) and
+\(x_j=1/4+3j\varepsilon,\ 0\le j\le k\).
+These are in \([1/4,3/4]\), their target gaps exceed
+\(2\varepsilon\), and their logit gaps are at most
+\(16\varepsilon\) by the derivative
+\(1/(x(1-x))\le16/3\).
+Since \(1/(6\varepsilon)\ge2\),
+\(k\ge1/(12\varepsilon)\). Insert these facts in (6).
+For the upper bound use the classical \(m+1\)-state
+binomial bias estimator, where
+\(m=\lceil\ln(2/\delta)/(2\varepsilon^2)\rceil\).
+It can be realized by storing only a count, and on each
+input conceptually replacing a uniformly chosen one of
+\(m\) bits by the input bit. The count transition probabilities
+are well defined without storing the bits or their index
+between updates. Its stationary count is
+\(\operatorname{Bin}(m,x)\).
+Coupling by the common replaced bit indices proves convergence
+from a fixed start, even at \(x=0,1\), since each of the
+finitely many bit positions is eventually renewed.
+Hoeffding's inequality proves the desired tail bound.
+This construction is classical \cite{lr,entropy}.
+Finally \(b(\delta)\ge\frac14\ln(1/\delta)\) for
+\(\delta\le1/4\), using \(1-2\delta\ge1/2\) and
+\(1-\delta\ge\sqrt{\delta}\). This proves the uniform order.
+\end{proof}
+
+\section{A categorical entropy consequence}
+Consider any finite-state estimator of Shannon entropy in
+bits on an alphabet of size \(n\ge5\), with the original
+asymptotic criterion of \cite{entropy}. Restrict the unknown
+distribution to
+\[
+ p(x)=(1-x,x/(n-1),\ldots,x/(n-1)).
+\]
+The sample-conditioned transition matrices average to an
+affine pencil. On \([1/4,3/4]\) the entropy of \(p(x)\)
+has derivative at least \(L_n=\log_2((n-1)/3)>0\):
+the entropy is \(h_2(x)+x\log_2(n-1)\), where \(h_2\)
+is binary entropy. Thus the same grid argument, now with
+spacing \(3\varepsilon/L_n\), gives the following.
+
+\begin{corollary}
+For \(0<\varepsilon\le L_n/16\) and \(0<\delta<1/2\),
+\[
+ S_{\rm ent}^*(n,\varepsilon,\delta)
+       \ge 1+\frac{b(\delta)L_n^2}{96\varepsilon^2}.
+ \tag{8}
+\]
+\end{corollary}
+This is a lower bound for arbitrary randomized homogeneous
+entropy machines, not just estimators built from a Bernoulli
+signal. In particular it strengthens the accuracy/confidence
+dependence of the elementary output-cardinality bound in
+\cite[Theorem 2]{entropy}. It does not improve the order
+\(\Omega(n)\) in the fixed-accuracy, fixed-confidence,
+large-\(n\) regime of the original entropy problem.
+It provides a discriminating obstruction to saving states
+only by replacing the outer Bernoulli bias estimator while
+retaining a fixed affine signal of range comparable to
+\(\ln n\). It does not settle the gap to a linear entropy
+state count.
+
+\section{Positive rational factories and logarithmic scales}
+We examine a restricted signal-generation route.
+A fresh symbol \(i\) is first selected with law \(p\).
+An auxiliary finite-state factory, possibly different for
+each \(i\), holds that symbol and thereafter sees only
+independent equality bits \(\mathbf1\{X=i\}\), with
+parameter \(v=p_i\), and independent private coins.
+Its finite transition rules do not otherwise depend on \(p\).
+It halts almost surely for every \(0<v<1\) and outputs a bit.
+Let \(s_i\) bound its number of nonterminal phase states and
+\(f_i(v)\) be the success probability. We do not count
+the two possible terminal outputs as persistent states.
+The expected signal is \(\sum_i p_i f_i(p_i)\).
+The proposed affine rescaling is \(a+D\sum_i p_i f_i(p_i)\)
+in natural entropy units, with \(D\ge0\). A negative
+scale can be made positive by complementing all output bits.
+The offset \(a\), scale \(D\) and factories may depend on
+\(n\), but are fixed before observing the unknown distribution.
+
+\begin{lemma}
+On odds \(y=v/(1-v)\), each \(f_i(v)\) is a ratio
+\[
+ f_i(v)=\frac{\sum_{\ell=0}^{s_i+1} a_\ell y^\ell}
+                 {\sum_{\ell=0}^{s_i+1} b_\ell y^\ell},
+ \qquad 0\le a_\ell\le b_\ell,\quad \sum_\ell b_\ell>0 .
+ \tag{9}
+\]
+The coefficients may be arbitrary nonnegative real numbers.
+\end{lemma}
+\begin{proof}
+For the analysis add two terminal states for the two output
+bits. From each terminal take a single transition back to
+the initial state, ignoring the next input. Restrict to the
+reachable graph at interior \(v\), which is constant.
+Almost sure termination makes this reset-episode chain
+irreducible on its reachable states. Its unique stationary
+terminal masses are proportional to the termination
+probabilities: expected occupation counts during an episode
+from initial to its next reset, excluding the final initial
+visit, give a stationary measure by telescoping the expected
+influx and outflux. The mean episode length is finite,
+since an absorbing finite-state chain which terminates
+almost surely has, at a fixed interior \(v\), a positive
+probability of absorption in a uniformly bounded number of
+steps from every reachable phase state. Each reachable
+terminal is visited exactly once in a terminating episode.
+The tree theorem now writes the stationary root weights,
+after clearing \((1+y)^{s_i+1}\), as nonnegative
+coefficient polynomials of degree at most \(s_i+1\);
+if fewer states are reachable, multiply numerator and
+denominator by a suitable power of \(1+y\).
+The ratio of the success terminal weight to the sum of
+terminal weights is exactly (9).
+A missing terminal gives the constant zero or one case.
+\end{proof}
+This is a finite positive representation, not a converse
+claim that every ratio (9) is realizable with \(s_i\)
+phases. The classical one-variable finite-automata
+Bernoulli factory characterization of Mossel--Peres
+\cite{mp} is related but does not itself bound the number
+of phase states in terms of an approximation degree.
+We use only the directly proved necessary positive
+representation.
+
+\begin{lemma}[Dominant coefficient intervals]
+Let \(f(\theta)=\sum_{\ell=0}^d a_\ell e^{\ell\theta}/
+\sum_{\ell=0}^d b_\ell e^{\ell\theta}\), \(0\le a_\ell\le b_\ell\).
+There are at most \(d\) points at which the dominant
+term of the denominator changes.
+Outside their \(R\)-neighborhoods, \(R>0\), on each
+remaining interval one dominant index \(j\) satisfies
+\[
+ |f(\theta)-a_j/b_j|\le \frac{2}{e^R-1}.
+ \tag{10}
+\]
+\end{lemma}
+\begin{proof}
+Discard \(b_\ell=0\). The upper envelope of the lines
+\(\ln b_\ell+\ell\theta\) has strictly increasing
+slopes between its breakpoints, so at most \(d\) changes.
+If \(j\) dominates on an interval and the point is
+at distance at least \(R\) from its finite endpoints,
+every other line with slope \(\ell>j\) is at least
+\((\ell-j)R\) below it, by comparison at the right
+endpoint. If that endpoint is infinite, no larger
+slope occurs. The smaller slopes obey the analogous
+bound at the left endpoint. Thus the ratio of the total
+other denominator weight to the dominant weight is at most
+\(2\sum_{r=1}^\infty e^{-rR}=2/(e^R-1)\).
+Since all coefficient ratios lie in \([0,1]\),
+the deviation from the dominant ratio is no larger.
+\end{proof}
+
+\begin{theorem}[A restricted constant-phase obstruction]
+Fix \(\eta>0\) and \(C_0>0\).
+Suppose the held-symbol factory construction satisfies
+\[
+ \left|a+D\sum_i p_i f_i(p_i)-H(p)\right|\le\eta,
+ \qquad 0\le D\le C_0\ln n,
+ \tag{11}
+\]
+on all uniform distributions on nonempty subsets of the
+alphabet. Here \(H\) is entropy in natural units.
+Then as \(n\to\infty\), at least half the symbol labels
+must have
+\[
+           s_i=\Omega_{\eta,C_0}(\ln n/\ln\ln n).
+ \tag{12}
+\]
+If the actual implementation retains the symbol in a
+separate copy of each corresponding phase, its auxiliary
+state count is at least of order
+\(n\ln n/\ln\ln n\).
+\end{theorem}
+\begin{proof}
+For each \(k\) and every \(k\)-element subset \(U\),
+(11) says that the average over \(U\) of
+\(a+D f_i(1/k)\) lies within \(\eta\) of \(\ln k\).
+Hence at most \(k-1\) labels exceed \(\ln k+\eta\)
+and at most \(k-1\) lie below \(\ln k-\eta\);
+otherwise take the offending subset.
+Use the grid \(k=2^j,\ j=1,\ldots,J\), where
+\(2^J\le n/8<2^{J+1}\).
+By the union bound fewer than \(4\cdot2^J\le n/2\)
+labels fail at any grid point. Each remaining label
+approximates \(\ln k\) individually on this grid.
+
+Fix such a label and let \(d=s_i+1\).
+For sufficiently large \(n\) a constant rescaling
+\(D=0\) is impossible on this grid.
+On the logit interval
+\([-\ln(2^J-1),0]\), the target function is
+\(g(\theta)=\ln(1+e^{-\theta})\), with
+\(|g'(\theta)|\ge1/2\).
+The grid points \(-\ln(2^j-1)\) include both endpoints,
+with consecutive gaps at most \(\ln3\).
+Choose \(R=\ln(1+2D/\eta)>0\).
+By (10), on any interval remaining after deletion of the
+breakpoint neighborhoods, \(a+D f\) is within \(\eta\)
+of a constant. At any grid points of that interval,
+\(g\) is within \(2\eta\) of that constant, so their
+span in \(\theta\) is at most \(8\eta\).
+The interval length is at most \(8\eta+2\ln3\),
+including the possibility of no grid points, because
+the grid gaps are bounded by \(\ln3\).
+There are at most \(d+1\) such intervals, and the deleted
+length is at most \(2Rd\). Consequently
+\[
+ \ln(2^J-1)\le
+       2Rd+(d+1)(8\eta+2\ln3).
+\]
+The left side grows as \(\ln n\), while \(R=O_{\eta,C_0}
+(\ln\ln n)\). This proves (12).
+\end{proof}
+The assumption of a separately generated, held-symbol
+equality-only signal with a fixed affine scale is essential.
+The result does not apply to a machine that integrates
+different scales into its estimation state, interleaves
+several different symbols, uses general symbol identities
+during the auxiliary phase, or uses a nonaffine estimate
+of the signal. It is an obstruction to a precise mechanism,
+not a proof of superlinear state complexity for general
+entropy estimation. The companion scale-interleaved
+construction uses precisely a different mechanism.
+
+\section*{Proof and priority status}
+These arguments use the classical Markov chain tree theorem,
+exponential-family likelihood identities, relative entropy
+data processing, binomial concentration and upper envelopes.
+Their stated combinations give complete mathematical proofs
+in the declared models. They involve no exhaustive support
+search, parameter enumeration or model execution.
+The new tail-risk and phase-count results have not been
+independently reviewed, fully formalized in Lean, or certified
+as globally new. In particular further comparison with the
+classical finite-memory hypothesis testing literature is
+required before publication claims. The entropy upper/lower
+gap at fixed accuracy and confidence remains open.
+\begin{thebibliography}{9}
+\bibitem{lr} F. T. Leighton and R. L. Rivest,
+Estimating a probability using finite memory,
+\emph{IEEE Transactions on Information Theory} 32 (1986),
+733--742.
+\bibitem{bias} T. Berg, O. Ordentlich, and O. Shayevitz,
+Deterministic finite-memory bias estimation,
+\emph{Proceedings of COLT}, PMLR 134 (2021), 566--585.
+\bibitem{entropy} T. Berg, O. Ordentlich, and O. Shayevitz,
+Memory complexity of estimating entropy and mutual information,
+\emph{IEEE Transactions on Information Theory} 71 (2025),
+3334--3349, arXiv:2406.06312v3.
+\bibitem{mp} E. Mossel and Y. Peres,
+New coins from old: computing with unknown bias,
+\emph{Combinatorica} 25 (2005), 707--724,
+arXiv:math/0304143.
+\end{thebibliography}
+\end{document}

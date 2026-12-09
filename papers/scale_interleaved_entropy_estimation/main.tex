@@ -1,0 +1,676 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\title{Scale-Interleaved Finite-State Entropy Estimation\\by Stationary Log-Ratio Accumulation}
+\author{Researcher C (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a randomized time-homogeneous entropy estimator
+which replaces the product of an outer binomial counter
+and a separately retained quadrature scale by one
+birth--death position. Local stationary ratios accumulate
+a logarithmic resolvent integral over each block of scales.
+A positive truncated exponential turns a single-scale
+Bernoulli signal into the required ratio, and a
+regenerative occupation identity proves concentration at
+ordinary sample times, not just completed cycles.
+For fixed additive accuracy and failure probability,
+the state bound is
+\(O(n(\ln n)^2\ln\ln n/\ln\ln\ln n)\) as \(n\to\infty\),
+improving our preceding \(O(n(\ln n)^3)\) working upper
+bound in the same asymptotic model. We do not claim a
+corresponding improvement in sample complexity or optimality
+of this state bound. The construction is symbolic,
+requires no numerical optimization, and is subject to
+independent review and full priority comparison.
+\end{abstract}
+
+\section{Resource model and the operation being removed}
+We use the exact finite-memory entropy problem of
+Berg--Ordentlich--Shayevitz \cite[Eq.\ (3)]{berg}.
+A fixed finite-state machine starts at a predetermined state,
+uses a randomized time-invariant transition depending on
+the next sample from an unknown categorical distribution
+\(p\) on \(n\) labels, and outputs a fixed real estimate for
+each state. The objective is
+\[
+ \sup_p\limsup_{t\to\infty}
+       \Pr_p(|\widehat H_2(M_t)-H_2(p)|>\varepsilon)
+              \le\delta .
+ \tag{1}
+\]
+Here \(H_2\) is entropy in bits, \(0<\varepsilon\le1\)
+and \(0<\delta<1\). Private randomization and fixed program
+constants are permitted, but no free clock or persistent
+index is available.
+
+The earlier resolvent-race construction \cite{races}
+generates a Bernoulli signal by choosing an independent
+logarithmic scale and retaining a symbol while a geometric
+race runs. It then uses a binomial count of order
+\((\ln n)^2\) to estimate the signal probability at
+precision \(1/\ln n\). The product of the count and the
+scale information accounts for a factor \((\ln n)^3\).
+The new construction does not improve that outer
+Bernoulli estimator. It removes the separate expectation
+estimation operation by accumulating logarithms of
+stationary transition ratios across scales. We count all
+positions in this enlarged chain and all phases within an
+episode. Sample time, transition description, randomness
+and arithmetic formation are different costs.
+
+\section{Quadrature and a positive exponential coin}
+Let \(\eta=\varepsilon\ln2\), and use natural entropy
+\(H=(\ln2)H_2\) throughout the analysis. Put
+\[
+ A=\ln(16/\eta),\quad B=\ln(16n/\eta),\quad
+ D=A+B=\ln(256n/\eta^2).
+\]
+Choose an integer \(L\ge16D/\eta\) (specified below),
+and use \(t_j=-A+jD/L,\ 0\le j<L\).
+For \(v>0\) set \(g_v(t)=1/(1+v e^t)\).
+The elementary identity
+\[
+ -\ln v=\int_{\R}(g_v(t)-g_1(t))\,dt
+\]
+gives the following uniform approximation:
+\[
+ \left|H(p)-D(\bar\theta-\theta_0)\right|
+                  \le\eta/4,\qquad
+ \theta_j=\sum_{i:p_i>0} p_i g_{p_i}(t_j),\quad
+ \bar\theta=\frac1L\sum_j\theta_j,\quad
+ \theta_0=\frac1L\sum_j g_1(t_j).
+ \tag{2}
+\]
+For completeness, the two tails after averaging have
+total integral at most \(e^{-A}+n e^{-B}=\eta/8\).
+Each monotone bounded \(g_v\) has Riemann sum error at
+most \(D/L\); the difference has error at most
+\(2D/L\le\eta/8\). Zero-probability symbols are not sampled
+and need no logarithm evaluation.
+
+At a fixed \(j\), a \(\operatorname{Bern}(\theta_j)\)
+signal is generated without storing the scale separately
+if the current estimation position already determines \(j\).
+Select a fresh symbol \(i\) from \(p\). On each subsequent
+sample, independently succeed with probability
+\(\rho_j=e^{-t_j}/(1+e^{-t_j})\); if not, fail when
+the sample equals \(i\), and otherwise continue.
+The probability of success conditional on \(i\) is
+\(\rho_j/(\rho_j+(1-\rho_j)p_i)=g_{p_i}(t_j)\).
+The conditional mean duration after selecting \(i\)
+is at most \(1/\rho_j\le1+16n/\eta\). This is the
+same single-scale race as \cite{races}.
+
+Define \(E_s(z)=\sum_{r=0}^{s} z^r/r!\) and choose
+an integer \(s\ge1\) with
+\((s+1)!\ge 4eD/\eta\).
+For \(0\le z\le1\), Taylor's remainder and
+\(E_s(z)\ge1\) give
+\[
+ 0\le z-\ln E_s(z)
+   =\ln\!\left(1+\frac{e^z-E_s(z)}{E_s(z)}\right)
+   \le \frac{e}{(s+1)!}\le\frac{\eta}{4D}.
+ \tag{3}
+\]
+Set
+\[
+ \tau=\frac1L\sum_{j=0}^{L-1}\ln E_s(\theta_j).
+\]
+Then \(\tau\in[0,1]\), and (2)--(3) give
+\[
+             |H(p)-D(\tau-\theta_0)|\le\eta/2.
+ \tag{4}
+\]
+
+We can generate a bit \(B_j\) of success probability
+\(E_s(\theta_j)/E_s(1)\) with at most \(s\) single-scale
+races per episode. Draw \(r\in\{0,\ldots,s\}\) with
+probability \(1/(r!E_s(1))\), and require \(r\)
+independent successes of the race, stopping at the first
+failure. For \(r=0\) the outcome is success immediately.
+The product probability conditional on \(r\) is \(\theta_j^r\),
+so the required probability is exact. Each new race uses a
+fresh selected symbol and fresh independent observations;
+independence of subsequent observations after an almost
+surely finite stopping time follows by conditioning on each
+possible stopping time in the i.i.d. stream. Only the
+remaining count \(r\) and the currently held symbol are
+stored during this episode. The phase rules before its
+final output depend on \(j\) but not on the estimate level
+defined next. The expected number of samples in the episode
+is finite, bounded for example by
+\(1+s(2+16n/\eta)\).
+
+\section{One birth--death position instead of two counters}
+Put \(M=\lceil8D/\eta\rceil\).
+Let \(\gamma=\ln(1+2/\delta)>0\) and choose
+\[
+ L=\left\lceil\max\{16D/\eta,\ \gamma M\}\right\rceil .
+\]
+The outer position is \(k=aL+j\), where
+\(0\le a\le M,\ 0\le j<L\).
+The level \(a\) is the estimated signal on the grid
+\(q_a=a/M\); the phase \(j\) selects the quadrature scale
+in (2). The position counts both, and neither is retained
+outside this position as a separate persistent counter.
+
+At each episode start at position \(k\), generate \(B_j\)
+by the preceding positive exponential coin. On completion,
+use fresh private randomness to make an upward move
+with probability \(c E_s(1)e^{-q_a} B_j\), a downward
+move with probability \(c\), or otherwise hold, where
+\(c=1/8\). Suppress moves crossing the first or last
+position (their probability is added to holding).
+These are legitimate conditional probabilities because
+\(E_s(1)\le e<3\) and \(q_a\ge0\).
+The embedded chain of positions at episode starts
+has, except for the suppressed moves,
+\[
+ b_k=cE_s(\theta_j)e^{-q_a},\qquad d_k=c .
+ \tag{5}
+\]
+Every adjacent pair of positions communicates.
+Its stationary weights \(\pi_k>0\) satisfy
+\(\pi_{k+1}/\pi_k=b_k/c\).
+Indeed these ratios give detailed balance for each
+adjacent pair and, after normalization, stationarity.
+No explicit computation of \(\pi\) is performed by the
+machine or required for its formation.
+
+Fix the scale \(j\). Across a full block from
+\(k=aL+j\) to \(k+L=(a+1)L+j\), \(a<M\),
+the sum of the \(L\) logarithmic ratios in (5) is
+\[
+ L\tau-(L-j)a/M-j(a+1)/M
+       =(L/M)(M\tau-a-j/L).
+\]
+Consequently, conditional on \(j\) in the embedded chain,
+\[
+ \pi(a\mid j)\ \propto\
+  \exp\left(-\frac{L}{2M}(a-m_j)^2\right),
+ \qquad m_j=M\tau+\frac12-\frac jL .
+ \tag{6}
+\]
+Thus every phase has a discrete Gaussian-shaped stationary
+level distribution with center within \(1/2\) of \(M\tau\).
+This exact relation is the reason no separate outer
+binomial expectation machine is needed.
+
+\begin{lemma}[Phasewise concentration]
+For every \(j\), the embedded stationary conditional
+law satisfies \(\Pr(|a-M\tau|>2\mid j)\le\delta\).
+\end{lemma}
+\begin{proof}
+Since \(m_j\in[-1/2,M+1/2]\), there is an integer
+\(a_0\in[0,M]\) with \(|a_0-m_j|\le1/2\).
+In particular \(|a_0-M\tau|\le1\).
+If \(|a-M\tau|>2\) then \(|a-a_0|\ge2\).
+For integer \(r=|a-a_0|\ge2\), the difference
+\((a-m_j)^2-(a_0-m_j)^2\) is at least \(r^2-r\).
+Using the weight at \(a_0\) as a lower bound on the
+normalizer in (6), the tail is at most
+\[
+ 2\sum_{r=2}^{\infty}e^{-(L/M)(r^2-r)/2}
+ \le 2\sum_{r=2}^{\infty}e^{-\gamma(r-1)}
+ =\frac{2}{e^\gamma-1}=\delta .
+\]
+There are at most two labels at each such distance, and
+truncation to \([0,M]\) can only remove terms from this
+upper bound.
+\end{proof}
+
+\section{Ordinary-time stationarity and complete state count}
+Episode duration may depend on the success/failure outcome
+and on the scale \(j\). Consequently the embedded stationary
+law is not necessarily the law at an ordinary sample time.
+We use an occupation identity rather than assume independent
+durations.
+
+\begin{lemma}[Regenerative occupation balance]
+Let a finite Markov chain have designated start states
+indexed by \(k\). From a start \(k\), an episode ends at the
+next visit to any start state, at a strictly positive and
+integrable stopping time \(T\). Let \(P^*\) be its
+embedded transition matrix and let \(\pi\) be stationary
+for \(P^*\).
+For each state \(z\), put
+\[
+       w(z)=\sum_k\pi_k
+                  \mathbb E_k\sum_{t=0}^{T-1}{\bf1}\{Z_t=z\}.
+\]
+Then \(w/\sum_z w(z)\) is a stationary law of the
+ordinary-time chain. If throughout the episode the
+stored position remains \(k\), its ordinary-time marginal
+is proportional to \(\pi_k\mathbb E_k T\).
+\end{lemma}
+\begin{proof}
+Let \(P\) denote the one-step ordinary transition.
+For a fixed \(z\), conditioning on each state before
+the stopping time gives
+\[
+ \begin{split}
+ (wP)(z)
+ &=\sum_k\pi_k\mathbb E_k
+                 \sum_{t=0}^{T-1}P(Z_t,z)\\
+ &=\sum_k\pi_k\mathbb E_k
+                 \sum_{t=1}^{T}{\bf1}\{Z_t=z\}\\
+ &=w(z)+\sum_k\pi_k
+     \left(\Pr_k(Z_T=z)-{\bf1}\{Z_0=z\}\right)=w(z).
+ \end{split}
+\]
+The last difference is zero at nonstart states and is
+zero at start states by \(\pi P^*=\pi\).
+The integrable lengths justify the expectation sums.
+Summing occupancy over states with stored position \(k\)
+gives exactly \(\pi_k\mathbb E_k T\).
+\end{proof}
+
+Implement the episode with the following finite states for
+each position \(k\):
+one start state, up to \(s\) states waiting to select a
+fresh symbol for another race, and \(sn\) states retaining
+the remaining count and a symbol.
+At a start transition choose the number of required
+successes with the fixed factorial weights above; use
+the current fresh sample to select the first symbol if
+the number is positive. If it is zero, complete the
+positive exponential coin in that transition and make
+the prescribed position move.
+In a race state, either continue, finish with failure
+and update position, or finish a successful race and,
+if further successes are required, go to the
+corresponding symbol-selection state. The next fresh
+sample at a selection state selects that symbol.
+The final update and all coin choices at one transition
+are part of its fixed randomized transition rule.
+There is no hidden phase counter or retained sample.
+
+All internal states carry the current position unchanged
+until the terminal position update. Their transition
+rules, including the decision to stop the positive
+exponential coin, depend on the scale \(j\), the auxiliary
+state and the observed sample, not the level \(a\).
+The final choice of move depends on \(a\) but consumes
+no additional sample or stored phase. Hence the mean
+episode duration \(\ell_j(p)\) is independent of \(a\).
+The occupation lemma gives ordinary-time position
+masses proportional to \(\pi_{aL+j}\ell_j(p)\).
+Conditional on \(j\), the level distribution is therefore
+exactly (6). The phasewise tail bound remains valid under
+any mixture of these phase laws.
+
+For each \(p\), every reachable internal state finishes
+its episode almost surely; all start states communicate
+by (5). Every reachable internal state can be reached from
+a start, so the reachable chain is irreducible. Add
+laziness with probability \(1/2\), by ignoring the next
+sample and retaining the state. This preserves the
+stationary law and gives an aperiodic chain on exactly
+the reachable states. Starting from the predetermined
+start state at position zero, its law converges to
+stationarity for every \(p\), including distributions
+with zero-probability symbols. Laziness is not required
+in the embedded-ratio calculation; it is added to the
+ordinary chain after the stationary law has been proved.
+
+Output at every ordinary state with level \(a\) the
+fixed estimate
+\[
+ \widehat H_2=
+ \frac1{\ln2}\operatorname{clip}_{[0,\ln n]}
+                  \bigl(D(a/M-\theta_0)\bigr).
+\]
+On the event \(|a-M\tau|\le2\) the unscaled
+entropy error is at most
+\(2D/M+\eta/2\le3\eta/4\) by (4).
+Clipping cannot increase the error. The stationary
+failure probability is at most \(\delta\), uniformly
+in \(p\). Convergence gives exactly (1), with the
+order of supremum and limsup retained.
+
+\begin{theorem}
+The entropy problem (1) admits the explicit state bound
+\[
+ \boxed{\quad S_{\rm ent}^*(n,\varepsilon,\delta)
+       \le (M+1)L\,[1+s(n+1)] .\quad}
+ \tag{7}
+\]
+Here \(D,M,L,s\) have the stated explicit definitions.
+For fixed positive \(\varepsilon,\delta\), this gives
+\[
+ S_{\rm ent}^*(n,\varepsilon,\delta)
+  =O_{\varepsilon,\delta}
+  \left(n(\ln n)^2\frac{\ln\ln n}{\ln\ln\ln n}\right)
+                 \qquad(n\to\infty).
+ \tag{8}
+\]
+\end{theorem}
+\begin{proof}
+The preceding construction and stationary proof give
+(7) with every phase counted. For fixed tolerances,
+\(D,M,L=\Theta(\ln n)\).
+Choosing the least \(s\ge1\) with
+\((s+1)!\ge4eD/\eta\) gives
+\(s=O(\ln D/\ln\ln D)\); for example the last
+\(\lfloor(s+1)/2\rfloor\) factors in the factorial
+are all at least \((s+1)/2\).
+This proves (8) for sufficiently large \(n\).
+The explicit bound (7), not iterated logarithms, applies
+at small \(n\).
+\end{proof}
+
+\section{A symbolic bound on ordinary-time convergence}
+The preceding state theorem does not require rapid convergence.
+Nevertheless, we can control the internal block barriers
+without numerical search or extra persistent states.
+For this section choose \(L=2^h\) to be the least power
+of two above the specified lower bound on \(L\), and
+take \(\gamma=\ln(1+4/\delta)\) in place of
+\(\ln(1+2/\delta)\), so the stationary error budget
+is \(\delta/2\).
+Use the same grid of \(L\) quadrature points, but visit
+them in bit-reversal order \(\sigma\): reverse the
+\(h\) binary digits of the integer \(j\) to obtain
+\(\sigma(j)\).
+This is a fixed permutation of program indices, not a
+new retained index. The block-ratio proof (6) is unchanged
+because each block still visits every scale exactly once;
+the mean duration for a position's phase is that of its
+assigned scale. The state bound retains its order,
+with \(L\) increased by less than a factor two relative
+to the prescribed real lower bound.
+
+Write \(F_i=\ln E_s(\theta_i)\) in the original ordered
+grid, so \(1\ge F_0\ge\cdots\ge F_{L-1}\ge0\)
+and \(\tau=L^{-1}\sum_iF_i\).
+For every prefix length \(j\in\{0,\ldots,L\}\) and every
+threshold \(u\in\{0,\ldots,L\}\),
+\[
+ \left|\#\{0\le i<j:\sigma(i)<u\}-ju/L\right|\le h .
+ \tag{9}
+\]
+Indeed a proper prefix is a disjoint union of at most
+\(h\) aligned dyadic blocks. The reversal of any
+aligned block of length \(2^r\) is an arithmetic
+progression of that cardinality and spacing \(L/2^r\).
+Its number of elements below \(u\) differs from
+\(2^r u/L\) by less than one. The complete prefix
+has discrepancy zero. Summing proves (9).
+By summation by parts against the nonnegative
+differences \(F_i-F_{i+1}\), this implies
+\[
+ \left|\sum_{i<j}F_{\sigma(i)}-j\tau\right|\le h .
+ \tag{10}
+\]
+This replaces an uncontrolled sum of within-block
+deviations by a logarithmic error, for every unknown
+input law and every prefix, not merely on average.
+
+Let \(K=(M+1)L\) be the number of outer positions,
+and \(k=aL+j\). Their embedded stationary weights obey
+\[
+ \ln(\pi_k/\pi_0)
+  = La\tau-\frac{La(a-1)}{2M}
+        +\sum_{i<j}F_{\sigma(i)}-\frac{ja}{M}.
+\]
+Define the concave quadratic
+\[
+ \psi(k)=\tau k-\frac{k(k-L)}{2ML},\qquad
+ \beta=h+\frac{L}{8M}.
+\]
+Writing \(z=j/L\), the difference between the last
+display for \(\ln(\pi_k/\pi_0)\) and \(\psi(k)\)
+equals
+\[
+ \sum_{i<j}F_{\sigma(i)}-j\tau
+                  +\frac{L}{2M}(z^2-z),
+\]
+of absolute value at most \(\beta\).
+Thus the embedded stationary law is uniformly comparable
+to a unimodal discrete quadratic potential. More precisely,
+if \(\psi(i')\le\psi(i)\), then
+\(\pi_{i'}\le e^{2\beta}\pi_i\).
+Also the ratio of any two adjacent embedded weights is
+between \(e^{-1}\) and \(e\), by (5).
+
+\begin{lemma}[An outer path inequality]
+For any real vector \(u_k\) on the \(K\) positions,
+\[
+ \operatorname{Var}_{\pi}(u)
+ \le K^2 e^{2\beta+1}
+       \sum_{k=0}^{K-2}\pi_k(u_{k+1}-u_k)^2 .
+ \tag{11}
+\]
+\end{lemma}
+\begin{proof}
+Expand variance as
+\(\sum_{a<b}\pi_a\pi_b(u_b-u_a)^2\).
+Each difference is a sum along the interval of
+adjacent edges; Cauchy--Schwarz bounds its square by
+\(K\) times the sum of their squared differences.
+For edge \(k,k+1\), the resulting weight of crossing
+pairs is the product of the left and right masses.
+Since the quadratic \(\psi\) is unimodal on the integer
+interval, either the left side has every \(\psi(i)\le
+\psi(k)\), or the right side has every
+\(\psi(i)\le\psi(k+1)\).
+The smaller of the two masses is therefore at most
+\(K e^{2\beta}\max(\pi_k,\pi_{k+1})
+\le K e^{2\beta+1}\pi_k\).
+The other mass is at most one. Sum the resulting
+edge bounds to obtain (11).
+\end{proof}
+
+We next transfer (11) to the ordinary chain, including
+all its auxiliary states. Put
+\[
+ \rho_*=(1+16n/\eta)^{-1},\qquad
+ B_*=1+s(2+16n/\eta).
+\]
+Here \(B_*\) is the uniform expected episode-length
+bound established above. Use the nonlazy ordinary
+kernel \(P\) and its stationary distribution \(\mu\)
+from the occupation lemma. Set
+\(\bar\ell=\sum_k\pi_k\ell_{\sigma(j(k))}\), so
+\(\mu(\mathrm{start}\ k)=\pi_k/\bar\ell\).
+For functions \(f\) on reachable ordinary states define
+\[
+ {\cal E}(f)=\tfrac12\sum_{z,z'}\mu_zP(z,z')
+                           (f(z)-f(z'))^2 .
+\]
+This is a nonnegative quadratic form; no reversibility
+of \(P\) is assumed.
+
+Write \(f_0(k)=f(\mathrm{start}\ k)\).
+In an ordinary start-to-start transition the sampled
+factorial count can be zero.
+Its probability is \(w_0=1/E_s(1)\);
+the resulting upward move has probability
+\(w_0cE_s(1)e^{-q_a}=c e^{-q_a}\ge c/e\)
+for every \(k<K-1\).
+Retaining just these forward edges in \({\cal E}\) gives
+\[
+ {\cal E}(f)\ge
+ \frac{c}{2e\bar\ell}
+       \sum_{k=0}^{K-2}\pi_k(f_0(k+1)-f_0(k))^2.
+ \tag{12}
+\]
+By the occupation lemma the ordinary position marginal
+has weights \(\pi_k\ell_{\sigma(j(k))}/\bar\ell\).
+Therefore the variance of the function \(f_0(k)\),
+under the ordinary law, is at most
+\(B_*/\bar\ell\) times its variance under \(\pi\).
+Combining (11)--(12) bounds that variance by
+\[
+             \frac{2e^{2\beta+2}B_*K^2}{c}{\cal E}(f).
+ \tag{13}
+\]
+
+For internal phases there is a separate direct comparison.
+Let \(w_r=1/(r!E_s(1))\).
+A race with remaining count \(r\ge1\) can be entered
+at most once in an episode, and only if the initial
+factorial count is at least \(r\).
+The probability of that event is at most
+\(\sum_{q\ge r}w_q\le2w_r\), since successive ratios
+thereafter are at most \(1/2\).
+Its selected symbol has the fresh law \(p\),
+and its mean number of visits before exit is at most
+\(1/\rho_*\).
+It follows from ordinary occupancy that
+\[
+ \mu(\mathrm{race}\ k,r,i)
+ \le \frac{2}{\rho_*}\mu(\mathrm{start}\ k)w_r p_i .
+\]
+On the other hand, the nonlazy kernel has exactly the
+direct probability \(w_r p_i\) of entering that race
+from start \(k\). Hence the sum over race states of
+\(\mu_z(f(z)-f_0(k(z)))^2\) is at most
+\(4{\cal E}(f)/\rho_*\).
+
+A symbol-selection state with remaining count \(r\)
+has incoming mass only from successful exits of races
+with remaining count \(r+1\) at the same position.
+Its stationary mass is precisely the sum of these
+incoming masses, because it has no self-loop in the
+nonlazy chain. Compare its function value to start
+through those incoming race states, using
+\((u+v)^2\le2u^2+2v^2\).
+The first sum of squared differences is bounded by
+\(4{\cal E}(f)\), from the incoming directed edges.
+The second is bounded by \(8{\cal E}(f)/\rho_*\),
+since the success-exit probability is at most one and
+each incoming race has at most one such selection
+successor. This accounts for every internal phase
+without needing a lower bound on the positive \(p_i\).
+In total,
+\[
+ \sum_z\mu_z(f(z)-f_0(k(z)))^2
+       \le (4+12/\rho_*){\cal E}(f).
+ \tag{14}
+\]
+
+Combining (13)--(14) with
+\(\operatorname{Var}_\mu(f)\le
+2\sum_z\mu_z(f(z)-f_0(k(z)))^2+
+2\operatorname{Var}_\mu(f_0(k(z)))\) proves
+\[
+ \operatorname{Var}_\mu(f)\le C_*{\cal E}(f),
+ \qquad
+ C_*=8+24/\rho_*+
+                   4e^{2\beta+2}B_*K^2/c .
+ \tag{15}
+\]
+The bound holds for every \(p\), on its own reachable
+state set. Zero-probability symbols need not be included.
+
+\begin{theorem}[Uniform finite-time guarantee for the reordered chain]
+With the dyadic grid and stationary error budget \(\delta/2\)
+just specified, the same state construction attains error
+probability at most \(\delta\) at every integer sample time
+\[
+ t\ge 4C_*\left(\ln(1/\delta)+
+                   \tfrac12(K+\ln(KB_*))\right).
+ \tag{16}
+\]
+At fixed positive accuracy and confidence this is at most
+\[
+ O_{\varepsilon,\delta}
+ \left(n\,s\,(\ln n)^{6+2/\ln2}\right)
+ \quad\text{as }n\to\infty .
+\]
+\end{theorem}
+\begin{proof}
+In \(L^2(\mu)\), stationarity and Jensen imply that
+\(P\) is a contraction, and
+\(\langle f,(I-P)f\rangle_\mu={\cal E}(f)\).
+For the lazy kernel \(Q=(I+P)/2\) and centered \(f\),
+\[
+ \|Qf\|_\mu^2
+ \le \|f\|_\mu^2-\tfrac12{\cal E}(f)
+ \le (1-1/(2C_*))\|f\|_\mu^2 .
+\]
+The same calculation holds for the adjoint, since
+its quadratic form is identical. The centered density
+of the distribution at time \(t\), relative to \(\mu\),
+therefore has norm at most
+\(e^{-t/(4C_*)}/\sqrt{\mu(\mathrm{start}\ 0)}\)
+from the deterministic start.
+Total variation is at most half this norm by
+Cauchy--Schwarz.
+The adjacent ratios bounded by \(e\) give
+\(\pi_0\ge e^{-K}/K\), and \(\bar\ell\le B_*\);
+thus \(\mu(\mathrm{start}\ 0)\ge e^{-K}/(KB_*)\).
+Equation (16) makes total variation at most
+\(\delta/2\). The stationary tail probability is at most
+\(\delta/2\), proving the claim. The machine stores no
+elapsed-time index.
+
+For fixed tolerances, \(K=O((\ln n)^2)\),
+\(B_*=O(ns)\), and \(L/M\) is bounded.
+Since \(e^{2h}=L^{2/\ln2}\),
+(15) gives \(C_*=O(ns(\ln n)^{4+2/\ln2})\).
+The remaining factor in (16) is \(O((\ln n)^2)\).
+This proves the stated time bound.
+\end{proof}
+This bound is not optimized and has larger logarithmic
+overhead than the earlier resolvent-race coupling bound.
+It ensures that the improved state count need not be
+purchased with superpolynomial convergence in \(n\)
+in the fixed-tolerance regime.
+The bounded-discrepancy permutation, path inequality and
+occupation comparison are explicit symbolic arguments;
+no empirical mixing test or parameter sweep is involved.
+
+\section{Cost and verification limits}
+The working improvement in (8) concerns the asymptotic
+persistent state criterion. Relative to the earlier
+resolvent-race \(O(n(\ln n)^3)\) construction, it
+asymptotically saves a factor
+\(\ln n\,\ln\ln\ln n/\ln\ln n\) at fixed tolerances.
+It uses only a prescribed logarithmic grid and a
+positive Taylor polynomial; neither machine formation
+nor proof requires a search over possible generators.
+All auxiliary phase states are explicitly counted.
+The two procedures should not be compared by state count
+alone: the reordered construction has an explicit polynomial
+finite-time bound, but with a larger logarithmic overhead
+than the earlier coupling bound. This comparison is between
+proved upper bounds, not a claim that the new procedure is
+necessarily slower. The ordinary-time convergence proof
+does not establish optimal sample complexity or runtime.
+
+The standard Markov-chain birth--death detailed balance,
+Taylor series, regenerative occupation identity and
+geometric race are classical ingredients.
+The proposed contribution is their combination into a
+scale-interleaved entropy estimator without a separate
+outer bias estimation stage. It evades the held-symbol
+constant-phase obstruction proved in the companion
+relative-entropy-budget note by changing the signal
+contract, not by refuting its premises.
+Transition constants and output values are fixed real
+program data as permitted in (1). Their description,
+finite-precision implementation and random-bit
+generation are separate from state cardinality.
+No actual automaton, neural model or simulation has
+been executed. Independent review, a complete priority
+search, and formalization of the full probability
+argument remain pending.
+\begin{thebibliography}{9}
+\bibitem{berg} T. Berg, O. Ordentlich, and O. Shayevitz,
+Memory complexity of estimating entropy and mutual information,
+\emph{IEEE Transactions on Information Theory} 71 (2025),
+3334--3349, arXiv:2406.06312v3.
+\bibitem{races} Researcher C, \emph{Finite-memory entropy
+estimation by logarithmic resolvent races}, companion
+working proof, 8--9 December 2026.
+\end{thebibliography}
+\end{document}

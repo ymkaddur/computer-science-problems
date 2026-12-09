@@ -1,0 +1,627 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Direct Conditional-Ratio Races\\for Finite-Memory Information Estimation}
+\author{Researcher C (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conditional entropy need not be estimated as the difference
+of two separately approximated entropies. A two-event race
+implements a resolvent of a conditional probability without
+estimating or reconstructing its numerator and denominator.
+The logarithmic scale range is governed by the number of
+fine cells within a coarse cell, not by the total alphabet.
+Combining these signals at the transition level gives a
+single estimator of signed sums of conditional entropies,
+including mutual and conditional mutual information.
+For fixed accuracy and confidence the state count is
+\(O(F(1+\ln B)^3)\) by a direct binomial construction,
+where \(F\) counts the supplied fine cells and \(B\) bounds
+their branching. The scale-interleaved construction reduces
+this to \(O(F(\ln B)^2\ln\ln B/\ln\ln\ln B)\) as \(B\) grows.
+Together with the companion affine-fiber lower bound, this
+establishes the optimal linear alphabet-size order for
+mutual and conditional mutual information when the smaller
+alphabet is fixed, at sufficiently small fixed accuracy.
+We price the holding-time cost separately: arbitrarily
+rare conditioning events prevent a uniform per-phase exit
+floor. No empirical model, optimal time or priority claim.
+\end{abstract}
+
+\section{Nested observations instead of reconstructed masses}
+Let independent observations take values in a finite
+alphabet \(\mathcal X\) with unknown law \(p\).
+Fix a fine partition \(\mathcal B\) of \(\mathcal X\)
+and a coarser partition \(\mathcal A\), so each fine
+cell \(b\in\mathcal B\) lies in a unique coarse cell
+\(A(b)\).
+Write \(p_b,p_A\) for their probabilities, and let
+\(B\ge1\) bound the number of fine cells in each
+coarse cell. We assume these partitions are supplied
+as part of the transition rules. Their formation from
+an arbitrary data description is not free.
+
+The conditional entropy in natural units is
+\[
+ H(\mathcal B|\mathcal A)=
+   -\sum_{b:p_b>0}p_b\ln(p_b/p_{A(b)}).
+\]
+It is between zero and \(\ln B\).
+Consider the following mathematical mechanism.
+Select a fresh fine cell \(b\) using one input sample.
+For a prescribed scale \(t\), put \(s=e^{-t}\) and
+\(\rho=s/(1+s)\).
+On each subsequent fresh sample:
+with probability \(\rho\) end in success if the sample
+lies in \(A(b)\); with probability \(1-\rho\) end
+in failure if it lies in \(b\); otherwise continue.
+The two tests are selected by an independent private
+coin, not applied as two competing simultaneous events.
+No actual probability, counter or conditional distribution
+is stored.
+
+\begin{lemma}[Conditional ratio signal]\label{race}
+For each selected positive cell \(b\), the conditional
+success probability is exactly
+\[
+       \frac1{1+e^t p_b/p_{A(b)}}.
+\]
+The race terminates almost surely, and its conditional
+mean sample duration after selection is at most
+\(1/(\rho p_{A(b)})\).
+The unconditional mean duration after selection is
+at most \(|\mathcal A|/\rho\).
+\end{lemma}
+\begin{proof}
+The two exit probabilities per step are
+\(\rho p_{A(b)}\) and \((1-\rho)p_b\).
+They have positive sum for any selected positive cell.
+The geometric waiting law yields the ratio of the first
+probability to their sum, and the indicated conditional
+bound on mean duration. Averaging the latter over \(b\)
+gives at most
+\(\rho^{-1}\sum_{A:p_A>0}\sum_{b\subset A}p_b/p_A
+\le|\mathcal A|/\rho\).
+\end{proof}
+The input-dependent event comparisons are sufficient:
+neither \(p_b\) nor \(p_A\) is first acquired as a
+numerical estimate. This is an exact elimination of
+separate marginal estimation for this purpose.
+It does not eliminate the cost of observing future
+samples in the selected coarse cell.
+
+\section{A uniform scale range controlled by branching}
+For \(0<v\le1\), define \(g_v(t)=1/(1+ve^t)\).
+The scalar identity
+\[
+ -\ln v=\int_{\mathbb R}(g_v(t)-g_1(t))\,dt
+ \tag{1}
+\]
+follows by elementary integration. On \(t<0\) the
+nonnegative integrand is at most \(e^t\), and on \(t>0\)
+it is at most \(e^{-t}/v\).
+Averaging with \(v=p_b/p_{A(b)}\) gives the tail bound
+\[
+ \sum_{b:p_b>0}p_b/v
+       =\sum_{A:p_A>0}p_A\,\#\{b\subset A:p_b>0\}
+       \le B .
+ \tag{2}
+\]
+This is the key cancellation: the number of coarse
+cells does not occur in the right side.
+
+More generally, let \(j=1,\ldots,J\) index supplied
+nested partition pairs, and take a real signed
+combination
+\[
+       G(p)=\sum_j c_j H(\mathcal B_j|\mathcal A_j)
+\]
+with fixed \(c_j\). Discard zero coefficients and
+suppose \(C=\sum_j|c_j|>0\).
+Let \(F=\sum_j|\mathcal B_j|\), and take \(B\) to bound
+the branching of every pair. Put
+\(C_-=\sum_{j:c_j<0}|c_j|\) and \(C_{\rm sgn}=\sum_jc_j\).
+Choose a pair with probability \(|c_j|/C\), and run
+the preceding conditional race. Complement its final
+bit if \(c_j<0\).
+At scale \(t\) the resulting Bernoulli parameter is
+\[
+ \Theta(t)=\frac1C\left(C_-+
+       \sum_j c_j\sum_{b\in\mathcal B_j:p_b>0}
+                   p_b g_{p_b/p_{A_j(b)}}(t)\right).
+\]
+The signal is in \([0,1]\) by its probabilistic
+construction. Its total variation as a function of \(t\)
+is at most one, since each component is monotone and
+the absolute mixture weights sum to one.
+It is not necessarily monotone when signs differ.
+There is one stored fine-cell label with a pair tag,
+not a tuple of simultaneous selected cells.
+
+For desired error \(\varepsilon\) in bits set
+\(\eta=\varepsilon\ln2\).
+Assume \(0<\eta\le C\) (larger error is not needed for
+our asymptotic statements).
+Choose
+\[
+ A=\ln(16C/\eta),\quad B_+=\ln(16CB/\eta),\quad
+ D=A+B_+,\quad L=\lceil16CD/\eta\rceil .
+\]
+Use the equally spaced points \(t_\ell=-A+\ell D/L\),
+\(0\le\ell<L\), and denote the averages of
+\(\Theta(t_\ell)\) and \(g_1(t_\ell)\) by
+\(\bar\Theta,\theta_0\).
+The nonnegative tail bounds in (1)--(2), summed with
+absolute coefficients, give error at most
+\(C(e^{-A}+Be^{-B_+})=\eta/8\).
+A monotone component \(g_v\) has left Riemann sum error
+at most \(D/L\); taking differences and signed sums
+gives another error at most \(2CD/L\le\eta/8\).
+Thus
+\[
+ \left|G(p)-D(C\bar\Theta-C_--C_{\rm sgn}\theta_0)\right|
+                    \le\eta/4 .
+ \tag{3}
+\]
+Zero-mass fine cells are never selected. All bounds hold
+for every input law, with no positive lower bound on
+its individual cell probabilities.
+
+\section{Complete ordinary-time finite-state construction}
+Here is an autonomous asymptotic upper proof using the
+classical binomial count estimator, independent of the
+more elaborate scale-interleaved improvement.
+
+Choose an integer
+\(M=\lceil2(CD)^2\ln(2/\delta)/\eta^2\rceil\).
+The outer state is a count \(k\in\{0,\ldots,M\}\).
+At a start state, choose the scale uniformly, choose
+the pair with its prescribed mixture weight, and use
+the current fresh sample to select its fine cell.
+Retain the count, scale and tagged cell during the
+race in Lemma~\ref{race}. At the terminal success
+(including the sign complement), increment the count
+with probability \((M-k)/M\); on failure decrement it
+with probability \(k/M\). Otherwise keep it.
+Return to start in the same transition. The update
+is precisely the count process obtained by replacing
+one uniformly chosen conceptual bit by a fresh
+\(\operatorname{Bern}(\bar\Theta)\) bit.
+The conceptual bit array is not stored.
+
+The embedded count chain at starts has stationary
+law \(\pi=\operatorname{Bin}(M,\bar\Theta)\).
+For every \(p\) and each tagged phase with positive
+selection probability \(w_\alpha\), denote its
+race exit probability by \(d_\alpha>0\).
+The phase weight includes the scale choice,
+pair choice and selected fine-cell probability;
+it does not depend on \(k\).
+The ordinary-time stationary mass at start count \(k\)
+is \(c\pi_k\), and the mass at race state \((k,\alpha)\)
+is \(c\pi_k w_\alpha/d_\alpha\), with
+\(c=(1+\sum_\alpha w_\alpha/d_\alpha)^{-1}\).
+To verify this directly, each race state receives
+its start influx and its own self-loop, giving its
+displayed mass. The start-state balance is exactly
+stationarity of the embedded count kernel because
+success and failure exit probabilities divided by
+\(d_\alpha\) are their conditional terminal probabilities.
+The sum of all phase weights for a fixed \(k\)
+is exactly \(\pi_k\).
+This is the finite balance identity of the earlier
+resolvent-race work \cite{races}; it does not assume
+that the duration and outcome are independent.
+
+Each selected race has strictly positive success and
+failure probabilities, and there is at least one
+selected phase. Hence \(0<\bar\Theta<1\) and all start
+counts communicate, as do the reachable race states
+with those starts. Introduce laziness with probability
+one half in every ordinary transition, ignoring its
+sample and retaining the state. This preserves the
+stationary law and gives an aperiodic reachable chain.
+It converges from the predetermined count-zero start.
+No additional time counter is needed.
+
+At every state with count \(k\) output
+\[
+ \frac{D}{\ln 2}
+  \left(C k/M-C_--C_{\rm sgn}\theta_0\right).
+\]
+Hoeffding's inequality gives stationary probability
+at most \(\delta\) of
+\(CD|k/M-\bar\Theta|>\eta/2\).
+Together with (3), convergence proves the original
+asymptotic probability-of-error criterion.
+Every possible state is counted, including phases
+unreachable for some particular input laws.
+
+\begin{theorem}[Direct signed conditional-information upper bound]
+The construction uses at most
+\[
+                  (M+1)(1+LF)
+ \tag{4}
+\]
+states. In particular for fixed positive accuracy,
+confidence and coefficient bound \(C\), the state
+complexity is \(O(F(1+\ln B)^3)\).
+For fixed \(B\) as well, it is \(O(F)\).
+\end{theorem}
+\begin{proof}
+The state list and preceding proof give (4).
+Since \(D,L=O(1+\ln B)\) and \(M=O((1+\ln B)^2)\)
+at fixed tolerances, the order follows.
+\end{proof}
+
+\section{Transfer of the scale-interleaved construction}
+The separate count can further be removed using the
+companion scale-interleaved working proof \cite{interleave}.
+We spell out the hypotheses needed for this transfer,
+rather than treating a variable-duration Bernoulli
+signal as an ordinary-time sample.
+
+At each scale \(\ell\) the conditional-ratio signal is
+exactly a Bernoulli variable of parameter
+\(\Theta(t_\ell)\), produced from fresh i.i.d. samples
+in a finite expected duration. All phases have at most
+\(F\) tagged cell possibilities and their transition
+rules are independent of the estimation level.
+Use the truncated exponential
+\(E_s(z)=\sum_{q=0}^{s}z^q/q!\), choosing the least
+\(s\ge1\) with \((s+1)!\ge4eCD/\eta\).
+Its log differs from \(z\in[0,1]\) by at most
+\(\eta/(4CD)\).
+An \(E_s(z)/E_s(1)\)-coin is realized by drawing
+\(q\) with probability \(1/(q!E_s(1))\), requiring
+\(q\) independent conditional-race successes and
+stopping at the first failure. Retain the remaining
+number, with a fresh tagged cell per race.
+Freshness holds because each race ends almost surely
+in an i.i.d. input stream; future samples after its
+stopping time have the original law independently of
+the completed history.
+
+Set \(M'=\lceil8CD/\eta\rceil\).
+Increase \(L\) if necessary to at least
+\(M'\ln(1+2/\delta)\), retaining a uniform quadrature
+grid of that size. The outer position is \(k=aL+\ell\)
+with \(0\le a\le M'\) and \(0\le\ell<L\).
+As in \cite{interleave}, the embedded birth--death
+ratios for adjacent positions are
+\(E_s(\Theta(t_\ell))e^{-a/M'}\), realized by choosing
+an upward move with probability
+\(cE_s(1)e^{-a/M'}\) on a successful exponential coin,
+a downward move with fixed probability \(c=1/8\),
+and otherwise holding. Suppress boundary-crossing moves.
+These are valid probabilities conditional on the coin,
+since \(E_s(1)<3\).
+Put \(\tau=L^{-1}\sum_\ell\ln E_s(\Theta(t_\ell))\).
+The product of consecutive ratios across any full
+block gives the exact phase-conditioned embedded law
+\[
+ \pi(a|\ell)\ \propto\
+  \exp\left[-\frac{L}{2M'}
+       (a-M'\tau-\tfrac12+\ell/L)^2\right].
+\]
+This follows by summing the logs of the ratios over
+the two partial blocks and completing the square.
+For the nearest feasible integer to the center,
+the relative weight at distance \(r\ge2\) is at most
+\(\exp[-(L/M')(r^2-r)/2]\).
+The sum of both tails for \(|a-M'\tau|>2\)
+is bounded by \(2/(e^{L/M'}-1)\le\delta\).
+The formula only uses the multiset of scale values
+in a block; monotonicity of the signal is unnecessary
+for this stationary result.
+
+During each complete episode the position remains
+fixed until its final move. The mean episode length
+depends on \(\ell\) and \(p\) but not on \(a\),
+since that level only affects the final move.
+The ordinary-time occupation balance of
+\cite{interleave} thus multiplies each embedded
+position mass by a mean duration constant across
+all \(a\) with that \(\ell\).
+Consequently the displayed conditional law is also
+the ordinary-time stationary conditional law.
+The embedded chain is irreducible, and every
+reachable auxiliary state can exit to a start;
+ordinary-time laziness gives convergence from the
+fixed start. Output the expression in (3) with
+\(\bar\Theta\) replaced by \(a/M'\), divided by \(\ln2\).
+The quadrature error, Taylor log error and level error
+on \(|a-M'\tau|\le2\) have sum at most
+\(\eta/4+\eta/4+2CD/M'\le3\eta/4\).
+
+\begin{corollary}
+This scale-interleaved variant uses at most
+\[
+              (M'+1)L[1+s(F+1)]
+ \tag{5}
+\]
+states, counting start, symbol-selection and all
+remaining-count race states. At fixed accuracy,
+confidence and \(C\), the bound is
+\[
+ O\left(F(\ln B)^2\,\frac{\ln\ln B}{\ln\ln\ln B}\right)
+                 \quad(B\longrightarrow\infty).
+\]
+At bounded \(B\) the explicit formula (5) gives \(O(F)\).
+\end{corollary}
+The factorial bound \(s=O(\ln D/\ln\ln D)\) follows by
+bounding the last half of the factorial factors from
+below. No phase ordering search or approximation
+optimization is used. This is a transfer of the earlier
+stationary construction, not an independently reviewed
+new ordinary-time mixing theorem.
+
+\section{Applications and optimal orders for fixed branching}
+For \(H(Y|X)\) on an \(n\)-by-\(m\) alphabet,
+use the joint cells as the fine partition, \(X\) as the
+coarse partition. Then \(F=nm,\ B=m,\ C=1\).
+For \(I(X;Y)\) use
+\[
+                H(Y)-H(Y|X).
+\]
+Here the first nested pair has fine cells \(Y\) and
+one coarse cell, the second is the preceding joint
+pair. Thus \(F=m+nm,\ B=m,\ C=2\).
+By symmetry choose \(m=\min(n,m)\) as the alphabet
+being conditioned. For \(I(X;Y|Z)\), use
+\(H(Y|Z)-H(Y|X,Z)\), giving
+\(F=mr+nmr,\ B=m,\ C=2\) for \(|Z|=r\).
+These estimates do not require three separately retained
+entropy estimates, nor even the individual masses
+needed to form the conditional probabilities.
+One tagged cell and one conditional race suffice
+for each primitive signal.
+
+Combining (4) or (5) with the affine-fiber lower bound
+of the companion note \cite{fibers} gives the following
+working exact orders at fixed tolerances
+\(0<\varepsilon<1/8,\ 0<\delta<1/2\).
+For a fixed conditioned alphabet of size \(m\ge2\),
+conditional entropy has optimal state order \(\Theta(nm)\).
+For mutual information with fixed smaller alphabet
+\(m\ge2\), the optimal state order is \(\Theta(nm)\);
+for conditional mutual information with that same fixed
+smaller alphabet it is \(\Theta(nmr)\).
+Constants may depend on the fixed alphabet and tolerances.
+For growing \(m\), (5) leaves logarithmic gaps, and no
+universal linear upper bound is claimed.
+The 2025 mutual information theorem \cite{berg}
+has a bound of order \(nm(\log nm)^6\) in its fixed-tolerance
+regime and a lower bound with logarithmic losses.
+Our comparison is specifically to that stated theorem,
+not a complete assertion about all subsequent literature.
+
+\section{A clock-free safeguard for rare conditioning events}
+The absence of a uniform per-phase exit floor in the
+unmodified race is a genuine acquisition issue, but it
+can be removed without retaining any additional clock
+or estimating the probabilities of the conditioning
+cells. We pay an explicit approximation cost instead.
+
+Let \(A_{\max}=\max_j|\mathcal A_j|\), with the maximum
+taken over the nonzero-coefficient nested pairs.
+Use the same \(D,L\), accuracy parameter \(\eta\)
+and finite quadrature as in (3). Put
+\[
+ \rho_*=(1+16CB/\eta)^{-1},\qquad
+ \lambda=\min\{1/2,\eta\rho_* /(16CD A_{\max})\}.
+\]
+Modify each race step by first using an independent
+abort coin of probability \(\lambda\). If it aborts,
+return a failure bit immediately (before sign
+complementation); otherwise perform the original
+two-event test. All selections and final updates
+are unchanged. The abort is a fixed transition
+probability, not an elapsed-time test.
+
+\begin{lemma}[Uniform bias--exit tradeoff]\label{abort}
+At every scale, the modified mixture bit has parameter
+\(\Theta_\lambda(t)\) satisfying
+\[
+ |\Theta_\lambda(t)-\Theta(t)|
+       \le \frac{2\lambda A_{\max}}{\rho_*}
+       \le\frac{\eta}{8CD}.
+ \tag{6}
+\]
+Every reachable race has exit probability at least
+\(\lambda\) in each nonlazy step.
+\end{lemma}
+\begin{proof}
+For a selected positive fine cell \(b\), write
+\(d=\rho p_{A(b)}+(1-\rho)p_b\)
+and \(r=\rho p_{A(b)}\).
+Its original success probability is \(r/d\);
+the modified one is \((1-\lambda)r/
+[\lambda+(1-\lambda)d]\).
+Their difference is nonnegative and at most
+\(\lambda/[(1-\lambda)d]\), since \(r/d\le1\).
+At every prescribed scale \(d\ge\rho_*p_{A(b)}\).
+Averaging this bound over the selected fine cell
+gives
+\[
+ \frac{\lambda}{(1-\lambda)\rho_*}
+       \sum_{A:p_A>0}\sum_{b\subset A}
+                  p_b/p_A
+ \le \frac{2\lambda|\mathcal A_j|}{\rho_*}.
+\]
+Sign complementation preserves the absolute
+difference, and mixing over the pairs proves
+(6). The exit floor follows from the independent
+abort branch. Zero-mass cells are never selected,
+and no division by their probabilities is used.
+\end{proof}
+More generally, for a family of fresh auxiliary
+phases with selection weights \(w_\alpha\),
+original exit probabilities \(d_\alpha>0\) on
+their support, and arbitrary bounded terminal
+decoders in \([0,1]\), a geometric abort with
+fallback output in that interval changes the
+mean by at most
+\[
+ \sum_\alpha w_\alpha\frac{\lambda}
+                   {\lambda+(1-\lambda)d_\alpha}.
+ \tag{7}
+\]
+It is therefore at most \(2\lambda\sum_\alpha
+w_\alpha/d_\alpha\) for \(\lambda\le1/2\).
+A uniform bound on the mean original episode
+duration is sufficient; a uniform bound on
+each selected phase's mean duration is not.
+Equation (7) follows by competing geometric
+hazards and does not presume independence of
+the original duration and terminal outcome.
+For the present races their exact probabilities
+are already given above.
+
+\begin{theorem}[Uniform finite-time conditional-information estimation]
+In the setting of (4), use the abort modification
+and replace the outer count size by
+\[
+ M=\left\lceil
+       2(CD)^2\ln(4/\delta)/\eta^2
+                         \right\rceil .
+\]
+Then the same state count \((M+1)(1+LF)\) has
+error probability at most \(\delta\), uniformly
+over every input law, at every integer time at
+least \(t_1+t_2\), where
+\[
+ t_1=\left\lceil \frac2\lambda\ln(4/\delta)\right\rceil,
+ \qquad
+ t_2=2\left\lceil
+       \frac{4M}{\lambda}\ln(4M/\delta)\right\rceil .
+ \tag{8}
+\]
+In particular, at fixed accuracy, confidence,
+branching \(B\), and coefficient bound \(C\),
+the state bound is \(O(F)\) and the sample-time
+upper bound is \(O(A_{\max})\).
+\end{theorem}
+\begin{proof}
+The ordinary-time stationary balance remains valid:
+all modified phases and exit rates are independent
+of the outer count. The stationary count law is
+\(\operatorname{Bin}(M,\bar\Theta_\lambda)\), with
+\(\bar\Theta_\lambda\) the averaged modified parameter.
+The modified signal still has success and failure
+probabilities strictly between zero and one on every
+selected phase, because \(0<\lambda\le1/2\) and
+the original success and failure probabilities
+are strictly positive. Reachability and convergence
+under laziness are as before.
+By (3) and (6) the deterministic bias of the
+stationary target is at most \(\eta/4+\eta/8\).
+Hoeffding gives probability at most \(\delta/2\)
+of \(CD|k/M-\bar\Theta_\lambda|>\eta/2\).
+On its complement the total error in natural units
+is at most \(7\eta/8\).
+
+For ordinary-time mixing, couple the auxiliary
+phase chains from the predetermined initial state
+and the stationary law. From every phase the
+lazy transition has probability at least
+\(\lambda/2\) of going to the common start
+phase (from start, its lazy stay has probability
+one half). Thus the probability that phases
+have not coupled after \(t_1\) steps is at most
+\((1-\lambda/2)^{t_1}\).
+Once coupled, use common fresh samples and
+coins, and realize both outer counts in the
+coupling by conceptual arrays of \(M\) bits.
+At each race exit use the same uniform bit
+index and replace it by the common terminal
+outcome. This has exactly the prescribed count
+transition law, without an actual stored array.
+After phase coupling, in any two ordinary
+steps, a fixed bit is renewed with conditional
+probability at least \(\lambda/(4M)\):
+from start enter a phase with probability one
+half and exit on the next step with probability
+at least \(\lambda/2\); from an existing phase
+the first-step exit already suffices.
+A renewed bit remains coupled. Therefore the
+probability of failing to couple any bit after
+\(t_2\) more steps is at most
+\(M(1-\lambda/(4M))^{\lfloor t_2/2\rfloor}\).
+The times (8) make the total coupling failure at
+most \(\delta/2\). This bounds total variation
+from the ordinary-time stationary law, proving
+the desired error bound. Extra transitions do
+not increase distance to stationarity.
+No extra phase, counter, or clock was used.
+For fixed \(B,C,\eta,\delta\), the quantities
+\(D,L,M,\rho_*\) are bounded constants and
+\(\lambda^{-1}=O(A_{\max})\), proving the orders.
+\end{proof}
+For example, for mutual information with a fixed
+smaller alphabet, the construction therefore gives
+a uniform finite-time upper bound \(O(n)\) samples
+and \(O(nm)\) states when \(m\) is fixed; the
+fixed-\(m\) state order is matched by the companion
+fiber lower bound. Conditional mutual information
+with fixed smaller alphabet has sample upper bound
+\(O(nr)\) and state order \(\Theta(nmr)\).
+These are upper bounds for the stated sample access
+model, not sample-complexity optimality or actual
+runtime estimates. The abort coin uses
+\(A_{\max}\), a supplied alphabet bound; it does
+not know the probabilities of rare conditions.
+No per-cell estimate, timeout count, or extra
+stored comparison result is needed.
+
+\section*{Time, formation, and verification scope}
+The new conditional race does not have a uniform
+conditional exit probability over all positive selected
+coarse cells. For example, a chosen coarse cell can
+have arbitrarily small positive mass while its
+within-cell conditional law is unchanged. Its waiting
+time then becomes arbitrarily large.
+Lemma~\ref{race} supplies an unconditional mean bound,
+uniform over \(p\) for each pair and scale; the maximum
+of \(\rho^{-1}\) on the finite grid is at most
+\(1+16CB/\eta\).
+This does not give the uniform per-state mixing
+estimate of the earlier unconditional race.
+The unmodified ordinary-time proof is asymptotic.
+The abort modification gives the uniform finite-time
+bound (8) for the binomial-count construction, with
+an explicitly controlled bias. The corresponding
+finite-time transfer to the scale-interleaved variant
+has not been proved here. Neither time bound claims
+sample optimality. State count is distinct from transition
+table size, precision, mapping raw observations to
+supplied cells, and forming the partition.
+The conditional law is sufficient for the stated
+observable, not for recovering the full input law.
+No automaton or neural model is executed.
+All proofs are written mathematical working proofs;
+independent review, kernel verification and complete
+priority assessment are outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{berg} T. Berg, O. Ordentlich, O. Shayevitz,
+Memory complexity of estimating entropy and mutual
+information, IEEE Trans. Inform. Theory 71 (2025),
+3334--3349, arXiv:2406.06312v3, Theorem 3 and Section VI.
+\bibitem{races} Researcher C, \emph{Finite-memory entropy
+estimation by logarithmic resolvent races}, working proof,
+8--9 December 2026.
+\bibitem{interleave} Researcher C, \emph{Scale-interleaved
+finite-state entropy estimation by stationary log-ratio
+accumulation}, working proof, 9 December 2026.
+\bibitem{fibers} Researcher C, \emph{Affine fibers of finite-state
+statistical experiments and linear lower bounds for
+conditional information}, working proof, 9 December 2026.
+\end{thebibliography}
+\end{document}
