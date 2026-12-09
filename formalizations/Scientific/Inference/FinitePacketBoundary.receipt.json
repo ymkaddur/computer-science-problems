@@ -1,0 +1,64 @@
+{
+    "owner":  "QLA_CS_LAB_4_D_20261209",
+    "source":  "formalizations/Scientific/Inference/FinitePacketBoundary.lean",
+    "source_sha256":  "3A738E2D95E6E641DAE7FB0C74032D7870D99C217A522535E421C0F7326E8CD5",
+    "status":  "KERNEL_VERIFIED",
+    "verified_declarations":  [
+                                  "Scientific.Inference.FinitePacketBoundary.occupationPrefix_nonnegative",
+                                  "Scientific.Inference.FinitePacketBoundary.finite_horizon_prefix_residual_identity",
+                                  "Scientific.Inference.FinitePacketBoundary.finite_horizon_residual_leak_identity",
+                                  "Scientific.Inference.FinitePacketBoundary.finite_horizon_occupation_equals_leak",
+                                  "Scientific.Inference.FinitePacketBoundary.finite_orbit_cesaro_boundary",
+                                  "Scientific.Inference.FinitePacketBoundary.finite_horizon_packet_with_graph_residual"
+                              ],
+    "axiom_report":  {
+                         "occupationPrefix_nonnegative":  [
+
+                                                          ],
+                         "finite_horizon_prefix_residual_identity":  [
+                                                                         "propext",
+                                                                         "Quot.sound"
+                                                                     ],
+                         "finite_horizon_residual_leak_identity":  [
+                                                                       "propext"
+                                                                   ],
+                         "finite_horizon_occupation_equals_leak":  [
+                                                                       "propext",
+                                                                       "Quot.sound"
+                                                                   ],
+                         "finite_orbit_cesaro_boundary":  [
+
+                                                          ],
+                         "finite_horizon_packet_with_graph_residual":  [
+                                                                           "propext",
+                                                                           "Classical.choice",
+                                                                           "Quot.sound"
+                                                                       ]
+                     },
+    "sorryAx_present":  false,
+    "build":  {
+                  "toolchain":  "leanprover/lean4:v4.33.1",
+                  "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+                  "started_utc":  "2026-12-09T21:48:35.665041220Z",
+                  "finished_utc":  "2026-12-09T21:48:41.045428835Z",
+                  "exit_code":  0,
+                  "wall_limit_seconds":  28,
+                  "cpu_limit_seconds":  28,
+                  "memory_limit_bytes":  805306368,
+                  "swap_limit_bytes":  0,
+                  "pids_limit":  32,
+                  "threads":  1,
+                  "warning_as_error":  true,
+                  "memory_controller":  "systemd-user-cgroup-v2"
+              },
+    "log_file":  "formalizations/Scientific/Inference/FinitePacketBoundary.lean.check.log",
+    "log_sha256":  "8D83650C5C16408B560AEFB6844566C8D7B9185A73C1F4F776383B51705E0CFE",
+    "dependencies":  [
+                         {
+                             "source":  "formalizations/Scientific/Inference/FiniteReachability.lean",
+                             "sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
+                             "status":  "KERNEL_VERIFIED"
+                         }
+                     ],
+    "scope":  "Init-only abstract algebraic identities. Occupation nonnegativity is conditional on a supplied nonnegative additive cone and cone-preserving transition. Finite packet identity assumes x=seed+step(x) and additivity of step. Leakage conservation assumes one-step mass loss. Cesaro identity is unnormalized finite orbit telescoping. Graph residual theorem assumes a target reachable from every vertex, a local monotone scalar recurrence, and a finite covering list. No Mathlib real instantiation, stochastic-matrix instantiation, entropy inequality or reader contradiction is claimed."
+}

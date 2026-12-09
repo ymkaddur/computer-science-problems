@@ -1,0 +1,105 @@
+{
+    "paper_id":  null,
+    "slug":  "d-finite-packet-boundary-note",
+    "title":  "Finite Packet Boundaries and Terminal Graph Certificates",
+    "byline":  null,
+    "byline_basis":  "UNKNOWN",
+    "version":  "0.1-working",
+    "created_utc":  "2026-12-09",
+    "updated_utc":  "2026-12-09",
+    "manuscript_type":  "RESEARCH_NOTE",
+    "proof_state":  "COMPLETE_PROOF_WITH_EXPLICIT_ABSTRACT_HYPOTHESES",
+    "lean_state":  "PARTIAL",
+    "mathematical_review_state":  "IN_PROGRESS_WITH_SCOPE",
+    "formal_review_state":  "PARTIAL_KERNEL_VERIFIED",
+    "prior_art_state":  "PARTIAL",
+    "pdf_state":  "PDF_PENDING",
+    "external_status":  "NOT_SUBMITTED",
+    "linked_problem_ids":  [
+                               "CSP-0028"
+                           ],
+    "claims":  [
+                   "FiniteTerminalClassEnumeration.finite_terminal_representative_index",
+                   "FiniteTerminalClassEnumeration.terminal_carrier_closed_under_symbol_edges",
+                   "FinitePacketBoundary.occupationPrefix_nonnegative",
+                   "FinitePacketBoundary.finite_horizon_prefix_residual_identity",
+                   "FinitePacketBoundary.finite_horizon_residual_leak_identity",
+                   "FinitePacketBoundary.finite_horizon_occupation_equals_leak",
+                   "FinitePacketBoundary.finite_orbit_cesaro_boundary",
+                   "FinitePacketBoundary.finite_horizon_packet_with_graph_residual"
+               ],
+    "edition":  {
+                    "path":  "research_programs/constructive_resource_elimination/d_finite_packet_boundary_note/",
+                    "commit":  null,
+                    "main_tex":  "main.tex",
+                    "tex_sha256":  "ACE0549F888790327647D849BD0C052EDE1DB07210150B6F49B60FD67B0DAE90",
+                    "references_bib":  "references.bib",
+                    "bib_sha256":  "59D8A00423D0EA4B77CE12C54BE8B9B7E32DC8D6C5FABFF4DCC2ECD5A9BCE4CC",
+                    "main_pdf":  null,
+                    "pdf_sha256":  null,
+                    "build_receipt":  null,
+                    "page_count":  null
+                },
+    "formalization":  {
+                          "modules":  [
+                                          "Scientific.Inference.FiniteTerminalClassEnumeration",
+                                          "Scientific.Inference.FinitePacketBoundary"
+                                      ],
+                          "declarations":  [
+                                               "finite_terminal_representative_index",
+                                               "terminal_carrier_closed_under_symbol_edges",
+                                               "occupationPrefix_nonnegative",
+                                               "finite_horizon_prefix_residual_identity",
+                                               "finite_horizon_residual_leak_identity",
+                                               "finite_horizon_occupation_equals_leak",
+                                               "finite_orbit_cesaro_boundary",
+                                               "finite_horizon_packet_with_graph_residual"
+                                           ],
+                          "toolchain":  "leanprover/lean4:v4.33.1",
+                          "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+                          "source_hashes":  {
+                                                "FiniteTerminalClassEnumeration.lean":  "1216E940E66E7D4906E185AC6A9D9CBF70ACB95D91472DE7A00C2A4B219846C8",
+                                                "FinitePacketBoundary.lean":  "3A738E2D95E6E641DAE7FB0C74032D7870D99C217A522535E421C0F7326E8CD5"
+                                            },
+                          "receipts":  [
+                                           "formalizations/Scientific/Inference/FiniteTerminalClassEnumeration.receipt.json",
+                                           "formalizations/Scientific/Inference/FinitePacketBoundary.receipt.json"
+                                       ],
+                          "axiom_reports":  {
+                                                "FiniteTerminalClassEnumeration":  [
+                                                                                       "propext",
+                                                                                       "Classical.choice",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                                "FinitePacketBoundary":  [
+                                                                             "propext",
+                                                                             "Classical.choice",
+                                                                             "Quot.sound"
+                                                                         ]
+                                            }
+                      },
+    "reviews":  [
+
+                ],
+    "sources":  [
+                    "B\u0027s exact G4 CSP-0028 sparse-indistinguishability manuscript, SHA-256 6519671C1DFDC4C241A5DF36635CD0CA1FCEDD8ADC479C2AD853BAC60EFB6437",
+                    "B\u0027s finite-horizon packet supplement, SHA-256 7F05B9EF5C5139DD25221DA314A03851BFD9122663ED0A5BD9B17A87357B525A",
+                    "FiniteReachability.lean, SHA-256 760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11"
+                ],
+    "limitations":  [
+                        "No ordered-field or real instantiation of AdditiveLaw is included.",
+                        "No positive stationary-row theorem is kernel-verified.",
+                        "No affine chart theorem is kernel-verified.",
+                        "No entropy mixture inequality or reader contradiction is kernel-verified.",
+                        "The integrated CSP-0028 principal theorem remains open.",
+                        "No PDF build was run; PDF_PENDING."
+                    ],
+    "related_paper_ids":  [
+
+                          ],
+    "supersedes":  null,
+    "corrects":  null,
+    "changelog":  [
+                      "0.1-working: initial note for kernel-verified finite graph and finite-time algebra interfaces."
+                  ]
+}

@@ -1,8 +1,9 @@
 {
     "owner":  "QLA_CS_LAB_4_D_20261209",
-    "source":  "publication_worktree/formalizations/resource_elimination_certificates/FinitePacketStationaryPositive.lean",
-    "current_source_sha256":  "C90CCCE49D5305EF988F49C64F5EDE1B9BEA184667C92900DDE81E9892490EB4",
+    "source":  "formalizations/resource_elimination_certificates/FinitePacketStationaryPositive.lean",
+    "current_source_sha256":  "C20DAC685B6C3801B8F387C009848CFA326ED053A99683066811B7F380EB7E4B",
     "current_source_checked":  false,
+    "overall_status":  "NOT_KERNEL_VERIFIED",
     "toolchain":  "leanprover/lean4:v4.33.1",
     "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
     "limits":  {
@@ -15,63 +16,42 @@
                    "warning_as_error":  true,
                    "controller":  "systemd-user-cgroup-v2"
                },
+    "dependencies":  [
+                         {
+                             "source":  "formalizations/Scientific/Inference/FiniteReachability.lean",
+                             "sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
+                             "status":  "KERNEL_VERIFIED"
+                         },
+                         {
+                             "source":  "formalizations/Scientific/Inference/FiniteTerminalClassEnumeration.lean",
+                             "sha256":  "1216E940E66E7D4906E185AC6A9D9CBF70ACB95D91472DE7A00C2A4B219846C8",
+                             "status":  "KERNEL_VERIFIED"
+                         },
+                         {
+                             "source":  "formalizations/resource_elimination_certificates/FinitePacketStationaryKernel.lean",
+                             "sha256":  "5CDB4FA2B4D79C65799C2D8F5E36889B22AB0D8C362A85A9C8B9486EC64BB442",
+                             "status":  "NOT_KERNEL_VERIFIED"
+                         }
+                     ],
     "attempts":  [
                      {
-                         "started_utc":  "2026-12-09T19:56:22.507845975Z",
-                         "source_sha256":  "8127839CEECD4D7D98AEC439823CA09EA9B6B8977D36428189E4DAF57089F2F5",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION",
-                         "lease_acquired_and_released":  true
-                     },
-                     {
-                         "started_utc":  "2026-12-09T19:58:25.525409777Z",
-                         "source_sha256":  "DE21425DCECF4D7D98AEC439823CA09EA9B6B8977D36428189E4DAF57089F2F5",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION",
-                         "lease_acquired_and_released":  true
-                     },
-                     {
-                         "started_utc":  "2026-12-09T20:00:41.684806534Z",
-                         "source_sha256":  "5B38BCA2F318C02B35062875E4A00D349DDF26901F2176D80257926B617B3ABD",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION",
-                         "lease_acquired_and_released":  true
-                     },
-                     {
-                         "started_utc":  "2026-12-09T20:01:13.364562523Z",
-                         "source_sha256":  "997A947E243892B036C7AA9028D655FE5DE7C45FF448239223BF4FD2ECD40BA5",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION",
-                         "lease_acquired_and_released":  true
-                     },
-                     {
-                         "started_utc":  "2026-12-09T20:20:05.492781438Z",
-                         "finished_utc":  "2026-12-09T20:20:33.427994195Z",
-                         "source_sha256":  "418A75387E5E83BE41E96C66EA42AD1FFD752B3F720F148238F4524155511D8A",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION_AFTER_GRAPH_DEPENDENCY_COMPILED",
-                         "lease_acquired_and_released":  true,
-                         "graph_dependency_sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
-                         "graph_dependency_status":  "COMPILED_EXIT_0",
-                         "note":  "The local Init-only FiniteReachability dependency was compiled under the same cgroup and its #print axioms output was emitted; loading Mathlib imports for the target then raised interpreter memory_exception before target elaboration."
-                     },
-                     {
-                         "started_utc":  "2026-12-09T20:23:29.315814550Z",
-                         "finished_utc":  "2026-12-09T20:23:56.050421818Z",
-                         "source_sha256":  "654A9DD40823EBC2768179F4BB258C6F9CFCBEB14F24601D4D3EA175C7CDF3A3",
+                         "source_sha256":  "5A0CFF0C6F39FCE5117966E1AF66E2867D1D06289FABE957E21FB3F5B569A718",
+                         "started_utc":  "2026-12-09T21:32:36.415659631Z",
+                         "finished_utc":  "2026-12-09T21:33:06.682360514Z",
                          "exit_code":  124,
                          "status":  "DEPENDENCY_COMPILE_TIMEOUT",
                          "lease_acquired_and_released":  true,
-                         "graph_dependency_sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
-                         "graph_dependency_status":  "COMPILED_EXIT_0",
-                         "rank_nullity_dependency_sha256":  "5CDB4FA2B4D79C65799C2D8F5E36889B22AB0D8C362A85A9C8B9486EC64BB442",
-                         "rank_nullity_dependency_status":  "TIMEOUT_BEFORE_OUTPUT",
-                         "note":  "The Init-only graph dependency compiled and printed its axiom report. The Mathlib-dependent FinitePacketStationaryKernel dependency did not finish within the 28-second limit, so the positive-row target was not started."
+                         "note":  "Terminal enumeration dependency was already available. Mathlib-dependent stationary-kernel dependency did not complete within 28 seconds; target source was not elaborated."
+                     },
+                     {
+                         "source_sha256":  "5CDB4FA2B4D79C65799C2D8F5E36889B22AB0D8C362A85A9C8B9486EC64BB442",
+                         "started_utc":  "2026-12-09T21:33:40.527377741Z",
+                         "finished_utc":  "2026-12-09T21:33:56.015901518Z",
+                         "exit_code":  255,
+                         "status":  "LEAN_INTERPRETER_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true,
+                         "note":  "Standalone rank-nullity dependency imported Mathlib.LinearAlgebra.FiniteDimensional.Lemmas and Mathlib.Algebra.BigOperators.Field; interpreter exceeded 768 MiB."
                      }
                  ],
-    "checked_declarations":  [
-
-                             ],
-    "overall_status":  "NOT_KERNEL_VERIFIED",
-    "note":  "Final source returns the per-symbol restricted row-stochasticity equations on every terminal recurrent subtype in addition to the strictly positive normalized stationary rows. This exposes the exact block row-sum premise needed to derive mixed-kernel row stochasticity for every input law in the affine chart. The final source hash has not been run; the rank-nullity dependency previously timed out under the 28-second/768 MiB policy. No stationary-positive declaration is kernel-verified."
+    "note":  "Current source has corrected the result type to use the explicit mixture support relation. It consumes verified terminal-SCC enumeration and terminal-carrier symbol-support closure. Current source hash has not been checked. No positive stationary-row declaration is certified."
 }

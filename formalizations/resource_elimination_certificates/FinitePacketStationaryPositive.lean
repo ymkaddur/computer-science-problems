@@ -1,5 +1,6 @@
 import resource_elimination_certificates.FinitePacketStationaryKernel
 import Scientific.Inference.FiniteReachability
+import Scientific.Inference.FiniteTerminalClassEnumeration
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Order.Ring.Abs
@@ -366,6 +367,50 @@ theorem exists_positive_stationary_rows_for_terminal_classes
   obtain ⟨sigma, hsigma⟩ := exists_positive_stationary_rows_for_classes_from_kernel
     (R := R) repClass p₀ Mclass hp₀ hMclass hrowsClass hirr
   exact ⟨sigma, hsigma, hrowClass, hcover, hseparated⟩
+
+/-- Complete ordered-field stationary-row instantiation for every terminal
+communicating class of the finite reference-mixture graph. Unlike the lower-level
+class theorem, this wrapper takes only a covering list of the actual finite
+state set: the Init-only representative scan constructs the class index and
+discharges terminality, coverage, and pairwise separation internally.
+
+The result also returns the row sums of every symbol kernel restricted to each
+terminal class, which are the candidate-law stochasticity premises consumed by
+the affine packet chart. -/
+theorem exists_positive_stationary_rows_for_every_terminal_class
+    {I X : Type} [Fintype I] [Fintype X] [DecidableEq X]
+    (p₀ : I → K) (M : I → X → X → K)
+    (vertices : List X) (cover : ∀ x, x ∈ vertices)
+    (hp₀ : ∀ a, 0 < p₀ a) (hmass : (∑ a, p₀ a) = 1)
+    (hM : ∀ a i j, 0 ≤ M a i j)
+    (hrowsM : ∀ a i, (∑ j, M a i j) = 1) :
+    ∃ reps : List X, reps.Nodup ∧
+      (∀ c : Fin reps.length, Terminal
+        (fun i j => 0 < mixedKernel p₀ M i j) (reps.get c)) ∧
+      (∀ x, Terminal (fun i j => 0 < mixedKernel p₀ M i j) x →
+        ∃ c : Fin reps.length, Communicates
+          (fun i j => 0 < mixedKernel p₀ M i j) (reps.get c) x) ∧
+      (∀ c d : Fin reps.length, c ≠ d →
+        ¬ Communicates (fun i j => 0 < mixedKernel p₀ M i j)
+          (reps.get c) (reps.get d)) ∧
+      ∃ sigma : ∀ c : Fin reps.length,
+        recurrentClassCarrier p₀ M (reps.get c) → K,
+        (∀ c, (∀ i, 0 < sigma c i) ∧
+          (∑ i, sigma c i) = 1 ∧
+          ∀ j, rowStep
+            (mixedClassKernel p₀
+              (fun a c i j => M a i.val j.val) c) (sigma c) j = sigma c j) ∧
+        (∀ a c i,
+          (∑ j : recurrentClassCarrier p₀ M (reps.get c), M a i.val j.val) = 1) := by
+  let edge : X → X → Prop := fun i j => 0 < mixedKernel p₀ M i j
+  obtain ⟨reps, hnodup, hterminal, hcover, hseparated⟩ :=
+    Scientific.Inference.FiniteTerminalClassEnumeration.finite_terminal_representative_index
+      edge vertices cover
+  obtain ⟨sigma, hsigma, hrowClass, _, _⟩ :=
+    exists_positive_stationary_rows_for_terminal_classes p₀ M
+      (fun c : Fin reps.length => reps.get c) hp₀ hmass hM hrowsM
+      hterminal hcover hseparated
+  exact ⟨reps, hnodup, hterminal, hcover, hseparated, sigma, hsigma, hrowClass⟩
 end ResourceEliminationCertificates.FinitePacketStationaryPositive
 
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.absRow_fixed
@@ -373,3 +418,4 @@ end ResourceEliminationCertificates.FinitePacketStationaryPositive
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_rows_for_classes
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_rows_for_classes_from_kernel
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_rows_for_terminal_classes
+#print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_rows_for_every_terminal_class
