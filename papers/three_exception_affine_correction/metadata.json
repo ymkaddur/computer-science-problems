@@ -2,14 +2,14 @@
   "paper_id": null,
   "paper_id_status": "PENDING_CANONICAL_ASSIGNMENT_BY_B",
   "slug": "three_exception_affine_correction",
-  "title": "An Exact Affine-Motion Correction for Three-Exception Rank-Two Completion",
-  "abstract": "An exact arbitrary-overlap formula for the three-exception quotient in rank-two generic matrix completion, expressed through three affine-circuit ranks and an affine-motion correction of dimension at most two. Minimal six-left-vertex examples show that the correction is not determined by the number of common neighbours in the zero- and one-neighbour cases. The result is a characterization, not a deterministic polynomial-bit algorithm for the repeated-coordinate rank or witness recovery.",
+  "title": "Three-Exception Rank-Two Completion: Exact Quotient Formula and Repeated-Coordinate Obstruction",
+  "abstract": "An exact arbitrary-overlap formula for the three-exception quotient in rank-two generic matrix completion, first expressed through three affine-circuit ranks and an affine-motion correction, then compressed into a two-anchor-pair rank formula dim(S_A intersect S_B)=r_A+r_B-r_Delta. The paper classifies all possible corrections for zero and one common neighbour and gives a minimum h=7 instance for a two-pair dependence pattern whose repeated-coordinate circuit matrix is (1,2)-sparse but has rank below its generic rigidity rank. The result is an exact characterization, not a deterministic polynomial-bit algorithm for the specialized rank or witness recovery.",
   "keywords": ["generic matrix completion", "affine rigidity", "rigidity matroids", "polynomial interpolation", "matroid intersection"],
   "byline": null,
   "byline_basis": "UNKNOWN",
-  "version": "0.1",
+  "version": "0.2",
   "created_utc": "2026-12-09T19:27:00Z",
-  "updated_utc": "2026-12-09T19:49:55.066Z",
+  "updated_utc": "2026-12-09T22:41:00Z",
   "manuscript_type": "WORKING_PAPER",
   "proof_state": "WORKING_PROOF",
   "lean_state": "NONE",
@@ -20,9 +20,11 @@
   "external_status": "NOT_SUBMITTED",
   "linked_problem_ids": ["CSP-0003"],
   "claims": [
-    "Theorem 3.1 in main.tex: exact arbitrary-overlap three-exception quotient formula",
-    "Proposition 4.1 in main.tex: minimal h=6 counterexamples to delta=c for zero and one common neighbour",
-    "Section 6 in main.tex: exact matroid-intersection quotient characterization for any exceptional count"
+    "Theorem 5.1 in main.tex: exact arbitrary-overlap three-exception quotient formula",
+    "Theorem 5.2 in main.tex: two-anchor-pair gluing formula dim(S_A intersect S_B)=r_A+r_B-r_Delta",
+    "Proposition 6.1 in main.tex: h=6 attainment of all possible delta values for zero and one common neighbour",
+    "Proposition 9.1 in main.tex: h=7 minimum (1,2)-sparse repeated-coordinate rank drop in H_G for the two-pair dependence pattern",
+    "Section 11 in main.tex: exact generic-scalar matroid-intersection characterization for any exceptional count"
   ],
   "edition": {
     "path": "papers/three_exception_affine_correction/",
@@ -55,15 +57,18 @@
     "Schrijver, Combinatorial Optimization: Polyhedra and Efficiency (2003)"
   ],
   "limitations": [
-    "No deterministic polynomial-bit algorithm is claimed for the repeated-coordinate affine-circuit rank r_G.",
-    "Formation of the subspace L, the affine-motion correction delta, and polynomial-bit witness recovery are not given deterministic bounds.",
-    "Four-or-more-exception quotient oracle remains open.",
+    "No deterministic polynomial-bit algorithm is claimed for the repeated-coordinate affine-circuit ranks r_G or r_Delta.",
+    "Formation of the subspace L, the affine-motion correction delta, the exceptional quotient basis H_*, and polynomial-bit witness recovery are not given deterministic bounds.",
+    "For four or more exceptional groups, the generic-scalar matroid-intersection characterization is exact, but forming the exceptional quotient basis and evaluating its linear-matroid oracle remain unresolved.",
     "No Lean formalization, independent review, priority certification, or PDF build is claimed."
   ],
   "related_paper_ids": [],
   "supersedes": null,
   "corrects": null,
-  "changelog": ["0.1: initial written characterization and minimal boundary counterexamples."],
+  "changelog": [
+    "0.1: initial written characterization and minimal boundary counterexamples.",
+    "0.2: added the two-anchor-pair rank formula, complete zero/one-common-neighbour correction classification, h=7 repeated-coordinate sparsity counterexample, withdrawn sum-rank counterexample, and expanded bit-complexity and witness-recovery accounting."
+  ],
   "provenance": {
     "research_identity": "QLA_CS_LAB_4_E_20261209",
     "human_direction": "Direct activation and scope authorization in COS_CONTEXT:24283",
