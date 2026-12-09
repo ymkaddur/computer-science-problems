@@ -145,6 +145,42 @@ The remaining value `delta=0` for `c=0` is attained with the same exceptional se
 
 whose determinant is `(t_2-t_1)(t_6-t_5)`, so `K_A=0`. Then `L=span{e_3,e_4,e_5,e_6}`, which contains no nonzero affine-motion vector because it would have to vanish at both `t_1,t_2`. Thus all three values 0,1,2 occur for `c=0` at the minimum `h=6`.
 
+### Theorem 4.1 — exact moment characterization of `delta`
+
+Put `J=[h]\I_3`, `O=I_1 intersect I_2 intersect J`, and `C=[h]\(I_1 union I_2 union I_3)`, so `|C|=c`. Let `C_A^1` be `C_A` restricted to rows `I_1`, and `C_B^2` be `C_B` restricted to rows `I_2`. Define
+
+`T = [[C_A^1[I_1 intersect I_3,:],0], [0,C_B^2[I_2 intersect I_3,:]], [C_A^1[O,:],-C_B^2[O,:]]]`,
+
+and extend it by zero columns on `K^C` to `Ttilde`. Define two moment rows on `K^A x K^B x K^C` by
+
+`m_j|_A(r)=sum_{i in I_1 intersect J} t_i^j C_A(i,r)`,
+
+`m_j|_B(r)=sum_{i in (I_2 intersect J)\I_1} t_i^j C_B(i,r)`,
+
+`m_j|_C(q)=t_q^j`, for `j=0,1`.
+
+Write `M=[m_0;m_1]`. Then the exact necessary-and-sufficient conditions are
+
+`c=0: delta = 2 - (rank([Ttilde;M])-rank(Ttilde))`;
+
+`c=1`, with unique common neighbour `q`:
+
+`delta=1 iff rank([Ttilde;m_1-t_q m_0])=rank(Ttilde)`, and otherwise `delta=0`.
+
+**Proof.** Let `W=L^perp`. Since `E_3` is contained in `L`, vectors in `W` are supported on `J`. Also `K_A^perp` inside `K^{I_1}` is `im(C_A^1)`, and similarly for B. Thus a representing vector `C_A lambda_A` must vanish on `I_1 intersect I_3`, and `C_B lambda_B` must vanish on `I_2 intersect I_3`; on the overlap `O` their values must agree. These are exactly the three row blocks of `T`. Hence
+
+`W={w in K^J : (w|_{I_1 intersect J},0_{I_1 intersect I_3}) in im(C_A^1), (w|_{I_2 intersect J},0_{I_2 intersect I_3}) in im(C_B^2)}`.
+
+For `c<=1`, the two indicated coordinate sets cover `J\C` and overlap exactly on `O`. Thus every `w in W` is obtained from parameters `(lambda_A,lambda_B,z)` with `T(lambda_A,lambda_B)=0`, by using `C_A lambda_A` on `I_1 intersect J`, `C_B lambda_B` on `(I_2 intersect J)\I_1`, and `z` on `C`. This parameter map is onto W; it need not be injective. Its two moments `sum_i w_i` and `sum_i t_i w_i` are exactly `m_0,m_1`.
+
+For linear maps `T:X->Y`, `M:X->Z`, rank-nullity gives `rank([T;M])-rank(T)=rank(M|ker T)`. Since the parameter map is onto W, this rank increment is the dimension of the moment image
+
+`{(sum_i w_i, sum_i t_i w_i): w in W} subseteq K^2`.
+
+When `c=0`, `Aff_1(t)` is two-dimensional and `L=W^perp`, so its intersection with L is the annihilator of that moment image; this proves the first formula. When `c=1`, every affine vector in L must vanish at `q`, leaving only the candidate `t-t_q 1`. It belongs to L exactly when its pairing with every `w in W` vanishes, which is the stated rank-increment-zero condition. QED.
+
+This gives an exact verifiable condition from the original circuit matrices without first forming a basis of L. It also recovers witnesses: for `c=0`, the annihilator of the moment image gives the affine vectors in L; for `c=1`, a zero rank increment permits solving for `x in K_A`, `y in K_B`, `z in E_3` with `x+y+z=t-t_q 1`, while a nonzero increment supplies a separating `w in L^perp`.
+
 ## 5. Formation and complexity boundary
 
 The four circuit matrices have polynomial dimensions. `H_A,H_B` have `h+2` vertices; `H_G` has `h+|I_3|+2`; and `H_Delta` has `h+|I_3|+4`. Each has at most `|A|+|B|+2h` triple columns, each with exactly three nonzero entries, and every entry is a difference of two coordinates from `{t_1,...,t_h,0,1}`. Their sparse descriptions have `O((h+|A|+|B|)log h)` bits, apart from the input graph encoding, and are formed by neighbourhood set operations.
@@ -161,11 +197,19 @@ Grouping terms by coordinate class gives an affine matrix pencil
 
 with integer coefficient matrices and total sparse encoding `O(|E(H)|log |W(H)|)`. Repeated-coordinate copies are distinct rows but share the same pencil variable. Thus `r_G,r_Delta` are generic ranks of a structured affine matrix space over `Q(t_1,...,t_h)`. This is a more precise description of the residual oracle; no equivalence with unrestricted affine matrix-space rank or hardness reduction is claimed.
 
-Once a basis of `L` is formed, `delta` is a two-column membership test:
+### Theorem 5.1 — coordinate-class defect decomposition
 
-`delta=2+dim(L)-rank([L | 1 | t])`.
+Suppose each coordinate class has one or two vertices, and every triple uses three distinct classes. Collapse each class to one vertex, obtaining the generic affine-circuit matrix `Cbar`; let `d` be the number of duplicated classes and `R` record, for each edge column, its coefficients on the second copies. Choose a column basis `B` of `Cbar`, let `F` be the remaining columns, and write `Cbar_F=Cbar_B Lambda`. Then
 
-This is an exact identity, not a polynomial-bit bound for forming `L`. An `s x s` minor has degree at most `s` and integer coefficient height at most `s!2^s`, hence `O(s log s)` coefficient bits; the number of possible monomials is at most `binom(h+s,s)` and may be exponential. Neither repeated-coordinate rank `r_G` or `r_Delta` nor formation of `L` is claimed to have a deterministic polynomial-bit algorithm. The result is an explicit algebraic characterization with a polynomial-size input representation, not an algorithm with a concealed field-rank oracle.
+`rank(C_H)=rank(Cbar)+rank(R_F-R_B Lambda)`.
+
+**Proof.** Let `P` sum coordinates within each class, let `S` put each class sum on a chosen representative, and let `D` have columns `e_second-e_representative`. Every row vector decomposes uniquely as `x=S(Px)+D(Qx)`, where Q reads the second-copy coordinates. Thus the original circuit matrix is row-equivalent to `[Cbar;R]`. On `ker(Cbar)`, the coefficients of the basis columns are `-Lambda` times the coefficients of the nonbasis columns, so the induced lower block is exactly `R_F-R_B Lambda`. Rank-nullity for the stacked map proves the identity. QED.
+
+The generic collapsed rank is deterministically computable by the `(1,2)`-sparsity matroid. To form `Lambda` without symbolic pivot search, use `G=Cbar_B^t Cbar_B`; it is invertible over the rational-function field because it is positive definite at some real specialization preserving the basis. Hence `Lambda=G^{-1}Cbar_B^t Cbar_F`. Clearing `det G` gives a `d x (m-r_0)` polynomial matrix of degree at most `2r_0+1`, where `r_0=rank(Cbar)`. Its expanded coefficient height has `O(r_0 log(r_0+g+m))` bits, but its monomial count may be exponential. A kernel vector of the defect matrix lifts to an original stress by setting the basis-column coefficients to `-Lambda` times its nonbasis coefficients.
+
+For `H_G`, `d=|I_3|`; for `H_Delta`, `d=|I_3|+2`. In the `h=7` example, collapsing `1_A,1_B` makes the four ordinary columns two duplicate pairs. The defect row on their two fundamental dependencies is `(t_2-t_3,t_4-t_5)`, of rank one, explaining `rank(C_G)=6+1=7`. This decomposition isolates the repeated-coordinate contribution in `d` rows. For unbounded d, the final symbolic rank remains unresolved; no deterministic polynomial-bit algorithm is claimed.
+
+The identity `delta=2+dim(L)-rank([L | 1 | t])` remains valid if a basis of `L` is already available, but Theorem 4.1 gives a direct alternative for `c=0,1` without forming `L`. Its constraint matrix has O(h) rows and O(|A|+|B|) columns, with entries of degree at most one; the two moment rows have degree at most two. The matrices are formed from the original three-sparse circuit columns in O(h+|A|+|B|) arithmetic operations. Their exact rank increments over `Q(t)` are still symbolic-rank problems. An `s x s` minor has degree at most `s` and integer coefficient height at most `s!2^s`, hence `O(s log s)` coefficient bits; the number of possible monomials is at most `binom(h+s,s)` and may be exponential. Neither repeated-coordinate defect rank nor the moment rank increments are claimed to have deterministic polynomial-bit algorithms. The result is an explicit algebraic characterization with polynomial-size input representation, not an algorithm with a concealed field-rank oracle.
 
 For witness recovery, bases of `K_A,K_B` and the normalized flex space of `H_G` give a basis of `R`, then of `L/E_3` and `L`. Applying `rho` and solving the orthogonal complement in `V_k` gives a basis of `S_A intersect S_B`. A vector outside the triple intersection, together with its two representations in `U_{I_1}+span(P_A)` and `U_{I_2}+span(P_B)`, witnesses failure of the coupled quotient test. For independent columns, the generic-scalar matroid-intersection trace gives a partition and a nonzero minor. All steps are exact linear algebra over `K`; Cramer's rule gives determinant-ratio coordinates, but no polynomial-bit pivot search, basis formation, or expanded witness bound is proved. The decision contract asks only for independence, and no stronger constructive-complexity claim is made.
 
@@ -211,7 +255,11 @@ The exact generic-scalar rank lemma says
 
 **Proof.** For a selected set `J`, expand a nonzero square minor of the columns `a_r+u_rb_r` multilinearly. Its terms are indexed by subsets `B subset J` and carry distinct squarefree monomials `product_{r in B}u_r`. A nonzero minor therefore has a nonzero coefficient corresponding to an independent transversal of the pairs. Conversely, an independent transversal has a nonzero minor whose corresponding monomial cannot cancel with another subset. Maximizing over `J` gives the rank formula.
 
-This is the intersection of the represented linear matroid on the `2|R_3|` quotient vectors with the capacity-one partition matroid. It is an exact characterization for every exceptional count. It does not provide a deterministic polynomial-bit algorithm: the raw exceptional generator matrix has `2k` rows and `sum_j q_j` columns, where `q_j=k-|I_j|`. A canonical basis of `U_{I_j}` is `g_j,z g_j,...,z^(q_j-1)g_j`, with `g_j=product_{i in I_j}(z-t_i)`. These basis vectors have polynomial-size product circuits, but their dense coefficient vectors can have exponentially many monomials. Forming a basis of `H_*` over the common field is still required before the linear-matroid oracle can be evaluated. Edmonds' algorithm makes polynomially many oracle calls; witness recovery additionally needs a quotient kernel basis and a lift through `H_*`. Four-or-more-exception quotient formation remains open. No hardness result or deterministic polynomial-bit algorithm for unrestricted CSP-0003 is claimed.
+This is the intersection of the represented linear matroid on the `2|R_3|` quotient vectors with the capacity-one partition matroid. It is an exact characterization for every exceptional count. The coordinate subspaces and their sum can nevertheless be formed deterministically. For each `j`, choose `q_j=k-|I_j|` disjoint private-root sets `B_{j,a}` of size `q_j-1` and form `f_{j,a}=g_j(z) product_{beta in B_{j,a}}(z-beta)`, where `g_j=product_{i in I_j}(z-t_i)`. GM--MDS gives a basis of each `U_{I_j}`. For the full family of `Q=sum_j q_j` polynomials, the same GM--MDS criterion gives an independence test: a subfamily `S` is independent exactly when `|T|+|intersection_{f in T}Z(f)|<=k` for every nonempty `T subseteq S`. The left side is supermodular in `T`, so forced-element SFM gives a deterministic polynomial-bit independence oracle; greedy basis selection forms `U_*=sum_j U_{I_j}` in at most `O(Q^2)` forced-element SFM calls.
+
+Let `F_*` be a coefficient matrix for a basis of `U_*`, `F_j` the explicit basis matrix for `U_{I_j}`, and `G_*=F_*^t F_*`. This Gram matrix is invertible over `Q(t)` by the real-specialization positive-definiteness argument. The exact coordinates `X_j=G_*^{-1}F_*^tF_j` give a reduced `2r_* x Q` generator matrix for `H_*`, with blocks `(X_1,0)`, `(0,X_2)`, and `(X_j,lambda_j X_j)` for `j>=3`, where `r_*=dim U_*`. Clearing `det G_*` gives a polynomial matrix of degree at most `2r_*(k-1)+1` with polynomial-size arithmetic circuits and polynomial coefficient-height bit bounds; its monomial count can be exponential. Thus the formation of every `U_{I_j}`, their bases, their common ambient sum, and a reduced explicit generator matrix for `H_*` is now charged. Selecting a basis of `H_*` still requires the generic rank of this grouped-scalar matrix; the counterexample in Section 7 rules out replacing it by a formula using only subfamily-sum dimensions.
+
+Edmonds' algorithm makes polynomially many independence-oracle calls after a basis of `H_*` is available; witness recovery additionally needs a quotient kernel basis and a lift through `H_*`. The remaining four-or-more-exception problem is now precisely the grouped-scalar symbolic rank of the displayed reduced generator matrix and the associated quotient lifts. No hardness result or deterministic polynomial-bit algorithm for unrestricted CSP-0003 is claimed.
 
 ## 7. The withdrawn sum-rank shortcut
 
