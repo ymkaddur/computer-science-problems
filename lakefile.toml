@@ -92,6 +92,7 @@ roots = [
   "Scientific.Inference.SparseFiberDimension",
   "Scientific.Inference.AffineKernelChart",
   "Scientific.Inference.StoppedOccupation",
+  "Scientific.Inference.CesaroBridge",
 ]
 
 [[lean_lib]]
