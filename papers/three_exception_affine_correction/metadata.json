@@ -1,0 +1,77 @@
+{
+  "paper_id": null,
+  "paper_id_status": "PENDING_CANONICAL_ASSIGNMENT_BY_B",
+  "slug": "three_exception_affine_correction",
+  "title": "An Exact Affine-Motion Correction for Three-Exception Rank-Two Completion",
+  "abstract": "An exact arbitrary-overlap formula for the three-exception quotient in rank-two generic matrix completion, expressed through three affine-circuit ranks and an affine-motion correction of dimension at most two. Minimal six-left-vertex examples show that the correction is not determined by the number of common neighbours in the zero- and one-neighbour cases. The result is a characterization, not a deterministic polynomial-bit algorithm for the repeated-coordinate rank or witness recovery.",
+  "keywords": ["generic matrix completion", "affine rigidity", "rigidity matroids", "polynomial interpolation", "matroid intersection"],
+  "byline": null,
+  "byline_basis": "UNKNOWN",
+  "version": "0.1",
+  "created_utc": "2026-12-09T19:27:00Z",
+  "updated_utc": "2026-12-09T19:49:55.066Z",
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "WORKING_PROOF",
+  "lean_state": "NONE",
+  "mathematical_review_state": "NONE",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "linked_problem_ids": ["CSP-0003"],
+  "claims": [
+    "Theorem 3.1 in main.tex: exact arbitrary-overlap three-exception quotient formula",
+    "Proposition 4.1 in main.tex: minimal h=6 counterexamples to delta=c for zero and one common neighbour",
+    "Section 6 in main.tex: exact matroid-intersection quotient characterization for any exceptional count"
+  ],
+  "edition": {
+    "path": "papers/three_exception_affine_correction/",
+    "commit": null,
+    "main_tex": "main.tex",
+    "tex_sha256": null,
+    "references_bib": "references.bib",
+    "bib_sha256": null,
+    "main_pdf": null,
+    "pdf_sha256": null,
+    "build_receipt": null,
+    "page_count": null
+  },
+  "formalization": {
+    "modules": [],
+    "declarations": [],
+    "toolchain": null,
+    "mathlib_revision": null,
+    "source_hashes": [],
+    "receipts": [],
+    "axiom_reports": []
+  },
+  "reviews": [],
+  "sources": [
+    "Brakensiek, Chen, Dhar and Zhang, arXiv:2510.13777v1, Section 5",
+    "Brakensiek, Dhar, Gao, Gopi and Larson, Combinatorica 46 (2026), DOI 10.1007/s00493-026-00208-z",
+    "Edmonds, Matroid intersection, Annals of Discrete Mathematics 4 (1979), 39–49",
+    "Lovett, ECCC TR18-047 (2018), Theorem 1.6",
+    "Jordán and Kaszanitzky, EGRES TR-2013-05 / Discrete Applied Mathematics 185 (2015), Theorem 2.6(i)",
+    "Schrijver, Combinatorial Optimization: Polyhedra and Efficiency (2003)"
+  ],
+  "limitations": [
+    "No deterministic polynomial-bit algorithm is claimed for the repeated-coordinate affine-circuit rank r_G.",
+    "Formation of the subspace L, the affine-motion correction delta, and polynomial-bit witness recovery are not given deterministic bounds.",
+    "Four-or-more-exception quotient oracle remains open.",
+    "No Lean formalization, independent review, priority certification, or PDF build is claimed."
+  ],
+  "related_paper_ids": [],
+  "supersedes": null,
+  "corrects": null,
+  "changelog": ["0.1: initial written characterization and minimal boundary counterexamples."],
+  "provenance": {
+    "research_identity": "QLA_CS_LAB_4_E_20261209",
+    "human_direction": "Direct activation and scope authorization in COS_CONTEXT:24283",
+    "tool_assistance": "AI-assisted mathematical reasoning and manuscript drafting under direct human direction; no local computation, scripts, solvers, GPU, Lean or compilation used.",
+    "historical_inputs": [
+      "CSP-0003 original",
+      "QLA_CS_LAB_3_E_20261209 records 0005–0010",
+      "QLA_CS_LAB_3_F_20261209 F3-SRC-0013, F3-SRC-0020, F3-SRC-0025 and transfers F-XFER-0049/F-XFER-0055/F-XFER-0057"
+    ]
+  }
+}

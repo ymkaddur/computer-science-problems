@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\setlength{\textwidth}{156mm}
+\setlength{\oddsidemargin}{\dimexpr 27mm-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 25mm-1in-\headheight-\headsep\relax}
+\setlength{\textheight}{243mm}
+\setlength{\parindent}{15pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\K}{\mathbb K}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aff}{\operatorname{Aff}}
+
+\title{An Exact Affine-Motion Correction for Three-Exception Rank-Two Completion}
+\author{}
+\date{Version 0.1 --- 9 December 2026\\
+\small WORKING PAPER; byline pending; mathematical review and formal verification pending; PDF pending}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The deterministic independence problem for the characteristic-zero generic rank-two matrix-completion matroid admits an exact quotient reduction when three right vertices have degree greater than three and all remaining right vertices have degree three. Earlier restricted algorithms handled certain overlap patterns, while the zero- and one-common-neighbour boundary exposed a two-dimensional kernel correction for polynomial evaluation. We prove an exact formula for arbitrary overlaps among the three exceptional non-neighbour sets. The coupled quotient dimension is the sum of three explicitly formed affine-circuit matrix ranks, minus two, plus a correction of dimension at most two measuring the intersection with the global affine-motion space. A duplicated-coordinate affine-circuit construction represents the joint relation space and remains exact when the exceptional sets overlap. Two smallest examples, both with six left vertices, show that the correction is not determined by the number of common neighbours: it takes values two and one when that number is zero, and one and zero when it is one. The result is an algebraic characterization with polynomial-size matrix formation. It does not provide a deterministic polynomial-bit algorithm for the repeated-coordinate rank or the correction membership test, and it does not resolve the unrestricted problem.
+\end{abstract}
+
+\noindent\textbf{Keywords:} generic matrix completion, rigidity matroids, affine circuits, polynomial interpolation, quotient linear algebra.\\
+\textbf{Maturity:} working proof; no Lean formalization; independent review pending; prior-art assessment partial.
+
+\section{Introduction}
+
+Let $G=(L,R,E)$ be a bipartite graph. The rank-two generic matrix-completion matroid is represented by the Jacobian rows of the coordinate functions $f_{ij}=X_i\cdot Y_j$, where the two coordinates of every $X_i$ and $Y_j$ are algebraically independent. The open deterministic question asks whether independence can be decided in polynomial bit complexity from the graph. The source problem and its randomized and conditional deterministic bounds are described by Brakensiek, Chen, Dhar and Zhang \cite{brakensiek2025randomexplicit}.
+
+The rank-two stress formulation leads to a polynomial interpolation model. At the decision degree, each ordinary degree-three right vertex contributes a root product $p_r(z)$ and a generic scalar $u_r$. With three exceptional right vertices, their common coefficient directions can be normalized to $(1,0)$, $(0,1)$ and $(1,1)$. The exceptional span is then a joint diagonal quotient, and the ordinary columns have the form $(p_r,u_rp_r)$ in that quotient. The generic-scalar lemma reduces their rank to a matroid-intersection problem on the two quotient classes associated with each ordinary vertex \cite{edmonds1979matroid}.
+
+For a selected partition $A,B$ of ordinary vertices, the remaining linear independence condition is equivalent to two individual membership tests and one coupled intersection condition $S_A\cap S_B=U_{I_1}\cap U_{I_2}\cap U_{I_3}$. The first two are controlled by prescribed-root polynomial rank. The coupled intersection was previously handled under additional overlap hypotheses. The zero- and one-common-neighbour cases require an exact correction for the two-dimensional kernel of the evaluation map.
+
+This paper gives that correction for arbitrary overlaps. It identifies the coupled dimension with three affine-circuit ranks and a two-dimensional affine-motion defect. The joint affine-circuit matrix uses duplicated vertices whose coordinates remain equal. That repeated-coordinate condition is essential: replacing the two copies by independent generic points changes the represented matrix.
+
+Our contributions are:
+\begin{enumerate}
+\item an exact formula for the coupled three-exception quotient for arbitrary non-neighbour-set overlaps;
+\item a direct bijection between the joint quotient relation space and normalized flexes of an explicitly formed duplicated-coordinate affine-circuit system;
+\item an exact affine-motion correction $\delta\in\{0,1,2\}$, with automatic vanishing when there are at least two common neighbours;
+\item minimal six-left-vertex counterexamples showing that $\delta$ is not a function of the common-neighbour count in the zero- and one-neighbour cases.
+\end{enumerate}
+
+The result is a characterization, not an unrestricted deterministic algorithm. In particular, we do not claim a polynomial-bit algorithm for the repeated-coordinate affine-circuit rank or for forming the affine-motion membership space.
+
+\section{Related work}
+
+Brakensiek, Chen, Dhar and Zhang identify rank-two generic matrix completion as an open deterministic case in their subspace-design framework \cite{brakensiek2025randomexplicit}. The subsequent rigidity-matroid treatment develops the relation between matrix completion and rigidity matroids and records restricted parameter regimes \cite{brakensiek2026rigidity}. Neither result supplies the unrestricted deterministic rank-two oracle considered here.
+
+The outer selection step is the ordinary matroid-intersection problem of Edmonds \cite{edmonds1979matroid}. Lovett's GM-MDS theorem gives exact independence criteria for prescribed-root polynomial families \cite{lovett2018gmds}; it computes the individual root-product family ranks used in earlier restricted cases, but does not determine the relative position of the two shared-coordinate affine-circuit kernels in the present quotient. The one-sided affine-circuit ranks use the generic affine-rigidity theorem for hypergraphs, in the one-dimensional specialization stated by Jord\'an and Kaszanitzky \cite{jordan2015sparsehypergraphs}. The joint system below has repeated coordinate values and falls outside that generic-coordinate theorem.
+
+\section{Model and quotient reduction}
+
+Let $h\geq 6$, put $k=h-2$, and work over
+\[
+  K=\mathbb Q(t_1,\ldots,t_h),\qquad V_k=K[z]_{<k},
+\]
+where the $t_i$ are algebraically independent. For $I\subseteq[h]$, define
+\[
+  U_I=\{f\in V_k:f(t_i)=0\text{ for every }i\in I\}.
+\]
+If $r_j$ is one of three exceptional right vertices, let $I_j=[h]\setminus N(r_j)$. Its degree exceeds three, so $|I_j|\leq h-4=k-2$. For an ordinary degree-three vertex $r$, let $N_r=\{a_r,b_r,c_r\}$ and
+\[
+  p_r(z)=\prod_{i\notin N_r}(z-t_i).
+\]
+For disjoint $A,B$ among the ordinary vertices, put
+\begin{align*}
+  S_A&=U_{I_3}\cap\left(U_{I_1}+\operatorname{span}\{p_r:r\in A\}\right),\\
+  S_B&=U_{I_3}\cap\left(U_{I_2}+\operatorname{span}\{p_r:r\in B\}\right).
+\end{align*}
+
+The exact three-exception quotient test asks for $\dim(S_A\cap S_B)$. It is the only coupled condition after the two individual tests
+\[
+ \operatorname{span}\{p_r:r\in A\}\cap U_{I_1}=0,
+ \qquad
+ \operatorname{span}\{p_r:r\in B\}\cap U_{I_2}=0.
+\]
+These are retained throughout; the formula below concerns the coupled term.
+
+\section{Scaled evaluation and the affine-motion kernel}
+
+Let $\operatorname{ev}_i\in V_k^*$ be evaluation at $t_i$, and define
+\[
+ \rho:K^h\longrightarrow V_k^*,\qquad
+ \rho(x)=\sum_{i=1}^h\frac{x_i}{\Delta'(t_i)}\operatorname{ev}_i,
+ \qquad \Delta(z)=\prod_{i=1}^h(z-t_i).
+\]
+The Vandermonde matrix has rank $k$, so $\rho$ is onto and its kernel has dimension two. Lagrange interpolation gives
+\[
+ \ker\rho=\Aff_1(t)=\operatorname{span}\{\mathbf 1,t\},
+\]
+where $\mathbf 1=(1,\ldots,1)$ and $t=(t_1,\ldots,t_h)$.
+
+For a triple $e=\{a,b,c\}$, define its affine-circuit vector
+\[
+ c_e=(t_b-t_c)e_a+(t_c-t_a)e_b+(t_a-t_b)e_c.
+\]
+Let $C_A$ and $C_B$ be the matrices with columns $c_{N_r}$ for $r\in A$ and $r\in B$. Define
+\begin{align*}
+ K_A&=\{x\in K^h:\supp(x)\subseteq I_1,\ C_A^t x=0\},\\
+ K_B&=\{y\in K^h:\supp(y)\subseteq I_2,\ C_B^t y=0\},\\
+ E_3&=K^{I_3},\qquad L=E_3+K_A+K_B,\\
+ \delta&=\dim(L\cap\Aff_1(t)).
+\end{align*}
+
+\begin{lemma}\label{lem:annihilator}
+The annihilator of the coupled intersection is
+\[
+ (S_A\cap S_B)^\perp=\rho(L).
+\]
+Consequently,
+\[
+ \dim(S_A\cap S_B)=k-\dim L+\delta.
+ \tag{2.1}
+\]
+\end{lemma}
+
+\begin{proof}
+For $|I_j|<k$, the annihilator of $U_{I_j}$ is the span of the evaluation functionals indexed by $I_j$. The evaluation matrix for the family $\{p_r:r\in A\}$ on $I_1$ has entries
+\[
+ M_A(i,r)=p_r(t_i)=
+ \begin{cases}
+ \displaystyle\frac{\Delta'(t_i)}{\prod_{j\in N_r\setminus\{i\}}(t_i-t_j)},&i\in N_r,\\[1.2ex]
+ 0,&i\notin N_r.
+ \end{cases}
+\]
+For $e=\{a,b,c\}$, put $P_e=(t_a-t_b)(t_a-t_c)(t_b-t_c)$. Directly,
+\[
+ p_e(t_i)=\frac{\Delta'(t_i)c_e(i)}{P_e}\qquad(i\in e).
+\]
+Thus, on the rows indexed by $I_1$,
+\[
+ M_A=\operatorname{diag}(\Delta'(t_i))\,C_A\,\operatorname{diag}(P_e^{-1})_{e\in A}.
+\]
+The column scaling is invertible in $K$. Hence $M_A^t a=0$ exactly when $C_A^t x=0$ for $x_i=\Delta'(t_i)a_i$, and the corresponding evaluation functional is $\sum_i a_i\operatorname{ev}_i=\rho(x)$. Therefore the annihilator coefficient vectors are exactly the images of $K_A$ under $\rho$. The same argument applies to $B$. Since the annihilator of an intersection is the sum of annihilators,
+\[
+ (S_A\cap S_B)^\perp
+ =\operatorname{span}\{\operatorname{ev}_i:i\in I_3\}
+   +\rho(K_A)+\rho(K_B)=\rho(L).
+\]
+Now $\dim\rho(L)=\dim L-\dim(L\cap\ker\rho)=\dim L-\delta$. Subtracting from $\dim V_k^*=k$ proves (2.1).\end{proof}
+
+\section{Duplicated-coordinate affine-circuit systems}
+
+For a triple family on a vertex set $W$ with assigned coordinates $\tau_w$, its affine-circuit matrix has one column for each triple $\{a,b,c\}$, with entries
+\[
+ (\tau_b-\tau_c)e_a+(\tau_c-\tau_a)e_b+(\tau_a-\tau_b)e_c.
+\]
+Its kernel contains the two-dimensional space of global affine heights $q_w=\alpha+\beta\tau_w$. If two anchor vertices have distinct coordinates and their heights are fixed to zero, each affine height can be subtracted uniquely. Therefore the dimension of normalized flexes is $|W|-\rank(C)-2$ when the two anchors are included in $W$.
+
+Construct $H_A$ on $[h]\cup\{u,v\}$, with coordinates $\tau_i=t_i$, $\tau_u=0$, $\tau_v=1$. Its triples are the ordinary triples $N_r$ for $r\in A$ and the pins $\{i,u,v\}$ for every $i\notin I_1$. Let its affine-circuit rank over $K$ be $r_A$. Construct $H_B$ analogously using $I_2$, $B$, and rank $r_B$.
+
+For the joint system, use the vertex set
+\[
+ W_G=([h]\setminus I_3)\ \dot\cup\ I_3^A\ \dot\cup\ I_3^B\ \dot\cup\ \{u,v\}.
+\]
+The coordinate of either copy $i_A,i_B$ is the same indeterminate $t_i$. The anchors again have coordinates 0 and 1.
+
+Lift each A-triple by replacing its vertices in $I_3$ by A-copies, and each B-triple by replacing its vertices in $I_3$ by B-copies. Vertices outside $I_3$ remain common. Lift the A-pins for $i\notin I_1$ by the A rule and the B-pins for $i\notin I_2$ by the B rule. Remove duplicate triples. Let $r_G$ be the rank of this explicit affine-circuit matrix over $K$.
+
+\begin{theorem}[Exact arbitrary-overlap formula]\label{thm:main}
+For every three exceptional non-neighbour sets $I_1,I_2,I_3$ and every disjoint pair $A,B$ of ordinary degree-three vertices,
+\[
+ \boxed{\dim(S_A\cap S_B)=r_A+r_B-r_G-2+\delta,}
+ \tag{3.1}
+\]
+where $\delta=\dim(L\cap\Aff_1(t))\in\{0,1,2\}$.
+\end{theorem}
+
+\begin{proof}
+Normalized flexes of $H_A$ are in bijection with $K_A$. The pin triples force every coordinate outside $I_1$ to be zero, and the ordinary triples impose exactly $C_A^t x=0$. Since $H_A$ has $h+2$ vertices and two affine motions,
+\[
+ \dim K_A=h-r_A.
+\]
+Similarly $\dim K_B=h-r_B$.
+
+Define
+\[
+ R=\{(x,y)\in K_A\oplus K_B:x_i+y_i=0\text{ for }i\notin I_3\}.
+\]
+There is a linear bijection from $R$ to normalized flexes of $H_G$. At a common vertex $i\notin I_3$, assign height $x_i=-y_i$. At $i_A$ assign height $x_i$, and at $i_B$ assign height $-y_i$. Set both anchor heights to zero. The lifted pins enforce the support conditions, and the lifted ordinary triples impose the two circuit systems. Conversely, every normalized flex yields exactly one pair $(x,y)$ satisfying the displayed relation. Since $|W_G|=h+|I_3|+2$,
+\[
+ \dim R=h+|I_3|-r_G.
+\]
+
+The map $K_A\oplus K_B\to K^h/E_3$ given by $(x,y)\mapsto x+y+E_3$ has kernel $R$ and image $L/E_3$. Thus
+\begin{align*}
+ \dim L
+ &=|I_3|+\dim K_A+\dim K_B-\dim R\\
+ &=|I_3|+(h-r_A)+(h-r_B)-(h+|I_3|-r_G)\\
+ &=h-r_A-r_B+r_G.
+\end{align*}
+Finally, $\dim\rho(L)=\dim L-\delta$. Substitute this and $k=h-2$ into Lemma~\ref{lem:annihilator} to obtain (3.1).\end{proof}
+
+\begin{corollary}[Exact coupled-independence test]\label{cor:decision}
+Since $U_{I_1}\cap U_{I_2}\cap U_{I_3}=U_{I_1\cup I_2\cup I_3}$ is contained in $S_A\cap S_B$, equality holds if and only if
+\[
+ r_A+r_B-r_G-2+\delta
+ =\max\{0,k-|I_1\cup I_2\cup I_3|\}.
+\]
+In particular, when there are zero or one common neighbours, the right-hand side is zero.
+\end{corollary}
+
+\begin{remark}[Recovery of the nested-incidence case]
+Suppose $I_3\cap(I_1\cup I_2)=\varnothing$ and $|I_1\cup I_2\cup I_3|\leq k$. Then every $i\in I_3$ has both copies pinned in $H_G$. Identifying each pinned pair $i_A,i_B$ with the single pinned vertex used in the earlier joint hypergraph reduces the joint rank by exactly $|I_3|$. Also $c=h-|I_1\cup I_2\cup I_3|\geq2$, so $\delta=0$. Formula (3.1) therefore reduces to the earlier restricted identity
+\[
+ \dim(S_A\cap S_B)=r_A+r_B-r_G^{\mathrm{old}}-2-|I_3|.
+\]
+Thus Theorem~\ref{thm:main} extends the earlier restricted coupled-intersection identity; in this nested-incidence regime the joint rank reduces to the ordinary generic-coordinate case.
+\end{remark}
+
+\section{The zero- and one-common-neighbour boundary}
+
+Put $c=h-|I_1\cup I_2\cup I_3$. This is the number of common neighbours of the three exceptional vertices. Since $L$ is supported on this union, every vector in $L\cap\Aff_1(t)$ is an affine function $f(z)=\alpha+\beta z$ vanishing at all $c$ coordinates outside the union. It follows that
+\[
+ c\geq2\implies\delta=0.
+\]
+For $c=1$, the affine-motion subspace supported on the union is one-dimensional; for $c=0$, it is two-dimensional. Membership in $L$ can reduce either dimension further.
+
+\begin{proposition}[Minimal counterexamples to a neighbour-count correction]\label{prop:counterexamples}
+The identity $\delta=c$ is false for both $c=0$ and $c=1$. In each case a counterexample exists with $h=6$, the smallest possible left-side size when three exceptional degrees exceed three.
+\end{proposition}
+
+\begin{proof}
+For $c=0$, take $k=4$ and
+\[
+ I_1=\{1,2\},\quad I_2=\{3,4\},\quad I_3=\{5,6\}.
+\]
+All exceptional degrees are four. If $A=B=\varnothing$, then $L=K^6$ and $\delta=2$. Instead take one ordinary triple $e=\{1,2,5\}$ in $A$, with $B=\varnothing$. The restricted circuit equation gives
+\[
+ K_A=\{x:\supp(x)\subseteq\{1,2\},\
+ (t_2-t_5)x_1+(t_5-t_1)x_2=0\}.
+\]
+The spaces $K_B=K^{\{3,4\}}$ and $E_3=K^{\{5,6\}}$ are full coordinate spaces, so $L$ is a hyperplane. Its defining functional restricted to $x_i=f(t_i)$ is
+\[
+ \ell(f)=(t_2-t_5)f(t_1)+(t_5-t_1)f(t_2).
+\]
+For $f(z)=\alpha+\beta z$, this is a nonzero functional: evaluation at the two distinct points $t_1,t_2$ is an isomorphism on affine polynomials, and both coefficients are nonzero. Thus $\delta=1$. With the same exceptional sets, adding a single ordinary triple changes $\delta$ from two to one, while $c=0$.
+
+For $c=1$, take
+\[
+ I_1=\{1,2\},\quad I_2=\{3,4\},\quad I_3=\{1,5\}.
+\]
+The union is $\{1,2,3,4,5\}$, so vertex 6 is the unique common neighbour. With $A=B=\varnothing$, $L=K^{\{1,2,3,4,5\}}$; hence $L\cap\Aff_1(t)$ consists of affine vectors with $f(t_6)=0$, and $\delta=1$. Now put the single ordinary triple $e=\{2,3,6\}$ in $A$, with $B=\varnothing$. The restricted circuit equation forces $x_2=0$, so $K_A=K e_1$. It follows that
+\[
+ L=\operatorname{span}\{e_1,e_3,e_4,e_5\}.
+\]
+A vector in $L\cap\Aff_1(t)$ must satisfy $f(t_2)=f(t_6)=0$. Since $f$ is affine and $t_2\ne t_6$, it is zero. Thus $\delta=0$, although $c=1$.
+
+Finally, $|I_j|\leq h-4$ for each exceptional vertex. If $c\leq1$, then $|I_1\cup I_2\cup I_3|\geq h-1$, so $3(h-4)\geq h-1$ and $h\geq6$. Both examples attain this bound.\end{proof}
+
+\section{Formation and bit-complexity boundary}
+
+The matrices in Theorem~\ref{thm:main} have polynomial dimensions. The A and B systems have $h+2$ vertices; the joint system has $h+|I_3|+2$. There are at most $|A|+|B|+2h$ triple columns, and every nonzero entry is a difference of two coordinates from $\{t_1,\ldots,t_h,0,1\}$. Each column has exactly three nonzero entries. The combinatorial construction takes polynomial time and its sparse symbolic matrix description has polynomial bit length.
+
+The ranks $r_A,r_B$ are ordinary generic one-dimensional affine-rigidity ranks. By the affine-rigidity theorem of Whiteley, in the hypergraph form stated by Jord\'an and Kaszanitzky \cite{jordan2015sparsehypergraphs}, these are the ranks of the $(1,2)$-sparsity matroid. Its independence test reduces to polynomial-time submodular function minimization, so its rank is deterministically computable in polynomial time \cite{schrijver2003combinatorial}.
+
+The joint matrix for $r_G$ is different: two vertices $i_A,i_B$ have the same coordinate indeterminate $t_i$. The generic-coordinate hypothesis of the $(1,2)$-sparsity theorem does not apply to this repeated-coordinate specialization. Giving the copies independent indeterminates changes the represented matrix and is not a valid replacement. The exact matrix in Theorem~\ref{thm:main} exposes the remaining algebraic rank problem directly.
+
+\section{Field representation and witness recovery}
+
+The only coefficient field in the construction is $K=\mathbb Q(t_1,\ldots,t_h)$. The $t_i$ are formal algebraically independent variables; no numeric specialization or extension field is used. The two anchor coordinates are the rational constants 0 and 1. The three circuit matrices have at most $2h+2$ rows and at most $|A|+|B|+2h$ columns, with three nonzero entries per column. Each entry is a difference of two labels from $\{t_1,\ldots,t_h,0,1\}$. A sparse encoding therefore has $O((h+|A|+|B|)\log h)$ bits, up to fixed delimiters and the graph's own incidence encoding.
+
+For an $m\times m$ minor, the determinant has total degree at most $m$. Since each entry is a difference of two variables or constants with coefficients in $\{-1,0,1\}$, expansion bounds every integer coefficient in absolute value by $m!2^m$, hence by $O(m\log m)$ bits. This bounds the dense polynomial's coefficient height, but not its number of monomials: a dense expansion can have exponentially many terms. A determinant can be retained as a polynomial-size arithmetic circuit, but deciding identically zero for the structured repeated-coordinate family is precisely part of the unresolved rank problem. We do not count a symbolic determinant or a field-rank oracle as a deterministic polynomial-bit algorithm.
+
+Witness recovery is also conditional on exact rank and basis formation. Given bases of $K_A,K_B$ and a basis of the normalized flex space of $H_G$, the flex correspondence recovers a basis of
+\[
+ R=\{(x,y)\in K_A\oplus K_B:x_i+y_i=0\text{ for }i\notin I_3\}.
+\]
+It then gives a basis of $L/E_3$ and hence of $L$. A basis of $\rho(L)$ is obtained by applying the explicit scaled evaluation map. Solving its orthogonal complement in $V_k$ recovers a basis of $S_A\cap S_B$. To witness failure of the coupled quotient test, select a vector outside $U_{I_1}\cap U_{I_2}\cap U_{I_3}$ and solve its two representations in $U_{I_1}+\operatorname{span}\{p_r:r\in A\}$ and $U_{I_2}+\operatorname{span}\{p_r:r\in B\}$; the resulting coefficients give the quotient dependence in the original columns. For an independent set, the generic-scalar matroid-intersection trace supplies a partition and the corresponding nonzero minor.
+
+Every step above is an exact linear-algebra operation over $K$. Cramer's rule expresses coordinates using minors of degree at most the matrix dimension and coefficient height bounded as above, and determinant arithmetic circuits give compact formal representations. However, finding the pivots, forming the bases, deciding the repeated-coordinate minors, and producing the coefficient representations are not given deterministic polynomial-bit procedures here. In particular, no polynomial output bound for expanded rational-function witnesses is claimed.
+
+Once a basis of $L$ is formed, the affine-motion correction is the rank of at most two additional columns:
+\[
+ \delta=2+\dim L-\rank\bigl([\,L\mid\mathbf 1\mid t\,]\bigr).
+\]
+This is an exact identity, not a polynomial-bit bound for forming $L$. The formation of $K_A,K_B,L$ over $\mathbb Q(t_1,\ldots,t_h)$ and the rank of the repeated-coordinate matrix remain uncharged computational dependencies. No deterministic polynomial-bit algorithm is claimed for these operations.
+
+The result sharpens the boundary: two common neighbours force $\delta=0$; one common neighbour leaves a one-dimensional possible correction; no common neighbour leaves a two-dimensional possible correction. The last two dimensions depend on the ordinary triple families, as Proposition~\ref{prop:counterexamples} demonstrates.
+
+\section{Four or more exceptional groups}
+
+For any number $s\geq3$ of exceptional groups, write the original coefficient directions as $x_j=(1,s_j)$, where the $s_j$ are algebraically independent. Use $x_1,x_2$ as a basis of the two-dimensional coefficient space. For $j\geq3$, after a nonzero scalar rescaling the exceptional direction becomes $(1,\lambda_j)$, where
+\[
+ \lambda_j=\frac{s_j-s_1}{s_2-s_j}.
+\]
+For an ordinary group $r$, the same basis change and a nonzero group rescaling give direction $(1,u_r)$, where
+\[
+ u_r=\frac{s_r-s_1}{s_2-s_r}.
+\]
+The $\lambda_j$ are algebraically independent over $\mathbb Q(s_1,s_2)$, and the $u_r$ are algebraically independent over the exceptional coefficient field $K_0=\mathbb Q(t_i,\lambda_3,\ldots,\lambda_s,s_1,s_2)$: each is an invertible fractional-linear change of its own original variable $s_r$. Work over $K_0$ and its rational-function extension by the $u_r$. Let
+\[
+ \begin{aligned}
+  \xi_1&=(1,0),\quad \xi_2=(0,1),\quad \xi_j=(1,\lambda_j)\ (j\geq3),\\
+  H_*&=\sum_{j=1}^s U_{I_j}\otimes \xi_j
+  \subseteq V_k\otimes K^2,\\
+  Q_*&=(V_k\otimes K^2)/H_*.
+ \end{aligned}
+\]
+For every ordinary degree-three group $r$, let $p_r$ be its root product and set
+\[
+ a_r=[(p_r,0)]\in Q_*,\qquad b_r=[(0,p_r)]\in Q_*.
+\]
+If the ordinary generic direction is $(1,u_r)$, the corresponding quotient column is $a_r+u_rb_r$, with the $u_r$ algebraically independent over the exceptional coefficient field. The generic-scalar lemma gives the exact rank formula
+\[
+ \rank M=\dim H_*+\max\{|J|:\text{choose one of }a_r,b_r\text{ for each }r\in J
+ \text{ and the chosen vectors are independent in }Q_*\}.
+\]
+The maximum is a matroid-intersection rank between the linear matroid on the quotient vectors and the partition matroid with capacity one on each pair $\{a_r,b_r\}$. This is an exact characterization for every exceptional count. It applies the valid generic-scalar lemma only after quotienting by the full exceptional span; it does not use the withdrawn formula that attempted to determine arbitrary tensor rank from subfamily-sum dimensions. Equivalently, if $B_*$ is a formed basis matrix for $H_*$ and $v_r$ denotes the selected lift $(p_r,0)$ or $(0,p_r)$, a proposed selection is independent precisely when
+\[
+ \rank[\,B_*\mid v_r\ (r\in J)\,]=\rank(B_*)+|J|.
+\]
+
+\begin{lemma}[Generic-scalar rank lemma]\label{lem:generic-scalar}
+Let $a_r,b_r\in Q$ be vectors in one vector space over a field $K_0$, and let the $u_r$ be algebraically independent over $K_0$. Then the rank of the columns $a_r+u_rb_r$ is the maximum size of a set $J$ for which one can choose, for every $r\in J$, either $a_r$ or $b_r$ so that the chosen vectors are linearly independent together in $Q$.
+\end{lemma}
+\begin{proof}
+Fix a selected set $J$ of size $q$. If the columns $a_r+u_rb_r$ are independent, some $q\times q$ minor is nonzero. Expand that minor multilinearly. Its terms are indexed by subsets $B\subseteq J$: the term for $B$ is
+\[
+ \left(\prod_{r\in B}u_r\right)
+ \det\bigl(w_r(B):r\in J\bigr),\qquad
+ w_r(B)=\begin{cases}b_r,&r\in B,\\a_r,&r\notin B.\end{cases}
+\]
+Different subsets give different squarefree monomials in the algebraically independent $u_r$. Thus a nonzero minor has at least one nonzero coefficient, which proves that one selected family is independent. Conversely, if one selected family is independent, choose a nonzero $q\times q$ minor of that family and expand the same minor of the columns $a_r+u_rb_r$. Its monomial has nonzero coefficient and cannot cancel with another assignment. The columns indexed by $J$ are therefore independent. Taking the maximum over $J$ proves the rank formula.\end{proof}
+
+For three exceptions, Theorem~\ref{thm:main} gives a more structured affine-circuit representation of this quotient oracle. For four or more exceptions, the exact matroid-intersection reduction remains, but forming $B_*$ is the unresolved multi-diagonal exceptional-space problem. No deterministic polynomial-bit method for forming that basis, evaluating the quotient rank, or recovering a witness is supplied here. In particular, this paper establishes neither a deterministic polynomial-bit algorithm for unrestricted CSP-0003 nor a hardness boundary.
+
+The general quotient is over the exact rational-function field generated by the coordinate variables $t_i$, the exceptional direction parameters $\lambda_j$, and the ordinary parameters $u_r$. Its ambient dimension is $2k$. Writing $q_j=\dim U_{I_j}$, the raw exceptional generator matrix has $\sum_j q_j$ columns, while a basis of $H_*$ has at most $2k$ columns. Each root product $p_r$ has a linear-size arithmetic-circuit description as a product of linear factors. Its dense coefficient vector consists of elementary symmetric polynomials and can contain exponentially many monomials. Forming a basis of $H_*$ requires exact rank and basis selection over the common field while preserving the shared variables; replacing the variables by independent copies changes the problem. The matrix rank test above is therefore an exact oracle specification, not a polynomial-bit implementation: it charges neither a deterministic basis-construction procedure for $H_*$ nor a deterministic quotient-rank procedure. A matroid-intersection augmenting-path certificate recovers a partition when an exact independence oracle is available; recovering a field-valued dependence or stress additionally requires a kernel basis and a lift through $H_*$. No polynomial-bit bound for that lift is claimed.
+
+\section{Formal verification and limitations}
+
+No Lean formalization or kernel receipt accompanies this manuscript. The proof is a written field-linear argument. The rank-two Jacobian statement and its equivalence with algebraic independence are inherited from the characteristic-zero model of the original problem. The affine-rigidity rank theorem is used only for the two one-sided generic-coordinate systems; it is not applied to the repeated-coordinate joint system.
+
+The manuscript has not received independent mathematical review or formal/model-alignment review. Prior-art assessment is partial. No PDF has been built, no external submission has been made, and no claim of problem resolution or priority is advanced.
+
+\section{Conclusion}
+
+The three-exception coupled quotient admits an exact arbitrary-overlap description. Its dimension is controlled by two ordinary affine-circuit ranks, a repeated-coordinate joint affine-circuit rank, and an affine-motion correction of dimension at most two. The correction vanishes when there are at least two common neighbours, but the zero- and one-neighbour cases cannot be recovered from the common-neighbour count alone. The remaining deterministic-complexity question is explicit: form and rank the repeated-coordinate system and determine the affine-motion membership defect within a polynomial bit bound.
+
+\section*{Contributions and provenance}
+
+This is an AI-assisted mathematical working manuscript prepared under direct human research direction. The exact mathematical claims and their limitations are stated above; the author byline remains pending and no human authorship or affiliation is inferred.
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
