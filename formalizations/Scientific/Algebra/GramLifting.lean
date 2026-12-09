@@ -160,9 +160,60 @@ theorem gram_lift_square_zero
   · rw [hsquare, system.output_zero_scale]
   · exact htarget
 
+/-- A split correction packages the concrete right-inverse construction used to
+produce both cross identities from every symmetric output error.  For matrices,
+`correction E` is `E * L` once `(L * T) * Xᵀ = 1`. -/
+structure SplitCorrection
+    {Scalar : Type u} {Factor : Type v} {Output : Type w}
+    (system : BilinearGramSystem Scalar Factor Output)
+    (base : Factor) where
+  correction : Output → Factor
+  left_cross : ∀ error, system.pair (correction error) base = error
+  right_cross : ∀ error, system.pair base (correction error) = error
+
+/-- A split correction gives the complete exact residual formula without
+repeating the cross-term proof at each lifting stage. -/
+theorem split_gram_correction
+    {Scalar : Type u} {Factor : Type v} {Output : Type w}
+    (system : BilinearGramSystem Scalar Factor Output)
+    (base : Factor) (split : SplitCorrection system base)
+    (error : Output) (t : Scalar) :
+    gram system
+        (system.factorAdd base (system.factorScale t (split.correction error))) =
+      system.outputAdd (gram system base)
+        (system.outputAdd
+          (system.outputScale (system.scalarAdd t t) error)
+          (system.outputScale (system.scalarMul t t)
+            (gram system (split.correction error)))) :=
+  gram_correction_of_cross system base (split.correction error) error t
+    (split.left_cross error) (split.right_cross error)
+
+/-- Exact split correction at a square-zero layer. -/
+theorem split_gram_lift_square_zero
+    {Scalar : Type u} {Factor : Type v} {Output : Type w}
+    (system : BilinearGramSystem Scalar Factor Output)
+    (base : Factor) (split : SplitCorrection system base)
+    (target error : Output) (t : Scalar)
+    (hsquare : system.scalarMul t t = system.scalarZero)
+    (htarget : target =
+      system.outputAdd (gram system base)
+        (system.outputScale (system.scalarAdd t t) error)) :
+    ∃ corrected : Factor,
+      corrected = system.factorAdd base
+        (system.factorScale t (split.correction error)) ∧
+      gram system corrected = target := by
+  apply gram_lift_square_zero system target error base
+    (split.correction error) t
+  · exact split.left_cross error
+  · exact split.right_cross error
+  · exact hsquare
+  · exact htarget
+
 end Scientific.Algebra.GramLifting
 
 #print axioms Scientific.Algebra.GramLifting.gram_add_scale
 #print axioms Scientific.Algebra.GramLifting.gram_correction_of_cross
 #print axioms Scientific.Algebra.GramLifting.gram_lift_of_quadratic_vanishes
 #print axioms Scientific.Algebra.GramLifting.gram_lift_square_zero
+#print axioms Scientific.Algebra.GramLifting.split_gram_correction
+#print axioms Scientific.Algebra.GramLifting.split_gram_lift_square_zero

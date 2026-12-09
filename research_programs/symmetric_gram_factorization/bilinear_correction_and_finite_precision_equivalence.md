@@ -1,6 +1,6 @@
 # Bilinear Gram correction and logarithmic finite-precision inversion
 
-Researcher A, generation 3 (AI-assisted mathematical research), 9 December 2026. **WORKING_THEOREM — algebraic and finite-precision kernel for CSP-0019.** Both lightweight Lean modules described below have passed bounded kernel checks, and all eight representative declarations printed as axiom-free. The concrete Mathlib matrix instantiation remains an unverified candidate because its import exceeds the preferred local memory budget. No claim is made here to formalize the dyadic lattice-classification inputs or to certify the global CSP-0019 decision theorem.
+Researcher A, generation 3 (AI-assisted mathematical research), 9 December 2026. **VERIFIED INTERFACE — algebraic and finite-precision kernel for CSP-0019.** The two lightweight Lean modules described below have passed bounded kernel checks; after the split-correction extension, all ten printed declarations are axiom-free. The concrete Mathlib matrix instantiation remains an unverified candidate after bounded runs timed out at the authorized 1 GiB ceiling. No claim is made here to formalize the dyadic lattice-classification inputs or to certify the global CSP-0019 decision theorem.
 
 ## 1. Exact bilinear correction
 
@@ -27,7 +27,7 @@ Consequently, if the full quadratic residual vanishes,
 
 and the target is `A=Q(x)+(t+t)E`, then the explicit correction `y=x+t f` satisfies `Q(y)=A`. In particular this is exact whenever `t²=0` in the scalar system. This is the finite-quotient correction step; it is not a first-order approximation.
 
-The [Lean bilinear interface](../../formalizations/Scientific/Algebra/GramLifting.lean) records (1), (2), residual-vanishing lift formation and the square-zero specialization using `Init` alone. Its hypotheses expose precisely what a concrete factor category must supply.
+The [Lean bilinear interface](../../formalizations/Scientific/Algebra/GramLifting.lean) records (1), (2), residual-vanishing lift formation and the square-zero specialization using `Init` alone. Its `SplitCorrection` structure packages a concrete correction selector and the two cross identities, so later lifting stages need not replay that algebra.
 
 ## 2. Rectangular matrix specialization
 
@@ -52,7 +52,7 @@ Equation (2) therefore becomes
 
     Q_T(X+tEL)=Q_T(X)+(t+t)E+t²Q_T(EL).                        (4)
 
-If `t²=0`, (4) is an exact Gram lift with no cancellation of two. This isolates the algebraic content of a Newton/Hensel correction from the separate problem of constructing (3). The [matrix candidate](../../formalizations/symmetric_gram_factorization/candidates/MatrixGramLifting.lean) also states congruence transport and the split-cross derivation, but no successful local kernel check is claimed for that heavier source.
+If `t²=0`, (4) is an exact Gram lift with no cancellation of two. This isolates the algebraic content of a Newton/Hensel correction from the separate problem of constructing (3). The [matrix candidate](../../formalizations/symmetric_gram_factorization/candidates/MatrixGramLifting.lean) states congruence transport and the full correction, while [MatrixSplitCross](../../formalizations/symmetric_gram_factorization/candidates/MatrixSplitCross.lean) isolates only (3) and the two cross identities. Neither concrete source completed its bounded check.
 
 ## 3. Finite correction schedules
 
@@ -150,8 +150,8 @@ The combined kernel separates four obligations that should not be conflated:
 3. **Finite coordinate equivalence:** the explicit inverse and simultaneous fiber transport (11)–(13).
 4. **Dyadic representation classification:** compatible lift formation, good-BONG invariants, orbit compression and Beli's integral representation theorem.
 
-The first and third layers now have small reusable Lean interfaces. The second remains to be instantiated for the Smith-coordinate polynomial systems and Gram correction maps. The fourth remains the global mathematical dependency of the candidate finite-chain decision theorem. Neither the formal kernels nor this note certify the complete classification or a minimum-factor constructor.
+The first and third layers now have small reusable Lean interfaces, including a split-correction package. Separate checked modules formalize strict saturation traces, defect-threshold cosets and the final minimum-width transfer. The valuation estimates, BONG classification, representation theorem, orbit completeness and bounded-core construction remain the mathematical dependencies of the integrated decision-and-constructor claim.
 
 ## 7. Verification boundary
 
-The finite-precision and bilinear modules were checked directly with Lean 4.33.1 under separate single-thread, 28-second, 768 MiB systemd-cgroup limits; all eight printed declarations use no axioms. The successful finite-precision run took about 2.34 seconds, and the final bilinear run took about 0.28 seconds. The concrete matrix candidate imports `Mathlib.Data.Matrix.Mul`; its bounded attempt timed out, and a separate import diagnostic crossed the preferred allocator limit. No successful matrix-module check, package build, dependency download, solver call, exhaustive orbit enumeration or numerical experiment is claimed.
+The finite-precision and bilinear modules were checked directly with Lean 4.33.1 under separate single-thread, 28-second, 768 MiB systemd-cgroup limits; all ten printed declarations use no axioms. The final split-correction recheck completed in about 1.95 seconds. The concrete matrix sources import `Mathlib.Data.Matrix.Mul`; the full and reduced candidates each timed out in separate 28-second runs at the authorized 1 GiB ceiling. No successful matrix-module check, package build, dependency download, solver call, exhaustive orbit enumeration or numerical experiment is claimed.
