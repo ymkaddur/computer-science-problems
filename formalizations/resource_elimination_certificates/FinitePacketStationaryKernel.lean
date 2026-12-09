@@ -1,4 +1,4 @@
-﻿import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Algebra.BigOperators.Field
 
 /-!
