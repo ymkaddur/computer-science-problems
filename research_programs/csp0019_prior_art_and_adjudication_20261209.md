@@ -52,3 +52,31 @@ The next substantive frontier is a uniform algorithm that, given only a finite m
 - An, Kim, Liu, Luo, *Minimal factorization of symmetric matrices over finite chain rings*, arXiv:2612.11326v1, Lemma 2.4, Remark 1, Proposition 4.4, Theorem 4.10, Example 4.2.
 - E4, *Complete minimum-factor theorem for mixed-characteristic finite chain rings*, plus `peer_review/csp0019_complete_minimum_factor.md` and `peer_review/finite_chain_gram_representation_criterion.md`.
 - Beli, arXiv:0903.3726v1, Theorem 3.1; arXiv:1905.04552v2, Definition 4, Theorem 2.1 and equivalent condition (iii'), as cited and scoped in E4/B4's review records.
+
+## 2026-12-09 addendum — exact commutative DVR bridge and invariant transport
+
+### Primary source and hypotheses
+
+An–Kim–Liu–Luo, *Minimal factorization of symmetric matrices over finite chain rings*, arXiv:2612.11326v1 (submitted 7 December 2026), explicitly state that **all rings in the paper are commutative**. Lemma 2.4 assumes a commutative Artinian local ring A with principal maximal ideal and proves `A≅D/(m^e)` for a complete DVR D with uniformizer m and e the A-module length. Remark 1 applies this to a finite chain ring R; after lifting a unit and rescaling the DVR uniformizer, one obtains a surjection `φ:D→R` with `ker φ=(ω^e)` and `φ(ω)=π`, where π generates the maximal ideal of R. The paper does not state this lemma for noncommutative local rings.
+
+The proof of Theorem 4.10 shows that if `char(R)=2^s>2`, the lifting DVR D cannot have positive characteristic: if `char(D)=p` were prime, then `p·1_R=0`, forcing `2^s` to divide p, impossible for `s≥2`. Thus `char(D)=0`. Since R is finite, its residue field is finite; D is the integer ring of a finite extension of `Q_2`. This is the exact mixed-characteristic model required by E4's `O/(π^L)` theorem.
+
+The actual upper-bound argument in Theorem 4.10 is worth preserving: after congruence reduction, `A=⊕_{i=0}^{e−1}π^iS_i` and the lower bound is `d(A)=r`. Proposition 4.4 supplies some factor `A=CCᵀ` over R. Lift each `S_i` to a unimodular symmetric `Ŝ_i` over D and put `Ã=⊕ω^iŜ_i`. For any lift C̃ of C, `C̃C̃ᵀ=Ã+ω^eT=Ã(I+ω^eÃ⁻¹T)`; because `ω^eÃ⁻¹∈ωM_r(D)`, this Gram matrix is nonsingular over the fraction field K. Hence `xᵀC̃C̃ᵀx` is a sum of squares of integral linear forms in r variables. Lemma 2.6 replaces it by a sum of at most `r+3` integral linear squares. Comparing diagonal coefficients and off-diagonal coefficients, then cancelling 2 in the characteristic-zero domain D, gives `C̃C̃ᵀ=BBᵀ`. Reducing B modulo `(ω^e)` yields the required factor over R with at most `r+3` columns. Example 4.2 over `Z/4Z` shows both endpoints are sharp. This theorem is a bound, not an exact formula for each intermediate input; E4's separate four-width decision/constructor is the exact step.
+
+### Preservation of the diagonal-square predicate and exact width
+
+Let `θ:O/(π^L)→R` be the quotient-ring isomorphism. It is an isomorphism of unital rings, so `θ(2S)=2R` and `θ(b²)=θ(b)²`. Therefore
+
+`a mod 2R is a square  ⇔  θ⁻¹(a) mod 2S is a square`.
+
+For every m-column factor C over R, applying `θ⁻¹` entrywise gives `θ⁻¹(A)=θ⁻¹(C)θ⁻¹(C)ᵀ`; conversely, applying θ to any factor over S gives a factor over R with the same m. Thus the sets of feasible column counts coincide and `ν_R(A)=ν_S(θ⁻¹(A))` exactly. The isomorphism also maps the maximal ideal and every power of it to the corresponding ideal chain, preserving valuations and the sizes of the nonzero elementary-divisor blocks in the congruence canonical form; hence the r in Theorem 4.10 is invariant. The pullback/pushforward preserves both the predicate and the exact minimum, not merely an upper bound.
+
+### Exact theorem and limits
+
+Proposition 4.4 gives existence of `A=BBᵀ` iff every diagonal entry is square in `R/2R`. Theorem 4.10 assumes even characteristic greater than two, a nonempty symmetric matrix satisfying that predicate, and canonical form `S_0⊕πS_1⊕…⊕π^{e−1}S_{e−1}⊕O` with each `S_i` symmetric unimodular; it proves `r≤ν(A)≤r+3`. Example 4.2 shows both endpoints are attained over `Z/4Z`; the theorem alone does not determine the exact intermediate minimum for each input. E4's exact theorem supplies that decision/constructor for a **supplied effective** `O/(π^L)` presentation.
+
+The universal bridge proves the mathematical result for every finite **commutative** chain ring in the registered characteristic class. It does not cover noncommutative chain rings. Because the canonical CSP-0019 wording does not explicitly say “commutative”, the full unqualified domain remains `STATUS_UNCERTAIN` until the intended ring category is confirmed. The bridge also does not give a uniform bit-complexity algorithm that recovers an effective DVR presentation from an arbitrary encoding of R. Keep mathematical existence, effective presentation recovery, formal verification and priority as separate gates.
+
+### Strongest rival and next action
+
+The strongest rival to the commutative-domain conclusion is either (i) an intended noncommutative interpretation of “finite chain ring”, for which the cited quotient lemma and E4 theorem do not apply, or (ii) a failure in the composite E4 minimum-factor proof for some residue field/ramification/canonical-form boundary. The next concrete checks are a written clarification of the canonical ring category and an independent audit of the exact pullback step together with E4's cases `r=0`, `r=1`, `L=1`, arbitrary ramification, and Beli endpoint hypotheses. No canonical record or recipient worktree is changed by this note.
