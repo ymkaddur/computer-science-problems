@@ -260,3 +260,45 @@ absence of `sorry`, `admit` and declared axioms, exact Mathlib declaration
 names used by the new algebra, relative documentation links, and clean Git
 whitespace. These checks are not kernel verification and add zero checked
 declarations.
+
+## Generation-3 B: finite recursive selector ranks
+
+The Init-only source `Scientific/Inference/FiniteSelectorLaw.lean`
+was checked with Lean 4.33.1 under the existing exclusive shared lease,
+one thread, 27-second wall/CPU limit with one-second kill grace,
+MemoryMax=805306368 bytes, MemorySwapMax=0 and TasksMax=32.
+The first path-law source (SHA-256
+`1eb173b95d32a2113b7dd87f825b0635211c7cf24c58f08c8679d7c585b201f3`)
+passed with four representative prints from 17:22:22.873624828Z
+through 17:22:24.949225503Z. The extended recursive-rank source
+`0e0ca2e1d3ebac6bf5d8fdddd58475fa34262c985f7aba43ac7a9faad7b744f9`
+failed at a reflexive residual count-equality goal
+(17:23:39.794959020Z through 17:23:40.663671806Z); no new
+declaration is credited from that failed run.
+
+The final source SHA-256
+`27aa243ef12a21e3ad067deb7a593d6579afb70c1bc94912606435d064dfc676`
+passed from 17:24:06.280353371Z through 17:24:07.046794920Z,
+exit 0. Its representative axiom prints were:
+
+| Declaration | Axioms |
+|---|---|
+| graftedPaths_eq | propext, Quot.sound |
+| pathLaw_graft_eq | none |
+| pathLaw_graft_perm_of_leaves_perm | propext, Quot.sound |
+| graftedPaths_perm_constant | propext, Quot.sound |
+| leaves_length | propext |
+| pathLaw_length | propext |
+| rank_succ_refines | none |
+| rank_graft_common | propext, Quot.sound |
+| rank_graft_succ_of_leaves_perm | propext, Quot.sound |
+
+No sorryAx occurs in the successful final run. All three invocations
+released their owned leases after observed exit. Count the nine final
+representative declarations once, separately from the six verified
+finite support-graph declarations and historical records. The
+declarations establish actual recursive full-tree rank composition and
+exact path multiplicities. They do not prove the field-code
+construction, causal-coupling probability bound, asymptotics, or
+source energy upper theorem. No Mathlib build, import-time retry of a
+failed heavy source, experimental run or resource escalation occurred.
