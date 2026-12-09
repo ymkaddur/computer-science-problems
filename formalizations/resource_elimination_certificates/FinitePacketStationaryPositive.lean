@@ -303,6 +303,7 @@ theorem exists_positive_stationary_rows_for_terminal_classes
         ∀ j, rowStep
           (mixedClassKernel p₀
             (fun a c i j => M a i.val j.val) c) (sigma c) j = sigma c j) ∧
+      (∀ a c i, (∑ j : recurrentClassCarrier p₀ M (rep c), M a i.val j.val) = 1) ∧
       (∀ x, Terminal (fun i j => 0 < mixedKernel p₀ M i j) x →
         ∃ c, Communicates (fun i j => 0 < mixedKernel p₀ M i j) (rep c) x) ∧
       (∀ c d, c ≠ d →
@@ -364,7 +365,7 @@ theorem exists_positive_stationary_rows_for_terminal_classes
   let repClass : ∀ c, R c := fun c => ⟨rep c, communicates_refl edge (rep c)⟩
   obtain ⟨sigma, hsigma⟩ := exists_positive_stationary_rows_for_classes_from_kernel
     (R := R) repClass p₀ Mclass hp₀ hMclass hrowsClass hirr
-  exact ⟨sigma, hsigma, hcover, hseparated⟩
+  exact ⟨sigma, hsigma, hrowClass, hcover, hseparated⟩
 end ResourceEliminationCertificates.FinitePacketStationaryPositive
 
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.absRow_fixed

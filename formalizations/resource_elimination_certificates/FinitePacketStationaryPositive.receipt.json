@@ -1,7 +1,7 @@
 {
     "owner":  "QLA_CS_LAB_4_D_20261209",
     "source":  "publication_worktree/formalizations/resource_elimination_certificates/FinitePacketStationaryPositive.lean",
-    "current_source_sha256":  "42B80E45956C089799E7BD65F8DDC5A7017245A0D8AD5C6E247DF5CAD3BFC9DD",
+    "current_source_sha256":  "C90CCCE49D5305EF988F49C64F5EDE1B9BEA184667C92900DDE81E9892490EB4",
     "current_source_checked":  false,
     "toolchain":  "leanprover/lean4:v4.33.1",
     "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -73,5 +73,5 @@
 
                              ],
     "overall_status":  "NOT_KERNEL_VERIFIED",
-    "note":  "Final source hash includes a concrete terminal-SCC carrier theorem. It constructs R c as the communicating-class subtype in the actual positive mixture graph, derives internal strong connectivity from terminal_class_internal_paths, and derives restricted symbol row-stochasticity from full row stochasticity plus terminal closure. This final source has not been run; the rank-nullity dependency previously timed out under the 28-second/768 MiB policy. No stationary-positive declaration is kernel-verified."
+    "note":  "Final source returns the per-symbol restricted row-stochasticity equations on every terminal recurrent subtype in addition to the strictly positive normalized stationary rows. This exposes the exact block row-sum premise needed to derive mixed-kernel row stochasticity for every input law in the affine chart. The final source hash has not been run; the rank-nullity dependency previously timed out under the 28-second/768 MiB policy. No stationary-positive declaration is kernel-verified."
 }
