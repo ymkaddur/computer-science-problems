@@ -89,5 +89,104 @@
                                 "state_exponent":  6,
                                 "expected_time_exponent":  3
                             },
-    "build_blocker":  "No WSL pdflatex; Windows MiKTeX process is not controlled by the required systemd-user-cgroup-v2 lease. No G4-C1 build was run."
+    "build_blocker":  "No WSL pdflatex; Windows MiKTeX process is not controlled by the required systemd-user-cgroup-v2 lease. No G4-C1 build was run.",
+    "formalization_receipt_hashes":  [
+                                         {
+                                             "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/formalization_check_0001_counter_bridge_success.json",
+                                             "sha256":  "486dcea9c949c6d0252180020c4f9a689c83403bb21d7d8599faf832aa975eb1",
+                                             "result":  "KERNEL_CHECK_SUCCESS"
+                                         },
+                                         {
+                                             "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/formalization_check_0002_counter_invariant_success.json",
+                                             "sha256":  "432f8ccda6fb5c3d10cdf458de01030df3314ea6014279ba20684d9d6a59e22b",
+                                             "result":  "KERNEL_CHECK_SUCCESS"
+                                         },
+                                         {
+                                             "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/formalization_check_0003_register_arithmetic_success.json",
+                                             "sha256":  "eeb4833695fffaa68ff33fda7ccb4e849df9fe0172d6b79b5dedb42e547a0fb4",
+                                             "result":  "KERNEL_CHECK_SUCCESS"
+                                         },
+                                         {
+                                             "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/formalization_check_0004_pmf_kernel_memory_failure.json",
+                                             "sha256":  "c864b5a5cb420a08bf345dc82b4a588dd585c945d04bbd8d4d07d3cee9033443",
+                                             "result":  "FAILED_EXIT_134_MEMORY"
+                                         },
+                                         {
+                                             "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/formalization_check_0005_trial_core_semantics_success.json",
+                                             "sha256":  "d6cb20606581775b3f4ed3a27e67e2245a028e4c4eba68d97a841e266734a38c",
+                                             "result":  "KERNEL_CHECK_SUCCESS"
+                                         }
+                                     ],
+    "formalization_source_hashes":  [
+                                        {
+                                            "path":  "formalizations/reverse_hierarchical_entropy/EntropyTrialMachine.lean",
+                                            "sha256":  "bd228dda205984c724e46cf4f2a344681cabe769b661f64eaef96b7401b4f6ae"
+                                        },
+                                        {
+                                            "path":  "formalizations/reverse_hierarchical_entropy/EntropyTrialCounterInvariant.lean",
+                                            "sha256":  "7992b624f0c469f1950143ef39d5ed488677c833b6571e1da2f665df8c4576fe"
+                                        },
+                                        {
+                                            "path":  "formalizations/reverse_hierarchical_entropy/ReverseHierarchyCounterBridge.lean",
+                                            "sha256":  "e36093ff2146a1a147cb353e267a82677e9cba50f3acdae465e6fbe40165d06a"
+                                        },
+                                        {
+                                            "path":  "formalizations/reverse_hierarchical_entropy/ReverseHierarchyEstimator.lean",
+                                            "sha256":  "5a69e3a2de869ce99e2668543f20ed9388e6ee1f37e285abec74c90e326931d2"
+                                        },
+                                        {
+                                            "path":  "formalizations/reverse_hierarchical_entropy/ReverseHierarchyTrialSemantics.lean",
+                                            "sha256":  "6032f2cd91e5c3d8f812c2c4125c82889fb0e0ba9055c21ea6742bb04a2f7acf"
+                                        },
+                                        {
+                                            "path":  "formalizations/reverse_hierarchical_entropy/EntropyTrialPMF.lean",
+                                            "sha256":  "fde74a212c09fea17aff8501153b5fa9a2a88c1f6a07850e72d2f4847590d27c"
+                                        },
+                                        {
+                                            "path":  "formalizations/reverse_hierarchical_entropy/MarkedRestartWordLaw.lean",
+                                            "sha256":  "dfc2b90b6dccae89bb78c8a3eae738e2ecf52a57908e29594c87a5c5096559f2"
+                                        },
+                                        {
+                                            "path":  "formalizations/Scientific/Inference/SharedRegisterInvariant.lean",
+                                            "sha256":  "9fbde2c29e27e92c7ec596fc30620b921372bc029ba3e24f10d3bdfa24d062f4"
+                                        },
+                                        {
+                                            "path":  "formalizations/Scientific/Inference/ReverseHierarchyRegisterArithmetic.lean",
+                                            "sha256":  "157e1525473c51c66c82eef20c82416104ba4b95b0ab813ea79bea25c4edd9b5"
+                                        }
+                                    ],
+    "runner_snapshot_hashes":  [
+                                   {
+                                       "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/runners/run_c4_counter_bridge_check.ps1",
+                                       "sha256":  "2d0ed4b7270e1fff2f9a538ef3f876490b6f63d1007b501b8737fb1c248cc660"
+                                   },
+                                   {
+                                       "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/runners/run_c4_counter_bridge_check.sh",
+                                       "sha256":  "998f91217ff50338382b35ecfbbc0c93e2dfe07f32cf1117f1f267df5efdf9e4"
+                                   },
+                                   {
+                                       "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/runners/run_c4_pmf_kernel_check.ps1",
+                                       "sha256":  "9fe51693072530f459c76e5390d4c091a702649c2ced77d1e51699a2d43f9e9e"
+                                   },
+                                   {
+                                       "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/runners/run_c4_pmf_kernel_check.sh",
+                                       "sha256":  "e51386adf91aa0f9885d95d0a0c20611dc53a8d48a99dd08cfc996e0efcf85b8"
+                                   },
+                                   {
+                                       "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/runners/run_c4_register_arithmetic_check.ps1",
+                                       "sha256":  "e89efa607bebea1feb95972e6d2ce363443e43dfbf3f3b1bcd331bd60f31b6f5"
+                                   },
+                                   {
+                                       "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/runners/run_c4_register_arithmetic_check.sh",
+                                       "sha256":  "bbd6748e8d81c5b6a71139ab5f2bdcc54da3effa02b2d41c2430f852e1236915"
+                                   },
+                                   {
+                                       "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/runners/run_c4_trial_core_check.ps1",
+                                       "sha256":  "20965b1ba0e3ca3a5c03a527ae669f4ed7571786abb5a4b90933322eaeaf954e"
+                                   },
+                                   {
+                                       "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G4_C4/runners/run_c4_trial_core_check.sh",
+                                       "sha256":  "4f8d2ce01536e7c5d8307570971d20495452a3ec80ceaf0477a7fb837e2470a8"
+                                   }
+                               ]
 }
