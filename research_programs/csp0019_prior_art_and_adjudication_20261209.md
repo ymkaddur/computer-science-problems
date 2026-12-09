@@ -1,10 +1,10 @@
 # CSP-0019 — Prior-art dossier and exact-scope adjudication
 
-**Cut:** 9 December 2026 UTC. **Private F4 adjudication:** `SOLVED_EXACT` for the mathematical minimum-factor problem at written-proof level, confidence medium; arbitrary-encoding uniform algorithm remains a separate open strengthening. This is not a canonical registry edit, priority clearance, or formal certification.
+**Cut:** 9 December 2026 UTC. **Private F4 adjudication:** `SOLVED_EXACT` for the mathematical minimum-factor problem over finite *commutative* chain rings at written-proof level, confidence medium. The registry's unqualified wording does not explicitly state commutativity, so the exact full-domain adjudication is `SOLVED_CONDITIONAL` under the commutative convention and `STATUS_UNCERTAIN` if noncommutative chain rings are included. Arbitrary-encoding uniform algorithm remains a separate open strengthening. This is not a canonical registry edit, priority clearance, or formal certification.
 
 ## Exact registered problem
 
-For a finite commutative chain ring `R` of characteristic `2^s`, `s≥2`, and a nonempty symmetric matrix `A` whose diagonal entries are squares modulo `2R`, determine the minimum column count `ν(A)` in a factorization `A=CCᵀ`. If `r` is the total size of the nonzero unimodular blocks in a congruence canonical form, the known range is `r≤ν(A)≤r+3`.
+For a finite chain ring `R` of characteristic `2^s`, `s≥2`, and a nonempty symmetric matrix `A` whose diagonal entries are squares modulo `2R`, determine the minimum column count `ν(A)` in a factorization `A=CCᵀ`. The current registry text does not explicitly say whether `R` is commutative. If `R` is finite commutative, the known range is `r≤ν(A)≤r+3`, where `r` is the total size of the nonzero unimodular blocks in a congruence canonical form.
 
 ## Public prior art
 
@@ -27,7 +27,8 @@ This resolves a material scope ambiguity: the supplied effective-DVR interface i
 
 | Contract | F4 status | Reason |
 |---|---|---|
-| Exact mathematical minimum `ν(A)` for every registered finite chain ring | `SOLVED_EXACT` (written proof, medium confidence) | Universal DVR quotient lemma + E4's exact minimum-factor theorem + reduction of the factor to R. |
+| Exact mathematical minimum `ν(A)` for every finite **commutative** chain ring | `SOLVED_EXACT` (written proof, medium confidence) | Universal DVR quotient lemma + E4's exact minimum-factor theorem + reduction of the factor to R. |
+| Exact mathematical minimum for the registry's unqualified phrase “finite chain ring” | `SOLVED_CONDITIONAL` / `STATUS_UNCERTAIN` | The current proof covers the commutative class; the canonical statement must confirm that this is the intended domain. Noncommutative rings are not covered by the cited theorem chain. |
 | Deterministic constructor when an effective `O/(π^L)` presentation is supplied | `SOLVED_SPECIAL_CASE` / exact theorem in that model | E4 gives a fixed-parameter bit algorithm and explicit factor. |
 | Uniform bit algorithm from an arbitrary encoding of R, including effective presentation recovery | `STATUS_UNCERTAIN` / open strengthening | E4 expressly excludes recovering the effective DVR presentation; no uniform complexity claim in `log q,log e`. |
 | Full Lean/kernel verification and independent full proof audit | `OPEN` | Many interfaces are checked, but Beli's theorems, local-field classification, good-BONG formation, Smith formation and terminal searches remain unformalized; the latest composite theorem has not received a fresh full independent review. |
