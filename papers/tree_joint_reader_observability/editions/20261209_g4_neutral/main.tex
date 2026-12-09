@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\spn}{\operatorname{span}}
+\title{Polynomial Certification of Joint Linear Readers\\on Tree-Structured Rank Fibers}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a full-rank block matrix completion fiber with additional
+rectangles on a tree, a related working manuscript obtained an exact path test
+for one linear block reader, including inverse traversal of
+bilateral constraints. We extend that result to arbitrary sums
+of linear block readers, where cancellations between paths may
+matter. The joint affine hull of an admissible relative transform
+and its inverse is the product of their individual affine hulls.
+A common root-to-leaf order then converts the joint identity
+test to a sequence of linear span computations of polynomial
+dimension, without expanding path polynomials. With explicit
+rational observations, a reference, all needed bases and the
+reader certificate are constructible in polynomial bit time.
+No unknown entry query or full completion is required to
+evaluate a reader certified constant on the fiber. The result
+does not extend automatically to cyclic observation graphs.
+\end{abstract}
+
+\section{Setting and inherited fiber description}
+We use the exact model and result of a related working manuscript's working
+manuscript \emph{Exact Acquisition and Observable Readers in
+Tree-Structured Rank Fibers}, 8 December 2026, Sections 1--5.
+Its exact formulas are recalled with attribution, rather than
+claimed as new.
+
+A real matrix \(M\) has rank at most \(r\ge1\). Its rows and
+columns are partitioned into \(b\) blocks on each side.
+Each diagonal block is supplied and has rank exactly \(r\).
+Write it as \(M_{ii}=X_iY_i\), with \(X_i\) full column rank
+and \(Y_i\) full row rank, both with inner dimension \(r\).
+A rank-\(r\) completion of these blocks is exactly
+\[
+                        M_{ij}=X_i G_iG_j^{-1}Y_j,
+                  \qquad G_i\in GL_r(\R).
+\tag{1}
+\]
+Indeed a global rank factorization \(UV\) has the same
+column spaces on each diagonal block, so \(U_i=X_iG_i\)
+and then \(V_i=G_i^{-1}Y_i\). Conversely (1) is a rank
+factorization with the given diagonals.
+
+The initial observations also supply one rectangle on
+each oriented edge of a tree on the \(b\) indices.
+There are no other cross-block observations.
+The rectangle on \(e=(i,j)\) is a constraint
+\(A_e H_e B_e=C_e\) with \(H_e=G_iG_j^{-1}\), and
+\(A_e,B_e\) the corresponding rows and columns of
+\(X_i,Y_j\).
+On a tree the admissible invertible \(H_e\) can be
+chosen independently, then propagated from a root.
+The fiber is assumed nonempty; we later give an
+effective consistency and reference construction.
+For a rectangle of left and right ranks \(a_e,b_e\),
+the affine constraint space has dimension
+\(r^2-a_e b_e\); intersecting with invertibles
+gives a nonempty open subset. D's full-recovery
+query count is the sum of those dimensions.
+We ask a different question: can a specified scalar
+reader already be evaluated without any further
+acquisition?
+
+Let the reader be an arbitrary explicitly supplied
+linear functional of the entire matrix. After
+diagonal contribution and contraction against
+\(X_i,Y_j\), its remaining terms have the form
+\[
+            \sum_{i\ne j}\Lambda_{ij}(G_iG_j^{-1}),
+\tag{2}
+\]
+where \(\Lambda_{ij}\) are linear matrix functionals.
+Some may vanish, and their number is at most \(b(b-1)\).
+A reader need not be confined to a single path.
+Cancellation across paths must not be discarded
+without proof. The background Jacobian and
+matrix-completion literature includes \cite{ktt,shapiro};
+the inverse-space comparison includes \cite{huhtanen}.
+
+\section{Joint affine hull of an invertible rectangle and its inverse}
+Normalize a reference completion by absorbing its gauges
+into the fixed diagonal factors. The edge constraints
+then have the form \(AHB=AB\), so with
+\(K=\ker A,\ W=\operatorname{im}B,\ V=\R^r\) put
+\[
+ {\cal L}=\{Z\in\End(V): Z(W)\subseteq K\},\qquad
+ {\cal H}=(I+{\cal L})\cap GL(V).
+\]
+D proved
+\(\aff({\cal H})=I+{\cal L}\), and that the reverse
+affine hull is \(I+{\cal L}\) when \(K\subseteq W\),
+otherwise all of \(\End(V)\).
+The following strengthening controls correlations
+between the two directions of the same edge.
+
+\begin{lemma}[Span of squares]\label{lem:squares}
+Let \({\cal B}=\spn\{Z^2:Z\in{\cal L}\}\).
+Then
+\[
+ {\cal B}=
+ \begin{cases}
+ {\cal L},&K\subseteq W,\\
+ \End(V),&K\not\subseteq W .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Choose a basis adapted simultaneously to \(K,W\):
+extend a basis of \(K\cap W\) inside each and then
+extend their union. In this basis both spaces are
+coordinate subspaces. The matrix units allowed in
+\({\cal L}\) have row index in \(K\) or column index
+outside \(W\). Each allowed diagonal unit is its
+own square. Each allowed off-diagonal \(E_{ij}\)
+lies in the span of squares: if \(i\) belongs to
+\(K\), then \(E_{ii}+E_{ij}\) is an allowed
+idempotent, and subtract \(E_{ii}\); otherwise
+\(j\) is outside \(W\), and use \(E_{jj}+E_{ij}\).
+Thus \({\cal L}\subseteq{\cal B}\).
+If \(K\subseteq W\), the space \({\cal L}\) is
+closed under multiplication, since the image of
+\(W\) lies in \(K\subseteq W\). This proves equality.
+Otherwise choose an index \(k\) in \(K\setminus W\).
+For a forbidden unit \(E_{ij}\), \(i\notin K\)
+and \(j\in W\), so \(k\ne i,j\).
+Both \(E_{ik}\) and \(E_{kj}\) are allowed, and
+\[
+ (E_{ik}+E_{kj})^2=E_{ij}+
+                               {\bf1}_{i=j}E_{kk}.
+\]
+The possible extra term is an allowed square.
+All forbidden units therefore also lie in
+\({\cal B}\), proving the second case.
+\end{proof}
+
+\begin{theorem}[Independence of directional affine hulls]
+\label{thm:joint}
+Let \({\cal B}\) be as in Lemma~\ref{lem:squares}.
+Then
+\[
+ \boxed{\aff\{(H,H^{-1}):H\in{\cal H}\}
+                  =(I+{\cal L})\times(I+{\cal B}).}
+\]
+This is an affine-span statement, not an assertion that
+the two actual inverse-related matrices can be chosen
+independently in the original nonlinear fiber.
+\end{theorem}
+\begin{proof}
+The left side is contained in the right.
+The forward inclusion is immediate. If \(K\subseteq W\),
+then \(H\) preserves \(W\), and its inverse also
+preserves \(W\) because the restriction is injective
+on the finite-dimensional space \(W\).
+For \(w\in W\), writing \(w=Hw'\) gives
+\(H^{-1}w-w=w'-Hw'\in K\).
+Thus the inverse deviation belongs to \({\cal L}\).
+If \(K\not\subseteq W\), there is no restriction
+from the right side on the second coordinate.
+
+To prove equality, it suffices to show that any linear
+functional \((\alpha,\beta)\) annihilating the span of
+deviations \((H-I,H^{-1}-I)\) also annihilates the
+right-hand deviation space. For any \(Z\in{\cal L}\),
+\(I+tZ\) is invertible for sufficiently small \(t\), and
+\[
+ (I+tZ)^{-1}=I-tZ+t^2 Z^2(I+tZ)^{-1}.
+\]
+The annihilation identity at \(I+tZ\), divided first
+by \(t\) and sent to zero, gives
+\(\alpha(Z)=\beta(Z)\).
+After canceling these terms and dividing by \(t^2\),
+continuity of inversion at \(I\) gives \(\beta(Z^2)=0\).
+Thus \(\beta\) annihilates \({\cal B}\), and in
+particular \({\cal L}\); so does \(\alpha\) on
+\({\cal L}\). The annihilators of both spaces agree,
+proving equality by finite-dimensional duality.
+\end{proof}
+This proof also recovers D's individual reverse affine hull.
+The rank-one identities in D's proof are a different route
+to that individual statement. The joint theorem requires
+the stronger square-span calculation. No use is made of
+an unproved general inverse-space classification.
+
+\section{A common variable order for all tree paths}
+Root the tree and process its edges in any fixed order
+of nondecreasing distance of the child from the root.
+For each ordered pair \((i,j)\) the relative transform
+\(G_iG_j^{-1}\) is an ordered product along the unique
+path from \(i\) to \(j\). It first travels toward the
+root until the lowest common ancestor, then away from
+the root. The product of relative transforms along
+a path telescopes, regardless of the initial edge
+orientations.
+
+Let \({\cal I}\) be the set of ordered pairs retained
+in (2), and \(U=\bigoplus_{{\cal I}}\End(\R^r)\).
+Start the vector \(u_0\in U\) with identity matrix in
+every component. For an edge \(e\), its two actual
+directional factors are \((H_e,H_e^{-1})\).
+For a component whose path uses \(e\) upward, multiply
+its current matrix on the left by the directional
+factor used by that traversal. For a component
+whose path uses \(e\) downward, multiply on the right.
+For a component not using \(e\), leave it unchanged.
+These are simultaneous linear operations on \(U\).
+The global order visits the upward edges of a path
+in reverse of their traversal order, so left
+multiplications restore that order. The downward
+edges are visited in their traversal order, so right
+multiplications append them. Left and right
+multiplications commute with each other. Hence the
+final component equals the required ordered path
+product. This argument works for every pair
+simultaneously, and does not assume that the paths
+have a common traversal direction.
+
+In the normalized variables put
+\((H_e,H_e^{-1})=(I+Z_e^+,I+Z_e^-)\).
+For formal purposes allow
+\[
+                  (Z_e^+,Z_e^-)\in
+                    {\cal D}_e={\cal L}_e\oplus{\cal B}_e.
+\]
+The simultaneous linear operation on \(U\) is then
+\(I_U+T_e(Z_e^+,Z_e^-)\), where \(T_e\) is linear in
+the directional pair. Its coefficients are left or
+right matrix multiplications, or zero. The actual
+reader, minus its constant diagonal contribution,
+is the final linear functional
+\(\Lambda(u)=\sum_{{\cal I}}\Lambda_{ij}(u_{ij})\).
+
+\begin{theorem}[Joint path-span certificate]\label{thm:certificate}
+Index the edges in the common order by \(1,\ldots,h\).
+Let \(D_0=\{0\}\subseteq U\), and recursively define
+\[
+ D_e=D_{e-1}+
+       \spn\{T_e(z)u_0:z\in{\cal D}_e\}+
+       \spn\{T_e(z)v:z\in{\cal D}_e,\ v\in D_{e-1}\}.
+\]
+Then the full reader (2) is constant on the actual
+tree observation fiber if and only if
+\(\Lambda(D_h)=0\).
+If this holds, its value equals its value at the
+chosen reference. The certificate requires polynomially
+many arithmetic operations in \(b,r\) and the explicit
+reader and observation descriptions.
+\end{theorem}
+\begin{proof}
+The reader expression is affine in the directional
+pair at any one edge when all other pairs are fixed:
+a simple path uses an edge at most once, and the
+global update at that edge is affine-linear in the
+pair. By repeated affine extension in each variable,
+constancy on the product of actual edge pairs is
+equivalent to constancy on the product of their
+affine hulls. Independence across edges comes from
+the tree hypothesis, not from an independence
+assumption about \(H_e,H_e^{-1}\). The joint theorem
+identifies those affine hulls with the displayed
+formal variables.
+
+Expand the product of the linear update operators
+\(I+T_e(z_e)\) in their prescribed order and apply
+it to \(u_0\). The nonconstant terms are precisely
+ordered products of \(T_e\)'s over nonempty subsets
+of edges. The span of these terms through edge \(e\)
+is \(D_e\) by the displayed recursion. If \(\Lambda\)
+annihilates this span, the reader is constant.
+Conversely fix arbitrary directions at each edge
+and multiply them by independent real scalars.
+The resulting multiaffine polynomial is constant
+if and only if every nonconstant coefficient
+vanishes; these coefficients are exactly the
+evaluations of the terms above. This proves necessity.
+
+The ambient dimension of \(U\) is
+\(s=|{\cal I}|r^2\le b(b-1)r^2\).
+A basis of \({\cal D}_e\) has at most \(2r^2\) elements.
+Given a basis of \(D_{e-1}\) of size at most \(s\),
+the recurrence generates at most
+\(s+2r^2(1+s)\) candidates, each a simultaneous
+matrix multiplication on the retained blocks.
+Linear algebra keeps at most \(s\) independent
+vectors. Iterating over \(b-1\) edges gives
+the stated polynomial arithmetic bound. The
+identity and annihilator test do not enumerate
+the \(2^h\) monomials.
+\end{proof}
+In particular the test handles cancellations between
+oppositely oriented readers on the same path or between
+paths of different lengths; no assumption that all
+paths' coefficients vanish separately is needed.
+The price is a larger ambient state than the
+\(r^2\)-dimensional single-path test of D.
+
+\section{Effective rational formation and evaluation}
+Assume the observed entries and the reader coefficients
+are rational, explicitly encoded in binary. The
+reference completion and all coefficient spaces in
+the theorem can be computed without inspecting a new
+entry. We include the details because a supplied
+reference would otherwise be an uncharged resource.
+
+First choose independent columns of each known
+diagonal block as \(X_i\), and solve for \(Y_i\)
+using rational elimination. The rank hypothesis can
+be checked on the observed blocks. For each edge,
+choose bases of the factor subspaces to reduce the
+equation \(A_e H_e B_e=C_e\) to a prescribed
+\(a\)-by-\(b'\) submatrix \(F\) of an \(r\)-by-\(r\)
+matrix. Check the linear consistency of the
+other observed equations.
+An invertible completion of this rectangular block
+exists precisely if \(\operatorname{rank}F\ge a+b'-r\).
+Necessity follows because the first \(b'\) columns
+can gain at most \(r-a\) extra rank from the
+unprescribed rows. For sufficiency, independent
+basis changes inside the prescribed row and column
+spaces reduce \(F\) to \(c=\operatorname{rank}F\)
+unit pivots and zeros. Match the remaining
+\(a-c\) prescribed rows to unused columns outside
+the rectangle, and the remaining \(b'-c\)
+prescribed columns to unused rows outside it.
+The rank inequality gives enough unused rows
+and columns for both operations. Complete to a
+permutation matrix and undo the basis changes.
+This constructs an invertible rational edge
+transform. This reference algorithm is D's
+construction, included with attribution.
+Root propagation yields reference gauges \(G_i^0\).
+Replace \(X_i,Y_i\) by \(X_iG_i^0,(G_i^0)^{-1}Y_i\);
+then the reference edge matrices are all identities,
+and the fiber is normalized as required.
+
+Every step uses polynomial-bit rational linear
+algebra. More explicitly, basis inverses have
+polynomial bit lengths by determinant bounds
+after clearing denominators. A path product
+uses each edge at most once, so its entries have
+denominators dividing a product of the per-edge
+common denominators. The number of terms in an
+entry grows at most exponentially in path length
+with logarithm \(O(b\log r)\); hence numerator
+bit lengths remain polynomial. Computing \(K_e,W_e\),
+a basis of \({\cal L}_e\), testing their inclusion,
+and constructing the corresponding \({\cal B}_e\)
+use only elimination and the explicit theorem.
+Contraction of the supplied reader against fixed
+factors also has polynomial bit complexity.
+
+For the span recursion, always retain an independent
+subset of the actual candidates rather than arbitrary
+linear combinations as the next basis. Each retained
+vector is then an ordered product of at most one
+basis operator per processed edge applied to \(u_0\).
+There is a common denominator of polynomial bit
+length for all such products, namely the product
+of per-edge common denominators for its basis
+operators. Numerator bit lengths are polynomial by
+the same matrix-product bound in dimension \(s\).
+Exact rank tests on these rational candidates
+are polynomial-bit linear algebra, so no accumulated
+basis-normalization blowup is hidden in the recurrence.
+The final annihilation test is exact rational arithmetic.
+
+If the reader passes, evaluate it at the reference:
+all relative factors are identities, so (2) is the
+sum of the contracted functionals at \(I\), plus
+the known diagonal contribution. There is no need
+to output or store a dense reference matrix.
+Input reading, rational arithmetic, the polynomial
+span certificate, and the reader description itself
+are charged. In particular a dense explicit reader
+may require reading all its coefficients even if
+no additional matrix entries are acquired.
+
+\section{Limits and attribution}
+For cyclic observation graphs the edge variables
+are coupled by cycle equations. Replacing the
+actual coupled fiber by a Cartesian product of
+edge affine hulls can produce a false negative
+for observability. For example, take three scalar
+rank-one blocks with diagonal values one, a path
+of unconstrained relative transforms (empty
+rectangles), and the additional observation
+\(M_{13}=1\). On the actual fiber the reader
+\(M_{13}\) is constant. Ignoring the last
+observation permits independent nonzero scalars
+on the two path edges, whose product need not
+be one. The example is not a failure of the
+tree theorem; it falsifies its use after simply
+discarding the cycle constraint.
+A scalar nonlinear reader can
+likewise depend on joint algebraic equations lost
+by taking affine hulls. No polynomial algorithm is
+claimed for either generalized problem.
+The full matrix completion count and the cost of
+certifying a reader are different resources.
+A certificate of constancy eliminates additional
+entry acquisition only for that reader and the
+stated promise.
+
+The tree-fiber, reference construction and
+individual inverse/path characterizations are
+a related working manuscript's contributions. The joint affine-hull
+lemma, common-order span construction and
+polynomial-bit bound for arbitrary joint linear
+readers are the new working deductions in this
+note. Classical matrix algebra and linear
+identity testing are antecedents; in particular, the
+white-box branching-program identity test of
+Raz and Shpilka \cite{rs} and the black-box comparison
+of Forbes and Shpilka \cite{fs} are directly relevant.
+The present construction uses
+the tree geometry to obtain an explicit common
+variable order and a polynomial-width linear
+representation. Full precedent comparison and
+independent mathematical review remain pending.
+Four algebraic components are kernel-checked in
+Lean: square polarization, second-order inverse
+expansion, the sufficient span update at one stage,
+and equivalence between constancy on a set and
+annihilation of its deviation span. The full geometric
+and complexity theorem is not a Lean theorem here.
+\begin{thebibliography}{9}
+\bibitem{ktt} F. J. Kir\'aly, L. Theran and R. Tomioka,
+\emph{The algebraic combinatorial approach for low-rank matrix
+completion}, Journal of Machine Learning Research 16 (2015),
+1391--1436.
+\bibitem{shapiro} A. Shapiro, Y. Xie and R. Zhang,
+\emph{Matrix completion with deterministic pattern:
+a geometric perspective}, arXiv:1802.00047 (2018).
+\bibitem{huhtanen} M. Huhtanen,
+\emph{Differential geometry of matrix inversion},
+Mathematica Scandinavica 107 (2010), 267--284.
+\bibitem{rs} R. Raz and A. Shpilka,
+\emph{Deterministic polynomial identity testing in
+non-commutative models}, Computational Complexity
+14 (2005), 1--19.
+\bibitem{fs} M. A. Forbes and A. Shpilka,
+\emph{Quasipolynomial-time identity testing of
+non-commutative and read-once oblivious algebraic
+branching programs}, ECCC TR12-115, revision 1 (2013).
+\end{thebibliography}
+\end{document}
