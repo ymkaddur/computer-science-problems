@@ -73,6 +73,12 @@ has the stated `O((X+1)/H)` coordinate bound: the first term is at most the tran
 
 The ordinary-time limsup contract yields a uniform eventual bound `δ+ζ` on each promise law. Averaging the first `H` times costs at most `(T₀+T₁)/H`; the common-packet total-variation bound controls the difference of the two event averages. The final strict inequality on prefix plus residual then contradicts the two averaged decision bounds. This part is valid under the row-conservation, occupation and common-packet hypotheses stated in the paper.
 
+More explicitly, if `T₀,T₁` are the two finite-prefix cutoffs and `D₀,D₁` the two packet residual constants, the averaged reader-event gap is bounded below by
+`1 - 2δ - 2ζ - (T₀+T₁)/H`,
+while the common-packet estimate bounds it above by `(D₀+D₁)/H`. Taking `ζ=(1-2δ)/4` leaves lower gap `(1-2δ)/2-(T₀+T₁)/H`; any integer
+`H > 2(T₀+T₁+D₀+D₁)/(1-2δ)`
+forces a contradiction. The sole Archimedean step is choosing this integer horizon from the positive real gap. This scalar selection is not yet a checked Lean theorem in D.
+
 There is a presentation/integration gap in the exact G4 source set. The G4 sparse-indistinguishability manuscript `6519671C1DFDC4C241A5DF36635CD0CA1FCEDD8ADC479C2AD853BAC60EFB6437` contains Theorem 3 with the limiting-Cesàro route (including the real monotone-limit step); the finite-horizon packet refinement `7F05B9EF5C5139DD25221DA314A03851BFD9122663ED0A5BD9B17A87357B525A` is a separate supplement. The finite-horizon supplement is not yet a replacement proof integrated into Theorem 3, and B's `FinitePacketIntegration` remains an import/axiom-print bundle rather than a theorem connecting chart, occupation, residual, entropy and reader. This is a decisive end-to-end obligation, even though the displayed scalar inequalities are sound under their premises.
 
 ### 5. Entropy separation
@@ -95,6 +101,8 @@ Writing `D=log₂(N/S)`, the condition `S<N 2^{-ε/w}` gives `D>ε/w`. Choosing 
 
 - Exit accessibility is necessary for uniqueness of the transient occupation certificate. On one transient state, take `Q=[1]`, zero initial mass `ξ=0`, and candidate `x=1`. Then `x=ξ+xQ` and `x≥0`, but the actual visit-sum occupation from `ξ` is zero. There is no positive path to a leak, so the path-to-exit hypothesis cannot be dropped.
 - Irreducibility is necessary for a zero-residual uniqueness estimate. Take `M=I₂`, `σ=(1/2,1/2)`, and `v=(1,0)`. Then `σ` is strictly positive, normalized and stationary, and `r=v-vM=0`, but `||v-(v·1)σ||₁=1`. Thus the residual bound cannot be extended to reducible blocks without an additional invariant-class restriction.
+
+The supplement's path-to-exit wording should explicitly use a reflexive positive path and allow the target to be the starting vertex: `∃j, PositivePath(Q) i j ∧ leak(j)>0`. Otherwise a state with positive leak and no positive outgoing `Q` edge would be excluded by an unintended positive-length reading. The corresponding Lean reachability relation is reflexive, so this is a wording precision, not a counterexample to the formal premise.
 
 ## Conclusion
 
