@@ -139,3 +139,138 @@ This is a restricted structural theorem, not an unrestricted deterministic lower
 Original problem: T. Berg, O. Ordentlich and O. Shayevitz, *On The Memory Complexity of Uniformity Testing*, COLT 2022, PMLR 178:3506--3523, equations (1)--(4), Theorems 1--2, https://proceedings.mlr.press/v178/berg22a/berg22a.pdf. Actual definition and theorem text inspected (printed pp.2--3, p.3 page image). The original deterministic upper and randomized lower are compared under the original Cesaro criterion. Targeted searches for later finite-state deterministic uniformity bounds did not recover an identical improvement; this is not exhaustive priority clearance.
 
 The graph and spectral inequality are established Margulis--Gabber--Galil mathematics, credited in the previous manuscript; the deterministic expander collision contrast and the randomized likelihood-power construction are substantive antecedents. The L1 coarea inequality, Jensen, von Neumann extraction, detailed balance, renewal-reward and Markov tree formulas are classical. The proposed scoped contribution is the mass-weighted adjacent ratio aggregate with deterministic duration-compensated realization, and the bounded-local-arm lower bound. Review should attack the strict-boundary case, actual gate and buffer states, holding-time occupation proof, L1 constants, local-tree comparison, and the distinction between the restricted lower and full joint problem. No numerical experiment, graph search, heavy computation, kernel verification, independent acceptance, measured acceleration or new certified resolution is asserted.
+
+
+## 9. Serial likelihood products: subproduct state complexity
+
+The star architecture of Sections 2–7 must replicate a long local arm to gain sensitivity at each of many coordinates. A different construction accumulates small symmetric likelihood contrasts multiplicatively along one serial chain. It gives a stronger deterministic state bound, with a matching fixed-confidence order in a specified serial class. No sample-time bound is claimed.
+
+**Theorem 2.** In the original deterministic, fixed-initial, homogeneous one-observation model with ordinary-time Cesàro error, there is an explicitly formed uniformity tester with
+\[
+ S=O\left((n+\sqrt n/\varepsilon)(1+\log(1/\delta))\right)
+\]
+allocated states for \(n\ge2,\ 0<\varepsilon<1,\ 0<\delta<1/2\). The same bound applies to the separate collision promise \(n\sum_i p_i^2>1+\varepsilon^2\). At fixed confidence and \(1/\sqrt n\le\varepsilon\le1/2\), the TV bound is of matching order \(\Theta(n)\) by the sparse indistinguishability lower certificate (and the original linear lower bound in its parameter regime). The collision case has the same matching linear-order regime by its own sparse lower certificate. This does not resolve the general joint parameter problem, nor assign a second resolution count to either consequence.
+
+### An exact aggregate separation using only a bounded-degree tour
+
+Use the explicit symmetric degree-16 expander formed in the reflecting-expander manuscript, with \(A\) its adjacency divided by 16 and spectral gap at least \(\gamma=1/32\) on mean-zero real vectors. Delete loops but retain all nonloop labelled directed copies, including parallel copies. The graph is connected, since a disconnected graph would violate the spectral inequality on a nonconstant mean-zero vector constant on its components. Its directed arc graph is balanced, and therefore has an Euler tour \(e_1,\ldots,e_M\) containing each nonloop directed arc exactly once, with consecutive arcs sharing their tour vertex and \(M\le16n\). Form this list by the ordinary edge-consuming Euler traversal, in linear adjacency-list time and records. It is an actual supplied transition schema; no graph search over all possible expanders is required.
+
+For strictly positive p, let \(x_i=\ln p_i\) and \(y_i=x_i-n^{-1}\sum_jx_j\). Define the nonnegative separation
+\[
+ J_K(p)=\sum_{(i,j)\ {\rm in\ tour}}\ln\cosh\bigl(K(x_i-x_j)\bigr).
+\]
+Here K is a positive integer; the tour and this function are for the proof, and p and its logarithms are not computed by the machine. At uniformity \(J_K=0\). For all real z,
+\(\ln\cosh z\ge z^2/4\) if \(|z|\le1\), and \(\ln\cosh z\ge1/4\) if \(|z|\ge1\). Indeed \(\cosh z\ge1+z^2/2\) by its even exponential series, \(\ln(1+t)\ge t/(1+t)\) for \(t\ge0\), and the function is even and increasing on nonnegative arguments.
+
+Suppose \(J_K(p)\le1/16\). Then every scaled log difference has magnitude below one and
+\[
+ \frac14 K^2\sum_{(i,j)\ {\rm in\ tour}}(y_i-y_j)^2\le 1/16.
+\]
+The edge sum equals \(32y^\top(I-A)y\), hence is at least \(\sum_i y_i^2\). Loops contribute zero and their deletion does not change this identity. Therefore \(\|y\|_2\le1/(2K)\) and each \(|y_i|\le1/2\). Put \(Z=\sum_i e^{y_i}\ge n\) by Jensen. The centered vector \(e^y-(Z/n)\mathbf1\) is the Euclidean orthogonal projection of \(e^y-\mathbf1\) to the mean-zero space; its norm cannot increase. The mean-value theorem bounds \(|e^{y_i}-1|\le e^{1/2}|y_i|\). Thus
+\[
+ \|p-u\|_2\le\frac{e^{1/2}}{n}\|y\|_2,\qquad
+ n\|p-u\|_2^2\le\frac{e}{4nK^2}<\frac1{nK^2}.
+\]
+In particular \(\operatorname{TV}(p,u)\le\sqrt n\,\|p-u\|_2/2<1/(K\sqrt n)\).
+Choose K as the least positive integer with \(nK^2\varepsilon^2\ge1\). It follows that \(J_K>1/16\) on either strictly positive alternative. For the collision case use \(n\sum_i p_i^2-1=n\|p-u\|_2^2\). This handles both concentrated and distributed violations: a large local log difference already exceeds the required constant, whereas simultaneous small differences are controlled by the spectral inequality.
+
+Repeat the closed tour
+\(L=16\lceil\log_2(16/\delta^2)\rceil\) times, concatenating at its common initial/final vertex; let \(m=ML\) be the number of resulting edge occurrences. The product
+\[
+ R(p)=\prod_{k=1}^m
+ \frac{p_{i_k}^{2K}+p_{j_k}^{2K}}{2(p_{i_k}p_{j_k})^K}
+       =\exp(L J_K(p))
+\]
+is 1 at uniformity and exceeds \(16/\delta^2\) on either positive alternative. Each factor is at least one by the arithmetic-geometric mean inequality. The parameters are chosen by rational integer comparisons and powers of two for rational tolerances, so no numerical unknown-p operation is implicit.
+
+### One chain, not a collection of local arms
+
+Allocate embedded checkpoints 0 through m. The kth edge occurrence joins checkpoints \(k-1,k\) and has two local event probabilities
+\[
+ U_k=\tfrac12(p_{i_k}^{2K}+p_{j_k}^{2K}),\qquad
+ D_k=(p_{i_k}p_{j_k})^K.
+\]
+At an interior checkpoint choose a fair direction. In the up direction use the next edge and accept the block of \(2K\) fresh observations iff it is entirely symbol \(i\) or entirely symbol \(j\). In the down direction use the preceding edge and accept iff the block is either of the two alternating words in i,j of that length. Otherwise stay. These unconditional move probabilities are exactly \(U_k\) up across edge k and \(D_k\) down across it. Different endpoints are distinct symbols, since loops were removed. Both tests read the full block regardless of early failure. At endpoint 0 retain only its up branch and add a fixed gate of probability a; at m retain only its down branch and gate it by b. For the outward branch simply stay after the same required phase. Set
+\[
+ z=2^{-\lceil\log_2(4/\delta)\rceil},\quad
+ b=2^{-\lceil\log_2(1+m)\rceil},\quad a=zb .
+\]
+Then \(\delta/8<z\le\delta/4,\ mb\le1\). Both endpoints use the same total number of extracted fair bits for the direction and the longest gate; unused bits are ignored. Each gate is the test that its required fixed initial group of bits is all zero. Every checkpoint reads exactly \(2K\) fresh symbols for its word test, even when a gate or earlier letter fails.
+
+For positive p the embedded nearest-neighbour chain is irreducible; detailed balance gives weights relative to checkpoint 0:
+\[
+ w_0=1,\quad
+ w_l=a\prod_{k=1}^l(U_k/D_k)\quad(1\le l<m),\quad
+ w_m=zR(p).
+\]
+For \(m=1\) the middle list is empty and the last identity remains valid. The local likelihood ratios multiply across the series of checkpoints, rather than being compared separately with a union bound. Under the null \(w_m=z\), and \(\sum_{1\le l<m}w_l=(m-1)a\le z\). Under a positive alternative \(w_m>2/\delta\).
+
+### Deterministic phases and the exact ordinary-time decision
+
+Use the same fixed membership set \(V=\{1,\ldots,\lfloor n/2\rfloor\}\) and fair-bit extraction from successive pairs of membership observations as before. At \(\alpha=p(V)\in(0,1)\), each fair bit terminates almost surely with mean duration \(1/[\alpha(1-\alpha)]\). Its value is fair and independent of its own duration, since for each possible number of discarded pairs the two differing orientations have equal probability. Successive extraction and word-test episodes use fresh iid observations by stopped-product independence. This is the same stopped-iid mechanism as the earlier reflecting proof, not another assumed random source.
+
+Begin in a fixed reject initial extractor. If it returns a bit, ignore that bit, read one fresh symbol i, and enter a checkpoint just AFTER a chosen occurrence of an edge incident with i. Such an occurrence exists for every symbol; choose its index in the formed tour once. It is never checkpoint 0. If \(\alpha=0\) or 1, the initial extractor never finishes and the machine always rejects, correctly because these inputs are not uniform. This special initialization has almost surely finite duration at every other p and no limiting occupation contribution.
+
+At interior checkpoints one extracted bit suffices; at both endpoints use exactly \(1+\log_2(1/a)\) extracted bits. During each micro-phase report the decision of its currently stored pre-update checkpoint. Accept only checkpoint 0 and its phases, and reject all other checkpoints and phases. For positive p the expected duration of either endpoint step is the same finite value
+\[
+ \ell_E=(1+\log_2(1/a))/[\alpha(1-\alpha)]+2K.
+\]
+The common interior expectation \(\ell_I=1/[\alpha(1-\alpha)]+2K\) is at most \(\ell_E\).
+
+The stationary law at embedded checkpoints is not automatically the ordinary-time law. For positive p, successive returns to checkpoint 0 at embedded epochs give regenerative cycles of finite expected embedded length by finite irreducibility. The micro durations have finite conditional means for each checkpoint at fixed p, so these cycles also have finite ordinary expected length. Freshness after returns gives iid cycles. The expected count of visits to a checkpoint, divided by the mean embedded cycle length, is its embedded stationary probability (sum the one-step fluxes in a return cycle). Conditional on each visit before its next fresh observations, its expected occupation reward is the corresponding mean duration. Thus the expected micro-time fractions, equivalently limiting Cesàro decision probabilities by renewal-reward and bounded convergence, are proportional to \(w_l\ell_l\). This also follows from the episode occupation-balance identity once expected visit rows are formed; equality of exit kernels alone is insufficient. Here the two endpoint duration factors cancel EXACTLY. After dividing by \(\ell_E\), relative accept mass is 1, endpoint reject mass is \(zR\), and intermediate reject weights are \(w_l\ell_I/\ell_E\le w_l\).
+
+Under the null total reject weight is at most \(2z\le\delta/2\), and hence its normalized probability is at most \(\delta/2\). On a positive alternative the accept probability is at most \(1/(1+zR)<\delta/2\). No estimate of uniform sample-time convergence is required by the original Cesàro criterion or claimed here.
+
+### Boundary inputs without an irreducibility approximation
+
+Suppose \(0<\alpha<1\) and p has zeros. At a tour edge with both endpoints positive, both moves across it are possible. At a mixed edge (one endpoint positive) only the upward move is possible. At a zero-zero edge neither move is possible. The gates are strictly positive. These statements follow directly from the actual word probabilities, not limiting odds with zero denominators.
+
+If the first tour edge is zero-zero, checkpoint 0 cannot be reached from any positive checkpoint, and initialization enters a positive checkpoint by design. Otherwise, among the edges from the beginning until the first zero-zero edge (or the entire tour if there is none), some edge is mixed. Indeed consecutive tour edges share vertices: starting with an edge having a positive endpoint, the first passage to a zero-zero edge must cross from a positive to a zero vertex. If no zero-zero edge occurs, connectedness and full edge coverage guarantee a mixed edge since both support and its complement are nonempty. The first mixed edge is accessible from checkpoint 0 by successive up moves with positive probabilities and has zero down probability. Hence checkpoint 0 is not in a closed communicating class; it is transient. Starting anywhere, it is visited only finitely often almost surely. All pre-update phase durations for \(0<\alpha<1\) are almost surely finite, so the ordinary-time accept phases also cease almost surely. The asymptotic error at every such boundary input is zero. This argument uses the connected WALK order, not an arbitrary ordering of independent edges.
+
+### State count and formation
+
+A checkpoint stores its fixed identity in the allocated transition graph, the current extraction or word-check phase, a direction/gate flag, the position in the fixed \(2K\)-letter test and its initial symbol class (i, j, other). The latter has three values; the original alphabet symbol itself is never buffered. After any failed letter the machine continues to consume exactly the remaining block length, retaining only a failure flag. These are disjoint phase types: the endpoint gate counter is not multiplied by the word position count. Interior checkpoints cost \(O(K)\) states each and the two endpoints \(O(K+\log(m/\delta))\) each. The initial extractor and input-to-checkpoint transition take only a constant number of extra states; its transition schema reads the supplied symbol-to-occurrence map of size O(n). Every transition is deterministic on the next original symbol. All positions, labels and gate depths are fixed when the machine is formed. There is no external macro clock, uncharged symbol storage or unknown-probability calculation.
+
+Consequently
+\[
+ S=O(mK+\log(m/\delta)+1)
+ =O((n+\sqrt n/\varepsilon)(1+\log(1/\delta))).
+\]
+Forming the expander, tour, repeated labels and phase schema takes output-polynomial work; an expanded symbol-conditioned transition table has O(nS) entries with charged bit lengths. The numeric inverse tolerances appear in the actual state/output size. The possible exponentially small word probabilities and long acquisition times are not hidden by a claim of sample efficiency; only the original asymptotic state contract is proved. This new serial construction does not satisfy the star architecture of the preceding lower bound.
+
+## 10. A sharp obstruction for one-sided local serial amplification
+
+The new result improves the star construction by combining evidence multiplicatively; it is useful to isolate the next limitation as a theorem rather than guess that a larger version of the same chain will attain the additive lower bound.
+
+Consider actual finite-state uniformity testers represented at embedded checkpoints by an irreducible (for positive p) nearest-neighbour path, with positive up and down rates \(a_k(p),b_k(p)\) on each link k. Require the following structural conditions.
+
+- Each rate is a polynomial with nonnegative coefficients of degree at most an integer \(d_k\ge1\) in at most b specified input coordinates and the total remaining mass. The same local coordinate set applies to both rates of the link. b is a fixed constant.
+- The link ratio \(r_k=a_k/b_k\) is minimized at uniformity over the positive probability simplex. Thus every link alone points toward rejection in relative odds when p moves away from u; a signed or cancelling link design is excluded.
+- Total local degree \(D_{\rm tot}=\sum_k d_k\) is at most \(C S\), for a fixed constant C and the actual allocated state count S. This is an explicit resource condition, not a theorem about arbitrary stationary graph representations.
+- All pre-update phases use the fixed checkpoint decision. Ordinary-time limiting weights are the detailed-balance prefix weights times positive finite holding factors, with those factors unchanged under perturbations preserving one supplied partition's two masses (or when there is no such partition). The actual regenerative occupation justification is required, not inferred from the embedded chain alone.
+
+**Proposition.** At fixed \(0<\delta<1/2\), for \(n\ge8\) and \(0<\varepsilon\le1/18\), every tester of this class satisfying the original error contract needs \(\Omega_{\delta,b,C}(\sqrt n/\varepsilon)\) allocated states. If it is an actual finite-state iid observer, the earlier unrestricted \(\Omega(n)\) bound additionally applies at these accuracies. Thus the serial order \(n+\sqrt n/\varepsilon\) is sharp within this specified class at fixed confidence, and the theorem in Section 9 satisfies all the class hypotheses.
+
+**Proof.** Write \(D=D_{\rm tot}>0\). Call a link long if \(d_k>4bD/n\); the union of their local coordinate sets has size at most \(n/4\), since their degrees sum to at most D. On the untouched at least \(3n/4\) coordinates choose \(2\lfloor n/4\rfloor\) coordinates in opposite-sign pairs within each of the two holding-factor partition parts. This is possible: pairing all available coordinates within each part leaves at most two unmatched, and for \(n\ge8\) there are at least \(2\lfloor n/4\rfloor\) paired positions. If there is no partition use one part. Define a perturbation
+\[
+ p_i(t)=(1+t h_i)/n,\qquad h_i\in\{-1,0,1\}
+\]
+with opposite signs in each pair and zero elsewhere. For \(|t|\le1/2\) this is positive, normalized and preserves the two part masses. All long-link rate arguments are unchanged (including each complement mass). With \(\eta=9\varepsilon\le1/2\), the TV distance is \(\lfloor n/4\rfloor\eta/n\ge\eta/8>\varepsilon\).
+
+For any positive nonnegative-coefficient probability polynomial F of degree at most d, restrict to this line. Every nonzero monomial at t=0 is multiplied by a product of at most d factors \(1+t h\) with \(|h|\le1\), including factors from the complement total. Terms zero identically can be omitted. For \(|t|\le1/2\), the absolute first logarithmic derivative of a monomial is at most \(2d\) and the absolute second at most \(4d\). Differentiating \(\ln F\), its second derivative is the monomial-weighted mean of their second logarithmic derivatives plus the variance of their first logarithmic derivatives. Hence its absolute value is at most \(4d+4d^2\le8d^2\). This follows by elementary differentiation of a finite positive sum; no bound on coefficients is assumed. The second derivative of the logarithm of a link ratio is therefore bounded in absolute value by \(16d_k^2\). Its first derivative at zero vanishes by the minimum assumption and positivity on a two-sided interval. Taylor's integral formula gives
+\[
+ 0\le \log r_k(p(\eta))-\log r_k(u)\le 8\eta^2 d_k^2 .
+\]
+Long links have zero change. Since each other link has \(d_k\le4bD/n\), the sum of all nonnegative log-ratio changes is at most
+\[
+ G=32b\eta^2 D^2/n .
+\]
+Every prefix weight increases by a factor in \([1,e^G]\), while all holding factors are unchanged. Normalization therefore increases the probability of ANY fixed set of reject checkpoints by a factor at most \(e^G\). A tester with null rejection probability at most δ and alternative rejection probability at least \(1-\delta\) requires \(G\ge\ln((1-\delta)/\delta)\). Substituting \(D\le CS\) proves the stated lower bound. It also gives the displayed square-root logarithmic confidence dependence in this class, without claiming matching uniform confidence factors. For the serial construction each link uses only its two endpoint probabilities and degree \(2K\); endpoint gates are fixed constants, so the ratios retain their minimum at uniformity and the total degree is charged by the explicit \(2K\) phase lists. Holding factors depend only on \(p(V)\). Thus the hypotheses hold for that construction. QED.
+
+The remaining unrestricted gap cannot be closed by inferring this lower bound for every deterministic automaton. In particular a different graph may combine signed local first-order contrasts before imposing a global null minimum, or its effective ratios may not have bounded local polynomial dependency. A general normal-form theorem, if sought, must account for these possibilities. The star bound and the serial bound are distinct structural obstructions, not two resolutions of CSP-0033.
+
+### Attribution and verification
+
+The protected model and both original TV and collision promises are those of Berg–Ordentlich–Shayevitz (COLT 2022), equations (1)–(4) and Theorems 1–2, printed pp.2–3 (text and page images inspected). The state/sample distinction is necessary because bounded-bit streaming algorithms can store a time index; their bounds do not automatically apply here. Classical expander spectral inequalities, Euler traversal, likelihood ratios, von Neumann extraction, detailed balance and regenerative occupation are credited. The new scoped deduction is the squared-log tour contrast with amplified constant/alternating words, a single serial path implementing the product, its exact boundary and state/occupation proofs, and the charged-degree serial obstruction. Current targeted literature searches did not identify this particular construction or matching structural statement; full priority comparison remains outstanding. The existing independent reviews of the weighted-star or reflecting proofs do not cover these extensions.
+
+The stopped-iid and occupation transfer record identifies the reusable finite product stopping theorem and prior occupation-balance algebra. In a formal development use those only after verifying the actual stopping partition and finite expected pre-exit visits; their established algebra does not itself verify the new estimator. A new small formal interface is the exact detailed-balance prefix law and its monotone likelihood comparison; the expander log-geometry, micro-machine construction, regenerative bridge and boundary proof remain necessary. No Lean execution, empirical sample run, new certified resolution or measured research acceleration is asserted.

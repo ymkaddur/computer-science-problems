@@ -150,3 +150,72 @@ For a fixed polynomial common-factor coefficient experiment as in the scalar and
 The cone order/lattice equivalence and Riesz decomposition are established mathematics (e.g. Vulikh, Introduction to the Theory of Partially Ordered Spaces; Kalauch, Ordered Vector Spaces, Proposition 1.4.1, and the classical finite-dimensional simplex results). The supporting-line recursion is the established biobjective dichotomic search (Cohon; Aneja-Nair; Bökler et al.). The previous scalar universal-reader theorem and the earlier joint hinge/simplicial coefficient theorem supply closely related ingredients; the aggregate three-point route is credited in [the provenance record](../../PROVENANCE.md). The new results here are the fixed-slice iff and direct slope-jump lift, the conditional 2d compression via one scalar square optimum, one aggregated polynomially truncated support search, the midpoint-only certificate and the exact incidence flow implementation. Full priority comparison of these combinations remains pending.
 
 No local numerical experiment, model operation, compiler check, independent acceptance, measured acceleration or new certified resolution is claimed. Review should attack the endpoint and zero-coordinate handling, concavity/LP dual tie selection, conditional support proof, direct jump lift, midpoint nonnegative-concavity bound, rational perturbation of mincuts, and the positive-to-full lattice argument. Any transfer to an independently posed problem must match its actual original objective and constraints.
+
+
+## 10. Simultaneous all-edge cut certificates on a supplied tree decomposition
+
+The individual return-flow oracle of Section 7 need not be run separately for each edge. This section develops the bounded-width inside/outside cut interface suggested in the earlier advisory record and its source-intelligence transfer (see the centralized provenance). It preserves the same original coordinate maxima and the same aggregate hinge test.
+
+**Theorem 2 (shared exact all-edge formation).** Let \(G=(V,E)\) be the actual directed multigraph of the prescribed-moment incidence problem, and supply a valid tree decomposition of its underlying undirected graph, with bags of size at most \(w+1\), B bags, and one assigned owning bag containing both endpoints of every labelled arc. Write \(N=|E|\), and let \(d\) be the dimension of the retained circulation subspace in Section 1. Conditional on verification of the supplied decomposition and ownership, each value-and-one-sided-support query of the aggregate envelope, including every individual \(m_e(t)\), takes
+\[
+ O(2^{w+1}(B+N)(w+1))
+\]
+rational arithmetic/comparison operations and \(O(2^{w+1}B+N(w+1))\) records, using no LP, max-flow, cut enumeration over the full vertex set, or parametric envelope enumeration. The exact universal minimizer decision and rational formation or incompatibility certificate take \(O((d+1)2^{w+1}(B+N)(w+1))\) such operations, plus actual output, reading and verifying the decomposition. A positive solution has at most \(2d\) decoder values, as in Section 4. All rational bit lengths are polynomial in the explicitly encoded data and the supplied decomposition, without pseudo-polynomial score or capacity magnitude dependence. The factor \(2^{w+1}\) and the actual supplied decomposition size are charged. No efficient treewidth recognizer or decomposition formation is hidden in the theorem.
+
+### Shared directed cut problem
+
+Fix \(t\in[0,1]\) and its capacities \(c_e=C_e(t)\) from Section 7. A directed cut is described by a Boolean assignment \(x:V\to\{0,1\}\) and has outgoing weight
+\[
+ \Phi(x)=\sum_{e=(u,v)} c_e\,{\bf1}\{x_u=1,\ x_v=0\}.
+\]
+Loops contribute zero. For a nonloop arc \(e=(u,v)\), Section 7 gives \(m_e=\min(c_e,\operatorname{maxflow}_{v\to u}(G-e))\). In the min-cut dual of that return flow the cut source v has value one, and target u has value zero. The deleted arc e itself is directed FROM the zero side TO the one side and never contributes to any such outgoing cut. Consequently
+\[
+ m_e(t)=\min\left(c_e,\ \min_{x_v=1,\ x_u=0}\Phi(x)\right).
+\]
+In particular a single shared cut objective on G suffices for ALL return queries, including multiple parallel arcs; only the two forced vertex values vary. There is no separate edge-deletion graph. Exact equality follows from the ordinary directed max-flow/min-cut theorem and the original circulation extension/scaling proof of Section 7. A loop's individual maximum is simply \(c_e\).
+
+### The complete bag table by two traversals
+
+For every bag \(X_i\), and assignment \(s_i:X_i\to\{0,1\}\), let
+\[
+ \psi_i(s_i)=\sum_{e\ {\rm owned\ by}\ i}c_e\,{\bf1}\{s_i(u)=1,\ s_i(v)=0\}.
+\]
+Use any tree root. Each vertex occurs in a connected set of bags, so a family of bag assignments consistent on every adjacent intersection corresponds to exactly one assignment of all graph vertices. Indeed all occurrences of a vertex agree along the tree path between them; conversely restriction of a global assignment is consistent. Every arc is counted exactly once by ownership.
+
+For adjacent bags i,j, define \(\mu_{i\to j}\) indexed by assignments r on their separator \(X_i\cap X_j\). Its value is the minimum total owned cost over the component of the bag tree containing i after deletion of the tree edge ij, with r prescribed. All assignments on a separator can be extended (for example extend arbitrarily to a global Boolean assignment), so these minima are finite. The exact recurrence is
+\[
+ \mu_{i\to j}(r)=
+ \min_{s_i|_{X_i\cap X_j}=r}
+ \left(\psi_i(s_i)+
+ \sum_{h\sim i,\ h\ne j}\mu_{h\to i}(s_i|_{X_h\cap X_i})\right).
+\]
+To prove it, condition on a bag assignment \(s_i\). The components of the other neighbours meet only on vertices in the bag: any vertex occurring in two such components also occurs at i by the running-intersection property. Thus independently attaining component assignments extend simultaneously and consistently. Conversely any feasible family restricts to each component, whose cost is at least the indicated message. Taking the minimum proves the equality. This is the usual exact min-sum tree recurrence, not an independence assumption about the original circulation variables.
+
+Compute messages towards the root in one postorder traversal. Then traverse downwards, computing all opposite messages. Once all incoming messages at i are available, the table
+\[
+ F_i(s_i)=\psi_i(s_i)+
+ \sum_{h\sim i}\mu_{h\to i}(s_i|_{X_h\cap X_i})
+\]
+is the global minimum of \(\Phi\) with the entire assignment of \(X_i\) fixed, by the same component argument. At the second traversal, for each outward message subtract only the recipient's incoming term from this sum and minimize over its separator. This shares the cost at a bag with many neighbours; it does not rebuild all the other terms for each neighbour.
+
+For each nonloop e use its owning bag i. Scan the entries of \(F_i\) having \(s_i(v)=1,s_i(u)=0\), take their minimum and compare it with \(c_e\). That is exactly the required \(m_e\). This handles zero caps, disconnected digraphs, loops, parallel copies, arbitrary orientation and ties; the decomposition is for the underlying undirected graph only. An actual minimizing cut, if requested, is recovered by retaining an attaining bag assignment at each message entry, choosing an attaining owning-bag assignment and backtracking consistent assignments away from that bag. An arc's maximum attainment follows from the established max-flow/min-cut theorem; one does not need to form a separate maximizing circulation for each edge to decide joint compatibility. In particular a failed original balance equation is an exact incompatibility of the vector of individually attained maxima, not a cut infeasibility claim about the original moments.
+
+### Exact one-sided support without small perturbations
+
+At a rational t represent a capacity by a pair \((c_e(t),s_e)\), with \(s_e\) its immediately right-hand slope, or its immediately left-hand slope at t=1. The minimum of the two cap lines chooses the smaller value, with smaller slope breaking a right-side tie and larger slope breaking a left-side tie. Add pairs componentwise. Use the same directional lexicographic minimum for every finite minimization in the message recurrences, the final conditioned table and the comparison with the cap.
+
+Every pair then describes a cut or cap affine branch that is genuinely active on a sufficiently small one-sided interval. To justify this induction, each finite set of candidate affine branches has a positive gap from its nonminimal values at the query. Among tied minima the stated slope rule is exactly the minimum just to the selected side. Finite sums and this minimization commute with the local one-sided affine representation. Since a cut weight is a sum of concave caps, it is concave, and the minimum over a finite set of cut weights and the cap remains concave. The returned line is therefore a global upper supporting line on [0,1]. It is also a sum of original input cap lines for a cut or a single cap line, so its coefficients have the original polynomial bit bounds; it is not a new unbounded algebraic function from symbolic elimination.
+
+Summing the coordinate pairs with the positive rational weights of Section 5 produces the exact aggregate value and its directional supporting line. The aggregate's genuine interior knots are the union of those of the coordinates, because concave slope drops do not cancel. Use the established dichotomic supporting-line recursion and its conditional cutoff at \(2d+1\) exposed lines. On a YES instance the sparsity proof of Section 4 applies, and on a NO instance the same algorithm stops with an excessive-piece certificate or detects a failed balance at a rational knot. The direct slope-jump lift of Section 3 then gives the full rational vector law when accepted. No bound on the untruncated envelope complexity is assumed, and no separate balanced-decomposition theorem is necessary.
+
+### Accounting and verification
+
+With \(q=w+1\), each bag has at most \(2^q\) assignments. Forming owned costs and evaluating all arc maxima require O(\(2^q Nq\)) elementary operations including reading local endpoint locations; precompute the restriction maps to adjacent separators if useful. For each adjacent ordered message, scan all assignments of the sending bag and update the corresponding separator entry. The sums of incoming terms, computed once per bag assignment, and the subtract-one-recipient formation make this O(\(2^q Bq\)) total for the tree (the sum of tree degrees is \(2(B-1)\)). At every separator store values/slopes and optional attaining parent-bag assignments. Space is linear in the actual table size O(\(2^q B\)) plus the input, edge records and indexing. Explicit restriction maps, if stored, are bounded by O(\(2^q B\)) records after assigning assignment indices. The \(q\) factor is a conservative allowance for bit-index restriction work, not a claim that arbitrary q-bit arithmetic costs one bit operation.
+
+Each reported sum corresponds to a subset of labelled arcs, each counted once. Even when computing an outgoing message by subtraction, its mathematical value is a sum of disjoint component contributions. Consequently every value/slope is bounded in binary height by sums of the input rational coefficients evaluated at t. The aggregate contains at most N such terms (weighted by its fixed input weights); intersections of two actual aggregate support lines have polynomial binary lengths in the original data. The conditional recursion therefore does not create growing-precision queries. The cost of O(d+1) oracle calls, and at most O(d+1) extra knot evaluations, is as claimed. Checking \(Bm=0\) uses the explicit incidence rows. Form all slope jumps and the actual output with O(N(d+1)) further rational arithmetic and record cost. Reading a large decomposition or displaying a dense channel remains charged. For a standalone certificate checker, supply and verify the tree-decomposition/ownership, messages and the min recurrence at every queried assignment, and check the returned constrained table minima. The proof of the recurrences applies simultaneously to every queried edge. A rejection witness at a threshold needs only these tables, the exact maxima and a nonzero balance residual; a positive law can be checked using the same single aggregate midpoint certificate per interval as Section 6. The formation and checking costs are polynomial in the stated width-sensitive representation, not necessarily equal to the optimal possible checking cost.
+
+### Source, relation and limits
+
+The inside/outside route is the J14 advisory suggestion, and the source-intelligence record identifies Arikati, Chaudhuri and Zaroliagis, *All-Pairs Min-Cut in Sparse Networks*, Journal of Algorithms 29 (1998), 82–110, and earlier bounded-terminal mimicking-network composition; Fernández-Baca and Slutzki, *Parametric Problems on Graphs of Bounded Tree-Width*, Journal of Algorithms 16 (1994), 408–430. These supply substantial established antecedents to shared directed cut/parametric computations. The present elementary specialized table and exact conditional aggregate cutoff transfer their structure to the original simultaneous moment-hinge contract. The recurrence itself is not a new general min-cut theorem. A useful distinction is that the table for each bag stores all Boolean separator assignments rather than one scalar external flow capacity; the latter generally loses information. Unlike a full all-pairs min-cut structure, only edge-endpoint pairs in owning bags are requested. Unlike explicit parametric enumeration, the universal-attainment conditional cutoff suffices on both yes and no instances.
+
+This settles the stated solver-free shared oracle dependency in this structured research programme, not an independently published portfolio problem. It does not solve general nonlinear posterior pricing on unrestricted graphs or guarantee universality for nonuniversal moment instances. For the returned series-parallel case the previous two scalar passes retain a sharper specialized bound. The terminal convex-order result for that case protects a different scalar reader and does not follow from these cut tables. Independent review, exact formalization of the message recurrence and complete priority assessment remain outstanding; no new kernel check or benchmark is asserted.
