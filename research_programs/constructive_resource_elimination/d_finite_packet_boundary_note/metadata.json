@@ -30,7 +30,7 @@
                ],
     "edition":  {
                     "path":  "research_programs/constructive_resource_elimination/d_finite_packet_boundary_note/",
-                    "commit":  "432f8ca54ae1a5c531f1879a59e7702f3f670d02",
+                    "commit":  "e801fce768ae94695b7ba76d3230af9df04e7cd8",
                     "main_tex":  "main.tex",
                     "tex_sha256":  "837DF0E625F48E659962934B19CFAEB04DA9066A238B79A9D29F7601E50FECF8",
                     "references_bib":  "references.bib",
