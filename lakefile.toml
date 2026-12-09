@@ -97,6 +97,8 @@ roots = [
   "Scientific.Inference.CesaroBridge",
   "Scientific.Inference.StationaryResidual",
   "Scientific.Inference.SharedRegisterInvariant",
+  "Scientific.Inference.GeometricRiskBudget",
+  "Scientific.Inference.FinitePacketFormation",
 ]
 
 [[lean_lib]]

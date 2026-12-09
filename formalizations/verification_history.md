@@ -518,3 +518,45 @@ The staged canonical `FiniteReachability.lean` blob likewise rehashes as
 Different hashes observed on the Windows checkout were solely CRLF working-tree
 renderings and are not the published Git source bytes or the checked source
 versions.
+
+## Generation-3 D: exact finite dyadic risk allocation
+
+`Scientific/Inference/GeometricRiskBudget.lean` isolates the finite numerator
+for the layer failure allocation `delta / 2^(r+2)`. The first source hash
+`4C4032C28CE346736E3D81492EEF5234E1BAF5D0EE317D0C207C9EE16669C1E3`
+failed at the final power-of-two normalization (exit one, from
+`2026-12-09T18:25:29.223471343Z` through `18:25:31.732450932Z`); no declaration
+is counted from it. The corrected source SHA-256
+`03B427D7760FA1F502C5E7940DD881FB4E6C8D5723F36B66534F551148DD6AC7`
+passed with Lean 4.33.1 from `2026-12-09T18:25:45.298730932Z` through
+`2026-12-09T18:25:45.676203443Z`, exit zero, one thread, warning-as-error,
+28-second CPU/wall ceiling, 805306368-byte cgroup, no swap and 32 tasks.
+The checked declarations are `geometricNumerator_add_one`,
+`geometricNumerator_lt_pow`, and `finite_failure_budget_numerator`; each
+prints only standard `propext` and `Quot.sound`, with no `sorryAx`.
+
+The result proves exactly that the first `R` dyadic layer budgets have
+numerator `2^R-1` over denominator `2^(R+1)`, hence their sum is strictly below
+`delta/2`. It does not prove any layer's Hoeffding estimate, stopped-trial
+independence, the state/time envelopes, or the principal theorem. The failed
+and successful receipts are retained separately in the D owner directory.
+
+## Generation-3 D: finite-dimensional packet interface candidate
+
+`Scientific/Inference/FinitePacketFormation.lean`, SHA-256
+`48DB950E926D27799B5A485FD08C6477FF48B337C44F06A83CB53B0EB87296CC`, adds a
+Mathlib-dependent generic rank-nullity interface: a map between
+equal-dimensional finite-dimensional spaces whose range lies in a proper
+subspace has nontrivial kernel. Its mass-preserving endomorphism corollary
+places the defect range in the kernel of a nonzero total-mass functional and
+produces a nonzero fixed vector. This is the linear-algebra core of the
+recurrent-class stationary-row existence argument.
+
+The source is a working candidate, not kernel-checked. The current authorized
+Lean 4.33.1 / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474` environment has
+not completed even the earlier minimal Mathlib import under the bounded
+resource ceiling. No repeated heavy invocation was made. Absolute-value
+positivity, normalization, irreducibility-to-strict-positivity, the transient
+`I-Q` injectivity instance and actual BOS matrix/chart instantiation remain
+separate obligations. Static source inspection and absence of proof
+placeholders do not add kernel-checked declarations.

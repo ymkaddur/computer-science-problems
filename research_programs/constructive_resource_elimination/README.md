@@ -26,6 +26,7 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Finite-state information budget](finite_state_information_budget.md)
 - [Stopped occupation, trace retractions, and finite-state limit laws](stopped_occupation_and_trace_retractions.md)
 - [Direct finite-state entropy bounds from occupation charts and stopped acquisition](finite_state_entropy_end_to_end.md)
+- [Principal entropy transition theorem, finite-packet formation, and forest realizability](principal_entropy_transition_and_realizability.md)
 - [Causal rank separation by low-overlap address codes](causal_rank_selector_codes.md)
 - [Finite algebraic packet formation and horizon separation](finite_horizon_packet_separation.md)
 - [Concrete entropy acquisition, quantitative Cesàro closure, and positive forest normal forms](concrete_entropy_and_positive_forest_closure.md)

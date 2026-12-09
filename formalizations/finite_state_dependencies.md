@@ -71,6 +71,21 @@ still stop before the full ordered-field formation, probability-space, entropy
 and whole-machine instances.  This prevents a checked graph identity or
 Init-only transducer from being misreported as an end-to-end verification.
 
+D's `GeometricRiskBudget.lean` now kernel-checks the exact finite numerator
+`Σ_{r<R} 2^(R-r-1)=2^R-1`, hence the dyadic allocation
+`Σ_{r<R} δ/2^(r+2)<δ/2`. It supplies the arithmetic tail of the principal
+reverse-hierarchy risk composition, but not the individual stopped-layer
+Hoeffding bounds or their independence.
+
+D's `FinitePacketFormation.lean` is a Mathlib-dependent candidate for the
+rank-nullity interface: a finite-dimensional map between equal-dimensional
+spaces whose image lies in a proper subspace has nontrivial kernel. Its
+mass-preserving endomorphism corollary isolates the signed stationary-vector
+existence step for a recurrent stochastic class. The file is not kernel-checked;
+positivity by absolute values, normalization, strict positivity by
+irreducibility, and the actual BOS matrix instantiation remain caller-side
+obligations.
+
 ## Indexed feature-count sparsification
 
 The pinned Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474 supplies the exact source declarations LinearIndependent.fintype_card_le_finrank ([Dimension/Finite.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Dimension/Finite.lean)), Module.finrank_pi ([Dimension/Constructions.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/Dimension/Constructions.lean)) and Fintype.not_linearIndependent_iff ([LinearIndependent/Defs.lean](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/LinearAlgebra/LinearIndependent/Defs.lean)). [SparseFiberDimension.lean](Scientific/Inference/SparseFiberDimension.lean) is a local working bridge to the previous sparse pivot and positive-segment lemmas; it introduces no duplicate dimension theorem. Its bound is Fintype.card J + 1 for the supplied feature coordinates and the normalization row. The rank premise of the general pivot interface is therefore discharged at the written and candidate-proof level for the explicit chart row count. The actual observer chart still needs instantiation.
