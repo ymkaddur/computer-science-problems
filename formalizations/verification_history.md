@@ -293,3 +293,19 @@ The successful final runs were:
 Source-level failures preceding those runs were confined to proof interfaces: a trace-zero simplification, unavailable `List.Forall`, two residue-addition orientations, and an initial orbit normalization that performed an illegal transfer at multiplicity four. An adversarial review also identified that a finite natural number cannot represent the infinite defect of the identity squareclass. The final sources use an extended defect with an actual infinity value and an inductive reachability certificate with residual in `{1,2,3,4}` for positive multiplicity. No theorem from a failed or superseded run is counted.
 
 These checks close the finite arithmetic and residue-combinatorics used by the CSP-0019 manuscript: four-copy multiplicity transfers, the five-versus-one residue exchange, a two-unit saturation drop, finite defect-product closure, and the fixed input/working precision inequalities. They do not prove the integral matrix identity for the six-copy reflection, the DVR valuation bounds, modular Smith construction, Beli's theorems, or the terminal matrix searches. The common-quotient check is a separate structural-foundation result and does not change any CSP status.
+
+## Generation-3 inference extensions: static validation only
+
+The scalar-generic stopped-occupation revision and `CesaroBridge.lean` were
+not submitted to another local Lean invocation. The
+execution conditions had not materially improved: a separate authorized
+generation-3 diagnostic reached the pinned executable under a 1 GiB cgroup but
+timed out even for a three-line file importing only `Mathlib.Data.Real.Basic`.
+Repeating a heavier source under the same one-thread and 30-second ceiling
+would not distinguish theorem elaboration from dependency loading.
+
+Static checks verified the scoped source allowlist, resolved Lake roots,
+absence of `sorry`, `admit` and declared axioms, exact Mathlib declaration
+names used by the new algebra, relative documentation links, and clean Git
+whitespace. These checks are not kernel verification and add zero checked
+declarations.

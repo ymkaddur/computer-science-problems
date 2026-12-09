@@ -1,6 +1,5 @@
-import Mathlib.Algebra.Order.Field.Rat
+import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
@@ -21,24 +20,30 @@ namespace Scientific.Inference.StoppedOccupation
 
 open scoped BigOperators
 
+variable {𝕜 : Type*} [CommRing 𝕜]
+
 noncomputable def push {A B : Type*} [Fintype A]
-    (μ : A → ℚ) (K : A → B → ℚ) : B → ℚ :=
+    (μ : A → 𝕜) (K : A → B → 𝕜) : B → 𝕜 :=
   fun y => ∑ x, μ x * K x y
 
 noncomputable def comp {A B C : Type*} [Fintype B]
-    (K : A → B → ℚ) (L : B → C → ℚ) : A → C → ℚ :=
+    (K : A → B → 𝕜) (L : B → C → 𝕜) : A → C → 𝕜 :=
   fun x z => ∑ y, K x y * L y z
 
 noncomputable def occupationPrefix {X : Type*} [Fintype X]
-    (N : ℕ) (active : ℕ → X → ℚ) : X → ℚ :=
-  fun x => ∑ t in Finset.range N, active t x
+    (N : ℕ) (active : ℕ → X → 𝕜) : X → 𝕜 :=
+  fun x => ∑ t ∈ Finset.range N, active t x
 
 noncomputable def exitPrefix {X : Type*} [Fintype X]
-    (N : ℕ) (exit : ℕ → X → ℚ) : X → ℚ :=
-  fun x => ∑ t in Finset.range N, exit t x
+    (N : ℕ) (exit : ℕ → X → 𝕜) : X → 𝕜 :=
+  fun x => ∑ t ∈ Finset.range N, exit t x
+
+noncomputable def reward {X : Type*} [Fintype X]
+    (μ f : X → 𝕜) : 𝕜 :=
+  ∑ x, μ x * f x
 
 theorem push_comp {A B C : Type*} [Fintype A] [Fintype B]
-    (μ : A → ℚ) (K : A → B → ℚ) (L : B → C → ℚ) :
+    (μ : A → 𝕜) (K : A → B → 𝕜) (L : B → C → 𝕜) :
     push (push μ K) L = push μ (comp K L) := by
   classical
   funext z
@@ -51,7 +56,7 @@ theorem push_comp {A B C : Type*} [Fintype A] [Fintype B]
   ring
 
 theorem comp_assoc {A B C D : Type*} [Fintype B] [Fintype C]
-    (K : A → B → ℚ) (L : B → C → ℚ) (M : C → D → ℚ) :
+    (K : A → B → 𝕜) (L : B → C → 𝕜) (M : C → D → 𝕜) :
     comp (comp K L) M = comp K (comp L M) := by
   classical
   funext x z
@@ -63,9 +68,29 @@ theorem comp_assoc {A B C D : Type*} [Fintype B] [Fintype C]
   intro w hw
   ring
 
-theorem sum_succ_range (f : ℕ → ℚ) (N : ℕ) :
-    (∑ t in Finset.range N, f (t + 1)) =
-      (∑ t in Finset.range N, f t) - f 0 + f N := by
+/-- A lifted occupation row evaluates every finite reward by first evaluating
+the reward in each episode type and then mixing with the outer row. -/
+theorem reward_push {I X : Type*} [Fintype I] [Fintype X]
+    (ρ : I → 𝕜) (V : I → X → 𝕜) (f : X → 𝕜) :
+    reward (push ρ V) f = ∑ i, ρ i * reward (V i) f := by
+  classical
+  simp only [reward, push, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro x _
+  ring
+
+theorem totalMass_push {I X : Type*} [Fintype I] [Fintype X]
+    (ρ : I → 𝕜) (V : I → X → 𝕜) :
+    (∑ x, push ρ V x) = ∑ i, ρ i * (∑ x, V i x) := by
+  classical
+  simpa [reward] using reward_push ρ V (fun _ => 1)
+
+theorem sum_succ_range (f : ℕ → 𝕜) (N : ℕ) :
+    (∑ t ∈ Finset.range N, f (t + 1)) =
+      (∑ t ∈ Finset.range N, f t) - f 0 + f N := by
   induction N with
   | zero => simp
   | succ N ih =>
@@ -76,7 +101,7 @@ theorem sum_succ_range (f : ℕ → ℚ) (N : ℕ) :
 still active at state `x` just before transition `t`; `exit t x` is the mass
 that exits at state `x` on that transition. -/
 theorem truncated_balance {X : Type*} [Fintype X]
-    (N : ℕ) (active exit : ℕ → X → ℚ) (P : X → X → ℚ)
+    (N : ℕ) (active exit : ℕ → X → 𝕜) (P : X → X → 𝕜)
     (hstep : ∀ t y, t < N →
       push (active t) P y = active (t + 1) y + exit t y) :
     ∀ y, push (occupationPrefix N active) P y =
@@ -86,10 +111,10 @@ theorem truncated_balance {X : Type*} [Fintype X]
   intro y
   calc
     push (occupationPrefix N active) P y =
-        ∑ t in Finset.range N, push (active t) P y := by
+        ∑ t ∈ Finset.range N, push (active t) P y := by
       simp only [push, occupationPrefix, Finset.sum_mul]
       rw [Finset.sum_comm]
-    _ = ∑ t in Finset.range N,
+    _ = ∑ t ∈ Finset.range N,
         (active (t + 1) y + exit t y) := by
       apply Finset.sum_congr rfl
       intro t ht
@@ -102,14 +127,14 @@ theorem truncated_balance {X : Type*} [Fintype X]
 /-- Algebraic form of the integrable stopped-episode identity
 `V P = V - A + Q A`. -/
 def regenerativeBalance {I X : Type*} [Fintype I] [Fintype X]
-    (V A : I → X → ℚ) (Q : I → I → ℚ) (P : X → X → ℚ) : Prop :=
+    (V A : I → X → 𝕜) (Q : I → I → 𝕜) (P : X → X → 𝕜) : Prop :=
   ∀ i y, push (V i) P y = V i y - A i y + comp Q A i y
 
 /-- The ordinary-chain stationarity defect of an occupation lift is exactly
 the embedded-chain defect pushed through the entry map. -/
 theorem regenerative_defect {I X : Type*} [Fintype I] [Fintype X]
-    (ρ : I → ℚ) (V A : I → X → ℚ)
-    (Q : I → I → ℚ) (P : X → X → ℚ)
+    (ρ : I → 𝕜) (V A : I → X → 𝕜)
+    (Q : I → I → 𝕜) (P : X → X → 𝕜)
     (hbal : regenerativeBalance V A Q P) :
     ∀ y, push (push ρ V) P y - push ρ V y =
       push (fun i => push ρ Q i - ρ i) A y := by
@@ -124,12 +149,15 @@ theorem regenerative_defect {I X : Type*} [Fintype I] [Fintype X]
       have hs : (∑ i, ρ i * (∑ x, V i x * P x y)) =
           ∑ i, ρ i * (V i y - A i y + comp Q A i y) := by
         apply Finset.sum_congr rfl
-        intro i hi
-        rw [hbal i y]
-      exact congrArg (fun z : ℚ => z - ∑ i, ρ i * V i y) hs
+        intro i _
+        have hbali : (∑ x, V i x * P x y) =
+            V i y - A i y + comp Q A i y := by
+          simpa only [push] using hbal i y
+        rw [hbali]
+      exact congrArg (fun z : 𝕜 => z - ∑ i, ρ i * V i y) hs
     _ = ∑ i, (push ρ Q i - ρ i) * A i y := by
       simp only [mul_add, mul_sub, Finset.sum_add_distrib,
-        Finset.sum_sub_distrib, comp, Finset.mul_sum, Finset.sum_mul]
+        Finset.sum_sub_distrib, push, comp, Finset.mul_sum, Finset.sum_mul]
       rw [Finset.sum_comm]
       ring
 
@@ -137,31 +165,32 @@ theorem regenerative_defect {I X : Type*} [Fintype I] [Fintype X]
 occupation measure.  No duration/exit independence is used. -/
 theorem regenerative_stationary_lift {I X : Type*}
     [Fintype I] [Fintype X]
-    (ρ : I → ℚ) (V A : I → X → ℚ)
-    (Q : I → I → ℚ) (P : X → X → ℚ)
+    (ρ : I → 𝕜) (V A : I → X → 𝕜)
+    (Q : I → I → 𝕜) (P : X → X → 𝕜)
     (hbal : regenerativeBalance V A Q P)
     (hρ : push ρ Q = ρ) :
     push (push ρ V) P = push ρ V := by
   classical
   funext y
   have h := regenerative_defect ρ V A Q P hbal y
+  have hρi : ∀ i, push ρ Q i = ρ i := fun i => congrFun hρ i
   have hz : push (fun i => push ρ Q i - ρ i) A y = 0 := by
-    simp [hρ]
-  linarith
+    simp [push, hρi]
+  exact sub_eq_zero.mp (h.trans hz)
 
 noncomputable def traceTransient {E T : Type*} [Fintype T]
-    (C : E → T → ℚ) (N : T → T → ℚ) : E → T → ℚ :=
+    (C : E → T → 𝕜) (N : T → T → 𝕜) : E → T → 𝕜 :=
   comp C N
 
 noncomputable def traceKernel {E T : Type*} [Fintype T]
-    (D : E → E → ℚ) (C : E → T → ℚ)
-    (N : T → T → ℚ) (B : T → E → ℚ) : E → E → ℚ :=
-  fun e f => D e f + comp (comp C N) B e f
+    (D : E → E → 𝕜) (C : E → T → 𝕜)
+    (N : T → T → 𝕜) (H : T → E → 𝕜) : E → E → 𝕜 :=
+  fun e f => D e f + comp (comp C N) H e f
 
 /-- Composing a right resolvent equation `N = I + NQ` with the entry block
 gives the transient part of the trace occupation balance. -/
-theorem trace_transient_balance {E T : Type*} [Fintype T]
-    (C : E → T → ℚ) (N Q : T → T → ℚ)
+theorem trace_transient_balance {E T : Type*} [Fintype T] [DecidableEq T]
+    (C : E → T → 𝕜) (N Q : T → T → 𝕜)
     (hN : ∀ u v, N u v = (if u = v then 1 else 0) + comp N Q u v) :
     ∀ e v, C e v + comp (comp C N) Q e v = comp C N e v := by
   classical
@@ -181,29 +210,30 @@ theorem trace_transient_balance {E T : Type*} [Fintype T]
 /-- The entry block of the trace occupation balance is the definition of the
 first-return kernel. -/
 theorem trace_entry_balance {E T : Type*} [Fintype T]
-    (D : E → E → ℚ) (C : E → T → ℚ)
-    (N : T → T → ℚ) (B : T → E → ℚ) :
-    ∀ e f, D e f + comp (comp C N) B e f = traceKernel D C N B e f := by
+    (D : E → E → 𝕜) (C : E → T → 𝕜)
+    (N : T → T → 𝕜) (H : T → E → 𝕜) :
+    ∀ e f, D e f + comp (comp C N) H e f = traceKernel D C N H e f := by
   intro e f
   rfl
 
 /-- A stationary law of the first-return trace kernel gives stationary entry
 and transient blocks of the original chain. -/
-theorem trace_stationary_lift {E T : Type*} [Fintype E] [Fintype T]
-    (π : E → ℚ) (D : E → E → ℚ) (C : E → T → ℚ)
-    (B : T → E → ℚ) (Q N : T → T → ℚ)
+theorem trace_stationary_lift {E T : Type*}
+    [Fintype E] [Fintype T] [DecidableEq T]
+    (π : E → 𝕜) (D : E → E → 𝕜) (C : E → T → 𝕜)
+    (H : T → E → 𝕜) (Q N : T → T → 𝕜)
     (hN : ∀ u v, N u v = (if u = v then 1 else 0) + comp N Q u v)
-    (hπ : push π (traceKernel D C N B) = π) :
-    (∀ f, push π D f + push (push π (comp C N)) B f = π f) ∧
+    (hπ : push π (traceKernel D C N H) = π) :
+    (∀ f, push π D f + push (push π (comp C N)) H f = π f) ∧
     (∀ v, push π C v + push (push π (comp C N)) Q v =
       push π (comp C N) v) := by
   classical
   constructor
   · intro f
-    have hcB : push (push π (comp C N)) B f =
-        push π (comp (comp C N) B) f := by
-      exact congrFun (push_comp π (comp C N) B) f
-    rw [hcB]
+    have hcH : push (push π (comp C N)) H f =
+        push π (comp (comp C N) H) f := by
+      exact congrFun (push_comp π (comp C N) H) f
+    rw [hcH]
     have hp := congrFun hπ f
     simpa [traceKernel, push, Finset.sum_add_distrib, mul_add,
       Finset.mul_sum] using hp
@@ -226,8 +256,8 @@ theorem trace_stationary_lift {E T : Type*} [Fintype E] [Fintype T]
 
 /-- The left resolvent equation `N = I + QN` solves every finite occupation
 equation `z = w + zQ` without expanding a geometric series. -/
-theorem resolvent_solve {T : Type*} [Fintype T]
-    (z w : T → ℚ) (Q N : T → T → ℚ)
+theorem resolvent_solve {T : Type*} [Fintype T] [DecidableEq T]
+    (z w : T → 𝕜) (Q N : T → T → 𝕜)
     (hN : ∀ u v, N u v = (if u = v then 1 else 0) + comp Q N u v)
     (hz : ∀ v, z v = w v + push z Q v) :
     z = push w N := by
@@ -257,20 +287,21 @@ theorem resolvent_solve {T : Type*} [Fintype T]
   have hassoc : push (push z Q) N v = push z (comp Q N) v :=
     congrFun (push_comp z Q N) v
   rw [hassoc] at hrec
-  linarith
+  exact add_right_cancel (hZN.symm.trans hrec)
 
 /-- Every stationary block law of the original chain restricts to a
 stationary trace law, and its transient block is reconstructed by the same
 occupation lift. -/
-theorem trace_stationary_restrict {E T : Type*} [Fintype E] [Fintype T]
-    (μE : E → ℚ) (μT : T → ℚ)
-    (D : E → E → ℚ) (C : E → T → ℚ)
-    (B : T → E → ℚ) (Q N : T → T → ℚ)
+theorem trace_stationary_restrict {E T : Type*}
+    [Fintype E] [Fintype T] [DecidableEq T]
+    (μE : E → 𝕜) (μT : T → 𝕜)
+    (D : E → E → 𝕜) (C : E → T → 𝕜)
+    (H : T → E → 𝕜) (Q N : T → T → 𝕜)
     (hN : ∀ u v, N u v = (if u = v then 1 else 0) + comp Q N u v)
-    (hE : ∀ f, μE f = push μE D f + push μT B f)
+    (hE : ∀ f, μE f = push μE D f + push μT H f)
     (hT : ∀ v, μT v = push μE C v + push μT Q v) :
     μT = push μE (comp C N) ∧
-      push μE (traceKernel D C N B) = μE := by
+      push μE (traceKernel D C N H) = μE := by
   classical
   have hsolve : μT = push (push μE C) N :=
     resolvent_solve μT (push μE C) Q N hN hT
@@ -282,16 +313,17 @@ theorem trace_stationary_restrict {E T : Type*} [Fintype E] [Fintype T]
   · funext f
     have hentry := hE f
     rw [hμT] at hentry
-    have hcB : push (push μE (comp C N)) B f =
-        push μE (comp (comp C N) B) f :=
-      congrFun (push_comp μE (comp C N) B) f
-    rw [hcB] at hentry
+    have hcH : push (push μE (comp C N)) H f =
+        push μE (comp (comp C N) H) f :=
+      congrFun (push_comp μE (comp C N) H) f
+    rw [hcH] at hentry
     simpa [traceKernel, push, Finset.sum_add_distrib, mul_add,
       Finset.mul_sum] using hentry.symm
 
 end Scientific.Inference.StoppedOccupation
 
 #print axioms Scientific.Inference.StoppedOccupation.truncated_balance
+#print axioms Scientific.Inference.StoppedOccupation.reward_push
 #print axioms Scientific.Inference.StoppedOccupation.regenerative_stationary_lift
 #print axioms Scientific.Inference.StoppedOccupation.trace_stationary_lift
 #print axioms Scientific.Inference.StoppedOccupation.trace_stationary_restrict
