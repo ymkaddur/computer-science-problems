@@ -97,6 +97,7 @@ roots = [
   "Scientific.Inference.CesaroBridge",
   "resource_elimination_certificates.FinitePacketStationaryKernel",
   "resource_elimination_certificates.FinitePacketStationaryPositive",
+  "resource_elimination_certificates.FinitePacketStationaryChart",
 ]
 
 [[lean_lib]]

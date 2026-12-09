@@ -1,0 +1,26 @@
+{
+    "owner":  "QLA_CS_LAB_4_D_20261209",
+    "source":  "formalizations/resource_elimination_certificates/FinitePacketStationaryChart.lean",
+    "current_source_sha256":  "BE28BA7271307A8090D31864C4C4848527A7CA13448623212FA56646ABBB508A",
+    "current_source_checked":  false,
+    "toolchain":  "leanprover/lean4:v4.33.1",
+    "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+    "limits":  {
+                   "wall_seconds":  28,
+                   "cpu_seconds":  28,
+                   "memory_bytes":  805306368,
+                   "memory_swap_bytes":  0,
+                   "pids":  32,
+                   "threads":  1,
+                   "warning_as_error":  true,
+                   "controller":  "systemd-user-cgroup-v2"
+               },
+    "attempts":  [
+
+                 ],
+    "checked_declarations":  [
+
+                             ],
+    "overall_status":  "NOT_KERNEL_VERIFIED",
+    "note":  "Source was added after the rank-nullity dependency timeout. It composes the terminal-SCC stationary-row construction with AffineKernelChart.chart_preserves_packet, deriving candidate-law closed-class row stochasticity from returned per-symbol row sums and reference stationarity from the constructed sigma. No Lean attempt was made on this source; it is an unverified candidate."
+}
