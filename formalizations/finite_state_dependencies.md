@@ -8,8 +8,8 @@ Berg, Ordentlich and Shayevitz, *Memory Complexity of Estimating Entropy and Mut
 |---|---|---|
 | CSP-0008: source machine and estimation contract | Upstream namespace `Papers.arxiv_2406_06312`: `FiniteStateMachine`, `EntropyEstimator`, `MutualInfoEstimator`, `minimaxEntropyStates`, `minimaxMutualInfoStates`. | Align the exact fixed-initial, homogeneous, one-observation semantics and fixed decoder with the new reverse-hierarchy machine. |
 | CSP-0008: baseline feasibility and lower bound | `exists_entropyEstimator_worstCaseErrProb_le`, `thm_lower_bound_uniformity`, `entropyEstimator_states_ge_uniformity`; published lower-bound infrastructure. | Check hypotheses and version compatibility. Do not reproduce the existing lower bound as a new result. |
-| CSP-0008: new linear-state upper bound | Existing finite-state Markov/Cesàro and coupling infrastructure, including `samaniegoStationary_isStationaryMeasure`, `samaniegoStationary_mse_le`, and the published `thm_upper_bound`. | Formalize conditional rejection freshness and stopping, padded reverse binary hierarchy, geometric state sum, rounded accumulator, and ordinary-time guarantee. The upstream upper bound is not the reverse-hierarchy theorem. |
-| CSP-0028: sparse stationary-law lower bound | Same source model; [finite-law certificates](Scientific/Inference/FiniteLaw.lean), [occupation-chart certificates](Scientific/Inference/OccupationChart.lean), and [sparse affine fibers](Scientific/Inference/SparseFiber.lean) are working candidates. The [direct affine chart](../research_programs/constructive_resource_elimination/sparse_indistinguishability_and_entropy_thresholds.md#6-direct-occupationabsorption-charts-without-an-auxiliary-reset) preserves transient occupation, class absorption and class stationary laws without a reset parameter. Section 7 gives a finite-prefix identity, dominated-solution uniqueness using positive paths to exits, and support elimination. | Formalize reference occupation existence, graph decomposition and positive-path instantiation, real monotone convergence, class uniqueness, Cesàro convergence, rank-to-null-direction and the distinguished-atom entropy deficit. Candidate-point inversion is no longer a necessary dependency. The new declarations have not been kernel-checked. |
+| CSP-0008: new linear-state upper bound | Existing finite-state Markov/Cesàro and coupling infrastructure, including `samaniegoStationary_isStationaryMeasure`, `samaniegoStationary_mse_le`, and the published `thm_upper_bound`. The [stopped-occupation manuscript](../research_programs/constructive_resource_elimination/stopped_occupation_and_trace_retractions.md) and working [`StoppedOccupation.lean`](Scientific/Inference/StoppedOccupation.lean) isolate the finite survival/exit telescoping identity, embedded-chain defect, trace lift, and reset readout. | Port and instantiate stopped-iid freshness for the actual conditional-rejection histories; pass from the finite active/exit recurrence to the integrable occupation limit; formalize the padded reverse binary hierarchy, geometric state sum, rounded accumulator, terminal risk, and ordinary-time guarantee. The upstream upper bound is not the reverse-hierarchy theorem. |
+| CSP-0028: sparse stationary-law lower bound | Same source model; [finite-law certificates](Scientific/Inference/FiniteLaw.lean), [occupation-chart certificates](Scientific/Inference/OccupationChart.lean), [sparse affine fibers](Scientific/Inference/SparseFiber.lean), and [stopped-occupation/trace certificates](Scientific/Inference/StoppedOccupation.lean) are working candidates. The [direct affine chart](../research_programs/constructive_resource_elimination/sparse_indistinguishability_and_entropy_thresholds.md#6-direct-occupationabsorption-charts-without-an-auxiliary-reset) preserves transient occupation, class absorption and class stationary laws without a reset parameter. Section 7 gives finite-prefix control and dominated-solution uniqueness using positive paths to exits; the stopped-occupation manuscript supplies the survival/exit bridge, trace converse, and the written Cesàro entrance theorem. | Formalize reference occupation existence, reachable graph decomposition and positive-path/transience instantiation, real monotone convergence, irreducible-class stationary uniqueness, the Cesàro endpoint, rank-to-null-direction, the sparse endpoint with distinguished-atom constraint, and the exact entropy deficit. Candidate-point inversion is no longer a necessary dependency. Connect the chart coefficients to the actual input-dependent blocks. The working declarations have not been kernel-checked. |
 | CSP-0028: threshold upper bound | Reverse-hierarchy estimator conditional on its full theorem; candidate `Scientific.Inference.threshold_from_estimate`. | Match the original promise, decoder and ordinary-time risk; establish the new upper theorem. |
 | CSP-0033: deterministic uniformity | Published 2022 uniformity lower bound, deterministic model and Cesàro contract; [weighted-ratio manuscript](../research_programs/constructive_resource_elimination/deterministic_weighted_ratio_uniformity.md). | Verify actual deterministic transitions, holding times, zero masses, L1 expansion and local-star hypothesis. No general product lower bound follows from the restricted one. |
 
@@ -20,5 +20,30 @@ The upstream BOS repair record includes the guard `0 < delta < 1/2` for uniformi
 The existing exact softmax-shift identity `DecisionQuotient.kl_softmax_shift` (original source SHA-256 `C961D2DE2E7ED086525991B900CB0036B2A434D7CFFFFF68985B67E6B1A10BCA`) is an identified reusable historical lemma, not a new local declaration. For the finite latent law with positive weights `a_(i,k) exp(theta k)`, restrict the index type to the fixed positive coefficient support, set logits `log a_(i,k) + theta k`, and set the shift to `(phi-theta) k`. Applying the identity in both directions cancels the normalizers and gives the symmetric KL budget `(phi-theta)(E_phi k - E_theta k)`. The support restriction is essential. The original source has not been integrated into the consolidated package, and its verification scope is not added to the current checked count.
 
 Still required: exact reset-limit law formation, marginal data processing from the latent law to the state law, and telescoping the exponent expectation over the chosen intervals. Small KL alone does not ensure a fixed decision: the historical `small_kl_flips_top1` is a contrary example. Use a protected contrast or quantitative success-event margin, rather than a blanket decision-preservation claim.
+
+## Shared stopped-occupation stack
+
+The reusable dependency now has five explicit layers rather than one opaque
+"renewal" step:
+
+1. stopped-iid product freshness, supplied by the recovered
+   `WalkRestart.after_stopping` source declaration after a compatible port;
+2. the finite active/exit recurrence and telescoping theorem
+   `StoppedOccupation.truncated_balance`;
+3. finite-prefix control and dominated occupation uniqueness in
+   `Occupation.occupation_prefix_eq` and
+   `Occupation.occupation_eq_of_dominated_solution`;
+4. the embedded defect and trace correspondence in
+   `regenerative_defect`, `trace_stationary_lift`, and
+   `trace_stationary_restrict`;
+5. sparse support elimination in `Scientific.Inference.SparseFiber`, followed
+   by estimator- or chart-specific formation, integrability, graph, and reward
+   hypotheses.
+
+The working manuscript proves the corresponding ordinary mathematical
+statements, including the transient entrance packet and Cesàro endpoint. The
+Lean module intentionally stops before probability-space semantics and
+infinite limits. This division prevents a checked finite identity from being
+misreported as an end-to-end verification of either entropy problem.
 
 This map uses the source-intelligence transfer credited in [the provenance record](../PROVENANCE.md). Source-model reuse avoids duplicating established mathematics but does not discharge new hypothesis alignment, proof formation, verification, or priority costs.

@@ -168,3 +168,20 @@ On 2026-12-09, two `Init`-only sources were checked independently with the exist
 The successful finite-precision run was `2026-12-09T16:16:45.931434839Z` through `16:16:48.267956081Z`. Two earlier source-level failures were corrected: unavailable equivalence syntax under `Init`, then the absence of `Equiv`; no theorem from those runs is counted. The successful bilinear run was `2026-12-09T16:24:04.714381285Z` through `16:24:04.997146645Z`. Its immediately preceding run exposed one unclosed definitional unfolding of `gram`; adding `rfl` closed that goal without changing the statement or assumptions.
 
 These checks certify the displayed abstract bilinear correction and finite logical inversion statements. They do not certify the separate `MatrixGramLifting.lean` candidate, the existence of split-surjectivity certificates, dyadic valuation gains, compatible lift enumeration, good-BONG classification, Beli's integral representation theorem, lattice saturation, the complete CSP-0019 decision criterion or a minimum-factor constructor. The checked declarations are an A contribution and are not added to B's historical cumulative declaration count.
+
+## Attempted stopped-occupation check: no elaboration
+
+On 2026-12-09 a single bounded attempt was made to check the initial
+`Scientific/Inference/StoppedOccupation.lean` candidate with the existing
+Lean 4.33.1 executable. The attempted source SHA-256 was
+`7B6473975F5FE8B1589D6E519217D54F44C6FCF4A8B494DC70025AB5742B9B23`.
+The shared computation lease was acquired atomically and released after the
+process exited. Limits were one thread, a 24-second wall/CPU bound, a 768 MiB
+address-space cap and the existing prebuilt dependency cache.
+
+The Lean runtime terminated before source elaboration with
+`failed to create thread`, exit code 6, after 0.159 seconds. No declaration,
+axiom print, import, or package target was checked. The source subsequently
+received proof-script robustness edits and remains a working candidate. This
+attempt adds zero verified declarations and does not change any historical
+verification count.
