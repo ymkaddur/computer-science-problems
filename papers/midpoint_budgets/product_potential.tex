@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Tensorization and Arbitrary Deletion of Quadratic Midpoint Potentials}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish exact additivity of the minimum real oscillation
+of weighted midpoint potentials under Cartesian products.
+The proof uses the finite binary-tree total-reward
+characterization, and holds also for infinite domains and
+infinite budgets. For fixed numbers of planar reducible
+blocks we then derive the sharp order of the potential
+budget after arbitrary deletions in the product grid.
+The normalized order is
+\(Q^{2d}/(Q^{2d-1}+D)\) throughout a fixed positive-retained-
+density regime. In the corresponding continuous domains
+the order under a small volume loss \(\delta\) is
+\(\delta^{-1}\). The product result does not assume
+that the deleted set has a product structure.
+We distinguish these potential laws from the unrestricted
+extremal function for progression-free sets.
+\end{abstract}
+
+\section{An abstract product theorem}
+Let \(S\ne\varnothing\) carry a collection of rules
+\((y;x,z;c)\), allowing a label \(y\) to split into
+\(x,z\in S\) at real cost \(c\).
+A potential is a real function \(f\) with
+\(f(x)+f(z)-2f(y)\ge c\) for every rule.
+Its oscillation is \(\sup f-\inf f\) when bounded.
+Let \(B(S)\) be the infimum of oscillations of bounded
+potentials, or infinity if none exist.
+
+A finite admissible rooted binary tree has a label at
+each node and uses a rule at every internal node.
+Its cost is \(C(T)=\sum_v2^{-d(v)}c(v)/2\), summed over
+internal nodes at depths \(d(v)\).
+The earlier tree-budget characterization \cite{grid}
+gives
+\[
+ B(S)=\sup\{C(T):T\text{ is a finite admissible tree}\}.
+ \tag{1}
+\]
+For clarity, the proof is recalled and does not require
+nonnegative rule costs. Expanding the potential inequalities
+down the tree gives
+\[
+ f(\mathrm{root})+C(T)\le
+ \sum_{v\text{ leaf}}2^{-d(v)} f(v).
+\]
+The leaf weights sum to one, so every bounded potential
+has oscillation at least every tree cost.
+Conversely if their supremum \(B\) is finite, define
+\(V(y)\) to be the supremum of costs rooted at \(y\);
+the leaf-only tree ensures \(0\le V(y)\le B\).
+Joining independently chosen approximations to the child
+suprema gives
+\(V(y)\ge c/2+(V(x)+V(z))/2\).
+Thus \(f=B-V\) is a bounded potential of oscillation at most
+\(B\). If the supremum is infinite no bounded potential
+can exist. This is the elementary Bellman total-reward
+argument, not a new general principle of dynamic programming.
+
+Suppose two such systems contain the trivial rule
+\((y;y,y;0)\) at each label. Their product system has the
+coordinatewise product of rules, with cost the sum
+of the two component costs.
+\begin{theorem}[Exact tensorization]\label{tensor}
+For the product of nonempty systems,
+\[
+ B(S_1\times S_2)=B(S_1)+B(S_2)
+\]
+in the extended nonnegative reals. The same holds for
+any finite number of factors.
+\end{theorem}
+\begin{proof}
+If both budgets are finite, add optimal potentials from (1).
+The product inequality holds by addition, and the oscillation
+of a sum of functions on independent variables is the sum
+of their oscillations. This supplies the upper bound.
+For the lower bound take any finite trees \(T_1,T_2\) in
+the two systems. Lift \(T_1\) into the product with the
+second coordinate fixed at the root of \(T_2\), using its
+trivial rules. At every leaf append a copy of \(T_2\)
+with the first coordinate now fixed. This is an admissible
+product tree. Its cost equals \(C(T_1)+C(T_2)\):
+the second-stage contribution is multiplied by the
+leaf weights of \(T_1\), which sum to one.
+Taking independent suprema in (1) proves the lower
+bound, also when a budget is infinite.
+Induction gives the finite product statement.
+\end{proof}
+For points in a torus, modular midpoint relations are
+coordinatewise, and squared ordinary representative
+Euclidean distance is additive on a Cartesian product.
+Trivial rules are allowed. Theorem~\ref{tensor} therefore
+applies exactly to the real, zero-slack midpoint budget.
+If the product is allowed uniform additive slack \(\eta\ge0\),
+writing \(B_\eta\) for the corresponding budget gives
+\[
+ \sum_i B_\eta(S_i)\le B_\eta\left(\prod_i S_i\right)
+ \le\inf_{\eta_i\ge0,\ \sum_i\eta_i\le\eta}
+        \sum_i B_{\eta_i}(S_i).
+ \tag{2}
+\]
+For the lower bound the sequential tree construction uses
+the full slack on each one-coordinate split; the product
+inequality applies with exactly that slack.
+For the upper bound add admissible potentials with
+allocated slacks. These bounds do not assert slack
+additivity or integer-budget additivity.
+
+\section{Products of planar reducible blocks}
+For \(1/4\le\gamma\le1/2\) let \(E(\gamma)\subset[0,1)^2\)
+be the original planar block from Elsholtz--Roth \cite{ER}:
+write \(\bar u=u\) for \(u<1/2\), and \(u-1/2\) otherwise.
+Require \(s<3/4\) and
+\[
+ \begin{cases}
+ \bar u<\min(1/4,s+1/2-\gamma),&s<1/4,\\
+ \max(0,s-\gamma)\le u<1/2,&s\ge1/4.
+ \end{cases}
+\]
+For \(d\ge1\) fixed and \(\gamma_1,\ldots,\gamma_d\) in the
+specified interval write
+\[
+ G=\prod_{i=1}^{d}\bigl(E(\gamma_i)\cap Q^{-1}\mathbb Z^2\bigr)
+ \subset[0,1)^{2d}.
+\]
+All grids use the ordinary representative distance.
+Let \(M_\eta^{(d)}(Q,D)\) be the least oscillation of a
+real potential on a subset \(S\subset G\), with at most
+\(D\) arbitrary deleted points and inequality
+\[
+ f(x)+f(z)-2f(y)\ge\|x-z\|^2-\eta
+\]
+for every modular midpoint triple therein.
+
+We use two earlier results with their exact scope.
+For a single block and sufficiently large \(Q\), with
+\(0\le D'\le c_0Q^2\), \(c_0=1/230400\),
+and \(0\le\eta<1/16\), the packed resetting certificates
+give
+\[
+ M_\eta^{(1)}(Q,D')\ge
+ \frac{(1/16-\eta)Q^2}{230400(D'+Q)}.
+ \tag{3}
+\]
+For row deletion of \(t\) rows on either side of the
+interface, the gapped potential has exact oscillation
+at most \(6Q\sigma/(t+1/2)+2\),
+where \(\sigma=(\lceil Q/4\rceil-1/2)/Q\).
+These facts are proved in the accompanying planar
+deletion notes \cite{discrete,macro}. In addition, each
+planar block contains the rectangle
+\([1/8,1/4]\times[1/4,3/8]\).
+For \(Q\ge16\) its grid cardinality is at least \(Q^2/256\).
+
+\begin{theorem}[Product deletion law]\label{deletion}
+Fix \(d\) and a positive retained density \(\alpha>0\).
+For \(0\le D\le |G|-\alpha Q^{2d}\), as \(Q\) grows,
+uniformly in the block parameters,
+\[
+ M_0^{(d)}(Q,D)\asymp_{d,\alpha}
+ \frac{Q^{2d}}{Q^{2d-1}+D}.
+ \tag{4}
+\]
+The same conclusion holds with slack \(1/Q^2\).
+In integer coordinates, the optimal integer potential
+has oscillation of order
+\(Q^{2d+2}/(Q^{2d-1}+D)\), with either zero or unit slack.
+\end{theorem}
+\begin{proof}
+Consider first \(D\le c_0 Q^{2d}/256^{d-1}\).
+Fix all coordinates except those of the first factor.
+There are at least \(Q^{2d-2}/256^{d-1}\) such slices.
+Some slice has at most
+\(D'=256^{d-1}D/Q^{2d-2}\) deleted points, by averaging.
+Here \(D'\le c_0Q^2\) (use the actual integer deletion count
+of that slice). Restricting any feasible product potential
+to this slice gives a feasible planar potential with the
+same slack. Apply (3) and bound
+\[
+ Q+D'\le256^{d-1}(Q^{2d-1}+D)/Q^{2d-2}.
+\]
+For both stated slack values the numerator factor
+\(1/16-\eta\) is bounded away from zero for all sufficiently
+large \(Q\). This proves the required lower bound
+in the small-deletion regime.
+
+For larger \(D\) the ratio in (4) is bounded by the fixed
+constant \(256^{d-1}/c_0\).
+The retained set has at least \(\alpha Q^{2d}\) points.
+Among the \(Q^{2d-1}\) coordinate-parallel lines obtained
+by fixing all but the first coordinate, some has density
+at least \(\alpha\).
+Choose \(L\ge3\) with \(r_3(L)<\alpha L\), possible by
+Roth's theorem \cite{Roth}. Put \(b=\lfloor Q/(2L)\rfloor\)
+for \(Q\ge4L\). A uniformly translated length-\(L\)
+progression of step \(b\) on this cyclic line has expected
+retained cardinality at least \(\alpha L\).
+One translate therefore contains an ordinary nontrivial
+progression in its index set. Its cyclic endpoint distance
+is less than \(Q/2\) and at least \(2b\ge Q/(2L)\).
+The ordinary representative squared distance is at least
+\(1/(4L^2)\). The midpoint inequality yields
+\(M_\eta^{(d)}\ge1/(8L^2)-\eta/2\).
+For large \(Q\) this is a positive constant, giving the
+remaining lower bound.
+
+For an upper bound put \(t=\lfloor D/(2dQ^{2d-1})\rfloor\).
+In each factor remove the \(2t\) integer levels adjacent
+to its interface, and delete every product point whose
+coordinate belongs to one of these strips.
+The union bound on their cardinalities is
+\(2dtQ^{2d-1}\le D\), regardless of overlaps.
+On the remaining product use the sum of the \(d\)
+gapped planar potentials. The exact product inequality
+follows by addition. Each term's range is at most
+\(6Q\sigma/(t+1/2)+2\), with \(\sigma\le3/4\).
+The elementary inequality
+\[
+ t+1/2\ge (D/(dQ^{2d-1})+1)/6
+\]
+gives a constant depending only on \(d\) times the ratio
+in (4); the additive \(2d\) is absorbed because
+\(D\le Q^{2d}\). This upper bound is valid for both slacks.
+
+For integer-coordinate potentials, division by \(Q^2\)
+translates unit slack into \(1/Q^2\).
+Conversely multiply the constructed exact real potential
+by \(2Q^2\) and round down. At distinct integer endpoints
+the unrounded midpoint gap is at least twice the positive
+integer squared distance; rounding loses strictly less than
+two. The integer gap remains at least the required distance.
+At equal endpoints rounding preserves the required order.
+This gives the integer upper bound with zero slack and
+hence with unit slack as well.
+\end{proof}
+
+At \(D=0\) the real exact budget is the sum of the individual
+budgets by Theorem~\ref{tensor}, not merely a bound
+up to a dimension-dependent constant.
+The positive-density theorem fixes \(d,\alpha\), and does
+not establish constants uniform in growing dimension
+or vanishing density. It is not a statement about arbitrary
+nonproduct higher floors of a reducible tower.
+
+\section{Measurable deletion in continuous products}
+Let \(E=\prod_i E(\gamma_i)\).
+For \(0<\delta<1\) let \(B^{(d)}(\delta)\) be the infimum
+of the real exact midpoint budget on measurable subsets
+of \(E\) obtained by deleting volume at most \(\delta\).
+All midpoint relations in the retained set are imposed,
+including those on irrational coordinates.
+\begin{theorem}\label{continuous}
+For fixed \(d\), uniformly in the parameters,
+\[
+ B^{(d)}(\delta)\asymp_d\delta^{-1}
+ \qquad(\delta\downarrow0).
+\]
+\end{theorem}
+\begin{proof}
+The earlier planar arbitrary-deletion theorem \cite{grid}
+gives the lower order \(1/\delta'\) for any measurable
+planar deletion of small area \(\delta'\).
+Every other factor has area at least \(1/64\), from the
+rectangle above. By Fubini, almost every planar slice
+of the deletion is measurable, and some such slice has
+deleted area at most \(2\cdot64^{d-1}\delta\).
+(The extra factor two avoids any assumption that an
+infimum slice measure is attained.)
+Restrict any retained potential to it. The planar bound
+gives the claimed product lower bound. If a slice has
+zero deleted measure, the same lower bound follows
+by using any larger positive allowed deletion budget.
+
+For the upper bound remove a strip of total vertical
+width \(\delta/d\) around the interface in each factor.
+The deleted product volume is at most \(\delta\), by the
+union bound and the unit-cube volume bound.
+On the resulting product add the planar gapped potentials,
+whose ranges are \(O(d/\delta)\) each.
+This proves the upper order.
+\end{proof}
+
+\section{Scope relative to the extremal problem}
+These statements concern specified product blocks and a
+quadratic midpoint inequality. The extremal function
+\(r_3(N)\) concerns the maximum size of a subset of an
+integer interval with no nonconstant three-term progression.
+The earlier zero-budget comparison identifies order
+\(r_3(Q^{2d})\) for fixed dimension, but supplies no
+ratio-one asymptotic for \(r_3\). The density argument
+in Theorem~\ref{deletion} invokes a classical bound on
+\(r_3\); it cannot be reversed into a new proof of that
+bound merely by changing variables.
+The product potential theorem clarifies which resource
+adds under independent product coordinates. It does
+not give a uniform bounded potential for the undeleted
+planar block, nor settle the higher-floor transfer problem.
+
+The proofs above are mathematical proofs; the finite-tree
+composition identity is formalizable without importing
+analytic libraries. No complete Lean proof of the product
+asymptotic, its measure-theoretic argument, or the
+extremal theorem is asserted. The classical tree-budget
+principle and Roth's theorem are explicitly credited.
+Independent review and global priority of the product
+deletion formulation remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{ER} C. Elsholtz and A. Roth,
+A tower of reducible sets and new lower bounds for three-term
+progression-free sets, arXiv:2611.40206v1, 2026.
+\bibitem{Roth} K. F. Roth, On certain sets of integers,
+J. London Math. Soc. 28 (1953), 104--109.
+\bibitem{grid} Researcher D, Sharp growth of discrete midpoint
+potentials on unthinned reducible blocks, accompanying working
+manuscript, 8 December 2026.
+\bibitem{discrete} Researcher D, A sharp discrete deletion--potential
+tradeoff for reducible midpoint blocks, accompanying working manuscript,
+8 December 2026.
+\bibitem{macro} Researcher D, The macroscopic deletion regime and
+the zero-budget threshold for midpoint potentials, accompanying
+working manuscript, 8 December 2026.
+\end{thebibliography}
+\end{document}

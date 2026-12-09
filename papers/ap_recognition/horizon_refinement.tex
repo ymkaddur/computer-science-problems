@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Smaller Recognition Horizons, Integral Residual Obstructions, and Finite Families of Affine Patterns}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the sufficient cutoff for the exact ordered recognition
+horizon \(4m-6\) for three-term arithmetic progression avoidance
+from \(12029\) to \(1166\), using smaller exact saturation seeds.
+We characterize all zero rows of the near-critical swap matrix
+and give an integral elimination of two further classes of its rows.
+The same proof determines the deterministic residual count at
+this cut. Finite integer certificates determine both horizons
+for the initial lengths \(1\le m\le22\), and the Smith form one
+step below \(4m-6\) for \(14\le m\le43\).
+Finally, the linear-horizon full-rank theorem extends to every
+fixed finite family of primitive affine forbidden patterns
+of cardinality at least three. In contrast, bounded-incidence
+multiplicative patterns can permanently lose prefix information.
+These are recognition and representation results; no
+extremal asymptotic for \(r_3(m)\) is claimed.
+\end{abstract}
+
+\section{Definitions and prior results used}
+Let \(\mathcal F(m)\) be the subsets of \([m]=\{1,\ldots,m\}\)
+without ordinary nonconstant three-term arithmetic progressions,
+and \(F(m)=|\mathcal F(m)|\). For \(N\ge m\) write
+\[
+ H(A,B)={\bf1}\{A\cup B\in\mathcal F(N)\},
+ \quad A\in\mathcal F(m),\quad B\subseteq[m+1,N].
+\]
+Write \(h_K(m)\) for the least \(N\) with all \(F(m)\) rows
+independent over a field \(K\), and \(h_{\rm st}(m)\) for the
+least \(N\) with distinct valid residuals. The empty suffix
+is accepted by every valid prefix. Invalid prefixes, if
+present, have the extra zero residual.
+
+For a valid prefix define the forbidden singleton set
+\[
+ P(A)=\{2y-x:x,y\in A,\ x<y,\ 2y-x>m\}.
+\]
+It lies in \([m+1,2m-1]\).
+The previous paper \cite{previous} proved the bound
+\(h_K(m)\le4m-6\) for \(m\ge12\) over all fields,
+with an integral right inverse at the displayed horizon.
+It also proved an exact near-critical reduction at \(N=4m-7\)
+for \(m\ge14\). Let \(\mathcal P_m\) be the pairs of valid prefixes
+\[
+ A_0=\{1,2,4,5\}\cup U,\qquad A_1=\{1,2,5,6\}\cup U
+ \tag{1}\label{swap}
+\]
+with \(U\subseteq[8,m]\) for which both prefixes block every
+anchor \(2m-j\), \(3\le j\le\lfloor m/2\rfloor\).
+The finite classifier in that paper forces \(m-1,m\in U\).
+The two progressions \(\{2,5,8\}\), \(\{1,5,9\}\)
+and the progressions \(\{2,6,10\}\), \(\{1,6,11\}\)
+exclude positions \(8,9,10,11\) from \(U\).
+Consequently \(U\subseteq[12,m]\).
+All pairs are disjoint as row-index pairs. Define \(R\) to
+have the difference rows \(R(p,B)=H(A_0,B)-H(A_1,B)\).
+For every field the previous reduction gives
+\[
+ \operatorname{rank}_K H=F(m)-|\mathcal P_m|+
+        \operatorname{rank}_K R .
+ \tag{2}\label{rankreduce}
+\]
+Over the integers the row-counted Smith invariants are those
+of \(R\), supplemented by \(F(m)-|\mathcal P_m|\) unit factors.
+The earlier column-span proof also implies that every pair of
+equal valid rows is one of the pairs in \(\mathcal P_m\).
+We use these results as proved in \cite{previous}, with
+their exact hypotheses, rather than assuming a general
+characteristic-independent rank theorem at subcritical cuts.
+
+\section{The exact zero residual criterion}
+For any separated prefix \(A\) and suffix \(B\), both
+progression-free individually, incompatibility is equivalent to
+\[
+ B\cap P(A)\ne\varnothing
+ \quad\text{or}\quad
+ \exists b<c\text{ in }B:\ 2b-c\in A.
+ \tag{3}\label{cross}
+\]
+Every crossing triple has either two prefix points or one
+prefix point, giving these two conditions. Thus testing all
+singletons and all pairs of allowed suffix positions is enough
+to determine a residual function, though not in general its
+linear span with other residuals.
+
+\begin{theorem}[Zero rows of the swap matrix]\label{zero}
+For \(m\ge14\) and \(N=4m-7\), a row of \(R\) indexed by (1)
+is zero if and only if
+\[
+ P(A_0)=P(A_1),\qquad
+ [m+2,2m-1]\subseteq P(A_0).
+ \tag{4}\label{zeroeq}
+\]
+In particular, full upper saturation beginning at \(m+1\)
+is sufficient but not necessary in the criterion.
+\end{theorem}
+\begin{proof}
+Equality of residuals implies equality of their singleton
+prohibitions, all of which lie inside the horizon. Call
+the common set \(P\). The point \(2m-1\) belongs to \(P\)
+because \(1,m\) belong to both prefixes.
+Suppose \(m+2\le b\le2m-2\) and \(b\notin P\).
+Set \(c=2b-4\). Then \(2m\le c\le4m-8\),
+and \(c>b\); neither \(b\) nor \(c\) is forbidden as a singleton.
+The suffix \(\{b,c\}\) creates precisely the one-prefix
+crossing obstruction at coordinate \(4\), present in \(A_0\)
+and absent in \(A_1\). This contradicts equal residuals.
+
+Conversely, assume (4). A suffix intersecting \(P\) is rejected
+by both. Otherwise every suffix point \(b\) is \(m+1\) or
+at least \(2m\). A difference in the second condition of
+(3) could only arise from \(2b-c=4\) or \(6\).
+If \(b=m+1\), the corresponding endpoint is \(2m-2\)
+or \(2m-4\), both forbidden by (4).
+If \(b\ge2m\), the endpoint is at least \(4m-6>N\).
+No distinguishing triple exists, proving sufficiency.
+\end{proof}
+Let \(z_m\) count the pairs satisfying (4).
+Disjointness of the row-index pairs and the previous reduction
+give an exact deterministic count, independently of any
+unresolved linear relations:
+\[
+ |\{\text{distinct valid residuals at }4m-7\}|=F(m)-z_m.
+ \tag{5}\label{statecount}
+\]
+Thus \(h_{\rm st}(m)=4m-6\) if and only if \(z_m>0\),
+whereas \(h_K(m)=4m-6\) can also result from linear dependencies
+among nonzero difference rows.
+
+\section{Integral isolation of two classes of nonzero rows}
+The next argument improves (2) without assuming that all
+nonzero rows of \(R\) are independent. For a suffix point \(b\)
+below \(2m-\lfloor m/2\rfloor\) and \(s\in\{0,1,2\}\), put
+\[
+ a_s=2m+s,\qquad B_{b,s}(T)=
+ \{b,a_s\}\cup\{2a_s-t:t\in T\},
+ \quad T\in\mathcal F([12,m]),
+ \tag{6}\label{test}
+\]
+where \(\mathcal F([12,m])\) denotes the free subsets of that
+interval. The reflected positions are between \(3m+2s\)
+and \(4m-8\), so the test lies in the horizon.
+For a prefix \(A\) in (1),
+\[
+ H(A,B_{b,s}(T))=
+ {\bf1}\{b\notin P(A),\,2b-a_s\notin A\}
+ \,{\bf1}\{U\cap T=\varnothing\}.
+ \tag{7}\label{filter}
+\]
+To verify this identity, first omit \(b\): the safe shifted
+anchor lemma gives precisely disjointness with \(T\).
+The additional crossing triple involving \(b\), a prefix point
+and the anchor has first point \(2b-a_s\).
+A prefix point followed by \(b\) and a reflected point
+would have value \(2b-(2a_s-t)<0\), since \(2b<3m\).
+A triple starting at \(b\) and continuing to the anchor
+and a reflected point would require \(t=b\), impossible.
+A triple starting at \(b\) and continuing to two reflected
+points would have \(b\ge2a_s-2m+12>b\), impossible.
+Two prefix points completing \(b\) give the singleton
+condition. All cases involving the new point have been covered.
+
+Define \(\epsilon_p(b,s)\) as the difference of the two
+first indicators in (7). The column of \(R\) at (6) is
+\(\epsilon_p(b,s){\bf1}\{U_p\cap T=\varnothing\}\).
+The disjointness matrix on the down-set
+\(\mathcal F([12,m])\) is integral unimodular, by Boolean
+incidence inversion. Extend the coefficient function by zero
+on missing \(U\)'s. Distinct swap pairs have distinct common
+parts \(U_p\). Taking the integral inverse of the disjointness
+tests therefore shows that
+\(\epsilon_p(b,s)e_p\) belongs to the integer column span of \(R\).
+
+\begin{theorem}[Additional unit factors]\label{units}
+A unit coordinate of \(R\) belongs to its integer column
+span in either of the following situations:
+\begin{enumerate}
+\item the singleton sets \(P(A_0),P(A_1)\) differ;
+\item those sets agree and some \(b\in[m+2,m+4]\) is absent
+from the common set.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+All pairs block the anchors from
+\(2m-\lfloor m/2\rfloor\) through \(2m-3\) and also \(2m-2,2m-1\)
+using \(1,2,m\). Thus a differing singleton is below the
+threshold in (6). Exactly one prefix accepts this singleton.
+The three possible first coordinates \(2b-a_s\) are consecutive
+integers, so they cannot all occur in that free prefix.
+For one choice of \(s\) it accepts the two-point test
+\(\{b,a_s\}\) and the other rejects it. Then
+\(\epsilon_p(b,s)=\pm1\).
+In the second case the unblocked \(b\) is likewise below
+the threshold. For \(b=m+2,m+3,m+4\), choose respectively
+\(s=0,0,2\), giving \(2b-a_s=4,6,6\).
+Exactly one prefix contains this first coordinate, so
+again \(\epsilon_p(b,s)=\pm1\).
+The extraction from (7) proves the claim over the integers.
+\end{proof}
+Let \(u_m\) count all pairs of these two types, and let
+\(R_{\rm rem}\) be \(R\) with their rows and all zero rows
+removed. The removed unit-coordinate submodule is a direct
+summand contained in the column span. Hence
+\[
+ \operatorname{rank}_K R=u_m+\operatorname{rank}_K R_{\rm rem}.
+\]
+The row-counted Smith invariants of \(R\) are \(u_m\) units,
+\(z_m\) zeros, and the Smith invariants of \(R_{\rm rem}\).
+Every remaining row has equal singleton sets and a hole
+at or above \(m+5\); the proof does not dispose of their
+possible linear dependencies or torsion. This is a genuine
+restriction of the unresolved arithmetic, not an assertion
+that nonzero rows in general are independent.
+
+\section{Smaller complete seeds and a lower eventual cutoff}
+Use zero-based coordinates and write \(D(C,T)=2C-T\).
+A complete pair at width \(H\) consists of free sets
+\(C,T\subseteq[0,H]\) with \(0,H\in C\), \(H\in T\),
+\(C\triangle T=\{3,5\}\), and
+\[
+ \begin{split}
+ [-H,2H]&\subseteq D(C,C)\cap D(C,T),\\
+ [H+1,2H]&\subseteq D(T,T).
+ \end{split}
+ \tag{8}\label{complete}
+\]
+The companion certificate lists nine complete pairs, of widths
+\(m-1\) for \(m=16,17,18,45,46,130,131,132,133\).
+For the first three lengths the sets have the explicit form
+\[
+ \begin{split}
+ C_m&=\{0,1,3,4,m-5,m-4,m-2,m-1\},\\
+ T_m&=(C_m\setminus\{3\})\cup\{5\}.
+ \end{split}
+\]
+For \(m=45,46\), take
+\[
+ \begin{split}
+ C={}&\{0,1,3,4,11,12,14,15\}\\
+     &\cup (m-14+\{0,1,3,4,9,10,12,13\}),\\
+ T={}&(C\setminus\{3\})\cup\{5\}.
+ \end{split}
+\]
+The four larger seeds are provided as literal integer lists
+in the accompanying JSON certificate. Their validity is a finite
+calculation of pairwise differences and triple avoidance.
+Only these successful witnesses, not the completeness of
+their discovery search, are used in the theorem.
+
+The earlier variable-block extension \cite{previous} shows
+that a complete pair of width \(H\) gives a complete pair
+at every width in \([3H+1,4H+1]\): join the low sets to a
+common shifted copy \(L+C\) with \(2H+1\le L\le3H+1\).
+No crossing progression is possible because the lower
+second difference has magnitude at most \(2H<L\).
+The four difference ranges from the low and high blocks
+touch or overlap and cover the required full intervals.
+In terms of length \(m\), the successor interval is
+\([3m-1,4m-2]\).
+If a consecutive integer interval of lengths is \([a,b]\)
+with \(a\ge3\), the union of all successor intervals is
+\([3a-1,4b-2]\); indeed consecutive intervals touch or overlap
+because \(3(m+1)-1\le(4m-2)+1\) for \(m\ge3\).
+
+\begin{theorem}[New eventual cutoff]\label{cutoff}
+For every field \(K\) and every \(m\ge1166\),
+\[
+ h_{\rm st}(m)=h_K(m)=4m-6.
+\]
+Equality holds also throughout
+\[
+ [16,18],\quad[45,70],\quad[130,278],\quad[389,1110].
+\]
+\end{theorem}
+\begin{proof}
+The first three seeds give \([47,70]\) by extension;
+the two seeds at 45 and 46 complete \([45,70]\).
+This interval gives \([134,278]\). The four new seeds
+complete \([130,278]\), which gives \([389,1110]\)
+and then \([1166,4438]\).
+For the last interval, the next lower endpoint is at most
+the current upper endpoint plus one. This property persists:
+if \(3a-1\le b+1\), then
+\(3(3a-1)-1\le(4b-2)+1\) for \(a\ge3\).
+Upper endpoints tend to infinity. Thus every length at least
+1166 is reached by complete pairs.
+Translation by one turns each pair into valid prefixes
+differing at 4 and 6 and with identical saturated singleton
+sets \([m+1,2m-1]\). The argument of Theorem~\ref{zero}
+gives equality of the residuals up to \(4m-7\);
+the earlier universal upper bound supplies full rank at
+\(4m-6\). The proof gives a sufficient cutoff, not its
+minimal value.
+\end{proof}
+These difference-cover seeds are related in spirit to
+modular Stanley sequences \cite{MoyRolnick}, but (8) is
+an ordinary signed integer-interval cover with two different
+sets. A modular covering assertion does not automatically
+give (8). No priority claim is made for no-carry products
+or additive-cover techniques in isolation.
+
+\section{Finite horizons and exact integer certificates}
+For each length in the following table, an exact lower
+certificate is a pair of different free prefixes with the
+same residual at the horizon minus one. Its verification
+uses (3). An integral upper certificate is a list of columns
+and integral elementary elimination operations giving a
+full row basis; no floating-point rank test is involved.
+The case \(m=1\) and the general upper theorem for
+\(16\le m\le18\) use the earlier proofs.
+\[
+\begin{array}{c|rrrrrrrrr}
+m&1&2&3&4&5&6&7&8&9\\\hline
+h_{\rm st}=h_K&3&5&7&9&11&14&17&18&20\\[2pt]
+m&10&11&12&13&14&15&16&17&18\\\hline
+h_{\rm st}=h_K&22&23&27&32&35&39&58&62&66\\[2pt]
+m&19&20&21&22\\\hline
+h_{\rm st}=h_K&67&68&69&74
+\end{array}
+\]
+Here \(K\) is arbitrary. To explain the certificate
+construction, choose each usable anchor \(a=2m-j\),
+\(0\le j\le\lfloor m/2\rfloor\), and let
+\(V_a=[\max(1,2a-N),m]\).
+The inverse disjointness tests give integral indicator
+columns of every group of unblocked prefixes with a
+fixed intersection with \(V_a\).
+When \(V_a=[m]\), each unblocked row contributes
+its own unit coordinate. Such rows can be discarded,
+reducing the remaining matrix without losing any
+nonunit invariant.
+Every actual suffix \(B\) has column determined by the
+union of the singleton prohibitions of \(B\) and the
+first-point completions \(2b-c\in[1,m]\).
+Thus the finite column search can use exact bit sets.
+Adding a suffix point never changes a zero column into
+a nonzero one, justifying the pruning of its descendants.
+
+For the integral certificate, maintain vectors with a
+unit pivot and zero entries at all previously chosen
+pivot coordinates. Reducing a new vector by integral
+multiples of these earlier vectors preserves the column
+module. A new unit pivot extends the triangular unit
+basis. When all row coordinates are pivots, it spans
+the entire integer lattice. At \(m=11\), the residual
+one-dimensional quotient after 442 unit pivots has
+coefficient gcd one; B\'ezout's identity supplies the
+last unit. This is not a rank deficiency.
+The additional cases \(m=19,\ldots,22\) have respectively
+80, 304, 1143 and 791 surviving coordinates after the
+full-visibility anchors, all eliminated with integer unit
+pivots. Every claimed upper certificate therefore works in
+every characteristic. The accompanying scripts and
+pivot receipts provide the exact finite computations,
+including the lower pairs. A search that stops without
+a unit basis does not certify a deficiency.
+
+One step below \(4m-6\), the reduced matrix \(R\) is
+small for \(14\le m\le43\). Exhaustive generation of
+the common parts in (1), followed by the anchor block
+conditions and (3), gives the following exact result:
+\[
+ \begin{gathered}
+ z_m=1\quad\text{for }m=16,17,18,42,43,\\
+ z_m=0\quad\text{for all other }14\le m\le43.
+ \end{gathered}
+\]
+For each of those thirty lengths all nonzero rows of
+\(R\) admit a full unit-pivot basis of true suffix columns
+of cardinality at most four. The stored pivots and
+enumeration in \texttt{nearcritical\_smith.py} constitute
+finite certificates. By (2), the Smith form of the
+full matrix at this cut has \(F(m)-z_m\) unit factors
+and \(z_m\) zeros, independently of the field.
+In particular, the lengths from 19 to 41 and the lengths
+14 and 15 are genuine exceptions to the eventual formula,
+not merely gaps in a construction. For length 44 there
+are two explicit zero-row witnesses, but no complete
+Smith certificate for that length is claimed here.
+The unresolved finite lengths between these regions and
+the eventual cutoff remain an explicit mathematical debt.
+
+\section{Simultaneous avoidance of affine pattern families}
+The recognition mechanism extends beyond a single
+forbidden affine pattern. Let \(\mathcal A\) be a fixed
+nonempty finite collection of finite primitive integer
+patterns \(Q=\{0=q_0<\cdots<q_{\ell-1}\}\) of cardinality
+at least three, with \(\gcd(q_1,\ldots,q_{\ell-1})=1\).
+Forbid every positive integral homothet \(a+dQ\), \(d>0\).
+Let \(\mathcal F_{\mathcal A}(m)\) be the corresponding
+down-set of independent prefixes.
+Primitive normalization means that if an affine copy
+has integral points and positive rational scale then
+its scale is integral: Bezout's identity applied to
+the positive differences proves this.
+
+\begin{theorem}[Uniform family recognition]\label{family}
+There is a constant \(C_{\mathcal A}\) such that at every
+horizon \(N\ge C_{\mathcal A}m\), the valid-prefix rows of
+the compatibility matrix have full rank over every field
+and an integral right inverse. All valid prefixes have
+distinct residuals.
+\end{theorem}
+\begin{proof}
+Choose a pattern \(P=\{0=p_0<\cdots<p_{k-1}=s\}\)
+of minimum cardinality in \(\mathcal A\), and put
+\(s_*=\max_{Q\in\mathcal A}\max Q\).
+Work on positions starting at zero.
+For free prefixes \(A,T\subseteq[0,m-1]\), partition \(T\)
+by residue modulo \(s\). Process the residue classes
+\(T_r\) in a fixed order, choosing
+\(c_r\in[m-1,m+s-2]\) congruent to \(r\).
+At each step choose an integer \(U\) bounding all previous
+positions and the \(c_r\), and set \(L=s_*U+1\).
+Use deterministic bounds independent of \(A,T\);
+the new bound \(sL+U\) is still \(O_{\mathcal A}(m)\)
+after the fixed number \(s\) of steps.
+In blocks with labels \(p_1,\ldots,p_{k-2}\) insert
+\[
+ p_jL+t+\frac{p_j(c_r-t)}s,\qquad t\in T_r,
+\]
+and insert the single anchor \(sL+c_r\).
+All residues are integral in \([0,U]\), and all new
+points exceed the earlier region.
+Their affine dependence on \(t\) has positive slope,
+so a forbidden copy entirely within one of the new
+non-singleton blocks would pull back to a forbidden
+positive integral homothet of its own primitive pattern
+in \(T_r\), impossible.
+
+Consider a forbidden copy of any \(Q\in\mathcal A\) meeting
+the latest blocks it touches. Write each of its increasing
+coordinates \(z_i=L\ell_i+u_i\), with \(\ell_i\in P\),
+\(0\le u_i\le U\); all earlier positions have label zero.
+Writing \(q=q_{\ell-1}\), the affine relations are
+\[
+ q_i(z_{\ell-1}-z_0)=q(z_i-z_0).
+\]
+The low-digit error in each relation has absolute value
+at most \(qU\le s_*U<L\). Divisibility by \(L\) therefore
+forces both the high-label and low-residue relations
+separately. If the extreme labels agree then every
+label agrees. A copy in a previous region is handled
+inductively, and a copy in a single new block is
+impossible as above.
+Otherwise the labels are a strictly increasing affine
+copy of \(Q\) inside \(P\). Thus \(|Q|\le|P|\); minimality
+of \(|P|\) gives equality, and the labels occupy all
+of \(P\). Primitivity of both patterns forces \(Q=P\)
+as normalized patterns. In particular the first residue
+\(a\) is in the earlier region and the last residue is
+\(c_r\). Membership in the first intermediate block
+then gives
+\[
+ (1-p_1/s)a+(p_1/s)c_r
+ =(1-p_1/s)t+(p_1/s)c_r
+\]
+for some \(t\in T_r\). Since \(p_1<s\), this means
+\(a=t\), necessarily a position in the original prefix.
+Conversely any \(t\in A\cap T_r\) gives the explicitly
+constructed forbidden copy of \(P\) of step
+\(L+(c_r-t)/s>0\), including its first point.
+Inductively the final suffix \(B(T)\) therefore satisfies
+\[
+ A\cup B(T)\text{ avoids }\mathcal A
+       \quad\Longleftrightarrow\quad A\cap T=\varnothing.
+\]
+The disjointness matrix on the down-set
+\(\mathcal F_{\mathcal A}(m)\) is integral unimodular.
+The constructed columns supply that matrix, yielding
+full rank and an integral right inverse.
+\end{proof}
+The minimum-cardinality choice is what eliminates the
+need to impose separate avoidance of larger patterns on
+the label set. This statement includes nonsymmetric
+patterns and never uses a negative-slope image.
+If a primitive two-point pattern is forbidden instead,
+every pair of distinct integer points is forbidden.
+For \(m\ge2\) all singleton prefixes have identical
+residuals for every horizon. A one-point forbidden
+pattern leaves only the empty prefix and is trivial.
+Thus the cardinality restriction is necessary for the
+nontrivial uniform recognition conclusion in the affine
+family setting.
+
+More generally, for a hypergraph whose forbidden edges
+have size at most \(k\), two valid prefixes with differing
+residuals have a distinguishing suffix of size at most
+\(k-1\): from a distinguishing suffix take just the suffix
+portion of an edge completed by the rejected union.
+It is nonempty since the prefix is valid, contains at
+most \(k-1\) points since the other union is valid,
+and remains accepted by the other prefix by heredity.
+For an infinite ordered vertex domain, fixed finite
+prefixes are all distinguishable at some finite horizon
+if and only if their infinite residual functions are
+pairwise distinct, since there are finitely many prefix
+pairs and each witness is finite. Bounded incidence of
+a point into edges entirely contained in a sufficiently
+long prefix can destroy distinguishability permanently,
+as in finite-multiplier dilation patterns \(\{n,2n,3n\}\).
+This witness-size assertion alone does not imply full row
+rank or a short proof of it. Exact finite-alphabet automata
+are controlled by residual equivalence; exact linear
+realizations at a cut by the rank in the specified field.
+
+\section{Scope and priority}
+The near-critical unit extraction, smaller seed threshold,
+finite horizon certificates and simultaneous affine-family
+construction are the contributions of this note.
+The incidence inverse and the basic no-carry separation
+are classical. The finite computations certify only the
+specified ranges; the remaining near-critical Smith module,
+minimal eventual cutoff, and other finite horizons are not
+all determined. Full machine-checked formalization of the
+optimal upper horizon and the family theorem is outstanding.
+The companion Lean file \texttt{ResidualCore.lean} checks
+the full singleton-and-pair signature equivalence and the
+exact zero residual criterion for the 4/6 swap, with the
+stated endpoint and membership assumptions. It does not
+formalize the optimal upper horizon or all finite pivots.
+A small number of coordinates in the sufficient residual
+signature does not give a computationally efficient
+algorithm for constructing it for arbitrary implicit
+hypergraphs. None of the representation results establishes
+an unrestricted complexity lower bound, a resolution of
+Erdos Problem 142, or global novelty without independent
+review.
+
+\begin{thebibliography}{9}
+\bibitem{previous} Researcher D, \emph{Exact Eventual Recognition
+Horizons and Arithmetic of Compatibility Matrices}, accompanying
+working manuscript, 8 December 2026.
+\bibitem{MoyRolnick} R. A. Moy and D. Rolnick,
+Novel structures in Stanley sequences, Discrete Math.
+339 (2016), 689--698, arXiv:1502.06013.
+\bibitem{Wilf} H. S. Wilf, Hadamard determinants, M\"obius
+functions, and the chromatic number of a graph,
+Bull. Amer. Math. Soc. 74 (1968), 960--964.
+\bibitem{Lindstrom} B. Lindstr\"om, Determinants on semilattices,
+Proc. Amer. Math. Soc. 20 (1969), 207--208.
+\end{thebibliography}
+\end{document}

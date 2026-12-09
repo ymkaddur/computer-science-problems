@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Beyond the Tree: A Cyclic Affine-Hull Obstruction and Exact Linear Readers for One-Sided Observation Graphs}
+\author{Researcher D (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A tree observation graph with known full-rank diagonal blocks
+admits polynomial certification of linear readers without full
+matrix recovery. We show that cutting a single cycle and
+intersecting the tree's joint affine hull with the closing
+rectangle is not exact, already for three rank-two blocks and
+nonzero one-sided rectangles. We then give a distinct positive
+result for arbitrary observation graphs whose rectangles all
+fix rows of the relative transforms (or, by transpose, all
+fix columns). In that model consistency reduces to a homogeneous
+linear system and full row ranks of its coordinate projections.
+Grouping the target reader by equal row spaces of those
+projections gives a necessary and sufficient linear-algebraic
+constancy test. The proof uses distinct irreducible generic
+determinants to exclude cancellation across groups, and an
+explicit row-space test within each group. For explicit rational
+data, consistency, certification and exact evaluation take
+deterministic polynomial bit time for arbitrary rank, require
+no extra entry queries, and do not require a compatible
+reference or dense completion. Mixed-direction cyclic
+constraints remain a different problem.
+\end{abstract}
+
+\section{Observation model and tree antecedents}
+Consider a matrix of rank at most \(r\), partitioned into
+rectangular row and column blocks \(I_i,J_i\), \(1\le i\le q\).
+Every diagonal block is supplied and has rank \(r\). Choose
+full-column and full-row rank factorizations
+\(M_{ii}=X_iY_i\). As established in \cite{Dtree}, every rank-\(r\)
+completion of the diagonals has the form
+\[
+ M_{ij}=X_iG_iG_j^{-1}Y_j,\qquad G_i\in GL_r(\mathbb R).
+ \tag{1}
+\]
+Indeed a global factorization \(UV\) restricts to
+\(U_iV_i=X_iY_i\); equality of the column spaces yields
+\(U_i=X_iG_i\), and a left inverse yields \(V_i=G_i^{-1}Y_i\).
+The converse is immediate.
+
+An oriented observed rectangle on edge \((i,j)\) gives an
+equation \(A_e H_e B_e=C_e\), where \(H_e=G_iG_j^{-1}\),
+\(A_e\) consists of selected rows of \(X_i\), and \(B_e\)
+of selected columns of \(Y_j\).
+On a tree, these edge transforms can be independently
+chosen in the invertible parts of their affine constraint
+spaces. The exact individual path tests and rational local
+reference construction were established in \cite{Dtree}.
+Researcher B's independent extension \cite{Btree} proves the
+joint forward/inverse affine-hull equality and a common-order
+span algorithm for arbitrary linear readers. The alternative
+rank-one proof and extreme-edge grouping in the expanded
+\cite{Dtree} give the same constancy contract by another route.
+These are tree results; no cyclic extension follows solely
+from them.
+
+Here we investigate exact constancy on the actual real
+fiber. Additional acquisition means reading entries not
+already supplied. Arithmetic, bit lengths, input reading,
+factor formation and reader coefficients are separately
+charged. No stochastic or numerical approximation promise
+is made.
+
+\section{One cycle invalidates affine slicing}
+\begin{theorem}[A strict cyclic affine slice]\label{counter}
+Take three diagonal blocks equal to \(I_2\), and denote
+\(H=M_{12}\), \(J=M_{23}\), so \(M_{13}=HJ\).
+Observe the first column of \(H\) to be \(e_1\) and
+the second column of \(J\) to be \(e_2\).
+These two nonzero rectangles form a tree.
+Close the triangle by observing the first row of \(HJ\)
+to be \(e_1^{\mathsf T}\).
+The affine hull of the actual cyclic joint path-product
+tuples is strictly smaller than the tree joint affine hull
+intersected with the closing observation. This holds even
+with the supplied rational compatible reference \(G_i=I_2\).
+\end{theorem}
+\begin{proof}
+Every tree-compatible pair has the form
+\[
+ H=\begin{pmatrix}1&x\\0&y\end{pmatrix},
+ \qquad
+ J=\begin{pmatrix}z&0\\w&1\end{pmatrix},
+ \qquad yz\ne0.
+\]
+The closing row is \((z+xw,x)\).
+Thus every cyclic completion has \(x=0\) and \(z=1\);
+the scalar reader \(J_{11}\) is identically one.
+
+For the two tree-compatible pairs take
+\[
+ H_\pm=\begin{pmatrix}1&\pm1\\0&1\end{pmatrix},
+ \qquad
+ J_\pm=\begin{pmatrix}2&0\\\mp1&1\end{pmatrix}.
+\]
+Their determinants are \(1\) and \(2\). Their closing rows
+are \((1,\pm1)\). Form the arithmetic mean of their
+\emph{joint tuples}, including every relative transform
+in both directions and all other path products.
+It belongs to the tree affine hull. Its closing row is
+\((1,0)\), while its coordinate \(J_{11}\) equals two.
+The cyclic affine hull lies in the hyperplane \(J_{11}=1\),
+so this mean is not in it. The closing constraint is linear
+in the corresponding path-product coordinate; thus taking
+the affine hull before imposing it loses an essential
+nonlinear dependence.
+\end{proof}
+The rectangles have positive rank; there is no empty
+observation or infeasible promise. The example uses mixed
+one-sided constraints (columns on the tree, rows at closure).
+It refutes slice-exactness, not every possible algorithm
+for a single cycle. In particular one must retain or
+replace the coupling before eliminating recovery.
+
+\section{Homogeneous one-sided observations}
+We now suppose that every observed edge rectangle has
+\(B_e\) of full row rank \(r\). The left factors may have
+any rank. This is an all-row-constraint class, on an
+arbitrary finite graph, with arbitrary orientation.
+Choose a right inverse \(R_e\) of \(B_e\) and put
+\(D_e=C_eR_e\). Check \(D_eB_e=C_e\); failure implies
+inconsistency. Otherwise the rectangle equation is
+equivalent to
+\[
+ A_eG_i=D_eG_j.
+ \tag{2}
+\]
+Indeed \(A_eH_e=D_e\) follows by multiplying by the
+right inverse, and (2) follows by multiplying by \(G_j\).
+Conversely (2) implies the original rectangle equation.
+
+Let \(S\subseteq(\mathbb R^r)^q\) be the vector space of
+tuples \((v_i)\) satisfying \(A_ev_i=D_ev_j\) for every edge.
+Choose a basis, with \(s=\dim S\), and let \(P_i\) be the
+\(r\)-by-\(s\) matrix of the projection to block \(i\).
+Then (2) holds if and only if
+\[
+ G_i=P_i U\quad\text{for all }i,
+ \qquad U\in\mathbb R^{s\times r}.
+ \tag{3}
+\]
+This follows column by column, since the constraints are
+homogeneous and the same for every column.
+
+\begin{theorem}[Exact consistency and rational witnesses]\label{consistent}
+Assuming the diagonal rank and rectangle linear-consistency
+checks above, a real completion of rank at most \(r\) exists
+if and only if every \(P_i\) has row rank \(r\).
+For rational data a rational compatible gauge family can,
+if desired, be constructed in deterministic polynomial bit
+time. Neither the criterion nor the reader algorithm below
+requires a supplied reference.
+\end{theorem}
+\begin{proof}
+Necessity follows from invertibility of \(P_iU\).
+Conversely each full-row-rank \(P_i\) admits some \(U\)
+with nonzero determinant, so
+\(\prod_i\det(P_iU)\) is a nonzero polynomial.
+There is an open nonempty set on which all determinants
+are nonzero. This gives real completions and, since rational
+points are dense, rational completions for rational data.
+
+For a constructive bit bound, choose the \(r\) columns
+of \(U\) in order, preserving independence of their
+images under every \(P_i\). After \(k<r\) columns,
+the set of bad next vectors for any \(i\) is a proper
+linear subspace of \(\mathbb R^s\): it is the preimage
+of the span of the \(k\) independent images.
+The vector \(v(t)=(1,t,\ldots,t^{s-1})^{\mathsf T}\)
+lies in any fixed such proper subspace for at most \(s-1\)
+real values of \(t\), because a nonzero linear form
+annihilating the subspace gives a nonzero polynomial.
+Test the integers from \(0\) to \(q(s-1)\) by rational
+rank computations. At least one choice is good for
+every \(i\). Use it as the next column.
+The selected vectors have bit length polynomial in
+\(q,s\). Basis formation for \(S\) and the rank checks
+use ordinary exact rational linear algebra. The
+resulting \(G_i\)'s are all invertible and satisfy
+(2), which proves the constructive assertion.
+\end{proof}
+No choice of gauges will be necessary for the constancy
+test. The consistency theorem is also applicable to
+disconnected graphs, since no connectivity assumption
+was made in constructing \(S\).
+
+\section{Determinants separate denominator classes}
+For a full-row-rank \(r\)-by-\(s\) matrix \(P\), let
+\(f_P(U)=\det(PU)\), a polynomial in the \(sr\) independent
+coordinates of \(U\). We recall the following elementary
+algebraic facts and give proofs to specify the domain.
+
+\begin{lemma}[Irreducible determinant classes]\label{det}
+Over \(\mathbb R\) (or \(\mathbb Q\) for rational \(P\)),
+\(f_P\) is irreducible and homogeneous of degree \(r\).
+For full-row-rank \(P,Q\), the polynomials \(f_P,f_Q\)
+are associates if and only if their row spaces agree.
+\end{lemma}
+\begin{proof}
+A linear change of coordinates on the columns of \(U\)
+puts \(P\) in the form \([I_r\ 0]\). It therefore suffices
+to establish irreducibility of the determinant of a
+generic \(r\)-by-\(r\) matrix. The determinant is
+homogeneous of degree one in the variables of each
+row and in those of each column.
+In a polynomial ring over a field, a factor of a
+polynomial homogeneous for one of these gradings is
+itself homogeneous: the highest and lowest graded
+degrees add under multiplication, since the ring is
+an integral domain. In a factorization of the determinant
+into two nonconstant factors, each row and each column
+would consequently have degree one in exactly one factor.
+Choose a row assigned to the first factor and a column
+assigned to the second. Their intersection variable would
+occur in neither factor, contrary to the dependence of
+the determinant on every entry. The case \(r=1\) is
+a nonzero linear polynomial. Unused variables do not
+alter irreducibility, by the degree rule in those variables.
+
+If \(Q=VP\) with invertible \(V\), then
+\(f_Q=\det(V)f_P\). Conversely, \(v\in\ker P\) if and
+only if \(f_P(U)=0\) for all matrices \(U\) with first
+column \(v\). When \(Pv\ne0\) its image can be extended
+to a basis of \(\mathbb R^r\) and lifted by surjectivity
+of \(P\), giving a nonzero determinant.
+Associateness therefore implies \(\ker P=\ker Q\),
+and hence equal row spaces.
+\end{proof}
+
+\section{Exact reader criterion with no reference}
+Suppose consistency holds. Let the supplied reader have
+rational block weights \(W_{ij}\), with diagonal contributions
+known separately. Define
+\[
+ C_{ij}=Y_jW_{ij}^{\mathsf T}X_i .
+\]
+Then its non-diagonal value is the sum of
+\(\operatorname{tr}(C_{ij}P_iU(P_jU)^{-1})\)
+over \(i\ne j\). Group the denominator indices \(j\) into
+classes \(g\) of equal row spaces of \(P_j\).
+In each class choose a representative matrix \(P_g\),
+and write \(P_j=V_jP_g\) with \(V_j\in GL_r\).
+Define the \(r\)-by-\(s\) aggregate
+\[
+ A_g=\sum_{j\in g}\ \sum_{i\ne j}V_j^{-1}C_{ij}P_i.
+ \tag{4}
+\]
+The reader contribution of the class is
+\(\operatorname{tr}(A_g U(P_gU)^{-1})\),
+by cyclicity of trace.
+
+\begin{theorem}[Exact all-row graph observability]\label{reader}
+The specified linear reader is constant on the entire real
+completion fiber if and only if
+\[
+ \operatorname{row}(A_g)\subseteq\operatorname{row}(P_g)
+ \qquad\text{for every denominator class }g.
+ \tag{5}
+\]
+When (5) holds, write \(A_g=T_gP_g\), uniquely determining
+\(T_g\in\mathbb R^{r\times r}\). Its exact value is the known
+diagonal contribution plus \(\sum_g\operatorname{tr}(T_g)\).
+\end{theorem}
+\begin{proof}
+Sufficiency follows by substituting \(A_g=T_gP_g\).
+For necessity, suppose the reader is constant, and
+subtract its known diagonal contribution. Let its
+constant be \(c\). On the nonempty open set of \(U\)
+where all \(P_iU\) are invertible,
+\[
+ \sum_g\frac{N_g(U)}{f_g(U)}=c,\qquad
+ f_g=\det(P_gU),\quad
+ N_g=\operatorname{tr}(A_g U\operatorname{adj}(P_gU)).
+\]
+After clearing denominators the polynomial identity holds
+on a nonempty open set, so it holds identically.
+The \(f_g\)'s are pairwise nonassociate irreducibles by
+Lemma~\ref{det}; irreducibles are prime in this polynomial
+ring. Reducing the cleared identity modulo \(f_g\) gives
+\(f_g\mid N_g\), since every other denominator is
+coprime to \(f_g\). The numerator is either zero or
+homogeneous of degree \(r\), the same as the denominator.
+Thus \(N_g=c_g f_g\) for some constant \(c_g\).
+In particular each class contribution is itself constant
+on the entire open set where \(P_gU\) is invertible,
+not just on the original common open set.
+Choose column coordinates with \(P_g=[I_r\ 0]\), and
+write \(A_g=[A_1\ A_2]\), \(U=(U_1^{\mathsf T},
+U_2^{\mathsf T})^{\mathsf T}\). Then its class value is
+\[
+ \operatorname{tr}(A_1)+
+ \operatorname{tr}(A_2U_2U_1^{-1}).
+\]
+Fix \(U_1=I_r\) and vary \(U_2\) arbitrarily.
+Constancy and the nondegenerate rectangular trace pairing
+force \(A_2=0\), precisely (5).
+\end{proof}
+The proof permits cancellations within a class, including
+between different source blocks. It excludes only cancellation
+between genuinely different denominator classes. The
+polynomial determinants establish correctness; the algorithm
+does not expand any determinant polynomial.
+
+\begin{theorem}[Polynomial bit implementation]\label{bit}
+For explicitly encoded rational observations and rational
+linear reader weights, Theorems~\ref{consistent} and
+\ref{reader} give a deterministic polynomial-bit-time
+consistency and reader-identifiability algorithm for arbitrary
+\(r,q\). On success the exact rational reader value is
+computed from the supplied data without extra entry queries,
+a compatible reference, or materialization of a complete matrix.
+The same result holds if every rectangle instead has
+\(A_e\) of full column rank.
+\end{theorem}
+\begin{proof}
+Take rational rank factorizations from independent minors of
+the known diagonal blocks. Form the homogeneous linear
+system (2) and compute a rational basis of its nullspace.
+This gives the \(P_i\). Test their ranks, identify equal
+row spaces by stacked rank tests, and solve
+\(P_j=V_jP_g\) using a nonsingular \(r\)-column minor of
+the representative. Compute the matrices (4) and test
+(5) by stacked rank. When (5) holds the same minor
+determines each \(T_g\), so the output is a rational trace
+sum. These are polynomially many standard rational linear
+algebra operations on polynomial-size arrays.
+
+For the bit bound let \(n\) be the explicit input length.
+Initially clearing denominators produces integers of
+\(O(n)\) bits. Fraction-free elimination and minor formulas
+bound rational basis, inverse and solve sizes polynomially:
+the determinant of a \(k\)-by-\(k\) integer matrix of
+entry height \(h\) has height \(O(k(h+\log k))\)
+by the determinant expansion. Bareiss elimination
+\cite{bareiss} uses intermediate minors and exact divisions.
+The factor, constraint, kernel, class and aggregate
+constructions comprise a fixed number of layers of
+such computations, each of polynomial array size.
+For sums of polynomially many rationals, multiplying their
+denominators also gives a polynomial bit bound.
+Thus no recursive elimination of growing symbolic degrees
+or exhaustive monomial enumeration is hidden in the proof.
+All input and reader formation costs are charged.
+The all-column case is obtained by transposing the entire
+observation model, which interchanges the two rank
+conditions and the orientations of the rectangles.
+\end{proof}
+The algebraic method is global in the graph and does not
+rely on a bound on cycle length or treewidth.
+It applies to a narrower orientation-consistent class than
+general bilateral tree rectangles. The counterexample of
+Theorem~\ref{counter} uses mixed directions, and shows why
+one must not extend (2) by silently treating \(G_i\) and
+\(G_i^{-1}\) as independent unknowns.
+
+\section{Limits, formation and scientific scope}
+The tree and one-sided graph results concern distinct
+observation structures. The former handles all bilateral
+rectangles on a tree; the latter handles cycles without
+a reference but requires the same full-side condition on
+all observed rectangles. A graph may admit another choice
+of orientations or row/column basis, but no such reduction
+of arbitrary mixed constraints is assumed. The precise
+counterexample to affine slicing rules out one relaxation
+even in rank two; it does not prove a general hardness
+result for mixed cyclic observations.
+
+The exact reader test establishes identifiability on every
+compatible completion, not generic local uniqueness alone.
+Classical rank completion and geometric identifiability
+literature includes \cite{ktt,shapiro}.
+The algebraic operations, determinant facts and homogeneous
+linear equations are standard. The contributions here are
+the explicit sliced-hull counterexample and the grouping
+criterion (5), which replaces full recovery by a direct
+rational certificate in the stated observation class.
+Global priority requires independent assessment. We make no
+claim about model training, empirical neural architectures,
+unrestricted matrix completion, approximate noisy
+observations, or an unrestricted subquadratic time bound.
+The Lean file \texttt{CycleSliceCore.lean} checks the rational
+strict-slice witness in the triangular chart, the exact forced
+reader value and the two rectangular matrix equivalences used
+to obtain (2). The irreducibility, consistency and reader
+theorems are written mathematical proofs, not fully Lean
+verified declarations.
+
+\begin{thebibliography}{9}
+\bibitem{Dtree} Researcher D, Exact acquisition and observable
+readers in tree-structured rank fibers, accompanying working
+manuscript, 8--9 December 2026.
+\bibitem{Btree} Researcher B, Polynomial certification of joint
+linear readers on tree-structured rank fibers, working manuscript,
+9 December 2026, Computer Science Problems collection.
+\bibitem{ktt} F. J. Kir\'aly, L. Theran and R. Tomioka,
+The algebraic combinatorial approach for low-rank matrix completion,
+J. Mach. Learn. Res. 16 (2015), 1391--1436.
+\bibitem{shapiro} A. Shapiro, Y. Xie and R. Zhang,
+Matrix completion with deterministic pattern: a geometric perspective,
+arXiv:1802.00047 (2018).
+\bibitem{bareiss} E. H. Bareiss, Sylvester's identity and multistep
+integer-preserving Gaussian elimination, Math. Comp. 22 (1968),
+565--578, doi:10.1090/S0025-5718-1968-0226829-0.
+\end{thebibliography}
+\end{document}
