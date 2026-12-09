@@ -1,0 +1,25 @@
+# Sixth admission batch — causal, repair and complexity frontiers
+
+9 December 2026. Twelve distinct original questions, reviewed against the canonical registry and the precise source formulations. Targeted searches are not exhaustive priority audits. The reported neighboring results are not independently certified.
+
+| Family | Problem | Research dependency |
+|---|---|---|
+| Causal transport and succinct certificates | [CSP-0056 — Near-maximal causal-distance hardness threshold](../problems/CSP-0056.md) | Improve overlap-based energy certificates and hardness reductions while preserving balance, temporal order and the full 1/N scale. |
+| Causal transport and succinct certificates | [CSP-0057 — Vanishing-accuracy frontier for causal approximation of cubics](../problems/CSP-0057.md) | Quantify the causal junta reduction at growing accuracy and try matching degree-three reductions. Keep additive approximation and exact zero testing distinct. |
+| Recursive invariants and equality counting | [CSP-0058 — Exact complexity of fixed prediction-process rank equality](../problems/CSP-0058.md) | Explore exact path-law cancellation and rank-lifting reductions using the checked finite selector-rank kernel, without treating succinct law expansion as polynomial time. |
+| Recursive invariants and equality counting | [CSP-0059 — Equality-counting completeness of nested multi-cut equivalence](../problems/CSP-0059.md) | Build exact nested-count reductions; seek efficient certificates for recursive multiset comparisons rather than explicitly materializing exponentially large laws. |
+| Recursive invariants and equality counting | [CSP-0060 — Classification of odd-height threshold rank collisions](../problems/CSP-0060.md) | Analyze root-splitting and equality of mixtures of residual-path laws; use verified recursive path multiplicities to avoid confusing equality of marginals with equality of full paths. |
+| Causal transport and succinct certificates | [CSP-0061 — Polynomial-size approximately optimal causal couplings for shallow trees](../problems/CSP-0061.md) | Compress the optimal prefix strategy through reachable residual states or construct an explicit shallow-tree obstruction. Distinguish witness existence, construction time and verification complexity. |
+| Quantitative induced-removal certificates | [CSP-0062 — Polynomial pair-disjoint induced removal packing](../problems/CSP-0062.md) | Compare fractional and integral pair-cover certificates for the forbidden-copy hypergraph; account for copies created by adjacency edits, not merely those present initially. |
+| Quantitative induced-removal certificates | [CSP-0063 — Polynomial joint repair for two induced-forbidden constraints](../problems/CSP-0063.md) | Seek a quantitative intersection or repair potential for hereditary constraints, and test whether alternating separate repairs converges with bounded edit cost. |
+| Canonical forms and algorithmic structure | [CSP-0064 — Deterministic polynomial-time graph isomorphism](../problems/CSP-0064.md) | Investigate compositional quotient invariants and efficient symmetry certificates; distinguish exact graph canonization from merely separating selected instances. |
+| Exact observation and orbit certificates | [CSP-0065 — Decidability of the general integer Skolem problem](../problems/CSP-0065.md) | Relate recurrence zeros to observable Krylov quotients, effective spectral decomposition and finite zero-exclusion certificates; no finite truncation alone can establish global absence. |
+| Algebraic tractability and structural certificates | [CSP-0066 — Finite-template promise constraint satisfaction dichotomy](../problems/CSP-0066.md) | Investigate minion maps and invariant-preserving relaxation or sandwich certificates, allowing arbitrary finite relational signatures and strong/weak constraint pairs. |
+| Algebraic tractability and structural certificates | [CSP-0067 — Bodirsky–Pinsker dichotomy for finitely bounded homogeneous reducts](../problems/CSP-0067.md) | Explore the effective model-complete core, canonical polymorphisms and finite boundedness in exact reductions, preserving infinite-domain assumptions. |
+
+## Exclusions and distinctions
+
+- Causal source Problems 2, 3, 4 and 8 and the quartic part of Problem 5 already have canonical records; do not duplicate them. The fixed-rank working proof and coalition counterexample in the [selector manuscript](constructive_resource_elimination/causal_rank_selector_codes.md) are not fresh portfolio admissions. The nested-cut entry excludes the single-cut case.
+- The reported testing-to-estimation advance (ECCC TR26-292) and vertex-sampling max-cut preservation advance (arXiv:2611.03468v1) are not counted as new open questions.
+- Meyer's recent promise graph-coloring result is a reported solution, not an admission. The general finite relational-template promise dichotomy and the infinite-domain ordinary CSP dichotomy have different hypotheses and contracts.
+- None of the twelve admissions changes the resolution status of an existing stable ID.

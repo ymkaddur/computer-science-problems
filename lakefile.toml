@@ -86,6 +86,7 @@ name = "InferenceCertificates"
 srcDir = "formalizations"
 roots = [
   "Scientific.Inference.FiniteReachability",
+  "Scientific.Inference.FiniteSelectorLaw",
   "Scientific.Inference.FiniteLaw",
   "Scientific.Inference.OccupationChart",
   "Scientific.Inference.SparseFiber",
