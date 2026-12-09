@@ -33,5 +33,5 @@
                              "status":  "EXISTING_SOURCE_NOT_RECHECKED"
                          }
                      ],
-    "note":  "The chart candidate composes the enumerated terminal-class stationary-row family with AffineKernelChart.chart_preserves_packet. It still depends on the unverified positive-row source and explicit transient occupation and transient-plus-exit conservation hypotheses. No chart declaration is kernel-verified."
+    "note":  "The chart candidate composes the enumerated terminal-class stationary-row family with AffineKernelChart.chart_preserves_packet. It still depends on the unverified positive-row source and explicit transient occupation and transient-plus-exit conservation hypotheses. No chart declaration is kernel-verified. The positive-row source requires Mathlib.Algebra.Order.Ring.Abs; an isolated import-only probe exited 255 with interpreter memory_exception under the exact 768 MiB policy (see OrderedAbsImportProbe.lean and its log)."
 }

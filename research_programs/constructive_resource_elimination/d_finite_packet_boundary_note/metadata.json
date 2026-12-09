@@ -32,7 +32,7 @@
                     "path":  "research_programs/constructive_resource_elimination/d_finite_packet_boundary_note/",
                     "commit":  "432f8ca54ae1a5c531f1879a59e7702f3f670d02",
                     "main_tex":  "main.tex",
-                    "tex_sha256":  "ACE0549F888790327647D849BD0C052EDE1DB07210150B6F49B60FD67B0DAE90",
+                    "tex_sha256":  "837DF0E625F48E659962934B19CFAEB04DA9066A238B79A9D29F7601E50FECF8",
                     "references_bib":  "references.bib",
                     "bib_sha256":  "59D8A00423D0EA4B77CE12C54BE8B9B7E32DC8D6C5FABFF4DCC2ECD5A9BCE4CC",
                     "main_pdf":  null,
@@ -84,7 +84,11 @@
     "sources":  [
                     "B\u0027s exact G4 CSP-0028 sparse-indistinguishability manuscript, SHA-256 6519671C1DFDC4C241A5DF36635CD0CA1FCEDD8ADC479C2AD853BAC60EFB6437",
                     "B\u0027s finite-horizon packet supplement, SHA-256 7F05B9EF5C5139DD25221DA314A03851BFD9122663ED0A5BD9B17A87357B525A",
-                    "FiniteReachability.lean, SHA-256 760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11"
+                    "FiniteReachability.lean, SHA-256 760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
+                    "B G4 stationary positive core, SHA-256 E80DB56257553ABC3B4EEEBD5F5571DEF018CF749C964F7D71A135E3A73DC868 (candidate, no kernel receipt)",
+                    "B G4 finite stationary positive module, SHA-256 DA67CC5C54E9E63C679D059D6337C95E23E911D4412F1C53A8B45A899FDCF134 (candidate, explicit nonzero fixed-row premise)",
+                    "B G4 finite packet integration bundle, SHA-256 F9C6EF2A35D31AC691D4D809CAC9079641546B723F6CE96AB920DA5949CF81B9 (import/axiom-print bundle only)",
+                    "OrderedAbsImportProbe.lean, SHA-256 EAD1EF7F16CA1C0E35E7210D98F36F69A710175DB1AF78D62AF6246DFFEC282D (exit 255, memory exception)"
                 ],
     "limitations":  [
                         "No ordered-field or real instantiation of AdditiveLaw is included.",
@@ -92,7 +96,9 @@
                         "No affine chart theorem is kernel-verified.",
                         "No entropy mixture inequality or reader contradiction is kernel-verified.",
                         "The integrated CSP-0028 principal theorem remains open.",
-                        "No PDF build was run; PDF_PENDING."
+                        "No PDF build was run; PDF_PENDING.",
+                        "The ordered-field stationary positive-row core remains unverified: the absolute-value import itself exceeds the prescribed Lean memory cap.",
+                        "The G4 finite-horizon reader comparison has a written integer-horizon bound but no verified Archimedean selection theorem or entropy/reader assembly."
                     ],
     "related_paper_ids":  [
 
@@ -101,5 +107,14 @@
     "corrects":  null,
     "changelog":  [
                       "0.1-working: initial note for kernel-verified finite graph and finite-time algebra interfaces."
-                  ]
+                  ],
+    "verification_blockers":  [
+                                  {
+                                      "source":  "formalizations/resource_elimination_certificates/OrderedAbsImportProbe.lean",
+                                      "sha256":  "EAD1EF7F16CA1C0E35E7210D98F36F69A710175DB1AF78D62AF6246DFFEC282D",
+                                      "log_sha256":  "5C57B5D5155A951C980E84C66707E189413BE578924FEEF2E28C9437D44658BE",
+                                      "exit_code":  255,
+                                      "reason":  "Mathlib.Algebra.Order.Ring.Abs import exceeds the 768 MiB interpreter cap; required by the stationary ordered-field core."
+                                  }
+                              ]
 }

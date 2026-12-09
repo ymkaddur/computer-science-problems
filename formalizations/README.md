@@ -20,6 +20,8 @@ The `InferenceCertificates` target also includes [FiniteSelectorLaw](Scientific/
 
 `FinitePacketBoundary` is a further Init-only checked module. Its receipt pins the current source hash and verifies nonnegative finite occupation prefixes, the finite packet identity `occupationPrefix + residual = reference`, telescoping of one-step mass loss into finite exit mass, the unnormalized finite Cesàro boundary, and a graph-path residual bound composed with `FiniteReachability.uniform_propagation_to_target`. These are abstract finite-time interfaces: the additive cone, linear transition, mass-loss law, target-reaching paths and scalar recurrence are explicit hypotheses. This module does not instantiate the real stochastic matrix, construct the positive stationary rows, prove the affine chart or formalize the entropy/reader contradiction.
 
+The ordered-field stationary-row attempt remains explicitly unverified. A retained import-only probe, [`OrderedAbsImportProbe.lean`](resource_elimination_certificates/OrderedAbsImportProbe.lean), shows that `Mathlib.Algebra.Order.Ring.Abs` alone exceeds the prescribed 768 MiB interpreter cap (exit 255); its source hash and failure log are recorded in the stationary-positive receipt. This is a resource failure before theorem elaboration, not a proof failure or a successful kernel check.
+
 Each target lists its actual module roots in the configuration. The affine-continuation development retains its existing short local imports and separate source root; no checked source was rewritten to make a new import facade. New reusable modules live under the `Scientific` namespace, grouped by the protected mathematical interface.
 
 ## Verification coverage

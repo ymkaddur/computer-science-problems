@@ -238,6 +238,63 @@ mixture separation, or the ordinary-time reader contradiction. Consequently
 it is a reusable formal contribution to CSP-0028, not an end-to-end proof of
 that problem.
 
+\subsection{Adversarial update on the exact G4 stationary candidates}
+
+The subsequent G4 worktree of the independent author B contains an ordered-field
+core at SHA-256
+\texttt{E80DB56257553ABC3B4EEEBD5F5571DEF018CF749C964F7D71A135E3A73DC868}
+and a public-namespace copy at SHA-256
+\texttt{DA67CC5C54E9E63C679D059D6337C95E23E911D4412F1C53A8B45A899FDCF134}.
+Their mathematical scope is sound: a nonzero fixed row is replaced by its
+coordinatewise absolute value; row-stochastic mass preservation forces the
+sum of nonnegative triangle defects to vanish; irreducible positive paths
+then propagate positivity to every coordinate; division by the positive
+total gives a normalized stationary row. Both candidates retain the
+nonzero fixed-row witness as an explicit premise. B's separate
+\texttt{FinitePacketOccupation.stationaryKernel\_nontrivial} candidate
+supplies a nontrivial kernel, but the reviewed positive-core source does not
+yet connect that kernel witness to its premise or instantiate the construction
+for the enumerated terminal classes and affine chart.
+
+The same quantitative path argument implies uniqueness of the normalized
+stationary row on an irreducible class: apply the residual estimate to the
+difference of two invariant rows, with zero residual, and use normalization
+to identify the scalar multiple. B's ordered-field residual module contains
+the required path amplification as a working candidate, but it has no local
+kernel receipt and is not composed with the positive-row core.
+
+The required absolute-value import itself was tested in isolation under the
+laboratory's fixed resource policy. The probe source SHA-256 was
+\texttt{EAD1EF7F16CA1C0E35E7210D98F36F69A710175DB1AF78D62AF6246DFFEC282D};
+Lean 4.33.1 exited 255 with an interpreter memory exception at 768 MiB, one
+thread and no swap. This identifies a concrete local verification blocker,
+not a mathematical counterexample. The exact D probe is
+\texttt{formalizations/resource\_elimination\_certificates/OrderedAbsImportProbe.lean};
+its captured log SHA-256 is
+\texttt{5C57B5D5155A951C980E84C66707E189413BE578924FEEF2E28C9437D44658BE}.
+No kernel receipt is attributed to the
+stationary candidates. A further B candidate
+\texttt{FinitePacketFiniteSumCore.lean}, SHA-256
+\texttt{FE5A1177D167AA4CE0B600C602EA3AD96F097EB37633C309712C0C6F93FAE8AE},
+only specializes finite double-sum commutation to integer-valued functions;
+it does not bridge the ordered-field existence step. B's current
+\texttt{FinitePacketIntegration.lean} remains an import/axiom-print bundle,
+not an integrated principal theorem.
+
+The written finite-reader inequalities do give an explicit real horizon
+condition. With prefix cutoffs $T_0,T_1$, residual constants $D_0,D_1$ and
+$\zeta=(1-2\delta)/4$, the lower event gap is
+\[
+ \frac{1-2\delta}{2}-\frac{T_0+T_1}{H},
+\]
+and the common-packet upper bound is $(D_0+D_1)/H$. Any integer
+\[
+ H>\frac{2(T_0+T_1+D_0+D_1)}{1-2\delta}
+\]
+contradicts the two bounds. This isolates the only Archimedean selection
+needed by that finite comparison; the integer selection and the entropy
+alternative are still not kernel-verified or connected to one Lean theorem.
+
 Two assumptions cannot be omitted from the intended application. Without
 accessibility of a positive exit, $Q=[1]$, $\xi=0$, $x=1$ satisfies
 $x=\xi+xQ$ but is not the visit-sum occupation. Without irreducibility,

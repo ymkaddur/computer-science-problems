@@ -51,7 +51,18 @@
                          "status":  "LEAN_INTERPRETER_MEMORY_EXCEPTION",
                          "lease_acquired_and_released":  true,
                          "note":  "Standalone rank-nullity dependency imported Mathlib.LinearAlgebra.FiniteDimensional.Lemmas and Mathlib.Algebra.BigOperators.Field; interpreter exceeded 768 MiB."
+                     },
+                     {
+                         "source":  "formalizations/resource_elimination_certificates/OrderedAbsImportProbe.lean",
+                         "source_sha256":  "EAD1EF7F16CA1C0E35E7210D98F36F69A710175DB1AF78D62AF6246DFFEC282D",
+                         "log_sha256":  "5C57B5D5155A951C980E84C66707E189413BE578924FEEF2E28C9437D44658BE",
+                         "started_utc":  "2026-12-09T22:05:25.247389631Z",
+                         "finished_utc":  "2026-12-09T22:05:38.669915510Z",
+                         "exit_code":  255,
+                         "status":  "ORDERED_ABS_IMPORT_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true,
+                         "note":  "Standalone import of Mathlib.Algebra.Order.Ring.Abs alone exceeded the interpreter 768 MiB cap before elaboration. The import is required by the current positive stationary-row source. This is a bounded environment failure, not a proof failure."
                      }
                  ],
-    "note":  "Current source has corrected the result type to use the explicit mixture support relation. It consumes verified terminal-SCC enumeration and terminal-carrier symbol-support closure. Current source hash has not been checked. No positive stationary-row declaration is certified."
+    "note":  "Current stationary-positive source remains NOT_KERNEL_VERIFIED. In addition to the earlier rank-nullity dependency failures, a standalone import-only probe for Mathlib.Algebra.Order.Ring.Abs also exits 255 with interpreter memory_exception under the exact 768 MiB policy. The source and log are retained adjacent to this receipt. No positive stationary-row declaration is certified."
 }
