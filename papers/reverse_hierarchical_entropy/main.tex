@@ -1,5 +1,15 @@
-\documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,amsthm}
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\medskip\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill\(\square\)\par\medskip}
+\setlength{\textwidth}{156mm}
+\setlength{\oddsidemargin}{\dimexpr 27mm-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 25mm-1in-\headheight-\headsep\relax}
+\setlength{\textheight}{243mm}
+\setlength{\parindent}{15pt}
+\emergencystretch=1.5em
+\allowdisplaybreaks[1]
+\pdfinfo{/Title (Linear-state estimation of entropy and conditional information by reverse hierarchical composition) /Subject (Working preprint; formal verification and priority assessment pending)}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -10,7 +20,7 @@
 \title{Linear-state estimation of entropy and conditional information\\
 by reverse hierarchical composition}
 \author{}
-\date{9 December 2026}
+\date{9 December 2026\\[0.6em]{\small Working preprint --- formal verification and priority assessment pending}}
 \begin{document}
 \maketitle
 
@@ -287,10 +297,12 @@ For a machine satisfying (1), the failure probability under \(\pi_*(p)\) is at m
 
 At the uniform input on \(N\) symbols, use relative perturbation coordinates \(p_i^\pm=(1\pm v_i)/N\). For \(0<a<1\) the intersection of a \(k\)-dimensional fiber subspace with the cube \([-a,a]^N\) has a vertex with at least \(k\) saturated coordinates: otherwise a nonzero direction in the subspace fixing all saturated coordinates would allow small opposite moves, contradicting extremality. Both signs are strictly positive. Averaging their relative entropies in bits from the uniform input \(u_N\) gives
 \[
+ \begin{aligned}
  \frac{D_2(p^+\|u_N)+D_2(p^-\|u_N)}2
- =\frac{1}{2N}\sum_i[(1+v_i)\log_2(1+v_i)
-                      +(1-v_i)\log_2(1-v_i)]
- \ge \frac{k}{N}[1-h((1+a)/2)].
+ &=\frac{1}{2N}\sum_i[(1+v_i)\log_2(1+v_i)
+                      +(1-v_i)\log_2(1-v_i)]\\
+ &\ge \frac{k}{N}[1-h((1+a)/2)].
+ \end{aligned}
  \tag{19}
 \]
 Every summand is nonnegative by convexity and the saturated ones give the displayed constant. At least one sign has that large a divergence. If the property gap from the uniform reference on the chosen subspace equals this divergence (possibly with sign), indistinguishability requires it to be at most \(2\varepsilon\). Let \(a\uparrow1\) in the inequality, without claiming equal laws at a boundary point. Thus \(S\ge1+d-2\varepsilon N\).
