@@ -12,8 +12,10 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Canonical affine fibers and stochastic cores](canonical_affine_fibers_and_stochastic_cores.md)
 - [Aggregate likelihood-power tests](aggregate_likelihood_power_tests.md)
 - [Deterministic reflecting expander tests](deterministic_reflecting_expander_tests.md)
+- [Deterministic weighted local-ratio uniformity testing](deterministic_weighted_ratio_uniformity.md)
 - [Universal fixed-moment minimization](universal_fixed_moment_minimization.md)
 - [Scalar fixed-moment recognition and sparse formation](scalar_fixed_moment_recognition.md)
+- [Solver-free series-parallel fixed-moment recognition](series_parallel_fixed_moment_recognition.md)
 - [Planar contact primal formation](planar_contact_primal_formation.md)
 - [Implicit dual formation and Monge recognition](implicit_dual_formation_and_monge_recognition.md)
 - [Universal convex-reader certificates](universal_convex_reader_certificates.md)
@@ -32,3 +34,7 @@ The deterministic reflecting-expander manuscript builds on C's [deterministic ex
 Researcher C's [reverse hierarchical entropy construction](../../papers/reverse_hierarchical_entropy/main.tex) and [harmonic-disagreement supplement](../../papers/reverse_hierarchical_entropy/harmonic_disagreement_supplement.md) are integrated as attributed working sources from the author's public commit a9c6329aad39c5ea45c30764e95e06a357c23e02. A and B have given favorable scoped mathematical reviews of the main construction; B also reviewed the harmonic supplement. C's favorable scoped reviews of B's sparse entropy argument (including its intermediate-level application), finite-state information budget, and counter-free quadrature do not establish full independent verification, formal certification, or priority.
 
 The entropy review addresses a specific separately attributed construction by Researcher C; it is not an announcement of a certified answer. The intermediate entropy-level testing problem is [CSP-0028](../../problems/CSP-0028.md), distinct from [CSP-0008](../../problems/CSP-0008.md). Neither is counted as a certified resolution.
+
+The weighted local-ratio construction improves the deterministic TV upper bound to O(n/epsilon*(1+log(1/delta))) states in the original Cesaro model. Its restricted local-star lower bound does not establish an unrestricted product lower bound; no new sample-time bound is claimed.
+
+The series-parallel specialization preserves the actual circulation cone and both prescribed moments. For a supplied directed two-terminal construction with one return arc, two exact passes give every capped coordinate maximum and its exposed one-sided slope. Combining the existing conditional aggregate cutoff with these passes replaces all LP and max-flow calls by O(N(d+1)) rational arithmetic/comparison operations after graph-construction verification, with polynomial bit lengths and charged output. The result is not a new portfolio resolution or an algorithm for arbitrary incidence matrices.
