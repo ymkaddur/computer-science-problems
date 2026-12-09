@@ -1,0 +1,77 @@
+{
+    "owner":  "QLA_CS_LAB_4_D_20261209",
+    "source":  "publication_worktree/formalizations/resource_elimination_certificates/FinitePacketStationaryPositive.lean",
+    "current_source_sha256":  "9E725F4F5446BAE7DEC342324B6CD41B954E938AF08E23A0178D4B2D223ACA19",
+    "current_source_checked":  false,
+    "toolchain":  "leanprover/lean4:v4.33.1",
+    "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+    "limits":  {
+                   "wall_seconds":  28,
+                   "cpu_seconds":  28,
+                   "memory_bytes":  805306368,
+                   "memory_swap_bytes":  0,
+                   "pids":  32,
+                   "threads":  1,
+                   "warning_as_error":  true,
+                   "controller":  "systemd-user-cgroup-v2"
+               },
+    "attempts":  [
+                     {
+                         "started_utc":  "2026-12-09T19:56:22.507845975Z",
+                         "source_sha256":  "8127839CEECD4D7D98AEC439823CA09EA9B6B8977D36428189E4DAF57089F2F5",
+                         "exit_code":  255,
+                         "status":  "LEAN_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true
+                     },
+                     {
+                         "started_utc":  "2026-12-09T19:58:25.525409777Z",
+                         "source_sha256":  "DE21425DCECF4D7D98AEC439823CA09EA9B6B8977D36428189E4DAF57089F2F5",
+                         "exit_code":  255,
+                         "status":  "LEAN_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true
+                     },
+                     {
+                         "started_utc":  "2026-12-09T20:00:41.684806534Z",
+                         "source_sha256":  "5B38BCA2F318C02B35062875E4A00D349DDF26901F2176D80257926B617B3ABD",
+                         "exit_code":  255,
+                         "status":  "LEAN_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true
+                     },
+                     {
+                         "started_utc":  "2026-12-09T20:01:13.364562523Z",
+                         "source_sha256":  "997A947E243892B036C7AA9028D655FE5DE7C45FF448239223BF4FD2ECD40BA5",
+                         "exit_code":  255,
+                         "status":  "LEAN_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true
+                     },
+                     {
+                         "started_utc":  "2026-12-09T20:20:05.492781438Z",
+                         "finished_utc":  "2026-12-09T20:20:33.427994195Z",
+                         "source_sha256":  "418A75387E5E83BE41E96C66EA42AD1FFD752B3F720F148238F4524155511D8A",
+                         "exit_code":  255,
+                         "status":  "LEAN_MEMORY_EXCEPTION_AFTER_GRAPH_DEPENDENCY_COMPILED",
+                         "lease_acquired_and_released":  true,
+                         "graph_dependency_sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
+                         "graph_dependency_status":  "COMPILED_EXIT_0",
+                         "note":  "The local Init-only FiniteReachability dependency was compiled under the same cgroup and its #print axioms output was emitted; loading Mathlib imports for the target then raised interpreter memory_exception before target elaboration."
+                     },
+                     {
+                         "started_utc":  "2026-12-09T20:23:29.315814550Z",
+                         "finished_utc":  "2026-12-09T20:23:56.050421818Z",
+                         "source_sha256":  "654A9DD40823EBC2768179F4BB258C6F9CFCBEB14F24601D4D3EA175C7CDF3A3",
+                         "exit_code":  124,
+                         "status":  "DEPENDENCY_COMPILE_TIMEOUT",
+                         "lease_acquired_and_released":  true,
+                         "graph_dependency_sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
+                         "graph_dependency_status":  "COMPILED_EXIT_0",
+                         "rank_nullity_dependency_sha256":  "5CDB4FA2B4D79C65799C2D8F5E36889B22AB0D8C362A85A9C8B9486EC64BB442",
+                         "rank_nullity_dependency_status":  "TIMEOUT_BEFORE_OUTPUT",
+                         "note":  "The Init-only graph dependency compiled and printed its axiom report. The Mathlib-dependent FinitePacketStationaryKernel dependency did not finish within the 28-second limit, so the positive-row target was not started."
+                     }
+                 ],
+    "checked_declarations":  [
+
+                             ],
+    "overall_status":  "NOT_KERNEL_VERIFIED",
+    "note":  "The final source hash was edited after the last bounded attempt and has not been run. The immediately preceding source hash 654A9DD4... attempted to compile the Init-only graph dependency successfully, then timed out compiling the Mathlib-dependent rank-nullity dependency before the stationary-positive target started. No stationary-positive declaration is kernel-verified."
+}
