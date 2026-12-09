@@ -1,8 +1,8 @@
 # Three-Exception Rank-Two Completion: Exact Quotient Formula and Repeated-Coordinate Obstruction
 
 **Version:** 0.2 working paper, 9 December 2026.
-**Linked problem:** CSP-0003.  
-**Byline:** UNKNOWN / BYLINE_PENDING.  
+**Linked problem:** CSP-0003.
+**Byline:** UNKNOWN / BYLINE_PENDING.
 **Proof:** WORKING_PROOF. **Lean:** NONE. **Independent review:** NONE. **Prior art:** PARTIAL. **PDF:** PDF_PENDING. **External status:** NOT_SUBMITTED.
 
 The manuscript proves an exact arbitrary-overlap formula for the three-exception quotient in rank-two generic matrix completion. It first expresses the coupled intersection through three affine-circuit ranks and an affine-motion correction of dimension at most two, then absorbs that correction into a second glued circuit rank with two anchor pairs, giving `dim(S_A intersect S_B)=r_A+r_B-r_Delta`. For zero common neighbours, all three correction values 0, 1, 2 occur at the minimum `h=6`; for one common neighbour, both 0 and 1 occur at `h=6`.
