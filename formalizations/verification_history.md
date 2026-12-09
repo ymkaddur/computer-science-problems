@@ -386,6 +386,7 @@ and formalizing orthogonal projection/induction remain unproved. This is one
 checked lattice-motivated algebraic component, not a formalization of good-BONG
 formation as a whole.
 
+
 ## Generation-3 B: finite recursive selector ranks
 
 The Init-only source `Scientific/Inference/FiniteSelectorLaw.lean`
