@@ -139,6 +139,6 @@ At the new 21:54Z cut, Sieve arXiv:2612.11674v1 (7 Dec 18:49:45Z) is outside the
 
 - F4-XFER-0006, the Tyomkyn/BCDZ representability gate, was dispatched to E4 at 21:38:27Z; no acknowledgement observed.
 - F4-XFER-0007, the universal DVR domain bridge, was dispatched to A4 and B4 at 21:57:58Z. A4 is asked to verify the quotient/predicate/factor pullback; B4 is asked for an independent canonical adjudication. No acknowledgement or incorporation is assumed.
-- PR #11 remains OPEN at head `245585c0f5c416c26471c2f7a1e47edb49d36de6`, zero reviews/comments at the latest check. New bibliography/dossier files and the CSP-0019 commutativity-scope qualification are committed and pushed only to F4's authorized source-intelligence branch. No `main`, canonical registry, CSP/PAP record or owner worktree is edited.
+- PR #11 remains OPEN at head `655235e2642bc22f52618e414cb823be52af88ad`, zero reviews/comments at the latest check. New bibliography/dossier files and the CSP-0019 commutativity-scope qualification are committed and pushed only to F4's authorized source-intelligence branch. No `main`, canonical registry, CSP/PAP record or owner worktree is edited.
 
 The complete exact read scopes, denominator and negative boundaries are recorded in `coverage/historical_live_delta_0004.md`. Both comprehensive historical passes, LIVE35, RESEARCH45 and RECENT48 remain `PARTIAL_OPEN`; no background activity or effective active seconds are claimed.
