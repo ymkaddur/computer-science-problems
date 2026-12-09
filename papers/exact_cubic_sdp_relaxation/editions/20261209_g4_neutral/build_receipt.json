@@ -1,0 +1,59 @@
+{
+    "paper_id":  "PAP-0011",
+    "edition":  "20261209_g4_neutral",
+    "status":  "MATCHED_AND_REGISTERED",
+    "built_utc":  "2026-12-09T20:50:08.7843574Z",
+    "source":  {
+                   "git_blob":  "61d5b4988cbfd0dd72485de258e576717eac161c",
+                   "path":  "papers/exact_cubic_sdp_relaxation/editions/20261209_g4_neutral/main.tex",
+                   "sha256":  "da021fcb39160bd124fcddcfa0af38f197e43ff834b93dfa4bf5df67ce001e70",
+                   "previous_tex_sha256":  "952f83d7ab9a0e25773e7c32163ed9a4c9dbe17d2e65114a0dc39532f576cf03"
+               },
+    "build":  {
+                  "exit_codes":  [
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                  "log_sha256":  "bf74de2e04b3ba2a9ef1ea48f1a9684145034cdaa26127c2d20b5e638c6b1359",
+                  "command":  "pdflatex --disable-installer -interaction=nonstopmode -halt-on-error -file-line-error main.tex; optional BibTeX/Biber; pdflatex x2",
+                  "package_installation":  "DISABLED",
+                  "source_date_epoch":  1796849100,
+                  "engine":  "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)"
+              },
+    "pdf":  {
+                "path":  "papers/exact_cubic_sdp_relaxation/editions/20261209_g4_neutral/main.pdf",
+                "extracted_text_sha256":  "c0fe87d53b504d37de6db1ac1ebda59d0adcaf388ae914fafa5258d4024b935c",
+                "page_count":  8,
+                "font_count":  16,
+                "sha256":  "321c25edd6ce5982894143e74fe0afd8bfa1cec3d72899d77676f02fc0d64dd1",
+                "bytes":  234367,
+                "unembedded_font_count":  0,
+                "git_blob":  "53babfda7f1c2f97baf4ce932ac1cf5507ab004b",
+                "page_size":  "A4",
+                "rendered_page_sha256":  [
+                                             "c6206b10c459c381d8fc512a880f01d26a62ee878e7ec246d350d7b4bb2728c0",
+                                             "86a195e42d4ff00693c5d49352864bc4a266419528a4fb64e52cc22115e66f0c",
+                                             "0206d595d44f172193b0cb4942171841af70c9990988fefc6b964e58bbc2158f",
+                                             "7b152f51434b5d0fb469aed99368a328b7732bfc6e5531cc93c45da6e17f40a7",
+                                             "f2099559c106f23836532d858a96ade77c3f96eb8815ca73f60b710704b78512",
+                                             "a4a58694e75846febc8edb9fe50324b3eaf6b5042687cc74e436019769dc317d",
+                                             "459a884330786f1a61ce679e3cc6024f6bd023757006898b7e476a6fc2c0f563",
+                                             "9588f3320a6bc4db6274f1b75a9219b049d4a1d635cee42016e2c2e8f9f6e74e"
+                                         ],
+                "rendered_dpi":  100
+            },
+    "checks":  {
+                   "overfull_hbox_count":  0,
+                   "pdfinfo":  true,
+                   "pdffonts":  true,
+                   "first_page_author_neutral":  true,
+                   "unresolved_references":  0,
+                   "raster_dpi":  100,
+                   "role_labels_absent_from_all_tex":  true,
+                   "all_pages_rasterized":  true,
+                   "role_labels_absent_from_all_pdf_text":  true,
+                   "all_fonts_embedded":  true
+               },
+    "note":  "New anonymous/neutral edition; original source and PDF remain unchanged at their historical paths."
+}

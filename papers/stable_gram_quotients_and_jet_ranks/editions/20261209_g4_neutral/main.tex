@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert#1\rVert_F}
+\title{Stable Acquisition of Dynamical Gram Quotients\\and Higher-Order Sensitivity Ranks}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For simultaneous Euclidean gradient updates of a matrix
+factorization we give a finite rank-one probe design identifying
+the exact dynamical Gram quotient. A two-step witness resolves
+the scalar ambiguity of the one-step probes, with an explicit
+stability estimate on bounded factors. Rank-stratified coordinates
+give the intrinsic dimension of the quotient and allow local
+exact evolution without factor reconstruction. We also derive a
+higher-order derivative-span count for multivariate logistic
+mixtures from a recent theorem of Shi. The latter is a
+source-dependent corollary, included to distinguish functional
+identifiability from derivative information. Neither result makes
+an empirical claim about neural models or learned encoders.
+\end{abstract}
+\section{Model}
+Let \(A\in\R^{m\times r},B\in\R^{n\times r}\), with
+\(m,n,r\ge1\). Observe \(P=AB^\top\). For target \(T\),
+take simultaneous Euclidean gradient steps for
+\(\frac12\norm{AB^\top-T}^2\), with step size normalized
+to one. The error \(E=P-T\) gives
+\[
+ A'=A-EB,\qquad B'=B-E^\top A.
+\]
+Writing \(U=AA^\top,V=BB^\top\), direct multiplication gives
+\[
+\begin{aligned}
+ P'&=P-UE-EV+EP^\top E,\\
+ U'&=U-EP^\top-PE^\top+EVE^\top,\\
+ V'&=V-E^\top P-P^\top E+E^\top UE .
+\end{aligned}
+\]
+The previous companion proof characterized exact continuation
+equivalence: if \(\max(m,n)>1\), agreement through two
+steps for every common target word, including the empty
+word, is precisely equality of \((P,U,V)\). For
+\(m=n=1\) only \(P,U+V\) are needed. We now study a finite
+probe design and its sensitivity, assuming access to copies
+of the same initial state. This is an abstract replay oracle,
+not a claim that a real-world optimization experiment can
+be copied freely.
+
+\section{A finite rank-one probe design}
+Choose reference indices \(i_0,j_0\). Probe the one-step
+output for the \(m+n-1\) errors \(E_{ij}=e_i e_j^\top\)
+on the double-star edge set
+\[
+ \{(i_0,j):1\le j\le n\}
+ \cup\{(i,j_0):i\ne i_0\}.
+\]
+Targets are \(P-E_{ij}\), assuming the current product
+has been observed exactly.
+
+\begin{theorem}
+For two initial states with equal \(P\), agreement on
+these one-step outputs is equivalent to
+\(\Delta U=\lambda I_m,\ \Delta V=-\lambda I_n\).
+If \(\max(m,n)>1\), one additional output from a
+two-step word, extending the central probe, determines
+the entire Gram quotient.
+\end{theorem}
+\begin{proof}
+For each tested edge the output difference is
+\(-(\Delta U E_{ij}+E_{ij}\Delta V)\).
+Outside entry \((i,j)\), column \(j\) reveals the
+off-diagonal part of column \(i\) of \(\Delta U\);
+row \(i\) reveals the off-diagonal part of row \(j\)
+of \(\Delta V\). Every index is incident to an edge.
+The central entry gives \(\Delta U_{ii}+\Delta V_{jj}\).
+The double-star graph is connected, so equality on all
+edges forces the indicated diagonal scalar shift.
+Conversely that shift makes every one-step difference zero.
+
+Extend the central probe \(E=E_{i_0j_0}\). The two
+first-step products agree; the evolved diagonal differences are
+\[
+ \Delta U'=\lambda(I_m-EE^\top),\qquad
+ \Delta V'=-\lambda(I_n-E^\top E).
+\]
+Choose the next error \(F=E_{i_0j_1}\) with \(j_1\ne j_0\)
+if \(n>1\), or \(F=E_{i_1j_0}\), \(i_1\ne i_0\), otherwise.
+The target is the common first-step product minus \(F\).
+The second output difference is
+\(\lambda(EE^\top F-FE^\top E)=\lambda F\) or
+\(-\lambda F\), respectively. Hence \(\lambda=0\)
+if this output agrees. Conversely equality of the Gram
+quotient makes all future outputs agree by the displayed
+closed equations.
+\end{proof}
+The additional probe requires a common second target; in an
+exact acquisition oracle it is formed after acquiring the
+central first-step output. The count excludes that initial
+product read and does not count scalar arithmetic or the
+cost of restoring the initial state. No optimality claim
+for the number of probes is made.
+
+\begin{theorem}[Quantitative separation]
+Assume the four initial factors of two states have
+Frobenius norms at most \(M\), and their products agree.
+If all the first-step double-star differences have norm
+at most \(\epsilon\), write
+\[
+ \Delta U=\lambda I_m+H,\quad
+ \Delta V=-\lambda I_n+K,\quad
+ \lambda=\Delta U_{i_0i_0}.
+\]
+Then \(\norm H\le\sqrt{5m}\epsilon\) and
+\(\norm K\le\sqrt{2n}\epsilon\). Choose the additional
+second target using the first state's central product
+minus the error \(F\) of the preceding theorem.
+If the second output difference has norm at most
+\(\epsilon_2\), then
+\[
+\begin{split}
+ |\lambda|\le {}&\epsilon_2+
+   2(\sqrt{5m}+\sqrt{2n})\epsilon\\
+ &+(2+16M^2)\epsilon+4M^2\epsilon^2 .
+\end{split}
+\]
+\end{theorem}
+\begin{proof}
+The off-diagonal columns and rows revealed by each probe
+have Euclidean norm at most \(\epsilon\).
+The edges incident to \(i_0\) give
+\(|\Delta V_{jj}+\lambda|\le\epsilon\). The remaining
+edges give \(|\Delta U_{ii}-\lambda|\le2\epsilon\).
+Adding squared column or row bounds proves the two
+Frobenius estimates.
+
+Let \(P'_1,P'_2\) be the central products, \(D=P'_1-P'_2\),
+so \(\norm D\le\epsilon\). Both evolved factors have norm
+at most \(2M\), because the central error has operator
+norm one. Thus \(\norm{U'_2},\norm{V'_2},\norm{P'_2}\le4M^2\).
+The evolved Gram differences equal
+\[
+\begin{aligned}
+ \Delta U'&=\lambda(I_m-EE^\top)+H+EKE^\top,\\
+ \Delta V'&=-\lambda(I_n-E^\top E)+K+E^\top HE.
+\end{aligned}
+\]
+The second errors in the two states are \(F,F-D\).
+Subtracting their product equations gives
+\[
+\begin{aligned}
+ D''={}&-\Delta U'F-F\Delta V'\\
+ &+D-U'_2D-DV'_2+FD^\top F\\
+ &+D(P'_2)^\top F+F(P'_2)^\top D
+       -D(P'_2)^\top D .
+\end{aligned}
+\]
+In the first line the pure scalar shift gives
+\(\lambda F\) or \(-\lambda F\); the remaining terms
+there have norm at most \(2(\norm H+\norm K)\).
+Using the unit norms of \(E,F\), submultiplicativity,
+and the preceding bounds, the last two lines have norm
+at most \((2+16M^2)\epsilon+4M^2\epsilon^2\).
+The triangle inequality now proves the claim.
+\end{proof}
+This is a stability estimate for comparing two states under
+the same specified targets, with the current products equal.
+It is not a noisy-target design theorem if the first
+product itself is only approximately available.
+
+\section{Rank strata and storage}
+Put \(L=m+n\) and \(G=[A;B][A;B]^\top\). Then \(G\) is
+positive semidefinite and has rank at most \(r\).
+The closed update is the congruence
+\[
+ G'=\begin{pmatrix}I_m&-E\\-E^\top&I_n\end{pmatrix}
+ G
+ \begin{pmatrix}I_m&-E\\-E^\top&I_n\end{pmatrix}^{\!\top}.
+\]
+In particular rank cannot increase. On the stratum of
+rank \(k>0\), some \(k\)-by-\(k\) principal block \(C\)
+is positive definite. Order its indices first and write
+\[
+ G=\begin{pmatrix}C&D^\top\\D&DC^{-1}D^\top\end{pmatrix}.
+\]
+This follows by expressing the remaining rows of a
+factor of \(G\) in the independent rows selected by
+the principal block. Conversely every positive definite
+\(C\) and real \((L-k)\)-by-\(k\) matrix \(D\) give
+a Gram matrix of this rank. Hence the chart has
+\[
+ s_k=\frac{k(k+1)}2+(L-k)k
+    =Lk-\frac{k(k-1)}2
+\]
+real coordinates. The zero stratum is a singleton.
+
+If \(\max(m,n)>1\), any continuous encoding of the
+factors sufficient for all future observations has at
+least \(s_k\) coordinates on this chart for
+\(k\le\min(L,r)\). To prove this, choose a continuous
+section: a Cholesky factor of \(C\) determines the first
+\(k\) rows and \(D\) determines the remaining rows;
+append zero columns to reach \(r\). Distinct chart
+coordinates have distinct Gram quotients and therefore
+cannot share a sufficient encoding. The section followed
+by that encoder is a continuous injection from an open
+subset of \(\R^{s_k}\); invariance of domain gives the
+dimension bound.
+
+Conversely the chart stores the Gram quotient exactly.
+The congruence update can be evaluated from its blocks,
+choosing another principal pivot or a smaller rank chart
+when necessary. This establishes local coordinate
+sufficiency, not a single continuous global chart, a
+bit-complexity bound, or a cost saving in every parameter
+regime. The pivot, chart formation, numerical conditioning
+of \(C^{-1}\), input access, and update cost must all be
+included when assessing a concrete representation.
+In particular a low reconstruction loss on parameters
+is not a certificate of dynamic equivalence under gradient
+updates.
+
+\section{A separate source-dependent sensitivity corollary}
+Shi's preprint of 7 December 2026 \cite{shi2026} proves
+identifiability of finite mixtures of multivariate logistic
+laws and classifies all relations among their parameter
+jets. We use its Theorem 2.3 as an explicit external
+hypothesis, not as a theorem proved or independently
+formalized here. For parameter dimension \(2d\),
+let \(F_{\theta,\alpha}\) be the kernels in that work.
+Its radial derivative \(E=\sum_{j=1}^d\partial_{u_j}\)
+satisfies
+\[
+ EF_{\theta,\alpha}=
+ \alpha(F_{\theta,\alpha+1}-F_{\theta,\alpha}).
+\]
+For a finite set of distinct atoms, group equal
+\(\theta\) and shapes modulo integer differences.
+Within a group write the shapes as \(\beta+n\),
+\(n\in S\subset\N\) with \(\min S=0\).
+Consider the span of derivatives in \(\theta\) alone
+of total order at most \(h\), including order zero.
+
+\begin{proposition}
+Conditional on Shi's Theorem 2.3, the dimension of
+that span is the sum over groups of
+\[
+ \sum_{a=0}^h\binom{a+2d-2}{2d-2}
+       \left|\bigcup_{n\in S}
+              \{n,n+1,\ldots,n+h-a\}\right|.
+\]
+\end{proposition}
+\begin{proof}
+Complete \(E\) to a basis of \(2d\) constant-coefficient
+derivative directions by \(D_1,\ldots,D_{2d-1}\).
+For a complementary multi-index \(\gamma\) of size \(a\),
+the allowed derivatives are
+\(D^\gamma E^j F_{\theta,\beta+n}\),
+\(0\le j\le h-a\).
+Repeated use of the radial identity is triangular with
+nonzero leading coefficients, and consequently these
+span exactly the functions
+\(D^\gamma F_{\theta,\beta+n+l}\),
+\(0\le l\le h-a\), \(n\in S\).
+After merging duplicate offsets, these functions are
+independent for all groups and complementary multi-indices:
+the reduction theorem replaces the shifts by polynomials
+in \(E\) of distinct degrees with nonzero leading terms,
+and the reduced jets are independent at distinct groups.
+There are \(\binom{a+2d-2}{2d-2}\) multi-indices of
+size \(a\) in \(2d-1\) variables. Counting completes the
+proof.
+\end{proof}
+This elementary consequence extends the counting perspective
+of the preprint's first-order result only in the specified
+no-shape-derivative setting. It supplies no priority claim
+over the original full jet theorem. The rank count does not
+give singular-value or inverse-Lipschitz estimates for
+nearly coincident atoms. It is an independent illustration
+of the difference between exact identifiability and the
+amount of higher-order information a family contains.
+
+\section{Status}
+All arguments except the explicitly cited logistic-jet
+independence theorem are supplied here. The general
+matrix norm bounds and local dimension theorem remain
+prose proofs. Independent review, full formalization,
+and a comprehensive novelty comparison are outstanding.
+The two distinct acquisition models in the previous
+work (entry oracle and paired-vector probes) must not be
+identified with the replay oracle of this note.
+\begin{thebibliography}{9}
+\bibitem{shi2026} Z. Shi, Finite and compactly supported mixtures
+of multivariate logistic laws, arXiv:2612.10568v1 (2026).
+\bibitem{companion} a parallel working manuscript, Dynamical sufficiency of
+bilinear factorizations and the cost of selected information,
+companion working proof, 8 December 2026.
+\end{thebibliography}
+\end{document}

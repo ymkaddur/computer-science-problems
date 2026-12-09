@@ -1,0 +1,64 @@
+{
+    "paper_id":  "PAP-0025",
+    "edition":  "20261209_g4_neutral",
+    "status":  "MATCHED_AND_REGISTERED",
+    "built_utc":  "2026-12-09T20:51:08.0147630Z",
+    "source":  {
+                   "git_blob":  "e496d4767e1f588512134705234cbcb851fe89a6",
+                   "path":  "papers/product_kernel_continuation/editions/20261209_g4_neutral/main.tex",
+                   "sha256":  "64c53fae58114f7f60c1ca332726c09bf4f150d4401a95d5174e964edf49834e",
+                   "previous_tex_sha256":  "f2046a41a02b1adf643446ae6201208e07d96209358a0eaf8f599d2437970367"
+               },
+    "build":  {
+                  "exit_codes":  [
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                  "log_sha256":  "dffc7877010c4807c7fde29553306d89ad1a2e5956845003427c17d70d6fee07",
+                  "command":  "pdflatex --disable-installer -interaction=nonstopmode -halt-on-error -file-line-error main.tex; optional BibTeX/Biber; pdflatex x2",
+                  "package_installation":  "DISABLED",
+                  "source_date_epoch":  1796849100,
+                  "engine":  "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)"
+              },
+    "pdf":  {
+                "path":  "papers/product_kernel_continuation/editions/20261209_g4_neutral/main.pdf",
+                "extracted_text_sha256":  "efab4ecdfbec374eeb9018218d0cd4027d5809fab681e40cfec470c48f2f14ca",
+                "page_count":  13,
+                "font_count":  16,
+                "sha256":  "cadd535d90baaf57e5499993b15370f0988a70dcfca7665f421b584781411d0d",
+                "bytes":  262917,
+                "unembedded_font_count":  0,
+                "git_blob":  "791c75d9a88505ffbbc00c3807cacbd27dae4c88",
+                "page_size":  "A4",
+                "rendered_page_sha256":  [
+                                             "55cc431a9df43f9e679f11f145d381df911e05d2cb84dd80bcd6044ff2559577",
+                                             "70ef49550f5da178ddd961110d19cbda267b5825d9a3d86332674effe9b6638b",
+                                             "e80e6d7d95a0f60224e07fe7e311f9d7a012438c79ae845dacaf72911279100c",
+                                             "794761c5f400844b7e03e9d23e3234fc0d86bd2a5c244030b38a18a4873245a0",
+                                             "f12c08ed6d60c302fd5fd13f156015903ccb675169d080718ff73874076239a1",
+                                             "299ff8bc7df76d4c498d793496df77a0e4ee711abf73c9c0c975da02b1c59705",
+                                             "c5c13ff2ed149acfa8ce298b3ae8acae418fd874e05f20f0dc83eabc1f880988",
+                                             "253ab2f877f30177dc9c1faa8d32fbdfa029faaccf1324d8725e618526b3f2b1",
+                                             "8a3750cb561b32f4bddea346af5ca4c262a08d496833a4a467b9a599e0dc9b21",
+                                             "82842ab4abcfa2c1e3f7dca0189985e31912a28c9ccc7656581b465c8f246bdb",
+                                             "2fd1a5ba0033d8d2dcdbbd2120b0cb195346540f010c9ce376010080900a2ba0",
+                                             "5583ac032547e179b0d5313846cbf6b25f726b7522d3fc926e48ff582b70b267",
+                                             "3fe1300f9d8e53f81160314c864b9cc0b365858bd3a2076b546deab9f1c8bb6c"
+                                         ],
+                "rendered_dpi":  100
+            },
+    "checks":  {
+                   "overfull_hbox_count":  0,
+                   "pdfinfo":  true,
+                   "pdffonts":  true,
+                   "first_page_author_neutral":  true,
+                   "unresolved_references":  0,
+                   "raster_dpi":  100,
+                   "role_labels_absent_from_all_tex":  true,
+                   "all_pages_rasterized":  true,
+                   "role_labels_absent_from_all_pdf_text":  true,
+                   "all_fonts_embedded":  true
+               },
+    "note":  "New anonymous/neutral edition; original source and PDF remain unchanged at their historical paths."
+}

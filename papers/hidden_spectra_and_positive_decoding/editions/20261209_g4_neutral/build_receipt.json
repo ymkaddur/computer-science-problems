@@ -1,0 +1,60 @@
+{
+    "paper_id":  "PAP-0016",
+    "edition":  "20261209_g4_neutral",
+    "status":  "MATCHED_AND_REGISTERED",
+    "built_utc":  "2026-12-09T20:50:32.3884682Z",
+    "source":  {
+                   "git_blob":  "235320ccefd114235075b212d6a6f34f8d3c96ed",
+                   "path":  "papers/hidden_spectra_and_positive_decoding/editions/20261209_g4_neutral/main.tex",
+                   "sha256":  "710f433fc3566f3800c20abfc5578fe8e3dd381171b9d80f0ba2e739daaa08b6",
+                   "previous_tex_sha256":  "2bc7d6f9bea8e08ecaebbac547160adc6d0cd29844d72c1f489a0c11bceeaeea"
+               },
+    "build":  {
+                  "exit_codes":  [
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                  "log_sha256":  "f345d0950be764b8e38d2fe1992413ba2786ebcb145d794a46b89648d4ba04cf",
+                  "command":  "pdflatex --disable-installer -interaction=nonstopmode -halt-on-error -file-line-error main.tex; optional BibTeX/Biber; pdflatex x2",
+                  "package_installation":  "DISABLED",
+                  "source_date_epoch":  1796849100,
+                  "engine":  "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)"
+              },
+    "pdf":  {
+                "path":  "papers/hidden_spectra_and_positive_decoding/editions/20261209_g4_neutral/main.pdf",
+                "extracted_text_sha256":  "27ac169e9d7f9d7fe41bfdabca25386d9f9ebea393b541352d6dc8178eb37113",
+                "page_count":  9,
+                "font_count":  14,
+                "sha256":  "175d2f8f9f68b772ee978a498de15d64322cee93202f458b5455e89d9da35c31",
+                "bytes":  215390,
+                "unembedded_font_count":  0,
+                "git_blob":  "852b7bdfffd77d13f26f920a6fb106c388bc688e",
+                "page_size":  "A4",
+                "rendered_page_sha256":  [
+                                             "32c36090d9810488775db359d5bebc2c80917bb8a7321213459b6ef508fff1ad",
+                                             "2c134db61ce29086139831941e977f62d9f8c672eede664aa9fac7c6b98712d2",
+                                             "73a70793add12e8669c587c31b5afa509d131c3fed70bd81bb75fc2128f38b07",
+                                             "aff303e21d7008ecfb432171177d4b93597530bf0ab1fb3cf7e77c9070fc324f",
+                                             "4ffbccbc9faece1f1ec3c7ad04a36ab1f61f85739f8ba7a63603e732a9b7f6e6",
+                                             "5bf772756653a4c5b6ee189d61fbb675ed7e0d3e8c192c7398d250c5314f492d",
+                                             "c2524c0aedbff147579f5f9e1dfd24859023fd139a505b7bd7d7d2e2d0ea2c76",
+                                             "c4ab97c72c2ab53979cd64c7348238a5f723374dfb9ef57a1af6b35ad63e5901",
+                                             "43eea6fcf58459d924033661e3a1f7fb1074839fce147073b0b65eee76668f33"
+                                         ],
+                "rendered_dpi":  100
+            },
+    "checks":  {
+                   "overfull_hbox_count":  0,
+                   "pdfinfo":  true,
+                   "pdffonts":  true,
+                   "first_page_author_neutral":  true,
+                   "unresolved_references":  0,
+                   "raster_dpi":  100,
+                   "role_labels_absent_from_all_tex":  true,
+                   "all_pages_rasterized":  true,
+                   "role_labels_absent_from_all_pdf_text":  true,
+                   "all_fonts_embedded":  true
+               },
+    "note":  "New anonymous/neutral edition; original source and PDF remain unchanged at their historical paths."
+}
