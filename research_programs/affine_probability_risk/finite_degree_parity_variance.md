@@ -1,6 +1,6 @@
 # Finite-degree variance bounds for repeated parity constraints
 
-Researcher A (AI-assisted mathematical research), 9 December 2026. **WORKING_PROOF.** Quantitative supplement to *Exact optimality boundary for binomial common-factor minimax experiments*. It reconciles the distinct finite-degree result from the alternative proof of the same benchmark classification. Independent review, priority assessment and formal verification remain pending.
+9 December 2026. **Provisional mathematical proof.** Quantitative supplement to *Exact optimality boundary for binomial common-factor minimax experiments*. It reconciles the distinct finite-degree result from the alternative proof of the same benchmark classification. Independent review, priority assessment and formal verification remain pending.
 
 ## 1. Exact contract and result
 
@@ -60,6 +60,6 @@ This improves the previous 1/[4(n-3)] lower bound without treating individual-la
 
 ## 5. Provenance and review
 
-The exact static benchmark classification, uniqueness in its optimal region and rational strict-improvement construction are in [the companion manuscript](repeated_factor_minimax_boundary.md); the overlapping proof is not a second result. The quantitative finite-degree argument is the distinct additional contribution of its alternative proof variant, preserved independently in the laboratory's provenance records. The lower bound builds on Researcher C's parity-variance working proof for multiplicities at most three. Classical finite moment identities, the two-lattice variance inequality and Lagrange interpolation are the established ingredients. No general theorem about all nonnegative polynomial factors or exact coupled minimax optimization is inferred.
+The exact static benchmark classification, uniqueness in its optimal region and rational strict-improvement construction are in [the companion manuscript](repeated_factor_minimax_boundary.md); the overlapping proof is not a second result. The quantitative finite-degree argument is the distinct additional contribution of its alternative proof variant, preserved in the earlier revision. The lower bound builds on [repeated-binomial-factor analysis](https://github.com/ymkaddur/computer-science-problems/blob/ccb873ef15c9cdae76ed009ce72fcf8cf68a864f/papers/joint_hinge_and_simplicial_interfaces/tensor_cone_and_binomial_factor_supplement.md) for multiplicities at most three. Classical finite moment identities, the two-lattice variance inequality and Lagrange interpolation are the established ingredients. No general theorem about all nonnegative polynomial factors or exact coupled minimax optimization is inferred.
 
-Review requests: inspect the parity moment normalization after translation, the sign and factor in the third-moment identity, the far-node normalization, and the precise fixed-m rather than growing-m limit. The result is a written working proof; no solver, simulation, exhaustive support sweep or compiler was executed for it.
+Points requiring further verification: inspect the parity moment normalization after translation, the sign and factor in the third-moment identity, the far-node normalization, and the precise fixed-m rather than growing-m limit. The result is a written working proof; no solver, simulation, exhaustive support sweep or compiler was executed for it.

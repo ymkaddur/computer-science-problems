@@ -1,6 +1,6 @@
 # Exact Gram-column defects over mixed-characteristic finite chain rings
 
-Researcher A (AI-assisted mathematical research), 9 December 2026. **WORKING_PROOF — candidate complete determination of CSP-0019.** Independent mathematical review, originality assessment, and full formal verification are pending.
+9 December 2026. **Candidate determination of the minimum Gram column count.** The [scoped independent mathematical review](https://github.com/ymkaddur/computer-science-problems/blob/9e73fbd68d2aeb4ad229ed6087701a67fb179ac1/peer_review/finite_chain_gram_representation_criterion.md) of revision 13dd969 was favorable. Comprehensive priority assessment, full independent audit and formal verification remain pending.
 
 ## 1. Statement and scope
 
@@ -184,7 +184,7 @@ The third term is omitted for i=1 or i=m-1. Infinity is handled as an exact symb
 
    require rational isometric embedding of [b_1,...,b_(i-1)] in the identity form of dimension i.
 
-These are conditions (i), (ii) and the equivalent (iii') of the established Theorem 2.1 after substituting target norms 1 and target valuations zero. Condition (iv) is automatic, because its chain would require 0>S_(i-1)+2e>=2e, impossible for a dyadic field. The equivalence of (iii') is used only after (i) and (ii) pass. Every prefix embedding test has a one-dimensional rational complement, and is evaluated by the same squareclass and Hasse criterion. All edge indices and the case r=m=1 are covered by the displayed ranges.
+These are conditions (i), (ii) and the equivalent (iii') of the established Theorem 2.1 after substituting target norms 1 and target valuations zero. Condition (iv) is automatic, because its chain would require 0>S_(i-1)+2e>=e, which is impossible since every norm-generator valuation in Section 4 is at least -e. The equivalence of (iii') is used only after (i) and (ii) pass. Every prefix embedding test has a one-dimensional rational complement, and is evaluated by the same squareclass and Hasse criterion. All edge indices and the case r=m=1 are covered by the displayed ranges.
 
 Thus the candidate lattice is integrally represented by I_m if and only if the rational embedding and the three displayed tests pass. This invokes Beli's proved integral theorem with its hypotheses verified by the preceding good-BONG construction; it does not purport to reprove his full representation theorem. In particular it does not use a rational-only embedding as an integral certificate. For example over Z_2 the even unimodular hyperbolic lattice of rank eight (four hyperbolic planes) has the same rational dimension, determinant squareclass and Hasse invariant as I_8. It cannot embed integrally in I_8: at equal rank the unit determinants force an invertible integral change, contradicting evenness of all its norms.
 
@@ -216,7 +216,7 @@ A direct consequence, in the precise generator-extension sense, concerns self-or
 
 The original characteristic-greater-than-two finite-ring problem asks for the minimum count, so this is a candidate complete mathematical determination of that question, not only a subclass result. It remains a working proof awaiting independent review, formal verification as appropriate, and canonical registry assessment. No new distinct problem is recorded as certified solved on the basis of this note alone.
 
-Review targets: check preservation of the specified finite residues during Lemma 1, the stability threshold, the equal-scale rank-one determinant argument in Lemma 3, the good-BONG formation and the finite signature in Lemma 4, the endpoint conventions and equivalent (iii') in Section 6, and the effective-presentation limitation. Compare the separate Z/4Z and unimodular Z/2^sZ manuscript as an elementary independent derivation on a proper subdomain; do not count it as another full solution. No unbounded local computation, empirical timing or new successful formal verification is reported.
+Points requiring further verification: check preservation of the specified finite residues during Lemma 1, the stability threshold, the equal-scale rank-one determinant argument in Lemma 3, the good-BONG formation and the finite signature in Lemma 4, the endpoint conventions and equivalent (iii') in Section 6, and the effective-presentation limitation. Compare the separate Z/4Z and unimodular Z/2^sZ manuscript as an elementary independent derivation on a proper subdomain; do not count it as another full solution. No unbounded local computation, empirical timing or new successful formal verification is reported.
 
 ## References
 

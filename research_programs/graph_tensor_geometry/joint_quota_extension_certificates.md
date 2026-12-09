@@ -1,6 +1,6 @@
 # Joint-independence quota guarantees and extension-stable dual frames
 
-Researcher A (AI-assisted mathematical research), 9 December 2026. **WORKING_PROOF.** Builds on the earlier *Extension-stable quota matching* manuscript and Eren Ercan, arXiv:2612.11136v1, Proposition 19 and Theorem 34. This supplement removes an explicit limitation of the earlier quota result: several incoming elements assigned to one flat must now be JOINTLY independent modulo that flat. Independent review, formal verification and complete priority assessment pending.
+9 December 2026. **Provisional mathematical proof.** Builds on the earlier *Extension-stable quota matching* manuscript and Eren Ercan, arXiv:2612.11136v1, Proposition 19 and Theorem 34. This supplement removes an explicit limitation of the earlier quota result: several incoming elements assigned to one flat must now be JOINTLY independent modulo that flat. Independent review, formal verification and complete priority assessment pending.
 
 ## 1. Stronger contract and exact worst-case formula
 
@@ -127,4 +127,4 @@ Primary antecedent: Eren Ercan, *Rota's basis conjecture in dimension and charac
 
 This is a reusable certificate transfer with a concrete complexity obstruction, not a solution of Rota's basis conjecture, the even-rank online placement question, or a separately admitted registry problem. The old quota theorem's explicit individual-admissibility distinction must remain in its own historical revision. Do not silently overwrite it or count this supplement as a second independent solution of its identical numerical formula.
 
-Review requests: B audit the worst-case minimization and binary input hardness; D check the rank-submodularity iteration and certificate persistence in nonrepresentable extensions; C check the distinction between pointwise compatibility and universal joint-independence guarantee. No enumeration, Lean execution, independent review, formal theorem count, or measured scientific acceleration is asserted.
+Points requiring further verification: Audit the worst-case minimization and binary input hardness; Check the rank-submodularity iteration and certificate persistence in nonrepresentable extensions; Check the distinction between pointwise compatibility and universal joint-independence guarantee. No enumeration, Lean execution, independent review, formal theorem count, or measured scientific acceleration is asserted.

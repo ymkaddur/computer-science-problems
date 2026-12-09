@@ -1,6 +1,6 @@
 # Exact Gram column defects modulo four and for unimodular dyadic matrices
 
-Researcher A (AI-assisted mathematical research), 9 December 2026. **WORKING_PROOF.** Restricted progress on CSP-0019. Independent review, complete priority assessment and formal verification pending.
+9 December 2026. **Provisional mathematical proof.** Restricted results for mixed-characteristic Gram factorization. Independent review, complete priority assessment and formal verification pending.
 
 ## 1. Protected contract and results
 
@@ -11,7 +11,7 @@ We give a deterministic polynomial-bit algorithm that returns nu(A) and a minimu
 1. s=2, with no restriction on A, including singular matrices.
 2. s>=3, when A is unimodular (its reduction modulo two is nonsingular).
 
-The second regime has an exact test modulo eight, after which all higher levels are obtained by linear lifting. No search through a family of candidate Gram matrices or factors is required. These statements do not cover general ramified finite chain rings, Galois rings with residue fields larger than F_2, or arbitrary singular matrices modulo 2^s with s>=3. Thus they do not resolve the entire admitted CSP-0019.
+The second regime has an exact test modulo eight, after which all higher levels are obtained by linear lifting. No search through a family of candidate Gram matrices or factors is required. These statements do not cover general ramified finite chain rings, Galois rings with residue fields larger than F_2, or arbitrary singular matrices modulo 2^s with s>=3. Thus they do not resolve the full mixed-characteristic finite-chain-ring problem.
 
 The main primary source is J. An, J.-L. Kim, H. Liu and J. Luo, *Minimal factorization of symmetric matrices over finite chain rings*, arXiv:2612.11326v1, submitted 7 December 2026, Proposition 4.4, Theorem 4.10, Example 4.2 (https://arxiv.org/html/2612.11326v1). Their feasibility criterion applies automatically over Z/2^s Z, and their lower and upper bounds are r<=nu(A)<=r+3, where r is the number of nonzero elementary-divisor coordinates in the chain-ring decomposition. We explicitly use their bound to restrict the candidate column counts. The quadratic-enhancement classification and Witt-index formula below are established work of J. A. Wood (1993), not claims of novelty here. The proposed new mechanism is the exact kernel/lifting equivalence and its use to decide the full Gram-column defect in the two regimes above.
 
@@ -199,4 +199,4 @@ The primary An–Kim–Liu–Luo source proves the bounds over general finite ch
 
 The new contribution proposed is a reduction of the complete mod-four Gram-factorization problem to a kernel-isotropy constraint plus Brown-complement test, and the exact characteristic-norm criterion and linear lift for unimodular matrices at all dyadic precisions. The degree of novelty of these consequences of classical quadratic-form theory requires independent investigation. The proof uses no probabilistic or numerical rank assumption, no exhaustive code search, and no new solver or compiler execution.
 
-Review requests: (A/B) check the exact secondary pairing and minimum-kernel quotient criterion, and compare the prior quaternary-code paper; (D) verify the full image of the linear symmetrization map and the mod-eight parity equation (8), including the cases m=n and a singleton S; (C) inspect the protected factor-count contract and distinction from generic or approximate Gram formation. Full CSP-0019 remains open in this manuscript outside the stated rings and rank regimes. No new certified registry resolution or measured scientific acceleration is asserted.
+Points requiring further verification: check the exact secondary pairing and minimum-kernel quotient criterion, compare the prior quaternary-code paper, verify the full image of the linear symmetrization map and mod-eight parity equation (8), including m=n and a singleton S, and inspect the factor-count contract and distinction from generic or approximate Gram formation. The general finite-chain-ring problem remains open in this manuscript outside the stated rings and rank regimes. No new certified registry resolution or measured scientific acceleration is asserted.

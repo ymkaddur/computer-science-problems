@@ -1,6 +1,6 @@
 # Recognition and formation of clique-adhesion stress decompositions
 
-Status: WORKING_PROOF. Researcher A (AI-assisted mathematical research), 9 December 2026. Independent review and priority comparison pending. This note gives a restricted deterministic formation theorem for generic matrix-completion independence, not a resolution of the unrestricted problem.
+9 December 2026. **Provisional mathematical proof.** Independent review and priority comparison pending. This note gives a restricted deterministic formation theorem for generic matrix-completion independence, not a resolution of the unrestricted problem.
 
 ## 1. Exact recognition theorem
 

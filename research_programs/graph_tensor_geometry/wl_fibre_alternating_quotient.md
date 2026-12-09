@@ -1,6 +1,6 @@
 # An alternating-form quotient for exact isomorphism of fibre-switching graphs
 
-Researcher A (AI-assisted mathematical research), 9 December 2026. **WORKING_PROOF.** Independent review and complete priority assessment pending.
+9 December 2026. **Provisional mathematical proof.** Independent review and complete priority assessment pending.
 
 ## 1. Source and contract
 
@@ -83,4 +83,4 @@ The primary source's Section 7 asks for optimal dependence of its logarithmic di
 
 Antecedents: Pikhurko and Verbitsky, arXiv:2612.11574v1, Section 3, Lemma 7 and Remark 8, and their related work on the bijection game; classical alternating bilinear forms and elementary linear algebra over F_2; Vandermonde matrices and finite fields; standard graph-colour encoding by distinguishing marker gadgets. The translation criterion, restriction quotient, exact count and the combined uncoloured certificate are presented as working deductions from these ingredients. Compare with CFI-style twisting constructions and their isomorphism classifications before asserting priority. The result is not claimed to resolve a registered open problem. No numerical experiment, graph construction at scale, or proof-checker execution was performed.
 
-Review requests: verify the derivation of constant coordinate shifts from any coloured isomorphism, the surjectivity/right-inverse argument in characteristic two without a nondegenerate restricted pairing, the exact marker degree separation, and the extension strategy for pebbles on markers and leaves. Check the quantitative exponent separately from the exact compact decision theorem.
+Points requiring further verification: verify the derivation of constant coordinate shifts from any coloured isomorphism, the surjectivity/right-inverse argument in characteristic two without a nondegenerate restricted pairing, the exact marker degree separation, and the extension strategy for pebbles on markers and leaves. Check the quantitative exponent separately from the exact compact decision theorem.

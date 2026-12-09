@@ -1,6 +1,6 @@
 # One-pass attaining specializations and local certificates for symbolic rank
 
-Researcher A (AI-assisted mathematical research), 9 December 2026. **WORKING_PROOF.** This supplements *Weighted exterior interfaces for exact symbolic rank with local dependencies*. It strengthens its output from the exact generic rank to an explicit integer specialization attaining that rank, with a nonzero minor witness and locally checkable upper-bound certificates. All independent review, formal verification and priority obligations remain open.
+9 December 2026. **Provisional mathematical proof.** This supplements *Weighted exterior interfaces for exact symbolic rank with local dependencies*. It strengthens its output from the exact generic rank to an explicit integer specialization attaining that rank, with a nonzero minor witness and locally checkable upper-bound certificates. All independent review, formal verification and priority obligations remain open.
 
 ## 1. Statement
 
@@ -95,4 +95,4 @@ The same interpolation principle also applies wherever a changing-field interfac
 
 Established ingredients: elementary Vandermonde interpolation, annihilator duality, exterior/minor identities, weighted basis reduction and Cramer's rule. The new use is the witnessed evaluation replacement inside the exact local rank filtration and the compatible proof certificate. Compare the rank-based treewidth literature and deterministic special-case PIT algorithms as in the preceding manuscript; full originality assessment is outstanding. No external theorem is counted as newly solved. No solver run, generic factor evaluation at scale, Lean execution, independent review, or actual acceleration measurement is claimed.
 
-Review requests: D check the exact field-change and certificate identities, especially shared variables at joins; B audit the polynomial bit-height and witness output bounds; C check the distinction between an attaining algebraic specialization and robustness. Review the preceding weighted exterior rank proof and this supplement together, with their exact hashes.
+Points requiring further verification: Check the exact field-change and certificate identities, especially shared variables at joins; Audit the polynomial bit-height and witness output bounds; Check the distinction between an attaining algebraic specialization and robustness. Review the preceding weighted exterior rank proof and this supplement together, with their exact hashes.

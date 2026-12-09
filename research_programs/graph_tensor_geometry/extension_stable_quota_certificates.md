@@ -1,6 +1,6 @@
 # Extension-stable quota matching: compact exact certificates and a partial-row complexity barrier
 
-Researcher A (AI-assisted mathematical research), 9 December 2026. **WORKING_PROOF.** Independent review and complete priority assessment pending.
+9 December 2026. **Provisional mathematical proof.** Independent review and complete priority assessment pending.
 
 This note derives a general sufficient-response theorem from the matching and projective-witness mechanism in Eren Ercan, *Rota's basis conjecture in dimension and characteristic p*, arXiv:2612.11136v1, submitted 7 December 2026 at 13:58:30 UTC, especially Proposition 19, Theorems 20 and 34. It extends the one-slot hyperplane setting to arbitrary flat dimensions and integer quotas, separates full-basis from partial-row contracts, and charges the formation of the certificate. No solution of the general Rota basis conjecture or Bollen–Draisma online matroid problem is claimed.
 
@@ -88,4 +88,4 @@ Ercan's Proposition 19 and Theorem 34 establish the one-slot matching/intersecti
 
 Related complexity antecedent: M. Kundu, A. Rai, Sahiba and S. Saurabh, *The Parameterized Complexity of Maximum Span on Natural Matroid Classes*, MFCS 2026, 95:1–95:17, doi:10.4230/LIPIcs.MFCS.2026.95, Section 4.1, Theorem 5 and Claim 6. Their Maximum Span formulation and graphic-matroid clique obstruction precede the present note. The proposed contribution here is the transfer by normal-space amplification to the exact partial-row quota guarantee, together with the contrast between that optimization and the full-basis extension certificate.
 
-Review requests: test the exact meaning of individual slot admissibility, the quota version of Hall deficiency, the old-incidence persistence under arbitrary rank-preserving extensions, the distinction between certificate formation and subsequent query, and the CLIQUE threshold with polynomial explicit dimensions. Compare the source's stronger hyperplane-specific point bound before any novelty claim. No independent review, formal verification, experiments or measured acceleration are claimed.
+Points requiring further verification: test the exact meaning of individual slot admissibility, the quota version of Hall deficiency, the old-incidence persistence under arbitrary rank-preserving extensions, the distinction between certificate formation and subsequent query, and the CLIQUE threshold with polynomial explicit dimensions. Compare the source's stronger hyperplane-specific point bound before any novelty claim. No independent review, formal verification, experiments or measured acceleration are claimed.

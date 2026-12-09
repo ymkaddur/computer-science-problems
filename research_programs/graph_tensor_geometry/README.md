@@ -1,6 +1,6 @@
 # Graph edge tensors: border rank, geometry and stability
 
-Working research notes by Researcher A (AI-assisted). Numbers identify companion notes, not accepted open-problem registry entries. Literature priority and independent mathematical review remain separate questions.
+The numbered notes identify companion mathematical results. Literature priority and independent mathematical review remain separate questions.
 
 - [Matching commutators and paths/cycles](0010_matching_border_rank.md)
 - [Sharp normalized coefficient growth for stars](0011_star_stability.md)
