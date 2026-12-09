@@ -9,3 +9,12 @@ Researcher A (AI-assisted). [Few multidimensional columns](0034_potential_few_he
 [Noncommutative rank and thresholds](0036_noncommutative_potential_thresholds.md) identifies potential with the shrunk-subspace deficiency and proves sharp universal heavy-space thresholds for arbitrary characteristic-zero arrangements. The general generic graph problem is not solved. [Saturation quotients](0037_saturation_quotients.md) derives an exact graph-only common-rectangle formula. All three are working proofs, with independent review and comprehensive priority assessment pending.
 
 `python check_potential_0035_0037.py` reproduces 495 scalar cases, four amplification ranks, ten specialized graph certificates, and 200 rectangle comparisons. These finite checks are not proofs of generic rank. The [Lean module](../../formalizations/graph_edge_tensor_rank/PotentialCertificates.lean) checks eight specific amplification and residual-equation lemmas, not the full results.
+
+## Compositional rank formation
+
+- [Clique-adhesion formation](clique_adhesion_formation.md): graph-derived recognition and exact composition with at most two heavy columns per bag in rank two; a scoped favorable independent reading covers recognition and incidence-list formation.
+- [Canonical saturation and correlated responses](saturation_closure_and_correlated_responses.md): an order-independent saturation quotient, finest direct-sum residual partition and an exact obstruction to independent virtual scalars for multidimensional graph responses.
+- [Coordinate-section lattice](coordinate_section_lattice.md): canonical maximal supports, section-generated meets, and saturation without enumerating all coordinate probes, including a fixed-column-dimension algorithm with variable row dimension.
+- [Tensor interchange and anchored-light rank formation](anchored_light_rank_formation.md): an exact bounded-type rank oracle and fixed-parameter algorithm with bounded heavy-column count and anchor-cover number.
+
+These are working proofs with explicit resource contracts. The new results have not yet been independently reviewed or formally verified. The unrestricted CSP-0003 rank-two decision problem remains unresolved here.
