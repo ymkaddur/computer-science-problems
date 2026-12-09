@@ -405,3 +405,36 @@ exact path multiplicities. They do not prove the field-code
 construction, causal-coupling probability bound, asymptotics, or
 source energy upper theorem. No Mathlib build, import-time retry of a
 failed heavy source, experimental run or resource escalation occurred.
+
+## Generation-3 B: bounded simple paths and quantitative propagation
+
+The extension of `Scientific/Inference/FiniteReachability.lean` was
+checked under the same Lean 4.33.1 one-thread, 27-second CPU/wall
+bound (one-second kill grace), 768 MiB systemd-cgroup and exclusive
+shared-lease policy. The first source
+`ecfd2fb587c101276e330c6a72e88267a5ac2b1549cafa105512a059ab715913`
+exited one (17:43:21.524216013Z through 17:43:23.985413624Z) because
+the induction hypothesis needed the endpoint argument. The next
+source `ad3b0049b01d1a53f5b80727d273a0c4ac14fde1ea801f1290a208c03781864a`
+exited one (17:44:46.128393116Z through 17:44:48.539004151Z) on an
+unused-argument warning treated as an error. Neither receives credit.
+A subsequent attempt was blocked by the shared lease before execution;
+the other owner's lease was not modified.
+
+The final exact source SHA-256
+`f90c45744d630845764fbfae2d9ed63fe1287ce903b5d64f275f480bef939cf5`
+passed from 17:46:36.120651337Z through 17:46:38.286396952Z, exit zero.
+The six earlier graph declarations were replayed, and three additional
+representative declarations printed:
+
+| Declaration | Axioms |
+|---|---|
+| Path.exists_bounded_list | propext, Classical.choice, Quot.sound |
+| ListedPath.propagate_bound | none |
+| uniform_propagation_to_target | propext, Classical.choice, Quot.sound |
+
+No sorryAx occurs. Count three new representative declarations, not
+nine new declarations. The last theorem uses monotonicity only along
+the iterated bound, not a global expansiveness assumption. The
+ordered-field scalar instantiation and `FinitePacketAlgebra.lean`
+are working candidates; no heavy Mathlib replay was performed.

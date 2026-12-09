@@ -60,3 +60,33 @@ vanishing conditions are sufficient, not necessary; the corrected obstruction
 criterion is recorded separately in
 [`protected_exact_reductions.md`](../research_programs/structural_foundations/protected_exact_reductions.md).
 That correction does not affect the discrete CSP-0019 review.
+
+## B integration check, 2026-12-09
+
+The canonical integrator compared the effective-DVR decision criterion at
+`7e5ec80e82a74e45529654681205eb74c9f3c267` against Beli's
+[representation theorem](https://arxiv.org/abs/1905.04552v2), Theorem 2.1
+and equivalent condition (iii'), and the
+[integral classification theorem](https://arxiv.org/abs/0903.3726v1),
+Theorem 3.1. The source pages containing the endpoint conditions were
+inspected, including the displayed inequalities. The
+[finite-chain range theorem](https://arxiv.org/abs/2612.11326v1),
+Theorem 4.10, supplies the external r through r+3 range. In particular,
+the exceptional prefix test cannot be dropped merely because the
+target is an identity lattice.
+
+One local justification of condition (iv) required repair. The
+previous text asserted S_(i-1)>=0, which need not hold for a projected
+BONG norm of an integral dyadic lattice. The already formed good BONG
+has valuations mu(t) and 2t-mu(t) at scale t>=0, with
+t<=mu(t)<=t+e. Consequently all S_j>=-e, and the antecedent of (iv)
+requires 0>S_(i-1)+2e>=e>0. The canonical text now uses this valid
+bound. The representation test itself and its output do not change.
+
+This is a targeted source/endpoint check, not a second comprehensive
+independent review of the complete constructive algorithm. The
+supplied-DVR input model, the predecessor review, the original
+authorship and the stated external dependencies remain controlling.
+The owner's recorded bounded kernel checks and reference-core
+self-test are retained at their stated scopes; the integrator did
+not rerun them or execute the local-field backends.
