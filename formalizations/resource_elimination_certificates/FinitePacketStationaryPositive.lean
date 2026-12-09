@@ -1,3 +1,4 @@
+import resource_elimination_certificates.FinitePacketStationaryKernel
 import Scientific.Inference.FiniteReachability
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.Defs
@@ -5,7 +6,7 @@ import Mathlib.Algebra.Order.Ring.Abs
 /-!
 # Strictly positive normalized stationary rows from a nonzero fixed row
 
-The matrix convention is row-stochastic: `sum_j M i j = 1`, and rows act on the right, `(z M)_j = sum_i z_i M_i j`. The irreducibility premise is strong connectivity of the positive-entry graph. The theorem is parameterized by the already-established nonzero fixed-row equation so it composes with the finite-dimensional kernel result in `FinitePacketOccupation`.
+The matrix convention is row-stochastic: `sum_j M i j = 1`, and rows act on the right, `(z M)_j = sum_i z_i M_i j`. The irreducibility premise is strong connectivity of the positive-entry graph. The final recurrent-class adapter obtains the nonzero fixed rows internally from `FinitePacketStationaryKernel.stationaryKernel_nontrivial`.
 
 
 This module isolates the ordered-field part of the finite stationary-row
@@ -15,8 +16,7 @@ transition matrix preserves total mass. Irreducibility propagates positivity
 from one nonzero coordinate to every coordinate. The row is then normalized
 by its strictly positive total mass.
 
-Existence of the initial nonzero invariant row is a separate finite-dimensional
-rank-nullity obligation; it is deliberately an explicit hypothesis here.
+The scalar theorem exposes a nonzero fixed row as an explicit input; the recurrent-class theorem below discharges that input by finite-dimensional rank-nullity.
 -/
 
 namespace ResourceEliminationCertificates.FinitePacketStationaryPositive
@@ -229,8 +229,48 @@ theorem exists_positive_stationary_rows_for_classes
       (fun a => p₀ a * M a c i j)
       (fun a ha => mul_nonneg (le_of_lt (hp₀ a)) (hM a c i j)))
     (hrows c) (hirr c) (hexists c))
+
+/-- The nonzero fixed-row premise follows from the already isolated
+finite-dimensional rank-nullity theorem for a row-stochastic block. -/
+private theorem exists_nonzero_fixed_row_from_kernel
+    [Nonempty T] (M : T → T → K)
+    (hrows : ∀ i, (∑ j, M i j) = 1) :
+    ∃ z : T → K, (∀ j, rowStep M z j = z j) ∧ z ≠ 0 := by
+  have hker := FinitePacketStationaryKernel.stationaryKernel_nontrivial M hrows
+  obtain ⟨z, hz, hzne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker
+  refine ⟨z, ?_, hzne⟩
+  intro j
+  have hj : z j - rowStep M z j = 0 := by
+    simpa [FinitePacketStationaryKernel.rowAction,
+      FinitePacketStationaryKernel.rowStep, rowStep] using
+        congrFun (LinearMap.mem_ker.mp hz) j
+  exact (sub_eq_zero.mp hj).symm
+
+/-- Complete recurrent-class stationary-row construction: the nonzero fixed
+rows are obtained internally from the finite-dimensional kernel theorem, then
+absolute values, irreducibility and normalization produce positive stationary
+probability rows for every actual finite class subtype. -/
+theorem exists_positive_stationary_rows_for_classes_from_kernel
+    {I C : Type*} [Fintype I] [Fintype C]
+    {R : C → Type*} [∀ c, Fintype (R c)]
+    (rep : ∀ c, R c)
+    (p₀ : I → K) (M : I → ∀ c, R c → R c → K)
+    (hp₀ : ∀ a, 0 < p₀ a)
+    (hM : ∀ a c i j, 0 ≤ M a c i j)
+    (hrows : ∀ c i, (∑ j, mixedClassKernel p₀ M c i j) = 1)
+    (hirr : ∀ c i j, Path (fun a b => 0 < mixedClassKernel p₀ M c a b) i j) :
+    ∃ sigma : ∀ c, R c → K,
+      ∀ c, (∀ i, 0 < sigma c i) ∧
+        (∑ i, sigma c i) = 1 ∧
+        ∀ j, rowStep (mixedClassKernel p₀ M c) (sigma c) j = sigma c j := by
+  letI : ∀ c, Nonempty (R c) := fun c => ⟨rep c⟩
+  apply exists_positive_stationary_rows_for_classes p₀ M hp₀ hM hrows hirr
+  intro c
+  exact exists_nonzero_fixed_row_from_kernel
+    (mixedClassKernel p₀ M c) (hrows c)
 end ResourceEliminationCertificates.FinitePacketStationaryPositive
 
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.absRow_fixed
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_row_of_nonzero_fixed
 #print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_rows_for_classes
+#print axioms ResourceEliminationCertificates.FinitePacketStationaryPositive.exists_positive_stationary_rows_for_classes_from_kernel
