@@ -88,4 +88,5 @@ roots = [
   "Scientific.Inference.FiniteLaw",
   "Scientific.Inference.OccupationChart",
   "Scientific.Inference.SparseFiber",
+  "Scientific.Inference.StoppedOccupation",
 ]

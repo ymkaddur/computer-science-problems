@@ -155,3 +155,20 @@ The same Lean 4.33.1 and Mathlib revision accepted twelve further declarations w
 | interval_width_decoder_formulations/WidthCore.lean | width_payoff_additive, fractional_violation_iff, top_sum_upper, top_sum_attainment, path_potential_sound |
 
 Final files exited zero; axiom dependencies were contained in propext, Classical.choice and Quot.sound. The finite-field geometric identity is valid whenever its explicit root and nonidentity hypotheses hold. The period lemma proves the necessary vanishing of a coefficient under a nontrivial translation phase. The hull criterion is formalized for submodules, not the whole Cayley--Hamilton and cycle-power proof. The interval lemmas certify finite-sum, threshold and path inequalities, not the integer-optimization implementation. Cumulative checked B declarations: 108. Full mathematical and priority review of the new papers is pending.
+
+## Attempted stopped-occupation check: no elaboration
+
+On 2026-12-09 a single bounded attempt was made to check the initial
+`Scientific/Inference/StoppedOccupation.lean` candidate with the existing
+Lean 4.33.1 executable. The attempted source SHA-256 was
+`7B6473975F5FE8B1589D6E519217D54F44C6FCF4A8B494DC70025AB5742B9B23`.
+The shared computation lease was acquired atomically and released after the
+process exited. Limits were one thread, a 24-second wall/CPU bound, a 768 MiB
+address-space cap and the existing prebuilt dependency cache.
+
+The Lean runtime terminated before source elaboration with
+`failed to create thread`, exit code 6, after 0.159 seconds. No declaration,
+axiom print, import, or package target was checked. The source subsequently
+received proof-script robustness edits and remains a working candidate. This
+attempt adds zero verified declarations and does not change any historical
+verification count.
