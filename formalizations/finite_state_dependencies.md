@@ -53,3 +53,22 @@ The pinned Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474 supplies th
 Section 8 of the sparse manuscript works directly on the fixed-atom conditional tail, and uses an entropy-of-mixture upper bound to choose an explicit strictly positive alternative. This removes the need to formalize entropy continuity at the sparse boundary for CSP-0028. The reference mass existence, graph and Cesàro instantiation, mixture entropy inequality and final decision linkage are still required. No local kernel check of this new bridge is claimed.
 
 This map uses the source-intelligence transfer credited in [the provenance record](../PROVENANCE.md). Source-model reuse avoids duplicating established mathematics but does not discharge new hypothesis alignment, proof formation, verification, or priority costs.
+
+## Actual graph and complete written CSP-0028 argument
+
+[FiniteReachability.lean](Scientific/Inference/FiniteReachability.lean)
+now verifies the support-graph decomposition, terminal-class closure and
+internal paths, and transient-subtype exit paths, independently of Mathlib.
+[AffineKernelChart.lean](Scientific/Inference/AffineKernelChart.lean) is the
+uncompiled bridge from strictly positive symbol mixtures to these paths and
+to the explicit s-1 feature index (the removed class representative replaces
+the single normalization coordinate). It connects the finite packet
+equations to the sparse endpoint without assuming a stationary-law equality.
+
+[Section 9](../research_programs/constructive_resource_elimination/sparse_indistinguishability_and_entropy_thresholds.md#9-complete-written-proof-of-the-intermediate-level-state-bound)
+supplies the complete written lower and upper argument in the original
+model, including a quantitative stationary-residual estimate for Cesàro
+convergence, the fixed-atom entropy separation, and threshold conversion.
+The [independent upper-source review](../peer_review/reverse_hierarchy_threshold_transfer.md)
+checks C's actual estimator and its use for the promise. Fresh independent
+review of B's new lower argument and full formal linkage remain required.

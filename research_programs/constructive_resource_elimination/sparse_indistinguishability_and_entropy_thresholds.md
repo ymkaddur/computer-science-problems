@@ -203,3 +203,101 @@ If \(s<N2^{-\varepsilon/w}\), then \(L=\log_2(N/s)\) satisfies \(L>\varepsilon/w
 Such an integer exists by exponential decay. This gives a fully positive \(p_\lambda\) with entropy strictly below \(\alpha\log_2 n-\varepsilon\), and identical limiting Cesàro state law to the reference. In particular the strict separation is derived on the protected input domain without evaluating the state law at the sparse boundary. A fixed decision event would have probability at least \(1-\delta\) at the reference and at most \(\delta\) at the alternative under the very same limiting law. The ordinary-time limsup bound implies these Cesàro bounds by averaging a finite prefix and an eventually bounded tail. They contradict \(\delta<1/2\).
 
 This proves the same finite-\(n\) lower bound of Corollary 2 with explicit positive alternatives and a shorter set of analytic dependencies. Neither the construction of the real reference weight nor the displayed choice of \(k\) is a claimed polynomial-bit algorithm on arbitrary transcendental input data. The separate upper bound is the reverse hierarchical estimator at error \(\varepsilon/3\), thresholded by a fixed state decision. Full kernel linkage of the reference entropy, finite mixture inequality, actual chart and original asymptotic decision contract remains open. This section is a proof refinement, not a new certified problem or priority claim.
+
+## 9. Complete written proof of the intermediate-level state bound
+
+The following gives the end-to-end mathematical argument for CSP-0028 in the source model, including its finite graph and real-limit steps. It incorporates Sections 6–8, the stopped-occupation/trace manuscript's entrance law, and the separately attributed reverse-hierarchical estimator. This is a working mathematical proof, not a completed independent certification or an end-to-end Lean result.
+
+**Theorem 3.** Fix \(0<\alpha<1\), \(\varepsilon>0\), \(0<\delta<1/2\), and \(n\ge2\). Let \(S^*(n;\alpha,\varepsilon,\delta)\) be the least allocated state count of a fixed-initial, homogeneous randomized finite-state machine, using one fresh iid input symbol per transition, with a fixed binary state decision. Require error at most \(\delta\) in the pointwise ordinary-time limsup on each law in the two promises
+\[
+ H(p)=\alpha\log_2 n,\qquad H(p)\le\alpha\log_2 n-\varepsilon.
+\]
+Then, with \(w\in(0,(n-1)/n)\) the solution of \(h_2(w)+w\log_2(n-1)=\alpha\log_2 n\),
+\[
+ S^*(n;\alpha,\varepsilon,\delta)\ge(n-1)2^{-\varepsilon/w}.
+\]
+For fixed \(\alpha,\varepsilon,\delta\), the order is \(\Theta(n)\) as \(n\to\infty\). The lower bound also holds for the weaker limiting Cesàro error contract. The upper construction below has a uniform \(O(n)\) sufficient ordinary sample count at those fixed tolerances.
+
+### A. Actual reachable graph and a finite reference packet
+
+Write \(K_a(i,j)\) for the conditional probability of a transition \(i\to j\) on symbol \(a\). Private randomization is included in these row-stochastic matrices and no additional random seed is kept without being counted as state. Independence of the next iid symbol and the fresh transition randomness gives the ordinary state transition matrix \(P(p)=\sum_a p_a K_a\). The initial law \(\xi\) is the point mass at the predetermined initial state. For positive \(p\),
+\[
+ P(p)_{ij}>0\quad\Longleftrightarrow\quad
+       K_a(i,j)>0\text{ for some }a.
+\]
+The forward implication follows because a finite sum of nonnegative terms can be positive only when some term is positive, and the reverse because every \(p_a>0\). Restrict to the set \(U\) reachable from the initial state by these edges, including the initial state. Every outgoing edge from \(U\) stays in \(U\), so this restriction preserves the stochastic rows and every actual ordinary state law. Its size \(s\) satisfies \(1\le s\le S\). It is the same restriction for every positive \(p\).
+
+On \(U\) use the reflexive transitive path relation. Mutual reachability is an equivalence relation, since paths concatenate. Call a vertex terminal when every vertex reachable from it can return to it. This property is constant on mutual-reachability classes and a terminal class is closed under every outgoing edge. To see that each vertex reaches a terminal class, list all vertices of \(U\) once. Begin at the vertex in question; for each listed vertex that is reachable from the current vertex, move to it, and otherwise retain the current vertex. Each move follows reachability, so the final vertex is reachable from the start. If a previously examined vertex \(b\) is reachable from the final vertex, it was reachable at the time it was examined (the final vertex is reachable from the then-current one). At that time the scan moved to \(b\); consequently \(b\) reaches the final vertex. Thus the final vertex is terminal. This proves existence without any numerical transition calculation. A path from a nonterminal vertex to a terminal one has a first edge into a terminal class, and its preceding part stays nonterminal. In particular every nonterminal vertex can reach a row with a positive exit.
+
+Let \(T\) be the nonterminal vertices and \(C_1,\ldots,C_c\) the terminal classes, with \(c\ge1\). There are no edges from a class to any other part of the partition. All internal class paths stay in that class by closure. Hence the block form \(Q,R_j,M_j\) of Section 6 holds for the *actual* restricted matrix, and each \(M_j\) is a stochastic irreducible matrix. The purely graph-theoretic assertions above are proved in the kernel-checked, Init-only [FiniteReachability.lean](../../formalizations/Scientific/Inference/FiniteReachability.lean): its covering-list theorem does not assume strong connectivity or exclude isolated vertices. The ordered-field mixture and numerical positive-path instantiation are separate formal steps.
+
+Choose any positive reference \(p^0\). If \(T\) is nonempty, choose one finite exit path for each \(i\in T\), let \(L\ge1\) be the maximum of their lengths, and let \(b>0\) be the minimum product of the edge probabilities on those paths at \(p^0\). Such products are positive and at most one. Following the selected path forces exit within \(L\) steps with probability at least \(b\); because the destination class is closed, no later return to \(T\) is possible. Equivalently each row sum of \(Q(p^0)^L\) is at most \(1-b\). For any nonnegative row \(v\) on \(T\), its mass is nonincreasing under multiplication by \(Q\); successive blocks of \(L\) steps multiply that mass by at most \(1-b\). Thus the series \(x^0=\sum_{t\ge0}\xi_T Q(p^0)^t\) converges componentwise, with total at most \(L/b\). Finite sums commute with its limit, giving \(x^0=\xi_T+x^0 Q(p^0)\). For \(T=\varnothing\) take the empty vector, with total zero. This supplies a finite nonnegative reference certificate without forming a matrix inverse.
+
+For each class \(C_j\), a stationary probability row exists: take any probability row supported on the class and Cesàro-average its successive products by \(M_j(p^0)\). These averages lie in a compact finite-dimensional simplex. Their stationarity defect is the difference of two probability rows divided by the number of terms, so every convergent subsequence has a stationary probability limit. Denote one by \(\sigma_j^0\). Some coordinate is positive by normalization. For any stationary nonnegative row \(v\), a positive coordinate \(v_i\) implies \(v_\ell\ge v_i M_{i\ell}>0\) at each positive outgoing edge \(i\to\ell\). Following the internal paths shows that \(\sigma_j^0\) is strictly positive.
+
+### B. The chart and its quantitative ordinary-time law
+
+Choose a representative in each \(C_j\) and designate one class \(C_c\). Use one feature for every transient coordinate \(\ell\), with symbol value \(\sum_{i\in T} x_i^0 K_a(i,\ell)\); one feature for each class \(j<c\), with symbol value \(\sum_{i\in T,\,\ell\in C_j}x_i^0 K_a(i,\ell)\); and one feature for each nonrepresentative class coordinate \(\ell\in C_j\), with symbol value \(\sum_{i\in C_j}(\sigma_j^0)_i K_a(i,\ell)\). The number of features is exactly
+\[
+ |T|+(c-1)+\sum_j(|C_j|-1)=s-1.
+\]
+Impose equality of their expectations at \(p\) and \(p^0\) and normalization of \(p\). This is an actual affine constraint matrix in the input probabilities. Its transient equations give \(x^0=\xi_T+x^0Q(p)\). Conservation in Section 7 gives equality of the last class flux, and row stochasticity gives equality of every omitted class stationarity coordinate. These conclusions also hold for empty \(T\), one class, or singleton classes. In particular all \(\sigma_j^0\) remain strictly positive stationary rows of the corresponding blocks at every positive point of the chart.
+
+For such \(p\), write \(v_t=\sum_{k<t}\xi_TQ(p)^k\). The finite certificate identity \(v_t+x^0Q(p)^t=x^0\) bounds all \(v_t\) by \(x^0\), and the sequence increases componentwise. Completeness of the real numbers gives a limit \(y\le x^0\); the identity \(v_{t+1}=\xi_T+v_t Q(p)\) gives \(y=\xi_T+yQ(p)\). The nonnegative difference \(d=x^0-y\) satisfies \(d=dQ(p)\). Conservation yields \(\sum_i d_i(1-\sum_\ell Q_{i\ell})=0\). If \(d_i>0\), stationarity propagates positivity along the transient path to an exit row proved in part A. That exit contributes a strictly positive summand, a contradiction. Thus \(v_t\to x^0\). This is precisely the occupation-certificate argument; it never requires inverting the candidate block.
+
+The absorption mass of \(C_j\) is
+\[
+ \beta_j=\xi(C_j)+x^0R_j(p)\mathbf 1 .
+\]
+Indeed at time \(t\) the class mass is the initial class mass plus \(v_t R_j(p)\mathbf1\), since an exit into a closed class cannot leave it. The limit is \(\beta_j\), and conservation gives \(\sum_j\beta_j=1\). The chart fixes these masses, including the last one. Let \(X=x^0\mathbf1\). With \(\mu_t=\xi P(p)^t\) and \(\bar\mu_H=H^{-1}\sum_{t<H}\mu_t\), the average transient mass is at most \(X/H\), and
+\[
+ \sum_j\bigl(\beta_j-\bar\mu_H(C_j)\bigr)=\bar\mu_H(T)\le X/H .
+\]
+All summands on the left are nonnegative.
+
+**Quantitative stationary residual lemma.** For a stochastic irreducible block \(M\) on a nonempty finite class \(C\), let \(\sigma\) be a strictly positive stationary probability row. Put \(l=|C|-1\), \(\sigma_{\min}=\min_i\sigma_i>0\) and
+\[
+ W_{ji}=\sigma_i M_{ij}/\sigma_j,\qquad
+ \gamma=\min\{W_{ji}:W_{ji}>0\}.
+\]
+Every row of \(W\) sums to one, so \(\gamma\in(0,1]\). For an arbitrary signed real row \(v\) on \(C\), let \(r=v-vM\) and \(\eta=\max_j |r_j|/\sigma_j\). Write \(f_i=v_i/\sigma_i\), \(A=\max_i f_i\), \(d_i=A-f_i\). Then \(d_i\ge0\), some \(d_j=0\), and
+\[
+ \sum_iW_{ji}d_i=d_j+r_j/\sigma_j\le d_j+\eta.
+\]
+For an edge \(i\to j\), this gives \(d_i\le(d_j+\eta)/\gamma\). Every vertex has a path of length at most \(l\) to a maximum-ratio vertex, since loops in a path can be erased. Induction backwards along that path bounds each \(d_i\) by \(\eta\sum_{k=1}^l\gamma^{-k}\le\eta l\gamma^{-l}\). A singleton class has \(l=0\) and zero deviation. The number \(v\mathbf1=\sum_i\sigma_i f_i\) is a convex combination of the \(f_i\), so
+\[
+ \|v-(v\mathbf1)\sigma\|_1
+ \le l\gamma^{-l}\eta
+ \le \frac{l\gamma^{-l}}{\sigma_{\min}}\max_j |r_j|.
+\]
+For \(r=0\) this also proves uniqueness of the normalized stationary law, and even that every signed invariant row is its scalar multiple.
+
+Apply the lemma to \(v=\bar\mu_H|_{C_j}\). The finite telescoping identity \(\bar\mu_HP-\bar\mu_H=(\mu_H-\xi)/H\) gives
+\[
+ r=\bar\mu_H|_T R_j(p)+(\xi|_{C_j}-\mu_H|_{C_j})/H,
+ \qquad \max_\ell|r_\ell|\le(X+1)/H.
+\]
+The preceding estimate and the class mass bounds imply
+\[
+ \left\|\bar\mu_H-(0,\beta_1\sigma_1^0,\ldots,\beta_c\sigma_c^0)\right\|_1
+ \le \frac{2X+(X+1)\sum_j l_j\gamma_j^{-l_j}/(\sigma_j^0)_{\min}}{H}.
+\]
+All constants are finite for the particular positive \(p\). They may be arbitrarily large as \(p\) approaches a boundary; this is neither a uniform mixing bound nor a sample-efficient tester guarantee. The calculation proves the required real convergence without a further compactness argument for each candidate and without an aperiodicity assumption. Most importantly, the vector on the left is the same limiting state law at every positive point of the chart. The quantitative residual lemma also applies to other approximately invariant rows; its proof uses only positivity, finite maxima and paths, not a spectral gap.
+
+### C. The protected entropy promises
+
+Take \(N=n-1\) and the reference \(p^0=(1-w,w/N,\ldots,w/N)\). The function \(h_2(w)+w\log_2 N\) is continuous on \([0,N/n]\), equals zero at zero and \(\log_2 n\) at \(N/n\), and has strictly positive derivative \(\log_2(N(1-w)/w)\) in the interior. This proves existence and uniqueness of the stated \(w\). Fix the first mass; the remaining conditional tail is a probability vector. Its \(s-1\) feature expectations have the same form after subtracting the first contribution and dividing by \(w>0\). The feature-count argument in Section 8, with normalization included once, provides a tail \(\rho_*\) supported on \(1\le m\le s\) symbols with exactly the reference feature expectations. All points \(\rho_\lambda=(1-\lambda)\rho_*+\lambda u_N\) for \(0<\lambda<1\) remain in the fiber and are strictly positive. Thus their full laws \(p_\lambda=(1-w,w\rho_\lambda)\) have the common limiting state law proved in part B.
+
+For completeness the entropy bound on the positive tail follows by considering the joint law of a binary mixture selector \(Z\) and tail symbol \(Y\): \(H(Y)\le H(Y,Z)=h_2(\lambda)+(1-\lambda)H(\rho_*)+\lambda H(u_N)\). Both the chain rule and the inequality hold at zero joint probabilities by the convention \(0\log 0=0\); nonnegativity of conditional entropy proves the inequality. On a support of size \(m\), Jensen for the logarithm gives \(H(\rho_*)\le\log_2 m\). The distinguished atom yields \(H(p_\lambda)=h_2(w)+wH(\rho_\lambda)\). This gives exactly the deficit in Section 8. If \(S<N2^{-\varepsilon/w}\), then \(m\le s\le S\), so \(D=\log_2(N/S)>\varepsilon/w\). For \(\lambda=2^{-k}\), \(h_2(\lambda)\le(k+2)2^{-k}\) since \(-(1-\lambda)\ln(1-\lambda)\le\lambda\) and \(1/\ln2<2\). Exponential decay lets us choose an integer \(k\ge1\) with \(2^{-k}(D+k+2)<D-\varepsilon/w\). Hence \(H(p_\lambda)<\alpha\log_2 n-\varepsilon\), a genuine alternative with full support.
+
+Let \(A\subseteq U\) be the set of states declaring the equality hypothesis. Under the null, \(\limsup_t(1-\mu_t(A))\le\delta\); under the alternative, \(\limsup_t\mu_t(A)\le\delta\). For a bounded real sequence with limsup at most \(\delta\), given any \(\zeta>0\) all sufficiently late terms are at most \(\delta+\zeta\); its finite prefix contributes a vanishing fraction to its averages. Therefore the respective limiting Cesàro probabilities of \(A\) are at least \(1-\delta\) and at most \(\delta\). Part B says these probabilities are equal. Since \(\delta<1/2\), this is impossible. The lower bound follows. It covers the case of an empty alternative automatically (the strict sparsity inequality would then be impossible for \(S\ge1\)). From \(h_2(w)\in[0,1]\) and its defining equality, \(w\to\alpha\) as \(n\to\infty\); hence for fixed parameters the lower bound is linear. The proof uses the real reference distribution only as an existential adversary; it neither requires a rational representation of its entropy nor changes the unknown-law contract.
+
+### D. Matching upper bound and review boundary
+
+Use the reverse hierarchical entropy estimator of the [exact published source](../../papers/reverse_hierarchical_entropy/editions/20261209/main.tex), Theorem 1, with the whole alphabet as the coarse cell and the \(n\) input symbols as fine cells. Its accuracy parameter is \(\varepsilon/3\), coefficient sum is one and confidence parameter is \(\delta\). Its proof uses a padded binary hierarchy with at most \(n2^{-r}\) allocated parent labels at reversed layer \(r\); a single fresh input selects the parent, and a fixed count of subsequent accepted samples supplies iid conditional child bits. The selection-weighted waiting bound is uniform even at rare parents, since a selected parent of mass \(a>0\) costs mean \(m/a\) after selection with probability \(a\), and a zero-mass parent is never selected. Trials use fresh iid observations and private coins after their finite stopping times. The plug-in binary entropy bias is at most \(1/(m\ln2)\); a dyadic output coin approximates it, and Hoeffding controls the fixed trial average. This creates a bounded layer estimate with the accuracy and failure budgets of equations (10)–(11).
+
+The allocated selection and collection states keep the layer, the rounded previous accumulator, trial/success counters, and in a collection state the parent and accepted/child-one counters. No uncharged time counter or parent memory survives a layer. In the exact source's schedule \(\alpha_r=\alpha_0 2^{-\lfloor r/16\rfloor}\), the total rounding and layer-error bound is \(65\alpha_0\le65\min(1,\varepsilon/3)/128<\varepsilon/3\). Summing the allocated state bounds gives a constant (at fixed accuracy and confidence) times \(n\), because the series \(\sum_r(r+1)^3 2^{-r+7\lfloor r/16\rfloor}\) converges. The expected total ordinary sample count is also \(O(n)\), using \(\sum_r(r+1)2^{-r+3\lfloor r/16\rfloor}\); this charges the full rejection waits. Absorption gives a fixed decoder in every state and terminal failure probability at most \(\delta/2\). At every deterministic ordinary time \(t\ge 2T_*/\delta\), where \(T_*\) is the uniform expected completion bound, the error is at most \(\delta/2+T_*/t\le\delta\). There is no algorithmic need to know when absorption has occurred from outside the machine.
+
+Define the test's fixed binary state decision to declare the null exactly when the estimator's stored output exceeds \(\alpha\log_2 n-\varepsilon/2\). On a successful estimate (absolute error at most \(\varepsilon/3\)), its value at a null is at least \(\alpha\log_2 n-\varepsilon/3\), strictly above the threshold; on an alternative it is at most \(\alpha\log_2 n-2\varepsilon/3\), strictly below. Thus all promised inputs satisfy the required risk without adding any states or altering the update. The fixed-tolerance bound follows. Arbitrary real fixed constants are allowed by the mathematical machine model; if a finite rational program representation is desired, a rational threshold inside the strict margin suffices. No uniform bit-complexity claim about arbitrary real tolerance inputs is needed.
+
+The primary statement is Berg–Ordentlich–Shayevitz, [arXiv:2406.06312v3](https://arxiv.org/html/2406.06312v3), equations (1)–(3) and Section VII. The paper explicitly proposes the intermediate-level two-hypothesis test, not only uniformity. This proof retains its ordinary-time asymptotic model. A scoped independent review of the upper source, including the state inventory and zero-mass stopping cases, is [recorded separately](../../peer_review/reverse_hierarchy_threshold_transfer.md). The present author cannot independently review the new lower argument. Earlier reviews concern earlier proof versions, and the new quantitative residual lemma, actual chart and complete assembly need fresh adversarial review. The verified graph theorem is one substantive dependency; the ordered-field and real-analytic instantiation, actual source-law semantics, sparse-fiber kernel, entropy identities and complete decision theorem are not yet locally kernel-verified. No new distinct certified resolution or exhaustive priority claim is asserted.

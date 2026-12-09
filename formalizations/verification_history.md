@@ -202,3 +202,45 @@ or axiom print was produced. The owned shared computation lease was released
 after observed exit. No verification credit is assigned. The dependent
 `SparseFiberDimension.lean` bridge remains uncompiled; no repeated or
 larger-budget check is inferred or authorized by this receipt.
+
+## Generation-3 B: finite support-graph decomposition
+
+The Init-only source `Scientific/Inference/FiniteReachability.lean` was
+checked with Lean 4.33.1 on 2026-12-09. Each invocation used the existing
+toolchain, one thread, the shared computation lease, a 27-second wall timeout
+with one-second kill grace, and a systemd user cgroup with
+MemoryMax=805306368 bytes, MemorySwapMax=0 and TasksMax=32. No package build,
+installation or dependency download was performed.
+
+The initial four-declaration version (SHA-256
+`aab50711f8b974033d2414b6afe0f6994972b9b5a3c9e23fa88efcc574db3e11`)
+exited zero from 16:45:31.930433479Z through 16:45:32.302971306Z.
+The first subtype-extension attempt (SHA-256
+`06782f4dbf2b028512c2234c87873c9ec5bd048b51e7b4acd641b8b11b5b244f`)
+exited one from 16:50:12.226027991Z through 16:50:14.444151383Z
+because of an invalid anonymous constructor in the subtype proof.
+No verification credit is assigned to that failed run.
+
+The final corrected source (SHA-256
+`e78a7a115da3f5efbb48f84746d87278d943a3410019cacce8009573cd221971`)
+exited zero from 16:50:53.671153301Z through 16:50:55.913333008Z.
+Its representative axiom prints reported:
+
+| Declaration | Axioms |
+|---|---|
+| path_iff_of_edge_iff | none |
+| terminal_edge_closed | none |
+| terminal_class_internal_paths | none |
+| reaches_terminal | propext, Classical.choice, Quot.sound |
+| transient_path_to_exit | propext, Classical.choice, Quot.sound |
+| transient_subtype_exit | propext, Classical.choice, Quot.sound |
+
+No sorryAx occurs in the successful final run. All three invocations released
+their owned leases after exit. These checks cover finite directed
+reachability, closed terminal classes and the existence of an exit path on the
+actual transient subtype. The six representative declarations are a new
+verified component, separate from the historical 108-declaration record.
+The ordered-field mixture, numerical occupation and affine chart, real-limit
+argument, entropy deficit and full statistical decision statement remain
+outside this kernel check. The new `AffineKernelChart.lean` is an uncompiled
+working candidate. The existing Mathlib import timeout has not been resolved.

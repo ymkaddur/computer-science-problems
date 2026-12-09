@@ -85,10 +85,12 @@ roots = [
 name = "InferenceCertificates"
 srcDir = "formalizations"
 roots = [
+  "Scientific.Inference.FiniteReachability",
   "Scientific.Inference.FiniteLaw",
   "Scientific.Inference.OccupationChart",
   "Scientific.Inference.SparseFiber",
   "Scientific.Inference.SparseFiberDimension",
+  "Scientific.Inference.AffineKernelChart",
   "Scientific.Inference.StoppedOccupation",
 ]
 
