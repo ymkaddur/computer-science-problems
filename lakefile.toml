@@ -89,6 +89,7 @@ roots = [
   "Scientific.Inference.FiniteSelectorLaw",
   "Scientific.Inference.FiniteLaw",
   "Scientific.Inference.OccupationChart",
+  "Scientific.Inference.FinitePacketAlgebra",
   "Scientific.Inference.SparseFiber",
   "Scientific.Inference.SparseFiberDimension",
   "Scientific.Inference.AffineKernelChart",

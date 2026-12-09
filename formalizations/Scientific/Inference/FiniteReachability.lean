@@ -200,6 +200,129 @@ theorem transient_subtype_exit (edge : V → V → Prop) (vertices : List V)
   refine ⟨⟨x, hx'⟩, ⟨y, hy⟩, ?_, hxy⟩
   exact hp.map (fun _ _ h => h.1)
 
+/-! ## Simple paths and quantitative propagation
+
+The existing reachability relation does not retain a path length. For
+quantitative occupation certificates, retain a list of the visited
+vertices, excluding the starting vertex. Erasing loops gives a witness
+whose length is strictly smaller than the size of any covering list.
+The numerical residual inequality is a separate scalar instantiation.
+-/
+
+inductive ListedPath (edge : V → V → Prop) : V → List V → V → Prop
+  | refl (a : V) : ListedPath edge a [] a
+  | cons {a b c : V} {xs : List V} :
+      edge a b → ListedPath edge b xs c → ListedPath edge a (b :: xs) c
+
+theorem ListedPath.toPath {edge : V → V → Prop} {a b : V} {xs : List V}
+    (p : ListedPath edge a xs b) : Path edge a b := by
+  induction p with
+  | refl a => exact Path.refl a
+  | cons h _ ih => exact Path.cons h ih
+
+/-- Every encountered vertex has a suffix of the given walk. The suffix
+also retains the no-repetition property when the given walk is simple. -/
+theorem ListedPath.simpleSuffix {edge : V → V → Prop} {a b : V} {xs : List V}
+    (p : ListedPath edge a xs b) (hs : List.Nodup (a :: xs))
+    (v : V) (hv : v ∈ a :: xs) :
+    ∃ ys, ListedPath edge v ys b ∧ List.Nodup (v :: ys) := by
+  induction p with
+  | refl a =>
+    have he : v = a := by simpa using hv
+    subst v
+    exact ⟨[], ListedPath.refl a, hs⟩
+  | @cons a c b xs hac hcb ih =>
+    rcases List.mem_cons.mp hv with he | hv
+    · subst v
+      exact ⟨c :: xs, ListedPath.cons hac hcb, hs⟩
+    · exact ih (List.nodup_cons.mp hs).2 hv
+
+/-- Loop erasure on a finite path, without choosing a shortest path
+by an external optimization theorem. -/
+theorem Path.exists_simple_list {edge : V → V → Prop} {a b : V}
+    (p : Path edge a b) :
+    ∃ xs, ListedPath edge a xs b ∧ List.Nodup (a :: xs) := by
+  induction p with
+  | refl a => exact ⟨[], ListedPath.refl a, by simp⟩
+  | @cons a c b hac _ ih =>
+    obtain ⟨xs, hp, hn⟩ := ih
+    classical
+    by_cases ha : a ∈ c :: xs
+    · exact hp.simpleSuffix hn a ha
+    · exact ⟨c :: xs, ListedPath.cons hac hp, List.nodup_cons.mpr ⟨ha, hn⟩⟩
+
+/-- Actual witness path of length at most card(vertices)-1. Duplicates
+in the supplied covering list are harmless; use a nodup enumeration for
+the cardinality bound. -/
+theorem Path.exists_bounded_list {edge : V → V → Prop} {a b : V}
+    (p : Path edge a b) (vertices : List V) (cover : ∀ v, v ∈ vertices) :
+    ∃ xs, ListedPath edge a xs b ∧ xs.length < vertices.length := by
+  obtain ⟨xs, hp, hn⟩ := p.exists_simple_list
+  classical
+  have hl := hn.length_le_of_subset (fun v _ => cover v)
+  exact ⟨xs, hp, by simpa [List.length_cons, Nat.lt_iff_add_one_le] using hl⟩
+
+section Propagation
+
+variable {K : Type v} [LE K]
+
+/-- Iterate an abstract scalar bound transformer. In the stationary
+residual application the transformer is t ↦ (t+η)/γ, with γ>0. -/
+def propagate (step : K → K) : Nat → K → K
+  | 0, x => x
+  | n + 1, x => step (propagate step n x)
+
+theorem propagate_mono_length (step : K → K)
+    (hle : ∀ x : K, x ≤ x)
+    (htrans : ∀ {x y z : K}, x ≤ y → y ≤ z → x ≤ z)
+    (x : K)
+    (hinc : ∀ k, propagate step k x ≤ propagate step (k + 1) x)
+    {n m : Nat} (h : n ≤ m) :
+    propagate step n x ≤ propagate step m x := by
+  induction h with
+  | refl => exact hle _
+  | step h ih => exact htrans ih (hinc _)
+
+/-- Propagate a local inequality backwards along an actual walk.
+This proof requires only the displayed order and monotonicity laws,
+so no real-analysis import or duplicated ordered-field library is needed. -/
+theorem ListedPath.propagate_bound {edge : V → V → Prop}
+    (f : V → K) (step : K → K)
+    (htrans : ∀ {x y z : K}, x ≤ y → y ≤ z → x ≤ z)
+    (hmono : ∀ {x y : K}, x ≤ y → step x ≤ step y)
+    (hlocal : ∀ a b, edge a b → f a ≤ step (f b))
+    {a b : V} {xs : List V} (p : ListedPath edge a xs b) (bound : K)
+    (hb : f b ≤ bound) :
+    f a ≤ propagate step xs.length bound := by
+  induction p with
+  | refl a => exact hb
+  | cons h _ ih =>
+    exact htrans (hlocal _ _ h) (hmono (ih hb))
+
+/-- A fixed reachable target yields a common finite-horizon residual
+bound at every source. This includes singleton and periodic classes.
+For a nonnegative scalar carrier use the monotone expansive map
+(t+η)/γ with 0<γ≤1; no stationarity or spectral-gap assumption is hidden
+inside this path theorem. -/
+theorem uniform_propagation_to_target (edge : V → V → Prop)
+    (vertices : List V) (cover : ∀ v, v ∈ vertices)
+    (target : V) (reach : ∀ a, Path edge a target)
+    (f : V → K) (step : K → K)
+    (hle : ∀ x : K, x ≤ x)
+    (htrans : ∀ {x y z : K}, x ≤ y → y ≤ z → x ≤ z)
+    (hmono : ∀ {x y : K}, x ≤ y → step x ≤ step y)
+    (hlocal : ∀ a b, edge a b → f a ≤ step (f b))
+    (bound : K) (hb : f target ≤ bound) :
+    (∀ k, propagate step k bound ≤ propagate step (k + 1) bound) →
+    ∀ a, f a ≤ propagate step (vertices.length - 1) bound := by
+  intro hinc a
+  obtain ⟨xs, hp, hn⟩ := (reach a).exists_bounded_list vertices cover
+  have hl : xs.length ≤ vertices.length - 1 := by omega
+  exact htrans (hp.propagate_bound f step htrans hmono hlocal bound hb)
+    (propagate_mono_length step hle htrans bound hinc hl)
+
+end Propagation
+
 end Scientific.Inference.FiniteReachability
 
 #print axioms Scientific.Inference.FiniteReachability.path_iff_of_edge_iff
@@ -208,3 +331,6 @@ end Scientific.Inference.FiniteReachability
 #print axioms Scientific.Inference.FiniteReachability.transient_path_to_exit
 #print axioms Scientific.Inference.FiniteReachability.terminal_class_internal_paths
 #print axioms Scientific.Inference.FiniteReachability.transient_subtype_exit
+#print axioms Scientific.Inference.FiniteReachability.Path.exists_bounded_list
+#print axioms Scientific.Inference.FiniteReachability.ListedPath.propagate_bound
+#print axioms Scientific.Inference.FiniteReachability.uniform_propagation_to_target
