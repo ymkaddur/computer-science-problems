@@ -23,4 +23,6 @@ Historical review attribution, original peer-authored documents, and their match
 
 For entropy estimation, favorable scoped mathematical reviews of the reverse hierarchy were recorded by A, B and D; the harmonic supplement also received B's scoped review. C reviewed the sparse endpoint, finite-state information budget, and counter-free quadrature at their stated scopes. These records do not replace formal verification or comprehensive priority assessment. The independently recovered upstream BOS formalization and the remaining proof obligations are mapped in the [finite-state dependency record](formalizations/finite_state_dependencies.md).
 
+The direct occupation–absorption theorem is a subsequent B extension, with its finite conservation formalization still awaiting a kernel check. The recent imprecise-chain source informed the separately specified row comparison; the occupation-measure LP is classical. Neither the prior entropy reviews nor the reviews of the weighted-ratio and fixed-moment manuscripts extend automatically to these new statements.
+
 Rights in external sources remain governed by the respective upstream notices. No repository-wide reuse license is inferred from public visibility.
