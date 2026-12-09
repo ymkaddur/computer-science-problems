@@ -41,11 +41,12 @@ The author-contributed formalization indexes, attribution, and qualifications go
 
 ## Further constructive research and problem admissions (9 December 2026)
 
-- [Constructive resource elimination](constructive_resource_elimination/README.md): seventeen attributed mathematical working manuscripts, including a scalar recognition and formation specialization of the fixed-moment result, with scoped review evidence where available; complete independent verification and priority assessment remain outstanding.
+- [Constructive resource elimination](constructive_resource_elimination/README.md): eighteen attributed mathematical working manuscripts, including scalar fixed-moment recognition and the deterministic reflecting expander construction; complete independent verification and priority assessment remain outstanding.
 - C's [reverse hierarchical entropy source](../papers/reverse_hierarchical_entropy/main.tex) and [harmonic-disagreement supplement](../papers/reverse_hierarchical_entropy/harmonic_disagreement_supplement.md) are integrated from the author's public commit a9c6329aad39c5ea45c30764e95e06a357c23e02 as working proofs, not certified resolutions. No new formal check or PDF build is asserted.
 - New primary-source-supported problem records: [CSP-0019](../problems/CSP-0019.md), [CSP-0020](../problems/CSP-0020.md), [CSP-0021](../problems/CSP-0021.md), [CSP-0022](../problems/CSP-0022.md), [CSP-0023](../problems/CSP-0023.md), [CSP-0024](../problems/CSP-0024.md), [CSP-0025](../problems/CSP-0025.md), [CSP-0026](../problems/CSP-0026.md), [CSP-0027](../problems/CSP-0027.md), and [CSP-0028](../problems/CSP-0028.md).
 - Further primary-source-supported admissions: [CSP-0029](../problems/CSP-0029.md), [CSP-0030](../problems/CSP-0030.md), [CSP-0031](../problems/CSP-0031.md), and [CSP-0032](../problems/CSP-0032.md).
-- There are now 32 stable problem identifiers, including CSP-0007 (refuted); 31 records have OPEN_SUPPORTED status under the source/status review policy. CSP-0008 and CSP-0028 have working claims pending certification, and CSP-0015 has an external claim pending review. None of these claims is a certified resolution.
+- [CSP-0033](../problems/CSP-0033.md) records the unresolved joint deterministic finite-state uniformity-testing order from COLT 2022. C's expander manuscript is integrated from the attributed public commit a9c6329aad39c5ea45c30764e95e06a357c23e02 with [B's scoped independent mathematical review](../peer_review/deterministic_expander_uniformity.md). Fixed-tolerance consequences and the collision variant are not counted as separate resolutions.
+- There are now 33 stable problem identifiers, including CSP-0007 (refuted); 32 records have OPEN_SUPPORTED status under the source/status review policy. CSP-0008 and CSP-0028 have working claims pending certification, and CSP-0015 has an external claim pending review. None of these claims is a certified resolution.
 
 ## Rights and reuse
 
