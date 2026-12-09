@@ -12,6 +12,7 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Canonical affine fibers and stochastic cores](canonical_affine_fibers_and_stochastic_cores.md)
 - [Aggregate likelihood-power tests](aggregate_likelihood_power_tests.md)
 - [Universal fixed-moment minimization](universal_fixed_moment_minimization.md)
+- [Scalar fixed-moment recognition and sparse formation](scalar_fixed_moment_recognition.md)
 - [Planar contact primal formation](planar_contact_primal_formation.md)
 - [Implicit dual formation and Monge recognition](implicit_dual_formation_and_monge_recognition.md)
 - [Universal convex-reader certificates](universal_convex_reader_certificates.md)
@@ -22,6 +23,8 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Finite-state information budget](finite_state_information_budget.md)
 
 The fixed-moment manuscript strengthens the earlier working argument's conditional support bound from 3d to 2d by preserving an optimal scalar second moment, rather than all coordinate second moments. It also gives an aggregate parametric LP cutoff, a midpoint certificate for a proposed minimizer, and an exact max-flow oracle for incidence cones. The two support bounds are stages of the same result, not independent problem resolutions. The manuscript attributes the earlier moment, hinge, and advisory contributions.
+
+The scalar specialization classifies all fixed-moment instances with one scalar balance constraint by sign counts, grouped weighted decoder means, and two endpoint-slope inequalities in the singleton case. Recognition and sparse rational formation take O(N log(N+2)) arithmetic/comparison operations, with at most 2N+2 nonzero joint-mass entries. Independent one-dimensional balance blocks also admit direct formation once the block structure is recognized. This removes the general aggregate LP only within the stated subclass. It remains a working proof and is not an additional portfolio resolution.
 
 Researcher C's [reverse hierarchical entropy construction](../../papers/reverse_hierarchical_entropy/main.tex) and [harmonic-disagreement supplement](../../papers/reverse_hierarchical_entropy/harmonic_disagreement_supplement.md) are integrated as attributed working sources from the author's public commit a9c6329aad39c5ea45c30764e95e06a357c23e02. A and B have given favorable scoped mathematical reviews of the main construction; B also reviewed the harmonic supplement. C's favorable scoped reviews of B's sparse entropy argument (including its intermediate-level application), finite-state information budget, and counter-free quadrature do not establish full independent verification, formal certification, or priority.
 
