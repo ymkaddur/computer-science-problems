@@ -172,3 +172,34 @@ Every summand is nonnegative. If \(d_i>0\) and \(Q_{ij}>0\), stationarity gives 
 For clarity, if the normalized affine constraints on \(n\) probabilities have rank at most \(k\), and a point has support of cardinality \(m>k\), the restriction to those \(m\) columns has a nonzero null vector \(h\) by rank-nullity. The normalization row forces \(\sum_i h_i=0\), so a nonzero \(h\) has both signs. The step \(t=\min_{h_i<0}p_i/(-h_i)>0\) preserves the equations and nonnegativity, creates at least one zero, and leaves previous zero coordinates zero. Repeating decreases the integer support size until it is at most \(k\). The line segment excluding the endpoint is strictly positive and stays in the chart. These statements hold over the reals; for rational data the polynomial bit accounting of Section 6 still applies. No bit-complexity claim about the transcendental entropy-level reference is needed for the real lower bound.
 
 The finite identities, positive-path obstruction and dominated-solution uniqueness are expressed as working Lean declarations in [OccupationChart.lean](../../formalizations/Scientific/Inference/OccupationChart.lean); the support-decreasing pivot, its iteration conditional on the null-direction interface, and positive-segment closure are expressed in [SparseFiber.lean](../../formalizations/Scientific/Inference/SparseFiber.lean). The finite algebra is generic over ordered fields, rather than restricted to rational transition data. These are unverified candidates; real monotone convergence, reference existence, the graph and stationary-law instantiation, rank-to-direction and the entropy estimate still require formal linkage. Classical substochastic-chain and support-reduction arguments are antecedents, not a claim of independent priority. This extension has not received an independent review.
+
+## 8. Feature-count sparsification and explicit positive entropy alternatives
+
+The dependence step in Section 7 need not be developed again in a separate linear algebra library. For a finite alphabet \(I\) and a list \(J\) of features, form the column \(a_i=(1,(A_{ji})_{j\in J})\) in the function space on \(\{\ast\}\sqcup J\). Its dimension is \(|J|+1\). If the positive support \(S\) of a probability vector has more than \(|J|+1\) elements, the indexed family \((a_i)_{i\in S}\) is linearly dependent, even when some columns coincide. Extend a nonzero dependence by zero outside \(S\), and change its sign if necessary so one coefficient is negative. The normalization coordinate gives zero sum, and the other coordinates give zero feature changes. Thus the support-decreasing pivot applies, and induction gives an endpoint of support at most \(|J|+1\). This is the usual Carathéodory argument, specialized to a fixed indexed alphabet and the actual chart equations.
+
+The working module [SparseFiberDimension.lean](../../formalizations/Scientific/Inference/SparseFiberDimension.lean) connects this argument to the exact pinned Mathlib declarations LinearIndependent.fintype_card_le_finrank, Module.finrank_pi, and Fintype.not_linearIndependent_iff, reusing the existing pivot and positive-segment proof. The separate [Carathéodory source](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/Convex/Caratheodory.lean) supplies the established geometric counterpart; it is not counted as new mathematics. The local candidate proves the row-count version, sufficient for the explicit \(s-1\) chart of Section 6, rather than a stronger bound in terms of its actual rank. Neither local sparse-fiber module has been kernel-checked.
+
+For the intermediate-level promise, the distinguished atom can also be fixed before forming the sparse law. Let \(N=n-1\), let \(w\in(0,1)\) be the unique tail mass on the increasing branch in Corollary 2, and use the reference law \(p^0=(1-w,w u_N)\), where \(u_N\) is uniform. In the actual observer chart, normalization is separate and at most \(s-1\) features are required. On the fixed-atom slice \(p=(1-w,w\rho)\), each chart equation is exactly the corresponding affine equation in the conditional tail law \(\rho\) (subtract the fixed atom's contribution and divide by \(w\)). Apply the feature-count theorem directly on the \(N\) tail symbols to obtain \(\rho_*\) with \(1\le m=|\operatorname{supp}\rho_*|\le s\). This avoids adding a distinguished-atom row and subsequently subtracting its support contribution. The resulting total support is still at most \(s+1\), not a new improvement in its worst-case size.
+
+To exhibit an actual strictly positive alternative without invoking entropy continuity on a zero-coordinate face, take
+\[
+ \rho_\lambda=(1-\lambda)\rho_*+\lambda u_N,\qquad
+ p_\lambda=(1-w,w\rho_\lambda),\qquad 0<\lambda<1.
+\]
+The law \(p_\lambda\) stays in the chart and has every coordinate positive. Introduce the Bernoulli selector of the mixture solely as an entropy proof variable, not a machine state. The chain rule and nonnegative conditional entropy give
+\[
+ H(\rho_\lambda)\le h_2(\lambda)
+                +(1-\lambda)\log_2 m+\lambda\log_2 N,
+\]
+where \(h_2\) is binary entropy, with \(-0\log 0=0\). Using \(H(p^0)=h_2(w)+w\log_2 N=\alpha\log_2 n\), we obtain
+\[
+ H(p^0)-H(p_\lambda)\ge
+ w\left((1-\lambda)\log_2(N/m)-h_2(\lambda)\right).
+\]
+If \(s<N2^{-\varepsilon/w}\), then \(L=\log_2(N/s)\) satisfies \(L>\varepsilon/w\). For \(\lambda=2^{-k}\), \(k\ge1\), the elementary inequality \(-(1-\lambda)\ln(1-\lambda)\le\lambda\) gives \(h_2(\lambda)\le (k+2)2^{-k}\). Choose any integer \(k\ge1\) such that
+\[
+ 2^{-k}(L+k+2)<L-\varepsilon/w.
+\]
+Such an integer exists by exponential decay. This gives a fully positive \(p_\lambda\) with entropy strictly below \(\alpha\log_2 n-\varepsilon\), and identical limiting Cesàro state law to the reference. In particular the strict separation is derived on the protected input domain without evaluating the state law at the sparse boundary. A fixed decision event would have probability at least \(1-\delta\) at the reference and at most \(\delta\) at the alternative under the very same limiting law. The ordinary-time limsup bound implies these Cesàro bounds by averaging a finite prefix and an eventually bounded tail. They contradict \(\delta<1/2\).
+
+This proves the same finite-\(n\) lower bound of Corollary 2 with explicit positive alternatives and a shorter set of analytic dependencies. Neither the construction of the real reference weight nor the displayed choice of \(k\) is a claimed polynomial-bit algorithm on arbitrary transcendental input data. The separate upper bound is the reverse hierarchical estimator at error \(\varepsilon/3\), thresholded by a fixed state decision. Full kernel linkage of the reference entropy, finite mixture inequality, actual chart and original asymptotic decision contract remains open. This section is a proof refinement, not a new certified problem or priority claim.

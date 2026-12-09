@@ -185,3 +185,20 @@ axiom print, import, or package target was checked. The source subsequently
 received proof-script robustness edits and remains a working candidate. This
 attempt adds zero verified declarations and does not change any historical
 verification count.
+
+## Sparse-fiber check: bounded timeout
+
+The existing Lean 4.33.1 executable and cached Mathlib revision
+`0df444a360eaa60ab8c11dca51a86af692955474` were selected and the dependency
+revision and exact source hash were checked. The attempted source was
+`Scientific/Inference/SparseFiber.lean`, SHA-256
+`a192f8fd2643f4d62a8226226b7a6b7c2567d6c3df7ad44a95c15bba5c6f53e9`.
+The single bounded check started at 2026-12-09T16:36:51.364689491Z and ended at
+2026-12-09T16:37:17.445381935Z, with exit code 124. The enforced systemd user
+cgroup had MemoryMax=805306368 bytes, MemorySwapMax=0 and TasksMax=32; the
+invocation used one Lean thread, a 27-second timeout with one-second kill
+grace, and no package build or dependency download. No theorem diagnostic
+or axiom print was produced. The owned shared computation lease was released
+after observed exit. No verification credit is assigned. The dependent
+`SparseFiberDimension.lean` bridge remains uncompiled; no repeated or
+larger-budget check is inferred or authorized by this receipt.
