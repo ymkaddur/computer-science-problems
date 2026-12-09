@@ -155,3 +155,16 @@ The same Lean 4.33.1 and Mathlib revision accepted twelve further declarations w
 | interval_width_decoder_formulations/WidthCore.lean | width_payoff_additive, fractional_violation_iff, top_sum_upper, top_sum_attainment, path_potential_sound |
 
 Final files exited zero; axiom dependencies were contained in propext, Classical.choice and Quot.sound. The finite-field geometric identity is valid whenever its explicit root and nonidentity hypotheses hold. The period lemma proves the necessary vanishing of a coefficient under a nontrivial translation phase. The hull criterion is formalized for submodules, not the whole Cayley--Hamilton and cycle-power proof. The interval lemmas certify finite-sum, threshold and path inequalities, not the integer-optimization implementation. Cumulative checked B declarations: 108. Full mathematical and priority review of the new papers is pending.
+
+## Generation-3 A: Gram correction and finite-precision equivalence
+
+On 2026-12-09, two `Init`-only sources were checked independently with the existing Lean 4.33.1 toolchain. Each run used one Lean thread, warnings as errors, a 28-second wall timeout, a 28-second CPU limit, and a systemd user cgroup with `MemoryMax=805306368`, `MemorySwapMax=0` and `TasksMax=32`. No package build, dependency download or toolchain installation occurred.
+
+| File | Representative axiom prints | Result |
+|---|---|---|
+| `Scientific/Algebra/FinitePrecision.lean` | `finite_contraction_schedule`, `finiteCoordinateEquivSchedule`, `finite_precision_normal_form_schedule`, `finite_doubling_contraction` | Exit 0; all four depend on no axioms. |
+| `Scientific/Algebra/GramLifting.lean` | `gram_add_scale`, `gram_correction_of_cross`, `gram_lift_of_quadratic_vanishes`, `gram_lift_square_zero` | Exit 0; all four depend on no axioms. |
+
+The successful finite-precision run was `2026-12-09T16:16:45.931434839Z` through `16:16:48.267956081Z`. Two earlier source-level failures were corrected: unavailable equivalence syntax under `Init`, then the absence of `Equiv`; no theorem from those runs is counted. The successful bilinear run was `2026-12-09T16:24:04.714381285Z` through `16:24:04.997146645Z`. Its immediately preceding run exposed one unclosed definitional unfolding of `gram`; adding `rfl` closed that goal without changing the statement or assumptions.
+
+These checks certify the displayed abstract bilinear correction and finite logical inversion statements. They do not certify the separate `MatrixGramLifting.lean` candidate, the existence of split-surjectivity certificates, dyadic valuation gains, compatible lift enumeration, good-BONG classification, Beli's integral representation theorem, lattice saturation, the complete CSP-0019 decision criterion or a minimum-factor constructor. The checked declarations are an A contribution and are not added to B's historical cumulative declaration count.

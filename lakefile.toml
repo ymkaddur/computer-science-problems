@@ -89,3 +89,11 @@ roots = [
   "Scientific.Inference.OccupationChart",
   "Scientific.Inference.SparseFiber",
 ]
+
+[[lean_lib]]
+name = "GramCertificates"
+srcDir = "formalizations"
+roots = [
+  "Scientific.Algebra.GramLifting",
+  "Scientific.Algebra.FinitePrecision",
+]
