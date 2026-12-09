@@ -63,6 +63,27 @@ theorem Trace.length_le_defect {system : SaturationSystem}
       exact Nat.succ_le_of_lt
         (Nat.lt_of_le_of_lt ih (system.progress edge))
 
+/-- If every saturation edge lowers the charged defect by at least `drop`,
+then the complete trace costs at most the initial defect divided by that drop.
+The multiplicative form avoids division and is the exact estimate used when an
+index-`q` enlargement lowers the determinant valuation by two. -/
+theorem Trace.length_mul_le_defect {system : SaturationSystem}
+    (drop : Nat)
+    (edgeDrop : ∀ {x y : system.State}, system.Step x y →
+      system.defect y + drop ≤ system.defect x)
+    {x : system.State} (trace : Trace system x) :
+    trace.length * drop ≤ system.defect x := by
+  induction trace with
+  | done witness =>
+      simp [Trace.length]
+  | @step x y edge tail ih =>
+      calc
+        (Trace.step edge tail).length * drop =
+            tail.length * drop + drop := by
+              simp [Trace.length, Nat.add_mul]
+        _ ≤ system.defect y + drop := Nat.add_le_add_right ih drop
+        _ ≤ system.defect x := edgeDrop edge
+
 /-- Construct the complete saturation trace. The recursion is computational:
 `next` is the represented candidate selected by the supplied finite search. -/
 def buildTrace (system : SaturationSystem)
@@ -91,6 +112,16 @@ theorem buildTrace_length_le_defect (system : SaturationSystem)
     (buildTrace system x hx).length ≤ system.defect x :=
   Trace.length_le_defect _
 
+/-- Fixed-drop specialization for the generated saturation trace. -/
+theorem buildTrace_length_mul_le_defect (system : SaturationSystem)
+    [DecidablePred system.terminal]
+    (drop : Nat)
+    (edgeDrop : ∀ {x y : system.State}, system.Step x y →
+      system.defect y + drop ≤ system.defect x)
+    (x : system.State) (hx : system.represented x) :
+    (buildTrace system x hx).length * drop ≤ system.defect x :=
+  Trace.length_mul_le_defect drop edgeDrop _
+
 /-- Completeness of `next` implies that a represented state with no represented
 strict successor is terminal. This is the abstract form of “no accepted
 index-q enlargement implies primitive representation.” -/
@@ -108,5 +139,7 @@ theorem terminal_of_no_represented_step (system : SaturationSystem)
 end Scientific.Algebra.FiniteSaturation
 
 #print axioms Scientific.Algebra.FiniteSaturation.Trace.length_le_defect
+#print axioms Scientific.Algebra.FiniteSaturation.Trace.length_mul_le_defect
 #print axioms Scientific.Algebra.FiniteSaturation.buildTrace_length_le_defect
+#print axioms Scientific.Algebra.FiniteSaturation.buildTrace_length_mul_le_defect
 #print axioms Scientific.Algebra.FiniteSaturation.terminal_of_no_represented_step

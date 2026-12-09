@@ -255,10 +255,41 @@ Three further `Init`-only modules were checked under the same Lean 4.33.1, one-t
 | `Scientific/Algebra/DefectCoset.lean` | `sameAt_refl`, `sameAt_symm`, `sameAt_trans` | Exit 0; all three depend on no axioms. |
 | `Scientific/Algebra/MinimumTransfer.lean` | `minimumFactor`, `feasible_iff` | Exit 0; both depend on no axioms. |
 
-The successful saturation run was `2026-12-09T16:36:49.699455438Z` through `16:36:50.100789022Z`. Its first run exposed only an over-general universe declaration and unavailable `Init` tactics; those interface defects were removed before the successful check. The defect-coset run was `2026-12-09T16:42:03.048520810Z` through `16:42:05.107700339Z`. The minimum-transfer run was `2026-12-09T16:45:37.096278296Z` through `16:45:37.431119235Z`; its first run exposed only the same universe linter and an unavailable `Nonempty.map` convenience declaration.
+The successful saturation run was `2026-12-09T16:36:49.699455438Z` through `16:36:50.100789022Z`. Its first run exposed only an over-general universe declaration and unavailable `Init` tactics; those interface defects were removed before the successful check. The defect-coset run was `2026-12-09T16:42:03.048520810Z` through `16:42:05.107700339Z`; the extended-defect revision was rechecked successfully from `17:11:57.501472999Z` through `17:11:57.877485428Z`. The minimum-transfer run was `2026-12-09T16:45:37.096278296Z` through `16:45:37.431119235Z`; its first run exposed only the same universe linter and an unavailable `Nonempty.map` convenience declaration.
 
 After adding the reusable `SplitCorrection` package, `GramLifting.lean` was rechecked from `2026-12-09T16:44:29.332400597Z` through `16:44:31.279495680Z`. The original four declarations and the new `split_gram_correction` and `split_gram_lift_square_zero` all printed as axiom-free.
 
 The full `MatrixGramLifting.lean` candidate and the reduced `MatrixSplitCross.lean` bridge were each tried once with one thread, 28 seconds, `MemoryMax=1073741824`, no swap, and Lean allocator bound 960 MiB. They timed out at `2026-12-09T16:39:34.271582734Z` and `16:41:30.548188522Z` respectively, without a theorem or axiom result. The limit was not raised beyond the common-charter ceiling. These timeouts do not alter the unchecked status of the concrete matrix specialization.
 
 `FiniteSaturation` certifies the generic well-founded recursion only after a domain supplies a complete represented successor selector, strict defect decrease, terminal constructor and witness pullback. `DefectCoset` certifies the abstract quotient relation only after a domain supplies the exponent-two squareclass laws and defect-threshold closure. `MinimumTransfer` assumes the factor-to-lift and lift-to-factor maps. None of these modules proves the corresponding dyadic lattice hypotheses.
+
+## Generation-3 A closure continuation: orbit, precision and structural foundations
+
+Eight dependency-light sources were checked under the same Lean 4.33.1, one-thread, warning-as-error, 28-second and 768 MiB systemd-cgroup policy. No package build, dependency download or toolchain installation occurred.
+
+| File | New checked declarations | Result |
+|---|---|---|
+| `Scientific/Algebra/FiniteSaturation.lean` | `Trace.length_mul_le_defect`, `buildTrace_length_mul_le_defect` | Exit 0; dependencies are limited to standard `propext`. |
+| `Scientific/Algebra/DefectCoset.lean` | `good_listProduct`, with `DefectSquareclass.ofExtendedDefect` forming threshold closure from an extended relative defect whose square class has value infinity | Exit 0; printed theorem axiom-free. |
+| `Scientific/Algebra/PrecisionBudget.lean` | `output_le_working`, `stabilization_le_working`, `survives_two_divisions`, `inclusion_error_margin` | Exit 0; the two `max` simplification statements use standard `propext`; the two loss inequalities are axiom-free. |
+| `Scientific/Algebra/OrbitMultiplicity.lean` | `residual_le_four`, `residual_add_transferred`, `background_total_preserved`, `exists_compressed_multiplicity`, `reachBy_blocks`, `canonical_reachable` | Exit 0 after correcting the initial arithmetic-only normalization; the final theorem proves an actual sequence of legal six-copy reflections. No `sorryAx`; arithmetic rewriting reports only standard `propext` where applicable. |
+| `Scientific/Algebra/SixCopyReflection.lean` | `fiveOneTotal_eq`, `reflect_repeated`, `reflect_background`, `reflect_involutive` | Exit 0; no `sorryAx`; the involution statement is axiom-free and simplification statements use standard `propext`. |
+| `Scientific/Algebra/BongAlternation.lean` | `adjacent_sum_le`, `reverse_adjacent_sum_le` | Exit 0; only standard `propext` is reported. |
+| `Scientific/Algebra/ScaledOrthogonality.lean` | `normalized_transform_forces_unit`, `no_normalization_of_nonunit` | Exit 0; both axiom-free. |
+| `Scientific/Foundations/CommonQuotient.lean` | `commonRepresentation_iff_sensorDecoders`, `target_eq_of_sensor_eq` | Exit 0; both axiom-free. |
+
+The successful final runs were:
+
+- fixed-drop saturation: `2026-12-09T17:02:54.005741818Z` through `17:02:54.464036944Z`;
+- defect products: `17:03:17.204283521Z` through `17:03:17.631266943Z`;
+- fixed precision: `17:03:22.264951506Z` through `17:03:22.522870540Z`;
+- common quotient: `17:03:28.773014790Z` through `17:03:28.985987271Z`;
+- scaled orthogonality: `17:03:34.706419597Z` through `17:03:34.977761328Z`;
+- final legal orbit reachability: `17:11:49.472689362Z` through `17:11:51.194109896Z`;
+- six-copy residue reflection: `17:05:53.578362178Z` through `17:05:53.885968662Z`.
+- alternating BONG arithmetic: `17:12:04.140732506Z` through `17:12:04.326770025Z`;
+- revised scaled-orthogonality obstruction: `17:12:10.066270966Z` through `17:12:10.288665536Z`.
+
+Source-level failures preceding those runs were confined to proof interfaces: a trace-zero simplification, unavailable `List.Forall`, two residue-addition orientations, and an initial orbit normalization that performed an illegal transfer at multiplicity four. An adversarial review also identified that a finite natural number cannot represent the infinite defect of the identity squareclass. The final sources use an extended defect with an actual infinity value and an inductive reachability certificate with residual in `{1,2,3,4}` for positive multiplicity. No theorem from a failed or superseded run is counted.
+
+These checks close the finite arithmetic and residue-combinatorics used by the CSP-0019 manuscript: four-copy multiplicity transfers, the five-versus-one residue exchange, a two-unit saturation drop, finite defect-product closure, and the fixed input/working precision inequalities. They do not prove the integral matrix identity for the six-copy reflection, the DVR valuation bounds, modular Smith construction, Beli's theorems, or the terminal matrix searches. The common-quotient check is a separate structural-foundation result and does not change any CSP status.

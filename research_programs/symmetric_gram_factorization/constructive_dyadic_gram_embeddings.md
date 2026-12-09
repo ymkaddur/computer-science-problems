@@ -58,7 +58,7 @@ If x is nonzero modulo pi, S can be chosen to send Sx to -y modulo pi. For a res
 
 ### 3.2. Arbitrarily many copies of one block type
 
-At a fixed scale group blocks by dimension and normalized symmetric Gram residue modulo pi^kappa. Lemma 1, with V=0, identifies each member of a group with one representative by an isometry inducing the identity modulo pi. It suffices to study repeated copies of an identical block.
+At a fixed scale group blocks by dimension and normalized symmetric Gram residue modulo pi^kappa. Lemma 1, with lambda=0, identifies each member of a group with one representative by an isometry inducing the identity modulo pi. It suffices to study repeated copies of an identical block.
 
 On six copies the matrix
 `R_6=I_6-(1/3)J_6`
@@ -67,6 +67,8 @@ is orthogonal, since J_6 is the all-one matrix, J_6^2=6J_6, and the two terms in
 Choose a pattern w occurring at least once in a nonempty group. For every other pattern of multiplicity >=5, apply this operation repeatedly with w, reducing that multiplicity by four. The multiplicity of w never decreases. Thus after permutations the vector has one background pattern w and at most four occurrences of each other pattern. In dimension d=1 or 2 there are at most
 `q^d 5^(q^d-1)`
 choices for the background and the exceptional multiplicities; require their sum to be at most group size minus one. For each choice specify a fixed ordering of the exceptional patterns followed by background copies. This is a valid orbit-covering list, not just a count of abstract patterns.
+
+The residue action `(5v,1w) -> (1v,5w)` is checked abstractly in [SixCopyReflection.lean](../../formalizations/Scientific/Algebra/SixCopyReflection.lean). The repeated legal four-copy transfer and the canonical positive residual multiplicity in `{1,2,3,4}` are checked in [OrbitMultiplicity.lean](../../formalizations/Scientific/Algebra/OrbitMultiplicity.lean). Its reachability relation records the background copy and every legal reflection, rather than only an equality of counts. These modules verify the residue and counting layers; the integral identity `R_6^t R_6=I_6` and the block-tensor instantiation remain part of the displayed manuscript proof.
 
 ### 3.3. Global size bound
 
@@ -124,7 +126,7 @@ The second enumeration has at most q^(kappa d p) elements. If p=0 or d=0 use the
 
 ## 7. Precision, inclusions, and finite output
 
-We specify a fixed-precision implementation with no loss per accepted enlargement. Let L_0 be the selected initial lattice, let lambda_0 be the largest elementary-divisor valuation of its Gram matrix G_0, and let P>=kappa be the requested output precision. Every integral overlattice L occurring in the saturation satisfies
+We specify a fixed-precision implementation with no loss per accepted enlargement. If the selected nonzero rank is zero, return the empty factor before introducing an elementary-divisor maximum. Otherwise let L_0 be the selected initial lattice, let lambda_0 be the largest elementary-divisor valuation of its Gram matrix G_0, and let P>=kappa be the requested output precision. Every integral overlattice L occurring in the saturation satisfies
 
     L_0 subset L subset L_0^dual.
 
@@ -135,13 +137,22 @@ Since pi^(lambda_0)L_0^dual is contained in L_0, both the largest elementary-div
 
 Store G_0 and the inclusion matrix H expressing an initial basis in the current basis modulo pi^K. No later step lowers K.
 
+The containment used here is explicit:
+
+    pi^(lambda_0) L^dual subset pi^(lambda_0) L_0^dual
+      subset L_0 subset L,
+
+and, dually, `pi^(lambda_0)L subset L_0`. It bounds both the inverse denominator of every current Gram and every Smith exponent of H by the same lambda_0.
+
 To recover the current Gram, compute a modular Smith decomposition
 
     H = U diag(pi^(h_1),...,pi^(h_r)) V,    0<=h_i<=lambda_0,
 
 using unit-invertible U,V. From G_0=H G H^t, first form U^(-1)G_0U^(-t), divide its (i,j)-entry by pi^(h_i+h_j), and then conjugate by V^(-1). At most 2lambda_0 digits are lost, so input precision K yields the actual current Gram modulo pi^M. If a chosen finite lift H' differs from the exact conceptual inclusion H by pi^K, then H'=H(I+E) with v(E)>=K-lambda_0. Because the current Gram is integral, the Gram obtained from H' differs from the exact one only in precision at least K-lambda_0>=M. Thus modular Smith choices do not change the recovered Gram at the required level.
 
-Compute the Jordan decomposition and orbit list from this recovered Gram modulo pi^M. Since every current largest elementary divisor is at most lambda_0 and M>=lambda_0+kappa, Lemma 1 identifies an honest lift of the block representative with the actual current lattice by an isometry inducing the identity modulo pi. Hence the residue orbit cover is valid. For oracle calls and terminal construction, a factor of the representative modulo pi^P is already a factor of the actual current Gram modulo pi^P because M>=P; no unknown infinite isometry must be stored.
+The inequalities defining this fixed budget are checked in [PrecisionBudget.lean](../../formalizations/Scientific/Algebra/PrecisionBudget.lean). In particular two divisions by exponents at most lambda_0 leave precision M, and one inverse-denominator loss still leaves at least M. This formal check does not construct Smith form or prove the DVR divisibility facts; it verifies the complete arithmetic budget consumed by those operations.
+
+Compute the Jordan decomposition and orbit list from this recovered Gram modulo pi^M, recording a basis matrix Q with `G_block=Q G Q^t`. Residue candidates are formed in block coordinates and mapped back to the current basis before the inclusion update. Since every current largest elementary divisor is at most lambda_0 and M>=lambda_0+kappa, Lemma 1 identifies an honest lift of the block representative with the actual block-coordinate lattice by an isometry inducing the identity modulo pi. Hence the residue orbit cover is valid. For oracle calls and terminal construction, a factor `Y_block` of the representative modulo pi^P is a factor of `G_block` modulo pi^P because the two Gram matrices agree at precision M>=P; the corresponding current-basis factor is `Q^(-1)Y_block`. All later diagonalizations and bounded-core transformations are recorded and undone before multiplication by H. No unknown infinite isometry is silently inserted into the pullback.
 
 For a candidate vector v, extend it to an integral basis Q, replace its first basis vector by v/pi, and test integrality using the recovered current Gram modulo pi^M. Only after the integrality test passes update the exact conceptual inclusion by
 
@@ -151,13 +162,15 @@ modulo pi^K, and recompute the candidate Gram from G_0 and the new H by the same
 
 In the finite-chain application, use the actual compatible block lift and predecessor trace selected by the representation criterion. At ambiguous scales retain the selected block residues; at fixed scales take honest lifts agreeing with the complete supplied residues. Choose P=max(L,kappa). Since lambda_0<=L-1, the uniform working precision K is O(L+e), independent of the matrix rank and of the determinant valuation sum. After constructing the terminal factor, pull it back through H, insert the discarded zero rows and undo the original finite congruence. Reduction modulo pi^L gives a factor with exactly the selected number of columns.
 
+Only the first L digits are prescribed by the finite input. The algorithm chooses an honest integral lift agreeing with those digits and computes that chosen lift at the larger precision K. Stabilization shows that replacing a nonambiguous block by another honest lift with the same prescribed finite residue does not change its integral isometry class. Thus the extra working digits are formed data, not unavailable information about an unknown canonical lift.
+
 ## 8. Complexity and scope
 
 With F(q,e)=(q^2 5^(q^2-1))^(kappa(q^kappa+q^(3kappa))), the number of candidate oracle calls is at most (floor(V_0/2)+1) r F(q,e), where V_0=v(det G_0). Each call uses a rank-r integral lattice at the fixed precision K=O(L+e); it invokes the direct Beli representation test, not the compatible-lift dynamic program again. All non-oracle steps in the saturation use modular Smith and symmetric elimination, vector formation, exact integrality tests and inclusion updates. The final enumerations are parameter-bounded in q,e,delta, and the subsequent lifting and congruence operations use polynomially many matrix operations at polynomial precision. If the representation test has cost f(q,e,delta) poly(r,precision,input size), the witness routine has cost g(q,e,delta) poly(r,precision,input size) for an explicit computable g. For the finite-ring application delta<=3 and V_0<=r(L-1), so decision followed by construction remains fixed-parameter in numerical q,e and polynomial in N,L,H and the factor output size. The number of saturation rounds may grow with rL, but their required arithmetic precision does not.
 
 Combining the two manuscripts gives the exact minimality statement under their shared hypotheses. Test m=r,r+1,r+2,r+3 in order; retain the first represented compatible lift and its provenance; apply the present constructor to produce an m-column factor. If a smaller-column factor existed, the finite-factor-to-compatible-lift equivalence would have made that smaller count pass. Thus the constructed factor has minimum column count. The abstract least-width transfer is checked in [MinimumTransfer.lean](../../formalizations/Scientific/Algebra/MinimumTransfer.lean). No uniqueness of the saturation trace or factor is required.
 
-The argument proves a constructive transfer for a represented integral lattice and an exact decision oracle. It does not establish that the previously proposed finite-chain decision criterion is correct in every ramified case. That still requires independent audit of BONG formation, the integral-representation specialization, and the enumeration of admissible lifts. It also does not claim that saturation is unique or that a canonical primitive hull is found. The safe cancellation step is essential: replacing it by unqualified cancellation of integral standard summands would be a different, unproved argument. All rank-zero conventions were made explicit.
+The argument proves a constructive transfer for every represented integral lattice and an exact decision oracle. The companion decision manuscript supplies that oracle through its BONG formation and specialization of Beli's theorem, giving the combined candidate theorem stated separately. End-to-end independent audit of those local-field hypotheses and the present orbit/terminal construction remains necessary. The saturation trace need not be unique and no canonical primitive hull is claimed. The safe residual argument is essential: replacing it by unqualified cancellation of arbitrary integral standard summands would be a different, unproved theorem. All rank-zero conventions were made explicit.
 
 ## 9. Precision doubling and a sharper stability threshold
 
@@ -175,7 +188,7 @@ Let O be a complete dyadic DVR with uniformizer pi and e=v(2). Let C and A be no
 
     A-C lies in pi^M Mat_r(O),    M > lambda+2e.
 
-Then C and A are integrally congruent by a matrix congruent to I modulo pi. Moreover, once an integral approximate factor X of C has been supplied, the same correction constructs a factor for A to any prescribed finite precision. The bound involves the largest elementary divisor, not the valuation of the determinant.
+Then C and A are integrally congruent by a matrix congruent to I modulo pi. Moreover, once an exact integral factorization `C=X T X^t` has been supplied, the same correction constructs a factor for A to any prescribed finite precision. Equivalently, for an approximate factor X of A, take `C=X T X^t` and require its Gram error `A-C` to satisfy the displayed threshold. The bound involves the largest elementary divisor, not the valuation of the determinant.
 
 Proof. The Smith decomposition over O gives C^{-1} in pi^{-lambda} Mat_r(O). Write E=A-C. The matrix I+E C^{-1} is integral and invertible, since E C^{-1} lies in pi^(M-lambda) Mat_r(O). Consequently A has the same elementary-divisor valuations as C. Set U=I+(1/2) E C^{-1}. This is integral and congruent to I modulo pi. Direct multiplication, using symmetry of C and E, gives
 
@@ -203,3 +216,5 @@ The checked [abstract Gram correction](../../formalizations/Scientific/Algebra/G
 - Junmin An, Jon-Lark Kim, Hongwei Liu and Jinquan Luo, *Minimal factorization of symmetric matrices over finite chain rings*, arXiv:2612.11326v1 (7 December 2026), Theorem 4.10 and Proposition 4.4. The actual theorem and proof were inspected. Their factor bound is used only under its diagonal-square and mixed-characteristic hypotheses; the rank-one application supplies the bounded four-square search. The source explicitly uses characteristic-zero lifts and a sum-of-squares theorem; these antecedents are credited.
 
 The proposed contributions are the band localization of residue orbits, the six-copy reflection compression, oracle-preserving saturation with bounded codimension, fixed-precision recomputation from the original inclusion trace, and explicit witness recovery with safe bounded cancellation. No claim is made of exhaustive novelty assessment. The generic descent and pullback theorem is Lean-checked, but the lattice-specific hypotheses and terminal construction remain a mathematical working proof pending independent review and further formalization. No computation-heavy search or measured speedup is reported.
+
+The normalized Hadamard rotations used over real or unit-normalizable coefficient domains are not an admissible replacement for the orbit argument here: their order is even and nonunit in the dyadic chain ring. The constructor uses only integral isometries proved in Sections 3 and 5, plus signed permutations and explicitly verified Gram factors.

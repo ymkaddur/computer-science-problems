@@ -31,6 +31,68 @@ structure DefectSquareclass (S : Type u) where
   good_mul : ∀ threshold a b,
     good threshold a → good threshold b → good threshold (mul a b)
 
+/-- Relative defect with an actual infinite value for the squareclass of one. -/
+inductive DefectValue where
+  | finite (value : Nat)
+  | infinity
+
+/-- Threshold comparison for the extended defect. -/
+def DefectValue.atLeast (threshold : Nat) : DefectValue → Prop
+  | .finite value => threshold ≤ value
+  | .infinity => True
+
+/-- An extended relative defect with the domination inequality produces the
+threshold subgroups used in the BONG signature. -/
+def DefectSquareclass.ofExtendedDefect {S : Type u}
+    (one : S) (mul : S → S → S)
+    (mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c))
+    (one_mul : ∀ a, mul one a = a)
+    (mul_one : ∀ a, mul a one = a)
+    (mul_comm : ∀ a b, mul a b = mul b a)
+    (mul_self : ∀ a, mul a a = one)
+    (defect : S → DefectValue)
+    (defect_one : defect one = .infinity)
+    (defect_mul : ∀ threshold a b,
+      DefectValue.atLeast threshold (defect a) →
+      DefectValue.atLeast threshold (defect b) →
+      DefectValue.atLeast threshold (defect (mul a b))) :
+    DefectSquareclass S where
+  one := one
+  mul := mul
+  mul_assoc := mul_assoc
+  one_mul := one_mul
+  mul_one := mul_one
+  mul_comm := mul_comm
+  mul_self := mul_self
+  good := fun threshold a => DefectValue.atLeast threshold (defect a)
+  good_one := by
+    intro threshold
+    rw [defect_one]
+    trivial
+  good_mul := defect_mul
+
+/-- Product of a finite list of squareclasses. -/
+def listProduct {S : Type u} (system : DefectSquareclass S) : List S → S
+  | [] => system.one
+  | a :: tail => system.mul a (listProduct system tail)
+
+/-- Dependency-free pointwise predicate on a list. -/
+def All {S : Type u} (predicate : S → Prop) : List S → Prop
+  | [] => True
+  | a :: tail => predicate a ∧ All predicate tail
+
+/-- Repeated domination: a product of threshold-good squareclasses is still
+threshold-good.  This is the finite algebra used for the prefix-defect part of
+the complete unimodular BONG signature. -/
+theorem good_listProduct {S : Type u} (system : DefectSquareclass S)
+    (threshold : Nat) : ∀ values : List S,
+      All (system.good threshold) values →
+        system.good threshold (listProduct system values)
+  | [], _ => system.good_one threshold
+  | _ :: _, ⟨headGood, tailGood⟩ =>
+      system.good_mul threshold _ _ headGood
+        (good_listProduct system threshold _ tailGood)
+
 /-- Equality of squareclasses modulo the defect-threshold subgroup. -/
 def sameAt {S : Type u} (system : DefectSquareclass S)
     (threshold : Nat) (a b : S) : Prop :=
@@ -83,3 +145,4 @@ end Scientific.Algebra.DefectCoset
 #print axioms Scientific.Algebra.DefectCoset.sameAt_refl
 #print axioms Scientific.Algebra.DefectCoset.sameAt_symm
 #print axioms Scientific.Algebra.DefectCoset.sameAt_trans
+#print axioms Scientific.Algebra.DefectCoset.good_listProduct

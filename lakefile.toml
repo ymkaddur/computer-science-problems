@@ -103,4 +103,16 @@ roots = [
   "Scientific.Algebra.FiniteSaturation",
   "Scientific.Algebra.DefectCoset",
   "Scientific.Algebra.MinimumTransfer",
+  "Scientific.Algebra.PrecisionBudget",
+  "Scientific.Algebra.ScaledOrthogonality",
+  "Scientific.Algebra.OrbitMultiplicity",
+  "Scientific.Algebra.SixCopyReflection",
+  "Scientific.Algebra.BongAlternation",
+]
+
+[[lean_lib]]
+name = "StructuralFoundations"
+srcDir = "formalizations"
+roots = [
+  "Scientific.Foundations.CommonQuotient",
 ]
