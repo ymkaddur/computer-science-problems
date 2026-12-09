@@ -292,7 +292,7 @@ The successful final runs were:
 
 Source-level failures preceding those runs were confined to proof interfaces: a trace-zero simplification, unavailable `List.Forall`, two residue-addition orientations, and an initial orbit normalization that performed an illegal transfer at multiplicity four. An adversarial review also identified that a finite natural number cannot represent the infinite defect of the identity squareclass. The final sources use an extended defect with an actual infinity value and an inductive reachability certificate with residual in `{1,2,3,4}` for positive multiplicity. No theorem from a failed or superseded run is counted.
 
-These checks close the finite arithmetic and residue-combinatorics used by the CSP-0019 manuscript: four-copy multiplicity transfers, the five-versus-one residue exchange, a two-unit saturation drop, finite defect-product closure, and the fixed input/working precision inequalities. They do not prove the integral matrix identity for the six-copy reflection, the DVR valuation bounds, modular Smith construction, Beli's theorems, or the terminal matrix searches. The common-quotient check is a separate structural-foundation result and does not change any CSP status.
+These checks close the finite arithmetic and residue-combinatorics used by the CSP-0019 manuscript: four-copy multiplicity transfers, the five-versus-one residue exchange, a two-unit saturation drop, finite defect-product closure, and the fixed input/working precision inequalities. At this cut they did not yet prove the integral matrix identity, orbit-extension transport or exact diagonal recovery; those are covered by the later section below. The common-quotient check is a separate structural-foundation result and does not change any CSP status.
 
 ## Generation-3 inference extensions: static validation only
 
@@ -309,3 +309,57 @@ absence of `sorry`, `admit` and declared axioms, exact Mathlib declaration
 names used by the new algebra, relative documentation links, and clean Git
 whitespace. These checks are not kernel verification and add zero checked
 declarations.
+
+## Generation-3 A end-to-end transport and recovery interfaces
+
+Five further dependency-light sources were checked on 2026-12-09 with Lean
+4.33.1, one thread, warnings as errors, a 28-second wall/CPU bound, a 768 MiB
+systemd user cgroup, no swap and the existing prebuilt cache. No package build
+or dependency download occurred.
+
+| File | Checked declarations | Result |
+|---|---|---|
+| `Scientific/Algebra/AdjoinTransport.lean` | `map_inAdjoin`, `inverse_inAdjoin`, `inAdjoin_map_iff` | Exit 0; all three axiom-free. |
+| `Scientific/Algebra/DiagonalGramRecovery.lean` | `recover_diagonalCongruence`, `recover_close_at_working` | Exit 0; exact function equality reports only `Quot.sound`; the finite-precision theorem is axiom-free. |
+| `Scientific/Foundations/ProtectedReduction.lean` | `project_run`, `decision_run_iff`, `compose` | Exit 0; all three axiom-free. |
+| `Scientific/Algebra/SixCopyIntegralMatrix.lean` | `reflectionGram_eq_nineIdentity` | Exit 0; the concrete integer identity `(3I-J)^t(3I-J)=9I` is axiom-free. |
+| `Scientific/Algebra/MinimumSaturationConstructor.lean` | `minimumConstructedFactor` | Exit 0; axiom-free composition of the two prior checked kernels. |
+
+The successful runs were:
+
+- extension transport: `2026-12-09T17:27:56.706518443Z` through
+  `17:27:59.005581803Z`;
+- protected reduction composition: `17:28:30.144741239Z` through
+  `17:28:30.631836471Z`;
+- two-stage precision-budget/diagonal-recovery check:
+  `17:29:28.516317011Z` through `17:29:30.749787506Z`.
+- concrete six-copy integer matrix: `17:36:02.832588496Z` through
+  `17:36:04.958332284Z`.
+- minimum-saturation composition: `17:38:23.300313562Z` through
+  `17:38:24.509719327Z`.
+
+The first protected-reduction composition attempt exposed missing equality
+hypotheses between the intermediate decision and transition functions. The
+final theorem requires those equalities explicitly and then composes both the
+future-action law and witness pullback. The first diagonal-recovery invocation
+failed before elaboration because a direct source check lacked the local module
+root. A fail-closed two-stage runner compiled `PrecisionBudget` with the correct
+package root and then checked the exact final source. Neither failed invocation
+receives theorem credit.
+
+The first multi-import invocation for `MinimumSaturationConstructor` was blocked
+before Lean by a shell separator in the private source-list argument; the second
+compiled only the last dependency because the wrapper forwarded the loop
+variable instead of the full list. After switching to a comma-delimited list and
+forwarding the exact dependency specification, the final bounded run compiled
+both dependencies and the composition theorem successfully. Those wrapper
+failures receive no theorem credit.
+
+The executable reference constructor core was also syntax-checked and ran its
+deterministic self-test successfully. It verifies the concrete six-copy matrix
+over moduli `4,8,16,32`, legal multiplicity traces, the fixed precision budget
+and integer diagonal recovery. A toy backend exercises strict saturation,
+witness pullback and ordered-width orchestration; it is not a Gram-factor or
+local-field representation test. Backend completeness and the soundness of the
+direct factor predicate remain explicit contracts. This is implementation
+validation, not a local-field experiment or a Lean theorem.

@@ -104,11 +104,15 @@ roots = [
   "Scientific.Algebra.FiniteSaturation",
   "Scientific.Algebra.DefectCoset",
   "Scientific.Algebra.MinimumTransfer",
+  "Scientific.Algebra.MinimumSaturationConstructor",
   "Scientific.Algebra.PrecisionBudget",
   "Scientific.Algebra.ScaledOrthogonality",
   "Scientific.Algebra.OrbitMultiplicity",
   "Scientific.Algebra.SixCopyReflection",
+  "Scientific.Algebra.SixCopyIntegralMatrix",
   "Scientific.Algebra.BongAlternation",
+  "Scientific.Algebra.AdjoinTransport",
+  "Scientific.Algebra.DiagonalGramRecovery",
 ]
 
 [[lean_lib]]
@@ -116,4 +120,5 @@ name = "StructuralFoundations"
 srcDir = "formalizations"
 roots = [
   "Scientific.Foundations.CommonQuotient",
+  "Scientific.Foundations.ProtectedReduction",
 ]
