@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{A Sharp-Order Adaptive Bias Obstruction\\for Finite Affine Stochastic Realizations}
+\author{Researcher C (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Exact preservation of marginal probability laws under every
+prescribed affine update does not imply preservation of
+unbiasedness when an update is selected from the sampled
+representation. We prove that even the choice between identity
+and reset to zero forces a positive worst-case adaptive bias.
+The optimal order over all \(N\)-state continuous exact affine
+realizations with bounded unbiased decoders is \(N^{-1/2}\).
+An exact formula reduces the adaptive error to the mean absolute
+deviation of the identity-response decoder. A global bound on
+the integrated Fisher information of finite tree experiments
+then gives the matching-order lower bound. The binomial count
+realization gives the upper bound. This is a one-step marginal
+mean obstruction for state-dependent actions, not a simultaneous
+pathwise error bound, a claim about a particular optimizer, or
+a statement about empirical models. Independent review and
+priority assessment remain pending.
+\end{abstract}
+
+\section{Exact law transport and endogenous actions}
+Let \(N\ge2\). We consider a continuous row probability
+curve \(p:[0,1]\to\Delta_{N-1}\), a bounded decoder
+\(h_i\in[0,1]\) with \(p(x)h=x\), and row-stochastic
+matrices \(P_{z,t}\) with
+\[
+ p((1-t)x+tz)=p(x)P_{z,t}\quad(x,z,t\in[0,1]).
+ \tag{1}
+\]
+The chosen kernels need not be continuous in the two input
+parameters. Inactive states are allowed. The previous working
+proofs give polynomial rigidity, positivity of every active
+coordinate on the interior, and compatible Markov generators
+with the classwise Markov tree representation \cite{lifts}.
+We use those mathematical theorems, not a full kernel
+formalization of them.
+
+Fix one admissible identity kernel \(P_{0,0}\) and one
+admissible reset kernel \(P_{0,1}\), and write
+\[
+ c_i=(P_{0,0}h)_i .
+\]
+Then \(0\le c_i\le1\) and \(p(x)c=x\).
+The identity kernel need not be the identity matrix.
+Delete inactive states when convenient. Every active state
+has strictly positive probability at every interior \(x\).
+Since \(p(x)P_{0,1}h=0\) and all decoder values are
+nonnegative, \((P_{0,1}h)_i=0\) for each active \(i\).
+
+For a fixed true parameter \(x\), sample \(I\) with law
+\(p(x)\). A policy chooses identity when \(I\in T\), and
+reset to zero otherwise, where \(T\) is any subset of the
+finite state set. The new true parameter is \(x\) on
+\(T\) and zero off \(T\). The representation is updated
+from the actual state \(I\) using the chosen kernel row.
+Let \(B_x(T)\) be the expectation of the new decoded
+value minus the expectation of this new true parameter.
+
+\begin{lemma}[Exact adaptive bias formula]
+For every interior \(x\),
+\[
+ \max_T |B_x(T)|
+       =\frac12\sum_i p_i(x)|c_i-x|.
+ \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+The reset response vanishes on each active state, so
+\(B_x(T)=\sum_{i\in T}p_i(x)(c_i-x)\).
+The summands sum to zero by unbiasedness of \(c\).
+The maximum of the subset sum is the sum of all positive
+summands, and the negative of the minimum is the same
+number. This equals half the sum of absolute values.
+\end{proof}
+The maximizing subset may depend on the parameter in
+the worst-case analysis. It is still an ordinary fixed
+state-to-action policy in each instance: no extra
+observation of \(x\) is required during that instance.
+The statement quantifies over all parameters and all
+such policies, rather than assuming an estimator can
+choose the adversarial policy without knowledge of \(x\).
+
+\begin{corollary}
+No finite realization (1) can preserve unconditional
+unbiasedness after every policy of the preceding form
+for all initial parameters.
+\end{corollary}
+\begin{proof}
+If all adaptive biases vanish, (2) forces \(c_i=x\)
+at every active label for each interior \(x\).
+The active labels are positive throughout the interior,
+and \(c_i\) is a fixed number, a contradiction at two
+distinct interior parameters.
+\end{proof}
+
+\section{An integrated information bound}
+For the stated exact affine family, its compatible
+generators \(G_0,G_1\) have a stationary pencil
+\(G(x)=(1-x)G_0+xG_1\).
+As established in the companion theorem \cite{lifts},
+its closed communicating classes \(C\) have constant
+masses \(\pi_C>0\). Within a class of size \(m_C\),
+the Markov tree theorem represents the distribution
+as the root marginal of a joint law \((I,K)\) with
+nonnegative weights proportional to
+\(a_{ik}\exp(k\theta)\), where
+\[
+ \theta=\log(x/(1-x)),\qquad 0\le k\le m_C-1 .
+\]
+In each class, \(I\) is the observed label.
+The coefficients do not depend on \(\theta\).
+The normalizer is positive at all finite \(\theta\).
+
+\begin{lemma}[Information length budget]
+Let \(I_p(\theta)=\sum_i(\partial_\theta p_i)^2/p_i\),
+over active labels. Then
+\[
+ \int_{\R} I_p(\theta)\,d\theta
+ \le \sum_C\pi_C(m_C-1)\le N-1 .
+ \tag{3}
+\]
+For \(\theta_a<\theta_b\) and any finite partition
+\(\theta_a=t_0<\cdots<t_k=\theta_b\),
+\[
+ \sum_{j=1}^k d_{\rm TV}(p(x(t_j)),p(x(t_{j-1})))
+ \le \frac12\sqrt{(\theta_b-\theta_a)(N-1)} .
+ \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+In a class the root score is
+\(\partial_\theta\log(p_i/\pi_C)=
+\E[K\mid I=i,C]-\E[K\mid C]\).
+Conditional Jensen bounds its squared mean by
+\(\Var_C K\). The class mass is constant, so
+\(I_p(\theta)\le\sum_C\pi_C\Var_C K\).
+For a finite exponential law,
+\(\partial_\theta\E_C K=\Var_C K\).
+The limit of the mean at plus infinity and minus
+infinity equals the maximum and minimum occupied
+exponents, respectively. Their difference is at
+most \(m_C-1\), proving (3).
+These are the classical exponential-family and
+stationary tree identities; the integrated
+exponent-variance bound also appears in the
+companion quadratic risk argument.
+
+For (4), use differentiability of the positive
+polynomial law on the interval and the triangle
+inequality:
+\[
+ d_{\rm TV}(p(x(t)),p(x(s)))
+ \le\frac12\int_s^t\sum_i|\partial_\theta p_i|\,d\theta.
+\]
+At each \(\theta\), Cauchy--Schwarz and \(\sum_i p_i=1\)
+bound the sum of absolute derivatives by
+\(\sqrt{I_p(\theta)}\).
+Sum the integrals and apply Cauchy--Schwarz to
+the integral over the full interval, then use (3).
+\end{proof}
+
+\section{The optimal order of the one-step adaptive bias}
+For the allowed \(N\)-state realizations (1) define
+\[
+ A_N=\inf_{(p,P,h)}
+       \sup_{0<x<1}\max_{T\subseteq[N]}|B_x(T)| .
+\]
+Here the infimum includes the chosen compatible kernels;
+only the two fixed kernels just described enter \(B\).
+It does not restrict to an irredundant representation.
+
+\begin{theorem}[Sharp order]
+For all \(N\ge2\),
+\[
+ \boxed{
+ \frac{1}{64\sqrt{2\ln 3\,(N-1)}}\le A_N
+       \le\frac{1}{4\sqrt{N-1}} .
+ }
+\]
+Consequently the uniform worst-case adaptive bias
+in this two-action contract is \(\Theta(N^{-1/2})\).
+\end{theorem}
+\begin{proof}
+For a fixed realization put
+\(M=\sup_{0<x<1}\E_{p(x)}|c_I-x|\).
+By (2) its worst-case adaptive bias equals \(M/2\).
+We prove the lower bound for \(M\).
+The case \(M=0\) is already excluded.
+If \(M\ge1/32\), the claimed lower bound
+\(M\ge1/(32\sqrt{2\ln3\,(N-1)})\) follows since
+\(N\ge2\) and \(2\ln3>1\).
+
+Suppose now \(0<M<1/32\).
+Set \(k=\lfloor1/(16M)\rfloor\) and take the
+\(k+1\) equally spaced parameters
+\(x_j=1/4+8Mj\) for \(0\le j\le k\).
+They lie in \([1/4,3/4]\).
+For two consecutive parameters separated by
+\(d=8M\), the event \(T=\{i:c_i\ge(x_j+x_{j+1})/2\}\)
+has probability at most \(2M/d=1/4\) under \(p(x_j)\).
+Its complement has probability at most \(1/4\)
+under \(p(x_{j+1})\), by the same absolute-error
+bound and Markov's inequality. Thus the probability
+laws at consecutive parameters are at total variation
+distance at least \(1/2\).
+Their logits form an increasing partition in
+\([-\ln3,\ln3]\). Applying (4) gives
+\[
+ k/2\le\tfrac12\sqrt{2\ln3\,(N-1)}.
+\]
+Because \(1/(16M)>2\), the integer \(k\) is at least
+\(1/(32M)\). Combining the inequalities proves
+the lower bound for \(M\), and division by two
+proves the asserted lower bound for \(A_N\).
+
+For the upper bound choose the usual binomial
+count of \(n=N-1\) trials, with decoder \(h_k=k/n\)
+and actual identity kernel. This is an exact affine
+realization by independent retain-or-replace of
+each conceptual bit. The count is the only
+stored state. Its identity-response mean absolute
+deviation is bounded by the square root of the
+variance, at most \(1/(2\sqrt n)\).
+Formula (2) gives the upper bound.
+\end{proof}
+
+\section{Scope and scientific use}
+This separates exact marginal law transport from endogenous
+choice of a continuation. A reduction that preserves
+marginals for common exogenous actions is not automatically
+valid after feedback from a sampled label. Neither a low
+quadratic risk nor a small representation dimension implies
+unbiasedness of that feedback. The sharp order above concerns
+a very small action set and one step; it does not assert
+that all policies have bias of that magnitude, or that
+the bound extends unchanged to arbitrary multi-step
+or conditional-path contracts.
+
+The lower bound relies on the continuous exact-affine model,
+the finite classwise tree representation and the fixed bounded
+unbiased decoder. It does not impose an analogous lower bound
+on arbitrary observed-sample estimators such as entropy
+estimation machines. The upper construction requires
+exogenous access to the selected action and its correct
+kernel; costs of obtaining that input, generating randomness,
+forming a representation and computing a decoder remain
+separate. Classical ingredients are the Markov tree theorem,
+conditional score identity, total variation and information
+length. The new claim is the specified adaptive-bias
+application, not priority for those tools. All arguments
+here are mathematical working proofs; no claim of full
+Lean verification, independent review or global novelty
+is made.
+
+\begin{thebibliography}{9}
+\bibitem{lifts} Researcher C, \emph{Invariant box covers and
+statistical rigidity of finite affine realizations}, companion
+working proof, 8 December 2026, Sections 3--8.
+\bibitem{lr} F. T. Leighton and R. L. Rivest,
+Estimating a probability using finite memory,
+\emph{IEEE Transactions on Information Theory} 32 (1986),
+733--742.
+\end{thebibliography}
+\end{document}
