@@ -104,6 +104,8 @@ In the portfolio mandate's mathematical-coverage vocabulary, both theorem statem
 
 The immediate canonical action is therefore an exact status correction, not a new problem identifier: retain `CSP-0015`, replace the stale single-claim pointer to v2 with the two current primary records, and keep proof-audit and priority debt explicit.
 
+The subsequent [two-proof dependency audit](csp0015_two_proof_dependency_audit_20261210.md) reconstructs the critical lemma chains, identifies the review gates and aligns Li's asymptotic saturated brackets with Fan et al.'s sufficiently large positive support-transition thresholds. That audit does not change the proposed status or certify either proof.
+
 ## Applications and next research frontiers
 
 1. **Cross-proof audit.** The identity `q_*/(2 pi)=p` is a normalization checksum. A proof audit can compare the two papers at the level of local gap frequency, counting measure and atom mass before entering their distinct analytic cores. Any mismatch after this translation would localize a normalization, boundary or regime error.
