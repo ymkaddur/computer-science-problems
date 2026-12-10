@@ -26,9 +26,9 @@ Checks: if every codeword is identical, the formula gives distance zero despite 
 
 Cost: the code table has Ka entries, the tape length is 2a+aq+K, and a direct exact evaluation of the distance takes O(K^2 a) symbol comparisons plus arithmetic on powers of two. This does not claim an efficient formation algorithm for an optimal code, or that all-copy remains optimal for arbitrary multi-level constructions. At further levels, the transition distribution of the unequal address pair matters, not merely its equality probability.
 
-### A neighboring external question: odd-height rank classes
+### A neighboring registered question: odd-height rank classes (CSP-0060)
 
-Ben Daniel's odd-height classification question (Problem 7) is distinct from the asymptotic deficit in Problem 8. A useful unconditional transfer is the following. Suppose U,V are equal-height Boolean residual trees of equal rank k and d(U,V)=Delta>0. Define three trees one level higher by roots with children (U,U), (U,V), (V,V). All share rank k. For k=0 this follows from equal means; for higher k, use the common lower-rank root labels and the common conditional lower-rank path law in the selected child, inductively. Their pairwise distances are respectively Delta/2, Delta/2, Delta: for any two binary-rooted trees the causal recursion is
+Ben Daniel's odd-height classification question (Problem 7) is already registered as [CSP-0060](../problems/CSP-0060.md) and is distinct from the asymptotic deficit in Problem 8. A useful unconditional transfer is the following. Suppose U,V are equal-height Boolean residual trees of equal rank k and d(U,V)=Delta>0. Define three trees one level higher by roots with children (U,U), (U,V), (V,V). All share rank k. For k=0 this follows from equal means; for higher k, use the common lower-rank root labels and the common conditional lower-rank path law in the selected child, inductively. Their pairwise distances are respectively Delta/2, Delta/2, Delta: for any two binary-rooted trees the causal recursion is
 
     d((A,B),(C,D)) = (1/2) min(d(A,C)+d(B,D), d(A,D)+d(B,C)).
 
@@ -73,6 +73,18 @@ Indeed sum of paired squared differences is at most sum_i k_i^2<=L D. For 0<epsi
 This inequality holds for the full deterministic automaton model, but the balanced-load assumption of the last consequence is additional. Without it, L can be as large as D and the consequence is only order 1/epsilon. No unrestricted sqrt(n)/epsilon lower bound is claimed. In particular, if all rejecting monomials have identical exponents on each paired coordinate, the test cannot pass the protected alternatives. The D=0 case is impossible.
 
 A coarse, directly inspectable upper bound for L is the maximum over symbols of the number of reachable states whose ordinary transition on that symbol is not a self-loop: no spanning tree uses a self-loop and at most one ordinary outgoing edge from a state can appear. This table bound can be inspected with O(sn) transition entries. The exact tree-polynomial representation can be exponentially large; no efficient enumeration or proof verification algorithm is asserted. The remaining problem is to exploit the necessary inequality simultaneously across matchings, or exhibit efficient high-load constructions meeting the full alternative family and ordinary-time error contract.
+
+### Historical transfer: remove a common exponent vector before charging load
+
+The earlier mathematical [common-mode cancellation](https://github.com/ymkaddur/decision-quotient-bounds/blob/a5ba31732bfb843a74a03bf5f7b729cdf65691ba/DecisionQuotient/CommonModeCancellation.lean) (declarations contrast_common_mode and top1_of_residual_contrasts) shows that the comparison of two logits ignores their common component. Here the exact reader is the stationary log odds, log R(p)-log A(p), on the positive simplex.
+
+For each coordinate i let m_i be the minimum exponent k_i over all monomials with nonzero coefficient in either A or R. Define A_res=A/product_i p_i^m_i and R_res analogously. These are homogeneous polynomials of degree D_res=D-sum_i m_i with nonnegative coefficients. For positive p, R/(A+R)=R_res/(A_res+R_res), so the entire protected reader is unchanged. Apply Theorem 2 to the residual polynomials: for every pairing some rejecting monomial obeys the same squared-imbalance bound with residual exponents k_i-m_i in place of k_i. If L_res bounds the individual residual exponents, the strengthened necessary inequality is
+
+    L_res D_res >= 4 log((1-delta)/delta)/atanh(eta)^2.
+
+The proof uses precisely the same averaging because the residual polynomials still have a common degree; uniform monomial weights are recomputed after cancellation (equivalently, unchanged relative weights within each polynomial). It is possible for all original trees to carry large common exponent counts while D_res is small, so counting original tree length can overestimate the useful degree. For instance A=p_1^m p_2, R=p_1^(m+1) has D=m+1 but D_res=1 for all m>=0. This example illustrates the polynomial reader, not an asserted implementation by a particular valid tester.
+
+Finding the coordinate minima is itself a formation task. If the expanded polynomials are supplied, a single pass over their exponent vectors suffices; no polynomial expansion bound for a transition table is implied. The cancellation applies only on strictly positive p, and at a boundary where the removed factor vanishes the original quotient must be analyzed by its limiting chain rather than by formal division. This is a proved historical-to-current transfer, not evidence that the earlier Lean declarations formalize the new stochastic result.
 
 ## 3. CSP-0015: minimal conditional certificate for the order, rather than the prefactor
 
