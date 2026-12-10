@@ -1,0 +1,68 @@
+{
+    "publication_id":  "G5-PUBLICATION-0004",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "recorded_utc":  "2026-12-10T09:37:51.9099894Z",
+    "repository":  "ymkaddur/computer-science-problems",
+    "canonical_branch":  "main",
+    "pull_request":  {
+                         "number":  33,
+                         "title":  "Correct CSP-0028 Poisson gauge and formal boundary",
+                         "state":  "MERGED",
+                         "merged_utc":  "2026-12-10T09:37:13Z",
+                         "merge_commit":  "ee57d31db2176f1d00edccf394a9e57039d1b3c1",
+                         "base_commit":  "a4430a989f8fb80eb48c3b3b38c67eecfaace224",
+                         "head_commit":  "3f6e20ac2e22150320b159d9c96d2cd6781c5ddb",
+                         "remote_status_checks":  "NONE_CONFIGURED"
+                     },
+    "corrected_theorem":  {
+                              "source":  "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+                              "source_commit":  "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+                              "source_sha256":  "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16",
+                              "git_blob":  "73ccffeec8fed738df8ee47a75980062c038e312",
+                              "main_contains_source_commit":  true
+                          },
+    "verified_main":  {
+                          "commit":  "ee57d31db2176f1d00edccf394a9e57039d1b3c1",
+                          "candidate_records":  107,
+                          "open_supported":  84,
+                          "stable_ids":  85,
+                          "paper_records":  38,
+                          "problem_registry_sha256":  "c8a4c243134cb9fa1ff1b394db10eedbb4c6faaf2c7c609d256a82bf1ee00f15",
+                          "papers_registry_sha256":  "e1a54b8b7851c1e98f1db3b3987e4b943724d3329c4c05903a2acc613538fee6"
+                      },
+    "validation":  {
+                       "reconciliation_receipt":  "generation_5/reconciliation_validation_0012.json",
+                       "reconciliation_sha256":  "5e291529ced0a35eaf22bcfefe4707b3c2e3bea2106b77fcea9dc563fd2ea76e",
+                       "correction_receipt":  "generation_5/csp0028_correction_validation_0003.json",
+                       "correction_sha256":  "f5cfce18ee1e25c2f24f794eaeb80c8bee39ba4bc7a49aaf3baa7ea71e1ed74e",
+                       "status":  "PASS",
+                       "errors":  0
+                   },
+    "review":  {
+                   "github_issue":  32,
+                   "issue_state":  "OPEN",
+                   "qualifying_independent_verdict_present":  false,
+                   "disposition":  "PENDING_HUMAN_CONFLICT_DECLARATION_AND_VERDICT",
+                   "author_audit_is_independent":  false
+               },
+    "priority":  {
+                     "receipt":  "generation_5/csp0028_priority_search_0002.json",
+                     "disposition":  "TARGETED_COMPARISON_UPDATED; EXHAUSTIVE_PRIORITY_NOT_CLOSABLE_WITH_AVAILABLE_EVIDENCE",
+                     "novelty_claimed":  false
+                 },
+    "statuses":  {
+                     "CSP_0028":  "OPEN_SUPPORTED",
+                     "PAP_0030_proof":  "WORKING_PROOF",
+                     "PAP_0030_lean":  "PARTIAL",
+                     "PAP_0030_external":  "UNKNOWN"
+                 },
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "note":  "Records the already-merged correction payload. Independent review remains an open gate; publication does not promote maturity."
+}
