@@ -716,13 +716,25 @@ The audit closes the following internal written dependencies:
 
 The remaining obligations are sharply separated.
 
-1. **Efficient jet acquisition from another input encoding.** Given only a
-   succinct finite-ring encoding, construct and verify the effective DVR jet and
-   quotient identification within a stated bit bound. No such general bound is
-   proved here. For full tables the elementary chain structure is already
-   polynomially recoverable in the explicit table length; the unresolved
-   structural object is the lift/invariant package itself. This is the residual
-   representation-formation problem.
+1. **Efficient jet acquisition from another input encoding.** This is the exact
+   residual formation lemma. Fix a declared class of finite-ring encodings, its
+   access operations and its encoded length \(H_R\). Construct, for
+   \(J=3L+2e\), a finite certificate containing:
+
+   - a DVR jet \(\mathcal O/(\pi^J)\), its residue-field model, \(q,e,L\), and
+     a certified quotient isomorphism at level \(L\) to the input ring;
+   - deterministic addition, multiplication, equality, unit inversion,
+     truncated valuation and exact division by promised powers of \(\pi\);
+   - squareclass, relative-defect and Hilbert-symbol data sufficient for every
+     Beli query in the constructor;
+   - a verifier for all displayed data and a bit bound stated in
+     \(H_R,J,\log q\) or in an explicitly declared fixed-parameter form.
+
+   Prove termination, correctness and the claimed formation cost. No such
+   general theorem is proved here. For full tables the elementary chain
+   structure is already polynomially recoverable in the explicit table length;
+   the unresolved structural object is the lift/invariant package itself. No
+   particular lift is canonical, and the constructor accepts any certified one.
 2. **End-to-end formal verification.** Existing checked modules certify several
    algebraic interfaces, but there is no single kernel-checked theorem containing
    the local-field structures, Beli theorems, recursive Smith certificate,
