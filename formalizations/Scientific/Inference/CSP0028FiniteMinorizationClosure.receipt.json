@@ -2,7 +2,7 @@
   "status": "PUBLISHED_WORKING_PROOF_WITH_KERNEL_VERIFIED_FINITE_CLOSURE",
   "identity": "QLA_CS_LAB_5_D_20261210",
   "date": "2026-12-10",
-  "canonical_base_commit": "ee57d31db2176f1d00edccf394a9e57039d1b3c1",
+  "canonical_base_commit": "35661fb9355b0abec3844083041295e795418eb9",
   "canonical_target": {
     "source_commit": "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
     "source_path": "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
@@ -32,7 +32,7 @@
     },
     {
       "path": "peer_review/csp0028_g5_finite_closure_adversarial_audit_d_20261210.md",
-      "sha256": "12b30beb92331882349b4185d692810e588f5bc198331da8acd0e074326f1868",
+      "sha256": "ff9669f708bc9d6827fa2a14e7ea721772da3e74343ab225c52a33f9276b2ccf",
       "status": "AUTHOR_SIDE_ADVERSARIAL_AUDIT_NOT_INDEPENDENT"
     }
   ],

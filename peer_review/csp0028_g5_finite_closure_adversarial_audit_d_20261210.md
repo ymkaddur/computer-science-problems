@@ -16,7 +16,10 @@ standard.
 
 ## 1. Exact targets
 
-Canonical commit:
+Canonical publication commit:
+`35661fb9355b0abec3844083041295e795418eb9`.
+
+Corrected source merge commit:
 `ee57d31db2176f1d00edccf394a9e57039d1b3c1`.
 
 Corrected mathematical source commit:
