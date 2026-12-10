@@ -312,6 +312,13 @@ rational prefix complement from the finite local tables and the good-BONG norm
 records. The remaining external step is exactly Beli's published equivalence,
 not formation of the evaluator inputs.
 
+`FiniteQuadraticTableBuilder.lean` pushes the construction one layer lower: it
+enumerates jet units, selects first representatives for the finite square
+relation, records defect maximizers and searches primitive ternary congruences.
+Thus `QuadraticTables` is a formed object in the concrete algorithm, not an
+oracle. Strict Hensel remains the external theorem identifying the ternary
+finite search with the field Hilbert symbol.
+
 `BeliWidthSearch.lean` scans the actual retained compatible-lift records with
 those formed transcripts at `r,r+1,r+2,r+3`. It returns an `Option` width and
 retains the concrete record selected at each successful width; the external
@@ -431,6 +438,12 @@ factor composition expected by this module. In particular,
 direct factor verification and least-width transfer. The concrete algebraic
 records remain to be supplied.
 
+`ConcreteMinimumWidthSearch.lean` records the missing implication needed for
+minimality without narrowing `Lift` to preaccepted objects: a finite factor is
+sent to a compatible lift, traced compression sends that lift to an actual
+retained record, and Beli representation invariance makes that record pass at
+the same width.
+
 ## 4. Precision obligations
 
 Formalize the named quantities rather than an anonymous global constant:
@@ -503,8 +516,9 @@ The files `ConstructivePipelineContract.lean`, `FiniteSearchKernels.lean`,
 `PrimitiveTerminalSearch.lean`, `CSP0019ConstructorComposition.lean`,
 `DVRJetCokernelBackend.lean`, `GraphTransferMatrices.lean`,
 `BeliIdentityTargetEvaluator.lean`, `ConcreteCSP0019Composition.lean`,
-`JetElementAlgorithms.lean`, `FiniteBeliTranscriptBuilder.lean` and
-`BeliWidthSearch.lean` are
+`JetElementAlgorithms.lean`, `FiniteBeliTranscriptBuilder.lean`,
+`BeliWidthSearch.lean`, `FiniteQuadraticTableBuilder.lean` and
+`ConcreteMinimumWidthSearch.lean` are
 candidates only. They are designed to remain under `Init` plus existing
 lightweight modules where possible. `GraphTransferMatrices.lean` uses only the
 ordinary Mathlib matrix layer, not a p-adic import. None has been compiled

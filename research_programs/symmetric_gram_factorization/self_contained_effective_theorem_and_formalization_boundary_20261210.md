@@ -16,6 +16,10 @@ The [finite Beli transcript completion](finite_beli_transcript_and_certificate_c
 constructs the source invariants, rational complements and all evaluator inputs
 from the finite local tables, eliminating the last preformed decision fields.
 
+The [final effective minimum-factor closure](final_effective_minimum_factor_closure_20261210.md)
+forms the finite quadratic tables themselves and removes the remaining
+preaccepted-lift assumption from the minimality argument.
+
 ## 1. Exact domain and excluded variants
 
 Let `R` be a finite **commutative unital chain ring**. Thus `R` is a finite
@@ -766,7 +770,9 @@ The existing checked lightweight Lean modules verify:
 * diagonal Smith Gram recovery; and
 * the elementary precision inequalities.
 
-The following domain-specific declarations remain to be formalized and joined:
+The following domain-specific declarations remain to be kernel-formalized and
+joined; they are no longer additional mathematical oracles in the written
+constructor:
 
 1. the polynomial/Smith instantiation of the finite chain-ring and truncated-
    DVR cokernel backend;
@@ -775,9 +781,9 @@ The following domain-specific declarations remain to be formalized and joined:
 4. the finite graph-transfer good-BONG construction, including the block inverse
    certificate;
 5. a formal import or full formal proof of Beli's classification and
-   representation theorems; the finite identity-target evaluator, source
-   `beta`, bracket, rational complements and endpoint simplifications are now
-   constructed separately;
+   representation theorems; the local quadratic tables, finite
+   identity-target evaluator, source `beta`, bracket, rational complements and
+   endpoint simplifications are now constructed separately;
 6. construction and completeness of the residue-line orbit list;
 7. the discriminant exponent bound (9.2);
 8. arbitrary-rank Smith formation, not only diagonal recovery;
@@ -786,10 +792,11 @@ The following domain-specific declarations remain to be formalized and joined:
     to the checked saturation/minimum interfaces.
 
 The inherited shared compute lease is currently owned by another researcher,
-so no Lean compilation was attempted. The new candidates give the cokernel
-backend certificate, concrete graph identities, finite Beli evaluator and final
-composition without importing a p-adic implementation. They are source-level
-formalization only and are not counted as checked.
+so no Lean compilation was attempted. The candidates now give the cokernel
+backend certificate, element algorithms, finite quadratic-table searches,
+concrete graph identities, finite Beli evaluator/transcript, minimum-width
+transfer and final composition without importing a p-adic implementation. They
+are source-level formalization only and are not counted as checked.
 
 ## 16. Attribution and originality boundary
 

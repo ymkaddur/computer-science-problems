@@ -69,6 +69,12 @@ The latest transcript closure adds two more uncompiled candidates:
 - [`BeliWidthSearch`](candidates/BeliWidthSearch.lean) scans the retained actual
   compatible lifts at each of the four widths and records the first accepted
   representative and the failed earlier width Booleans.
+- [`FiniteQuadraticTableBuilder`](candidates/FiniteQuadraticTableBuilder.lean)
+  spells out finite unit-squareclass representative selection, defect
+  maximization and primitive ternary Hilbert searches over a cokernel jet.
+- [`ConcreteMinimumWidthSearch`](candidates/ConcreteMinimumWidthSearch.lean)
+  isolates the factor-to-compatible-to-retained accepted-record implication
+  used to prove minimality without assuming that retained lifts are preaccepted.
 
 They are not kernel receipts.
 

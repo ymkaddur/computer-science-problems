@@ -2,6 +2,7 @@ import symmetric_gram_factorization.candidates.CSP0019ConstructorComposition
 import symmetric_gram_factorization.candidates.DVRJetCokernelBackend
 import symmetric_gram_factorization.candidates.BeliIdentityTargetEvaluator
 import symmetric_gram_factorization.candidates.FiniteBeliTranscriptBuilder
+import symmetric_gram_factorization.candidates.ConcreteMinimumWidthSearch
 
 /-!
 # Concrete backend composition for CSP-0019
@@ -32,17 +33,14 @@ structure ConcreteInput where
   diagonalFeasible : Bool
 
 structure ConcreteConstructorData (input : ConcreteInput) where
-  /-- In a concrete instantiation `abstract.Lift width` is the subtype of
-  compatible lifts accepted at that width, rather than the set of all lifts. -/
+  /-- Constructor data for the selected accepted compatible lift.  Minimality
+  is established separately by `ConcreteMinimumWidthSearch`, which does not
+  assume all compatible lifts are preaccepted. -/
   abstract : ConstructorData
   quadraticTables :
     Scientific.Algebra.FiniteBeliTranscriptBuilder.QuadraticTables
   sourceNorms : (width : Nat) → abstract.Lift width →
     List (Scientific.Algebra.FiniteBeliTranscriptBuilder.NormDatum quadraticTables)
-  accepted_of_lift : ∀ width lift,
-    Scientific.Algebra.BeliIdentityTargetEvaluator.passes
-      (Scientific.Algebra.FiniteBeliTranscriptBuilder.buildInput
-        quadraticTables input.ramification width (sourceNorms width lift)) = true
   representation_iff : ∀ width lift,
     Scientific.Algebra.BeliIdentityTargetEvaluator.passes
         (Scientific.Algebra.FiniteBeliTranscriptBuilder.buildInput
@@ -55,6 +53,11 @@ and terminal pullback. -/
 theorem concrete_minimum_factor
     (input : ConcreteInput) (data : ConcreteConstructorData input)
     (width : Nat) (selected : data.abstract.Lift width)
+    (_selectedAccepted :
+      Scientific.Algebra.BeliIdentityTargetEvaluator.passes
+        (Scientific.Algebra.FiniteBeliTranscriptBuilder.buildInput
+          data.quadraticTables input.ramification width
+            (data.sourceNorms width selected)) = true)
     (minimal : ∀ other, data.abstract.Lift other → width ≤ other) :
     ∃ factor : data.abstract.Factor width,
       data.abstract.validFactor factor ∧
