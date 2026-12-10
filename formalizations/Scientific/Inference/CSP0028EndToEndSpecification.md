@@ -512,6 +512,82 @@ Thus the exact boundary identity is independent of the chosen Poisson gauge.
 | Harmonic gauge dimension and grounded certificate | `WRITTEN_PROVED`; no checked real module |
 | Explicit protected-segment Doeblin span | `WRITTEN_PROVED`; rational contraction subinterface `KERNEL_VERIFIED` |
 
+### Supplementary interface 8.6 — quotient-optimal Poisson span
+
+`WRITTEN_PROVED` in
+`research_programs/constructive_resource_elimination/harmonic_poisson_quotient_certificate.md`.
+This supplement does not change the exact theorem target pinned at the start of
+this specification.
+
+Let
+
+\[
+\mathcal P(P,g,a)=\{h:(I-P)h=g-a\},
+\qquad
+\mathcal H(P)=\ker(I-P).
+\]
+
+Define the gauge-independent quantity
+
+\[
+\Omega_{\rm q}(P,g,a)
+=\min_{h\in\mathcal P(P,g,a)}\operatorname{osc}(h)
+=\min_{q\in\mathcal H(P)}\operatorname{osc}(h_0+q).
+\]
+
+The minimum exists.  After shifting by a global constant, impose
+\(h(i_*)=0\); then
+\(\|h\|_\infty\le\operatorname{osc}(h)\), so every bounded sublevel is
+compact on the finite carrier.
+
+For the terminal-class absorption basis \(q^{(j)}\),
+
+\[
+q^{(j)}|_{C_k}=\mathbf1_{\{j=k\}}\mathbf1,
+\qquad
+(I-Q)q_T^{(j)}=R_j\mathbf1,
+\]
+
+one has
+
+\[
+\mathcal H(P)=\operatorname{span}\{q^{(1)},\ldots,q^{(c)}\},
+\qquad
+\sum_jq^{(j)}=\mathbf1.
+\]
+
+Thus \(\Omega_{\rm q}\) is the value of the finite LP
+
+```text
+minimize    upper - lower
+variables   d_1,...,d_{c-1}, lower, upper
+subject to  lower <= h0(i) + sum_{j<c} d_j q^(j)(i) <= upper
+            for every state i
+```
+
+where the final class coefficient is fixed to zero because equal shifts of all
+class coefficients add a global constant.  The resulting finite boundary is
+
+\[
+|b_Hg-\Pi_g|
+\le
+\frac{d_{\rm TV}(\xi,\mu_H)}H\Omega_{\rm q}(P,g,a)
+\le
+\frac{\Omega_{\rm q}(P,g,a)}H
+\le
+\frac{\Omega_{\mathbf r}(P,g)}H.
+\]
+
+The first inequality uses the finite zero-mass dual estimate
+
+\[
+|\nu v|\le\frac12\|\nu\|_1\operatorname{osc}(v)
+\qquad(\nu\mathbf1=0).
+\]
+
+No Lean source or receipt is claimed for this supplementary quotient
+optimization.
+
 ## 9. Finite boundary and ordinary-time contradiction
 
 ### Definition 9.1 — Cesàro row
@@ -533,6 +609,15 @@ Hence
 \[
 |b_Hg-\Pi_g|
 \le\frac{\Omega_{\mathbf r}(P,g)}H.
+\]
+
+The optional quotient refinement of Interface 8.6 gives the stronger canonical
+bound
+
+\[
+|b_Hg-\Pi_g|
+\le\frac{d_{\rm TV}(\xi,\mu_H)}H\Omega_{\rm q}(P,g,a)
+\le\frac{\Omega_{\rm q}(P,g,a)}H.
 \]
 
 ### Lemma 9.3 — fixed-law cutoffs
@@ -703,6 +788,9 @@ BOSMachine -> PositiveSupport -> TerminalDecomposition
                                   EntropyGap
                                        |
 TreePacket -> HarmonicPacket -> GroundedPoisson -> BoundaryIdentity
+                                      |
+                                      v
+                             QuotientPoissonLP
                                                      |
 RiskLimsup ------------------------------------------+
                                                      |
@@ -728,6 +816,7 @@ HubLeafPacket + StrictMidpoint + RankNullity -> AffineSharpness
 | Rank bridge | `SparseFiberDimension.lean` | `CANDIDATE_UNCHECKED` |
 | Poisson/Doeblin finite algebra | `FinitePacketRatPoissonDoeblin.lean` | `KERNEL_VERIFIED` exact rational scope |
 | Global real harmonic boundary | `harmonic_poisson_reader_certificate.md` | `WRITTEN_PROVED`, corrected gauge statement |
+| Gauge-optimal quotient span and LP | `harmonic_poisson_quotient_certificate.md` | `WRITTEN_PROVED` supplement; no receipt |
 | Scalar decision gap | `FiniteLaw.lean`, `FinitePacketAlgebra.lean` | `CANDIDATE_UNCHECKED` |
 | Affine sharpness algebra | `AffineFeatureSharpness.lean` | `CANDIDATE_UNCHECKED` |
 | C5 finite traces | `FiniteTraceKernel.lean` | `KERNEL_VERIFIED` exact receipt |
@@ -747,7 +836,8 @@ The following are sufficient for an end-to-end checked theorem and remain open:
 5. Real entropy definitions, selector inequality, support entropy, and dyadic
    strict-gap selection.
 6. The real harmonic space theorem, representative grounding, Poisson
-   solvability, and gauge-invariant endpoint identity.
+   solvability, gauge-invariant endpoint identity, and optional quotient-span
+   optimization.
 7. An exact abstraction of pointwise limsup sufficient for the two fixed-law
    cutoffs and finite-prefix average bound.
 8. The hub–leaf stochastic adapter, strict midpoint convexity, rank–nullity,
