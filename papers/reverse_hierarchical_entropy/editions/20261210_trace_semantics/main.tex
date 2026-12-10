@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+
+\title{Finite-Trace Semantics and a Direct Finite-State Bridge\\
+for Linear-State Shannon Entropy Estimation}
+\author{}
+\date{10 December 2026\\[0.4em]
+\small Working proof; checked finite kernel core; independent review, priority certification and matching PDF pending}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a self-contained finite-trace semantics for a reverse-hierarchical
+finite-state estimator of Shannon entropy.  A complete trial records its
+selecting observation, every rejected observation, all accepted child bits and
+the terminal randomized output.  Its trace weights normalize, yield an exact
+Bernoulli output law and give an exact selection-weighted expected duration.
+A finite remaining-trial rank composes the actual trials across layer
+boundaries and yields the product law required for concentration.  We exhibit
+the literal finite state set, prove its triangular cardinality and reachable
+no-wrap invariant, and derive a uniform ordinary-time inequality
+\(\delta/2+T_*/t\).  The transition table is directly a randomized,
+time-homogeneous, one-observation finite-state machine in the model of Berg,
+Ordentlich and Shayevitz.  For fixed positive accuracy and confidence the
+construction has \(O(n)\) states and \(O(n)\) expected observations; together
+with their lower bound this gives the written conclusion
+\(S^*(n,0.1,0.1)=\Theta(n)\).  Two accompanying Lean modules kernel-check the
+finite structural core using only \texttt{Init}; the real-probability and
+analytic adapters remain explicit formalization debts.  No theorem for
+arbitrary signed partition families is claimed.
+\end{abstract}
+
+\section{Model and result}
+
+Let \(X_1,X_2,\ldots\) be iid observations on an alphabet of size \(n\),
+with unknown law \(p\).  A machine has a finite state set \(\mathcal S\), a
+predetermined initial state, a randomized time-invariant transition using one
+new observation per update, and a fixed decoder \(d:\mathcal S\to\mathbb R\).
+The target criterion is
+\begin{equation}
+ \sup_p\limsup_{t\to\infty}
+ \Prb_p\{|d(M_t)-H(p)|>\varepsilon\}\le\delta.
+ \label{eq:bos}
+\end{equation}
+This is the entropy model of Berg--Ordentlich--Shayevitz
+\cite{bos}.  Entropy is measured in bits.
+
+\begin{theorem}[Finite-trace Shannon machine]
+\label{thm:main}
+For every \(n\ge2\), \(\varepsilon>0\), and \(0<\delta<1\), there is a
+machine satisfying \eqref{eq:bos} with
+\begin{equation}
+ |\mathcal S|
+ \le 88\cdot16384\,n d_0^6(\ell+3)^2+R d_0+1,
+ \label{eq:state-envelope}
+\end{equation}
+where
+\[
+ R=\lceil\log_2 n\rceil,
+ \qquad
+ \ell=\lceil\log_2(1/\delta)\rceil,
+ \qquad
+ d_0=2^{\lceil\log_2(128/\min(1,\varepsilon))\rceil}.
+\]
+It reaches an absorbing output state in a stopping time \(T\) satisfying
+\begin{equation}
+ \sup_p\E_pT\le T_*\le640\,n d_0^3(\ell+3).
+ \label{eq:time-envelope}
+\end{equation}
+At every deterministic ordinary time \(t\ge1\),
+\begin{equation}
+ \sup_p\Prb_p\{|d(M_t)-H(p)|>\varepsilon\}
+ \le \frac{\delta}{2}+\frac{T_*}{t}.
+ \label{eq:ordinary-risk}
+\end{equation}
+In particular, at fixed accuracy and confidence both state count and sufficient
+ordinary observation count are \(O(n)\).
+\end{theorem}
+
+The remainder proves the theorem without importing a probability-mass-function
+library, a general stopped-process theorem, a finite-cardinality library or an
+external formalization of \eqref{eq:bos}.
+
+\section{Complete trials}
+
+Fix one reverse-depth layer of a complete padded binary tree.  Its parents
+\(\mathcal U\) form a partition of the padded alphabet.  Each parent has
+children \(U_0,U_1\), possibly empty.  Put
+\[
+ a_U=p(U),\qquad a_{U,b}=p(U_b),\qquad
+ q_U=\frac{a_{U,1}}{a_U}\quad(a_U>0).
+\]
+Fix \(m\ge1\).  A trial uses its first observation to select the unique parent
+\(U\).  Subsequent observations outside \(U\) are rejection self-loops.  The
+first \(m\) observations in \(U\) give a word
+\(w\in\{0,1\}^m\).  If \(|w|=k\), the final accepted observation completes the
+trial with bit one with fixed probability
+\[
+ h(k/m)=-\frac{k}{m}\log_2\frac{k}{m}
+        -\left(1-\frac{k}{m}\right)
+          \log_2\left(1-\frac{k}{m}\right),
+\]
+with the endpoint convention \(0\log 0=0\).
+
+Let \(g=(g_0,\ldots,g_{m-1})\in\N^m\) be the rejection-gap vector and
+\(c\in\{0,1\}\) the terminal output.  Define
+\[
+ \gamma_{k,1}=h(k/m),\qquad \gamma_{k,0}=1-h(k/m).
+\]
+The complete trace \(\lambda=(U,g,w,c)\) has ordinary duration
+\begin{equation}
+ \tau(\lambda)=1+\sum_{j=0}^{m-1}(g_j+1)
+ \label{eq:duration-path}
+\end{equation}
+and weight
+\begin{equation}
+ W_p(U,g,w,c)
+ =a_U\prod_{j=0}^{m-1}
+     (1-a_U)^{g_j}a_{U,w_j}\,\gamma_{|w|,c}.
+ \label{eq:trace-weight}
+\end{equation}
+
+\begin{lemma}[Complete-trial law]
+\label{lem:trial}
+The complete trace classes are measurable finite-coordinate path classes,
+pairwise disjoint and prefix-free.  Their weights normalize.  The output is
+Bernoulli with parameter
+\begin{equation}
+ \theta(p)=
+ \sum_{U:a_U>0}a_U
+ \sum_{k=0}^{m}\binom{m}{k}
+ q_U^k(1-q_U)^{m-k}h(k/m),
+ \label{eq:theta}
+\end{equation}
+and the exact expected ordinary duration is
+\begin{equation}
+ \E_p\tau
+ =1+m|\{U:a_U>0\}|
+ \le1+m|\mathcal U|.
+ \label{eq:trial-time}
+\end{equation}
+Every trace follows the actual homogeneous transition and reaches its actual
+finish state.
+\end{lemma}
+
+\begin{proof}
+Different parents require the selecting symbol to lie in disjoint sets.  With
+the parent fixed, the first differing gap requires one trace to be outside
+\(U\) where the other is already inside.  With gaps fixed, the first differing
+word bit requires disjoint children.  With parent, gaps and word fixed, the two
+terminal outputs are disjoint outcomes of the last randomized transition.
+Termination at that transition makes the complete classes prefix-free.
+
+Fix \(U\) with \(a_U>0\).  Summing over the terminal bit removes
+\(\gamma\).  For \(b\in\{0,1\}\),
+\begin{equation}
+ \sum_{g\ge0}(1-a_U)^g a_{U,b}
+ =\frac{a_{U,b}}{a_U}.
+ \label{eq:gap-sum}
+\end{equation}
+Therefore all finite traces selecting \(U\) have total mass
+\[
+ a_U\sum_{w\in\{0,1\}^m}
+ \prod_{j=0}^{m-1}\frac{a_{U,w_j}}{a_U}=a_U.
+\]
+Zero-mass parents contribute zero and the parents partition the alphabet, so
+the total is one.  This also proves almost-sure completion.  Keeping the
+terminal bit fixed and grouping accepted words by Hamming weight gives
+\eqref{eq:theta}.
+
+Conditionally on selecting \(U\), one gap-plus-accepted segment satisfies
+\[
+ \Prb(G=g,B=b\mid U)=(1-a_U)^g a_{U,b}.
+\]
+Using \(\sum_{g\ge0}(g+1)(1-a)^g=a^{-2}\), its mean duration is
+\(1/a_U\).  Hence \(\E[\tau\mid U]=1+m/a_U\).  Multiplying by the selection
+mass and summing positive parents gives \eqref{eq:trial-time}.  Finally,
+induction over the segments proves that rejection steps preserve the parent and
+counters, accepted steps increment the accepted and one counters, and the
+\(m\)-th accepted observation applies the prescribed finish map.  Equation
+\eqref{eq:duration-path} counts every ordinary observation.
+\end{proof}
+
+The cancellation in \eqref{eq:trial-time} is essential: a rare parent has no
+uniform conditional waiting bound, but its selecting probability cancels that
+cost in the unconditional mean.
+
+\section{Finite concatenation}
+
+There are finitely many layers and finitely many trials per layer.  Let layer
+\(r\) have \(N_r\ge1\) trials.  At a selection boundary after \(t\) trials of
+that layer, define
+\begin{equation}
+ \operatorname{rem}(r,t)
+ =(N_r-t)+\sum_{s=r+1}^{R-1}N_s.
+ \label{eq:remaining}
+\end{equation}
+This rank decreases by exactly one after every completed trial, including a
+layer boundary and final absorption.
+
+\begin{lemma}[Ranked trace concatenation]
+\label{lem:concat}
+Suppose each valid positive-rank boundary state has a normalized complete-trace
+family.  Suppose the next state is the actual finish state, its rank is one
+smaller, and the output-one mass at rank \(j\) is the scheduled parameter
+\(\theta_{r(j)}\), where the active layer \(r(j)\) is determined by \(j\).
+Then the concatenated traces normalize and, for the successive scheduled layer
+types \(r_1,\ldots,r_L\),
+\begin{equation}
+ \Prb(C_1=c_1,\ldots,C_L=c_L)
+ =\prod_{j=1}^L
+   \theta_{r_j}^{c_j}(1-\theta_{r_j})^{1-c_j}.
+ \label{eq:product-law}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct on the finite remaining rank.  Rank zero has one empty continuation of
+mass one.  At positive rank, sum first over the next complete trace and then
+over its continuation.  The induction hypothesis makes every continuation
+mass one, leaving the normalized one-trial mass.  For a fixed output word,
+split the first trace sum by its bit, extract the corresponding scheduled
+Bernoulli factor and invoke the induction hypothesis on the next rank.  All
+series have nonnegative terms, so the rearrangement is valid.
+\end{proof}
+
+For \eqref{eq:remaining}, an internal layer step sends \(t\) to \(t+1\).  The
+last trial of layer \(r\) sends \((r,N_r-1)\) to \((r+1,0)\), and
+\[
+ \operatorname{rem}(r,N_r-1)
+ =1+\sum_{s=r+1}^{R-1}N_s,
+ \qquad
+ \operatorname{rem}(r+1,0)=\sum_{s=r+1}^{R-1}N_s.
+\]
+The positive-rank intervals for distinct layers are disjoint.  Thus rank
+determines the active layer, and Lemmas \ref{lem:trial}--\ref{lem:concat} imply
+that the \(N_r\) outputs in one layer are iid Bernoulli with parameter
+\(\theta_r(p)\).
+
+\section{Literal states and no-wrap invariant}
+
+Let \(u=\min(1,\varepsilon)\), and define
+\begin{equation}
+ d_r=d_0 2^{\lfloor r/16\rfloor},\qquad
+ \alpha_r=d_r^{-1},\qquad
+ m_r=4d_r,\qquad
+ N_r=2d_r^2(\ell+r+3).
+ \label{eq:schedule}
+\end{equation}
+The complete padded tree has
+\[
+ P_r=2^{R-r-1}\le n2^{-r}
+\]
+parents in reverse-depth layer \(r\).  Put
+\[
+ B_r=(r+1)N_r+1,
+ \qquad K=Rd_0+1.
+\]
+The triangular accepted/one counter is
+\[
+ \mathcal T_m=\{(v,k):0\le v<m,\ 0\le k\le v\},
+ \qquad |\mathcal T_m|=\frac{m(m+1)}2.
+\]
+The allocated state set is the disjoint union
+\begin{equation}
+ \mathcal S=
+ \left(\bigsqcup_{r=0}^{R-1}
+ [N_r]\times[B_r]\times
+ \bigl(\{\mathsf{select}\}\sqcup
+ ([P_r]\times\mathcal T_{m_r})\bigr)\right)
+ \sqcup[K].
+ \label{eq:state-set}
+\end{equation}
+Consequently its exact cardinality is
+\begin{equation}
+ |\mathcal S|
+ =K+\sum_{r=0}^{R-1}
+ N_rB_r\left(1+P_r\frac{m_r(m_r+1)}2\right).
+ \label{eq:exact-card}
+\end{equation}
+
+The input-conditioned transition rows are explicit.  Selection retains the
+unique parent.  A rejection is a self-loop.  A nonfinal accepted observation
+sends \((v,k)\) to \((v+1,k+b)\).  On the final accepted observation, the row
+has two next states, the actual finish states for bits zero and one, with
+probabilities \(1-h(k'/m_r)\) and \(h(k'/m_r)\).  Output states self-loop.
+Thus one and only one ordinary input is consumed per transition.
+
+At a valid boundary after \(t\) completed trials in layer \(r\), the shared
+register has the form
+\begin{equation}
+ A=N_r a_r+s,\qquad 0\le a_r\le r,\qquad 0\le s\le t<N_r,
+ \label{eq:register-invariant}
+\end{equation}
+where \(s\) is the number of successful completed trials.  After the last
+trial, with bit \(c\), put
+\begin{equation}
+ j=\left\lfloor\frac{d_r(A+c)}{N_r}\right\rfloor,
+ \qquad a_{r+1}=j/d_r.
+ \label{eq:round}
+\end{equation}
+Then \(0\le j\le(r+1)d_r\).  Since \(d_r\mid d_{r+1}\) and
+\(d_{r+1}\mid N_{r+1}\), the next register
+\begin{equation}
+ A'=\frac{N_{r+1}j}{d_r}
+ \label{eq:next-register}
+\end{equation}
+is an integer satisfying \(A'<B_{r+1}\).  At the final layer the output index
+\(\lfloor d_0j/d_{R-1}\rfloor\) is at most \(Rd_0<K\).  Rejections preserve
+the triangular counter; accepted bits preserve \(k\le v\).  This proves that
+all reachable transitions remain in \eqref{eq:state-set}.  Arbitrary total
+self-loops may be assigned to unreachable allocated slots.
+
+Using \(B_r\le2(r+1)N_r\) and
+\[
+ 1+P_r\frac{m_r(m_r+1)}2\le11P_rd_r^2,
+\]
+the layer count obeys
+\[
+ S_r\le88P_r(r+1)d_r^6(\ell+r+3)^2.
+\]
+Writing \(r=16k+j\), \(0\le j<16\), bounds the remaining series by
+\[
+ \sum_{r\ge0}(r+1)^3 2^{-r+6\lfloor r/16\rfloor}
+ <2\cdot16^3\sum_{k\ge0}2^{-7k}<16384.
+\]
+This proves \eqref{eq:state-envelope}.
+
+\section{Terminal risk and ordinary time}
+
+For layer \(r\), let
+\[
+ z_r(p)=\sum_{U\text{ in layer }r}
+ p(U)h\!\left(\frac{p(U_1)}{p(U)}\right),
+\]
+with zero contribution for a zero-mass parent.  The binary split identity
+telescopes over the padded tree:
+\begin{equation}
+ H(p)=\sum_{r=0}^{R-1}z_r(p).
+ \label{eq:chain}
+\end{equation}
+
+\begin{lemma}[Uniform plug-in bias]
+\label{lem:bias}
+If \(K\sim\operatorname{Bin}(m,q)\), then
+\begin{equation}
+ 0\le h(q)-\E h(K/m)\le\frac1{m\ln2}.
+ \label{eq:bias}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The endpoints are exact.  For \(0<q<1\), put \(V=K/m\).  Linearity of the
+cross-entropy terms gives
+\[
+ (\ln2)(h(q)-\E h(V))
+ =\E D_{\mathrm{nat}}(\operatorname{Bern}(V)\Vert
+                       \operatorname{Bern}(q)).
+\]
+Nonnegativity gives the left inequality.  Applying \(\ln x\le x-1\) to both
+terms of the divergence gives
+\[
+ D_{\mathrm{nat}}(\operatorname{Bern}(V)\Vert
+                   \operatorname{Bern}(q))
+ \le\frac{(V-q)^2}{q(1-q)}.
+\]
+Now use \(\operatorname{Var}(V)=q(1-q)/m\).
+\end{proof}
+
+Lemma \ref{lem:trial} and \eqref{eq:bias} give
+\[
+ 0\le z_r(p)-\theta_r(p)
+ \le\frac1{m_r\ln2}\le\frac{\alpha_r}{2}.
+\]
+Let \(\widehat z_r\) be the mean of the \(N_r\) layer outputs.  By the product
+law and Hoeffding,
+\begin{equation}
+ \Prb_p\{|\widehat z_r-z_r(p)|>\alpha_r\}
+ \le2\exp(-N_r\alpha_r^2/2)
+ \le\delta2^{-r-2}=:\beta_r.
+ \label{eq:layer-risk}
+\end{equation}
+Thus \(\sum_r\beta_r\le\delta/2\).
+
+The shared register implements
+\[
+ a_{r+1}=\alpha_r
+ \left\lfloor\frac{a_r+\widehat z_r}{\alpha_r}\right\rfloor.
+\]
+On the simultaneous good event in \eqref{eq:layer-risk}, downward rounding and
+\eqref{eq:chain} give
+\[
+ |\widehat H_{\mathrm{term}}-H(p)|
+ \le2\sum_{r\ge0}\alpha_r+\alpha_0
+ =65\alpha_0<\varepsilon.
+\]
+Hence terminal failure is at most \(\delta/2\), uniformly in \(p\).
+
+By \eqref{eq:trial-time},
+\[
+ \E_pT
+ \le\sum_{r=0}^{R-1}N_r(1+m_rP_r).
+\]
+The same sixteen-layer grouping gives \eqref{eq:time-envelope}.  Because output
+states are absorbing, at deterministic time \(t\) a bad decoder implies either
+a bad terminal estimate or \(T>t\).  Markov's inequality yields
+\eqref{eq:ordinary-risk}.  Taking the limsup proves \eqref{eq:bos}.
+
+\begin{corollary}[Fixed-tolerance state order]
+For \(0<\varepsilon<1/(4\ln2)\) and \(0<\delta<1/2\), fixed independently of
+\(n\), the written upper bound and Theorem 2, equation (7), of \cite{bos} give
+\[
+ S^*(n,\varepsilon,\delta)=\Theta(n).
+\]
+In particular, \(S^*(n,0.1,0.1)=\Theta(n)\).
+\end{corollary}
+
+\section{Formalization and scientific boundary}
+
+The accompanying module \texttt{FiniteTraceKernel.lean} kernel-checks the
+deterministic complete-trace execution, finite normalized-law composition,
+ranked product law and scaled ordinary-time risk.  The module
+\texttt{LiteralStateBOS.lean} kernel-checks an explicit finite list code,
+decode-after-encode, \(|\mathcal T_m|=m(m+1)/2\), the heterogeneous hierarchy
+slot count, compilation to \(\operatorname{Fin}(S)\), and transition/decoder
+simulation.  Both import only \texttt{Init}.  The bounded receipt records one
+thread, no swap, a 768 MiB memory ceiling, exit code zero and no
+\texttt{sorryAx}.
+
+This component receipt does not formalize the countable geometric series in
+\eqref{eq:gap-sum}, instantiate the abstract weight algebra with nonnegative
+reals and the entropy coin, prove Lemma \ref{lem:bias}, Hoeffding or Markov in a
+probability library, construct the complete scheduled hierarchy as one Lean
+object, or express the topological limsup in \eqref{eq:bos}.  Those are explicit
+formalization debts, not assumptions omitted from the written proof.
+
+The theorem is only for Shannon entropy on one complete padded tree.  An
+earlier working statement for arbitrary signed families of nested partitions
+requires a different transducer carrying partition tags, inactive outcomes,
+coefficient selection and signed output logic.  It is not a corollary of this
+paper and remains open.
+
+The nearest streaming comparators use a constant number of machine words
+\cite{abins,amnow}; their stated resource is not the literal number of finite
+states in \eqref{eq:bos}.  Linear sample dependence alone is therefore not a
+novelty claim.  Priority of the particular reverse-hierarchy state construction
+remains subject to a comprehensive search and independent review.
+
+\begin{thebibliography}{9}
+
+\bibitem{bos}
+T. Berg, O. Ordentlich, and O. Shayevitz,
+Memory complexity of estimating entropy and mutual information,
+\emph{IEEE Transactions on Information Theory} 71(5), 3334--3349 (2025),
+doi:10.1109/TIT.2025.3547871; arXiv:2406.06312v3.
+
+\bibitem{uniform}
+T. Berg, O. Ordentlich, and O. Shayevitz,
+On the memory complexity of uniformity testing,
+\emph{Proceedings of COLT}, PMLR 178, 3506--3523 (2022).
+
+\bibitem{bias}
+T. Berg, O. Ordentlich, and O. Shayevitz,
+Deterministic finite-memory bias estimation,
+\emph{Proceedings of COLT}, PMLR 134, 566--585 (2021).
+
+\bibitem{abins}
+J. Acharya, S. Bhadane, P. Indyk, and Z. Sun,
+Estimating entropy of distributions in constant space,
+NeurIPS 2019; arXiv:1911.07976.
+
+\bibitem{amnow}
+M. Aliakbarpour, A. McGregor, J. Nelson, and E. Waingarten,
+Estimation of entropy in constant space with improved sample complexity,
+arXiv:2205.09804 (2022).
+
+\bibitem{hoeffding}
+W. Hoeffding,
+Probability inequalities for sums of bounded random variables,
+\emph{Journal of the American Statistical Association} 58(301), 13--30
+(1963).
+
+\end{thebibliography}
+
+\end{document}
