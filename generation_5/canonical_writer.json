@@ -18,11 +18,11 @@
     "predecessor_snapshot_manifest_sha256":  "0A30DC3ED08E03B60B135C8B39EC7FAF4A0403569E17813159207EA9E25AC295",
     "portfolio_state":  "RECONCILED_WORKTREE: 107 candidate records; 84 OPEN_SUPPORTED; 85 stable IDs; 22 unassigned candidates. Public 74, intermediate 80 and final 84 are successive versions, not additive totals.",
     "papers_state":  "38 PAP records editorially MATCHED_AND_REGISTERED; proof, Lean, review, priority, authorship and external-publication states preserved independently.",
-    "updated_utc":  "2026-12-10T09:53:30Z",
-    "status":  "CSP0028_PRIORITY_CLOSURE_MERGED_POSTMERGE_VALIDATED_HUMAN_REVIEW_PENDING",
+    "updated_utc":  "2026-12-10T09:59:35.4266574Z",
+    "status":  "CSP0028_PRIORITY_COMPARISON_SUPPLEMENT_READY_HUMAN_REVIEW_PENDING",
     "integration_commit":  "f0d0e2896350241a7e51690faac730a6d8117c7a",
-    "problem_registry_sha256":  "6252fc715fbe9a477e860eb66b51d585bbf5debb92bce4ce140f60807e19350d",
-    "papers_registry_sha256":  "70c07fc900ffaf267bdf22ec7d2dc38b0b62fa08a90f9f55eee57c32ce1f1875",
+    "problem_registry_sha256":  "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
+    "papers_registry_sha256":  "3f13513b001a1b91e08c2907548309d96de0221c978463db59b305923a85a23f",
     "validation_receipt":  "generation_5/reconciliation_validation_0002.json",
     "validation_receipt_sha256":  "841b67a36d8dcdb47f7c50115ba5c9bacf782d7d1563f469ae19f2ec29b75d54",
     "payload_pull_request":  22,
@@ -118,5 +118,16 @@
     "priority_postmerge_reconciliation_receipt":  "generation_5/reconciliation_validation_0015.json",
     "priority_postmerge_reconciliation_sha256":  "f21527473155821bf86648cf865385567e5497b2a581d2ab45be634531ce11f9",
     "priority_publication_receipt":  "generation_5/publication_receipt_0005.json",
-    "priority_publication_receipt_sha256":  "8234ce9d159e0d580829cdde8bf1f82f7c5e0063b719af661f5a85d3d8b22fd4"
+    "priority_publication_receipt_sha256":  "8234ce9d159e0d580829cdde8bf1f82f7c5e0063b719af661f5a85d3d8b22fd4",
+    "priority_supplement_content_commit":  "94054da562340b3c371bd58154849aa3be526fa6",
+    "priority_supplement_dossier_git_blob":  "920250927508249080c66f17d009c8b8f8637a42",
+    "priority_supplement_dossier_sha256":  "01915a5ba61017f568de0433c77e4336ff57c5e9e62f92d98fc594baa09da95e",
+    "priority_supplement_receipt":  "generation_5/csp0028_priority_supplement_0004.json",
+    "priority_supplement_receipt_sha256":  "9b181cde0b2c4f646da16a1c595fcf1aa04e3db84d9729b72b71acc03270aee8",
+    "priority_supplement_sources":  [
+                                         "Berg--Ordentlich--Shayevitz 2020 deterministic finite-memory binary testing",
+                                         "Flower--Hellman 1972 and Cover--Freedman--Hellman 1976 finite-horizon finite-memory testing",
+                                         "Diakonikolas--Gouleakis--Kane--Rao 2019 one-pass streaming distribution testing"
+                                     ],
+    "priority_supplement_review_effect":  "NONE; issue #32 remains open without a qualifying independent human verdict"
 }
