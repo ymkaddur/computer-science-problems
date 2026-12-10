@@ -18,11 +18,19 @@
     "predecessor_snapshot_manifest_sha256":  "0A30DC3ED08E03B60B135C8B39EC7FAF4A0403569E17813159207EA9E25AC295",
     "portfolio_state":  "RECONCILED_WORKTREE: 107 candidate records; 84 OPEN_SUPPORTED; 85 stable IDs; 22 unassigned candidates. Public 74, intermediate 80 and final 84 are successive versions, not additive totals.",
     "papers_state":  "38 PAP records editorially MATCHED_AND_REGISTERED; proof, Lean, review, priority, authorship and external-publication states preserved independently.",
-    "updated_utc":  "2026-12-10T08:32:30.6656584Z",
-    "status":  "COMMITTED_AND_VALIDATED; publication pending",
+    "updated_utc":  "2026-12-10T08:36:12.2503069Z",
+    "status":  "PAYLOAD_MERGED_TO_MAIN_AND_POSTMERGE_VALIDATED",
     "integration_commit":  "f0d0e2896350241a7e51690faac730a6d8117c7a",
     "problem_registry_sha256":  "4f0d7791a2d4f68f5d7f24e68ac36287cd72cc2b2f56cfd7bba6a15485c23118",
     "papers_registry_sha256":  "56ff570ddd89a179c053137e7dac6ffa98dbe0ee3af6d323acb68ab5722b9f00",
     "validation_receipt":  "generation_5/reconciliation_validation_0002.json",
-    "validation_receipt_sha256":  "841b67a36d8dcdb47f7c50115ba5c9bacf782d7d1563f469ae19f2ec29b75d54"
+    "validation_receipt_sha256":  "841b67a36d8dcdb47f7c50115ba5c9bacf782d7d1563f469ae19f2ec29b75d54",
+    "payload_pull_request":  22,
+    "payload_merge_commit":  "62860a70e3c1bad58de5028a33b649a37aa6e75a",
+    "payload_merged_utc":  "2026-12-10T08:34:29Z",
+    "remote_main_verified":  "62860a70e3c1bad58de5028a33b649a37aa6e75a",
+    "postmerge_validation_receipt":  "generation_5/reconciliation_validation_0004.json",
+    "postmerge_validation_sha256":  "3caeb28cec9f9d413c884eb1e0f91485d950719db5939962fc57265a7bd6b4ea",
+    "preserved_validation_failure":  "generation_5/reconciliation_validation_0003.json",
+    "publication_receipt":  "generation_5/publication_receipt_0001.json"
 }

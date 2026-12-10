@@ -1,0 +1,85 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "publication_id":  "G5-PUBLICATION-0001",
+    "recorded_utc":  "2026-12-10T08:36:12.2503069Z",
+    "repository":  "ymkaddur/computer-science-problems",
+    "canonical_branch":  "main",
+    "pull_request":  {
+                         "number":  22,
+                         "title":  "Reconcile G5 registries and refine CSP-0028",
+                         "state":  "MERGED",
+                         "merged_utc":  "2026-12-10T08:34:29Z",
+                         "merge_commit":  "62860a70e3c1bad58de5028a33b649a37aa6e75a",
+                         "base_commit":  "a593918ee4777800c3ef3b11d7d964cba98f2f20",
+                         "head_commit":  "3241d79e0a02dfdbbc1b0b70c69d0df1caa7fb0b",
+                         "merge_method":  "MERGE_COMMIT",
+                         "remote_status_checks":  "NONE_CONFIGURED"
+                     },
+    "payload_commits":  [
+                            "c7f54548bcfda5dd4e828281fe547d92addecc81",
+                            "f0d0e2896350241a7e51690faac730a6d8117c7a",
+                            "3241d79e0a02dfdbbc1b0b70c69d0df1caa7fb0b"
+                        ],
+    "verified_main":  {
+                          "commit":  "62860a70e3c1bad58de5028a33b649a37aa6e75a",
+                          "candidate_records":  107,
+                          "open_supported":  84,
+                          "stable_ids":  85,
+                          "unique_problem_ids":  85,
+                          "paper_records":  38,
+                          "unique_paper_ids":  38,
+                          "matched_and_registered":  38,
+                          "problem_registry_sha256":  "4f0d7791a2d4f68f5d7f24e68ac36287cd72cc2b2f56cfd7bba6a15485c23118",
+                          "papers_registry_sha256":  "56ff570ddd89a179c053137e7dac6ffa98dbe0ee3af6d323acb68ab5722b9f00",
+                          "csp0028_note_present":  true
+                      },
+    "validation_history":  [
+                               {
+                                   "receipt":  "generation_5/reconciliation_validation_0002.json",
+                                   "sha256":  "841b67a36d8dcdb47f7c50115ba5c9bacf782d7d1563f469ae19f2ec29b75d54",
+                                   "validated_commit":  "f0d0e2896350241a7e51690faac730a6d8117c7a",
+                                   "status":  "PASS",
+                                   "errors":  0
+                               },
+                               {
+                                   "receipt":  "generation_5/reconciliation_validation_0003.json",
+                                   "sha256":  "1784831355f39216874a45f5d6d78c9192104e0d954c3e5f79fbd0149480b550",
+                                   "validated_commit":  "62860a70e3c1bad58de5028a33b649a37aa6e75a",
+                                   "status":  "FAIL",
+                                   "errors":  1,
+                                   "cause":  "Validator compared the reconciled registry against moving origin/main after merge and therefore expected a nonempty delta from a baseline that had already advanced.",
+                                   "data_failure":  false,
+                                   "preserved":  true
+                               },
+                               {
+                                   "receipt":  "generation_5/reconciliation_validation_0004.json",
+                                   "sha256":  "3caeb28cec9f9d413c884eb1e0f91485d950719db5939962fc57265a7bd6b4ea",
+                                   "validated_commit":  "62860a70e3c1bad58de5028a33b649a37aa6e75a",
+                                   "safe_base":  "a593918ee4777800c3ef3b11d7d964cba98f2f20",
+                                   "status":  "PASS",
+                                   "errors":  0
+                               }
+                           ],
+    "validator":  {
+                      "path":  "generation_5/validate_reconciliation_0001.ps1",
+                      "sha256":  "51fbc7baee3b006cb10d596583e3fced64b885fe522ea161a238ef4ae746a7d6",
+                      "correction":  "Baseline comparison now uses the immutable safe_base from generation_5/canonical_writer.json or an explicit full BaselineCommit parameter."
+                  },
+    "scientific_scope":  {
+                             "csp0028_note":  "research_programs/constructive_resource_elimination/finite_reader_poisson_certificate.md",
+                             "state":  "WORKING_PROOF",
+                             "independent_review":  "PENDING",
+                             "formal_verification":  "PENDING",
+                             "priority_clearance":  "PENDING",
+                             "claimed_resolution":  false
+                         },
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "note":  "This receipt records the already-merged payload at main commit 62860a70. It is created afterward and does not claim to be contained in that merge commit."
+}

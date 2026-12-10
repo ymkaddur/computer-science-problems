@@ -1,5 +1,6 @@
 param(
-    [string]$OutputPath
+    [string]$OutputPath,
+    [string]$BaselineCommit
 )
 
 Set-StrictMode -Version 1.0
@@ -29,6 +30,16 @@ try {
 
     $problemPath = 'problem_registry/registry.json'
     $paperPath = 'papers/registry.json'
+    if (-not $BaselineCommit) {
+        $canonicalWriter = Get-Content -LiteralPath 'generation_5/canonical_writer.json' -Raw | ConvertFrom-Json
+        $BaselineCommit = [string]$canonicalWriter.safe_base
+    }
+    if ($BaselineCommit -notmatch '^[0-9a-fA-F]{40}$') {
+        throw "BaselineCommit must be a full Git commit SHA: $BaselineCommit"
+    }
+    & git cat-file -e ("${BaselineCommit}^{commit}")
+    if ($LASTEXITCODE -ne 0) { throw "Baseline commit is not available: $BaselineCommit" }
+
     $problem = Get-Content -LiteralPath $problemPath -Raw | ConvertFrom-Json
     $papers = Get-Content -LiteralPath $paperPath -Raw | ConvertFrom-Json
 
@@ -82,18 +93,18 @@ try {
         }
     }
 
-    $originProblemText = ((& git show 'origin/main:problem_registry/registry.json') -join "`n")
-    if ($LASTEXITCODE -ne 0) { Add-ValidationError 'cannot read origin/main problem registry' }
+    $baselineProblemText = ((& git show ("${BaselineCommit}:problem_registry/registry.json")) -join "`n")
+    if ($LASTEXITCODE -ne 0) { Add-ValidationError "cannot read baseline problem registry at $BaselineCommit" }
     else {
-        $originProblem = $originProblemText | ConvertFrom-Json
-        $originCandidateIds = @($originProblem.candidates | ForEach-Object { [string]$_.candidate_id })
-        foreach ($id in $originCandidateIds) {
-            if ($candidateIds -notcontains $id) { Add-ValidationError "origin/main candidate lost: $id" }
+        $baselineProblem = $baselineProblemText | ConvertFrom-Json
+        $baselineCandidateIds = @($baselineProblem.candidates | ForEach-Object { [string]$_.candidate_id })
+        foreach ($id in $baselineCandidateIds) {
+            if ($candidateIds -notcontains $id) { Add-ValidationError "baseline candidate lost: $id" }
         }
-        $newCandidateIds = @($candidateIds | Where-Object { $originCandidateIds -notcontains $_ } | Sort-Object)
+        $newCandidateIds = @($candidateIds | Where-Object { $baselineCandidateIds -notcontains $_ } | Sort-Object)
         $expectedNewCandidates = @(9..18 | ForEach-Object { 'B4-PORT-{0:D3}' -f $_ })
         if (($newCandidateIds -join '|') -ne ($expectedNewCandidates -join '|')) {
-            Add-ValidationError ('unexpected candidate delta from origin/main: ' + ($newCandidateIds -join ','))
+            Add-ValidationError ('unexpected candidate delta from safe base: ' + ($newCandidateIds -join ','))
         }
     }
 
@@ -144,18 +155,18 @@ try {
         }
     }
 
-    $originPaperText = ((& git show 'origin/main:papers/registry.json') -join "`n")
-    if ($LASTEXITCODE -ne 0) { Add-ValidationError 'cannot read origin/main paper registry' }
+    $baselinePaperText = ((& git show ("${BaselineCommit}:papers/registry.json")) -join "`n")
+    if ($LASTEXITCODE -ne 0) { Add-ValidationError "cannot read baseline paper registry at $BaselineCommit" }
     else {
-        $originPapers = $originPaperText | ConvertFrom-Json
-        $originById = @{}
-        foreach ($entry in @($originPapers.entries)) { $originById[[string]$entry.paper_id] = $entry }
+        $baselinePapers = $baselinePaperText | ConvertFrom-Json
+        $baselineById = @{}
+        foreach ($entry in @($baselinePapers.entries)) { $baselineById[[string]$entry.paper_id] = $entry }
         $criticalFields = @('manuscript_type', 'proof_state', 'lean_state', 'mathematical_review_state', 'formal_review_state', 'prior_art_state', 'external_status', 'byline', 'byline_basis')
         foreach ($entry in $paperEntries) {
             $id = [string]$entry.paper_id
-            if (-not $originById.ContainsKey($id)) { Add-ValidationError "paper ID not present on origin/main: $id"; continue }
+            if (-not $baselineById.ContainsKey($id)) { Add-ValidationError "paper ID not present at safe base: $id"; continue }
             foreach ($field in $criticalFields) {
-                if ([string]$entry.$field -ne [string]$originById[$id].$field) { Add-ValidationError "${id}: maturity field changed: $field" }
+                if ([string]$entry.$field -ne [string]$baselineById[$id].$field) { Add-ValidationError "${id}: maturity field changed from safe base: $field" }
             }
         }
     }
@@ -176,6 +187,7 @@ try {
         writer = 'QLA_CS_LAB_5_B_20261210'
         head_before_commit = $head
         origin_main = $originMain
+        safe_base = $BaselineCommit.ToLowerInvariant()
         problem_registry = [ordered]@{
             sha256 = Get-Sha256 $problemPath
             candidate_records = $problemRecords.Count
@@ -184,7 +196,7 @@ try {
             unique_candidate_ids = @($candidateIds | Sort-Object -Unique).Count
             unique_problem_ids = @($problemIds | Sort-Object -Unique).Count
             cards_checked = $stableRecords.Count
-            origin_main_candidates_preserved = $true
+            safe_base_candidates_preserved = $true
             batches = $batchSummary
         }
         papers_registry = [ordered]@{
@@ -193,7 +205,7 @@ try {
             unique_ids = @($paperIds | Sort-Object -Unique).Count
             edition_assets_checked = $editionChecks
             maturity = $maturity
-            critical_maturity_fields_unchanged_from_origin_main = $true
+            critical_maturity_fields_unchanged_from_safe_base = $true
         }
         checks = [ordered]@{
             json_parsed = $true
