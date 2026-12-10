@@ -1,0 +1,14 @@
+{
+    "checked_utc":  "2026-12-10T00:26:37.9414205Z",
+    "source_hashes":  {
+                          "formalizations/Scientific/Inference/FiniteEnumCore.lean":  "76083cdc5ede0cf77403ec493a685a8f84a86369546654cac669ac5ff3e5c491",
+                          "formalizations/reverse_hierarchical_entropy/EntropyTrialMachine.lean":  "cfb7a390b68e67c6fc29b64e4ba895a20c8c30f02adee1bffc54bb91d7eac75f",
+                          "formalizations/reverse_hierarchical_entropy/ReverseHierarchyCounterBridge.lean":  "e36093ff2146a1a147cb353e267a82677e9cba50f3acdae465e6fbe40165d06a"
+                      },
+    "runner_shell_sha256":  "80832fd61049cdcda617d7fee12f4093ac2200a585eff64306b5838d544f0d87",
+    "runner_powershell_sha256":  "1632d6c24cc3bf23362e956d93d3ab0d11b0fef2d1f4b5fbf8d1c425fb0347fe",
+    "observed_exit_code":  66,
+    "lease_released_after_observed_exit":  true,
+    "both_olean_files_exist":  false,
+    "output_path":  "finite_enum_bridge_lean_output.txt"
+}

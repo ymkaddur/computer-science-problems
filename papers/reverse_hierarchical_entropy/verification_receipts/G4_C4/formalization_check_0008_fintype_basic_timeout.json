@@ -1,0 +1,26 @@
+{
+    "owner":  "QLA_CS_LAB_4_C_20261209",
+    "purpose":  "Probe whether Mathlib Fintype basic API is available under the unchanged bounded Lean lease",
+    "checked_utc":  "2026-12-10T00:06:39.3633491Z",
+    "lean":  "4.33.1",
+    "import":  "Mathlib.Data.Fintype.Basic",
+    "threads":  1,
+    "cpu_limit_seconds":  27,
+    "wall_timeout_seconds":  28,
+    "memory_max_bytes":  805306368,
+    "memory_swap_max_bytes":  0,
+    "pids_max":  32,
+    "lean_internal_memory_limit_mb":  768,
+    "warning_as_error":  true,
+    "memory_controller":  "systemd-user-cgroup-v2",
+    "lease_released_after_observed_exit":  true,
+    "observed_exit_code":  124,
+    "kernel_check":  "NOT_COMPLETED_TIMEOUT",
+    "source_sha256":  "f885daca3987a12210fe2d1cc007dd646db98d88c8b1647bccb135917afb2128",
+    "runner_hashes":  {
+                          "powershell":  "61cd8ef567bf4787ea0c5d809c355b0077a8aa3de9185fa379480225f7ddb30c",
+                          "shell":  "31440c7611550bb60427504f6d3d58c0bfa521b9b14a8b7dcadbd2af64fc5b21"
+                      },
+    "failure":  "The minimal Mathlib.Data.Fintype.Basic import exceeded the unchanged 28-second wall/27-second CPU bound. No declaration was checked.",
+    "next_step":  "Do not retry Basic/Card under the same bound. Inspect the smaller Fintype.Defs module; if it is also unavailable, request an authorized preloaded Lean/Mathlib environment that preserves all resource ceilings."
+}

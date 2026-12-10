@@ -1,0 +1,7 @@
+{
+    "checked_utc":  "2026-12-10T00:16:55.9916839Z",
+    "source_sha256":  "7069406f77e7cc01a08c20792909a76dffecc99d97ccb69dd13e8319b4fa19d2",
+    "olean_exists":  false,
+    "shared_lease_present":  true,
+    "conclusion":  "No FiniteEnumCore.olean; bounded attempt did not complete successfully."
+}

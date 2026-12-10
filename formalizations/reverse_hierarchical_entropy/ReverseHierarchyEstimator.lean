@@ -1,4 +1,5 @@
 import BOSMachineCompiler
+import Scientific.Inference.FiniteEnumCore
 import PaddedLayerTrial
 import SharedLayerRegister
 import PaddedEntropyLaw
@@ -252,6 +253,49 @@ def hierarchyTrialEmbedding {n base confidence : Nat}
   | Sum.inr (Sum.inr bit) =>
       finishHierarchyTrial hbase layer trial register bit
 
+@[simp] theorem hierarchyTrialEmbedding_done {n base confidence : Nat}
+    (hbase : 0 < base)
+    (layer : Fin (hierarchyHeight n))
+    (trial : Fin (layerTrialCount base confidence layer.val))
+    (register : Fin (layerRegisterBound base confidence layer.val))
+    (output : Bool) :
+    hierarchyTrialEmbedding hbase layer trial register (doneState output) =
+      finishHierarchyTrial hbase layer trial register output := rfl
+
+/-- The finite stopped-history simulation for the actual padded layer spec
+maps through the concrete hierarchy embedding to the exact state returned by
+`finishHierarchyTrial`.  This connects the deterministic history theorem to
+the implementation's real layer/register update, not an abstract restart. -/
+theorem hierarchyTrialEmbedding_selectedSegments_complete {n base confidence : Nat}
+    (hbase : 0 < base)
+    (layer : Fin (hierarchyHeight n))
+    (trial : Fin (layerTrialCount base confidence layer.val))
+    (register : Fin (layerRegisterBound base confidence layer.val))
+    (output : Bool) (selected : Fin n)
+    (segments : List (TrialSegment (Fin n)))
+    (hlength : segments.length = layerAcceptedCount base layer.val)
+    (hreject : ∀ segment ∈ segments, ∀ input ∈ segment.rejected,
+      (paddedLayerTrialSpec layer.isLt
+        (layerAcceptedCount_pos hbase layer.val)).accepts
+          (hierarchyParent layer.isLt selected) input = false)
+    (haccept : ∀ segment ∈ segments,
+      (paddedLayerTrialSpec layer.isLt
+        (layerAcceptedCount_pos hbase layer.val)).accepts
+          (hierarchyParent layer.isLt selected) segment.accepted = true) :
+    hierarchyTrialEmbedding hbase layer trial register
+      (trialRunSelectedSegments
+        (paddedLayerTrialSpec layer.isLt (layerAcceptedCount_pos hbase layer.val))
+        (layerAcceptedCount_pos hbase layer.val) output selected segments) =
+      finishHierarchyTrial hbase layer trial register output := by
+  have hparent : (paddedLayerTrialSpec layer.isLt
+      (layerAcceptedCount_pos hbase layer.val)).parentOf selected =
+        some (hierarchyParent layer.isLt selected) := rfl
+  rw [trialRunSelectedSegments_complete
+    (paddedLayerTrialSpec layer.isLt (layerAcceptedCount_pos hbase layer.val))
+    (layerAcceptedCount_pos hbase layer.val) output selected
+    (hierarchyParent layer.isLt selected) hparent segments hlength hreject haccept]
+  rfl
+
 @[simp] theorem hierarchyTrialEmbedding_select {n base confidence : Nat}
     (hbase : 0 < base)
     (layer : Fin (hierarchyHeight n))
@@ -358,5 +402,33 @@ end ReverseHierarchicalEntropy
 #print axioms ReverseHierarchicalEntropy.reverseHierarchyEntropyEstimator
 #print axioms ReverseHierarchicalEntropy.hierarchyInitialState_registerInvariant
 #print axioms ReverseHierarchicalEntropy.finishHierarchyTrial_preserves_registerInvariant
+namespace ReverseHierarchicalEntropy
+
+/-- A Fintype-free injection of the concrete hierarchy state into an explicit
+`Fin S` space.  `FiniteEnum` enumerates every state; duplicate enumeration
+slots, if any, are permitted and simply become unreachable extra BOS states. -/
+noncomputable def hierarchyStateEncode {n base confidence : Nat}
+    (state : ReverseHierarchyState n base confidence) :
+    Fin (Scientific.Inference.finiteEnumCard
+      (ReverseHierarchyState n base confidence)) :=
+  Scientific.Inference.finiteEnumEncode state
+
+def hierarchyStateDecode {n base confidence : Nat}
+    (fallback : ReverseHierarchyState n base confidence)
+    (index : Fin (Scientific.Inference.finiteEnumCard
+      (ReverseHierarchyState n base confidence))) :
+    ReverseHierarchyState n base confidence :=
+  Scientific.Inference.finiteEnumDecode fallback index
+
+theorem hierarchyStateDecode_encode {n base confidence : Nat}
+    (fallback state : ReverseHierarchyState n base confidence) :
+    hierarchyStateDecode fallback (hierarchyStateEncode state) = state := by
+  exact Scientific.Inference.finiteEnumDecode_encode fallback state
+
+end ReverseHierarchicalEntropy
+
+#print axioms ReverseHierarchicalEntropy.hierarchyStateDecode_encode
 #print axioms ReverseHierarchicalEntropy.reverseHierarchyTransition_select_simulation
 #print axioms ReverseHierarchicalEntropy.reverseHierarchyTransition_collect_simulation
+#print axioms ReverseHierarchicalEntropy.hierarchyTrialEmbedding_done
+#print axioms ReverseHierarchicalEntropy.hierarchyTrialEmbedding_selectedSegments_complete

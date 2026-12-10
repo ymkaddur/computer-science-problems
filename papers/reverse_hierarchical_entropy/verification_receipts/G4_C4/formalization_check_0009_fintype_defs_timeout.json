@@ -1,0 +1,27 @@
+{
+    "owner":  "QLA_CS_LAB_4_C_20261209",
+    "purpose":  "Probe the smallest Mathlib Fintype.Defs import and cardinality declarations under the unchanged bounded Lean lease",
+    "checked_utc":  "2026-12-10T00:08:44.4938697Z",
+    "lean":  "4.33.1",
+    "import":  "Mathlib.Data.Fintype.Defs",
+    "threads":  1,
+    "cpu_limit_seconds":  27,
+    "wall_timeout_seconds":  28,
+    "memory_max_bytes":  805306368,
+    "memory_swap_max_bytes":  0,
+    "pids_max":  32,
+    "lean_internal_memory_limit_mb":  768,
+    "warning_as_error":  true,
+    "memory_controller":  "systemd-user-cgroup-v2",
+    "lease_released_after_observed_exit":  true,
+    "observed_exit_code":  124,
+    "kernel_check":  "NOT_COMPLETED_TIMEOUT",
+    "source_sha256":  "32e49017cfd10ddd31d8ed1002bc5920ee971b67094db33a8bffa2de198d9597",
+    "runner_hashes":  {
+                          "powershell":  "61cd8ef567bf4787ea0c5d809c355b0077a8aa3de9185fa379480225f7ddb30c",
+                          "shell":  "31440c7611550bb60427504f6d3d58c0bfa521b9b14a8b7dcadbd2af64fc5b21"
+                      },
+    "failure":  "Even the smaller Mathlib.Data.Fintype.Defs import exceeded the unchanged 28-second wall/27-second CPU bound. No Fintype/cardinality declaration was checked.",
+    "conclusion":  "The local Mathlib Fintype dependency closure is not usable within the inherited compute ceiling. Do not retry Fintype.Basic, Fintype.Defs or Fintype.Card under the same bound.",
+    "next_step":  "Use an explicit Init-only finite enumeration/Equiv-to-Fin proof if tractable, or request an authorized preloaded Lean 4.33.1 environment that retains the same memory/CPU/time limits."
+}

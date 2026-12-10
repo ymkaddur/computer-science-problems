@@ -1,0 +1,54 @@
+{
+    "owner":  "QLA_CS_LAB_4_C_20261209",
+    "purpose":  "Kernel check of exact finite stopped-history semantics for the actual homogeneous trial transducer",
+    "checked_utc":  "2026-12-09T23:52:13.0758516Z",
+    "lean":  "4.33.1",
+    "dependency_closure":  "Init-only",
+    "threads":  1,
+    "cpu_limit_seconds":  27,
+    "wall_timeout_seconds":  28,
+    "memory_max_bytes":  805306368,
+    "memory_swap_max_bytes":  0,
+    "pids_max":  32,
+    "lean_internal_memory_limit_mb":  768,
+    "warning_as_error":  true,
+    "memory_controller":  "systemd-user-cgroup-v2",
+    "lease_protocol":  "atomic CreateNew compute_lease.json; transient systemd-run user cgroup; lease released after observed exit",
+    "observed_exit_code":  0,
+    "kernel_check":  "COMPLETED",
+    "source_hashes":  {
+                          "EntropyTrialCounterInvariant":  "7992b624f0c469f1950143ef39d5ed488677c833b6571e1da2f665df8c4576fe",
+                          "EntropyTrialMachine":  "cfb7a390b68e67c6fc29b64e4ba895a20c8c30f02adee1bffc54bb91d7eac75f"
+                      },
+    "runner_hashes":  {
+                          "powershell":  "20965b1ba0e3ca3a5c03a527ae669f4ed7571786abb5a4b90933322eaeaf954e",
+                          "shell":  "4f8d2ce01536e7c5d8307570971d20495452a3ec80ceaf0477a7fb837e2470a8"
+                      },
+    "checked_declarations":  [
+                                 "ReverseHierarchicalEntropy.trialSegmentsOrdinaryDuration_eq",
+                                 "ReverseHierarchicalEntropy.trialRunSegments_done",
+                                 "ReverseHierarchicalEntropy.trialRunSegments_complete",
+                                 "ReverseHierarchicalEntropy.trialRunSelectedSegments_complete"
+                             ],
+    "axioms":  {
+                   "trialRunSegments_complete":  [
+                                                     "propext",
+                                                     "Classical.choice",
+                                                     "Quot.sound"
+                                                 ],
+                   "trialRunSelectedSegments_complete":  [
+                                                             "propext",
+                                                             "Classical.choice",
+                                                             "Quot.sound"
+                                                         ],
+                   "trialSegmentsOrdinaryDuration_eq":  [
+                                                            "propext"
+                                                        ],
+                   "trialRunSegments_done":  [
+                                                 "propext"
+                                             ]
+               },
+    "sorry_ax":  false,
+    "theorem_scope":  "For a fixed private terminal outcome, the actual generic homogeneous trial transition consumes one selection observation followed by exactly m first-hit segments. Every rejected ordinary input is a self-loop and remains in the segment duration. If the selected symbol chooses parent U and each segment has an arbitrary finite rejected list followed by an accepted child symbol, then after exactly m accepted child symbols the state is exactly doneState output. The theorem includes the actual first parent-selection transition. The segment duration is the sum of every rejected-list length plus one accepted observation per segment.",
+    "limitations":  "This is a deterministic finite-history simulation for each fixed terminal coin outcome. It does not yet assign the product probability of augmented (symbol, independent uniform seed) histories, prove disjoint measurable marks, sum over gaps/words to obtain theta_r(p), instantiate the PMF transition support, or prove the whole-trial law. It is not the principal theorem."
+}

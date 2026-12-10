@@ -1,0 +1,35 @@
+{
+    "owner":  "QLA_CS_LAB_4_C_20261209",
+    "purpose":  "Attempt exact generic trial-state Fintype.card bridge under the unchanged shared lease",
+    "checked_utc":  "2026-12-09T23:55:10.7191733Z",
+    "lean":  "4.33.1",
+    "threads":  1,
+    "cpu_limit_seconds":  27,
+    "wall_timeout_seconds":  28,
+    "memory_max_bytes":  805306368,
+    "memory_swap_max_bytes":  0,
+    "pids_max":  32,
+    "lean_internal_memory_limit_mb":  768,
+    "warning_as_error":  true,
+    "memory_controller":  "systemd-user-cgroup-v2",
+    "lease_released_after_observed_exit":  true,
+    "observed_exit_code":  124,
+    "kernel_check":  "NOT_COMPLETED_TIMEOUT",
+    "source_hashes":  {
+                          "EntropyTrialCardinality":  "e691b7d985fb991e0b4e4914ac2a6897ec935a20660a0f9f38206f9182df183f",
+                          "EntropyTrialMachine":  "cfb7a390b68e67c6fc29b64e4ba895a20c8c30f02adee1bffc54bb91d7eac75f"
+                      },
+    "runner_hashes":  {
+                          "powershell":  "633b8c65a000c747f2033e6ade0155277839624ee97083cdd16d7bbebb465825",
+                          "shell":  "ea5ec2d7a208e04f6a8ce8b8d9576fade6d6cf61fa94a87435206c42dd6c9402"
+                      },
+    "completed_declarations":  [
+                                   "EntropyTrialMachine declarations compiled"
+                               ],
+    "not_completed_declarations":  [
+                                       "ReverseHierarchicalEntropy.card_trialState"
+                                   ],
+    "sorry_ax":  false,
+    "failure":  "The Lean process exceeded the unchanged 28-second wall timeout (systemd transient unit / 27-second CPU cap). No kernel result for card_trialState was produced.",
+    "next_step":  "Do not repeat the same Mathlib.Data.Fintype.Card import under the same bound. Seek a smaller prebuilt/core-only cardinality proof or an authorized compatible environment with the existing limits."
+}

@@ -215,6 +215,49 @@ theorem trialRunWithCoin_rejections {Dist : Type → Type} [Pure Dist] [Functor 
       rw [hstep]
       exact ih htail
 
+/-- One finite first-hit segment: an arbitrary finite rejected gap followed by
+one accepted observation.  The accepted observation is retained separately
+from the gap because it contributes one ordinary sample and one child bit. -/
+structure TrialSegment (Input : Type) where
+  rejected : List Input
+  accepted : Input
+
+/-- Exact number of ordinary observations in a finite sequence of first-hit
+segments.  Every rejected symbol is charged, as is the accepted symbol at the
+end of each segment. -/
+def trialSegmentsOrdinaryDuration {Input : Type} :
+    List (TrialSegment Input) → Nat
+  | [] => 0
+  | segment :: rest => segment.rejected.length + 1 +
+      trialSegmentsOrdinaryDuration rest
+
+theorem trialSegmentsOrdinaryDuration_eq {Input : Type}
+    (segments : List (TrialSegment Input)) :
+    trialSegmentsOrdinaryDuration segments =
+      (segments.map fun segment => segment.rejected.length + 1).sum := by
+  induction segments with
+  | nil => rfl
+  | cons segment rest ih =>
+      simp [trialSegmentsOrdinaryDuration, ih, Nat.add_assoc]
+
+/-- Execute a finite sequence of first-hit segments on the actual deterministic
+realization of the homogeneous trial transducer.  This is a finite-history
+semantics for the same `trialStepWithCoin` used in
+`trialTransition_eq_fixedCoinStep`; rejected symbols are not erased from the
+ordinary clock. -/
+def trialRunSegments {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (terminalOutcome : Option Bool)
+    (state : TrialState Parent sampleCount) :
+    List (TrialSegment Input) → TrialState Parent sampleCount
+  | [] => state
+  | segment :: rest =>
+      trialRunSegments spec hpositive terminalOutcome
+        (trialStepWithCoin spec hpositive terminalOutcome
+          (trialRunWithCoin spec hpositive terminalOutcome state segment.rejected)
+          segment.accepted) rest
+
 @[simp] theorem trialStepWithCoin_done {Dist : Type → Type} [Pure Dist] [Functor Dist]
     {Input Parent : Type} {sampleCount : Nat}
     (spec : TrialSpec Dist Input Parent sampleCount)
@@ -264,6 +307,140 @@ theorem trialStepWithCoin_accept_last {Dist : Type → Type} [Pure Dist] [Functo
       (collectState parent accepted ones) input = doneState output := by
   simp [trialStepWithCoin, collectState, doneState, haccept, hlast]
 
+@[simp] theorem trialRunSegments_done {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (terminalOutcome : Option Bool)
+    (output : Bool) (segments : List (TrialSegment Input)) :
+    trialRunSegments spec hpositive terminalOutcome (doneState output) segments =
+      doneState output := by
+  induction segments with
+  | nil => rfl
+  | cons segment rest ih =>
+      simp [trialRunSegments, trialRunWithCoin_done, trialStepWithCoin_done, ih]
+
+/-- Exact finite-history simulation of a complete trial.  Starting from the
+selected parent, any finite sequence of rejection gaps followed by exactly
+`sampleCount` accepted child observations reaches the actual terminal state.
+The child bits affect the stored one counter, but the terminal output itself is
+the private coin outcome fixed in this realization. -/
+theorem trialRunSegments_complete {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (output : Bool)
+    (parent : Parent) (accepted : Fin sampleCount)
+    (ones : Fin (sampleCount + 1))
+    (hcounter : ones.val ≤ accepted.val)
+    (segments : List (TrialSegment Input))
+    (hlength : segments.length + accepted.val = sampleCount)
+    (hreject : ∀ segment ∈ segments, ∀ input ∈ segment.rejected,
+      spec.accepts parent input = false)
+    (haccept : ∀ segment ∈ segments,
+      spec.accepts parent segment.accepted = true) :
+    trialRunSegments spec hpositive (some output)
+      (collectState parent accepted ones) segments = doneState output := by
+  induction segments generalizing accepted ones with
+  | nil =>
+      simp at hlength
+      omega
+  | cons segment rest ih =>
+      have hheadReject : ∀ input ∈ segment.rejected,
+          spec.accepts parent input = false := by
+        intro input hin
+        exact hreject segment (by simp) input hin
+      have htailReject : ∀ tail ∈ rest, ∀ input ∈ tail.rejected,
+          spec.accepts parent input = false := by
+        intro tail htail input hin
+        exact hreject tail (by simp [htail]) input hin
+      have hheadAccept : spec.accepts parent segment.accepted = true :=
+        haccept segment (by simp)
+      have htailAccept : ∀ tail ∈ rest,
+          spec.accepts parent tail.accepted = true := by
+        intro tail htail
+        exact haccept tail (by simp [htail])
+      have hafterReject :
+          trialRunWithCoin spec hpositive (some output)
+            (collectState parent accepted ones) segment.rejected =
+              collectState parent accepted ones :=
+        trialRunWithCoin_rejections spec hpositive (some output)
+          parent accepted ones segment.rejected hheadReject
+      have hlength' : rest.length + (accepted.val + 1) = sampleCount := by
+        simp only [List.length_cons] at hlength
+        omega
+      have honeslt : ones.val < sampleCount := by omega
+      have hcounter' :
+          (bumpOnes ones (spec.childOne parent segment.accepted)).val ≤
+            accepted.val + 1 := by
+        cases hchild : spec.childOne parent segment.accepted
+        · simp [bumpOnes]
+          omega
+        · have hbump : (bumpOnes ones true).val = ones.val + 1 := by
+            simp [bumpOnes, honeslt]
+          rw [hbump]
+          omega
+      rw [trialRunSegments, hafterReject]
+      by_cases hnext : accepted.val + 1 < sampleCount
+      · have hstep := trialStepWithCoin_accept_before_last
+          spec hpositive (some output) parent accepted ones segment.accepted
+          hheadAccept hnext
+        rw [hstep]
+        apply ih ⟨accepted.val + 1, hnext⟩
+          (bumpOnes ones (spec.childOne parent segment.accepted)) hcounter'
+        · exact hlength'
+        · exact htailReject
+        · exact htailAccept
+      · have hlast : accepted.val + 1 = sampleCount := by omega
+        have hstep := trialStepWithCoin_accept_last
+          spec hpositive output parent accepted ones segment.accepted
+          hheadAccept hlast
+        rw [hstep]
+        exact trialRunSegments_done spec hpositive (some output) output rest
+
+/-- Run a complete first-hit trial beginning with the actual selecting
+observation.  The first symbol selects its parent; each following segment is a
+finite rejection gap followed by one accepted child observation. -/
+def trialRunSelectedSegments {Dist : Type → Type} [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (output : Bool)
+    (selected : Input) (segments : List (TrialSegment Input)) :
+    TrialState Parent sampleCount :=
+  trialRunSegments spec hpositive (some output)
+    (trialStepWithCoin spec hpositive (some output) selectState selected)
+    segments
+
+/-- Finite stopped-history simulation from the real selection state.  The
+result is the terminal output state reached by the homogeneous transition
+machine after one selecting observation and exactly `sampleCount` accepted
+child observations, with any finite rejected gaps in between. -/
+theorem trialRunSelectedSegments_complete {Dist : Type → Type}
+    [Pure Dist] [Functor Dist]
+    {Input Parent : Type} {sampleCount : Nat}
+    (spec : TrialSpec Dist Input Parent sampleCount)
+    (hpositive : 0 < sampleCount) (output : Bool)
+    (selected : Input) (parent : Parent)
+    (hparent : spec.parentOf selected = some parent)
+    (segments : List (TrialSegment Input))
+    (hlength : segments.length = sampleCount)
+    (hreject : ∀ segment ∈ segments, ∀ input ∈ segment.rejected,
+      spec.accepts parent input = false)
+    (haccept : ∀ segment ∈ segments,
+      spec.accepts parent segment.accepted = true) :
+    trialRunSelectedSegments spec hpositive output selected segments =
+      doneState output := by
+  have hselect :
+      trialStepWithCoin spec hpositive (some output) selectState selected =
+        collectState parent (zeroAccepted hpositive) (zeroOnes sampleCount) := by
+    simp [trialStepWithCoin, selectState, hparent, collectState]
+  unfold trialRunSelectedSegments
+  rw [hselect]
+  apply trialRunSegments_complete spec hpositive output parent
+    (zeroAccepted hpositive) (zeroOnes sampleCount)
+  · simp [zeroAccepted, zeroOnes]
+  · simpa [zeroAccepted] using hlength
+  · exact hreject
+  · exact haccept
+
 theorem trialTransition_done {Dist : Type → Type} [Pure Dist] [Functor Dist]
     {Input Parent : Type} {sampleCount : Nat}
     (spec : TrialSpec Dist Input Parent sampleCount)
@@ -302,3 +479,7 @@ end ReverseHierarchicalEntropy
 #print axioms ReverseHierarchicalEntropy.trialRunWithCoin_done
 #print axioms ReverseHierarchicalEntropy.trialRunWithCoin_rejections
 #print axioms ReverseHierarchicalEntropy.allocatedStateCount_formula
+#print axioms ReverseHierarchicalEntropy.trialSegmentsOrdinaryDuration_eq
+#print axioms ReverseHierarchicalEntropy.trialRunSegments_done
+#print axioms ReverseHierarchicalEntropy.trialRunSegments_complete
+#print axioms ReverseHierarchicalEntropy.trialRunSelectedSegments_complete

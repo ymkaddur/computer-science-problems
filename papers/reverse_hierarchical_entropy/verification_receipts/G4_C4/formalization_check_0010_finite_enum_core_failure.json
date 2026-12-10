@@ -1,0 +1,41 @@
+{
+    "owner":  "QLA_CS_LAB_4_C_20261209",
+    "purpose":  "Init-only generic finite enumeration, explicit Fin encoding/decoding and deterministic transition-lift simulation",
+    "checked_utc":  "2026-12-10T00:16:55.9916839Z",
+    "lean":  "4.33.1",
+    "mathlib_revision":  "none; Init-only dependency closure",
+    "threads":  1,
+    "cpu_limit_seconds":  27,
+    "wall_timeout_seconds":  28,
+    "memory_max_bytes":  805306368,
+    "memory_swap_max_bytes":  0,
+    "pids_max":  32,
+    "lean_internal_memory_limit_mb":  768,
+    "warning_as_error":  true,
+    "memory_controller":  "systemd-user-cgroup-v2",
+    "lease_released_after_observed_exit":  null,
+    "observed_exit_code":  null,
+    "kernel_check":  "NOT_COMPLETED",
+    "source_sha256":  "7069406f77e7cc01a08c20792909a76dffecc99d97ccb69dd13e8319b4fa19d2",
+    "runner_hashes":  {
+                          "powershell":  null,
+                          "shell":  null
+                      },
+    "olean_exists":  false,
+    "sorry_ax_present":  true,
+    "axiom_output":  "FiniteEnumCore.lean:168:11: error: Tactic `rfl` failed: The left-hand side\n  (List.map (fun x =\u003e c) []).sum\nis not definitionally equal to the right-hand side\n  [].length * c\n\ncase nil\nα : Type\nc : Nat\n⊢ (List.map (fun x =\u003e c) []).sum = [].length * c\nFiniteEnumCore.lean:174:69: error: unsolved goals\nn : Nat\n⊢ FiniteEnum.elements.length = n\nFiniteEnumCore.lean:175:24: error: This simp argument is unused:\n  finiteEnumFin\n\nHint: Omit it from the simp argument list.\n  [apply] simp [finiteEnumCard, finEnumElements_length]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiniteEnumCore.lean:175:39: error: This simp argument is unused:\n  finEnumElements_length\n\nHint: Omit it from the simp argument list.\n  [apply] simp [finiteEnumCard, finiteEnumFin]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiniteEnumCore.lean:184:68: error: unsolved goals\nα β : Type\ninst✝¹ : FiniteEnum α\ninst✝ : FiniteEnum β\n⊢ FiniteEnum.elements.length = FiniteEnum.elements.length + FiniteEnum.elements.length\nFiniteEnumCore.lean:185:24: error: This simp argument is unused:\n  finiteEnumSum\n\nHint: Omit it from the simp argument list.\n  [apply] simp [finiteEnumCard]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFiniteEnumCore.lean:188:68: error: unsolved goals\nα β : Type\ninst✝¹ : FiniteEnum α\ninst✝ : FiniteEnum β\n⊢ FiniteEnum.elements.length * FiniteEnum.elements.length = finiteEnumCard α * finiteEnumCard β\nFiniteEnumCore.lean:197:6: error: Type mismatch\n  List.map (fun a =\u003e finiteEnumCard (β a)) FiniteEnum.elements\nhas type\n  List Nat\nbut is expected to have type\n  Nat\nFiniteEnumCore.lean:199:9: error: Type mismatch\n  (List.flatMap (fun a =\u003e List.map (fun b =\u003e ?m.21) FiniteEnum.elements) FiniteEnum.elements).length = ?m.26\nhas type\n  Prop\nof sort `Type` but is expected to have type\n  Sort u_1\nof sort `Type u_1`\nFiniteEnumCore.lean:200:50: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined\n\u0027Scientific.Inference.finiteEnumDecode_encode\u0027 depends on axioms: [propext, Classical.choice, Quot.sound]\n\u0027Scientific.Inference.finiteEnumCard_fin\u0027 depends on axioms: [propext, sorryAx, Quot.sound]\n\u0027Scientific.Inference.finiteEnumCard_sum\u0027 depends on axioms: [propext, sorryAx, Quot.sound]\n\nexit_code=1\n",
+    "output_sha256":  "06ddaca535cdde5d49093dcb51f713968cc7a3b8341147d955f9482d66e8fe0b",
+    "checked_declarations":  [
+                                 "Scientific.Inference.listIndex_lt_length",
+                                 "Scientific.Inference.listGetNat_index",
+                                 "Scientific.Inference.finiteEnumDecode_encode",
+                                 "Scientific.Inference.finiteEnumLift_simulation",
+                                 "Scientific.Inference.finiteEnumCard_fin",
+                                 "Scientific.Inference.finiteEnumCard_unit",
+                                 "Scientific.Inference.finiteEnumCard_bool",
+                                 "Scientific.Inference.finiteEnumCard_sum",
+                                 "Scientific.Inference.finiteEnumCard_prod",
+                                 "Scientific.Inference.finiteEnumCard_sigma"
+                             ],
+    "limitations":  "This generic core receipt, if successful, does not by itself prove the concrete hierarchy FiniteEnum instance, exact state-count bound, or BOS compiler simulation. Those require a separate concrete instantiation and receipt."
+}

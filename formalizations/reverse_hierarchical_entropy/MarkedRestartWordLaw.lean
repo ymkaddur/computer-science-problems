@@ -116,6 +116,60 @@ theorem trace_measure_finite (ν : Measure α) [IsProbabilityMeasure ν]
         _ = wordMass p bits := by
           simp [wordMass, bit, tail, Fin.prod_univ_succ]
 
+/-- Non-homogeneous finite-horizon word mass.  `p remaining bit` is the mark
+mass when exactly `remaining + 1` outputs remain.  This is the form needed by
+the complete hierarchy: the per-trial Bernoulli parameter is constant within a
+layer, but changes when `finishHierarchyTrial` advances to the next layer. -/
+def wordMassVarying (p : Nat → Bool → ℝ≥0∞) {n : Nat}
+    (bits : Fin n → Bool) : ℝ≥0∞ :=
+  ∏ i, p (n - 1 - i.val) (bits i)
+
+theorem trace_measure_finite_varying (ν : Measure α) [IsProbabilityMeasure ν]
+    (K : Kernel α σ ι) (valid : Nat → σ → Prop)
+    (p : Nat → Bool → ℝ≥0∞)
+    (hmass : ∀ n b z, valid (n + 1) z → K.mass ν b z = p n b)
+    (hpreserves : ∀ n b z i, valid (n + 1) z →
+      K.label b z i ≠ ∅ → valid n (K.next b z i)) :
+    ∀ n (bits : Fin n → Bool) z, valid n z →
+      WalkRestart.law ν (K.trace n bits z) = wordMassVarying p bits := by
+  intro n
+  induction n with
+  | zero =>
+      intro bits z hz
+      simp [Kernel.trace, wordMassVarying, measure_univ]
+  | succ n ih =>
+      intro bits z hz
+      let bit := bits 0
+      let tail : Fin n → Bool := fun j => bits j.succ
+      have hdisj : Pairwise fun i j : ι => Disjoint
+          (WalkRestart.past (K.time bit z i) ⁻¹' K.label bit z i)
+          (WalkRestart.past (K.time bit z j) ⁻¹' K.label bit z j) := by
+        intro i j hij
+        exact K.disj z (fun h => hij (congrArg Prod.snd h))
+      rw [Kernel.trace, WalkRestart.after_stopping ν
+        (K.time bit z) (K.label bit z)
+        (fun i => K.trace n tail (K.next bit z i))
+        (K.meas bit z)
+        (fun i => K.measurable_trace n tail (K.next bit z i)) hdisj]
+      calc
+        (∑' i : ι, WalkRestart.law ν
+              (WalkRestart.past (K.time bit z i) ⁻¹' K.label bit z i) *
+            WalkRestart.law ν (K.trace n tail (K.next bit z i))) =
+            ∑' i : ι, WalkRestart.law ν
+              (WalkRestart.past (K.time bit z i) ⁻¹' K.label bit z i) *
+                wordMassVarying p tail := by
+          apply tsum_congr
+          intro i
+          by_cases hlabel : K.label bit z i = ∅
+          · simp [hlabel]
+          · rw [ih tail (K.next bit z i)
+              (hpreserves n bit z i hz hlabel)]
+        _ = K.mass ν bit z * wordMassVarying p tail := by
+          rw [Kernel.mass, ENNReal.tsum_mul_right]
+        _ = p n bit * wordMassVarying p tail := by rw [hmass n bit z hz]
+        _ = wordMassVarying p bits := by
+          simp [wordMassVarying, bit, tail, Fin.prod_univ_succ]
+
 theorem trace_disjoint (K : Kernel α σ ι) :
     ∀ n (left right : Fin n → Bool) z, left ≠ right →
       Disjoint (K.trace n left z) (K.trace n right z) := by
@@ -175,6 +229,25 @@ theorem traceUnion_measure (ν : Measure α) [IsProbabilityMeasure ν]
   · apply Finset.sum_congr rfl
     intro bits hbits
     exact trace_measure ν K valid p hmass hpreserves n bits z hz
+  · intro left hleft right hright hne
+    exact K.trace_disjoint n left right z hne
+  · intro bits hbits
+    exact K.measurable_trace n bits z
+
+theorem traceUnion_measure_finite_varying (ν : Measure α)
+    [IsProbabilityMeasure ν] (K : Kernel α σ ι)
+    (valid : Nat → σ → Prop) (p : Nat → Bool → ℝ≥0∞)
+    (hmass : ∀ n b z, valid (n + 1) z → K.mass ν b z = p n b)
+    (hpreserves : ∀ n b z i, valid (n + 1) z →
+      K.label b z i ≠ ∅ → valid n (K.next b z i))
+    (n : ℕ) (z : σ) (hz : valid n z)
+    (words : Finset (Fin n → Bool)) :
+    WalkRestart.law ν (K.traceUnion n z words) =
+      ∑ bits ∈ words, wordMassVarying p bits := by
+  rw [traceUnion, measure_biUnion_finset]
+  · apply Finset.sum_congr rfl
+    intro bits hbits
+    exact trace_measure_finite_varying ν K valid p hmass hpreserves n bits z hz
   · intro left hleft right hright hne
     exact K.trace_disjoint n left right z hne
   · intro bits hbits
@@ -250,4 +323,6 @@ end ReverseHierarchicalEntropy
 
 #print axioms MarkedRestart.trace_measure
 #print axioms MarkedRestart.trace_measure_finite
+#print axioms MarkedRestart.trace_measure_finite_varying
+#print axioms MarkedRestart.traceUnion_measure_finite_varying
 #print axioms ReverseHierarchicalEntropy.StoppedBitProtocol.markedTrace_measure
