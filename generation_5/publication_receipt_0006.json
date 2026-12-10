@@ -1,0 +1,84 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "publication_id":  "G5-PUBLICATION-0006",
+    "recorded_utc":  "2026-12-10T10:03:08.4726659Z",
+    "repository":  "ymkaddur/computer-science-problems",
+    "canonical_branch":  "main",
+    "pull_request":  {
+                         "number":  39,
+                         "title":  "Supplement CSP-0028 priority comparison",
+                         "state":  "MERGED",
+                         "merged_utc":  "2026-12-10T10:02:26Z",
+                         "merge_commit":  "03222916dd7a44b8bad110a5ae5b35fded02baad",
+                         "base_commit":  "4187dd79d9cdec780917ebd03ce72eb9faa7d87e",
+                         "head_commit":  "5a6b81ba117020bdafe579c694e8aa78b4161120",
+                         "merge_method":  "MERGE_COMMIT",
+                         "remote_status_checks":  "NONE_CONFIGURED"
+                     },
+    "integrated_commits":  [
+                               "94054da562340b3c371bd58154849aa3be526fa6",
+                               "47aa6ca",
+                               "6cd95ea9241ede8756e60ea56d305a1b3c1dbfbb",
+                               "11727ac993b275e00251e9ef99665cbbb499e720",
+                               "5a6b81ba117020bdafe579c694e8aa78b4161120"
+                           ],
+    "priority":  {
+                     "dossier":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+                     "dossier_sha256":  "01915a5ba61017f568de0433c77e4336ff57c5e9e62f92d98fc594baa09da95e",
+                     "supplement_receipt":  "generation_5/csp0028_priority_supplement_0004.json",
+                     "supplement_receipt_sha256":  "9b181cde0b2c4f646da16a1c595fcf1aa04e3db84d9729b72b71acc03270aee8",
+                     "added_precedence":  [
+                                              "Berg--Ordentlich--Shayevitz 2020 deterministic finite-memory binary testing",
+                                              "Flower--Hellman 1972 and Cover--Freedman--Hellman 1976 finite-horizon finite-memory testing",
+                                              "Diakonikolas--Gouleakis--Kane--Rao 2019 one-pass streaming distribution testing"
+                                          ],
+                     "public_primary_source_comparison":  "CLOSED_AT_2026-12-10_WITH_SUPPLEMENT",
+                     "exhaustive_novelty":  "UNCERTIFIED",
+                     "novelty_claimed":  false
+                 },
+    "independent_review":  {
+                               "issue":  32,
+                               "issue_state":  "OPEN",
+                               "qualifying_verdict_present":  false,
+                               "duplicate_request_made":  false,
+                               "concrete_dependency":  "Distinct authorized human reviewer with exact-version, independence/conflict and substantive-verdict declarations."
+                           },
+    "verified_main":  {
+                          "commit":  "03222916dd7a44b8bad110a5ae5b35fded02baad",
+                          "candidate_records":  107,
+                          "open_supported":  84,
+                          "stable_ids":  85,
+                          "paper_records":  38,
+                          "problem_registry_sha256":  "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
+                          "papers_registry_sha256":  "3f13513b001a1b91e08c2907548309d96de0221c978463db59b305923a85a23f",
+                          "CSP0028_status":  "OPEN_SUPPORTED",
+                          "PAP0030_proof_state":  "WORKING_PROOF",
+                          "PAP0030_lean_state":  "PARTIAL",
+                          "PAP0030_prior_art_state":  "PARTIAL",
+                          "PAP0030_external_status":  "UNKNOWN"
+                      },
+    "validation":  {
+                       "preserved_failed_receipt":  "generation_5/csp0028_priority_review_validation_0004.json",
+                       "preserved_failed_sha256":  "465f2be6f159d1013c955b08e01d0a292478c8d68629cb05e944e9f1f07cf154",
+                       "corrected_premerge_receipt":  "generation_5/csp0028_priority_review_validation_0005.json",
+                       "corrected_premerge_sha256":  "e43d0eddd382a60e4bbdbe6b330f5fe794cdb70e69fa8b4564e4dc3b0de529fa",
+                       "premerge_reconciliation":  "generation_5/reconciliation_validation_0016.json",
+                       "premerge_reconciliation_sha256":  "874e1fe488e38d9080e3129d09f8a0c868ff505458919f1788b38b59da78caad",
+                       "postmerge_priority_receipt":  "generation_5/csp0028_priority_review_validation_0006.json",
+                       "postmerge_priority_sha256":  "c78ab9ab7bf59d4fa0d29512c5c6ff45d0c83526595acbb06fea49ccdea044b9",
+                       "postmerge_reconciliation":  "generation_5/reconciliation_validation_0017.json",
+                       "postmerge_reconciliation_sha256":  "f9d3e5ffa7234f66ee9ae805da87645222f81a501873f850084790e6a061941a",
+                       "status":  "PASS",
+                       "errors":  0
+                   },
+    "maturity_promotions":  0,
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "note":  "Records the already-merged PR #39 supplement. It adds material source comparisons, preserves the failed marker validation and corrected PASS, and does not claim independent review or exhaustive novelty."
+}
