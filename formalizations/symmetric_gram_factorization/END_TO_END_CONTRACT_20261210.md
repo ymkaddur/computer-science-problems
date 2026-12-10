@@ -236,8 +236,10 @@ formalizes the specific finite-precision adapter.
 
 ### Module F — `CompatibleRepresentativeCompression`
 
-Formalize a generic signature-compression theorem. The candidate module added
-with this contract isolates its logical core.
+Formalize a generic signature-compression theorem. The candidates
+`TracedRepresentativeCompression.lean` and `ConstructivePipelineContract.lean`
+now isolate the logical core with an actual allowed block-choice trace rather
+than an abstract class label.
 
 Required domain theorem:
 
@@ -297,6 +299,12 @@ Instantiate `FiniteSaturation.SaturationSystem`:
 The completeness theorem must prove that a nonprimitive representation yields
 a represented socle extension and hence a passing orbit candidate.
 
+`FiniteSearchKernels.lean` now supplies the constructive finite-list selector,
+and `FiniteOrbitSaturation.lean` builds the abstract `SaturationSystem.next`
+operation from the concrete candidate list and the completeness theorem. The
+remaining work in this module is therefore the dyadic orbit-list construction,
+the socle-extension theorem and their connection to the exact Beli predicate.
+
 ### Module J — `ArbitrarySmithFormation`
 
 Formalize the minimum-valuation pivot recursion and emit
@@ -347,8 +355,9 @@ theorem minimum_factor
         selected.width ≤ otherWidth
 ```
 
-The candidate module added below proves the purely logical compression and
-verified-factor composition expected by this module.
+The candidate modules now prove the purely logical compression, finite-list
+selection, saturation instantiation and verified-factor composition expected
+by this module. The concrete algebraic records remain to be supplied.
 
 ## 4. Precision obligations
 
@@ -416,9 +425,11 @@ Checked modules already available:
 * `AdjoinTransport`
 * `DiagonalGramRecovery`
 
-The new `ConstructivePipelineContract.lean` file is a candidate only. It is
-designed to remain under `Init` plus existing lightweight modules, but it has
-not been compiled because the inherited shared lease path is absent.
+The files `ConstructivePipelineContract.lean`, `FiniteSearchKernels.lean`,
+`TracedRepresentativeCompression.lean` and `FiniteOrbitSaturation.lean` are
+candidates only. They are designed to remain under `Init` plus existing
+lightweight modules, but they have not been compiled because the inherited
+shared lease path is absent.
 
 No concrete p-adic or `PadicIntegers` import should be attempted until the
 finite backend interfaces above are exhausted. The earlier bounded import

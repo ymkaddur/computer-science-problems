@@ -29,4 +29,14 @@ composition over the already checked saturation/minimum interfaces. It was not
 compiled because the inherited shared compute-lease path is absent, and it is
 not counted as checked.
 
+Three further dependency-light candidates make the remaining finite logical
+adapters explicit: [`FiniteSearchKernels`](candidates/FiniteSearchKernels.lean)
+constructively selects a passing entry from a finite list and records the four
+width cases; [`TracedRepresentativeCompression`](candidates/TracedRepresentativeCompression.lean)
+retains an actual allowed block-choice trace for every signature; and
+[`FiniteOrbitSaturation`](candidates/FiniteOrbitSaturation.lean) builds the
+`FiniteSaturation.next` operation from a complete finite orbit list and a
+decidable exact representation predicate. They are also uncompiled candidates
+and are not counted as kernel-checked.
+
 The checked modules now cover the concrete six-copy integer matrix identity, its residue action, legal multiplicity compression, conditional one-generator extension transport, exact diagonal Smith recovery and precision arithmetic used by the manuscript. They do not prove compatible integral lift enumeration, DVR valuation statements, good-BONG formation, Beli's integral representation theorem, Smith-form formation, distant-scale graph-matrix formation or the bounded-core searches. See the [complete theorem composition](../../research_programs/symmetric_gram_factorization/complete_minimum_factor_theorem.md), the [global criterion](../../research_programs/symmetric_gram_factorization/finite_chain_gram_representation_criterion.md), and the [constructive saturation companion](../../research_programs/symmetric_gram_factorization/constructive_dyadic_gram_embeddings.md).
