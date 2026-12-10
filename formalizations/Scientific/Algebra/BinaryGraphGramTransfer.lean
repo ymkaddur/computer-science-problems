@@ -289,15 +289,15 @@ valuation preservation, derives the Schur unit, and supplies both inverse
 identities. The bilinear Gram congruence is then applied to the concrete
 binary donor form, so the two updated blocks are exactly the orthogonal
 diagonal blocks of the transformed Gram matrix. -/
-theorem binaryMinimum_graph_gram_transfer
+def BinaryMinimumGraphCertificate
     {D : Scientific.Algebra.EffectiveDyadicDVR.SuppliedBackend}
     (a g c b : D.O) (n m : Nat)
-    (hmin : minE (D.ring.value a)
-      (minE (D.ring.value (doubledCross D.ring g))
-        (D.ring.value c)) = some n)
     (hb : D.ring.value b = some m)
-    (hme : m + D.ramification ≤ n)
-    (hepos : 0 < D.ramification) : Prop :=
+    : Prop :=
+    (minE (D.ring.value a)
+      (minE (D.ring.value (doubledCross D.ring g))
+        (D.ring.value c)) = some n) ∧
+    m + D.ramification ≤ n ∧ 0 < D.ramification ∧
     ∃ x row,
       ∃ hcross : ∀ z, (binaryDonorPairing D.ring a g c).pair x z =
         D.ring.neg (D.ring.mul b (rowPair D.ring row z)),
@@ -324,11 +324,23 @@ theorem binaryMinimum_graph_gram_transfer
           (D.ring.mul
             (updatedRecipient (binaryDonorBilinearForm D.ring a g c)
               b x)
-            (D.ring.mul r q))) := by
+            (D.ring.mul r q)))
+
+theorem binaryMinimum_graph_gram_transfer
+    {D : Scientific.Algebra.EffectiveDyadicDVR.SuppliedBackend}
+    (a g c b : D.O) (n m : Nat)
+    (hmin : minE (D.ring.value a)
+      (minE (D.ring.value (doubledCross D.ring g))
+        (D.ring.value c)) = some n)
+    (hb : D.ring.value b = some m)
+    (hme : m + D.ramification ≤ n)
+    (hepos : 0 < D.ramification) :
+    BinaryMinimumGraphCertificate a g c b n m hb := by
   obtain ⟨x, row, hcross, hrecipient, hnorm, hinverse⟩ :=
     binaryMinimum_transfer_graph_inverse (D := D)
       a g c b n m hmin hb hme hepos
-  refine ⟨x, row, hcross, hrecipient, hnorm, hinverse, ?_⟩
+  refine ⟨hmin, hme, hepos, x, row, hcross, hrecipient, hnorm,
+    hinverse, ?_⟩
   intro u v r q
   exact graphMap3_gram_congruence D.ring
     (binaryDonorBilinearForm D.ring a g c) b x row u v r q hcross

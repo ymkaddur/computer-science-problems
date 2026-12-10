@@ -917,20 +917,27 @@ bilinear identity
 
 The donor pairing is instantiated by the concrete binary Gram coefficients;
 its symmetry and bilinearity are proved in the module. The exact-source
-bounded Lean 4.33.1 check completed under the shared one-thread/768 MiB lease.
+bounded Lean 4.33.1 check completed under the shared one-thread/768 MiB lease
+at 23:55:50 UTC after correcting the certificate packaging. The final
+`binaryMinimum_graph_gram_transfer` declaration returns a named
+`BinaryMinimumGraphCertificate`; its certificate records the norm-minimum
+identity, the scale gap, positivity of the ramification index, the selected
+vector, the integral graph row, the preserved recipient valuation, both
+inverse actions and the Gram congruence.
 The `#print axioms` audit for the bilinear congruence reports only `propext`;
 the minimum-driven certificate reports only the standard `propext`,
 `Classical.choice` and `Quot.sound` dependencies. No project-specific axiom,
 `sorryAx` or unverified declaration is used in the checked module.
 
-The module also adds `binaryImproperTransfer_with_minimum_graph`, which
-packages the already checked `binaryImproperTransferCore` determinant/projection
-outputs at scale `t` together with the minimum-derived graph certificate for
-the correspondingly scaled donor and recipient blocks. The required scale
-gap is `m+e≤n-t`; the recipient coefficient is scaled by `π^t`, so its value
-is exactly `t+m`. This is a compositional certificate bundle; it does not yet
-prove the scale-level donor determinant/minimum preservation theorem for the
-updated donor block.
+`Scientific/Algebra/BinaryImproperTransferComposition.lean` now packages the
+already checked `binaryImproperTransferCore` determinant/projection outputs
+with the minimum-driven graph certificate at the same scale. Its scale gap is
+`m+e≤n-t`; the recipient coefficient is scaled by `π^t`, so its value is
+`t+m`. The exact-source Lean 4.33.1 build succeeded at 00:11:40 UTC. Its axiom
+audit reports `[propext, Classical.choice, Quot.sound]`, with no `sorryAx` or
+project-specific axiom. This is a genuine compositional theorem for the active
+binary transfer. The scale-level donor determinant/minimum preservation
+theorem for the updated donor block remains open.
 
 ## Generation-4 A: second lightweight Mathlib p-adic import probe (blocked)
 
@@ -943,3 +950,46 @@ any target declaration was elaborated. No theorem is counted and the import
 is not retried under the same resource ceiling. This leaves the concrete
 `O_K` instance unclosed; the supplied-DVR model is not relabelled as that
 construction.
+
+## Generation-4 A: effective dimension-two Smith reduction
+
+`Scientific/Algebra/SmithTwoByTwoCertificate.lean` is now in the checked
+`GramCertificates` roots. The algorithm compares the valuations of all four
+entries and deterministically selects a minimum; the corresponding row and/or
+column permutation is an involution. After moving the pivot to the leading
+position, the minimum property and the DVR divisibility/value equivalence
+construct actual quotient witnesses for the remaining three entries. The
+module constructs the lower row and right column clearing operations, proves
+both explicit inverse identities, diagonalizes the matrix, and proves the
+second diagonal entry is divisible by the first. Thus this is a constructive
+2-by-2 Smith reduction, not a recovery theorem with supplied Smith exponents.
+
+The exact-source Lean 4.33.1 check completed under the shared 768 MiB / one
+thread lease at 00:09:58 UTC. The axiom audit reports `[propext]` for the
+elementary elimination and minimal-pivot theorem, and `[propext, Quot.sound]`
+for the effective four-entry selection and complete dimension-two reduction.
+No `sorryAx` or project-specific axiom is used. This does not yet provide
+arbitrary-rank recursion, precision-bounded quotient extraction or the Smith
+formation stage for the full CSP-0019 matrix constructor.
+
+## Mathlib concrete local-field API audit
+
+The pinned Mathlib commit is `0df444a360eaa60ab8c11dca51a86af692955474`.
+At this pin `Padics.ValuativeRel` already supplies `ValuativeRel ℚ_[p]`,
+compatibility, nontriviality and rank at most one; `Padics.ProperSpace` supplies
+local compactness. `LocalField.Basic` defines the generic
+`IsNonarchimedeanLocalField` class, whose derived instances include the DVR
+structure on `𝒪[K]`, but the pinned tree has no direct
+`IsNonarchimedeanLocalField ℚ_[p]` instance and no finite-extension instance.
+The remaining base-field field is `IsValuativeTopology ℚ_[p]`. A later Mathlib
+commit contains an explicit proof by identifying metric balls with
+`mulValuation` balls and then installs the base local-field instance; that
+later proof is prior source material, not part of the pinned environment.
+
+The current `LocalFieldDVRProbe.lean` was corrected to use the actual pinned
+API (`ValuativeRel.valuation` and `Valuation.integer`) rather than nonexistent
+`LocalField.valuation` / `LocalField.ringOfIntegers` names. No concrete
+finite-extension DVR theorem is claimed from this audit. In particular, the
+generic local-field class and the existence theorem for a characteristic-zero
+DVR quotient presentation do not by themselves provide an effective Lean
+construction of `O_K` for an arbitrary finite extension of `Q₂`.

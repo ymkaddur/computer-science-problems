@@ -121,6 +121,8 @@ roots = [
   "Scientific.Algebra.UnaryGraphTransfer",
   "Scientific.Algebra.BinaryGraphTransfer",
   "Scientific.Algebra.BinaryGraphGramTransfer",
+  "Scientific.Algebra.SmithTwoByTwoCertificate",
+  "Scientific.Algebra.BinaryImproperTransferComposition",
   "Scientific.Algebra.WeightedSpanReduction",
 ]
 
