@@ -159,7 +159,7 @@ stationary probability row \(\sigma_j\) on every \(C_j\). Explicitly, if
 \(M_j(p^0)\) oriented toward root \(r\), then
 
 \[
-  (\sigma_j)_r=rac{\tau_{j,r}}{\sum_{q\in C_j}\tau_{j,q}}.             \tag{2.5}
+  (\sigma_j)_r=\frac{\tau_{j,r}}{\sum_{q\in C_j}\tau_{j,q}}.             \tag{2.5}
 \]
 
 Strong connectivity supplies at least one positive tree toward every root.
