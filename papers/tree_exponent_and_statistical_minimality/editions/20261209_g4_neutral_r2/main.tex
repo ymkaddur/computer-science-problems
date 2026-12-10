@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\title{A Sharper Eight-State Risk Bound and Statistical\\Minimality of Affine Markov Realizations}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the lower bound for the eight-state minimax risk
+of exact affine stochastic realizations from \(1/42\) to \(1/34\);
+the binomial upper bound remains \(1/28\). The improvement is a
+rational square certificate for the joint distribution of the
+tree root and its Bernoulli exponent, rather than a bound on
+the hidden spectral curvature alone. We characterize the minimal
+cardinality of a realization within its statistical equivalence
+class and show explicitly that an irredundant bounded-decoder
+experiment may admit no reversible affine generator pencil.
+The visible generator spectrum is fixed by the polynomial
+degree, while hidden determinant factors cancel from the
+probability law. These results narrow the nonreversible frontier;
+they neither settle the eight-state optimum nor establish universal
+binomial optimality. Independent review and priority assessment
+remain pending.
+\end{abstract}
+
+\section{Model and previous results}
+A continuous probability vector \(p:[0,1]\to\Delta_{N-1}\)
+is an exact affine realization if, for every \(z,t\in[0,1]\),
+some row-stochastic matrix satisfies
+\[
+ p((1-t)x+tz)=p(x)P_{z,t}\quad(0\le x\le1).
+\]
+The bounded decoder \(h\in[0,1]^N\) is unbiased, \(p(x)h=x\).
+Write \(V_N\) for the infimum of \(\sup_x\Var_{p(x)} h\).
+The previous companion working proofs
+\cite{invariant,quartic,spectra} establish the following facts.
+The nonzero coordinate span is the entire polynomial space
+of degree at most \(r-1\), where \(r\le N\) is its dimension.
+There exist Markov generators \(G_0,G_1\) satisfying
+\(pG_0=-xp'\), \(pG_1=(1-x)p'\); these identities are also
+sufficient, by exponentiating their convex combinations and
+using a reset at \(t=1\). Discard identically zero coordinates.
+All remaining probabilities are positive on the open interval.
+The stationary pencil \(G(x)=(1-x)G_0+xG_1\) has fixed closed
+communicating classes, each of constant probability mass.
+For a class of size \(m\), the tree numerator and denominator
+are polynomials with nonnegative homogeneous coefficients
+in \(x,1-x\) of total degree \(m-1\). The preceding rank and
+tree arguments give the sharp risk for \(2\le N\le7\),
+and for \(N=8\) every possible improvement on \(1/28\)
+requires all eight states active, one irreducible class,
+rank six, and a quadratic tree denominator with positive
+midpoint logarithmic curvature. The degree-four static risk
+lower bound \(341/7875\) has been kernel checked separately.
+The analytical generator and tree arguments themselves remain
+mathematical proofs. The Markov chain tree method and
+finite-memory estimation have classical antecedents
+\cite{lr,berg}; we do not claim priority for those techniques.
+
+\section{The root--exponent experiment}
+Consider an irreducible class of size \(N\) with mass one,
+and put \(n=N-1\). For \(y=x/(1-x)>0\) the tree expansion gives
+\[
+ p_i(x)=\frac{\sum_{k=0}^n t_{ik}y^k}{Z(y)},\quad
+ t_{ik}\ge0,\quad Z(y)=\sum_{k=0}^n T_k y^k,\quad
+ T_k=\sum_i t_{ik}.
+\]
+Thus a joint experiment on \((i,k)\) has weights
+\(t_{ik}y^k/Z(y)\). Conditional on \(k\), its root
+distribution is independent of \(x\). Write
+\(A_k=\sum_i h_i t_{ik}\).
+Unbiasedness is the polynomial identity
+\[
+ (1+y)\sum_k A_k y^k=y Z(y).
+\]
+Consequently \(Z(y)=(1+y)W(y)\), where
+\(W=\sum_{k=0}^{n-1} w_k y^k\) has nonnegative coefficients:
+indeed \(A_k=w_{k-1}\) and \(T_k=w_{k-1}+w_k\),
+with \(w_{-1}=w_n=0\).
+The exponent can therefore be generated as the sum of an
+independent Bernoulli variable of parameter \(x\) and a
+variable with tilted weights \(w_k y^k/W(y)\).
+The conditional mean of \(h_i\) given exponent \(k\)
+is the conditional mean of that Bernoulli variable given
+the sum. In particular every real test vector \(g=(g_k)\)
+gives the exact inequality
+\[
+ Z(y)\Var_{p(x)}h\ \ge\
+ \sum_{k=0}^n y^k\{2g_k(A_k-xT_k)-g_k^2T_k\}.       \tag{1}
+\]
+It follows by summing
+\((h_i-x-g_k)^2\ge0\). No strict positivity of any
+individual coefficient \(T_k\) is required.
+Optimizing \(g\) term by term gives the conditional-mean
+variance lower bound, but fixed rational \(g\) is enough
+for a rigorous dual certificate.
+
+\begin{theorem}
+For the stated exact affine stochastic model,
+\[
+ \boxed{\quad \frac1{34}\le V_8\le\frac1{28}.\quad}
+\]
+\end{theorem}
+\begin{proof}
+The binomial count of seven trials proves the upper bound.
+For the lower bound, suppose a realization has risk at most
+\(1/34\) everywhere. Since \(1/34<1/28\), the previous
+rank and tree results imply one irreducible class of size
+eight and
+\[
+ Q(x)=a+b(x-1/2)+c(x-1/2)^2,\quad a>0,\quad 2ac>b^2.
+\]
+In particular \(c>0\). Here \(Z(y)=(1+y)^7Q(x)\) and
+\(W(y)=(1+y)^6Q(x)\).
+
+Reflect a joint tree law by replacing \(x\) by \(1-x\),
+\(k\) by \(7-k\), and decoder \(h_i\) by \(1-h_i\).
+Its unnormalized coefficients are \(t_{i,7-k}\) and
+its total tree polynomial is \(Q(1-x)\). Both the
+original and reflected laws satisfy the risk bound and
+the unbiasedness identity. Average their \emph{unnormalized}
+coefficients, retaining disjoint root labels if necessary.
+This construction is only an algebraic certificate:
+no claim that the resulting larger root system is a
+realization on eight states is made. Its normalized risk
+is a positive weighted average of the two risks, hence
+is at most \(1/34\). It has symmetric denominator
+\(a+c(x-1/2)^2\). Its \(W\)-coefficients in ascending
+order are
+\[
+ \left(a+\frac c4,\ 6a+\frac c2,\ 15a-\frac c4,\
+ 20a-c,\ 15a-\frac c4,\ 6a+\frac c2,\ a+\frac c4\right).
+\]
+Apply (1) at \(x=2/3,\ y=2\), with the fixed rational
+test vector
+\[
+ 500g=(-333,-237,-159,-104,-63,-8,71,167).
+\]
+Direct expansion, with \(A_k=w_{k-1}\) and
+\(T_k=w_{k-1}+w_k\), gives
+\[
+ \sum_{k=0}^7 2^k\left\{
+ 2g_k(A_k-\tfrac23 T_k)
+ -(g_k^2+\tfrac1{34})T_k\right\}
+ =\frac{9242012a+271471c}{51000000}>0 .
+\]
+This contradicts (1) and the upper risk hypothesis.
+All coefficients are rational and can be verified by
+finite arithmetic. Thus every such realization has risk
+greater than \(1/34\); taking its infimum proves the
+non-strict lower bound.
+\end{proof}
+The improvement is independent of any proposed exclusion of
+complex hidden eigenvalues. More generally the same proof
+gives a linear certificate in the coefficients of a
+symmetrized denominator of any specified degree, by choosing
+several test values and using (1) at each. It is necessary
+only, since not all such coefficient arrays arise from
+compatible generators. The remaining interval is not a
+claim that either endpoint is attainable.
+
+\section{Removing statistically redundant states}
+Two finite experiments \(p(x)\) and \(q(x)\) are called
+statistically equivalent here if there exist fixed
+row-stochastic matrices \(S,M\) with \(p=qS,\ q=pM\)
+for all \(x\). This is the two-way form of the classical
+comparison of experiments \cite{blackwell}. It concerns
+the entire probability law, not recovery of a sampled
+root label.
+\begin{theorem}
+After deleting identically zero coordinates, partition
+the active states of an exact realization \(p\) by
+proportionality of their coordinate functions. The merged
+class probabilities form an exact realization \(q\),
+statistically equivalent to \(p\). The number of classes
+is the smallest possible cardinality of a statistically
+equivalent finite experiment. For every bounded unbiased
+decoder on \(p\), a bounded unbiased decoder on \(q\)
+has no greater variance at any \(x\).
+\end{theorem}
+\begin{proof}
+Within each proportionality class, the conditional split
+weights are fixed nonnegative numbers summing to one.
+Thus merging has a stochastic matrix \(M\), subdivision
+has a stochastic matrix \(S\), \(q=pM,\ p=qS,\ SM=I\).
+For every common update the new kernel \(SP_{z,t}M\)
+is stochastic and intertwines \(q\). The new decoder
+is \(Sh\), and conditional Jensen gives the risk claim.
+
+For minimality, suppose \(p\) and another experiment \(q\)
+are equivalent, and choose an interior \(x_0\) for which
+all active \(p_i(x_0)>0\). Remove all zero reference
+coordinates of \(q\); because \(q=pM\) these coordinates
+are identically zero. Define
+\(L_i(x)=p_i(x)/p_i(x_0)\), and let \(I\) have law
+\(p(x_0)\) and \(J\mid I\) use the merging matrix
+\(M\) (not necessarily deterministic). Then
+\(q_j(x)/q_j(x_0)=\E[L_I(x)\mid J=j]\).
+Conditional Jensen says that the sum of squared likelihood
+ratios weighted by the reference probability cannot
+increase. Applying the reverse stochastic matrix \(S\)
+gives the opposite inequality, so equality holds.
+Equality in the square inequality forces every pair of
+states \(i,i'\) with positive transitions to the same
+\(j\) to have \(L_i(x)=L_{i'}(x)\).
+This conclusion holds for every \(x\), and the sets of
+positive transitions at \(x_0\) do not depend on \(x\).
+Every active state \(i\) has at least one such target \(j\);
+distinct likelihood profiles therefore need distinct
+target labels. Equal profiles are exactly proportional
+coordinate functions. This proves the minimum cardinality.
+\end{proof}
+In particular any eight-state improvement must have eight
+distinct proportionality classes, because a reduction to
+seven or fewer states would have risk at least \(1/24\)
+by the earlier results (and a one-state unbiased realization
+is impossible). This excludes the previous three-way
+subdivision example even without a spectral calculation.
+It does not rule out reductions that change the experiment
+while reducing risk, and linear rank alone does not determine
+this minimum statistical cardinality.
+
+\section{Visible and hidden eigenvalues}
+Let \(L=\operatorname{span}\{p(x):0\le x\le1\}\) in row space,
+\(\dim L=r=d+1\). The two generators preserve \(L\)
+by the polynomial identities. The duality between \(L^*\)
+and the coordinate function span conjugates the transpose
+of the restriction of \(G(x)\) to the differentiation
+operator \(f(u)\mapsto (x-u) f'(u)\) on polynomials
+of degree at most \(d\). In powers of \(u-x\) this
+operator is diagonal with eigenvalues \(0,-1,\ldots,-d\).
+Hence for an irreducible full active system the tree
+denominator, the coefficient of \(\lambda\) in
+\(\det(\lambda I-G(x))\), is
+\[
+ Q(x)=d!\det(-G(x)_{\R^N/L}).
+\]
+Here the induced row-space quotient is meant; it need not
+have a stochastic basis. This identity follows by block
+triangularizing the invariant subspace and multiplying
+the two determinant factors. It shows explicitly why
+all of the variable tree denominator can originate in
+an unobservable linear quotient. In particular the
+denominator cancels from each polynomial \(p_i\) by
+\(\tau_i=p_i Q\). Cancellation does not establish a
+stochastic reduction of the number of labels.
+
+\section{An irredundant genuinely nonreversible example}
+The earlier hidden-spectrum example had an alternative
+reversible pencil. Here we construct an exact affine
+experiment which has none, even with bounded unbiased
+decoding.
+Put \(v=(1,1,-2)\), \(w=(1,-1,0)\), and
+\(\delta=1/100\). On three states let
+\[
+ q(x)=\tfrac13\mathbf 1^\top+\delta x v+\delta^2 x^2 w.
+\]
+All coordinates are positive on \([0,1]\), sum to one,
+and are pairwise nonproportional. Define
+\[
+ G_*=-v^\top v/6-w^\top w,\qquad
+ H=\mathbf1 v+v^\top w/3,\qquad K_z=G_*+\delta zH .
+\]
+Rows sum to zero. The off-diagonal entries of \(G_*\)
+are \(5/6\) or \(1/3\), and the entries of \(H\)
+have absolute value at most \(3\), so \(K_0,K_1\)
+are Markov generators. Orthogonality of \(v,w,\mathbf1^\top\)
+gives \(qK_z=(z-x)q'\) directly. Form the six-state
+probability law
+\[
+ p(x)=((1-x)q(x),\,x q(x)).
+\]
+Take the Kronecker-sum generators of the two-state
+Bernoulli birth--death system and the \(K_z\) system.
+The product rule proves the required generator identities,
+so exponential transport gives an exact realization.
+The decoder is zero on the first three labels and one
+on the last three. Its risk is \(x(1-x)\), with
+maximum \(1/4\). The six coordinate likelihood profiles
+are distinct: within each group use distinct polynomials
+with the same value at zero; across groups the endpoint
+values distinguish the coordinates. Thus the experiment
+is irredundant within its two-way stochastic equivalence class.
+
+The first coordinate of \(q\) is
+\(1/3+\delta x+\delta^2x^2\), of discriminant
+\(-\delta^2/3<0\). Its factor appears in two
+coordinates of \(p\). For a hypothetical reversible
+compatible pencil, the earlier detailed-balance proof
+forces each active coordinate to have only real roots:
+an irreducible quadratic factor propagates along
+the affine-rate edges to a whole constant-mass component,
+which is impossible. Therefore this example has no
+compatible reversible pencil. This gives a genuinely
+nonreversible, statistically irredundant bounded-decoder
+realization. Its risk is deliberately not competitive
+with the binomial optimum. Neither nonreversibility
+nor irredundancy alone is sufficient for an improvement.
+
+\section{Status}
+The rational certificate, generator construction and
+statistical reduction concern exact polynomial laws,
+not the formation or sampling cost of an implemented
+algorithm. The stronger lower bound does not resolve
+\(V_8\), and no universal optimum is asserted.
+Independent review and a complete priority comparison
+are required; the classical comparison of experiments
+and stationary tree theorem are explicitly credited.
+\begin{thebibliography}{9}
+\bibitem{invariant} a parallel working manuscript, \emph{Invariant box covers and statistical
+rigidity of finite affine realizations}, companion working proof,
+8 December 2026.
+\bibitem{quartic} a parallel working manuscript, \emph{Rank-deficient affine Markov lifts:
+quartic certificates and spectral denominator obstructions},
+companion working proof, 8 December 2026.
+\bibitem{spectra} a parallel working manuscript, \emph{Hidden spectra, reversible affine
+realizations, and optimal positive affine decoding}, companion working
+proof, 8 December 2026.
+\bibitem{blackwell} D. Blackwell, Equivalent comparisons of experiments,
+\emph{Ann. Math. Statist.} 24 (1953), 265--272.
+\bibitem{lr} F. T. Leighton and R. L. Rivest, Estimating a probability
+using finite memory, \emph{IEEE Trans. Inform. Theory} 32 (1986),
+733--742.
+\bibitem{berg} T. Berg, O. Ordentlich, and O. Shayevitz,
+Deterministic finite-memory bias estimation, COLT 2021,
+PMLR 134, 566--585.
+\end{thebibliography}
+\end{document}

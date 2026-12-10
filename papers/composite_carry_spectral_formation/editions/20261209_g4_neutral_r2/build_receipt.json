@@ -1,0 +1,59 @@
+{
+    "paper_id":  "PAP-0005",
+    "edition":  "20261209_g4_neutral_r2",
+    "status":  "MATCHED_AND_REGISTERED",
+    "built_utc":  "2026-12-09T22:26:16.7454732Z",
+    "source":  {
+                   "git_blob":  "ad6b48dec0d4ca907c13043c4431e372b1854790",
+                   "path":  "papers/composite_carry_spectral_formation/editions/20261209_g4_neutral_r2/main.tex",
+                   "sha256":  "5f23f442a61460c84f9c4c997d9d2dcc0d1d4500add0d810524eff890fde7919",
+                   "previous_neutral_source_sha256":  "5f23f442a61460c84f9c4c997d9d2dcc0d1d4500add0d810524eff890fde7919"
+               },
+    "build":  {
+                  "exit_codes":  [
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                  "lean_or_math_state":  "unchanged",
+                  "log_sha256":  "e53b4bc629575ee278aa686959d85a74482b024fe3a8ead5b956374d1b723c68",
+                  "package_installation":  "DISABLED",
+                  "engine":  "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
+                  "source_date_epoch":  1796853600,
+                  "biber_exit":  null,
+                  "bibtex_exit":  null,
+                  "command":  "pdflatex --disable-installer -interaction=nonstopmode -halt-on-error -file-line-error main.tex x3; optional Biber/BibTeX; package installation disabled"
+              },
+    "pdf":  {
+                "rendered_dpi":  100,
+                "path":  "papers/composite_carry_spectral_formation/editions/20261209_g4_neutral_r2/main.pdf",
+                "extracted_text_sha256":  "958ce9ad4c5956622b5b405ad808619dccae2b451e45bc2f794180d69dd6732b",
+                "page_count":  6,
+                "font_count":  15,
+                "rendered_page_sha256":  [
+                                             "c8bac0b23f7416fbe6421b65ed3164e0ce4083b86010c74fd730fba3598ebe7e",
+                                             "e2a5a22702bd3a3f3e0e27d06c9f82c001fe587d596319f6dd6797e306a65bc4",
+                                             "0041f03c55dead91ad4615143ee5508de73684d517da0238ae3049b8513fab76",
+                                             "ce292a7346f1f49395d22150627b0d0e2c0df4a60be8efa2b3748b0d37eaa2aa",
+                                             "f3bf36ae53a7996e7bee5b5905f5cda1159352c75041dfabc229da2df7dde2c7",
+                                             "43651d2e13411e7820bea51aa662349d179f022044dcdbaf8f11e2542e055f02"
+                                         ],
+                "sha256":  "0a931a00a273c39773b16d79049297ecb2801a425ddf96ad84529b2310429ab7",
+                "bytes":  214308,
+                "unembedded_font_count":  0,
+                "git_blob":  "e88dd6cb1b19c1d676de75a178f820820a955874",
+                "page_size":  "A4"
+            },
+    "checks":  {
+                   "pdffonts":  true,
+                   "role_labels_absent_from_all_pdf_text":  true,
+                   "page_count_matches":  true,
+                   "first_page_author_neutral":  true,
+                   "overfull_hbox_count":  0,
+                   "pdfinfo":  true,
+                   "all_fonts_embedded":  true,
+                   "unresolved_references":  0,
+                   "all_pages_rasterized":  true
+               },
+    "note":  "Rebuilt r2 from the current neutral TeX source because the earlier neutral-edition receipt SHA-256 did not match its source snapshot. Earlier neutral PDF/receipt preserved at the prior edition path; original historical edition also preserved."
+}

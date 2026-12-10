@@ -1,0 +1,55 @@
+{
+    "status":  "KERNEL_VERIFIED_RATIONAL_FINITE_OCCUPATION_RESIDUAL_LEMMA",
+    "source":  "formalizations/Scientific/Inference/FinitePacketOccupationRatCore.lean",
+    "source_sha256":  "99a2c27cc38eb6012dc328f7ce8c9e510206b846e0be30b46163264ede95d489",
+    "lean_toolchain":  "leanprover/lean4:v4.33.1",
+    "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+    "mathlib_imports":  false,
+    "imports":  [
+                    "Init",
+                    "Scientific.Inference.FinitePacketRatAbsCore"
+                ],
+    "manifest_sha256":  "241dfd1976624ca0744f8757b4d6c7902cb295c73ba47fc2af75937035bfd75e",
+    "started_utc":  "2026-12-10T01:06:22.688169665Z",
+    "finished_utc":  "2026-12-10T01:06:31.626924256Z",
+    "command":  "powershell.exe -NoProfile -ExecutionPolicy Bypass -File run_one_module_bounded.ps1 -Module FinitePacketOccupationRatCore -ManifestName manifest_csp0028_occupation_rat_core.txt",
+    "exit_code":  0,
+    "limits":  {
+                   "memory_bytes":  805306368,
+                   "threads":  1,
+                   "warning_as_error":  true,
+                   "cpu_seconds":  27,
+                   "pids":  32,
+                   "wall_seconds":  28,
+                   "memory_swap_bytes":  0,
+                   "controller":  "systemd-user-cgroup-v2"
+               },
+    "verified_declarations":  [
+                                  "sumList_congr",
+                                  "sumList_mono",
+                                  "sumList_sub",
+                                  "rowStep_mass_identity",
+                                  "rowMass_le_total",
+                                  "subinvariant_is_invariant",
+                                  "positive_rowStep",
+                                  "positive_along_path",
+                                  "no_nonzero_subinvariant_with_positive_leak"
+                              ],
+    "axioms":  {
+                   "subinvariant_is_invariant":  [
+                                                     "propext",
+                                                     "Classical.choice",
+                                                     "Quot.sound"
+                                                 ],
+                   "no_nonzero_subinvariant_with_positive_leak":  [
+                                                                      "propext",
+                                                                      "Classical.choice",
+                                                                      "Quot.sound"
+                                                                  ]
+               },
+    "sorryAx_absent":  true,
+    "log":  "formalizations/Scientific/Inference/FinitePacketOccupationRatCore.check.log",
+    "log_sha256":  "c413e183d80335ad5911740b09dcd0c1eb369f072729c936ea36a8cd2af7e49c",
+    "lease_acquired_and_released":  true,
+    "scope_limit":  "Finite rational state list only. Given a nonnegative subinvariant row, row-conservation with nonnegative leak, and a positive support path from every state to a positive-leak state, the row is identically zero. Does not prove existence of stationary rows, normalization, real-valued kernel instantiation, the occupation chart, entropy bridge, or the principal CSP-0028 theorem."
+}

@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title{Finite-Horizon Rotation Tracking and Exact Continuation\\of Deep Rank-One Matrix Products}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a quantitative finite-horizon version of the reversible
+finite-state tracking obstruction. For a badly approximable
+irrational circle rotation, the least deterministic state count
+is of order \(\max(\varepsilon^{-1},\sqrt{H/\varepsilon})\),
+uniformly over integer horizons and small positive geodesic
+tolerances. We also establish a two-step determining horizon
+for arbitrary-depth matrix products with all internal widths
+one and both external dimensions at least two, under simultaneous
+Euclidean gradient steps with arbitrary common targets.
+The proof treats every zero-factor stratum, and two steps
+are necessary. These are exact mathematical resource models,
+not claims about the execution cost of replay or optimization.
+\end{abstract}
+
+\section{Finite-horizon tracking of an irrational rotation}
+Let \(\mathbb T=\R/\Z\) with the geodesic distance in turns,
+\(d(x,y)=\|x-y\|_{\mathbb T}\in[0,1/2]\).
+The update is the fixed rotation \(F(x)=x+\theta\bmod1\).
+A deterministic machine has a finite set \(Q\), an arbitrary
+encoder \(e:\mathbb T\to Q\), a time-independent transition
+\(T:Q\to Q\), and decoder \(h:Q\to\mathbb T\).
+For every \(x\) and \(0\le j\le H\) it must satisfy
+\(d(h(T^je(x)),x+j\theta)\le\varepsilon\).
+The horizon \(H\in\N\) and tolerance are known when designing
+the machine; no uncounted clock is available during operation.
+Write \(N_\theta(H,\varepsilon)\) for its minimum state count.
+The prior invariant-cover obstruction applies to unlimited
+horizons with a connected acting circle group.
+We seek an effective finite-horizon statement.
+
+\begin{theorem}\label{rotation}
+Let \(\theta\) be irrational, \(0<\varepsilon<1/4\).
+Any \(N\)-state solution has
+\[
+ N\ge\frac1{2\varepsilon},\qquad
+ H\le N+2\varepsilon\max_{1\le p\le N}
+                 \frac{p}{\|p\theta\|_{\mathbb T}}.
+\]
+Conversely, for any integer \(p\ge1\),
+\[
+ \frac1{2p}+\frac{H\|p\theta\|_{\mathbb T}}{2p}
+       \le\varepsilon
+ \quad\Longrightarrow\quad N_\theta(H,\varepsilon)\le p.
+\]
+\end{theorem}
+\begin{proof}
+The time-zero balls cover the circle; their arc lengths are
+\(2\varepsilon\), giving the first bound.
+For any one initial \(x\), the deterministic state trajectory
+has a transient of length \(\mu\) followed by a cycle of
+length \(p\), with \(\mu+p\le N\). This follows by repeating
+a state among the first \(N+1\) positions. If \(H<N\) the
+second bound holds already. Otherwise set
+\(K=\lfloor(H-\mu)/p\rfloor\ge1\).
+At times \(\mu+kp\), \(0\le k\le K\), the decoder state
+is constant, hence the true positions lie in a single arc of
+length \(2\varepsilon<1/2\). Lift that arc isometrically
+to a real interval of length \(2\varepsilon\).
+Consecutive lifts differ by a real number congruent to
+\(p\theta\bmod1\) and of absolute value at most
+\(2\varepsilon<1/2\). Therefore all these differences
+are the same nearest-integer signed residue \(\delta\),
+with \(|\delta|=\|p\theta\|_{\mathbb T}\).
+The total span is \(K|\delta|\le2\varepsilon\).
+As \(\mu\le N-p\),
+\(\lfloor(H-\mu)/p\rfloor\ge(H-N)/p\), proving the claim.
+
+For sufficiency choose an integer \(a\) nearest to \(p\theta\)
+and put \(\eta=\theta-a/p\), so
+\(|\eta|=\|p\theta\|_{\mathbb T}/p\).
+Store one of the \(p\) equally spaced grid angles.
+Encode by a nearest grid angle to \(x+H\eta/2\)
+and update by adding \(a/p\bmod1\). The decoder is the
+stored grid angle. The error at time \(j\) is bounded by
+the initial rounding error \(1/(2p)\) plus
+\(|H/2-j||\eta|\le H|\eta|/2\). This proves sufficiency.
+\end{proof}
+The encoding offset uses the known horizon at formation;
+it is not a running clock.
+
+\begin{corollary}
+Suppose \(\|p\theta\|_{\mathbb T}\ge c/p\) for every
+integer \(p\ge1\), for some \(c>0\) (bad approximability).
+Then uniformly over \(H\in\N\), \(0<\varepsilon<1/4\),
+\[
+ N_\theta(H,\varepsilon)=
+ \Theta_c\!\left(\max\{\varepsilon^{-1},\sqrt{H/\varepsilon}\}\right).
+\]
+\end{corollary}
+\begin{proof}
+The first theorem gives \(H\le N+2\varepsilon N^2/c\).
+Together with \(N\ge1/(2\varepsilon)\), this implies
+\(H\le(2+2/c)\varepsilon N^2\).
+For the upper bound take integer
+\(Q\ge\max\{1/(c\varepsilon),\sqrt{H/(c\varepsilon)}\}\).
+The elementary pigeonhole form of Dirichlet's theorem
+gives \(1\le p\le Q\) with \(\|p\theta\|_{\mathbb T}\le1/Q\):
+partition \([0,1)\) into \(Q\) equal half-open cells and
+compare the \(Q+1\) fractional parts of \(j\theta\).
+Bad approximability forces \(p\ge cQ\).
+Thus the sufficient error expression is bounded by
+\(1/(2cQ)+H/(2cQ^2)\le\varepsilon\).
+Choose the least such integer \(Q\).
+\end{proof}
+All constants and the finite-period dependence are stated
+in the geodesic metric, not embedded Euclidean distance.
+The theorem does not impose a time cost for rational
+approximation, nor does it claim the same rate for every
+irrational angle. For rational angles an exact grid dynamics
+is possible, but arbitrary initial states still need rounding.
+These are classical Diophantine tools \cite{cassels};
+the specified minimax finite-state consequence requires
+its own literature comparison.
+
+
+\section{Simultaneous torus translations: a higher-dimensional reduction}
+On \(\mathbb T^d\), use the maximum of the coordinate
+geodesic distances. Replace \(\theta\) by a vector
+\(\vartheta\) with \(\|p\vartheta\|_\infty>0\) for every
+positive integer \(p\); the norm here denotes maximum
+distance to the nearest integer in each coordinate.
+The same cycle argument proves
+\[
+ N\ge (2\varepsilon)^{-d},\qquad
+ H\le N+2\varepsilon\max_{1\le p\le N}
+             p/\|p\vartheta\|_\infty .
+\]
+Indeed the time-zero balls have volume
+\((2\varepsilon)^d\), and on the repeated-state cycle
+every coordinate lies in an arc of length
+\(2\varepsilon<1/2\). Choose a coordinate attaining
+the maximum residue and apply the one-dimensional
+lift argument to that coordinate. In particular
+if \(\|p\vartheta\|_\infty\ge c p^{-1/d}\),
+these two inequalities imply
+\[
+ N\ge \max\left\{(2\varepsilon)^{-d},
+ \left(\frac{H}{(2+2/c)\varepsilon}\right)^{d/(d+1)}
+ \right\}.
+\]
+For an upper construction take any rational vector
+\(a/p\) with integer \(a\) and let \(C\) be its
+finite cyclic subgroup of order \(q\le p\).
+The quotient \(\mathbb T^d/C\) is a compact
+metric space with distance defined by minimizing
+over the finite group. If it has an \(M\)-point
+radius-\(\rho\) net and
+\[
+ \rho+\tfrac H2\|\vartheta-a/p\|_{\infty,\mathbb R^d}
+ \le\varepsilon ,
+\]
+then \(qM\) states suffice. Choose one lift of each
+net center and store its cyclic orbit, with the
+net label and phase as states. Encode by a point
+within \(\rho\) of the centered offset
+\(x+H(\vartheta-a/p)/2\); advance cyclically.
+The same error decomposition proves the bound.
+This exact quotient-net upper reduction shows that
+simultaneous approximation alone need not describe
+state count: orbit-cover geometry also enters.
+Matching the lower rate for the general torus family,
+or identifying the relevant quantitative covering
+invariants for nonuniformly recurrent translations,
+is left open. It is a provisional question distinct
+from convex-contraction box covering.
+
+\section{Deep products of internal width one}
+Let \(m,n\ge2\) and \(k\ge1\).
+The factors are two endpoint vectors \(a\in\R^m,b\in\R^n\)
+and \(k\) real internal scalars \(s_1,\ldots,s_k\).
+Write \(c=\prod_{i=1}^k s_i\) and \(P=cab^\top\).
+This is the depth \(k+2\) matrix-product family with all
+internal widths one. For a common arbitrary target matrix
+\(T\), use one simultaneous Euclidean gradient step for
+\(\|P-T\|_F^2/2\) with fixed step size \(\eta>0\).
+Let \(E=P-T\) and \(c_{-i}=\prod_{j\ne i}s_j\).
+The exact update is
+\[
+ \begin{split}
+ a^+&=a-\eta c E b,\qquad
+ b^+=b-\eta c E^\top a,\\
+ s_i^+&=s_i-\eta c_{-i}\langle E,ab^\top\rangle .
+ \end{split}
+\]
+The empty word and every finite target word are available;
+two states are behaviorally equivalent if the products
+agree for every such common word. This is simultaneous
+finite-step descent, not continuous gradient flow or
+an alternating update.
+
+\begin{theorem}\label{deep}
+For \(m,n\ge2,\ k\ge1\), the least uniform determining
+horizon in this family is exactly two.
+On the nonzero-product stratum, one step determines
+behavioral equivalence. There the equivalence classes
+are exactly the signed permutations of internal scalars
+and sign changes of the two endpoint vectors whose
+combined sign product is one.
+On the zero-product stratum, all states with at least
+two zero factors form one absorbing equivalence class.
+States with exactly one zero factor are classified by
+its type (left endpoint, right endpoint, or an internal
+scalar), the endpoint vectors up to sign, and the
+multiset of scalar squares, modulo the same signed
+permutations with sign product one.
+\end{theorem}
+\begin{proof}
+\emph{Nonzero product.} All factors are nonzero. Put
+\(U=c^2aa^\top,\ V=c^2bb^\top\) and
+\(z=\eta\langle E,P\rangle\).
+Multiplying the simultaneous updates gives
+\[
+ P^+=
+ \prod_i(1-z/s_i^2)
+ \left[P-\eta(UE+EV)+\eta^2c^2 E P^\top E\right].
+\]
+Write \(P\) as a nonzero scalar times \(u v^\top\),
+where \(u,v\) are unit vectors in its column and row
+directions. The symmetric rank-one matrices \(U,V\)
+are scalar multiples of \(uu^\top,vv^\top\).
+For a unit vector \(v_\perp\perp v\) choose
+\(E=u v_\perp^\top\). Then \(z=0\), \(EV=0\),
+\(EP^\top E=0\); the resulting difference from \(P\)
+determines the scalar coefficient of \(U\).
+Similarly \(E=u_\perp v^\top\) determines that of \(V\).
+The nonzero product then determines
+\[
+ c^2=\frac{\|U\|_F\|V\|_F}{\|P\|_F^2}.
+\]
+Now vary \(E=\lambda P\) for real \(\lambda\).
+The bracket in the displayed response is a known
+matrix polynomial in \(\lambda\) with nonzero constant
+term \(P\). Equality of every one-step response therefore
+forces equality of the scalar polynomial
+\(\prod_i(1-z/s_i^2)\), since \(z=\eta\lambda\|P\|_F^2\)
+ranges over all reals and a nonzero entry polynomial
+of the bracket has only finitely many zeros.
+Its roots identify the scalar-square multiset including
+multiplicity. From \(U,V,c^2\) the endpoint norms and
+directions up to sign are identified.
+The current product fixes the combined sign. Conversely
+the transformations consisting of these signed
+permutations and sign flips are orthogonal on factor
+space and preserve the product polynomial, hence commute
+with its Euclidean gradient update for every target.
+They give identical future products.
+
+\emph{Two or more zero factors.} Every product derivative
+contains at least one zero factor, so all gradients
+vanish and the product is always zero. This includes a
+zero endpoint vector as a zero factor.
+
+\emph{Exactly one zero factor.} All other factors remain
+unchanged on the first update, since their gradients
+contain the zero factor. The current product is zero.
+If the zero is the left endpoint, the one-step map is
+\(E\mapsto-\eta c^2 Ebb^\top\), a nonzero linear map of
+rank \(m\). If the zero is the right endpoint, the map
+is \(E\mapsto-\eta c^2aa^\top E\), of rank \(n\).
+If the zero is the internal scalar \(s_i\), put
+\(c_0=c_{-i}\ne0\). The map is
+\[
+ E\mapsto-\eta c_0^2\langle E,ab^\top\rangle ab^\top,
+\]
+of rank one. Thus internal and endpoint zeros are
+distinguished. Even if \(m=n\), the left-zero map has
+image consisting of all column directions with a fixed
+one-dimensional row direction; the right-zero map has
+a fixed column direction and all row directions.
+They cannot coincide when \(m,n\ge2\).
+A state with exactly one zero is distinguished from the
+absorbing stratum by a nonzero first response.
+
+Suppose two states have equal observations through
+length two and have exactly one zero factor of the
+same type. Choose one common \(E\) giving a nonzero
+first product; it is nonzero for both states.
+By the nonzero-product case the successor factors
+are identified up to signed permutations from the
+common first product and all second responses.
+For a zero endpoint, its original value was zero,
+while the other endpoint and all internal scalars
+are unchanged. Their signs can be matched using
+the unconstrained sign of the zero endpoint.
+For a zero internal scalar, the two endpoints
+are unchanged. The newly created scalar's square
+is determined by the common first response:
+\[
+ (s_i^+)^2=-\eta\langle E,P^+\rangle.
+\]
+Indeed both sides equal
+\(\eta^2 c_0^2\langle E,ab^\top\rangle^2\).
+Delete one occurrence of that known square from the
+successor multiset and insert zero. This recovers
+the original multiset; no ambiguity from equal squares
+matters. The unconstrained sign on the zero scalar
+allows the other signs to be matched. In each case
+the original states are related by an orthogonal
+product-preserving transformation, proving full
+behavioral equivalence.
+
+Finally take exactly one internal scalar zero, fix the
+other scalars to one, and choose nonzero endpoints.
+Replace the endpoints by \(\gamma a,b/\gamma\) for
+\(\gamma>0,\gamma\ne1\). The first response is identical
+for every \(E\), since \(ab^\top\) is unchanged.
+Choose \(E\) making that response nonzero; the new scalar
+and product coincide but the endpoint norms differ.
+The nonzero-product one-step result distinguishes their
+successors by some second common target. Thus one step
+does not suffice globally and two is sharp.
+\end{proof}
+The word tests permit all real targets and no restrictions
+on factor values; these assumptions are essential. This
+result improves the coefficient-independent general
+controlled-Dickson bound for a deep matrix subfamily.
+It neither establishes a two-step bound for arbitrary
+internal matrix widths nor a computationally cheap replay
+algorithm. For an exact finite acquisition design on the
+nonzero stratum, the two perpendicular probes plus
+\(k+1\) distinct scalar values along \(P\) avoiding the
+finitely many zeros of a bracket entry recover the degree
+\(k\) polynomial by interpolation (the bracket is already
+known). Finding these probes presupposes access to the
+exact current product; the interpolation may be ill
+conditioned for small scalar squares or close roots.
+This is an acquisition count in the replay oracle, not
+an arithmetic or bit-complexity bound.
+
+\section{Stable removal of a factorization gauge}
+The previous two-factor Gram quotient and A's
+continuous-flow counterpart clarify a limit of the new
+horizon result. With finite step size \(\eta\),
+one-step observations identify two endpoint Gram matrices
+only up to an opposing identity shift; an appropriate
+second step exposes a term of order \(\eta^3\)
+in the pure shift case if the target errors are fixed.
+Indeed, for equal initial products and
+\(\Delta U=\lambda I_m,\Delta V=-\lambda I_n\),
+the evolved differences are
+\(\lambda(I_m-\eta^2 EE^\top)\) and
+\(-\lambda(I_n-\eta^2 E^\top E)\). At second
+common error \(F\) the difference is
+\[
+ \eta^3\lambda(EE^\top F-FE^\top E).
+\]
+Thus two distinct exact quotients may become
+arbitrarily hard to distinguish as the step size tends to zero.
+For bounded errors \(\|E\|_{\mathrm{op}},\|F\|_{\mathrm{op}}
+\le B\) the displayed norm is at most
+\(2\eta^3|\lambda|B^3\) (operator norm).
+This is a lower obstruction for stability at bounded target
+errors, not a statement that all possible long controlled
+histories are indistinguishable. A's flow theorem proves
+that the opposing shift is exactly invisible for all continuous
+controlled histories. The step-size singularity is therefore
+a mathematically justified distinction between the two
+transformation families, rather than a numerical failure
+of an otherwise identical quotient.
+
+\section{Status}
+The finite-horizon circle and deep width-one theorems are
+complete working mathematical arguments. The full deep
+matrix-gradient horizon, quantitative root-recovery stability,
+and global minimum number of replay probes remain open
+within this programme. No full formalization or independent
+review of these new theorems is claimed. Classical antecedents
+include the algebraic observability framework and established
+work on gradient dynamics of deep linear products.
+\begin{thebibliography}{9}
+\bibitem{cassels} J. W. S. Cassels,
+\emph{An Introduction to Diophantine Approximation},
+Cambridge University Press, 1957.
+\bibitem{companion} a parallel working manuscript, Dynamical sufficiency of
+bilinear factorizations and the cost of selected information,
+and Invariant covers for reversible actions and effective
+horizons for polynomial continuations,
+companion working proofs, 8 December 2026.
+\bibitem{a} a companion working manuscript, Exact functional and continuous-optimization
+quotients of matrix factorizations, companion working proof,
+8 December 2026.
+\end{thebibliography}
+\end{document}
