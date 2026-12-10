@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{156mm}
+\setlength{\oddsidemargin}{\dimexpr 27mm-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 25mm-1in-\headheight-\headsep\relax}
+\setlength{\textheight}{243mm}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Positive rational quadrature and three-state disagreement races for finite-state entropy estimation}
+\author{}
+\date{10 December 2026\\\small Working proof; byline pending; principal kernel verification and independent review pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace the finite-length parity experiment in a previous reverse-hierarchical Shannon estimator by a positive rational mixture of disagreement races. Each scale needs three active collection states per parent, with no accumulated parity or length counter. A constructive rational quadrature lemma exactly preserves polynomial moments with positive weights, at polynomial bit cost in its degree. Dyadic localization of the entropy resolvent then gives \(O((1+\log(1/\alpha))^2)\) scales at uniform half-entropy bias at most \(\alpha/2\), and \(O(1+\log(1/\alpha))\) expected accepted observations. The resulting original BOS-model estimator has \(O(n\varepsilon^{-4}\delta^{-1}(1+\log(1/\varepsilon))^2)\) states and uniform mean absorption time \(O(n\varepsilon^{-2}\delta^{-1/2}(1+\log(1/\varepsilon)))\) for \(0<\varepsilon,\delta<1\). A second schedule retains logarithmic confidence dependence. We charge formation and ordinary input time, and give explicit finite-prefix harmonic and work potentials. These are written results, not a principal kernel verification or priority determination.
+\end{abstract}
+\noindent\textbf{Keywords:} Shannon entropy, finite-state estimation, positive quadrature, rational Bernoulli factory, finite-prefix conservation.
+
+\section{Contract and prior mechanism}
+The protected problem is the fixed-initial, homogeneous randomized estimator of Berg, Ordentlich and Shayevitz (BOS) \cite{bos}. Each update consumes exactly one iid symbol, its input-conditioned stochastic row is fixed independently of the unknown distribution \(p\), and its decoder is a fixed map into \([0,\log_2 n]\). The target is
+\[
+  \sup_{p\in\Delta_n}\limsup_{t\to\infty}
+     \Prb_p(|\widehat H_t-H(p)|>\varepsilon)\le\delta .
+\]
+We retain all allocated states, including slots not reached under a particular \(p\).
+The previous rational parity construction \cite{parity} used the positive coefficients \(a_j=1/((2j-1)2j)\) and an even accepted length truncated at \(2M\), with at most \(4M\) collection slots per parent. It has uniform bias \(O(1/M)\) and expected accepted length \(O(1+\log M)\). Its finite-prefix clock comes from the earlier work \cite{clock}; its rational probabilities are a different implementation from the plug-in entropy coin. We prove a further change of mechanism, not a new problem count or a claim that the earlier checked compiler already implements it. Classical finite-automaton Bernoulli factories include two-letter rejection blocks \cite{mp}, and the earlier conditional-ratio races \cite{ratio} exploit cancellation of an unknown parent mass. Here the block is designed to evaluate a specific positive entropy resolvent, and the number of resolvent scales is reduced by rational moment formation. General approximation results for Stieltjes functions and positive quadrature are relevant precedent; no exhaustive novelty claim is made.
+
+\section{A three-state rational race}
+Write \(h(q)=-q\log_2q-(1-q)\log_2(1-q)\), with zero endpoint terms. Put \(x=|1-2q|\), \(d=2q(1-q)=(1-x^2)/2\), and for \(0\le u<1\) define
+\[
+ g_u(q)=\frac{d}{1-u^2+2u^2d}
+       =\frac{1-x^2}{2(1-u^2x^2)},\qquad
+ w(u)=\frac1{1+u}.
+\]
+\begin{lemma}[Positive resolvent integral]\label{lem:integral}
+For all \(q\in[0,1]\), \(0\le g_u(q)\le1/2\) and
+\[
+ \frac{h(q)}2=\frac{1}{\ln2}\int_0^1w(u)g_u(q)\,du .
+\]
+\end{lemma}
+\begin{proof}
+Put \(F(x)=((1+x)\ln(1+x)+(1-x)\ln(1-x))/2\) with the continuous endpoint convention. Then \(F(0)=F'(0)=0\), \(F''(x)=1/(1-x^2)\) for \(0<x<1\), and \(F(1)=\ln2\). Twice integrating and substituting \(s=xu\) gives
+\[
+ F(x)=x^2\int_0^1\frac{1-u}{1-x^2u^2}\,du .
+\]
+For \(x=1\) the integrand is \(1/(1+u)\) for \(u<1\), so the identity holds also at the endpoint. For \(x=0\) both sides are zero. Since \(h(q)=1-F(x)/\ln2\), and
+\[
+ w(u)\bigl(1-2g_u(q)\bigr)=\frac{x^2(1-u)}{1-x^2u^2},
+\]
+the conclusion follows by finite integral identities, without summing a probability series. The range of \(g_u\) follows from \(1-x^2\le1-u^2x^2\). At \(q=0,1\) take the integrand \(g_u=0\) for \(u<1\); the value at the single endpoint \(u=1\) is irrelevant.
+\end{proof}
+
+Fix a rational \(u<1\), and define fixed rational coins
+\[
+ \beta=\frac{1-u^2}{1+u^2},\qquad
+ \gamma=\frac1{1+u^2}.
+\]
+A pair of accepted child observations is acquired in two accepted steps: from a pair-start slot record the first child's bit in one of two held-bit slots; on the second accepted input compare it to the retained bit. On disagreement finish immediately, returning one with probability \(\gamma\) and zero otherwise. On agreement finish with zero with probability \(\beta\), otherwise return to pair-start. There is one private binary coin at the second accepted observation and no accumulated count. An outside-parent input is a self-loop in every collection slot and consumes ordinary time.
+
+For independent accepted Bernoulli-\(q\) child bits, disagreement has probability \(d\). Put \(e=d+(1-d)\beta>0\). The pair-exit one mass is \(d\gamma\), and the continuation probability is \(1-e\). Thus the desired value \(g=d\gamma/e=g_u(q)\) solves
+\[
+ g=d\gamma+(1-d)(1-\beta)g .
+\]
+This is a finite one-step harmonic equation; we will establish identification with the actual ordinary-time law rather than assume a stopped law. For a held bit \(b\in\{0,1\}\) put \(q_1=q,q_0=1-q\). The harmonic value for the output-one event is
+\[
+ g_b=q_{1-b}\gamma+q_b(1-\beta)g,\qquad
+ \sum_bq_bg_b=g.
+\]
+At outputs it is the corresponding indicator. The accepted-work values are
+\[
+ L=\frac2e,\qquad L_b=1+q_b(1-\beta)L,\qquad
+ 1+\sum_bq_b L_b=L .
+\]
+The two local equations express the expected accepted work, with one unit paid at each accepted step. All values are finite and nonnegative; \(g,g_b\in[0,1]\) since \(g\le1/2\) and the displayed formulas are mixtures of valid continuation values. The work bound is
+\[
+ L\le 2/\beta=2(1+u^2)/(1-u^2)\le4/(1-u).
+\]
+Thus rare disagreement does not force infinite expected accepted work at any selected scale. It would do so at the excluded scale \(u=1\) with \(q=0\) or \(q=1\).
+
+\section{Exact positive rational polynomial quadrature}
+We need positivity and rationality together with formation cost, not merely an existential algebraic quadrature rule. The following elementary construction suffices.
+\begin{lemma}[Rational moment compression]\label{lem:quadrature}
+For every integer \(m\ge0\), there exist rational nodes \(t_i\in(0,1)\) and strictly positive rational weights \(v_i\), at most \(m+1\) of each, with
+\[
+ \sum_i v_i P(t_i)=\int_0^1P(t)\,dt
+ \quad\text{for every real polynomial of degree at most }m.
+\]
+The nodes and weights can be formed by exact rational arithmetic in polynomial bit time in \(m+1\).
+\end{lemma}
+\begin{proof}
+Let \(L_j(t)=(j!)^{-1}(d/dt)^j[t^j(t-1)^j]\) be the shifted Legendre polynomial, \(0\le j\le m\). Integration by parts \(j\) times proves orthogonality to every polynomial of degree less than \(j\); all boundary terms vanish. Its leading coefficient is \(\binom{2j}j\), with \(L_j(1)=1\) and \(L_j(0)=(-1)^j\). In the same integration by parts calculation,
+\[
+ \int_0^1L_j(t)^2\,dt
+ =\binom{2j}j\int_0^1t^j(1-t)^j\,dt=\frac1{2j+1}.
+\]
+The beta integral here follows by repeated integration by parts. For \(j>0\) set \(D(t)=t(1-t)\) and \(\lambda=j(j+1)\). The polynomial \(-(D L_j')'\) has the same leading coefficient as \(\lambda L_j\). It is orthogonal to all lower-degree polynomials by two integrations by parts, using \(D(0)=D(1)=0\). Their difference is a lower-degree polynomial orthogonal to itself, hence zero. Thus
+\[
+ \left(L_j^2+\frac{D(L_j')^2}{\lambda}\right)'
+       =\frac{(2t-1)(L_j')^2}{\lambda}.
+\]
+The expression decreases up to \(1/2\) and increases afterwards, and equals one at the endpoints. Hence \(|L_j|\le1\) throughout. The polynomial \(L'_j\) expands in \(L_i\), \(i<j\), with coefficient
+\[
+ (2i+1)\int_0^1L'_j L_i
+       =(2i+1)(1-(-1)^{i+j}),
+\]
+again by orthogonality and integration by parts. Consequently \(|L'_j|\le2j^2\). The bounds for \(j=0\) are immediate.
+
+Take \(B=16(m+1)^4\) and rational midpoints \(t_i=(2i+1)/(2B)\), \(0\le i<B\). Define the rational Gram matrix \(G\) by \(G_{jk}=B^{-1}\sum_i L_j(t_i)L_k(t_i)\) and the diagonal matrix \(D_0\) with diagonal \(1/(2j+1)\). A derivative bound \(4m^2\) on each product and distance at most \(1/(2B)\) from a midpoint give
+\[
+ |G_{jk}-(D_0)_{jk}|\le2m^2/B .
+\]
+Writing \(E=D_0^{-1}(G-D_0)\), its induced column-sum norm is at most
+\[
+ \|E\|_1\le(2m^2/B)\sum_{j=0}^m(2j+1)\le1/8 .
+\]
+Thus \(I+E\) is invertible: a vector in its kernel would have norm at most one eighth of itself. Solve \(Gc=e_0\), where \(e_0=(1,0,\ldots,0)^T\). Since \((I+E)c=e_0\),
+\[
+ \|c\|_1\le8/7,\qquad \|c-e_0\|_1\le1/7.
+\]
+The rational weights \(b_i=B^{-1}\sum_jc_jL_j(t_i)\) are at least \(6/(7B)>0\). By the Gram equation their quadrature agrees with the integral on each \(L_j\), hence every polynomial of degree at most \(m\). In particular \(\sum_i b_i=1\).
+
+To compress, whenever more than \(m+1\) positive nodes remain, take any \(m+2\) distinct such nodes \(z_i\). The vector \(r_i=(\prod_{k\ne i}(z_i-z_k))^{-1}\) annihilates all moments \(0,\ldots,m\): compare coefficients of degree \(m+1\) in the Lagrange interpolation of \(t^j\) for \(j\le m\). It has both signs since it is nonzero and annihilates the constant moment. Clear denominators to get an integer vector of the same signs; extend it by zero to other nodes. Subtract \(\tau r_i\) from the current weights, where \(\tau=\min_{r_i>0}b_i/r_i>0\). Every new weight is nonnegative, at least one becomes zero, and all moments are unchanged. Delete zero weights and repeat. At most \(B\) such steps give the asserted quadrature.
+
+For bit cost, the explicit coefficients of \(L_j\) are signed binomial products of \(O(j)\)-bit integers (expand the Rodrigues formula). All Gram entries have a common denominator \(B(2B)^{2m}\) with \(O((m+1)\log(2B))\) bits; their numerators have comparable length. Exact Gaussian elimination with pivoting and reduction has polynomial bit cost: after clearing that denominator the intermediate Schur complements are ratios of integer minors, bounded by the determinant expansion or Hadamard's inequality, with \(O((m+1)^2\log(2B))\)-bit minors. The initial weights consequently admit a common denominator of polynomial bit length. In each compression step the integer null vector may be obtained by clearing denominators with the product of the pairwise integer-index differences (each \(|i-k|<B\)), giving \(O((m+1)^2\log(2B))\) bits. A common denominator for all new weights is the old denominator times the positive coordinate of the limiting ratio. Its bit length grows additively by at most that bound at each of at most \(B\) steps. Because all weights remain in \([0,1]\), numerators are no larger than their denominator. Thus formation and storage in this explicit algorithm are polynomial in \(m+1\), without an exact algebraic-root oracle or dense grid of size exponential in \(m\).
+\end{proof}
+
+\section{Dyadic localization of the entropy resolvent}
+Let \(K\ge1\) and split \([0,1-2^{-K}]\) into intervals
+\[
+ I_j=[1-2^{-j},1-2^{-j-1}],\quad 0\le j<K.
+\]
+Write \(\ell=2^{-j-1}\) and \(c=1-3\ell/2\) for their length and midpoint. Use Lemma \ref{lem:quadrature} at degree \(3K\), affinely mapped to each interval. For each resulting rational node \(u_i\), let \(b_i\) be its interval quadrature weight, so the weights on \(I_j\) sum to \(\ell\). Define \(W=\sum_i b_i w(u_i)>0\), \(\omega_i=b_iw(u_i)/W\), and \(G_K(q)=\sum_i\omega_i g_{u_i}(q)\).
+\begin{lemma}[Uniform positive approximation]\label{lem:approx}
+The construction has at most \(J=K(3K+1)\) positive rational scales, \(W\ge(1-2^{-K})/2\ge1/4\), and
+\[
+ |G_K(q)-h(q)/2|\le5\cdot3^{-K}+2\cdot2^{-K}
+                    \le7\cdot2^{-K}\qquad(q\in[0,1]).
+\]
+Moreover \(\sum_i\omega_i L(u_i,q)\le16K\), uniformly in \(q\). If \(q=0,1/2,1\), the approximation is exact. Formation of all nodes, weights, and rational race coins is polynomial bit time in \(K\).
+\end{lemma}
+\begin{proof}
+For \(u\in I_j\), \(|u-c|\le\ell/2\), \(1-c=3\ell/2\). For \(x=|1-2q|\) the relative denominator perturbation obeys
+\[
+ \left|\frac{x^2(u^2-c^2)}{1-x^2c^2}\right|
+ \le\frac{|u-c|(u+c)}{(1-c)(1+c)}
+ \le1/3 .
+\]
+Here \(u+c\le1+c\). Truncate the geometric expansion of the denominator reciprocal after degree \(K\) in this perturbation. The resulting polynomial \(g_K^*(u)\) has degree at most \(2K\), and because \(d/(1-x^2c^2)\le1/2\),
+\[
+ |g_u(q)-g_K^*(u)|\le\tfrac14 3^{-K}.
+\]
+Similarly \(|(u-c)/(1+c)|\le1/3\), and a finite expansion of \(w(u)\) gives a polynomial \(w_K^*(u)\) of degree \(K\), with error at most \(\tfrac12 3^{-K}\). These are finite remainder identities, valid also for \(q=0,1\). Since \(0\le g_u\le1/2\) and \(|w_K^*|\le1+\tfrac12 3^{-K}\), their product approximates \(wg_u\) with error at most \(3^{-K}\). The product has degree at most \(3K\).
+Positive quadrature exactness therefore bounds the discrepancy on an interval by twice its length times the uniform approximation error: once for its integral and once for the quadrature. Summing and adding the omitted tail of length \(\tau=2^{-K}\), for \(A=\ln2\) and \(F=\int_0^1wg_u\) we get
+\[
+ |W-A|\le3^{-K}+\tau,\qquad
+ \left|\sum_i b_iw(u_i)g_{u_i}-F\right|\le2\cdot3^{-K}+\tau/2 .
+\]
+Since \(A\ge1/2\) and \(G_K\in[0,1/2]\), divide the numerator discrepancy by \(A\) and add \(G_K|W-A|/A\). This yields the stated bias. Positivity gives the lower bound on \(W\). The accepted-work bound follows since \(w(u_i)\le1\), \(1-u_i\ge\ell\) on \(I_j\) and \(L(u_i,q)\le4/\ell\); the contribution before normalization is at most four per interval. Thus the normalized bound is \(16K\). At \(q=0,1\) all terms vanish and at \(q=1/2\) all terms equal \(1/2\). Formation is polynomial in \(K\) by the preceding lemma, dyadic affine maps with \(O(K)\)-bit endpoints, and exact rational sums, products and divisions of polynomially many polynomial-bit numbers.
+\end{proof}
+
+\section{The complete ordinary-time machine}
+Use the padded binary tree and reverse layer index \(r=0,\ldots,R-1\), \(R=\lceil\log_2 n\rceil\) for \(n\ge2\), with \(P_r=2^{R-r-1}\le n2^{-r}\) parents. A letter \(x\in\{0,\ldots,n-1\}\) selects parent \(\lfloor x/2^{r+1}\rfloor\) and child \(\lfloor x/2^r\rfloor\bmod2\). Added leaves have zero mass. Write \(a_U=p(U)\), \(q_U=p(U_1)/a_U\) only for \(a_U>0\), and \(z_r=\sum_{U:a_U>0}a_Uh(q_U)\). The chain rule in this tree is the telescoping identity \(H(p)=\sum_r z_r\). Indeed \(a_U h(q_U)=a_U\log_2a_U-\sum_b p(U_b)\log_2p(U_b)\); all internal terms cancel and zero masses contribute zero.
+
+For a power of two \(d_0\ge2\) with \(132/d_0<\varepsilon\), and integer \(c\ge1\) with \(c^2\ge1/\delta\), set
+\[
+ d_r=d_0 2^{\lfloor r/16\rfloor},\quad
+ \alpha_r=1/d_r,\quad K_r=\log_2d_r+4,\quad
+ N_r=4c\,d_r^2(r+1),\quad B_r=(r+1)N_r+1 .
+\]
+The trial primitive for layer \(r\) is:
+\begin{enumerate}
+\item Choose one of its \(J_r\le K_r(3K_r+1)\) positive rational scales with the probabilities \(\omega_i\) of Lemma \ref{lem:approx}. To require at most one private binary coin per ordinary transition, use a balanced full binary decision tree whose branches have conditional subtree-weight ratios. Every internal branch consumes and ignores one iid input. Each leaf has a distinct parent-selection slot; depth is at most \(\lceil\log_2 J_r\rceil\).
+\item Consume one fresh input to select its parent \(U\), storing the scale and parent.
+\item In the three collection slots (pair-start, held zero, held one) for that scale and parent, perform the disagreement race, counting each outside-parent rejection as one ordinary self-loop. The terminal bit completes the trial.
+\end{enumerate}
+The scale tree has \(J_r-1\) internal and \(J_r\) leaf slots. The phase count is exactly \(F_r=(J_r-1)+J_r+3P_rJ_r\). A one-scale tree has no internal slot. No random choice involves the unknown law. The ordinary row is normalized even on allocated unreachable slots; any zero-probability or out-of-range deterministic branch of the integer compiler is totalized by sending it to the fixed output zero.
+
+The outer register is the same integer register as in \cite{parity}: \(t_r\in\{0,\ldots,N_r-1\}\), \(A\in\{0,\ldots,B_r-1\}\). Initially layer zero, trial zero, register zero, scale-tree root. On completing a trial with bit \(e\), if \(t_r+1<N_r\) increment \(t_r\), set \(A\leftarrow A+e\) and return to the root. Otherwise put \(j=\lfloor d_r(A+e)/N_r\rfloor\); go to next-layer root with register \((N_{r+1}/d_r)j\) and trial zero, or at the last layer to the absorbing output index \(o=\lfloor d_0 j/d_r\rfloor\). At every good state \(A=N_r v_r+s\), where \(0\le v_r\le r\), \(N_r v_r\) integral, \(0\le s\le t_r\). The increment is within the allocated bounds, and \(d_r\mid N_{r+1}\) ensures the next register is integral. On a completed layer this is exactly
+\[
+ v_{r+1}=d_r^{-1}\left\lfloor d_r(v_r+\widehat y_r)\right\rfloor,
+ \qquad \widehat y_r=N_r^{-1}\sum e .
+\]
+Induction proves no wrap and \(0\le v_{r+1}\le r+1\); the phase rules preserve the register between finishes. The output allocation is \(o=0,\ldots,Rd_0\). The fixed decoder is \(2\min(o,J_*)/d_0\) on output slots and zero elsewhere, with
+\[
+ J_*=\lfloor(d_0/2)\log_2n\rfloor
+     =\operatorname{bitlength}(n^{d_0/2})-1 .
+\]
+This is rational and lies in the BOS range; its formation uses integer arithmetic. The case \(n=1\) has one zero-output state. No external clock, uncharged word, or stopping-time change of model is used.
+
+\section{Finite-prefix identification and time}
+For each \(p\) form the actual real stochastic row \(Q_p(s,s')=\sum_x p(x)Q_x(s,s')\) from the preceding input-conditioned rows, and \(\mu_{t+1}=\mu_tQ_p\) with unit mass at the fixed initial state. These finite sums are precisely the ordinary-time laws, by independent finite input/coin products. A selected zero-mass parent is absent from positive-weight histories; all divisions below are on positive-mass parents only.
+For the ideal finite product experiment use \(N_r\) independent bits of parameter
+\[
+ \theta_r=\sum_{U:a_U>0}a_U G_{K_r}(q_U)
+\]
+in each layer and the same finish maps and decoder. Let \(\nu_p\) denote its terminal output law. This is a finite comparison experiment; we do not assume actual stopped trials have independent durations or outcomes.
+
+Fix a terminal event \(D\). Define a harmonic observable on output slots as its indicator. At a trial root, by recursion in the remaining number of scheduled trials, use the affine mixture of the two finish-destination values with parameter \(\theta_r\). For a collection state of scale \(i\) and positive parent \(U\), use the same affine mixture with parameter \(g_{u_i}(q_U)\) or \(g_b\) in a held slot. For a leaf use the average over the parent weights \(a_U\); for an internal tree node use the conditional subtree average. The scale-tree root value is the required \(\theta_r\) mixture. All values lie in \([0,1]\). The equations in Section 2 prove the one-step accepted-row harmonic identity. A rejected observation is a self-loop, so the ordinary row has the same expectation. The selection rows obey the same identity by definition of their actual rational branching and input weights. At output slots absorption gives it directly. Thus \(Q_p G=G\) on the reachable positive support and finite induction gives \(\mu_tG=G(s_0)=\nu_p(D)\). The right equality follows by expanding the finite recursion in the ideal bits.
+
+For work, let \(D_r^{\rm sel}\) be the expected decision-tree depth, computed from fixed subtree weights. The exact work at a trial root, excluding later trials, is
+\[
+ C_r(p)=D_r^{\rm sel}+1+
+       \sum_i\omega_i\sum_{U:a_U>0} L(u_i,q_U).
+\]
+The dependence of \(L\) on the child law is retained; replacing the inner sum by a single parent-independent length would in general be false. At root \(V=(N_r-t_r)C_r(p)+\sum_{j>r}N_jC_j(p)\). Both finish destinations have common residual work \(W_0=V-C_r(p)\). Put \(V=W_0+L/a_U\) at pair-start and \(V=W_0+L_b/a_U\) in the held slot. Each accepted step pays one unit of accepted work and each rejection leaves it unchanged. Consequently the ordinary one-step drift is exactly one, independent of \(a_U>0\). At a leaf parent-selection step \(V=W_0+1+\sum_{U:a_U>0}L(u_i,q_U)\), because the factor \(a_U\) cancels \(1/a_U\). At a tree node take one plus the expected child residual work, counting the ignored input. Outputs have work zero. All these observables are finite and nonnegative and are not extra persistent machine state.
+
+Hence \(V={\bf1}_{\rm active}+Q_p V\) on the positive support. With \(u_t=\mu_t(\mathrm{active})\), absorption gives \(u_{t+1}\le u_t\); finite telescoping yields
+\[
+ \mu_t V+\sum_{j<t}u_j=T(p):=\sum_rN_rC_r(p),\qquad
+ t u_t\le T(p)\le T_* .
+\]
+In particular for \(t\ge1\),
+\[
+ 0\le\nu_p(D)-\mu_t(\text{output in }D)\le u_t\le T_*/t .
+\]
+Every event agreeing with \(D\) on output states differs in mass from \(\nu_p(D)\) by at most \(T_*/t\). This proves the ordinary-time comparison without an infinite path law, PMF or general Markov inequality. For fixed \(p\), \(V\) is bounded on the finite reachable set, so \(\mu_tV\to0\); on the usual infinite iid realization the mean absorption time is exactly \(T(p)\). The asymptotic risk theorem needs only the displayed finite bounds.
+
+\section{Accuracy, complexity and alternatives}
+Lemma \ref{lem:approx} gives \(|\theta_r-z_r/2|\le7/(16d_r)<\alpha_r/2\). For the ideal layer let \(Y_i=e_i-\theta_r\); the finite product has mean-zero centered bits, variance at most \(1/4\), and fourth moment at most \(1/4\) since \(|Y_i|\le1\). Expanding the fourth power, the terms with any singleton index vanish, leaving
+\[
+ \E(\sum_{i=1}^NY_i)^4
+  =\sum_i\E Y_i^4+6\sum_{i<j}\E Y_i^2\E Y_j^2
+  \le N/4+3N(N-1)/16\le N^2/4.
+\]
+The pointwise fourth-power indicator inequality gives
+\[
+ \Prb(|\widehat y_r-\theta_r|>\alpha_r/2)
+  \le4d_r^4/N_r^2=1/(4c^2(r+1)^2).
+\]
+A finite union bound and \(\sum_{k=1}^R k^{-2}\le2\) (telescope \(1/[k(k-1)]\) for \(k\ge2\)) give probability at most \(\delta/2\) that any \(|\widehat y_r-z_r/2|>\alpha_r\).
+On the complementary event, layer rounding plus estimation costs at most \(2\sum_r\alpha_r\), final rounding costs at most \(\alpha_0\), and rational clipping costs at most another \(\alpha_0\) in half-entropy units because \(0\le H(p)\le\log_2 n\). The latter entropy bound follows from \(\ln y\le y-1\) applied to \(y=1/(np(x))\) and summing over positive entries. Multiplication by two and the sixteen-layer schedule bound \(\sum_r\alpha_r\le32/d_0\) give decoded error at most \(132/d_0<\varepsilon\). Thus for all ordinary times \(t\ge1\),
+\[
+ \sup_{p\in\Delta_n}\Prb_p(|\widehat H_t-H(p)|>\varepsilon)
+     \le\delta/2+T_*/t.
+\]
+No terminal risk is a supplied hypothesis.
+
+\begin{theorem}[Compressed rational BOS estimator]\label{thm:main}
+For every \(n\ge2\), \(0<\varepsilon,\delta<1\) the preceding machine has
+\[
+ S=Rd_0+1+\sum_r N_rB_r F_r,\quad
+ S=O(n c^2 d_0^4 K_0^2),\quad T_*=O(n c d_0^2 K_0).
+\]
+It satisfies the original BOS criterion. In particular with minimal admissible \(d_0\) and \(c=\lceil\delta^{-1/2}\rceil\),
+\[
+ S=O(n\varepsilon^{-4}\delta^{-1}(1+\log(1/\varepsilon))^2),\quad
+ T_*=O(n\varepsilon^{-2}\delta^{-1/2}(1+\log(1/\varepsilon))).
+\]
+\end{theorem}
+\begin{proof}
+Only the cost envelopes remain. Since \(F_r\le5P_rJ_r\le20P_rK_r^2\) and \(B_r\le2(r+1)N_r\), the layer allocation is at most
+\[
+ 640 c^2 n d_0^4 (r+1)^3 K_r^2\,2^{-r+4\lfloor r/16\rfloor}.
+\]
+Writing \(r=16k+j\), \(0\le j<16\), use \(r+1\le16(k+1)\), \(K_r=K_0+k\le K_0(k+1)\) and \(k+1\le2^k\). Then the sum is bounded by \(640c^2 n d_0^4K_0^2\cdot 16384\), since the finite block sum is less than \(2\cdot16^3/(1-2^{-7})\). The output term is \(O(nd_0)\).
+The depth is at most \(\lceil\log_2 J_r\rceil\le4K_r\) because \(J_r\le4K_r^2\le2^{4K_r}\). Lemma \ref{lem:approx} gives \(C_r(p)\le 5K_r+16K_r P_r\le21K_r P_r\), so
+\[
+ T(p)\le84c n d_0^2K_0
+   \sum_r(r+1)(1+\lfloor r/16\rfloor)2^{-r+2\lfloor r/16\rfloor}
+ \le5376c n d_0^2K_0=:T_* .
+\]
+The last finite block sum is less than \(2\cdot16/(1-2^{-12})<64\). All bounds are independent of \(p\). The exact count follows from the disjoint state allocation and the finite-time risk inequality proves the BOS criterion.
+\end{proof}
+At fixed tolerances the known lower bound of BOS \cite[Theorem 2, eq.~(7)]{bos} applies at \(\varepsilon=\delta=0.1\), yielding the same working exact order \(\Theta(n)\) as the preceding construction. The alternative \(N_r=2d_r^2(\ell+r+3)\), \(\ell=\lceil\log_2(1/\delta)\rceil\), uses the finite-product Hoeffding estimate \(2e^{-N_r/(2d_r^2)}\le2^{-\ell-r-2}\), replacing \(c^2\) in the state order by \(O((1+\log(1/\delta))^2)\) and \(c\) in work by \(O(1+\log(1/\delta))\). It retains exponential concentration but not the empirical count or parity-length counter.
+
+The formation cost must be charged separately. Each layer has quadrature parameters of polynomial bit size and polynomial construction time in \(K_r\) by Lemmas \ref{lem:quadrature} and \ref{lem:approx}, including tree splitting ratios, rational \(\beta,\gamma\), and their complements. There are \(R\) layers. Integer register and parent operations act on integers of \(O(\log S+\log n)\) bits, and the cap uses \(O(d_0\log n)\) bits. A fully enumerated input-conditioned table has \(O(nS)\) entries of at most two destinations; bit size and formation time are polynomial in these explicit sizes and in \(K_{\max},d_0,\log n\). A compact program stores the scales, tree, register and fixed integer formulas instead. No external categorical coin, free decoder formation, or evaluation of a real function of \(p\) is assumed. Exact rational private randomness is part of the BOS stochastic transition contract; a separate bounded fair-bit implementation does not follow. Worst-case ordinary time at a rare parent remains unbounded; the proved bound is uniform on the mean and on the tail via finite prefixes.
+
+\section{Adversarial audit and stability}
+An exact example at \(u=1/2,\ q=1/4\) gives \(d=3/8,\ \beta=3/5,\ \gamma=4/5,\ e=3/4\). The one-exit mass is \(3/10\), the harmonic output-one value is \(2/5\), and accepted work \(8/3\). At \(q=0\) the same scale has value zero and work \(10/3\); at \(q=1/2\) it has value \(1/2\) and work \(5/2\). At a parent of mass \(1/4\) the first example costs \(32/3\) expected ordinary collection inputs; multiplication by its selection mass cancels the factor four. In contrast, the endpoint scale \(u=1\) with \(q=0\) has zero exit probability. This is a concrete falsifier of truncating the tail by a node at one. Signed quadrature weights cannot be interpreted as selection probabilities; the positivity proof is essential.
+
+For the preserved parity machine, independent exact checks are \(M=2,\ q=1/4:\ w=(6/7,1/7)\), one-output mean \(87/224\), accepted work \(16/7\), and for the padded three-letter law \((1/2,1/4,1/4)\) first layer mean \(64/189\). The previous fourth-moment constants, block-sum envelope and decoder factor two follow directly from the derivation above. The final mandatory accepted branch of that older machine must totalize any zero-probability continuation as well; no state outside \(v<2M\) is allocated. This is a compiler totality clarification, not a change to any positive-weight trajectory. Unlike the prior one-sided normalized polynomial bias, the new quadrature bias is two-sided, which is sufficient for the unchanged error budget.
+
+The earlier log-odds stability transfer from \cite{adler} also survives replacement of the parity primitive. Write \(l=\ln(q/(1-q))\), \(x=|\tanh(l/2)|\), and \(A=1-u^2,B=1-x^2,D=1-u^2x^2\). On the interior,
+\[
+ \left|\frac{d g_u}{dl}\right|=\frac{xAB}{2D^2}\le\frac12
+\]
+since \(D\ge A,B\). At \(l=0\) the derivative is zero. Positive normalized mixtures preserve this constant. If \(p'(x)=p(x)r(x)/Z\) on the same support, \(e^{-\eta}\le r(x)\le e^\eta\), the conditional log-odds of any parent with both children positive differ by at most \(2\eta\) (the common normalizer cancels). The mean value theorem gives \(|G_K(q')-G_K(q)|\le\eta\), uniform in \(K\) and parent mass; zero-child cases remain at their endpoint. A purely additive TV control on the original law cannot imply uniform conditional control: for \(p=(\rho/2,\rho/2,1-\rho)\) and \(p'=(3\rho/4,\rho/4,1-\rho)\) the TV distance is \(\rho/4\), whereas for parent \(\{0,1\}\) the conditional means correspond to \(q=1/2,1/4\). At each fixed \(u<1\), \(g_u(1/4)<1/2\); a fixed positive finite mixture has a strictly positive difference independent of \(\rho\). This does not claim uniform robustness to arbitrary non-iid input or permit changing the original iid theorem.
+
+\section{Formal boundary and provenance}
+The finite ordinary-clock source and its successful check 0005 remain preserved with SHA-256 \texttt{36a26e7467d4a51787cbdb6b08550b10ed552b3c0605bb2c06b6e5e259ba2a8d}. The earlier kernel checks concern the stated finite-law and potential interfaces. New bounded Lean checks 0003 and 0006 verify, respectively, the finite hazard parity and marked-input modules, and the five-slot disagreement race (three active slots and two outputs), including its local and finite-horizon harmonic and work identities under explicit weight and inverse hypotheses. They finished with exit code zero; the inspected declarations have no \texttt{sorryAx}. The separate real ordered-algebra adapter was written but its check timed out at the Mathlib import; it is not certified. See the accompanying scope record and check logs. This paper's rational parameter instantiation, positive rational quadrature, log remainder, full compiled hierarchy and limiting BOS theorem remain written mathematics. No independent review, priority certification, matching PDF or external submission is claimed. The exact finite-factory rationality obstruction of \cite{mp} is compatible with the new result, which approximates entropy with finitely many rational scales.
+
+The preceding parity, conditional-ratio and finite-prefix work is attributed to the preserved proof lineage. This is a human-directed AI-assisted working supplement; consenting byline pending. No new canonical problem resolution is claimed.
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

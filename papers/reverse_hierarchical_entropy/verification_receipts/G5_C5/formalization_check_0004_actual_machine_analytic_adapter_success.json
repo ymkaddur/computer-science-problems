@@ -1,0 +1,49 @@
+{
+  "receipt_id": "G5-C5-CSP0008-KERNEL-0004",
+  "owner_role": "C5",
+  "checked_utc": "2026-12-10T09:58:30.6625293Z",
+  "purpose": "Init-only kernel check that the non-circular terminal-plus-tail analytic certificate is attached to the exact compiled directShannonBOS machine, with its literal state count and one law-independent ordinary-time threshold",
+  "branch_at_check": "research/c5-csp0008-schedule-risk-closure-20261210",
+  "branch_head_at_check": "b3b800f1e7990a7075785c7f59a27500ea6f03f9",
+  "lean": "4.33.1",
+  "mathlib_revision": "none; Init-only dependency closure",
+  "threads": 1,
+  "cpu_limit_seconds": 27,
+  "wall_timeout_seconds": 28,
+  "memory_max_bytes": 805306368,
+  "memory_swap_max_bytes": 0,
+  "pids_max": 32,
+  "lean_internal_memory_limit_mb": 768,
+  "warning_as_error": true,
+  "memory_controller": "systemd-user-cgroup-v2",
+  "lease_released_after_observed_exit": true,
+  "observed_exit_code": 0,
+  "kernel_check": "COMPLETED",
+  "source_hashes": {
+    "formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean": "0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002",
+    "formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean": "ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce",
+    "formalizations/reverse_hierarchical_entropy/ConcreteScheduleRisk.lean": "17eb4a572e38f657c0f65dd18b6d7d8651b51d8b27dd31f526308a8b44868b86",
+    "formalizations/reverse_hierarchical_entropy/ShannonIntegratedBridge.lean": "09483cb5b0a5003d992a9d7a856792a4b52fc1c78dc465ed81a5ffd7f4fb5884"
+  },
+  "runner_hashes_private": {
+    "powershell": "8f0e52e2270cf2ebb31069a6c8afb1daf49e49dc56c0d7a04ae1fde5087611a6",
+    "shell": "8cb1b88ee7af16899eabc606609756bfeae21b8bf47e499cc1f23a74c7a8f077"
+  },
+  "output_sha256": "956435b1d762ea286481d6d75d93a556c5acd937d7ab0cf8eb6a091a1a709f17",
+  "checked_declarations": [
+    "ReverseHierarchicalEntropy.ShannonIntegratedBridge.DirectShannonAnalyticAdapter.machine",
+    "ReverseHierarchicalEntropy.ShannonIntegratedBridge.DirectShannonAnalyticAdapter.toCertificate",
+    "ReverseHierarchicalEntropy.ShannonIntegratedBridge.directAdapter_machine_stateCount",
+    "ReverseHierarchicalEntropy.ShannonIntegratedBridge.directAdapter_implies_uniform_actual_machine",
+    "ReverseHierarchicalEntropy.ShannonIntegratedBridge.directAdapter_quantifier_order"
+  ],
+  "axioms": {
+    "directAdapter_machine_stateCount": ["propext", "Classical.choice", "Quot.sound"],
+    "directAdapter_implies_uniform_actual_machine": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "sorry_ax": false,
+  "verified_scope": "The kernel ties the risk, unfinished-mass and terminal-bad functions to directShannonBOS params program itself; converts only local event inclusion, a law-uniform terminal budget, a scaled unfinished-mass bound, threshold positivity and budget arithmetic into a ShannonAnalyticCertificate; derives the exact state count of that same compiled machine; and concludes one threshold outside the law and time quantifiers for that machine. The final ordinary-time contract is not a certificate field.",
+  "not_verified": "The receipt does not construct the real probability semantics that supplies the adapter fields, prove the rejection-tail limit, entropy-coin range, plug-in bias, Hoeffding or Markov in Lean, or express the topological supremum-limsup. Those analytic statements are proved in the written Shannon-only closure. It does not cover arbitrary signed partition families.",
+  "non_circularity": "The adapter assumes only local terminal-plus-unfinished inclusion and separate terminal/time budgets for the exact machine. It contains no uniform eventual-risk field and no supremum-limsup field. Both the exact machine state count and the uniform ordinary-time contract are derived conclusions.",
+  "resource_note": "This was one new bounded check for a changed source hash, not a replay of an already accredited source. Paths and four expected hashes were validated before Lean started. No search, model, package, cache, service or configuration operation occurred."
+}

@@ -1,0 +1,58 @@
+{
+  "edition": "20261210_finite_prefix_potential",
+  "parent_commit": "bba126e6073b5c596452ba49cbfa559f71462ccf",
+  "scope": "Shannon entropy on one padded binary tree; additive finite-prefix potential proof",
+  "status": [
+    "WORKING_PROOF",
+    "KERNEL_CHECKED_FINITE_ORDINARY_CLOCK",
+    "PDF_PENDING"
+  ],
+  "kernel_receipt": "G5-C5-CSP0008-KERNEL-0005",
+  "pdf_built": false,
+  "standalone_tex_provided": false,
+  "canonical_records_modified": false,
+  "files": [
+    {
+      "path": "formalizations/reverse_hierarchical_entropy/.gitattributes",
+      "git_blob": "a0210263e72ad27a4a4b05a3ae07d3e613be9c89",
+      "bytes": 37,
+      "sha256": "e532288b744f17698bba7d07b7d5a514f53eb5e30bf6f7c66461fdfa8cc557e9"
+    },
+    {
+      "path": "formalizations/reverse_hierarchical_entropy/FiniteOrdinaryClock.lean",
+      "git_blob": "8f28120b994e319dd8c18f957d9d886c8bf86cf1",
+      "bytes": 20987,
+      "sha256": "36a26e7467d4a51787cbdb6b08550b10ed552b3c0605bb2c06b6e5e259ba2a8d"
+    },
+    {
+      "path": "papers/reverse_hierarchical_entropy/finite_prefix_potential_bridge.md",
+      "git_blob": "e23078a2a5f3814b8d3cce81a16dd00288f40737",
+      "bytes": 20622,
+      "sha256": "74ad851e210fe5cbab643b7253cae6498eb3f9ac32dcea2cf8f2725c8d8d24b8"
+    },
+    {
+      "path": "papers/reverse_hierarchical_entropy/editions/20261210_finite_prefix_potential/README.md",
+      "git_blob": "abc46c68fef3bc3872e558c4af61d26c48fbc18c",
+      "bytes": 2452,
+      "sha256": "49eaf047c08439078bf87044e6b18b1becbc4b092e6c99b436a7a22093c5401b"
+    },
+    {
+      "path": "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/.gitattributes",
+      "git_blob": "15f6c719cabc6133937d92db541debebd408a658",
+      "bytes": 49,
+      "sha256": "376705cd23fbee70ee8f6edd32962b092ef7f79175db20bb5360838a5638f078"
+    },
+    {
+      "path": "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/finite_ordinary_clock_0005.check.log",
+      "git_blob": "c1f334eceb7821a17fc9893df0122249f4ef082a",
+      "bytes": 5330,
+      "sha256": "bceb29bf169958fa3e3a8996379b9fe5598ca76d42a062230649dcc99d7998dc"
+    },
+    {
+      "path": "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/formalization_check_0005_finite_ordinary_clock_success.json",
+      "git_blob": "5fd0f5485a5eddd0d6d3728bf00359299d75ce0c",
+      "bytes": 4379,
+      "sha256": "d922cd81c08dc5c24acc9df83540f3fc76d04cea120bf73cfabafaf0d16caac2"
+    }
+  ]
+}
