@@ -30,6 +30,7 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Finite algebraic packet formation and horizon separation](finite_horizon_packet_separation.md)
 - [Reader-specific Poisson certificates for finite-horizon separation](finite_reader_poisson_certificate.md)
 - [Harmonic--Poisson boundary certificates for finite-state readers](harmonic_poisson_reader_certificate.md)
+- [Gauge-optimal harmonic--Poisson certificates](harmonic_poisson_quotient_certificate.md)
 - [Finite tree certificates for real occupation packets in finite-state entropy testing](finite_tree_realization_for_csp0028.md)
 - [Lazy minorization and complete real CSP-0028 lower composition](lazy_minorized_csp0028_completion.md)
 - [End-to-end harmonic--tree proof and sharp affine-feature boundary for CSP-0028](csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md)
@@ -45,6 +46,14 @@ The [reverse hierarchical entropy construction](../../papers/reverse_hierarchica
 The entropy review addresses a specific separately attributed reverse-hierarchy construction; it is not an announcement of a certified answer. The intermediate entropy-level testing problem is [CSP-0028](../../problems/CSP-0028.md), distinct from [CSP-0008](../../problems/CSP-0008.md). Neither is counted as a certified resolution.
 
 The G5 canonical CSP-0028 synthesis now gives one end-to-end written lower composition using a directed-tree packet, actual-rank affine sparsification, a positive entropy-separated alternative, and the global harmonic--Poisson boundary identity. It also proves a separate worst-case sharpness theorem: an irreducible aperiodic hub--leaf machine with one binary reader admits no exact packet-preserving affine fibre of positive dimension, so fewer than `s - 1` affine features cannot work universally. This does not say that every machine has feature rank `s - 1`; the same source records reductions by actual chart rank, decision-homogeneous recurrent classes, and fixed harmonic--Poisson certificate rank. The complete source remains a `WORKING_PROOF`, with independent review, real end-to-end kernel verification and priority clearance pending.
+
+The gauge-optimal supplement minimizes the Poisson oscillation over the full
+harmonic solution space.  It proves that the minimum is attained, identifies a
+terminal-class absorption basis, gives a finite LP in the relative class
+constants, and sharpens the endpoint estimate by the actual total-variation
+distance between the initial and horizon laws.  This canonicalizes the temporal
+constant after the multi-class gauge correction; it does not change the state
+lower bound, the pinned human-review target, or any maturity status.
 
 The corrected revision fixes the global Poisson gauge: classwise constants span a `c`-dimensional harmonic space when there are `c` terminal classes. One representative coordinate is grounded in each class, and the boundary identity is proved invariant under every harmonic addition. The previous favorable author self-audit is retained as a missed-defect record. The [structured end-to-end specification](../../formalizations/Scientific/Inference/CSP0028EndToEndSpecification.md) maps every theorem node to its exact written, candidate, static-validation or kernel-verification state. The C5 quantitative upper display now uses the exact literal allocation rather than the older loose inventory; no maturity state is promoted.
 

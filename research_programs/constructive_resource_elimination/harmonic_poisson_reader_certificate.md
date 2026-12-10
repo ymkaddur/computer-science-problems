@@ -376,3 +376,23 @@ Finite Markov harmonic functions, Poisson equations, and telescoping
 coboundaries are classical. The local mathematical contribution is the
 dependency-reduced global assembly and its use to replace the entire
 classwise finite-horizon residual layer. No Lean execution was performed.
+
+## 9. Gauge-optimal sequel
+
+The later
+[`harmonic_poisson_quotient_certificate.md`](harmonic_poisson_quotient_certificate.md)
+removes the remaining dependence of the numerical constant on a chosen set of
+terminal representatives.  It defines the minimum oscillation over the full
+affine Poisson solution space, proves that this minimum is attained, represents
+it by a finite linear program in the relative terminal-class harmonic constants,
+and establishes
+
+\[
+ |b_Hg-\Pi_g|
+ \le
+ \frac{d_{\rm TV}(\xi,\mu_H)}H\Omega_{\rm q}
+ \le\frac{\Omega_{\rm q}}H.
+\]
+
+This is a post-target written strengthening.  It does not change the pinned
+CSP-0028 theorem source or claim a new kernel check.

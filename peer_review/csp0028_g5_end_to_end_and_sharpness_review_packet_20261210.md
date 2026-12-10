@@ -85,7 +85,14 @@ but it must not be labelled independent for the complete chain.
 7. The sign in
    \(b_Hg-\Pi_g=(\xi-\mu_H)h/H\) is correct.
 8. Oscillation of the representative-grounded certificate gives the stated
-   finite bound; no gauge-independent optimal span is claimed.
+   finite bound.
+9. The optional supplement
+   `research_programs/constructive_resource_elimination/harmonic_poisson_quotient_certificate.md`
+   minimizes oscillation over the full harmonic gauge class, proves attainment,
+   gives a finite LP, and refines the endpoint estimate by the factor
+   \(d_{\rm TV}(\xi,\mu_H)\).  This supplement strengthens the temporal
+   certificate but does not change the pinned theorem target or need to be
+   assumed for its validity.
 
 ### F. Risk contradiction
 
@@ -133,6 +140,32 @@ A completed review should record:
 * whether the review supports any status change.
 
 Until such a review exists, the canonical status remains unchanged.
+
+## Optional reviewer aid: canonical Poisson constant
+
+The corrected target uses one representative-grounded Poisson solution.  A
+post-target written supplement removes that arbitrary choice by defining
+
+\[
+\Omega_{\rm q}(P,g,a)
+=\min\{\operatorname{osc}(h):(I-P)h=g-a\}.
+\]
+
+The minimum exists on the finite carrier.  With the terminal-class absorption
+harmonic basis, it is the value of an explicit finite linear program in
+\(c-1\) relative class constants.  The exact boundary then satisfies
+
+\[
+|b_Hg-\Pi_g|
+\le
+\frac{d_{\rm TV}(\xi,\mu_H)}H\Omega_{\rm q}
+\le\frac{\Omega_{\rm q}}H.
+\]
+
+A reviewer may use this canonical constant to check that the corrected gauge
+description is structurally complete.  The independent verdict must still
+identify and assess the exact source commit and SHA-256 stated at the beginning
+of this packet; the supplement does not move that target.
 
 The nonblocking human review request is GitHub issue `#32`. It is assigned for
 coordination only. The issue explicitly requires an identity/conflict

@@ -1,0 +1,83 @@
+{
+  "receipt_id": "G5-CSP0028-POISSON-QUOTIENT-0001",
+  "generation": "QLA-CS-LAB-5",
+  "writer": "QLA_CS_LAB_5_B_20261210",
+  "recorded_utc": "2026-12-10T10:43:13.6897100Z",
+  "branch": "research/b-g5-canonical-20261210",
+  "content_commits": {
+    "mathematics_and_formal_map": "dc7b1a770664c1fced2a040ab2dfb1a09b3b446e",
+    "author_self_audit": "627d8878fc14dc7744ce63f98e314c88301cdd46"
+  },
+  "source": {
+    "path": "research_programs/constructive_resource_elimination/harmonic_poisson_quotient_certificate.md",
+    "git_blob": "80208f4bc7984593d02928597923c1c9921bb670",
+    "sha256": "1d434b193cbca9ec6f76538aa58ee693bda40944bd83c3fc0f0ec0dd251d1c17",
+    "status": "WRITTEN_PROVED_SUPPLEMENT"
+  },
+  "formal_specification": {
+    "path": "formalizations/Scientific/Inference/CSP0028EndToEndSpecification.md",
+    "git_blob": "0ab4ab161d36ab18d957b257fda7eb5eef4f44f2",
+    "sha256": "8d49949fd3e02edbe1cd7d967ed9e3a3146eef97a02bc014e8a96bdd1e4eb33f",
+    "status": "STRUCTURED_WRITTEN_FORMALIZATION; NO_NEW_KERNEL_RECEIPT"
+  },
+  "review_material": {
+    "packet": {
+      "path": "peer_review/csp0028_g5_end_to_end_and_sharpness_review_packet_20261210.md",
+      "git_blob": "5e27db58c8241a6535862dfec75eff3efcf31ce2",
+      "sha256": "e672411032119bcb007d3b833edce7c9769f8d6058caf05887e672b232f61e76"
+    },
+    "gate_status": {
+      "path": "peer_review/csp0028_g5_independent_review_gate_status_20261210.md",
+      "git_blob": "1f50fe60b6db509ca94cd8ec7c25243f2768e415",
+      "sha256": "a1407f74b11b0c368f9ecd7137f5b53bec7656c0f8a3a65dd499b0db909778f9"
+    },
+    "author_self_audit": {
+      "path": "peer_review/csp0028_g5_poisson_quotient_self_audit_b_20261210.md",
+      "git_blob": "5098568bfea1ff9ea502d1ca287d7d64313dc584",
+      "sha256": "294550f1c434804d48f192f045bfae996b3ffd4f7159d29b0072f5bdf91dba97",
+      "independent": false
+    },
+    "human_issue": 32,
+    "qualifying_independent_verdict_present": false,
+    "effect_on_review_gate": "NONE; optional reviewer aid only"
+  },
+  "mathematical_results": {
+    "solution_space": "{h : (I-P)h = g-a} = h0 + ker(I-P)",
+    "gauge_optimal_constant": "Omega_q(P,g,a) = min_h osc(h) over all Poisson solutions",
+    "attainment": "After fixing one coordinate by the global constant gauge, bounded oscillation sublevels are compact on the finite carrier.",
+    "harmonic_basis": "Terminal-class absorption columns q^(j) span ker(I-P) and sum to the all-ones column.",
+    "finite_lp": "Minimize upper-lower over c-1 relative class constants subject to coordinate interval constraints.",
+    "dual_bound": "For nu 1 = 0, |nu v| <= (1/2)||nu||_1 osc(v).",
+    "finite_boundary": "|b_H g-Pi_g| <= d_TV(xi,mu_H) Omega_q/H <= Omega_q/H.",
+    "two_law_bound": "The two fixed-law reader gap is bounded by [D0(H)Omega_q0 + D1(H)Omega_q1]/H.",
+    "state_lower_bound_effect": "NONE; the existing CSP-0028 state lower bound is unchanged."
+  },
+  "exact_review_target_unchanged": {
+    "commit": "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+    "source_sha256": "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16"
+  },
+  "registries": {
+    "candidate_records": 107,
+    "open_supported": 84,
+    "stable_ids": 85,
+    "paper_records": 38,
+    "problem_registry_sha256": "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
+    "papers_registry_sha256": "3f13513b001a1b91e08c2907548309d96de0221c978463db59b305923a85a23f",
+    "CSP0028_status": "OPEN_SUPPORTED",
+    "PAP0030_proof_state": "WORKING_PROOF",
+    "PAP0030_lean_state": "PARTIAL",
+    "PAP0030_prior_art_state": "PARTIAL",
+    "PAP0030_external_status": "UNKNOWN",
+    "maturity_promotions": 0
+  },
+  "prohibitions_observed": {
+    "recursive_broad_searches": false,
+    "external_models_invoked": false,
+    "local_models_invoked": false,
+    "lean_invoked": false,
+    "system_configuration_changed": false,
+    "compute_limits_changed": false,
+    "residual_processes_started": false
+  },
+  "status": "WRITTEN_PROVED_SUPPLEMENT_VALIDATED_WITHOUT_MATURITY_PROMOTION"
+}

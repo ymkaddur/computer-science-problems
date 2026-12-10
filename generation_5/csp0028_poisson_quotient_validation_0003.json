@@ -1,0 +1,55 @@
+{
+    "validation_id":  "G5-CSP0028-POISSON-QUOTIENT-VALIDATION-0001",
+    "executed_utc":  "2026-12-10T10:47:15.1612271Z",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "head_before_commit":  "bcf5ac7a933d729b81fd9a56796fd1a766464742",
+    "origin_main":  "bcf5ac7a933d729b81fd9a56796fd1a766464742",
+    "receipt":  {
+                    "path":  "generation_5/csp0028_poisson_quotient_0001.json",
+                    "sha256":  "7b8b6ba0549b5d0c0c2897674208c97544bf6813f220c991ce267140727e233f"
+                },
+    "source":  {
+                   "path":  "research_programs/constructive_resource_elimination/harmonic_poisson_quotient_certificate.md",
+                   "content_commit":  "dc7b1a770664c1fced2a040ab2dfb1a09b3b446e",
+                   "git_blob":  "80208f4bc7984593d02928597923c1c9921bb670",
+                   "sha256":  "1d434b193cbca9ec6f76538aa58ee693bda40944bd83c3fc0f0ec0dd251d1c17"
+               },
+    "review_gate":  {
+                        "issue":  32,
+                        "issue_state":  "OPEN",
+                        "issue_comments":  1,
+                        "issue_updated_utc":  "2026-12-10T09:39:16Z",
+                        "qualifying_independent_verdict_present":  false
+                    },
+    "registries":  {
+                       "candidate_records":  107,
+                       "open_supported":  84,
+                       "stable_ids":  85,
+                       "paper_records":  38,
+                       "CSP0028_status":  "OPEN_SUPPORTED",
+                       "PAP0030_proof_state":  "WORKING_PROOF",
+                       "PAP0030_lean_state":  "PARTIAL",
+                       "PAP0030_prior_art_state":  "PARTIAL",
+                       "PAP0030_external_status":  "UNKNOWN",
+                       "problem_registry_sha256":  "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
+                       "papers_registry_sha256":  "3f13513b001a1b91e08c2907548309d96de0221c978463db59b305923a85a23f"
+                   },
+    "checks":  {
+                   "explicit_paths_only":  true,
+                   "source_blobs":  true,
+                   "written_proof_markers":  true,
+                   "formal_map":  true,
+                   "review_target_unchanged":  true,
+                   "author_audit_not_independent":  true,
+                   "live_human_channel_checked":  true,
+                   "status_nonpromotion":  true,
+                   "no_lean_execution":  true,
+                   "no_model_invocation":  true,
+                   "no_recursive_broad_search":  true
+               },
+    "errors":  [
+
+               ],
+    "status":  "PASS"
+}
