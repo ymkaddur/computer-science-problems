@@ -31,6 +31,7 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Reader-specific Poisson certificates for finite-horizon separation](finite_reader_poisson_certificate.md)
 - [Harmonic--Poisson boundary certificates for finite-state readers](harmonic_poisson_reader_certificate.md)
 - [Gauge-optimal harmonic--Poisson certificates](harmonic_poisson_quotient_certificate.md)
+- [Dual certificates for the gauge-optimal harmonic--Poisson span](harmonic_poisson_dual_certificate.md)
 - [Finite tree certificates for real occupation packets in finite-state entropy testing](finite_tree_realization_for_csp0028.md)
 - [Lazy minorization and complete real CSP-0028 lower composition](lazy_minorized_csp0028_completion.md)
 - [End-to-end harmonic--tree proof and sharp affine-feature boundary for CSP-0028](csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md)
