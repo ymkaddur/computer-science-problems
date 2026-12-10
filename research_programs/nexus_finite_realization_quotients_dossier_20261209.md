@@ -1,6 +1,6 @@
 # NEXUS primary-body dossier — Beyond the Space of Realizations / Beyond the Search Space, pp. 150–190
 
-**Source and coverage:** `Neural_Office_PDF_Maestro_Beyond_the_Space_of_Realizations_COMPACTO.pdf`, a compact derivative of the distinct historical 598-page *Beyond the Space of Realizations* master. Pages 150–190 (40 pages inclusive) were read in full in this continuation. The compact PDF has 598 pages; pages 21–190 are now read, while pages 1–20 and 191–598 remain unread. The original 598-page master remains absent according to the custody record. No script, solver, compiler, Lean, benchmark or model was executed.
+**Source and coverage:** `01_Maestro/Neural_Office_PDF_Maestro_Beyond_the_Space_of_Realizations_COMPACTO.pdf`, 598 pages, 16,558,732 bytes, SHA-256 `84291e97d1f1afbe08b11455c0c9d531549a5b8121ae54fef86c74dce8012cb1`. This exact hash matches the historical-master SHA printed in the 27 November geometry/terminal supplement on PDF p. 4. The local filename says `COMPACTO`, but the bytes are the identified original master; the earlier attachment-27 “absent” snapshot is stale. Pages 150–190 (40 pages inclusive) were read in full in the prior continuation; pages 21–190 are now read, while pages 1–20 and 191–598 remain unread. No script, solver, compiler, Lean, benchmark or model was executed.
 
 ## 1. Deterministic quotient by future observations
 
@@ -53,4 +53,4 @@ This is a finite-horizon, time-varying Hankel/realization-rank theorem. It is no
 - **CSP-0003/CSP-0019:** no direct transfer. Boolean quotient identities, semialgebraic fibres and linear Hankel rank do not imply BCDZ potential-matroid representability or a DVR quotient theorem.
 - Prior art includes Moore minimization, symbolic bisimulation, Boolean functional synthesis, CLUE, weighted-automaton/Hankel realization, finite-dimensional control realization, Hardt triviality and Tarski–Seidenberg. The source disclaims a universal new complexity theorem and world-priority claim.
 
-The compact derivative's source coverage is selective and explicitly does not close the corpus. The original 598-page master remains unavailable; pages 191–598 of the compact derivative remain unread.
+The 598-page master's source coverage is selective and explicitly does not close the corpus. The original is now identified by exact SHA, although the local filename carries a compact label; pages 1–20 and 191–598 remain unread.

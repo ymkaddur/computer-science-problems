@@ -23,7 +23,7 @@ For cross-chat memory, a versioned index produced 0 errors in 521 queries, a 64-
 
 ## 4. Reconciled-master provenance
 
-The companion report states that 28 files and 4,879 page appearances were examined, preserving 704 representative historical pages. Its match criterion is normalized text plus grayscale pixels at 72 dpi; colour, metadata and interaction differences may be outside the criterion. The provenance table lists the compact *Beyond the Space of Realizations* PDF as a 598-page source contributing 98 new pages to the reconciled 737-page master, first appearing at master page 620. This does not establish recovery of the original standalone 598-page master; custody attachment 27 still distinguishes that original from the locally available compact derivative.
+The companion report states that 28 files and 4,879 page appearances were examined, preserving 704 representative historical pages. Its match criterion is normalized text plus grayscale pixels at 72 dpi; colour, metadata and interaction differences may be outside the criterion. The provenance table lists the 598-page *Beyond the Space of Realizations* PDF as a source contributing 98 new pages to the reconciled 737-page master, first appearing at master page 620. The 27 November geometry/terminal supplement prints the historical original's SHA-256 as `84291e97d1f1afbe08b11455c0c9d531549a5b8121ae54fef86c74dce8012cb1`; the local 598-page file named `...COMPACTO.pdf` has exactly that SHA, 16,558,732 bytes and 598 pages. It is therefore the identified original by byte identity despite its filename. Attachment 27's earlier “absent” statement is a stale custody snapshot, not a current absence claim.
 
 ## 5. Crosswalk and limits
 
