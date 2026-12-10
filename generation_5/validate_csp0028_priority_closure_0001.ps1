@@ -35,12 +35,16 @@ try {
     $reviewPacketPath = 'peer_review/csp0028_g5_end_to_end_and_sharpness_review_packet_20261210.md'
     $priorityReceiptPath = 'generation_5/csp0028_priority_closure_0003.json'
     $reviewReceiptPath = 'generation_5/csp0028_independent_review_gate_0002.json'
+    $supplementReceiptPath = 'generation_5/csp0028_priority_supplement_0004.json'
 
     Require-Text $dossierPath 'PUBLIC_PRIMARY_SOURCE_COMPARISON_CLOSED_AT_2026-12-10' 'public-source closure disposition'
     Require-Text $dossierPath 'EXHAUSTIVE_NOVELTY_UNCERTIFIED' 'novelty boundary'
     Require-Text $dossierPath 'Chien--Ligett--McGregor 2010' 'material entropy-threshold comparator'
     Require-Text $dossierPath 'Hellman--Cover 1970' 'classical homogeneous finite-memory comparator'
     Require-Text $dossierPath 'Canonne--Yang 2024' 'entropy-identity comparator'
+    Require-Text $dossierPath 'Binary Hypothesis Testing with Deterministic Finite-Memory Decision Rules' 'deterministic finite-memory comparator'
+    Require-Text $dossierPath 'Communication and Memory Efficient Testing of Discrete Distributions' 'streaming distribution-testing comparator'
+    Require-Text $dossierPath 'Cover--Freedman--Hellman' 'finite-horizon finite-memory comparator'
     Require-Text $dossierPath 'No further repetition' 'nonrepetitive closure boundary'
 
     Require-Text $gatePath 'NO INDEPENDENT VERDICT PRESENT' 'review gate state'
@@ -49,7 +53,7 @@ try {
     Require-Text $gatePath 'd19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16' 'exact corrected target hash'
     Require-Text $reviewPacketPath 'peer_review/csp0028_g5_independent_review_gate_status_20261210.md' 'review-packet gate link'
 
-    foreach ($jsonPath in @($priorityReceiptPath, $reviewReceiptPath)) {
+    foreach ($jsonPath in @($priorityReceiptPath, $reviewReceiptPath, $supplementReceiptPath)) {
         if (-not (Test-Path -LiteralPath $jsonPath -PathType Leaf)) {
             Add-ErrorMessage "missing receipt: $jsonPath"
         } else {
@@ -63,6 +67,7 @@ try {
 
     $priorityReceipt = Get-Content -LiteralPath $priorityReceiptPath -Raw | ConvertFrom-Json
     $reviewReceipt = Get-Content -LiteralPath $reviewReceiptPath -Raw | ConvertFrom-Json
+    $supplementReceipt = Get-Content -LiteralPath $supplementReceiptPath -Raw | ConvertFrom-Json
     if ([string]$priorityReceipt.comparison_result.public_primary_source_comparison -ne 'CLOSED_AT_2026-12-10') {
         Add-ErrorMessage 'priority receipt does not close the dated public-source comparison'
     }
@@ -74,6 +79,15 @@ try {
     }
     if ([bool]$reviewReceipt.qualifying_independent_verdict_present) {
         Add-ErrorMessage 'review receipt improperly claims an independent verdict'
+    }
+    if ([string]$supplementReceipt.conclusion.public_primary_source_comparison -ne 'CLOSED_AT_2026-12-10_WITH_SUPPLEMENT') {
+        Add-ErrorMessage 'priority supplement does not retain the dated public-source closure'
+    }
+    if ([string]$supplementReceipt.conclusion.exhaustive_novelty -ne 'UNCERTIFIED' -or [bool]$supplementReceipt.conclusion.novelty_claimed) {
+        Add-ErrorMessage 'priority supplement overstates novelty status'
+    }
+    if ([bool]$supplementReceipt.independent_review.qualifying_verdict_present) {
+        Add-ErrorMessage 'priority supplement improperly claims an independent verdict'
     }
 
     $problem = Get-Content -LiteralPath 'problem_registry/registry.json' -Raw | ConvertFrom-Json
@@ -101,6 +115,12 @@ try {
         if ([string]$pap[0].lean_state -ne 'PARTIAL') { Add-ErrorMessage 'PAP-0030 Lean state changed' }
         if ([string]$pap[0].prior_art_state -ne 'PARTIAL') { Add-ErrorMessage 'PAP-0030 prior-art state changed' }
         if ([string]$pap[0].external_status -ne 'UNKNOWN') { Add-ErrorMessage 'PAP-0030 external status changed' }
+        $sourceIds = @($pap[0].sources | ForEach-Object { [string]$_.source_id })
+        foreach ($requiredSourceId in @('BOS-2020-DETERMINISTIC-HYPOTHESIS', 'DGKR-2019-MEMORY-TESTING')) {
+            if ($sourceIds -notcontains $requiredSourceId) {
+                Add-ErrorMessage "PAP-0030 missing priority comparator source: $requiredSourceId"
+            }
+        }
     }
 
     $issue = (& gh issue view 32 --repo ymkaddur/computer-science-problems --json number,title,state,author,assignees,comments,updatedAt,url | ConvertFrom-Json)
@@ -134,6 +154,8 @@ try {
             sha256 = Get-Sha256 $dossierPath
             public_primary_source_comparison = 'CLOSED_AT_2026-12-10'
             exhaustive_novelty = 'UNCERTIFIED'
+            supplement_receipt = $supplementReceiptPath
+            supplement_receipt_sha256 = Get-Sha256 $supplementReceiptPath
         }
         review_gate = [ordered]@{
             path = $gatePath

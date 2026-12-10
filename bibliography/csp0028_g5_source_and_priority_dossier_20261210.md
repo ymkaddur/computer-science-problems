@@ -109,6 +109,34 @@ Primary record:
 
 * https://proceedings.mlr.press/v134/berg21a.html
 
+### 2.3 Deterministic and finite-horizon finite-memory refinements
+
+Tomer Berg, Or Ordentlich and Ofer Shayevitz,
+*Binary Hypothesis Testing with Deterministic Finite-Memory Decision Rules*,
+IEEE ISIT 2020, studies two supplied Bernoulli hypotheses with a deterministic
+time-invariant `S`-state update and a fixed terminal decision map after a long
+run. Its asymptotically tight error lower bound, and its comparison with
+randomized machines, are direct precedence for state/error tradeoffs in the
+same asymptotic finite-memory lineage. It is not equivalent to CSP-0028: the
+hypotheses are simple and known, the alphabet is binary, and no composite
+entropy promise or alphabet-size order is present.
+
+The older finite-time branch includes Richard A. Flower and Martin E. Hellman,
+*Hypothesis Testing with Finite Memory in Finite Time* (1972), and Thomas M.
+Cover, Michael A. Freedman and Martin E. Hellman, *Optimal Finite Memory
+Learning Algorithms for the Finite Sample Problem* (1976). These works make
+finite horizon and knowledge of sample size part of the decision problem. They
+are material precedence for finite-state testing at a prescribed horizon, but
+not for a single homogeneous machine required to satisfy the BOS ordinary-time
+limsup criterion for every sufficiently late observation time.
+
+Primary records:
+
+* https://arxiv.org/abs/2005.07445
+* https://doi.org/10.1109/ISIT44484.2020.9174505
+* https://doi.org/10.1109/TIT.1972.1054820
+* https://doi.org/10.1016/S0019-9958(76)90456-3
+
 ## 3. Entropy testing and estimation under nearby resource contracts
 
 ### 3.1 Finite-horizon entropy threshold testing with limited workspace
@@ -190,13 +218,33 @@ Primary records:
 * https://arxiv.org/abs/1911.07976
 * https://arxiv.org/abs/2205.09804
 
-### 3.4 Equivalence and precedence matrix
+### 3.4 One-pass streaming distribution testing
+
+Ilias Diakonikolas, Themis Gouleakis, Daniel M. Kane and Sankeerth Rao,
+*Communication and Memory Efficient Testing of Discrete Distributions*, COLT
+2019, studies uniformity/identity and closeness testing in a one-pass streaming
+model with an explicit memory budget, and proves sample--memory tradeoffs and
+nearly tight lower bounds for uniformity. This is material precedence for
+distribution testing under memory constraints. Its charged resource is a bit
+budget over a finite stream, rather than the cardinality of one fixed
+homogeneous machine observed under an ordinary-time limsup; it does not test an
+intermediate entropy level.
+
+Primary records:
+
+* https://proceedings.mlr.press/v99/diakonikolas19a.html
+* https://arxiv.org/abs/1906.04709
+
+### 3.5 Equivalence and precedence matrix
 
 | Source | Clock and sampling | Charged memory | Promise / target | Relation to CSP-0028 |
 |---|---|---|---|---|
 | Cover 1969 | iid simple hypotheses; update may depend on time | finite statistic values | decide between two supplied laws | model ancestry; not homogeneous BOS and not entropy |
 | Hellman--Cover 1970 | iid simple hypotheses; homogeneous randomized update | number of finite states | Bayes error for two supplied laws | direct randomized-FSM ancestry; no composite entropy property |
+| Berg--Ordentlich--Shayevitz 2020 | iid Bernoulli simple hypotheses; deterministic homogeneous update; asymptotic decision | literal state count | deterministic finite-memory binary testing | direct state/error precedence; known binary laws, not composite entropy |
+| Flower--Hellman 1972; Cover--Freedman--Hellman 1976 | prescribed finite horizon or sample-size-aware finite-state testing | finite states | two supplied simple hypotheses | finite-time ancestry; different clock and no entropy property |
 | Berg--Ordentlich--Shayevitz 2022 | iid categorical stream; asymptotic finite-state test | literal state count | uniformity versus TV separation | same resource model; different property and reference geometry |
+| Diakonikolas et al. 2019 | finite one-pass iid stream | workspace bits | uniformity/identity and closeness testing | memory-constrained distribution-testing precedence; not literal BOS states or entropy |
 | Chien--Ligett--McGregor 2010 | prescribed finite iid stream and terminal decision | workspace bits, counters and stored samples | generic statistic thresholds; entropy below/above constants | material entropy-threshold precedence; different clock, resource and thresholds |
 | Batu et al. | finite generation-oracle samples | unrestricted algorithmic workspace in the stated sample theorem | multiplicative/additive entropy approximation | sample-complexity ancestry only |
 | Canonne--Yang 2024 | finite iid sample test | no finite-state constraint | entropy identity; uniform endpoint as a special case | endpoint/property comparator; no memory theorem |
@@ -259,13 +307,16 @@ covered:
 3. searches for later finite-memory entropy state bounds and affine stationary
    fibre lower bounds;
 4. the COLT finite-memory uniformity and bias-estimation sources; and
-5. the finite-horizon entropy-threshold work of Chien--Ligett--McGregor and the
+5. the deterministic and finite-horizon finite-memory testing line through
+   Flower--Hellman, Cover--Freedman--Hellman and Berg--Ordentlich--Shayevitz;
+6. the one-pass streaming distribution-testing work of Diakonikolas et al.;
+7. the finite-horizon entropy-threshold work of Chien--Ligett--McGregor and the
    generation-oracle entropy literature;
-6. the entropy-identity result of Canonne--Yang;
-7. the two constant-word entropy-estimation comparators above;
-8. DBLP and the current publication pages of Tomer Berg, Or Ordentlich and
+8. the entropy-identity result of Canonne--Yang;
+9. the two constant-word entropy-estimation comparators above;
+10. DBLP and the current publication pages of Tomer Berg, Or Ordentlich and
    Ofer Shayevitz through the available 2026 records; and
-9. 2025--2026 finite-state hypothesis-testing records using nearby terminology.
+11. 2025--2026 finite-state hypothesis-testing records using nearby terminology.
 
 No primary item in those channels was found that states the same
 intermediate-level `Theta(n)` result under the exact BOS finite-state contract,
@@ -351,8 +402,11 @@ The following are established precedents and therefore excluded from any G5
 priority claim:
 
 * finite-statistic and homogeneous randomized finite-memory hypothesis testing;
+* deterministic finite-memory state/error bounds and finite-horizon finite-state
+  testing for supplied simple hypotheses;
 * entropy estimation and entropy threshold testing with finite samples and
   limited workspace;
+* one-pass streaming distribution testing with explicit memory budgets;
 * finite-state uniformity testing and stationary-equation lower bounds;
 * constant-word entropy estimation with linear sample dependence; and
 * every classical Markov, convexity, entropy and concentration ingredient
