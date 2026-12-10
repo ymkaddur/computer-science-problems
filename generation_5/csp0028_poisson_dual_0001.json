@@ -1,0 +1,50 @@
+{
+  "receipt_id": "G5-CSP0028-POISSON-DUAL-0001",
+  "generation": "QLA-CS-LAB-5",
+  "writer": "QLA_CS_LAB_5_B_20261210",
+  "recorded_utc": "2026-12-10T10:57:12.5251286Z",
+  "content_commit": "b5539501e4a271c02b8289abaf644c7bfeaae64b",
+  "source": {
+    "path": "research_programs/constructive_resource_elimination/harmonic_poisson_dual_certificate.md",
+    "git_blob": "5e0db6b2eca2857d96110225f5696b1b5981df05",
+    "sha256": "8daff626ea30b9604c3fd3ef5da50a04eb0e56d5f90dc9993025fad6f0c195ab",
+    "status": "WRITTEN_PROVED_SUPPLEMENT"
+  },
+  "formal_specification": {
+    "path": "formalizations/Scientific/Inference/CSP0028EndToEndSpecification.md",
+    "git_blob": "3c49d2d21a2ba742908872914e246a0d1204fb5c",
+    "sha256": "3a88773f28652e46eed69241f0e381f035a2df74ee00a0ad4b8463bbbf49314e",
+    "status": "STRUCTURED_WRITTEN_FORMALIZATION; NO_NEW_KERNEL_RECEIPT"
+  },
+  "author_audit": {
+    "path": "peer_review/csp0028_g5_poisson_dual_self_audit_b_20261210.md",
+    "git_blob": "07141f4bd08131bd2bc9fff64d7cc46d5e636af3",
+    "sha256": "673bf991f7533c8320d4722b727f1736ed4eff4a773aae74b010a667edfc754c",
+    "independent": false
+  },
+  "mathematics": {
+    "dual_norm": "sup_{osc(v)<=1}|nu v| = ||nu||_1/2 for zero-mass signed rows",
+    "annihilator_dual": "Omega_q = max{|nu h0| : nu annihilates ker(I-P), ||nu||_1 <= 2}",
+    "row_space_dual": "Omega_q = max{|z(g-a)| : ||z(I-P)||_1 <= 2}",
+    "absorption_fibre": "Omega_q equals the maximum Poisson-potential difference between probability rows with identical terminal-class absorption profiles",
+    "degeneracy": "Omega_q = 0 iff g = a",
+    "state_bound_effect": "NONE; finite temporal certificate strengthened only"
+  },
+  "review_target": {
+    "canonical_theorem_commit": "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+    "canonical_theorem_sha256": "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16",
+    "issue": 32,
+    "qualifying_independent_verdict_present": false
+  },
+  "maturity_effect": "NONE",
+  "problem_status": "OPEN_SUPPORTED",
+  "paper_status": "WORKING_PROOF / PARTIAL / PRIOR_ART_PARTIAL / UNKNOWN",
+  "prohibitions_observed": {
+    "external_models_invoked": false,
+    "local_models_invoked": false,
+    "lean_invoked": false,
+    "broad_recursive_search": false,
+    "system_configuration_changed": false,
+    "compute_limits_changed": false
+  }
+}
