@@ -283,7 +283,7 @@
                                            "status":  "MATHEMATICAL_SPECIFICATION_NOT_A_PROOF_RECEIPT"
                                        },
     "scope_reconciliation":  {
-                                 "sha256":  "aa0413d65d498471bc3c51d0d46a1947b80da2af3921f424c9c8109af3f8085c",
+                                 "sha256":  "02ee16bfc79d87a25e67e8ab2cd9969b3d2f4086b82a06a38ed61acc58108876",
                                  "path":  "papers/reverse_hierarchical_entropy/scope_reconciliation_G4_C1.md"
                              },
     "formal_dependency_closure":  {
@@ -291,11 +291,11 @@
                                       "path":  "papers/reverse_hierarchical_entropy/formal_dependency_closure.md"
                                   },
     "principal_blocker":  {
-                              "sha256":  "234c46c5775da8c396b8cc32505b394a985dababdc2d5ed4e86b97aa0cf73924",
+                              "sha256":  "58f5b47ac97149012845101f5f74beb7cdff1881f11a56d6acc02ae39c860a81",
                               "path":  "papers/reverse_hierarchical_entropy/G4_CSP0008_principal_blocker.md"
                           },
     "static_check":  {
-                         "sha256":  "f6c49078a8be4e7a1b5f1c6830110bca73ea36a58325f8deaf7aebb9074c61f6",
+                         "sha256":  "f8a1b28f5671a251e56bac0dac0c1884aea6d5835f0894a465bea1a1eaf961dd",
                          "note":  "Static source audit only; not a TeX build.",
                          "runner_sha256":  "27b66172ffb04911af2eaf31c5f5902c47c1f2601ac6dfdc7bd20be4f6879838",
                          "path":  "papers/reverse_hierarchical_entropy/editions/20261209_g4_c1/tex_static_check.json",
@@ -304,7 +304,7 @@
                      },
     "build_script_syntax_check":  {
                                       "path":  "papers/reverse_hierarchical_entropy/editions/20261209_g4_c1/build_script_syntax_check.json",
-                                      "sha256":  "06b2642915d3f85b068dc17c047bd38c101c73975e73992c2d29b1dc1d317e76",
+                                      "sha256":  "73ee441402df0747fa84ae4be2a65c8ca3e560222ca7af9872faf939ede6453f",
                                       "status":  "BUILD_SCRIPT_SYNTAX_OK_PDF_ENGINE_UNAVAILABLE",
                                       "note":  "bash -n only; not a PDF build."
                                   },
@@ -357,5 +357,5 @@
                                    "BOS Formal Papers module compatibility and exact EntropyEstimator/minimax instantiation",
                                    "G4-C1 PDF and build_receipt.json"
                                ],
-    "updated_utc":  "2026-12-10T00:33:21.5874724Z"
+    "updated_utc":  "2026-12-10T00:36:04.3221040Z"
 }

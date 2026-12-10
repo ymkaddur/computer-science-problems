@@ -38,7 +38,19 @@ G4-C1 is a versioned working candidate, not a replacement of the public edition 
 
 No G4-C1 PDF or `build_receipt.json` exists. The historical public G4-BUILD-0001 receipt applies only to its exact historical source/PDF pair. PAP-0030 and CSP-0008 canonical updates are proposed to B through separate before/after handoff files; C4 has not modified `main` or any canonical registry.
 
-## 7. Current mathematical blocker
+## 7. Charter, handover, registry and editorial-control alignment
+
+| Governing artifact | Relevant requirement | G4-C1 handling | Remaining item |
+|---|---|---|---|
+| `quant_local_AI_research_lab_v4_prepared_20261209/PROMPT_INTEGRAL_C.md` and `00_COMMON_CHARTER.md` | Preserve the full research target, role separation, shared lease and evidence provenance | The signed-family objective is explicitly retained as an open separate extension; G4 works only on its main-based branch; B remains canonical writer; resource ceilings are unchanged | Continue the independent family-indexed theorem only after the Shannon line is closed; do not merge G4 into `main` |
+| G3 handover evidence `F3-SRC-0008` and `F3-XFER-0039` | A first accepted-bit law does not by itself identify the full PMF trial, terminal coin or actual next state | The new augmented-history specification includes parent selection, every rejection gap, accepted word, independent terminal seed, exact `theta_r(p)` and `finishHierarchyTrial` | Kernel-check the cylinder kernel and its concrete PMF marginal; the G3 handover is evidence, not current operational authority |
+| B `PUBLICATION_STANDARD.md` | Exact TeX/PDF correspondence, reproducible build, embedded-font/page/reference checks, authentic receipt and no resource-limit escalation | G4-C1 has a frozen source, manifest, static TeX audit, `-recorder` build script, script syntax check and explicit blocker | Build PDF and receipt only in approved WSL with the listed tools under the existing cgroup; no Windows MiKTeX bypass |
+| B `papers/registry.json` schema and PAP-0030 entry | Versioned edition path, source/PDF hashes, receipt, review state and history; B alone writes the canonical registry | The G4 handoff supplies a field-by-field before/after entry and a base-registry SHA-256 guard; it preserves the historical public edition and sets the new review/PDF states pending | B must compare the base hash before applying; regenerate if the registry has changed |
+| Repository TeX article template | Author-neutral draft, standard theorem/proof/citation structure, no claims beyond evidence | G4-C1 remains author-neutral and the static checker verifies braces, environments, labels, references, citations and bibliography keys | The exact template file/blob identity has not yet been attached to the manifest; template-level visual/layout review remains pending until the authorized PDF build |
+
+The role/authority and mathematical-scope checks are complete at the source-document level. The exact TeX template identity and final PDF-level editorial checks are not claimed complete.
+
+## 8. Current mathematical blocker
 
 The immediate Shannon-machine blocker is the augmented whole-trial marked kernel. Its success mass is
 
