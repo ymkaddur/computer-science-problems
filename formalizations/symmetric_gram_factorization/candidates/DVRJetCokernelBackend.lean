@@ -108,4 +108,3 @@ theorem divideElement_sound
   exact jet.project_lift x
 
 end Scientific.Algebra.DVRJetCokernelBackend
-

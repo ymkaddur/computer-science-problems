@@ -57,4 +57,3 @@ theorem concrete_minimum_factor
   minimumVerifiedFactor data.abstract width selected minimal
 
 end Scientific.Algebra.ConcreteCSP0019Composition
-

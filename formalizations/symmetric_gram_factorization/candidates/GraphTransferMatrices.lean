@@ -148,4 +148,3 @@ def graphInverseCertificate
     simp [Matrix.mul_assoc, add_assoc, add_comm, add_left_comm]
 
 end Scientific.Algebra.GraphTransferMatrices
-

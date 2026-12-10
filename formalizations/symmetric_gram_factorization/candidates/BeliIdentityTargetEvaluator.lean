@@ -111,4 +111,3 @@ theorem conditionIV_impossible (offset sourcePrevious : Int)
   exact (not_lt_of_ge nonnegative) upper
 
 end Scientific.Algebra.BeliIdentityTargetEvaluator
-
