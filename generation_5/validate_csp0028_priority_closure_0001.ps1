@@ -44,7 +44,7 @@ try {
     Require-Text $dossierPath 'Canonne--Yang 2024' 'entropy-identity comparator'
     Require-Text $dossierPath 'Binary Hypothesis Testing with Deterministic Finite-Memory Decision Rules' 'deterministic finite-memory comparator'
     Require-Text $dossierPath 'Communication and Memory Efficient Testing of Discrete Distributions' 'streaming distribution-testing comparator'
-    Require-Text $dossierPath 'Optimal Finite Memory Learning Algorithms for the Finite Sample Problem' 'finite-horizon finite-memory comparator'
+    Require-Text $dossierPath 'Cover--Freedman--Hellman' 'finite-horizon finite-memory comparator'
     Require-Text $dossierPath 'No further repetition' 'nonrepetitive closure boundary'
 
     Require-Text $gatePath 'NO INDEPENDENT VERDICT PRESENT' 'review gate state'
