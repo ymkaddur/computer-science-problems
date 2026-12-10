@@ -1,0 +1,80 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "publication_id":  "G5-PUBLICATION-0005",
+    "recorded_utc":  "2026-12-10T09:53:34.2754148Z",
+    "repository":  "ymkaddur/computer-science-problems",
+    "canonical_branch":  "main",
+    "pull_request":  {
+                         "number":  37,
+                         "title":  "Close CSP-0028 public priority comparison",
+                         "state":  "MERGED",
+                         "merged_utc":  "2026-12-10T09:52:50Z",
+                         "merge_commit":  "3fa5c7ac23683036aaefacb50bfbc2a28fc15660",
+                         "base_commit":  "35661fb9355b0abec3844083041295e795418eb9",
+                         "head_commit":  "4e9ccdf1376a29e3625211d1bf75ac4555dfed59",
+                         "merge_method":  "MERGE_COMMIT",
+                         "remote_status_checks":  "NONE_CONFIGURED"
+                     },
+    "integrated_commits":  [
+                               "94bcd91dba93623744936a3cd49cbfe75a0fe833",
+                               "ab591ded3e49583eca1322c458ff7c0f870a9ab0",
+                               "4e9ccdf1376a29e3625211d1bf75ac4555dfed59"
+                           ],
+    "priority":  {
+                     "dossier":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+                     "dossier_sha256":  "95e852526933105be24c98c8a4f80879e41f0631c6fd396fd1e2e97154a4ffff",
+                     "public_primary_source_comparison":  "CLOSED_AT_2026-12-10",
+                     "exhaustive_novelty":  "UNCERTIFIED",
+                     "material_precedence":  [
+                                                 "Classical finite-statistic and homogeneous randomized finite-memory testing",
+                                                 "Finite-state uniformity testing",
+                                                 "Chien--Ligett--McGregor 2010 limited-workspace entropy threshold testing",
+                                                 "Canonne--Yang 2024 entropy identity testing",
+                                                 "Constant-word entropy estimation"
+                                             ],
+                     "exact_matching_primary_theorem_found_in_inspected_channels":  false,
+                     "novelty_claimed":  false
+                 },
+    "independent_review":  {
+                               "issue":  32,
+                               "issue_state":  "OPEN",
+                               "qualifying_verdict_present":  false,
+                               "gate_status":  "peer_review/csp0028_g5_independent_review_gate_status_20261210.md",
+                               "gate_status_sha256":  "708ced4db386bbf53fcbbf623c6b3e13bc66e45d74a3886a7e8169ebad64746c",
+                               "gate_receipt":  "generation_5/csp0028_independent_review_gate_0002.json",
+                               "gate_receipt_sha256":  "d0a95534d6143f3fe003e0ab2216439e3c1bc14e3a74c74e6c65f839f33de528",
+                               "concrete_dependency":  "Distinct authorized human reviewer with exact-version, independence/conflict and substantive-verdict declarations."
+                           },
+    "verified_main":  {
+                          "commit":  "3fa5c7ac23683036aaefacb50bfbc2a28fc15660",
+                          "candidate_records":  107,
+                          "open_supported":  84,
+                          "stable_ids":  85,
+                          "paper_records":  38,
+                          "problem_registry_sha256":  "6252fc715fbe9a477e860eb66b51d585bbf5debb92bce4ce140f60807e19350d",
+                          "papers_registry_sha256":  "70c07fc900ffaf267bdf22ec7d2dc38b0b62fa08a90f9f55eee57c32ce1f1875",
+                          "CSP0028_status":  "OPEN_SUPPORTED",
+                          "PAP0030_proof_state":  "WORKING_PROOF",
+                          "PAP0030_lean_state":  "PARTIAL",
+                          "PAP0030_prior_art_state":  "PARTIAL",
+                          "PAP0030_external_status":  "UNKNOWN"
+                      },
+    "validation":  {
+                       "priority_review_receipt":  "generation_5/csp0028_priority_review_validation_0002.json",
+                       "priority_review_sha256":  "bc24b728c76dcb06e65427f211db78ee3de7dd51cc80081896557589b2bebe04",
+                       "reconciliation_receipt":  "generation_5/reconciliation_validation_0015.json",
+                       "reconciliation_sha256":  "f21527473155821bf86648cf865385567e5497b2a581d2ab45be634531ce11f9",
+                       "status":  "PASS",
+                       "errors":  0
+                   },
+    "maturity_promotions":  0,
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "note":  "Records the already-merged PR #37 payload. It closes the dated public-primary-source comparison and identifies the residual human review dependency; it does not claim a completed independent review or exhaustive novelty."
+}

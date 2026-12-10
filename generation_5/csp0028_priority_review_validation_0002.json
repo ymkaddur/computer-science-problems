@@ -1,0 +1,53 @@
+{
+    "validation_id":  "G5-CSP0028-PRIORITY-REVIEW-CLOSURE-VALIDATION-0001",
+    "executed_utc":  "2026-12-10T09:53:09.4707270Z",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "head_before_commit":  "3fa5c7ac23683036aaefacb50bfbc2a28fc15660",
+    "origin_main":  "3fa5c7ac23683036aaefacb50bfbc2a28fc15660",
+    "dossier":  {
+                    "path":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+                    "sha256":  "95e852526933105be24c98c8a4f80879e41f0631c6fd396fd1e2e97154a4ffff",
+                    "public_primary_source_comparison":  "CLOSED_AT_2026-12-10",
+                    "exhaustive_novelty":  "UNCERTIFIED"
+                },
+    "review_gate":  {
+                        "path":  "peer_review/csp0028_g5_independent_review_gate_status_20261210.md",
+                        "sha256":  "708ced4db386bbf53fcbbf623c6b3e13bc66e45d74a3886a7e8169ebad64746c",
+                        "issue":  32,
+                        "issue_state":  "OPEN",
+                        "issue_comments":  1,
+                        "direct_collaborators":  [
+                                                     "ymkaddur"
+                                                 ],
+                        "PR33_reviews":  0,
+                        "PR35_reviews":  0,
+                        "qualifying_independent_verdict_present":  false
+                    },
+    "registries":  {
+                       "candidate_records":  107,
+                       "open_supported":  84,
+                       "stable_ids":  85,
+                       "paper_records":  38,
+                       "CSP0028_status":  "OPEN_SUPPORTED",
+                       "PAP0030_proof_state":  "WORKING_PROOF",
+                       "PAP0030_lean_state":  "PARTIAL",
+                       "PAP0030_prior_art_state":  "PARTIAL",
+                       "PAP0030_external_status":  "UNKNOWN",
+                       "problem_registry_sha256":  "6252fc715fbe9a477e860eb66b51d585bbf5debb92bce4ce140f60807e19350d",
+                       "papers_registry_sha256":  "70c07fc900ffaf267bdf22ec7d2dc38b0b62fa08a90f9f55eee57c32ce1f1875"
+                   },
+    "checks":  {
+                   "JSON_parsed":  true,
+                   "priority_markers":  true,
+                   "review_gate_markers":  true,
+                   "live_human_channel_checked":  true,
+                   "status_nonpromotion":  true,
+                   "no_lean_execution":  true,
+                   "no_model_invocation":  true
+               },
+    "errors":  [
+
+               ],
+    "status":  "PASS"
+}
