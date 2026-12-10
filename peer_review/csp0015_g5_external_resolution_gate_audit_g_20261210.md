@@ -148,6 +148,12 @@ By their cross-references, Appendices A, B and D–G cite no equation numbered (
 
   Their agreement on the constant and on every local profile is strong consistency evidence. It is not a proof: neither core is audited here.
 
+  Provenance: each paper ends with a statement on AI assistance.
+  - [F] says its proofs and drafting were AI-assisted and that the authors verified all arguments.
+  - [L] says AI-generated arguments formed the basis of its results and that the author takes responsibility.
+
+  The two methods differ, but the agreement still does not replace an independent human audit.
+
 ## 7. Status implication (for the registry owner)
 
 - Statement match, the all-amplitude transfer logic of both papers and the staircase of [F] pass at the level of written arguments.
