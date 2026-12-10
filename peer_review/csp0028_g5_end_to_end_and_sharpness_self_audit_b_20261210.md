@@ -6,6 +6,16 @@ Date: 10 December 2026
 
 Review type: **author self-audit, not independent review**.
 
+**Post-publication correction.** This audit did not detect an overstatement in
+the pinned source: with more than one terminal class, global Poisson solutions
+differ by arbitrary harmonic columns, not only by a global additive constant.
+The boundary identity and lower theorem remain valid after choosing one grounded
+class solution per terminal class, but the uniqueness and gauge statement in
+the pinned source was false as written. The corrected theorem and the separate
+erratum supersede the corresponding favorable finding below. This retained
+record is evidence of the missed defect, not evidence that the corrected source
+has received an independent review.
+
 ## Exact target
 
 Source:
@@ -22,10 +32,11 @@ Git blob:
 
 ## Disposition
 
-Favorable as a complete written theorem under the displayed hypotheses. I
-found no reversed matrix orientation, missing normalization, hidden boundary
-evaluation, invalid entropy inequality, unjustified common cutoff, or false
-universal affine reduction.
+Superseded as an unqualified favorable disposition. Apart from the Poisson
+gauge overstatement identified above, I found no reversed matrix orientation,
+missing normalization, hidden boundary evaluation, invalid entropy inequality,
+unjustified common cutoff, or false universal affine reduction. The repaired
+source requires a new exact-source review.
 
 The audit does not establish independent review, end-to-end kernel
 verification, exhaustive priority, authorship, acceptance or a certified
@@ -155,9 +166,15 @@ though candidate harmonic columns may differ.
 
 The class Poisson right side has zero stationary mean. Uniqueness of invariant
 signed rows up to scale gives a one-dimensional left kernel, so finite
-rank--nullity gives classwise solvability. The transient Poisson equation then
-has a unique solution. The global column is defined only up to an additive
-constant, and oscillation correctly removes that ambiguity.
+rank--nullity gives classwise solvability. Each class solution is unique only
+after one coordinate is grounded. The transient Poisson equation is then
+unique for those grounded class columns. Without grounding, global solutions
+differ by the entire harmonic space \(\ker(I-P)\), whose dimension is the
+number of terminal classes. The original source and the first version of this
+audit incorrectly reduced that space to global constants. The exact boundary
+identity is still gauge invariant because \((\xi-\mu_H)q=0\) for every
+harmonic \(q\); oscillation supplies a finite bound only after a concrete gauge
+has been selected.
 
 ## 8. Boundary identity and sign
 
@@ -266,8 +283,8 @@ are treated as comparators, not conflated with literal finite-state counts.
 
 ## Conclusion
 
-The exact pinned source is internally coherent and its two principal claims are
-supported in writing:
+After the stated gauge repair, the two principal claims remain supported in
+writing:
 
 1. the end-to-end finite lower bound under the original BOS contract; and
 2. worst-case optimality of the `s - 1` exact affine-feature budget.
