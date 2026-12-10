@@ -1,0 +1,98 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "publication_id":  "G5-PUBLICATION-0003",
+    "recorded_utc":  "2026-12-10T09:17:14.1567651Z",
+    "repository":  "ymkaddur/computer-science-problems",
+    "canonical_branch":  "main",
+    "pull_request":  {
+                         "number":  29,
+                         "title":  "Complete CSP-0028 harmonic-tree proof and affine sharpness",
+                         "state":  "MERGED",
+                         "merged_utc":  "2026-12-10T09:16:36Z",
+                         "merge_commit":  "a2966d3da94ce5cbfc6668720cb39114dc1b406d",
+                         "base_commit":  "9e3a2ecfe06d1a41e7ed2add353bafd29f535db5",
+                         "head_commit":  "13f3a226b05a0b14e2cf84d6157e522b16000db2",
+                         "merge_method":  "MERGE_COMMIT",
+                         "remote_status_checks":  "NONE_CONFIGURED"
+                     },
+    "integrated_commits":  {
+                               "D5_complete_lower":  "93c60fda0a6d74ee09a34b12db0f7bac21838037",
+                               "C5_verified_upper_interfaces":  "f0fd8ed48f2527a712de1f61f1383c59fb987fb2",
+                               "canonical_theorem":  "e71ee1abb5f5ebe6021fc54828e8ce1be3e537f1",
+                               "canonical_pin_and_audit":  "05a1556881a9bd7c9c395c91ba32d137c58f4147",
+                               "published_head":  "13f3a226b05a0b14e2cf84d6157e522b16000db2",
+                               "all_are_ancestors_of_main":  {
+                                                                 "13f3a226b05a0b14e2cf84d6157e522b16000db2":  true,
+                                                                 "05a1556881a9bd7c9c395c91ba32d137c58f4147":  true,
+                                                                 "e71ee1abb5f5ebe6021fc54828e8ce1be3e537f1":  true,
+                                                                 "f0fd8ed48f2527a712de1f61f1383c59fb987fb2":  true,
+                                                                 "93c60fda0a6d74ee09a34b12db0f7bac21838037":  true
+                                                             }
+                           },
+    "verified_main":  {
+                          "commit":  "a2966d3da94ce5cbfc6668720cb39114dc1b406d",
+                          "candidate_records":  107,
+                          "open_supported":  84,
+                          "stable_ids":  85,
+                          "unique_problem_ids":  85,
+                          "paper_records":  38,
+                          "unique_paper_ids":  38,
+                          "problem_registry_sha256":  "5eb9379feaa7d760a698b33f5e041ba11ec54896be4d1fc15b73304772a6acb8",
+                          "papers_registry_sha256":  "e1a54b8b7851c1e98f1db3b3987e4b943724d3329c4c05903a2acc613538fee6",
+                          "CSP0028_status":  "OPEN_SUPPORTED",
+                          "PAP0030_proof_state":  "WORKING_PROOF",
+                          "PAP0030_lean_state":  "PARTIAL",
+                          "PAP0030_external_status":  "UNKNOWN",
+                          "canonical_theorem_present":  true,
+                          "affine_sharpness_candidate_present":  true
+                      },
+    "scientific_scope":  {
+                             "integral_receipt":  "generation_5/csp0028_integral_continuation_0003.json",
+                             "integral_receipt_sha256":  "ce6b4d9da53bb3b929fc5942728d38f6014dc24553cc9cf5ac1831e7bbffee27",
+                             "theorem_source":  "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+                             "theorem_source_sha256":  "7bdbd7564e993fba9db5d85d484faa9f3a390a7bb07de4c249f689548a758cd2",
+                             "lower_bound":  "S \u003e= (n-1)2^(-epsilon/w)",
+                             "rank_refinement":  "r+1 \u003e= (n-1)2^(-epsilon/w)",
+                             "affine_feature_result":  "s-1 exact affine features are universally worst-case sharp; universal strict improvement is false",
+                             "structured_reductions":  [
+                                                           "actual affine rank",
+                                                           "decision-homogeneous recurrent classes",
+                                                           "fixed harmonic-Poisson certificate rank"
+                                                       ],
+                             "claimed_resolution":  false
+                         },
+    "formal_evidence":  {
+                            "rational_poisson_doeblin_receipt":  "formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.receipt.json",
+                            "rational_poisson_doeblin_status":  "KERNEL_VERIFIED_RATIONAL_POISSON_DOEBLIN_INTERFACE",
+                            "C5_BOS_receipt":  "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json",
+                            "C5_BOS_status":  "COMPLETED; exit 0; no sorryAx",
+                            "new_affine_sharpness_source":  "UNVERIFIED_CANDIDATE_NOT_EXECUTED",
+                            "end_to_end_real_theorem":  "WRITTEN_NOT_KERNEL_VERIFIED"
+                        },
+    "review_priority":  {
+                            "D5_author_self_audit":  "PRESERVED",
+                            "B5_cross_identity_D5_review":  "FAVORABLE_WITH_LIMITATION",
+                            "B5_canonical_self_audit":  "FAVORABLE_AUTHOR_SELF_AUDIT",
+                            "fully_independent_review":  "PENDING",
+                            "priority_dossier":  "TARGETED_COMPARISON_COMPLETE; EXHAUSTIVE_PRIORITY_PENDING"
+                        },
+    "validation":  {
+                       "prepublication_receipt":  "generation_5/reconciliation_validation_0009.json",
+                       "prepublication_sha256":  "790171233e197399060237481b3d1e9c1518ae3ffee0813768069bc6d0b0c0a9",
+                       "prepublication_commit":  "da6f6831be9e23b6c9e57a03d548515e6c66a203",
+                       "postmerge_receipt":  "generation_5/reconciliation_validation_0010.json",
+                       "postmerge_sha256":  "3aabf643065457988d025e83ac9224bf5a2d424bae68d8d16afb271370b6fc8b",
+                       "validated_main":  "a2966d3da94ce5cbfc6668720cb39114dc1b406d",
+                       "status":  "PASS",
+                       "errors":  0
+                   },
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "note":  "This receipt records the already-merged PR #29 payload at main commit a2966d3da94ce5cbfc6668720cb39114dc1b406d. It is created afterward and does not claim to be contained in that merge commit."
+}
