@@ -3,13 +3,13 @@
   "paper_id_status": "PENDING_CANONICAL_ASSIGNMENT_BY_B",
   "slug": "three_exception_affine_correction",
   "title": "Three-Exception Rank-Two Completion: Exact Quotient Formula and Repeated-Coordinate Obstruction",
-  "abstract": "An exact arbitrary-overlap formula for the three-exception quotient in rank-two generic matrix completion, compressed into a two-anchor-pair rank formula dim(S_A intersect S_B)=r_A+r_B-r_Delta. The paper adds necessary-and-sufficient rank-increment tests for the affine-motion correction at zero and one common neighbour, with witness recovery. A coordinate-class defect theorem decomposes each repeated-coordinate circuit rank into a generic (1,2)-sparsity rank plus a residual matrix with one row per duplicated coordinate class. For four or more exceptions, GM-MDS and submodular minimization construct bases of the coordinate-root spaces and their sum, yielding an explicit reduced generator matrix for the exceptional quotient. The withdrawn subfamily-sum tensor-rank formula is refuted by a counterexample minimal in three summands and ambient dimension two. Two further pairs of arrangements have identical indexed subfamily-sum dimensions but different tensor ranks, including a five-space example with pairwise-trivial intersections. The final specialized and grouped-scalar symbolic ranks remain unresolved; no deterministic polynomial-bit solution of unrestricted CSP-0003 is claimed.",
+  "abstract": "An exact arbitrary-overlap formula for the three-exception quotient in rank-two generic matrix completion, compressed into a two-anchor-pair rank formula dim(S_A intersect S_B)=r_A+r_B-r_Delta. The paper adds necessary-and-sufficient rank-increment tests for the affine-motion correction at zero and one common neighbour, with witness recovery. A coordinate-class defect theorem decomposes each repeated-coordinate circuit rank into a generic (1,2)-sparsity rank plus a residual matrix with one row per duplicated coordinate class; its annihilator has an exact affine-potential characterization. For four or more exceptions, GM-MDS and submodular minimization construct bases of the coordinate-root spaces and their sum. A scaled-evaluation isomorphism reduces the grouped exceptional rank to a sparse axis-bipartite rigidity matrix, whose complete K4,4 instance has rank 12 rather than generic planar rigidity rank 13. The withdrawn subfamily-sum tensor-rank formula is refuted by a counterexample minimal in three summands and ambient dimension two. The residual and axis-bipartite symbolic ranks remain unresolved; no deterministic polynomial-bit solution of unrestricted CSP-0003 is claimed.",
   "keywords": ["generic matrix completion", "affine rigidity", "rigidity matroids", "polynomial interpolation", "matroid intersection"],
   "byline": null,
   "byline_basis": "UNKNOWN",
   "version": "0.3",
   "created_utc": "2026-12-09T19:27:00Z",
-  "updated_utc": "2026-12-09T23:40:53Z",
+  "updated_utc": "2026-12-10T00:06:29Z",
   "manuscript_type": "WORKING_PAPER",
   "proof_state": "WORKING_PROOF",
   "lean_state": "NONE",
@@ -25,11 +25,16 @@
     "Proposition 6.1 in main.tex: h=6 attainment of all possible delta values for zero and one common neighbour",
     "Theorem 6.2 in main.tex: necessary-and-sufficient moment rank-increment characterization of delta for c=0 and c=1",
     "Theorem 7.1 in main.tex: coordinate-class defect decomposition of repeated-coordinate circuit rank",
+    "Proposition 7.2 in main.tex: dual affine-potential characterization of the coordinate-class defect annihilator",
     "Proposition 9.1 in main.tex: h=7 minimum (1,2)-sparse repeated-coordinate rank drop in H_G for the two-pair dependence pattern",
     "Proposition 10.1 in main.tex: minimum three-summand, two-dimensional counterexample to the withdrawn subfamily-sum tensor-rank formula, with minimality proof",
     "Proposition 10.2 in main.tex: two three-subspace arrangements with identical indexed sum dimensions and tensor ranks five and six",
     "Proposition 10.3 in main.tex: five-subspace counterexample under pairwise-trivial intersections",
-    "Section 11 in main.tex: exact generic-scalar matroid-intersection characterization, deterministic GM-MDS/SFM construction of U_* basis, reduced generator matrix for H_*, and exact grouped-Plucker coefficient expansion"
+    "Section 11 in main.tex: exact generic-scalar matroid-intersection characterization, deterministic GM-MDS/SFM construction of U_* basis, reduced generator matrix for H_*, grouped-Plucker expansion, and exact reduction to axis-bipartite rigidity",
+    "Theorem 11.2 in main.tex: H_* dimension equals the axis-bipartite rigidity rank minus 2s",
+    "Proposition 11.3 in main.tex: complete-bipartite rank formula and K4,4 counterexample to generic Laman rank",
+    "Corollary 11.4 in main.tex: necessary (2,4)-sparsity count for independent edge sets in the axis-bipartite rigidity matrix",
+    "Proposition 11.5 in main.tex: polynomial-size padding reduction from arbitrary CSP-0003 rank to the grouped exceptional-space dimension"
   ],
   "edition": {
     "path": "papers/three_exception_affine_correction/",
@@ -59,12 +64,14 @@
     "Edmonds, Matroid intersection, Annals of Discrete Mathematics 4 (1979), 39–49",
     "Lovett, ECCC TR18-047 (2018), Theorem 1.6",
     "Jordán and Kaszanitzky, EGRES TR-2013-05 / Discrete Applied Mathematics 185 (2015), Theorem 2.6(i)",
+    "Laman, On graphs and rigidity of plane skeletal structures, Journal of Engineering Mathematics 4 (1970), 331–340",
     "Schrijver, Combinatorial Optimization: Polyhedra and Efficiency (2003)"
   ],
   "limitations": [
     "No deterministic polynomial-bit algorithm is claimed for the residual coordinate-class defect ranks in r_G or r_Delta.",
     "The exact delta moment test avoids forming L but still requires symbolic ranks of its overlap and moment matrices; witness recovery requires their exact kernels.",
     "For four or more exceptional groups, bases of every U_I and U_* are deterministically constructible, but selecting a basis of H_* still requires the grouped-scalar symbolic rank of the reduced generator matrix.",
+    "The grouped-scalar rank is exactly the rank of a sparse two-axis bipartite rigidity matrix; its structured placement is not generically planar, as K4,4 demonstrates. The grouped exceptional-space dimension is polynomial-time equivalent to unrestricted CSP-0003 rank by a degree-four padding reduction. No deterministic polynomial-bit algorithm for this axis-bipartite rank is claimed.",
     "No Lean formalization, independent review, priority certification, or PDF build is claimed."
   ],
   "related_paper_ids": [],
@@ -73,7 +80,8 @@
   "changelog": [
     "0.1: initial written characterization and minimal boundary counterexamples.",
     "0.2: added the two-anchor-pair rank formula, complete zero/one-common-neighbour correction classification, h=7 repeated-coordinate sparsity counterexample, withdrawn sum-rank counterexample, and expanded bit-complexity and witness-recovery accounting.",
-    "0.3: added the exact moment rank-increment characterization and witness tests for delta; decomposed repeated-coordinate ranks into collapsed generic rank plus a duplicated-class defect matrix; gave a deterministic GM-MDS/SFM basis construction for U_* with an explicit reduced generator matrix for H_*; and proved a minimum three-summand, two-dimensional counterexample to the withdrawn subfamily-sum tensor-rank formula, together with two same-sum-rank arrangement pairs."
+    "0.3: added the exact moment rank-increment characterization and witness tests for delta; decomposed repeated-coordinate ranks into collapsed generic rank plus a duplicated-class defect matrix; gave a deterministic GM-MDS/SFM basis construction for U_* with an explicit reduced generator matrix for H_*; and proved a minimum three-summand, two-dimensional counterexample to the withdrawn subfamily-sum tensor-rank formula, together with two same-sum-rank arrangement pairs.",
+    "0.3 research continuation: added the dual affine-potential characterization of the repeated-coordinate defect; reduced the multi-exception grouped Plucker rank to a sparse axis-bipartite rigidity matrix via the scaled evaluation code; and proved the complete-bipartite rank formula, including the K4,4 failure of generic Laman rank. Neither remaining symbolic-rank problem is claimed solved."
   ],
   "provenance": {
     "research_identity": "QLA_CS_LAB_4_E_20261209",

@@ -295,6 +295,52 @@ whose determinant is `-t_3(t_1-t_2)^2`, nonzero. Its tensor nullity is zero. Thu
 
 This arbitrary-arrangement counterexample does not establish that the arrangements arise from coordinate-root spaces `U_I`; it is not a hardness reduction for CSP-0003. It does rule out the sum-rank-only shortcut and any proof that replaces the actual common-field quotient by those dimensions alone.
 
-## 8. Verification and maturity
+## 9. New structural reductions for the two remaining symbolic ranks
+
+### 9.1 Dual affine-potential form of the coordinate-class defect
+
+Choose a representative `rho(i)` for every coordinate class and write `y_w` for every non-representative vertex, with `y_{rho(i)}=0`. Let `P` be the set of copy-offset vectors `y` for which there are class potentials `eta_i` satisfying, for every edge `e={a,b,c}` in distinct classes `i,j,k`,
+
+`(eta_i-y_a)(t_j-t_k)+(eta_j-y_b)(t_k-t_i)+(eta_k-y_c)(t_i-t_j)=0`.
+
+The three adjusted values on an edge are exactly the restriction of an affine function of the class coordinate. If `Z=R_F-R_B Lambda` is the residual matrix from the coordinate-class theorem and `d` is the number of non-representative vertices, then
+
+`rank Z = d - dim P`.
+
+Proof: `ker(Z^t)={y:y^t R annihilates ker(Cbar)}={y:y^tR in rowspan(Cbar)}`. Writing `y^tR=eta^t Cbar` edge by edge gives the displayed three-point affine-circuit equation. Thus the dual space is exactly P. This yields primal collapsed stresses `alpha in ker(Cbar)` with nonzero copy imbalance `R alpha`, and dual copy-offset separators `y notin P` with `y^tR alpha != 0`.
+
+The direct affine-potential system has `g+d+2m` variables (`eta`, `y`, and two affine coefficients per edge), `3m` equations, O(m) nonzeros and degree-one coefficients. Its projected dimension is the same symbolic-rank problem. Fundamental stresses from a collapsed column basis have support at most `r_0+1`; Cramer representations have polynomial degree and coefficient height, but their dense monomial expansions can be exponential.
+
+### 9.2 Evaluation-code reduction of the multi-exception quotient
+
+Let `Delta(z)=product_i(z-t_i)` and `E(f)=(f(t_i)/Delta'(t_i))_i`. For `k=h-2`, Lagrange interpolation gives
+
+`E(V_k)=E_0={x in K^h: sum_i x_i=sum_i t_i x_i=0}`.
+
+For `J_j=[h]\I_j`, the image of `U_Ij` is exactly `E_j=E_0 intersect K^{J_j}`, with dimension `|J_j|-2` because exceptional right degree is at least four. Undo the coefficient-plane normalization and use original directions `(1,s_j)`.
+
+Construct the bipartite graph `Gamma` with left vertices `[h]`, right vertices `[s]`, and edge `(i,j)` iff `i in J_j`. Let `e=sum_j |J_j|`, so `Q=sum_j(|J_j|-2)=e-2s`. The matrix `R_Gamma` has two rows per vertex and one column per edge `(i,j)`, with blocks `(1,s_j)` at left i and `(1,t_i)` at right j. The map
+
+`Psi: direct_sum_j E_j -> E_0 x E_0`, `(x_j) -> (sum_j x_j, sum_j s_j x_j)`
+
+has kernel exactly `ker R_Gamma`: the two moment constraints for each `E_j` are the right-vertex equations; vanishing of the two output coordinates gives the left-vertex equations. Hence
+
+`dim H_* = rank R_Gamma - 2s`.
+
+Multiplying the two left rows at i by `[[0,1],[-t_i,0]]` and the two right rows at j by `diag(-s_j,1)` gives the planar rigidity matrix for points `p_i=(0,t_i)` and `q_j=(s_j,0)`. This is a sparse two-axis bipartite rigidity instance, not a generic planar framework.
+
+For `Gamma=K_{h,s}`, the kernel is `E_h tensor E_s`, so `rank R_Gamma=2h+2s-4` and `dim H_*=2h-4`. In particular `K_{4,4}` has axis rank 12, whereas its generic planar rigidity rank is 13 by Laman's theorem. Its extra infinitesimal motion is `u(p_i)=(0,-1/t_i)`, `u(q_j)=(1/s_j,0)`. Four independent motions (two translations, rotation and this reciprocal motion) imply the necessary count `|F[X]|<=2|X|-4` for every subgraph on at least two vertices in each part. Sufficiency is not claimed.
+
+The matrix has `2(h+s)` rows, `e` columns, four nonzero entries per column, degree one and coefficient height zero; it is formed in O(e) arithmetic operations and O(e log(h+s)) sparse bits. An r-minor has degree at most r, coefficient height at most r!, and up to `binom(h+s+r,r)` monomials. Nonzero rational specializations certify lower bounds; upper-bound certificates require a rational-function factorization whose circuit identity checking is itself a polynomial-identity problem unless expanded. Thus the grouped Plucker obstruction has been compressed to a sparse rigidity rank, not algorithmically eliminated.
+
+### 9.3 Exact frontier
+
+The grouped exceptional rank is in fact polynomial-time equivalent to unrestricted CSP-0003 rank. For any bipartite graph `G=(L,R,E)`, add `max(0,4-deg(j))` private left leaves at each right vertex and, if `|R|<4`, add `4-|R|` new right vertices with four private left leaves each. If `ell` is the number of real leaves and `q=max(0,4-|R|)`, the padded graph `Gamma` has all right degrees at least four and at least four right vertices. Every added leaf edge adds exactly one Jacobian rank. The exceptional sets `I_j=[h'] minus N_Gamma(j)` then satisfy the coordinate-root hypotheses, and the grouped space obeys
+
+`rank J_G = dim H_*^Gamma + 2|R| - ell - 2q`.
+
+The padding adds at most `3|R|+20` vertices and `3|R|+16` edges. Conversely, every grouped `H_*` incidence graph is itself a rank-two completion Jacobian instance, with `rank J_Gamma=dim H_*+2s`. This is an exact rank reduction in both directions, not an NP-hardness or impossibility result. The remaining deterministic worst-case polynomial-bit operation outside this equivalent core is the coordinate-class residual rank / affine-potential projection. No Laman shortcut or withdrawn generic tensor sum-rank formula is used. The manuscript remains v0.3 WORKING_PROOF, Lean NONE, independent review NONE, prior art PARTIAL, PDF_PENDING and NOT_SUBMITTED.
+
+## 10. Verification and maturity
 
 This is a written algebraic proof only. No Lean source or kernel receipt exists. No scripts, solvers, numerical experiments or local computation were used. Independent mathematical review, formal/model alignment review and comprehensive prior-art assessment remain pending. The result does not resolve CSP-0003.
