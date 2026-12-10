@@ -1,0 +1,17 @@
+'Scientific.Inference.FinitePacketListSumCore.sumList_add' does not depend on any axioms
+'Scientific.Inference.FinitePacketListSumCore.finite_double_sum_commute' does not depend on any axioms
+started_utc=2026-12-09T22:30:46.967262744Z
+finished_utc=2026-12-09T22:30:47.309685984Z
+lean_status=0
+source_sha256=f6aa7770233a4258d2d9971c6391eb589373e5cdeb6f8dd09f2aef85e7605bfb
+graph_dependency_sha256=760bf3fcf3c0ef86827491e8663b858623461da96f058fddb66e9e0961296a11
+enum_dependency_sha256=1216e940e66e7d4906e185ac6a9d9cbf70acb95d91472de7a00c2a4b219846c8
+kernel_dependency_sha256=5cdb4fa2b4d79c65799c2d8f5e36889b22ab0d8c362a85a9c8b9486ec64bb442
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true
+observed_exit_code=0
+own_lease_released_after_exit=true

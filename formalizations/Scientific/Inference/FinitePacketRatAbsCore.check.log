@@ -1,0 +1,25 @@
+﻿source_sha256 formalizations/Scientific/Inference/FinitePacketRatAbsCore.lean c2cbd9a2881d27d294859f0ab20cc3cda248b752725291981b812e4655ac7590
+mathlib=0df444a360eaa60ab8c11dca51a86af692955474
+started_utc=2026-12-10T01:11:06.563731721Z
+'Scientific.Inference.FinitePacketRatAbsCore.ratAbs_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scientific.Inference.FinitePacketRatAbsCore.ratAbs_nonneg' depends on axioms: [propext, Quot.sound]
+'Scientific.Inference.FinitePacketRatAbsCore.ratAbs_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scientific.Inference.FinitePacketRatAbsCore.ratAbs_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scientific.Inference.FinitePacketRatAbsCore.ratAbs_mul_of_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatAbsCore.sumList_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scientific.Inference.FinitePacketRatAbsCore.sumList_single_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatAbsCore.sumList_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatAbsCore.sumList_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+finished_utc=2026-12-10T01:11:13.634575142Z
+lean_status=0
+memory_max_bytes=805306368
+memory_controller=systemd-user-cgroup-v2
+threads=1
+observed_exit_code=0
+own_lease_released_after_exit=true

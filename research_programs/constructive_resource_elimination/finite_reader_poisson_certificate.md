@@ -305,3 +305,25 @@ The algebraic identity (3), the aggregate residual bound (9), and the reader
 bound (5) are natural small formalization targets. They do not require a
 spectral gap, mixing time, aperiodicity, or an infinite limiting theorem. No
 Lean execution was performed for this note.
+
+## 7. Global harmonic refinement
+
+The later [harmonic--Poisson boundary certificate](harmonic_poisson_reader_certificate.md)
+absorbs the transient reader term, all class-mass deficits, and every
+classwise residual into one global coboundary. For a harmonic column \(a\)
+with \(\xi a=\Pi_g\) and a global solution
+\((I-P)h=g-a\), it proves the exact identity
+
+\[
+ b_Hg-\Pi_g=\frac{(\xi-\mu_H)h}{H}
+\]
+
+and the sharper bound
+
+\[
+ |b_Hg-\Pi_g|\le\operatorname{osc}(h)/H.
+\]
+
+This supersedes the constant in (5) for the final binary-reader
+contradiction. The classwise theorem above remains a useful modular result and
+an explicit route when the global harmonic extension has not yet been formed.
