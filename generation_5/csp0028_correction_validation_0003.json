@@ -1,0 +1,60 @@
+{
+    "validation_id":  "G5-CSP0028-CORRECTION-VALIDATION-0001",
+    "executed_utc":  "2026-12-10T09:37:31.5597966Z",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "head_before_commit":  "ee57d31db2176f1d00edccf394a9e57039d1b3c1",
+    "origin_main":  "ee57d31db2176f1d00edccf394a9e57039d1b3c1",
+    "corrected_source":  {
+                             "path":  "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+                             "commit":  "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+                             "expected_sha256":  "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16",
+                             "actual_git_blob_sha256":  "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16",
+                             "harmonic_gauge_marker":  true,
+                             "c5_constants_marker":  true
+                         },
+    "formalization":  {
+                          "specification":  "formalizations/Scientific/Inference/CSP0028EndToEndSpecification.md",
+                          "status":  "STRUCTURED_WRITTEN_FORMALIZATION; VERIFIED_SUBINTERFACES_ONLY",
+                          "lean_executed_in_this_continuation":  false
+                      },
+    "review":  {
+                   "request_receipt":  "generation_5/csp0028_independent_review_request_0001.json",
+                   "issue":  32,
+                   "issue_state":  "OPEN",
+                   "issue_comments":  0,
+                   "qualifying_independent_verdict_present":  false
+               },
+    "priority":  {
+                     "receipt":  "generation_5/csp0028_priority_search_0002.json",
+                     "disposition":  "TARGETED_COMPARISON_UPDATED; EXHAUSTIVE_PRIORITY_NOT_CLOSABLE_WITH_AVAILABLE_EVIDENCE"
+                 },
+    "registries":  {
+                       "candidates":  107,
+                       "open_supported":  84,
+                       "stable_ids":  85,
+                       "papers":  38,
+                       "csp0028_status":  "OPEN_SUPPORTED",
+                       "pap0030_proof_state":  "WORKING_PROOF",
+                       "pap0030_lean_state":  "PARTIAL",
+                       "pap0030_external_status":  "UNKNOWN",
+                       "historical_counts_preserved":  [
+                                                           "74",
+                                                           "80",
+                                                           "84"
+                                                       ],
+                       "problem_registry_sha256":  "c8a4c243134cb9fa1ff1b394db10eedbb4c6faaf2c7c609d256a82bf1ee00f15",
+                       "papers_registry_sha256":  "e1a54b8b7851c1e98f1db3b3987e4b943724d3329c4c05903a2acc613538fee6"
+                   },
+    "checks":  {
+                   "json_parsed":  true,
+                   "paths_present":  true,
+                   "source_pin":  true,
+                   "status_nonpromotion":  true,
+                   "no_lean_execution":  true,
+                   "no_model_invocation":  true
+               },
+    "errors":  [
+
+               ],
+    "status":  "PASS"
+}
