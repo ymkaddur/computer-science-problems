@@ -1,8 +1,9 @@
 {
     "owner":  "QLA_CS_LAB_4_D_20261209",
-    "source":  "publication_worktree/formalizations/resource_elimination_certificates/FinitePacketStationaryPositive.lean",
-    "current_source_sha256":  "9E725F4F5446BAE7DEC342324B6CD41B954E938AF08E23A0178D4B2D223ACA19",
+    "source":  "formalizations/resource_elimination_certificates/FinitePacketStationaryPositive.lean",
+    "current_source_sha256":  "C20DAC685B6C3801B8F387C009848CFA326ED053A99683066811B7F380EB7E4B",
     "current_source_checked":  false,
+    "overall_status":  "NOT_KERNEL_VERIFIED",
     "toolchain":  "leanprover/lean4:v4.33.1",
     "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
     "limits":  {
@@ -15,63 +16,75 @@
                    "warning_as_error":  true,
                    "controller":  "systemd-user-cgroup-v2"
                },
+    "dependencies":  [
+                         {
+                             "source":  "formalizations/Scientific/Inference/FiniteReachability.lean",
+                             "sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
+                             "status":  "KERNEL_VERIFIED"
+                         },
+                         {
+                             "source":  "formalizations/Scientific/Inference/FiniteTerminalClassEnumeration.lean",
+                             "sha256":  "1216E940E66E7D4906E185AC6A9D9CBF70ACB95D91472DE7A00C2A4B219846C8",
+                             "status":  "KERNEL_VERIFIED"
+                         },
+                         {
+                             "source":  "formalizations/resource_elimination_certificates/FinitePacketStationaryKernel.lean",
+                             "sha256":  "5CDB4FA2B4D79C65799C2D8F5E36889B22AB0D8C362A85A9C8B9486EC64BB442",
+                             "status":  "NOT_KERNEL_VERIFIED"
+                         }
+                     ],
     "attempts":  [
                      {
-                         "started_utc":  "2026-12-09T19:56:22.507845975Z",
-                         "source_sha256":  "8127839CEECD4D7D98AEC439823CA09EA9B6B8977D36428189E4DAF57089F2F5",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION",
-                         "lease_acquired_and_released":  true
-                     },
-                     {
-                         "started_utc":  "2026-12-09T19:58:25.525409777Z",
-                         "source_sha256":  "DE21425DCECF4D7D98AEC439823CA09EA9B6B8977D36428189E4DAF57089F2F5",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION",
-                         "lease_acquired_and_released":  true
-                     },
-                     {
-                         "started_utc":  "2026-12-09T20:00:41.684806534Z",
-                         "source_sha256":  "5B38BCA2F318C02B35062875E4A00D349DDF26901F2176D80257926B617B3ABD",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION",
-                         "lease_acquired_and_released":  true
-                     },
-                     {
-                         "started_utc":  "2026-12-09T20:01:13.364562523Z",
-                         "source_sha256":  "997A947E243892B036C7AA9028D655FE5DE7C45FF448239223BF4FD2ECD40BA5",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION",
-                         "lease_acquired_and_released":  true
-                     },
-                     {
-                         "started_utc":  "2026-12-09T20:20:05.492781438Z",
-                         "finished_utc":  "2026-12-09T20:20:33.427994195Z",
-                         "source_sha256":  "418A75387E5E83BE41E96C66EA42AD1FFD752B3F720F148238F4524155511D8A",
-                         "exit_code":  255,
-                         "status":  "LEAN_MEMORY_EXCEPTION_AFTER_GRAPH_DEPENDENCY_COMPILED",
-                         "lease_acquired_and_released":  true,
-                         "graph_dependency_sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
-                         "graph_dependency_status":  "COMPILED_EXIT_0",
-                         "note":  "The local Init-only FiniteReachability dependency was compiled under the same cgroup and its #print axioms output was emitted; loading Mathlib imports for the target then raised interpreter memory_exception before target elaboration."
-                     },
-                     {
-                         "started_utc":  "2026-12-09T20:23:29.315814550Z",
-                         "finished_utc":  "2026-12-09T20:23:56.050421818Z",
-                         "source_sha256":  "654A9DD40823EBC2768179F4BB258C6F9CFCBEB14F24601D4D3EA175C7CDF3A3",
+                         "source_sha256":  "5A0CFF0C6F39FCE5117966E1AF66E2867D1D06289FABE957E21FB3F5B569A718",
+                         "started_utc":  "2026-12-09T21:32:36.415659631Z",
+                         "finished_utc":  "2026-12-09T21:33:06.682360514Z",
                          "exit_code":  124,
                          "status":  "DEPENDENCY_COMPILE_TIMEOUT",
                          "lease_acquired_and_released":  true,
-                         "graph_dependency_sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
-                         "graph_dependency_status":  "COMPILED_EXIT_0",
-                         "rank_nullity_dependency_sha256":  "5CDB4FA2B4D79C65799C2D8F5E36889B22AB0D8C362A85A9C8B9486EC64BB442",
-                         "rank_nullity_dependency_status":  "TIMEOUT_BEFORE_OUTPUT",
-                         "note":  "The Init-only graph dependency compiled and printed its axiom report. The Mathlib-dependent FinitePacketStationaryKernel dependency did not finish within the 28-second limit, so the positive-row target was not started."
+                         "note":  "Terminal enumeration dependency was already available. Mathlib-dependent stationary-kernel dependency did not complete within 28 seconds; target source was not elaborated."
+                     },
+                     {
+                         "source_sha256":  "5CDB4FA2B4D79C65799C2D8F5E36889B22AB0D8C362A85A9C8B9486EC64BB442",
+                         "started_utc":  "2026-12-09T21:33:40.527377741Z",
+                         "finished_utc":  "2026-12-09T21:33:56.015901518Z",
+                         "exit_code":  255,
+                         "status":  "LEAN_INTERPRETER_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true,
+                         "note":  "Standalone rank-nullity dependency imported Mathlib.LinearAlgebra.FiniteDimensional.Lemmas and Mathlib.Algebra.BigOperators.Field; interpreter exceeded 768 MiB."
+                     },
+                     {
+                         "source":  "formalizations/resource_elimination_certificates/OrderedAbsImportProbe.lean",
+                         "source_sha256":  "EAD1EF7F16CA1C0E35E7210D98F36F69A710175DB1AF78D62AF6246DFFEC282D",
+                         "log_sha256":  "5C57B5D5155A951C980E84C66707E189413BE578924FEEF2E28C9437D44658BE",
+                         "started_utc":  "2026-12-09T22:05:25.247389631Z",
+                         "finished_utc":  "2026-12-09T22:05:38.669915510Z",
+                         "exit_code":  255,
+                         "status":  "ORDERED_ABS_IMPORT_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true,
+                         "note":  "Standalone import of Mathlib.Algebra.Order.Ring.Abs alone exceeded the interpreter 768 MiB cap before elaboration. The import is required by the current positive stationary-row source. This is a bounded environment failure, not a proof failure."
+                     },
+                     {
+                         "source":  "formalizations/resource_elimination_certificates/FieldDefsOnlyProbe.lean",
+                         "source_sha256":  "48D196E05600B89766DE5F47431713A628B892B5833C181CD903EED04A3A39E5",
+                         "log_sha256":  "AF3D4DD27265E46E173F260171B1C1843B5BA6434B30665426B176D8DD152EB1",
+                         "started_utc":  "2026-12-09T22:18:51.152057Z",
+                         "finished_utc":  "2026-12-09T22:19:07.860773Z",
+                         "exit_code":  255,
+                         "status":  "FIELD_DEFS_IMPORT_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true,
+                         "note":  "Importing only Mathlib.Algebra.Field.Defs and checking Field exceeds the 768 MiB interpreter cap. This blocks the proposed positive-part alternative even without the absolute-value module."
+                     },
+                     {
+                         "source":  "formalizations/resource_elimination_certificates/FinsetBasicImportProbe.lean",
+                         "source_sha256":  "232EA243022024013CE1AF5848CA04F5E228020F25A10C78AE3C38583F339935",
+                         "log_sha256":  "1567E4BF651631EB140E12DB697996859E504A6BDAC0866DB7560A431A7ADDBE",
+                         "started_utc":  "2026-12-09T22:20:40.958412Z",
+                         "finished_utc":  "2026-12-09T22:20:55.369713Z",
+                         "exit_code":  255,
+                         "status":  "FINITE_SUM_IMPORT_MEMORY_EXCEPTION",
+                         "lease_acquired_and_released":  true,
+                         "note":  "Importing only Mathlib.Algebra.BigOperators.Group.Finset.Basic and checking Finset.sum_comm exceeds the 768 MiB interpreter cap."
                      }
                  ],
-    "checked_declarations":  [
-
-                             ],
-    "overall_status":  "NOT_KERNEL_VERIFIED",
-    "note":  "The final source hash was edited after the last bounded attempt and has not been run. The immediately preceding source hash 654A9DD4... attempted to compile the Init-only graph dependency successfully, then timed out compiling the Mathlib-dependent rank-nullity dependency before the stationary-positive target started. No stationary-positive declaration is kernel-verified."
+    "note":  "Current stationary-positive source remains NOT_KERNEL_VERIFIED. The ordered absolute-value import, Field.Defs alone, and Finset.Basic alone all exceed the prescribed 768 MiB interpreter cap (exit 255). A positive-part proof avoids abs mathematically, but its minimal ordered-field and finite-sum dependencies are also blocked. Probe sources and logs are retained adjacent to this receipt; no positive stationary-row declaration is certified."
 }

@@ -1,0 +1,372 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{156mm}
+\setlength{\oddsidemargin}{\dimexpr 27mm-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 25mm-1in-\headheight-\headsep\relax}
+\setlength{\textheight}{243mm}
+\setlength{\parindent}{15pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{Finite Packet Boundaries and Terminal Graph Certificates}
+\author{}
+\date{Version 0.1-working --- 9 December 2026\\
+\small Working research note; byline pending; PDF pending}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give kernel-verified finite interfaces for two parts of a finite-state
+occupation argument. An Init-only graph construction enumerates the terminal
+strongly connected components of a finite directed support graph from a
+covering list and proves closure of each terminal carrier under dominated
+symbol-support edges. A second Init-only development proves exact finite-time
+occupation/residual and leakage identities, nonnegative occupation under an
+explicit cone-preservation hypothesis, an unnormalized finite Ces\`aro
+boundary identity, and a finite graph-path residual bound. The statements
+separate algebraic hypotheses from probabilistic interpretations and require
+no limiting argument. The ordered-field stationary-row construction, real
+stochastic instantiation, affine chart, entropy separation and reader
+contradiction remain open formal obligations; this note does not claim an
+end-to-end resolution of CSP-0028.
+\end{abstract}
+
+\noindent\textbf{Keywords:} finite Markov chains, occupation measures,
+strongly connected components, finite-horizon identities, Lean.
+
+\section{Scope and contribution}
+
+The intermediate-entropy finite-state lower-bound programme for CSP-0028,
+posed in the finite-memory entropy setting of Berg, Ordentlich and Shayevitz
+\cite{BergOrdentlichShayevitz2025}, requires a finite decomposition into transient states and recurrent classes,
+a nonnegative occupation certificate, stationary rows on recurrent classes,
+and quantitative control of finite-time residuals. The mathematical argument
+must keep the ordinary-time asymptotic decision contract intact; a helper
+identity alone does not establish the lower bound. The primary problem and
+the finite-packet manuscript are recorded separately in the repository.
+
+This note records two independently useful formal layers. The first removes
+the external finite terminal-class enumeration premise. The second isolates
+finite-time algebra that can later be instantiated with a transient matrix
+block. Both layers were checked by Lean's kernel under the laboratory's
+bounded execution policy.
+
+\section{Terminal classes from a finite covering list}
+
+Let $V$ be a type and $E:V\to V\to\mathrm{Prop}$ a directed edge relation.
+Write $a\leadsto b$ for a finite directed path, allowing a path of length
+zero, and write $a\leftrightarrow b$ when both directions are reachable.
+A vertex $a$ is terminal when every vertex reachable from $a$ can return to
+$a$. A terminal communicating class is therefore a sink strongly connected
+component.
+
+\begin{theorem}[Finite terminal-class enumeration]
+Given a finite list $L$ covering $V$, there is a nodup list $R$ such that
+every member of $R$ is terminal, every terminal vertex communicates with a
+member of $R$, and distinct members of $R$ do not communicate. Consequently
+the finite index type $\mathrm{Fin}(|R|)$ has exactly one representative per
+terminal communicating class.
+\end{theorem}
+
+\begin{proof}
+Scan the covering list from its right end. At a vertex $x$, retain it exactly
+when it is terminal and does not communicate with any representative already
+retained from the suffix. By induction the retained suffix is nodup and
+pairwise separated. If a terminal vertex $x$ is not retained, it communicates
+with a retained suffix representative, which covers its class. If it is
+retained, reflexivity supplies its own representative. The same induction
+shows that every retained vertex is terminal and that no two retained
+vertices communicate. This is a finite structural scan; it makes no claim
+about a numerical matrix algorithm or complexity.
+\end{proof}
+
+\begin{lemma}[Closure under dominated symbol edges]
+Let $E_0$ be a mixture-support graph and suppose every symbol-support edge
+$E_a(i,j)$ implies $E_0(i,j)$. If $C$ is a terminal communicating carrier
+and $i\in C$, then every $j$ with $E_a(i,j)$ also lies in $C$.
+\end{lemma}
+
+\begin{proof}
+The edge $i\to j$ extends a path from the class representative to $i$ into a
+path to $j$. Terminality gives a return path from $j$ to the representative,
+so $j$ communicates with it.
+\end{proof}
+
+\section{Finite occupation and residual algebra}
+
+We use an abstract additive law $A$ on a carrier $K$: its operation is
+associative and commutative, has a two-sided zero, and admits right
+cancellation. For a state set $X$, a transition operator is a map
+$T:(X\to K)\to(X\to K)$. It is additive when
+\[
+ T(a+b)=T(a)+T(b)
+\]
+pointwise. Define $T^0x=x$, $T^{n+1}x=T(T^nx)$ and the occupation prefix
+\[
+ v_n=\sum_{k=0}^{n-1}T^k\xi,
+ \qquad v_0=0.
+\]
+
+\begin{theorem}[Finite packet boundary]
+If $x=\xi+T x$ and $T$ is additive, then for every $n\ge0$,
+\[
+                         v_n+T^n x=x.
+\]
+\end{theorem}
+
+\begin{proof}
+Induct on $n$. The zero case is the additive identity. If the identity holds
+at $n$, then
+\[
+ v_{n+1}+T^{n+1}x
+ =\xi+T(v_n)+T(T^n x)
+ =\xi+T(v_n+T^n x)
+ =\xi+Tx=x.
+\]
+Every equality is a finite algebraic identity; no convergence or interchange
+of limits is used.
+\end{proof}
+
+\begin{theorem}[Finite leakage conservation]
+Let $m:X\to K$ be an additive mass functional and $\ell:X\to K$ a leakage
+functional. If
+\[
+                 m(Ty)+\ell(y)=m(y)
+\]
+for every $y$, then
+\[
+ m(T^n x)+\sum_{k=0}^{n-1}\ell(T^k x)=m(x)
+\]
+for every finite $n$. If also $m(a+b)=m(a)+m(b)$ and $x=\xi+Tx$, then
+\[
+                         m(v_n)=\sum_{k=0}^{n-1}\ell(T^k x).
+\]
+\end{theorem}
+
+\begin{proof}
+The first identity is induction using the one-step mass-loss equation. Apply
+the mass functional to the finite packet boundary and use additivity. The two
+resulting expressions have the same residual mass term; right cancellation
+gives the occupation/leakage equality.
+\end{proof}
+
+\begin{theorem}[Nonnegative finite occupation]
+Suppose $K$ has a designated nonnegative cone containing zero and closed under
+addition. If $\xi$ is pointwise nonnegative and $T$ maps pointwise
+nonnegative functions to pointwise nonnegative functions, then every $v_n$
+is pointwise nonnegative.
+\end{theorem}
+
+\begin{proof}
+Induct on the horizon. The zero prefix is zero. Each next prefix is the sum
+of the nonnegative seed and the image of the preceding nonnegative prefix.
+\end{proof}
+
+\section{Finite Ces\`aro boundary}
+
+Let $s_n=\sum_{k=0}^{n-1}T^kx$. The exact finite shift identity is
+\[
+                 x+\sum_{k=0}^{n-1}T^{k+1}x=s_n+T^nx.
+\]
+This is the unnormalized Ces\`aro boundary. Over a field, division by $n>0$
+gives the familiar average relation; that division and the Archimedean choice
+of a large horizon are separate scalar obligations. The Lean theorem proves
+the unnormalized identity without assuming a field or taking a limit.
+
+\section{Residual propagation along a finite graph}
+
+Let $E$ be a directed graph covered by a finite list $L$, and suppose every
+vertex has a path to a fixed target $z$. Let $f:V\to K$ and let $\Phi:K\to K$
+be monotone. If every edge $a\to b$ satisfies
+\[
+                         f(a)\le\Phi(f(b))
+\]
+and $f(z)\le B$, then a simple path to $z$ has length at most $|L|-1$ and
+\[
+                         f(a)\le\Phi^{|L|-1}(B),
+\]
+provided the iterates of $\Phi$ at $B$ are nondecreasing. Loop erasure
+produces the simple path; induction along it gives the local estimate, and
+monotonicity pads shorter paths to the common horizon.
+
+\begin{theorem}[Finite packet with graph residual]
+Under the explicit additive, mass-loss and graph hypotheses above, Lean
+returns together (i) the pointwise finite packet/residual identity,
+(ii) occupation equals accumulated leakage, and (iii) the uniform
+finite-graph residual bound.
+\end{theorem}
+
+The scalar recurrence is an input to this abstract theorem. In the stationary
+residual application it is intended to be
+$\Phi(t)=(t+\eta)/\gamma$ with $\eta\ge0$ and $0<\gamma\le1$; the positivity
+and ordered-field facts needed for that instantiation are not hidden in the
+graph theorem.
+
+\section{Formal verification}
+
+The following exact sources were checked with Lean 4.33.1 \cite{Lean4} under 28 seconds,
+768 MiB, one thread and no swap:
+\begin{itemize}
+\item \texttt{FiniteTerminalClassEnumeration.lean}, SHA-256
+\texttt{1216E940E66E7D4906E185AC6A9D9CBF70ACB95D91472DE7A00C2A4B219846C8}.
+The terminal-carrier closure theorem has no axioms; the representative-index
+theorem uses \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\item \texttt{FinitePacketBoundary.lean}, SHA-256
+\texttt{3A738E2D95E6E641DAE7FB0C74032D7870D99C217A522535E421C0F7326E8CD5}.
+The nonnegative-prefix and finite Ces\`aro declarations have no axioms; the
+other declarations use only the recorded standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} as listed per declaration in the receipt.
+\end{itemize}
+Neither module uses \texttt{sorryAx}. The exact JSON receipts and captured run logs
+are adjacent to the Lean sources. These checks cover only the declarations
+named in those receipts.
+
+\section{Limitations and remaining obligations}
+
+The present formal layer does not instantiate the abstract additive law with
+real-valued matrix rows. It does not prove existence of a nonzero invariant
+row over the required ordered field within the bounded Mathlib environment,
+the absolute-value identity $|z|M=|z|$, strict positivity and normalization
+of a stationary row, or the real affine chart theorem. It also does not
+formalize the quantitative stationary residual constant, the real
+Archimedean horizon choice, the sparse-fiber dimension step, Shannon entropy
+mixture separation, or the ordinary-time reader contradiction. Consequently
+it is a reusable formal contribution to CSP-0028, not an end-to-end proof of
+that problem.
+
+\subsection{Adversarial update on the exact G4 stationary candidates}
+
+The subsequent G4 worktree of the independent author B contains an ordered-field
+core at SHA-256
+\texttt{E80DB56257553ABC3B4EEEBD5F5571DEF018CF749C964F7D71A135E3A73DC868}
+and a public-namespace copy at SHA-256
+\texttt{DA67CC5C54E9E63C679D059D6337C95E23E911D4412F1C53A8B45A899FDCF134}.
+Their mathematical scope is sound: a nonzero fixed row is replaced by its
+coordinatewise absolute value; row-stochastic mass preservation forces the
+sum of nonnegative triangle defects to vanish; irreducible positive paths
+then propagate positivity to every coordinate; division by the positive
+total gives a normalized stationary row. Both candidates retain the
+nonzero fixed-row witness as an explicit premise. B's separate
+\texttt{FinitePacketOccupation.stationaryKernel\_nontrivial} candidate
+supplies a nontrivial kernel, but the reviewed positive-core source does not
+yet connect that kernel witness to its premise or instantiate the construction
+for the enumerated terminal classes and affine chart.
+
+The same quantitative path argument implies uniqueness of the normalized
+stationary row on an irreducible class: apply the residual estimate to the
+difference of two invariant rows, with zero residual, and use normalization
+to identify the scalar multiple. B's ordered-field residual module contains
+the required path amplification as a working candidate, but it has no local
+kernel receipt and is not composed with the positive-row core.
+
+There is also a shorter algebraic route around the absolute-value operation.
+For a signed fixed row $z=zM$, define $z^+_i=\max(z_i,0)$. Since $z^+\ge z$
+coordinatewise and $M$ is entrywise nonnegative, $z^+M\ge zM=z$; also
+$z^+M\ge0$, hence $z^+M\ge z^+$. Row stochasticity preserves the total
+coordinate sum, so the nonnegative coordinate differences $z^+M-z^+$ sum
+to zero and must all vanish. If $z^+$ is nonzero this gives a nonnegative
+nonzero fixed row. If $z^+=0$, then $z\le0$ and $-z$ is already a nonnegative
+nonzero fixed row. Irreducible positive paths propagate its support to every
+coordinate. This proves the same stationary-row conclusion without a
+triangle-inequality or absolute-value lemma. It is a mathematical proof
+redesign, not a checked Lean declaration: the required ordered-field and
+finite-sum imports still exceed the current bounded interpreter budget.
+
+The required absolute-value import itself was tested in isolation under the
+laboratory's fixed resource policy. The probe source SHA-256 was
+\texttt{EAD1EF7F16CA1C0E35E7210D98F36F69A710175DB1AF78D62AF6246DFFEC282D};
+Lean 4.33.1 exited 255 with an interpreter memory exception at 768 MiB, one
+thread and no swap. This identifies a concrete local verification blocker,
+not a mathematical counterexample. The exact D probe is
+\texttt{formalizations/resource\_elimination\_certificates/OrderedAbsImportProbe.lean};
+its captured log SHA-256 is
+\texttt{5C57B5D5155A951C980E84C66707E189413BE578924FEEF2E28C9437D44658BE}.
+No kernel receipt is attributed to the
+stationary candidates. Further import-only probes show that removing the
+absolute-value import alone does not fit the current cap: importing only
+\texttt{Mathlib.Algebra.Field.Defs} exits 255 (source SHA-256
+\texttt{48D196E05600B89766DE5F47431713A628B892B5833C181CD903EED04A3A39E5},
+log SHA-256
+\texttt{AF3D4DD27265E46E173F260171B1C1843B5BA6434B30665426B176D8DD152EB1});
+importing only \texttt{Mathlib.Algebra.BigOperators.Group.Finset.Basic} also
+exits 255 (source SHA-256
+\texttt{232EA243022024013CE1AF5848CA04F5E228020F25A10C78AE3C38583F339935},
+log SHA-256
+\texttt{1567E4BF651631EB140E12DB697996859E504A6BDAC0866DB7560A431A7ADDBE}).
+Both failures are interpreter memory exceptions under 768 MiB, one thread and
+no swap. A further B candidate
+\texttt{FinitePacketFiniteSumCore.lean}, SHA-256
+\texttt{FE5A1177D167AA4CE0B600C602EA3AD96F097EB37633C309712C0C6F93FAE8AE},
+only specializes finite double-sum commutation to integer-valued functions;
+it does not bridge the ordered-field existence step. B's current
+\texttt{FinitePacketIntegration.lean} remains an import/axiom-print bundle,
+not an integrated principal theorem.
+
+D's own stationary-positive candidate is more integrated than B's scalar
+core: its \texttt{exists\_nonzero\_fixed\_row\_from\_kernel} adapter invokes the
+finite-dimensional kernel theorem, and
+\texttt{exists\_positive\_stationary\_rows\_for\_every\_terminal\_class} composes that
+witness with the verified terminal-SCC enumeration and returns the restricted
+symbol row sums. The companion chart candidate composes this family with
+\texttt{AffineKernelChart.chart\_preserves\_packet}. Their exact sources are
+\texttt{FinitePacketStationaryPositive.lean}, SHA-256
+\texttt{C20DAC685B6C3801B8F387C009848CFA326ED053A99683066811B7F380EB7E4B},
+and \texttt{FinitePacketStationaryChart.lean}, SHA-256
+\texttt{ECC13F694F287D24DB5B98FE3B683D3FFB0AF3D01562A75DA2ED9D163EE551F2}.
+They remain candidates because the rank-nullity, ordered-field and matrix
+imports are not kernel-verified under the fixed budget. The chart bridge still
+takes the reference transient occupation and both transient-plus-exit row-sum
+identities as inputs; the Mathlib-dependent occupation-formation candidate is
+not locally verified.
+
+B's new Init-only \texttt{FinitePacketListSumCore.lean}, SHA-256
+\texttt{F6AA7770233A4258D2D9971C6391EB589373E5CDEB6F8DD09F2AEF85E7605BFB},
+was independently kernel-checked by D from a byte-for-byte copy. Lean 4.33.1
+returned exit code zero; \texttt{sumList\_add} and \texttt{finite\_double\_sum\_commute} both
+have empty axiom lists. Its explicit interface is only an additive
+commutative monoid, so it is a verified finite-sum helper, not a proof of
+matrix positivity, stationary existence or field normalization. The audit
+copy, log and JSON receipt are retained under \texttt{peer\_review/artifacts/}.
+
+The written finite-reader inequalities do give an explicit real horizon
+condition. With prefix cutoffs $T_0,T_1$, residual constants $D_0,D_1$ and
+$\zeta=(1-2\delta)/4$, the lower event gap is
+\[
+ \frac{1-2\delta}{2}-\frac{T_0+T_1}{H},
+\]
+and the common-packet upper bound is $(D_0+D_1)/H$. Any integer
+\[
+ H>\frac{2(T_0+T_1+D_0+D_1)}{1-2\delta}
+\]
+contradicts the two bounds. This isolates the only Archimedean selection
+needed by that finite comparison; the integer selection and the entropy
+alternative are still not kernel-verified or connected to one Lean theorem.
+
+Two assumptions cannot be omitted from the intended application. Without
+accessibility of a positive exit, $Q=[1]$, $\xi=0$, $x=1$ satisfies
+$x=\xi+xQ$ but is not the visit-sum occupation. Without irreducibility,
+$M=I_2$, $\sigma=(1/2,1/2)$ and $v=(1,0)$ give zero stationary residual but
+nonzero distance from the stationary ray.
+
+\section{Conclusion}
+
+The graph decomposition and finite-time algebra needed by a finite packet can
+be stated and checked independently of real analysis. The next formal bridge
+is the ordered-field stationary-row construction and its concrete recurrent
+class instantiation. The complete entropy and reader argument remains open.
+
+\section*{Contributions and provenance}
+
+This is a D-branch working note prepared under human direction. The byline
+basis is pending; no human author, affiliation or collective author is
+inferred. The exact repository metadata records the tool-assisted formal
+work. The mathematical statements and verification limitations are stated
+explicitly above.
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
