@@ -12,6 +12,9 @@ verification.
 The subsequent [adversarial integrated audit](adversarial_integrated_audit_20261210.md)
 checks the domain boundary, both factor/lift directions, Schur precision,
 intrinsic rank, graph-transfer invertibility and the integral Beli conditions.
+The later [self-contained effective theorem](self_contained_effective_theorem_and_formalization_boundary_20261210.md)
+adds the discriminant-exponent proof, an oracle-free terminal search and the
+formalization contract for the complete constructor.
 
 ## 1. Exact domain and three input contracts
 

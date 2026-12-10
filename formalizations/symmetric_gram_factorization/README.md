@@ -19,4 +19,14 @@ The checked target for this programme is split into fourteen lightweight interfa
 
 The [`MatrixGramLifting` candidate](candidates/MatrixGramLifting.lean) instantiates the algebra with rectangular matrices, proves congruence transport and derives both cross identities from a split-surjectivity certificate. The smaller [`MatrixSplitCross` candidate](candidates/MatrixSplitCross.lean) isolates only the split-certificate bridge. Neither is part of the checked target. Separate 28-second attempts at the charter ceiling of 1 GiB timed out without a theorem result, after earlier 768 MiB attempts failed or timed out at the import boundary. No theorem in either matrix candidate is counted as kernel-verified.
 
+The [end-to-end formalization contract](END_TO_END_CONTRACT_20261210.md) now
+specifies the concrete finite-chain, quotient, compatible-lift, BONG, Beli,
+orbit, Smith, terminal and complexity interfaces required for the principal
+theorem. The dependency-light
+[`ConstructivePipelineContract` candidate](candidates/ConstructivePipelineContract.lean)
+formalizes representative-preserving compression and the final verified-factor
+composition over the already checked saturation/minimum interfaces. It was not
+compiled because the inherited shared compute-lease path is absent, and it is
+not counted as checked.
+
 The checked modules now cover the concrete six-copy integer matrix identity, its residue action, legal multiplicity compression, conditional one-generator extension transport, exact diagonal Smith recovery and precision arithmetic used by the manuscript. They do not prove compatible integral lift enumeration, DVR valuation statements, good-BONG formation, Beli's integral representation theorem, Smith-form formation, distant-scale graph-matrix formation or the bounded-core searches. See the [complete theorem composition](../../research_programs/symmetric_gram_factorization/complete_minimum_factor_theorem.md), the [global criterion](../../research_programs/symmetric_gram_factorization/finite_chain_gram_representation_criterion.md), and the [constructive saturation companion](../../research_programs/symmetric_gram_factorization/constructive_dyadic_gram_embeddings.md).
