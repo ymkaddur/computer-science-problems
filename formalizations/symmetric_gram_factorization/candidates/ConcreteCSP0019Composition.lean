@@ -1,6 +1,7 @@
 import symmetric_gram_factorization.candidates.CSP0019ConstructorComposition
 import symmetric_gram_factorization.candidates.DVRJetCokernelBackend
 import symmetric_gram_factorization.candidates.BeliIdentityTargetEvaluator
+import symmetric_gram_factorization.candidates.FiniteBeliTranscriptBuilder
 
 /-!
 # Concrete backend composition for CSP-0019
@@ -11,7 +12,8 @@ constructor.  It does not assert Beli's theorem as an axiom: a concrete
 instantiation must supply the published equivalence between a passing transcript
 and integral representation.
 
-The file was not compiled because the shared compute lease was absent.
+The file was not compiled because the shared compute lease was owned by another
+researcher.
 -/
 
 namespace Scientific.Algebra.ConcreteCSP0019Composition
@@ -26,22 +28,25 @@ structure ConcreteInput where
   backend : Scientific.Algebra.DVRJetCokernelBackend.CokernelJet
   matrix : MatrixInput
   rank : Nat
+  ramification : Nat
   diagonalFeasible : Bool
 
 structure ConcreteConstructorData (input : ConcreteInput) where
   /-- In a concrete instantiation `abstract.Lift width` is the subtype of
   compatible lifts accepted at that width, rather than the set of all lifts. -/
   abstract : ConstructorData
-  beliInput : (width : Nat) → abstract.Lift width →
-    Scientific.Algebra.BeliIdentityTargetEvaluator.Input
-  accepted : (width : Nat) → abstract.Lift width → Bool
-  accepted_eq : ∀ width lift,
-    accepted width lift =
-      Scientific.Algebra.BeliIdentityTargetEvaluator.passes
-        (beliInput width lift)
-  accepted_of_lift : ∀ width lift, accepted width lift = true
+  quadraticTables :
+    Scientific.Algebra.FiniteBeliTranscriptBuilder.QuadraticTables
+  sourceNorms : (width : Nat) → abstract.Lift width →
+    List (Scientific.Algebra.FiniteBeliTranscriptBuilder.NormDatum quadraticTables)
+  accepted_of_lift : ∀ width lift,
+    Scientific.Algebra.BeliIdentityTargetEvaluator.passes
+      (Scientific.Algebra.FiniteBeliTranscriptBuilder.buildInput
+        quadraticTables input.ramification width (sourceNorms width lift)) = true
   representation_iff : ∀ width lift,
-    accepted width lift = true ↔
+    Scientific.Algebra.BeliIdentityTargetEvaluator.passes
+        (Scientific.Algebra.FiniteBeliTranscriptBuilder.buildInput
+          quadraticTables input.ramification width (sourceNorms width lift)) = true ↔
       (abstract.saturationData width).represented (abstract.initial lift)
 
 /-- Once the first accepted actual compatible lift is supplied, the concrete

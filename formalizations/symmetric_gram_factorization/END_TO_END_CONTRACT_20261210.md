@@ -6,8 +6,8 @@ It records the concrete types, theorem interfaces and dependency order needed
 to connect the existing lightweight Lean kernels to the full constructor. No
 concrete p-adic import is required at the interface layer.
 
-The shared compute-lease file named by the inherited mandate is absent, so the
-candidate module added with this contract was not compiled. It must not be
+The shared compute lease named by the inherited mandate is currently owned by
+another researcher, so the candidate modules were not compiled. They must not be
 counted as checked until a bounded run and axiom inspection succeed.
 
 ## 1. Target theorem
@@ -135,6 +135,8 @@ promised division is a Smith solve for `M_t`. No topological field or analytic
 p-adic object is needed for the finite theorem. The candidate
 `DVRJetCokernelBackend.lean` records the resulting quotient logic; the concrete
 polynomial reductions and Smith implementation remain to be kernel checked.
+`JetElementAlgorithms.lean` now instantiates the element-level image test,
+promised quotient extraction and finite valuation scan from those solvers.
 
 ### 2.3 Matrices and certificates
 
@@ -303,6 +305,18 @@ doubled thresholds and proves that condition (iv) is impossible for the identity
 target. The implication between this predicate and integral representation is
 exactly Beli's external Theorem 2.1; it must eventually be imported as a proved
 theorem or formalized, not introduced as an unsupported axiom.
+
+`FiniteBeliTranscriptBuilder.lean` now constructs the source `beta` values,
+prefix squareclasses, bracketed defects, full rational complement and every
+rational prefix complement from the finite local tables and the good-BONG norm
+records. The remaining external step is exactly Beli's published equivalence,
+not formation of the evaluator inputs.
+
+`BeliWidthSearch.lean` scans the actual retained compatible-lift records with
+those formed transcripts at `r,r+1,r+2,r+3`. It returns an `Option` width and
+retains the concrete record selected at each successful width; the external
+finite-chain range theorem proves that the final four-way result is not `none`
+under the diagonal hypothesis.
 
 ### Module H — `ResidueOrbitCover`
 
@@ -488,11 +502,13 @@ The files `ConstructivePipelineContract.lean`, `FiniteSearchKernels.lean`,
 `OrbitProfileCompression.lean`, `SmithCertificateKernel.lean`,
 `PrimitiveTerminalSearch.lean`, `CSP0019ConstructorComposition.lean`,
 `DVRJetCokernelBackend.lean`, `GraphTransferMatrices.lean`,
-`BeliIdentityTargetEvaluator.lean` and `ConcreteCSP0019Composition.lean` are
+`BeliIdentityTargetEvaluator.lean`, `ConcreteCSP0019Composition.lean`,
+`JetElementAlgorithms.lean`, `FiniteBeliTranscriptBuilder.lean` and
+`BeliWidthSearch.lean` are
 candidates only. They are designed to remain under `Init` plus existing
 lightweight modules where possible. `GraphTransferMatrices.lean` uses only the
 ordinary Mathlib matrix layer, not a p-adic import. None has been compiled
-because the inherited shared lease path is absent.
+because the inherited shared lease is occupied by another researcher.
 
 No concrete p-adic or `PadicIntegers` import should be attempted until the
 finite backend interfaces above are exhausted. The earlier bounded import

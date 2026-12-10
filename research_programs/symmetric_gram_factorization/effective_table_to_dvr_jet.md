@@ -647,6 +647,7 @@ The construction naturally emits a finite verification package:
 \begin{aligned}
 (&\pi,F,\xi,E,\theta_L,M_J,U,V,(c_i);\\
  &\text{squareclass, defect and Hilbert tables};\\
+ &\text{formed good-BONG }\beta\text{, bracket and rational-complement transcripts};\\
  &\text{finite Jordan and compatible-lift traces};\\
  &\text{failed-width Beli predicates and the accepted-width trace};\\
  &\text{saturation inclusions, terminal factor and final }C).

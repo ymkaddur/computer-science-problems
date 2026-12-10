@@ -45,7 +45,7 @@ The latest constructor closure adds four further uncompiled candidates:
   verification and least-width transfer.
 
 These files are source-level formalization progress only. None was compiled or
-axiom-inspected because the inherited shared compute-lease path remains absent.
+axiom-inspected; the shared lease is currently owned by another researcher.
 
 Three further dependency-light candidates make the remaining finite logical
 adapters explicit: [`FiniteSearchKernels`](candidates/FiniteSearchKernels.lean)
@@ -56,6 +56,21 @@ retains an actual allowed block-choice trace for every signature; and
 `FiniteSaturation.next` operation from a complete finite orbit list and a
 decidable exact representation predicate. They are also uncompiled candidates
 and are not counted as kernel-checked.
+
+The latest transcript closure adds two more uncompiled candidates:
+
+- [`JetElementAlgorithms`](candidates/JetElementAlgorithms.lean) turns the
+  cokernel image solvers into element-level divisibility, promised quotient and
+  finite valuation procedures.
+- [`FiniteBeliTranscriptBuilder`](candidates/FiniteBeliTranscriptBuilder.lean)
+  computes source `beta`, prefix squareclasses, bracketed defects and rational
+  complement witnesses from the finite quadratic tables and good-BONG norm
+  records.
+- [`BeliWidthSearch`](candidates/BeliWidthSearch.lean) scans the retained actual
+  compatible lifts at each of the four widths and records the first accepted
+  representative and the failed earlier width Booleans.
+
+They are not kernel receipts.
 
 The concrete backend completion adds four more uncompiled candidates:
 

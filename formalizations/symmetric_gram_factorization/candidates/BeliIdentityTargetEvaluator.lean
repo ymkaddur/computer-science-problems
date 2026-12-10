@@ -10,7 +10,11 @@ Its role is to make the executable transcript precise and to isolate the exact
 external theorem that will eventually connect `passes` with integral
 representation.
 
-The file was not compiled because the shared compute lease was absent.
+`FiniteBeliTranscriptBuilder.lean` constructs every field of `Input` from a
+finite good-BONG norm list and the finite quadratic tables.
+
+The file was not compiled because the shared compute lease was owned by another
+researcher.
 -/
 
 namespace Scientific.Algebra.BeliIdentityTargetEvaluator

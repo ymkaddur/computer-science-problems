@@ -12,6 +12,10 @@ expands the remaining constructor interfaces into finite algorithms, including
 the global orbit-list enumeration, the minimum-pivot Smith recursion and the
 terminal residue-pair search with split Gram lifting.
 
+The [finite Beli transcript completion](finite_beli_transcript_and_certificate_completion_20261210.md)
+constructs the source invariants, rational complements and all evaluator inputs
+from the finite local tables, eliminating the last preformed decision fields.
+
 ## 1. Exact domain and excluded variants
 
 Let `R` be a finite **commutative unital chain ring**. Thus `R` is a finite
@@ -771,8 +775,9 @@ The following domain-specific declarations remain to be formalized and joined:
 4. the finite graph-transfer good-BONG construction, including the block inverse
    certificate;
 5. a formal import or full formal proof of Beli's classification and
-   representation theorems; the finite identity-target evaluator and endpoint
-   simplifications are now stated separately;
+   representation theorems; the finite identity-target evaluator, source
+   `beta`, bracket, rational complements and endpoint simplifications are now
+   constructed separately;
 6. construction and completeness of the residue-line orbit list;
 7. the discriminant exponent bound (9.2);
 8. arbitrary-rank Smith formation, not only diagonal recovery;
@@ -780,7 +785,7 @@ The following domain-specific declarations remain to be formalized and joined:
 10. one kernel-checked composition theorem connecting the concrete structures
     to the checked saturation/minimum interfaces.
 
-No shared compute-lease file is currently present at the inherited lease path,
+The inherited shared compute lease is currently owned by another researcher,
 so no Lean compilation was attempted. The new candidates give the cokernel
 backend certificate, concrete graph identities, finite Beli evaluator and final
 composition without importing a p-adic implementation. They are source-level

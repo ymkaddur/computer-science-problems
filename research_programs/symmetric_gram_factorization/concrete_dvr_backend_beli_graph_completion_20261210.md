@@ -13,6 +13,10 @@ is the construction of every finite input consumed by those theorems and the
 proof that the resulting finite procedures compose with the already published
 orbit, saturation, Smith, terminal and pullback algorithms.
 
+The subsequent [finite Beli transcript completion](finite_beli_transcript_and_certificate_completion_20261210.md)
+constructs the `beta`, bracket, rational-complement and prefix fields consumed
+by the evaluator, rather than receiving them as preformed functions.
+
 ## 1. Scope and a correction to the earlier jet presentation
 
 Let
@@ -639,7 +643,8 @@ The accompanying candidates are explicitly uncompiled:
 4. `ConcreteCSP0019Composition.lean` connects these concrete data to the
    already published orbit/saturation/Smith/terminal constructor.
 
-No p-adic import is used or retried. The shared compute lease remains absent, so
+No p-adic import is used or retried. The shared compute lease is currently held
+by another researcher, so
 the candidates have not been compiled or axiom-inspected and are not formal
 certificates.
 
