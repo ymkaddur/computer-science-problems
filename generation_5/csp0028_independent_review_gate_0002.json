@@ -1,0 +1,66 @@
+{
+    "receipt_id":  "G5-CSP0028-INDEPENDENT-REVIEW-GATE-0002",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "recorded_utc":  "2026-12-10T09:50:29.5266615Z",
+    "content_commit":  "94bcd91dba93623744936a3cd49cbfe75a0fe833",
+    "target":  {
+                   "source":  "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+                   "source_commit":  "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+                   "source_git_blob":  "73ccffeec8fed738df8ee47a75980062c038e312",
+                   "source_sha256":  "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16",
+                   "review_packet":  "peer_review/csp0028_g5_end_to_end_and_sharpness_review_packet_20261210.md",
+                   "review_packet_sha256":  "392dcf0ab1a4ae5179e2382805499e3293a0fba25f4c5cf5c00310200790a7d7",
+                   "gate_status":  "peer_review/csp0028_g5_independent_review_gate_status_20261210.md",
+                   "gate_status_sha256":  "708ced4db386bbf53fcbbf623c6b3e13bc66e45d74a3886a7e8169ebad64746c"
+               },
+    "human_channel":  {
+                          "issue_number":  32,
+                          "issue_title":  "Independent review: corrected CSP-0028 end-to-end theorem",
+                          "issue_state":  "OPEN",
+                          "issue_comments":  1,
+                          "mathematical_verdict_comments":  0,
+                          "issue_assignees":  [
+                                                  "ymkaddur"
+                                              ],
+                          "direct_collaborators":  [
+                                                       "ymkaddur"
+                                                   ],
+                          "distinct_configured_human_reviewers":  [
+
+                                                                  ],
+                          "PR33_reviews":  0,
+                          "PR35_reviews":  0,
+                          "duplicate_request_needed":  false
+                      },
+    "qualifying_verdict_contract":  [
+                                        "Human identity.",
+                                        "Exact target commit, blob and SHA-256.",
+                                        "Independence and conflict-of-interest declaration covering B5, C5, D5 and canonical synthesis.",
+                                        "Substantive audit of all mathematical and model interfaces.",
+                                        "Concrete objections with severity and replay detail.",
+                                        "Explicit disposition: support, correction required, or rejection."
+                                    ],
+    "qualifying_independent_verdict_present":  false,
+    "concrete_dependency":  "A distinct authorized human reviewer, not currently available through the repository collaborator/reviewer set, must submit a conflict-declared substantive verdict on issue #32 or an equivalent preserved channel.",
+    "non_evidence":  [
+                         "Issue creation",
+                         "Owner assignment",
+                         "Repository ownership",
+                         "Author self-audit",
+                         "Role-coded AI audit",
+                         "Approval without mathematical content",
+                         "Review of superseded source"
+                     ],
+    "maturity_effect":  "NONE",
+    "problem_status":  "OPEN_SUPPORTED",
+    "paper_status":  "WORKING_PROOF / PARTIAL / PRIOR_ART_PARTIAL / UNKNOWN",
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "status":  "PENDING_DISTINCT_HUMAN_CONFLICT_DECLARATION_AND_SUBSTANTIVE_VERDICT"
+}

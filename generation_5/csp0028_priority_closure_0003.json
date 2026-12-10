@@ -1,0 +1,102 @@
+{
+    "receipt_id":  "G5-CSP0028-PRIORITY-CLOSURE-0003",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "recorded_utc":  "2026-12-10T09:50:29.5266615Z",
+    "assessment_cut":  "2026-12-10",
+    "content_commit":  "94bcd91dba93623744936a3cd49cbfe75a0fe833",
+    "exact_question":  "Finite-state iid testing of H(p)=alpha log_2 n versus H(p)\u003c=alpha log_2 n-epsilon under the BOS pointwise ordinary-time limsup contract.",
+    "protected_source":  {
+                             "title":  "Memory Complexity of Estimating Entropy and Mutual Information",
+                             "authors":  [
+                                             "Tomer Berg",
+                                             "Or Ordentlich",
+                                             "Ofer Shayevitz"
+                                         ],
+                             "doi":  "10.1109/TIT.2025.3547871",
+                             "arxiv":  "2406.06312v3",
+                             "section":  "VII"
+                         },
+    "dossier":  {
+                    "path":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+                    "git_blob":  "89e1879f38e08f61cd0ec9582359d7710b12a8de",
+                    "sha256":  "95e852526933105be24c98c8a4f80879e41f0631c6fd396fd1e2e97154a4ffff"
+                },
+    "material_comparators":  [
+                                 {
+                                     "source":  "Cover 1969, Hypothesis Testing with Finite Statistics",
+                                     "precedence":  "finite-statistic hypothesis testing",
+                                     "distinction":  "time-varying update and simple hypotheses; not homogeneous BOS or entropy"
+                                 },
+                                 {
+                                     "source":  "Hellman and Cover 1970, Learning with Finite Memory",
+                                     "precedence":  "homogeneous randomized finite-memory testing with fixed decisions",
+                                     "distinction":  "two supplied simple hypotheses; no composite entropy property or alphabet-order theorem"
+                                 },
+                                 {
+                                     "source":  "Berg, Ordentlich and Shayevitz 2022, On the Memory Complexity of Uniformity Testing",
+                                     "precedence":  "same literal finite-state asymptotic resource model and stationary-equation lower bounds",
+                                     "distinction":  "uniformity/TV property rather than intermediate Shannon entropy"
+                                 },
+                                 {
+                                     "source":  "Chien, Ligett and McGregor 2010, Space-Efficient Estimation of Robust Statistics and Distribution Testing",
+                                     "precedence":  "entropy threshold testing with limited workspace",
+                                     "distinction":  "prescribed finite sample horizon, workspace bits and absolute entropy thresholds; not ordinary-time homogeneous FSM state count"
+                                 },
+                                 {
+                                     "source":  "Batu, Dasgupta, Kumar and Rubinfeld, entropy approximation from samples",
+                                     "precedence":  "generation-oracle entropy approximation",
+                                     "distinction":  "sample-complexity result without literal finite-state contract"
+                                 },
+                                 {
+                                     "source":  "Canonne and Yang 2024, Entropy Testing and Its Application to Testing Bayesian Networks",
+                                     "precedence":  "entropy identity testing and uniform maximum-entropy endpoint",
+                                     "distinction":  "no finite-memory constraint and alpha=1 endpoint, not 0\u003calpha\u003c1"
+                                 },
+                                 {
+                                     "source":  "Acharya et al. 2019 and Aliakbarpour et al. 2022",
+                                     "precedence":  "constant-word entropy estimation with linear sample dependence at fixed accuracy",
+                                     "distinction":  "words/bits resource does not automatically equal literal BOS state cardinality"
+                                 },
+                                 {
+                                     "source":  "Managoli and Prabhakaran 2026, Memory Constrained Adversarial Hypothesis Testing",
+                                     "precedence":  "later randomized finite-state testing comparator",
+                                     "distinction":  "adaptive adversarial distribution selection, not iid Shannon-entropy promise"
+                                 }
+                             ],
+    "comparison_result":  {
+                              "exact_matching_primary_theorem_found_in_inspected_channels":  false,
+                              "public_primary_source_comparison":  "CLOSED_AT_2026-12-10",
+                              "exhaustive_novelty":  "UNCERTIFIED",
+                              "novelty_claimed":  false,
+                              "contribution_boundary":  "Exact BOS intermediate equality-versus-lower promise; displayed finite state bound and affine-rank refinement; ordinary-clock harmonic-Poisson composition; literal fixed-parameter linear-state upper compiler; worst-case exact-affine-feature obstruction."
+                          },
+    "residual_evidence_dependencies":  [
+                                           "Complete subscription citation-graph coverage.",
+                                           "Unpublished, submitted, withdrawn and differently titled contemporaneous manuscripts.",
+                                           "Exhaustive multilingual and thesis coverage.",
+                                           "Identity-level human contribution and disclosure review.",
+                                           "Independent expert mathematical-equivalence review of near matches."
+                                       ],
+    "registries":  {
+                       "problem_registry_sha256":  "6252fc715fbe9a477e860eb66b51d585bbf5debb92bce4ce140f60807e19350d",
+                       "papers_registry_sha256":  "70c07fc900ffaf267bdf22ec7d2dc38b0b62fa08a90f9f55eee57c32ce1f1875",
+                       "candidate_records":  107,
+                       "open_supported":  84,
+                       "stable_ids":  85,
+                       "paper_records":  38,
+                       "CSP0028_status":  "OPEN_SUPPORTED",
+                       "PAP0030_proof_state":  "WORKING_PROOF",
+                       "PAP0030_lean_state":  "PARTIAL",
+                       "PAP0030_prior_art_state":  "PARTIAL",
+                       "PAP0030_external_status":  "UNKNOWN"
+                   },
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "status":  "PUBLIC_PRIMARY_SOURCE_COMPARISON_CLOSED; EXHAUSTIVE_NOVELTY_UNCERTIFIED"
+}
