@@ -24,15 +24,16 @@
 
 \title{Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure}
 \author{}
-\date{Version 0.5 --- 10 December 2026\\
+\date{Version 0.7 --- 10 December 2026\\
 \small WORKING PAPER; byline pending; mathematical review and formal verification pending; PDF pending}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The generic rank-two completion problem admits exact quotient reductions and several deterministic polynomial-bit subclasses. For three exceptional right vertices of degree greater than three, we prove an arbitrary-overlap formula using three affine-circuit ranks and a two-dimensional affine-motion correction, then absorb that correction into a second glued circuit rank with two anchor pairs. For zero and one common neighbour, the correction has necessary-and-sufficient moment rank-increment tests and explicit algebraic witnesses, but the unrestricted symbolic ranks remain open. We give a dual affine-potential characterization of the repeated-coordinate defect, a copy-leaf decomposition, and a gain-graph characterization of every copy core whose non-representative vertices have degree two. A combinatorial pivot condition makes a nonempty copy core polynomial-bit tractable; moreover, when the number of balanced components and maximum representative degree are fixed, bounded-top-fanin PIT computes the remaining interface rank even in dependent cases. A four-edge example has collapsed stress nullity two but full original column rank. For the grouped Jacobian, degree-two peeling reduces every instance to its 3-core; a multiplicative gain-balance criterion computes the exact rank when that core is cubic. More generally, a fixed number of bounded-degree noncubic vertices reduces the stress space to a fixed-row interface matrix; bounded-top-fanin polynomial identity testing over a polynomial list of finite fields yields a deterministic polynomial-bit rank algorithm and stress recovery. This includes all overlap patterns in the three-exception reduction when its 3-core has fixed noncubic interface size and degree bound. For four or more exceptional groups, GM--MDS and submodular minimization form bases of the coordinate-root spaces. A scaled-evaluation isomorphism identifies the actual grouped exceptional sum with a normalized rank-two completion Jacobian on its incidence graph, equivalently a sparse two-axis rigidity matrix. A polynomial-size padding reduction proves polynomial-time equivalence of the rank functions with the natural rank-function extension of CSP-0003; for the original decision problem, the reduction to grouped-rank threshold is many-one in one direction and Turing in the reverse direction. This is not an algorithm for unrestricted rank. The BCDZ potential-matroid route through linear representability remains conditional; the global Mason maximality conjecture has since been refuted, but that does not decide equality of the specific BCDZ potential matroid with generic birigidity. The complete $K_{4,4}$ instance has axis-rigidity rank 12 rather than generic planar rigidity rank 13, so Laman's generic theorem cannot replace the remaining computation. Finally, we refute the withdrawn subfamily-sum tensor-rank formula with a counterexample minimal in three summands and ambient dimension two. The nonempty general copy-core residual and unrestricted grouped rank remain unresolved; no solution of CSP-0003 is claimed.
-For degree-two copy cores, the remaining matrix $\bar C X$ is itself deterministically polynomial-bit tractable when the number of balanced components and the maximum representative incidence count are fixed, including dependent cases.
+The generic rank-two completion problem admits exact quotient reductions and several deterministic polynomial-bit subclasses. For three exceptional right vertices of degree greater than three, we prove an arbitrary-overlap formula using three affine-circuit ranks and a two-dimensional affine-motion correction, then absorb that correction into a second glued circuit rank with two anchor pairs. For zero and one common neighbour, the correction has necessary-and-sufficient moment rank-increment tests and explicit algebraic witnesses, but the unrestricted symbolic ranks remain open. We give a dual affine-potential characterization of the repeated-coordinate defect, a copy-leaf decomposition, and a gain-graph characterization of degree-two copy cores. A representative-support pivot condition handles a nonempty core; a deterministic polynomial-bit residual algorithm also applies when the balanced-component count and maximum representative incidence are fixed. For the grouped Jacobian, degree-two peeling reduces every instance to its 3-core; a multiplicative gain-balance criterion computes the exact rank when that core is cubic. A fixed number of bounded-degree noncubic vertices admits a fixed-interface deterministic polynomial-bit rank and stress algorithm. For four or more exceptional groups, GM--MDS and submodular minimization form bases of the coordinate-root spaces, but the grouped Plucker rank remains unresolved. A scaled-evaluation isomorphism identifies the actual grouped exceptional sum with a normalized rank-two completion Jacobian on its incidence graph, and a padding reduction makes its rank problem polynomial-time equivalent to unrestricted CSP-0003. We also refute the withdrawn subfamily-sum tensor-rank formula with a minimal three-summand, two-dimensional counterexample. No solution of CSP-0003 is claimed.
+
+The v0.7 contribution is an exact stress/flow duality for arbitrary repeated-coordinate copy degrees: the stress space is isomorphic to the intersection of two diagonally related graphic cycle spaces in a coloured star-forest direction graph. The zero/one-common-neighbour moment matrix has a pinned version of this network, on whose cycle-space intersection the correction is exactly the rank of two moment functionals for $c=0$, and one functional-vanishing test for $c=1$. These are structural characterizations, not deterministic polynomial-bit algorithms. A minimum two-pair example shows that independent-direction matroid union cannot be applied after coordinate directions are identified. For an unbounded noncubic 3-core, the stress space is an intersection of ordinary and endpoint-weighted incidence kernels; the smallest noncubic simple 3-core $K_{3,4}$ has stress dimension two. The general copy-core, zero/one moment, endpoint-weighted incidence, grouped-rank and CSP-0003 algorithmic questions remain open.
 \end{abstract}
 
 \noindent\textbf{Keywords:} generic matrix completion, rigidity matroids, affine circuits, polynomial interpolation, quotient linear algebra.\\
@@ -66,12 +67,11 @@ Our contributions are:
 \item a deterministic polynomial-bit three-exception algorithm under the exact nested-incidence hypothesis (6.9), and a retained statement of the earlier at-most-two-exception matroid-union algorithm;
 \item a polynomial-size rank reduction in both directions between the full degree-at-least-four grouped exceptional family and unrestricted CSP-0003, with an explicit Turing-equivalence qualification and stress correspondence;
 \item an exact 3-core reduction for the rank-two completion Jacobian and a multiplicative gain-balance criterion for cubic 3-core components, with deterministic polynomial-bit rank and stress recovery;
-\item a copy-leaf peeling theorem for the repeated-coordinate defect, whose peeled contribution is the rank of a dual collapsed $(1,2)$-sparsity matroid and whose unresolved remainder has no degree-one non-representative copies;
-\item an exact gain-graph formula for degree-two copy cores and a deterministic polynomial-bit algorithm for the residual rank $\rank(\bar C X)$ when the number of balanced components and maximum representative degree are fixed;
+\item a copy-leaf peeling theorem, the exact degree-two copy-core gain-graph formula, a representative-support pivot criterion, and a polynomial-bit residual algorithm when the balanced-component count and maximum representative incidence are fixed;
+\item a fixed-interface stress theorem and deterministic polynomial-bit rank/witness algorithm for 3-cores with a fixed number of bounded-degree noncubic vertices;
+\item an exact direction-network duality for arbitrary repeated-coordinate affine-circuit matrices, reducing their stress spaces to simultaneous circulations in two diagonally related graphic cycle spaces;
+\item an exact pinned repeated-direction network characterization of the $c=0,1$ moment matrix and its correction functionals, together with a minimum two-pair counterexample to replacing repeated directions by independent generic directions;
 \item a precise conditional route from BCDZ's potential matroid to deterministic CSP-0003 via Tyomkyn's linear-matroid-product theorem, with the representability premise explicitly left open.
-\item an exact gain-graph formula for copy cores with all non-representative degrees two, plus a polynomial-bit full-column-rank criterion for a nonempty core;
-\item a fixed-interface stress theorem for 3-cores with a fixed number of bounded-degree noncubic vertices, and a deterministic polynomial-bit rank/witness algorithm via bounded-top-fanin depth-three identity testing and coefficient-height modular lifting.
-\item a polynomial-bit algorithm for the degree-two copy-core interface rank when both the balanced-component count and maximum representative-copy incidence are fixed, including dependent cases.
 \end{enumerate}
 
 The result is a collection of exact characterizations, restricted deterministic algorithms and charged reductions, not an unrestricted deterministic algorithm. The unrestricted $c=0,1$ moment tests, copy cores with higher-degree copies or dependent interface columns, and 3-cores with an unbounded noncubic interface still require symbolic rank. The multi-exception grouped rank is polynomial-time equivalent to unrestricted CSP-0003 and therefore remains open; no polynomial-bit algorithm for it is claimed.
@@ -112,6 +112,8 @@ A strict violation for the *generic* potential rank function would disprove its 
 Earlier coordinate-section work of this programme gives a further exact formation identity. If $X$ is the generic row matrix, $H=\ker X^t$, $D(z)=\operatorname{diag}(d_r(z))$ is the diagonal product of the forbidden coordinate factors, and every positive support contains at least two rows, then the interpolation module is $M_H=D(z)\ker(X^tD(z))$. The maximal minors of $X^tD(z)$ have gcd one, so a Bezout combination of their embedded adjugates gives a polynomial right inverse. For a formed light subspace $V\leq H$, the filtered quotient is $(M_H+V[z])/V[z]$. These identities settle target correction and polynomial lifting in that coordinate-section model; they do not compute the relation kernel or its filtered minimal-index profile. The fixed-order circuit-port criterion likewise gives a necessary-and-sufficient condition for triangular elimination in a specified order, but failure for one order does not exclude a nontriangular decomposition. Neither result is used to infer an unrestricted polynomial-bit rank algorithm here.
 
 The minimal-index and predictable-degree theory for rational polynomial modules is classical; Forney's minimal-basis results are an antecedent for any such profile calculation \cite{forney1975minimalbases}. This paper does not claim novelty for minimal indices, Popov reduction, or interpolation-basis algorithms, and does not use a black-box polynomial-matrix rank routine as a graph-input algorithm.
+
+A related recent rank-stabilization theorem by Li for sparse coordinate completion of unit-norm tight frames gives an exact Rado-type rank formula for missing-coordinate-pair Jacobians after a critical-length realization argument \cite{li2026rankstabilization}. Its hypotheses include the tight-frame equation and unit column norms, and its coordinate pattern is not the unrestricted rank-two rectangular factorization model here. In particular, its local-subspace/Rado upper bound does not transfer to the repeated-coordinate affine-circuit matrix without a new local arrangement and a separate realization theorem. We use it only as a methodological precedent: a local-subspace rank bound must be accompanied by a sharpness/realization proof; no Li theorem is invoked in any CSP-0003 reduction here.
 
 A conditional bounded-treewidth route is also known: given a graph tree decomposition of width $w$, the actual rank-two Jacobian has a weighted-exterior scope decomposition with row/variable widths at most $2(w+1)$ and live degree product at most $(1+\Delta)^{2(w+1)}$, where $\Delta$ is the maximum degree. Conditional on the weighted-exterior dynamic-programming theorem in the separate working manuscript, this gives $f(w)\operatorname{poly}(|G|,(1+\Delta)^{2(w+1)})$ bit complexity. That theorem remains a working proof without independent review or formal verification, so this is a conditional FPT route, not an unconditional solution of CSP-0003.
 
@@ -1427,7 +1429,7 @@ where each $\ell_{\nu j}$ is an integer affine-linear form of coefficient $\ell_
  \tag{12.15}
 \]
 
-Saxena--Seshadhri's deterministic black-box identity test for bounded-top-fan-in depth-three circuits works over every field and has running time $\operatorname{poly}(n,D)D^K$ \cite{saxena2012blackbox}. Its finite-field construction can be used directly once the field has size greater than $2Dn^K$. To obtain an exact bit algorithm over $\mathbb Q$, choose $L=D+\lceil\log_2K\rceil+1$ distinct primes $p_1,\ldots,p_L$ larger than $2Dn^K$. The standard bound $p_m=O(m\log m)$ for the $m$th prime implies that these $O(D)$ primes are bounded by a polynomial in $n$ for fixed $K$; a sieve generates them in polynomial time with $O(K\log n)$-bit values \cite{rosser1962approximate}. Their product exceeds $2^L>H$. Run the Saxena--Seshadhri hitting-set test over every $\mathbb F_{p_i}$. If $P=0$ over $\mathbb Z$, every evaluation is zero. If $P\ne0$, some integer coefficient $c$ satisfies $0<|c|\leq H$; if all finite-field tests returned zero, every $p_i$ would divide $c$, contradicting $\prod_i p_i>H$. Thus $P=0$ over $\mathbb Q$ if and only if every finite-field test returns zero. Because $p_i>2Dn^K$, no extension field is needed; every evaluation uses $O(\log n)$-bit field elements.
+Saxena--Seshadhri's deterministic black-box identity test for bounded-top-fan-in depth-three circuits works over every field and has running time $\operatorname{poly}(n,D)D^K$ \cite{saxena2012blackbox}. Its finite-field construction can be used directly once the field has size greater than $2Dn^K$. To obtain an exact bit algorithm over $\mathbb Q$, put $X_0=2Dn^K$ and choose $L=D+\lceil\log_2K\rceil+1$ distinct primes $p_1,\ldots,p_L$ larger than $X_0$. Since $\pi(X_0)\leq X_0$, the largest selected prime is at most the $(X_0+L)$th prime. The Rosser--Schoenfeld bound $p_m=O(m\log m)$ therefore gives $p_i=O((X_0+L)\log(X_0+L))$; a sieve generates these primes in polynomial time, with $O(K\log n+\log D)$-bit values for fixed $K$ \cite{rosser1962approximate}. Their product exceeds $2^L>H$. Run the Saxena--Seshadhri hitting-set test over every $\mathbb F_{p_i}$. If $P=0$ over $\mathbb Z$, every evaluation is zero. If $P\ne0$, some integer coefficient $c$ satisfies $0<|c|\leq H$; if all finite-field tests returned zero, every $p_i$ would divide $c$, contradicting $\prod_i p_i>H$. Thus $P=0$ over $\mathbb Q$ if and only if every finite-field test returns zero. Because $p_i>X_0$, no extension field is needed; every evaluation uses polynomially many bits.
 
 Since $q,\Delta$ are fixed, $K$ is constant, $D=O(|V|)$, and each finite-field test uses polynomially many field operations on $O(\log |V|)$-bit elements. The number of primes is $O(|V|)$, so the bit complexity is polynomial. The rank of a $2q\times m$ matrix is found by testing its $O(m^{2q})$ minors. A nonzero $r$-minor together with zero tests for all $(r+1)$-minors certifies rank $r$.
 
@@ -1439,25 +1441,262 @@ This theorem includes the three-exception boundary cases $c=0$ and $c=1$ wheneve
 Assume the hypotheses of Theorem~\ref{thm:copy-gain}. If the number $b_c$ of balanced components and the maximum number $\delta$ of representative-copy incidences of any coordinate class in $E_c$ are fixed constants, then $\rank(\bar C_{E_c}X)$, and hence $\rank C$, are deterministically computable in polynomial bit time. A basis of the repeated-coordinate stress space is also recoverable.
 \end{corollary}
 \begin{proof}
-For a balanced component $Q$, the $i$th entry of its column in $\bar C X$ is the sum (12.11), with at most $\delta$ terms. Clear denominators columnwise by multiplying by the product of all gain denominators in that component. Every entry becomes an integer polynomial represented as a sum of at most $\delta$ products of $O(|E_c|)$ coordinate-difference linear forms. A minor of order $r\leq b_c$ is therefore a depth-three circuit with top fan-in at most $r!\delta^r\leq b_c!\delta^{b_c}$, a constant, and degree $O(b_c|E_c|)$. Its coefficient height is bounded by the top fan-in times two to that degree. The finite-field modular PIT construction in the proof of Theorem~\ref{thm:fixed-interface-alg} applies verbatim. Since $b_c,\delta$ are fixed, there are polynomially many minors and each identity test has polynomial bit complexity. A nonzero pivot minor and zero tests for all larger minors give the exact rank. Finally,
+For a balanced component $Q$, the $i$th entry of its column in $\bar C X$ is the sum (12.11), with at most $\delta$ terms. Clear denominators columnwise by multiplying by the product of all gain denominators in that component. Every entry becomes an integer polynomial represented as a sum of at most $\delta$ products of $O(|E_c|)$ coordinate-difference linear forms. A minor of order $r\leq b_c$ is therefore a depth-three circuit with top fan-in at most $r!\delta^r\leq b_c!\delta^{b_c}$, a constant, and degree $O(b_c|E_c|)$. Its coefficient height is bounded by the top fan-in times two to that degree. The finite-field modular PIT construction in the proof of Theorem~\ref{thm:fixed-interface-alg} applies verbatim. Since $b_c,\delta$ are fixed, there are polynomially many minors and each identity test has polynomial bit complexity. A nonzero pivot minor and zero tests for all larger minors give the exact rank.
+
+Theorem~\ref{thm:copy-gain} identifies the terminal-core stress space with
 \[
-The full stress space, with zero coefficients on $E_0$, is exactly
-\[
- \{\,X\alpha:\alpha\in\ker(\bar C X)\,\}.
+ \{\,X\alpha:\alpha\in\ker(\bar C_{E_c}X)\,\}.
 \]
-Adjugate formulas for a pivot minor recover a basis of this kernel; the vectors are zero-extended to $E_0$.\\end{proof}
+The copy-leaf decomposition shows that every full stress is zero on $E_0$, and restriction to $E_c$ is an isomorphism onto the terminal-core stress space. A nonzero pivot minor of $\bar C_{E_c}X$, together with its adjugate, therefore gives a basis of the full stress space by zero extension to $E_0$.\\end{proof}
 
 This copy-core reduction is distinct from the graph $3$-core theorem. The grouped Jacobian has two local moment equations per vertex, so degree two can be peeled; the affine-circuit residual has one row equation per copy, so only degree one can be peeled. The two reductions share the same stress-support principle but leave different terminal cores. No equivalence between the remaining copy-core rank and the unrestricted grouped rank is asserted.
 
+\section{Direction-network duality for repeated-coordinate circuits}
+
+The copy-core formulas above have a complementary dual description that works for arbitrary copy degrees. It identifies the remaining symbolic rank with the intersection of two diagonally related graphic cycle spaces.
+
+Let $H=(W,E)$ be a labelled $3$-uniform hypergraph with a class map $\chi:W\to\mathcal I$, and suppose each edge contains one vertex from each of three distinct classes. Work over $K=\mathbb Q(t_1,\ldots,t_h,s_1,\ldots,s_k)$, and assign to every class $\alpha\in\mathcal I$ a distinct coordinate value $\xi_\alpha\in\{t_1,\ldots,t_h,s_1,\ldots,s_k,0,1\}$. For $e=\{w_i,w_j,w_k\}$, where $\chi(w_i)=i$, $\chi(w_j)=j$, $\chi(w_k)=k$, write
+\[
+ c_{w_i,e}=\xi_j-\xi_k,\qquad
+ c_{w_j,e}=\xi_k-\xi_i,\qquad
+ c_{w_k,e}=\xi_i-\xi_j.
+\]
+Thus $\sum_{w\in e}c_{w,e}=\sum_{w\in e}\xi_{\chi(w)}c_{w,e}=0$.
+Define the affine-circuit matrix $C_H\in K^{W\times E}$ by
+\[
+ (C_H)_{w,e}=
+ \begin{cases}
+ c_{w,e},&w\in e,\\
+ 0,&w\notin e.
+ \end{cases}
+\]
+Every column has exactly three nonzero entries. The degree $\deg_H(w)$ is the number of hyperedges containing the labelled copy $w$.
+
+Construct a coloured multigraph $D(H)$ with vertex set $E$. For each copy $w$ of degree at least two, choose a root edge $e_w\in\delta_H(w)$ and add one edge $f=(e_w,e)$ for every $e\in\delta_H(w)\setminus\{e_w\}$, coloured by $\chi(w)$ and oriented from $e_w$ to $e$. Copies of degree zero or one contribute no graph edge. Distinct copies give distinct graph edges, even if their endpoints coincide. Fix the incidence convention
+\[
+ B_{f,e_w}=+1,\qquad B_{f,e}=-1
+ \quad\text{for }f=(e_w,e),
+\]
+with all other entries zero. Thus $B$ has rows indexed by graph edges and columns by $E$. Put
+\[
+ \Lambda=\operatorname{diag}(\xi_{\chi(f)}:f\in E(D(H))),\qquad
+ \mathcal Z(D)=\ker B^t.
+ \tag{13.1}
+\]
+
+\begin{theorem}[Repeated-coordinate cycle-space duality]\label{thm:copy-cycle-duality}
+For every such labelled triple hypergraph, with no restriction on copy degrees,
+\[
+ \boxed{\ker C_H\cong
+ \mathcal Z(D(H))\cap\Lambda^{-1}\mathcal Z(D(H))
+ =\ker B^t\cap\ker(B^t\Lambda).}
+ \tag{13.2}
+\]
+Here $\Lambda^{-1}\mathcal Z(D)$ denotes the preimage $\{y:\Lambda y\in\mathcal Z(D)\}$, not multiplication by an inverse matrix; $\Lambda$ may be singular when a coordinate anchor is zero.
+Consequently, if $m_D=|E(D(H))|=\sum_{w\in W}(\deg_H(w)-1)_+$, then
+\[
+ \boxed{\rank_K C_H
+ =|E|-m_D+
+ \rank_K\begin{bmatrix}B^t\\B^t\Lambda\end{bmatrix}.}
+ \tag{13.3}
+\]
+The isomorphism gives explicit mutually inverse stress/flow witness maps. Degree-zero copies are zero rows of $C_H$ and are discarded. A degree-one copy contributes no edge to $D(H)$, but its circuit row forces the stress coefficient of its unique incident hyperedge to be zero; this is also enforced by the inverse map below.
+\end{theorem}
+\begin{proof}
+For $x\in\ker C_H$, the row equation at a copy $w$ is
+\[
+ \sum_{e\in\delta_H(w)}c_{w,e}x_e=0.
+ \tag{13.4}
+\]
+For each oriented star edge $f=(e_w,e)$ of colour $\chi(w)$, set
+\[
+ y_f=c_{w,e}x_e.
+ \tag{13.5}
+\]
+At a non-root vertex $e$ of this star, its contribution to $(B^ty)_e$ is $-c_{w,e}x_e$. At the root $e_w$, the contribution is
+\[
+ \sum_{e\ne e_w}c_{w,e}x_e=-c_{w,e_w}x_{e_w}
+\]
+by (13.4). Thus, at every hyperedge-vertex $e$, the contribution of the star belonging to copy $w\in e$ is $-c_{w,e}x_e$. Summing over the three copies in $e$ gives
+\[
+ (B^ty)_e=-x_e\sum_{w\in e}c_{w,e}=0,\qquad
+ (B^t\Lambda y)_e=-x_e\sum_{w\in e}\xi_{\chi(w)}c_{w,e}=0.
+\]
+Hence $y\in\ker B^t\cap\ker(B^t\Lambda)$.
+
+Conversely, let $y$ belong to this intersection. For each copy-star $S_w$ and each incident hyperedge $e\in\delta_H(w)$, define $z_{w,e}$ to be the negative of the divergence at vertex $e$ contributed only by the edges of $S_w$. The two equations $B^ty=0$ and $B^t\Lambda y=0$, evaluated at a hyperedge-vertex $e$, give
+\[
+ \sum_{w\in e}z_{w,e}=0,\qquad
+ \sum_{w\in e}\xi_{\chi(w)}z_{w,e}=0.
+\]
+The three classes in $e$ have distinct coordinate values, so the kernel of the $2\times3$ matrix with columns $(1,\xi_{\chi(w)})^t$ is one-dimensional and is spanned by $(c_{w,e})_{w\in e}$. There is therefore a unique $x_e\in K$ such that $z_{w,e}=c_{w,e}x_e$. If a copy $w$ has degree one at $e$, its star has no edges and therefore $z_{w,e}=0$; since $c_{w,e}\ne0$, this forces $x_e=0$, exactly as its degree-one row of $C_H$ requires. For every copy of degree at least two, the sum of the divergences over all vertices of its star is zero, since every star edge has one head and one tail. Hence $\sum_{e\in\delta_H(w)}z_{w,e}=0$, which is exactly (13.4). Degree-zero copies impose no equation. Thus $x\in\ker C_H$. The constructions are inverse: on each non-root star edge (13.5) recovers its flow, and the root divergence is fixed by (13.4). This proves (13.2).
+
+Finally, the nullity of the stacked matrix in (13.3) is the dimension of the intersection in (13.2). Rank-nullity proves (13.3).\\end{proof}
+
+Each colour class of $D(H)$ is a disjoint union of stars: a labelled triple contains only one copy from a given coordinate class, so distinct copies of that class have disjoint incident hyperedge sets. The original matrix $C_H$ has $|W|$ rows, $|E|$ columns and exactly three nonzero entries per column. Its class-label component has encoding length $O((|W|+|E|)\log(g+2))$ bits; including copy identifiers, the full sparse incidence-list input length is $O((|W|+|E|)\log(|W|+g+2))$ bits, where $g$ is the number of indeterminate coordinate labels. The matrix
+\[
+ S_H=\begin{bmatrix}B^t\\B^t\Lambda\end{bmatrix}
+\]
+has $2|E|$ rows, $m_D$ columns and at most four nonzero entries per column, all in $\{0,\pm1,\pm\xi_\alpha\}$. It is formed in $O(|W|+|E|)$ incidence operations from the sparse hypergraph encoding. If there are $g$ distinct indeterminate coordinate labels and $r$ is a minor order, every $r$-minor has degree at most $r$ and integer coefficient height at most $r!$; its number of possible monomials is at most $\binom{g+r}{r}$, which can be exponential. The stress-to-flow and flow-to-stress maps themselves require $O(|W|+|E|)$ field operations and divisions only by the nonzero linear forms $c_{w,e}$. They give compact factored witness conversion, but forming a basis of the stress space still requires the exact rank/kernel of $S_H$. Thus (13.3) replaces the opaque copy-core residual by a sparse, explicit repeated-direction cycle-space intersection, but does not by itself provide a deterministic polynomial-bit rank algorithm for unbounded instances.
+
+For comparison, if every graph edge had its own algebraically independent direction parameter, the generic direction-network theorem identifies the row matroid with the union of two copies of the graphic matroid; Whiteley's theorem gives the corresponding two-forest criterion \cite{whiteley1988matroidunion}. The present network is different: all edges in a colour class share the same coordinate value $\xi_\alpha$, which may be an indeterminate or a fixed anchor. The star-forest property of each colour class does not make these directions independent.
+
+\subsection{The zero/one moment matrix as a pinned repeated-direction network}
+
+Return to Theorem~\ref{thm:delta-moments}. Apply the invertible column sign change that multiplies every $B$-parameter by $-1$, and apply the same sign change to the moment rows. This preserves all rank increments. After this change, each column of $T$ is the usual affine-circuit column restricted to active copy rows
+\[
+ W_A=\{(A,i):i\in I_1\cap I_3\},\quad
+ W_B=\{(B,i):i\in I_2\cap I_3\},\quad
+ W_O=\{(*,i):i\in O\}.
+\]
+The $O$-copy is shared by the $A$- and $B$-columns; when $i\in I_1\cap I_2\cap I_3$, the $A$- and $B$-rows are distinct copies. An endpoint of an ordinary triple not represented by one of these active rows is called pinned. Discard zero rows of $T$, and let $r$ be the number of remaining active copies and $n=|A|+|B|$ the number of ordinary columns.
+
+Construct a pinned coloured multigraph $D_T$ with vertex set $\mathcal E\cup\{0\}$, where $\mathcal E$ is the set of labelled $A$- and $B$-columns and $0$ is a fixed ground vertex. For each active copy $w$ of class $i$ and degree at least two, choose a root column among those incident to $w$ and add a star joining that root to every other incident column, with colour $i$. An active copy of degree one contributes no star edge; its singleton row of $T_0$ forces its incident column coefficient to zero. For every pinned endpoint of class $i$ in a column $e$, add an edge from $e$ to $0$ of colour $i$. Orient each star edge from its root to its leaf and each pin edge from its column vertex to $0$, with incidence entries $+1$ at the tail and $-1$ at the head. Let $B_T$ be this oriented incidence matrix and let $\Lambda_T$ be diagonal with entry $t_i$ on every edge of colour $i$. If $D$ is the total number of incidences of active copies with ordinary columns, the active stars contribute $D-r$ edges and the pinned endpoints contribute $3n-D$ edges. Thus $D_T$ has exactly $3n-r$ edges, including degree-one and pinned cases.
+
+\begin{theorem}[Pinned direction-network form of the $c=0,1$ oracle]\label{thm:moment-direction}
+Let $T_0$ denote the constraint matrix $T$ on its $n$ ordinary columns, after the sign change above. Then
+\[
+ \boxed{\ker T_0\cong
+ \ker B_T^t\cap\ker(B_T^t\Lambda_T).}
+ \tag{13.6}
+\]
+In particular,
+\[
+ \boxed{\rank T_0
+ =n-\dim\bigl(\ker B_T^t\cap\ker(B_T^t\Lambda_T)\bigr).}
+ \tag{13.7}
+\]
+Let $\Theta_T$ denote the isomorphism in (13.6), and for $y$ in the cycle-space intersection let $x(y)=\Theta_T^{-1}(y)$. Define $\mu_j(y)=m_j(x(y))$ using the sign-transformed moment rows. Then the correction is characterized exactly by
+\[
+ \boxed{\begin{array}{ll}
+ c=0:&\displaystyle
+ \delta=2-\rank\bigl(y\mapsto(\mu_0(y),\mu_1(y))\bigr),\\[1ex]
+ c=1,\ C=\{q\}:&\displaystyle
+ \delta=1\ \Longleftrightarrow\
+ \mu_1-t_q\mu_0\text{ vanishes identically on the cycle-space intersection}.
+ \end{array}}
+ \tag{13.8}
+\]
+\end{theorem}
+\begin{proof}
+For a vector $\alpha$ in the row-coordinate space of $T_0$, the equation $T_0^t\alpha=0$ says that, on each ordinary triple $e$, the three heights assigned to its endpoints are collinear as points $(t_i,\alpha_i)$; a pinned endpoint has height zero. Hence there is a unique affine function $f_e(z)=a_e+b_ez$ interpolating the three endpoint heights. At an active copy $w$ of class $i$, all incident functions $f_e$ have the same value at $t_i$. These equalities are exactly the direction-network constraints
+\[
+ (a_e-a_{e'})+t_i(b_e-b_{e'})=0
+\]
+on the star edges of $w$. At a pinned endpoint they are $f_e(t_i)=0$, exactly the constraint on the edge from $e$ to the ground vertex. Conversely, a realization of this pinned direction network defines the active height $\alpha_w$ as the common value $f_e(t_i)$ and assigns height zero to every pinned endpoint; the three points on each ordinary triple are collinear, so $T_0^t\alpha=0$. The constructions are inverse. Thus
+\[
+ \ker T_0^t\cong
+ \ker[\,B_{T,0}\mid\Lambda_TB_{T,0}\,],
+\]
+where $B_{T,0}$ is the incidence matrix with the ground column deleted. Taking dimensions gives
+\[
+ \rank T_0=r-2n+\rank[\,B_{T,0}\mid\Lambda_TB_{T,0}\,].
+\]
+
+For the primal kernel, take $x\in\ker T_0$. On an active-copy star rooted at $e_w$, put flow $c_{w,e}x_e$ on the oriented edge $e_w\to e$ for every non-root $e$. On a pinned endpoint of class $i$ in column $e$, put flow $-c_{i,e}x_e$ on the oriented edge $e\to0$. At each ordinary column vertex, the divergence is the negative of $x_e$ times the sum of its three affine-circuit coefficients, and its $t$-weighted divergence is the negative of $x_e$ times the corresponding first moment. Both vanish. The ground divergence also vanishes because the sum of all divergences in a graph is zero. This defines an element of $\ker B_T^t\cap\ker(B_T^t\Lambda_T)$.
+
+Conversely, for a simultaneous circulation, take at each column vertex the negative divergence contribution from each of its three endpoint stars or pin edges. The two circulation equations say that these three contributions have zero zeroth and first moments. They are therefore a unique scalar multiple of the affine-circuit coefficient triple. The scalar is $x_e$. Summing the endpoint contributions over any active-copy star gives zero, so the resulting $x$ satisfies every row equation of $T_0$. This recovers (13.6). Since the graph has $3n-r$ edges, the nullity of the stacked incidence matrix equals the nullity of $T_0$, yielding (13.7).
+
+For $c=0$, (13.8) is Theorem~\ref{thm:delta-moments} transported through $\Theta_T$. For $c=1$, the extra $z$-column in $\widetilde T$ is zero and the row $m_1-t_qm_0$ is also zero on that coordinate, so it can be deleted; the same transport gives the second equivalence.\\end{proof}
+
+\subsection{The unbounded noncubic 3-core and the general grouped rank}
+
+There is a related exact incidence description for the grouped rank-two completion Jacobian. Let $G=(L,R,E)$ be bipartite, with independent generic coordinates $t_i$ on $L$ and $s_j$ on $R$. Orient every edge from left to right. Let $B$ be the ordinary edge-vertex incidence matrix, with entries $+1$ at the left endpoint and $-1$ at the right endpoint. Define the endpoint-weighted incidence matrix $A$ by, for $e=(i,j)$,
+\[
+ A_{e,i}=s_j,\qquad A_{e,j}=-t_i,
+\]
+and zero elsewhere. Up to invertible sign changes on the right-vertex coordinate rows, the transpose of the normalized rank-two completion Jacobian is
+\[
+ J_G^t\ \sim\
+ \begin{bmatrix}B^t\\A^t\end{bmatrix}.
+\]
+Consequently its stress space has the exact description
+\[
+ \boxed{\ker J_G^t=\ker B^t\cap\ker A^t,\qquad
+ \rank J_G=|E|-\dim(\ker B^t\cap\ker A^t).}
+ \tag{13.10}
+\]
+This is a pair of sparse incidence operators, but unlike the repeated-direction matrix in (13.3), $A$ is not a diagonal rescaling of $B$: the weight at the left endpoint is $s_j$, while the weight at the right endpoint is $t_i$. This endpoint asymmetry is exactly the generic matrix-completion Jacobian, not an ordinary direction network.
+
+At a vertex $v$, the local stress equations are the two moments
+\[
+ \sum_{e\ni v}x_e=0,\qquad
+ \sum_{e=vw}\xi_w x_e=0,
+\]
+where $\xi_w$ is the opposite endpoint coordinate. For distinct generic neighbour coordinates, the local kernel has dimension $\max(0,\deg(v)-2)$. Degree at most two therefore peels, degree three leaves one scalar and permits the multiplicative gain propagation of Theorem~12.2, but degree four or more leaves at least two local degrees of freedom. An unbounded noncubic 3-core is thus an endpoint-weighted incidence-rank problem with growing-dimensional local stress spaces; the scalar gain-balance argument cannot be extended by assigning one gain scalar to each high-degree vertex. The fixed-interface theorem handles fixed $q,\Delta$ by its $2q$-row matrix. When either parameter grows, the minors of the interface matrix have growing top fan-in, and the bounded-top-fan-in PIT no longer yields a polynomial bound.
+
+\begin{proposition}[The smallest noncubic 3-core has two stresses]\label{prop:k34-stress}
+Among simple bipartite graphs with minimum degree at least three and at least one vertex of degree greater than three, the smallest example by number of vertices is $K_{3,4}$ (up to swapping the sides). Its rank-two completion Jacobian has rank $10$ and a two-dimensional stress space:
+\[
+ |E(K_{3,4})|=12,\qquad
+ \rank J_{K_{3,4}}=2(3+4-2)=10,\qquad
+ \dim\ker J_{K_{3,4}}^t=2.
+\]
+In particular, a rule assigning at most one stress dimension to a connected noncubic 3-core is false.
+\end{proposition}
+\begin{proof}
+For a simple bipartite graph with minimum degree at least three, both parts have size at least three. If the graph is noncubic, one part has size at least four, so there are at least seven vertices. With exactly seven vertices the part sizes are three and four; every vertex on the four-vertex side must be adjacent to all three vertices on the other side, forcing $K_{3,4}$. This proves minimality. The complete observation map for $K_{3,4}$ is the generic $3\times4$ matrix of rank at most two. The smooth rank-two determinantal variety has dimension $2(3+4-2)=10$, which is the Jacobian rank at a generic rank-two point. Since there are twelve observed entries, the stress dimension is two.\\end{proof}
+
+The grouped exceptional rank $H_*$ for four or more exceptional groups is, by Theorem~11.2, the rank of a normalized rank-two completion Jacobian on its incidence graph $\Gamma$. Thus (13.10) applies to that general grouped rank, but does not compute it: it is the original endpoint-weighted incidence rank problem. The repeated-direction duality (13.2) applies to the affine-circuit copy matrix in the three-exception quotient; it does not turn the endpoint-weighted matrix in (13.10) into a diagonal rescaling of an incidence matrix. No reduction from the general BCDZ potential matroid $P_{2,2}$ to the repeated-direction network is established. Tyomkyn's linear-representability implication remains conditional on representability of that specific potential matroid; the global Mason maximality counterexample does not settle it.
+
+The network in Theorem~\ref{thm:moment-direction} has a concrete finite representation. Its incidence matrix has $3n-r$ rows and $n+1$ columns; the stacked matrix has $2(n+1)$ rows, at most four nonzeros per column, and entries $0,\pm1,\pm t_i$. The moment functionals are recovered from a simultaneous circulation by reading the three endpoint divergences at each column, dividing by one nonzero coefficient $t_j-t_k$, and applying the explicit rows $m_0,m_1$ or $m_1-t_qm_0$. Thus the field is exactly $\mathbb Q(t_1,\ldots,t_h)$, no factor oracle or hidden basis is used, and witness conversion has rational-function degree at most one for the local stress coordinates before the final moment evaluation. The deterministic polynomial-bit problem is now precisely the rank/functional-image problem for this repeated-direction network. Its minors have unbounded top fan-in when $n$ grows, so the bounded-top-fan-in PIT used in the fixed-interface theorem does not apply. No deterministic polynomial-bit algorithm for the unrestricted $c=0,1$ case is claimed.
+
+A randomized polynomial-bit baseline is immediate and does not use a rank oracle. For $T_0$ and its moment augmentation $T_+=\begin{bmatrix}T_0\\M\end{bmatrix}$, every minor of order $s$ has degree at most $2s$ in the $t_i$ and coefficient height at most $s!6^s$. Choose the $t_i$ independently and uniformly from $\{1,\ldots,N\}$ and compute both specialized ranks over $\mathbb Q$ by fraction-free elimination. A nonzero generic maximal minor of either matrix vanishes with probability at most its degree divided by $N$; hence, with $N\geq 4(n+2)/\varepsilon$, both ranks are simultaneously correct with probability at least $1-\varepsilon$. The specialized entries have $O(\log N)\) bits and all intermediate minors have $O(s(\log s+\log N))$ bits, so the bit cost is polynomial. The output is a Monte Carlo value of $\delta$; a specialized kernel basis is not a basis over $\mathbb Q(t)$, and a rank drop at a sample is not a certificate of generic dependence. This does not derandomize the requested oracle.
+
+\subsection{A minimal failure of independent-direction sparsity}
+
+\paragraph{Case-specific randomized baseline.} The two-row augmentation described immediately above is the $c=0$ test: here $C=\varnothing$ and $\widetilde T=T_0$. For $c=1$ with $C=\{q\}$, the correct rank comparison is between $T_0$ and $[T_0;m_1-t_qm_0]$; the extra zero column of $\widetilde T$ and its zero entry in $m_1-t_qm_0$ are deleted first. The same degree, coefficient-height and Schwartz--Zippel bounds apply, since the single added row has entries of degree at most two and at most six monomials. Thus both boundary cases have a polynomial-bit Monte Carlo rank-increment algorithm, but neither has a deterministic derandomization here.
+
+\begin{proposition}[A $(2,2)$-tight repeated-direction network with a rank drop]\label{prop:repeated-direction}
+The eight-edge hypergraph of Proposition~\ref{prop:repeated} produces a coloured direction graph $D$ with eight vertices and fourteen edges. Its underlying multigraph is $(2,2)$-tight and is the union of two spanning trees, but its repeated-direction matrix
+\[
+ \begin{bmatrix}B^t\\B^t\Lambda\end{bmatrix}
+\]
+has rank $13$, not $14$. Its cycle-space intersection in (13.2) is one-dimensional. The example is minimal in the number $h$ of coordinate classes for the two-pair repeated-coordinate dependence pattern of Proposition~\ref{prop:repeated}: $h=7$ is necessary and attained.
+\end{proposition}
+\begin{proof}
+Write the eight hyperedge-vertices as $e_1,e_2,e_3,e_4,p_4,p_5,p_6,p_7$, where $e_1,\ldots,e_4$ are the four ordinary triples and $p_i=\{i,u,v\}$. The pin anchors have fixed coordinate values $\xi_u=0$ and $\xi_v=1$; the remaining colour labels carry the corresponding independent $t_i$. The coloured graph has the following edges:
+\[
+\begin{array}{c|l}
+\text{colour}&\text{edges of }D\\ \hline
+1&e_1e_3,\ e_2e_4\\
+2&e_1e_2\\
+3&e_1e_2\\
+4&e_3e_4,\ e_3p_4\\
+5&e_3e_4,\ e_3p_5\\
+u&p_4p_5,\ p_4p_6,\ p_4p_7\\
+v&p_4p_5,\ p_4p_6,\ p_4p_7
+\end{array}
+\tag{13.9}
+\]
+There are fourteen edges. They partition into the two spanning trees
+\[
+\begin{aligned}
+T_1={}&\{e_3e_4,e_3p_4,p_4p_5,p_4p_6,p_4p_7,e_1e_3,e_1e_2\},\\
+T_2={}&\{e_3e_4,e_3p_5,p_4p_5,p_4p_6,p_4p_7,e_2e_4,e_1e_2\},
+\end{aligned}
+\]
+where parallel edges are distinguished by colour. Thus the graph is $(2,2)$-tight. More generally, for any subset $F$ of hyperedge-vertices, the number of induced direction edges is at most
+\[
+ \sum_w\max(0,\deg_F(w)-1)
+ \leq 3|F|-|W_F|
+ \leq 2|F|-2,
+\]
+where $W_F$ is the set of copy-vertices incident with $F$ and the last inequality is the $(1,2)$-sparsity of $H_G$ from Proposition~\ref{prop:repeated}. Hence every induced subgraph satisfies the $(2,2)$ count.
+
+The affine-circuit matrix of Proposition~\ref{prop:repeated} has rank seven and eight columns, so its stress space is one-dimensional. The isomorphism (13.2) therefore makes the cycle-space intersection one-dimensional and the stacked incidence rank $14-1=13$. If the fourteen directions were independent generic directions, Whiteley's two-graphic-matroid union theorem would instead give rank fourteen from the two-tree partition. The repeated coordinate labels invalidate that replacement. Proposition~\ref{prop:repeated}, whose final paragraph proves $h\geq7$ for this two-pair dependence pattern, establishes the claimed minimality.\\end{proof}
+
+The result does not prove that the repeated-direction rank problem is NP-hard or that a deterministic polynomial-bit algorithm is impossible. It proves a narrower boundary: ordinary $(2,2)$-sparsity, even together with an explicit partition into two spanning trees and star-forest colour classes, is not a sufficient rank criterion once directions are repeated by coordinate class.
+
 \section{Formal verification and limitations}
 
-No Lean formalization or kernel receipt accompanies this manuscript. The proofs are written field-linear arguments. The fixed-interface algorithm uses the published Saxena--Seshadhri bounded-top-fanin identity-test theorem, with an explicit coefficient-height and modular-lifting conversion to bit complexity. The rank-two Jacobian statement and its equivalence with algebraic independence are inherited from the characteristic-zero model of the original problem. The affine-rigidity rank theorem is used only for the two one-sided generic-coordinate systems; it is not applied to the repeated-coordinate joint system.
+No Lean formalization or kernel receipt accompanies this manuscript. The proofs are written field-linear arguments. The fixed-interface algorithm uses the published Saxena--Seshadhri bounded-top-fanin identity-test theorem, with an explicit coefficient-height and modular-lifting conversion to bit complexity. The new direction-network dualities are proved by explicit stress/flow maps and do not use a symbolic-rank oracle. They characterize the unrestricted copy and $c=0,1$ residuals but do not derandomize their rank computation. The rank-two Jacobian statement and its equivalence with algebraic independence are inherited from the characteristic-zero model of the original problem. The affine-rigidity rank theorem is used only for the two one-sided generic-coordinate systems; it is not applied to the repeated-coordinate joint system.
 
-The manuscript has not received independent mathematical review or formal/model-alignment review. Prior-art assessment is partial. The cubic-core, copy-core and fixed-interface arguments are written proofs only and have not been independently reviewed or formally checked. No PDF has been built, no external submission has been made, and no claim of problem resolution or priority is advanced.
+The manuscript has not received independent mathematical review or formal/model-alignment review. Prior-art assessment is partial. The cubic-core, copy-core, fixed-interface and direction-network arguments are written proofs only and have not been independently reviewed or formally checked. The comparison with Whiteley's generic independent-direction matroid-union theorem is limited to the exact scope stated in §13; it does not apply to repeated coordinate directions. No PDF has been built, no external submission has been made, and no claim of problem resolution or priority is advanced.
 
 \section{Conclusion}
 
-The three-exception coupled quotient has an exact arbitrary-overlap formula and a necessary-and-sufficient moment test for its affine-motion correction. The correction vanishes for at least two common neighbours; for zero or one common neighbour, the unrestricted moment rank remains open. Deterministic polynomial-bit algorithms are available for the nested-incidence class (6.9) and, independently, for any reduced graph whose 3-core has a fixed number of bounded-degree noncubic vertices. The earlier at-most-two-exception matroid-union algorithm remains valid. The 3-core theorem gives an exact rank for cubic cores by gain balance. For repeated-coordinate matrices, copy-leaf peeling extracts the exact dual-matroid contribution. If the remaining copies all have degree two, the residual reduces to the gain-graph formula (12.10); a representative-support pivot condition gives full column rank even for a nonempty copy core. Moreover, when the number of balanced components and maximum representative-copy incidence are fixed, the remaining matrix $\bar C X$ has a deterministic polynomial-bit rank and stress-basis algorithm, including dependent cases. Higher-degree copy cores remain symbolic in general. For four or more exceptional groups, all coordinate-root spaces and their sum have deterministic polynomial-bit bases. The grouped exceptional rank is exactly a normalized rank-two completion Jacobian on an incidence graph, equivalently a two-axis bipartite rigidity matrix. The padding theorem makes its rank problem polynomial-time equivalent to unrestricted CSP-0003; it does not solve it. Tyomkyn's 2026 result refutes global Mason maximality, but the BCDZ potential matroid's equality with generic birigidity remains open. The complete $K_{4,4}$ example shows that the two-axis placement is not Laman-generic, and independent edge sets obey a necessary $(2,4)$ count. No hardness or impossibility result is claimed.
+The three-exception coupled quotient has an exact arbitrary-overlap formula and a necessary-and-sufficient moment test for its affine-motion correction. The correction vanishes for at least two common neighbours; for zero or one common neighbour, the unrestricted moment rank remains open. Sections 13.1--13.2 give exact repeated-direction cycle-space characterizations for arbitrary copy degrees and for the pinned $c=0,1$ moment matrix; they do not give a deterministic polynomial-bit rank algorithm for unbounded colour multiplicities. A minimal h=7 two-pair example shows that even a $(2,2)$-tight direction graph partitionable into two spanning trees can lose rank when directions repeat. Deterministic polynomial-bit algorithms remain available for the nested-incidence class (6.9), for the degree-two copy-core subclass with fixed balanced-component count and representative incidence, and for reduced graphs whose 3-core has a fixed number of bounded-degree noncubic vertices. The earlier at-most-two-exception matroid-union algorithm remains valid. The 3-core theorem gives an exact rank for cubic cores by gain balance. For unbounded noncubic 3-cores, the stress space is an endpoint-weighted incidence-kernel intersection; $K_{3,4}$ is the smallest noncubic simple 3-core and has stress dimension two, so a scalar gain per connected component is insufficient. For four or more exceptional groups, all coordinate-root spaces and their sum have deterministic polynomial-bit bases. The grouped exceptional rank is exactly a normalized rank-two completion Jacobian on an incidence graph, equivalently a two-axis bipartite rigidity matrix. The padding theorem makes its rank problem polynomial-time equivalent to unrestricted CSP-0003; it does not solve it. Tyomkyn's 2026 result refutes global Mason maximality, but the BCDZ potential matroid's equality with generic birigidity remains open. The complete $K_{4,4}$ example shows that the two-axis placement is not Laman-generic, and independent edge sets obey a necessary $(2,4)$ count. No hardness or impossibility result is claimed.
 
 \section*{Contributions and provenance}
 

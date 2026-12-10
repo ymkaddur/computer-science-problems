@@ -1,9 +1,25 @@
 # Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure
 
-**Version:** 0.6 working paper, 10 December 2026.
+**Version:** 0.7 working paper, 10 December 2026.
 **Linked problem:** CSP-0003.
 **Byline:** UNKNOWN / BYLINE_PENDING.
 **Proof:** WORKING_PROOF. **Lean:** NONE. **Independent review:** NONE. **Prior art:** PARTIAL. **PDF:** PDF_PENDING. **External status:** NOT_SUBMITTED.
+
+## v0.7 — exact repeated-direction characterizations
+
+For an arbitrary-degree labelled triple hypergraph, each copy of degree at least two contributes a star on its incident triples. Degree-zero copies are zero rows; degree-one copies force their unique incident stress coefficient to zero and contribute no star edge. Orient each star edge from root to leaf, with incidence entries +1 at the tail and -1 at the head. If B is the resulting incidence matrix and Lambda records the repeated coordinate on each star edge, then the stress space is exactly
+
+    ker C_H ≅ ker(B^T) ∩ ker(B^T Lambda),
+    rank C_H = |E| - m_D + rank([B^T; B^T Lambda]),
+    m_D = sum_w (deg(w)-1)_+.
+
+The inverse stress/flow map is proved explicitly by the two zero-moment equations at each triple and the zero total divergence on each copy-star. Equivalently, the second factor is the preimage of the graphic cycle space under Lambda; Lambda^{-1}Z means preimage, not an inverse matrix, since a fixed zero anchor makes Lambda singular. The matrix has 2|E| rows, m_D columns, at most four nonzeros per column, degree-r minors of coefficient height at most r!, and potentially exponentially many monomials. The map converts supplied witnesses in linear size, but does not compute a symbolic kernel basis or solve the unbounded rank problem.
+
+For c=0,1, the moment constraint matrix is separately represented by a pinned repeated-direction graph: active copies give stars, pinned endpoints give edges to a ground vertex. Its cycle-space intersection carries the exact moment correction: rank of two functionals for c=0, and vanishing of m1-t_q m0 for c=1. The Monte Carlo baseline uses [T0;M] only for c=0; for c=1 it uses [T0;m1-t_qm0] after deleting the zero coordinate. No deterministic derandomization is claimed.
+
+The h=7 two-pair example induces a (2,2)-tight direction graph partitionable into two spanning trees but with repeated-direction rank 13 rather than 14. It is minimal in the number of generic coordinate classes for that pattern, with two fixed pin anchors 0 and 1. This falsifies direct substitution of Whiteley's independent-direction two-forest criterion.
+
+The unbounded noncubic 3-core is an endpoint-weighted incidence-kernel intersection, not the repeated-direction diagonal rescaling. K_{3,4} is the smallest noncubic simple 3-core and has stress dimension two. The grouped rank remains equivalent to the original rank-two completion Jacobian and hence to unrestricted CSP-0003 by the existing padding reduction. Li's 2026 unit-norm tight-frame Rado theorem is cited as methodological precedent only; its hypotheses do not match CSP-0003. BCDZ P_{2,2} representability remains open; Tyomkyn's representability theorem is conditional on that premise, and the global Mason maximality refutation does not settle it.
 
 The manuscript proves an exact arbitrary-overlap formula for the three-exception quotient in rank-two generic matrix completion. It first expresses the coupled intersection through three affine-circuit ranks and an affine-motion correction of dimension at most two, then absorbs that correction into a second glued circuit rank with two anchor pairs, giving `dim(S_A intersect S_B)=r_A+r_B-r_Delta`. The correction is characterized by necessary-and-sufficient rank-increment tests for `c=0,1`; these are exact but still require symbolic ranks. For `c>=2`, `delta=0`. A further nested-incidence condition gives a deterministic polynomial-bit three-exception algorithm through three `(1,2)`-sparsity matroid ranks. The earlier at-most-two-exception matroid-union algorithm is retained with its precise degree assumptions.
 
