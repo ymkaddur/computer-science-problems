@@ -1,7 +1,7 @@
 {
-  "title": "Gain-graph quotients and bounded ternary cores in rank-two matrix completion",
+  "title": "Combinatorial closure and gain-graph quotients in rank-two matrix completion",
   "slug": "gain_quotients_rank_two_completion",
-  "version": "0.1",
+  "version": "0.2",
   "date": "2026-12-10",
   "problem_ids": [
     "CSP-0003"
@@ -28,17 +28,46 @@
     },
     {
       "id": "thm4",
-      "scope": "Pairwise-disjoint five-block MDS exclusion for dimensions (3,3,2,2,2) and span six, including eight-row instances"
+      "scope": "Independent restricted rederivation of five-block MDS exclusion, earlier stronger working result credited; not new priority"
+    },
+    {
+      "id": "thm5",
+      "scope": "Deterministic polynomial-bit ground closure and exact failure indicator for arbitrary generic coordinate sections"
+    },
+    {
+      "id": "thm6",
+      "scope": "Sufficient terminal non-coordinate step criterion with polynomial-bit arithmetic-circuit basis formation"
+    },
+    {
+      "id": "prop1",
+      "scope": "Realizable five-section counterexample to ground-generated pair closure; exact nullity zero"
+    },
+    {
+      "id": "thm7",
+      "scope": "Repeated binary saturation and fixed ternary span; equality for span at most two; bounded PIT under uniform-collision hypothesis; exact effective binary oracle by projection ranks without uniform collisions"
+    },
+    {
+      "id": "thm8",
+      "scope": "Unbounded ternary span via two-owner port splitting and attached unowned components; deterministic rank and potential equality with no PIT"
+    },
+    {
+      "id": "composition",
+      "scope": "Earlier scalar boundary law combined with expanded local rank oracles, supplied or deterministically constructed tested decomposition"
     }
   ],
   "formal_verification": "NOT_RUN",
   "independent_review": "NONE",
   "priority": "PARTIAL",
   "source_commit": null,
+  "previous_edition_commit": "98ee9be5c9f7fc5a6eda1f4db4c23b526a4fb45a",
+  "source_files": ["main.tex", "continuation_v02.tex", "references.bib"],
+  "provenance": "AI-assisted written research under human direction; no asserted human author; previous priority and scope corrected in main and continuation",
   "predecessor_commit": "5a80b73b36a0da9336dcd548c4321f8349069e9b",
   "limitations": [
-    "Common-neighbour regime for first three theorems",
-    "Exponent depends on ternary count",
+    "Common-neighbour regime for direct gain and port algorithms, or a verified local composition",
+    "Bounded-span PIT exponent depends on span; port-splitting theorem has no span bound",
+    "General non-coordinate iterated closure is not solved; exact ground failure detection and sufficient terminal tests only",
+    "Unrestricted multi-owner ternaries remain open",
     "No general representability, PIT or P versus NP result",
     "No compiled PDF"
   ]
