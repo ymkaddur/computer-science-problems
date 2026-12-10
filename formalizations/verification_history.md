@@ -993,3 +993,22 @@ finite-extension DVR theorem is claimed from this audit. In particular, the
 generic local-field class and the existence theorem for a characteristic-zero
 DVR quotient presentation do not by themselves provide an effective Lean
 construction of `O_K` for an arbitrary finite extension of `Q₂`.
+
+## Final post-integration exact-source receipts — 2026-12-10
+
+After promotion into the `GramCertificates` roots and PR branch integration,
+the exact current sources were checked again under the same 768 MiB / one
+thread lease:
+
+- `BinaryGraphGramTransfer.lean`: success at 00:17:19 UTC; congruence uses
+  `[propext]`, minimum-driven transfer uses `[propext, Classical.choice,
+  Quot.sound]`.
+- `BinaryImproperTransferComposition.lean`: success at 00:16:55 UTC; uses
+  `[propext, Classical.choice, Quot.sound]`.
+- `SmithTwoByTwoCertificate.lean`: success at 00:17:07 UTC; effective 2-by-2
+  reduction uses `[propext, Quot.sound]`.
+
+All three exact-source runs report `lean_status=0`, memory cap
+`805306368` bytes, one Lean thread and the shared cgroup-v2 lease. None reports
+`sorryAx` or a project-specific axiom. These receipts do not certify the
+separate p-adic import probes or any unbuilt higher-rank/terminal module.
