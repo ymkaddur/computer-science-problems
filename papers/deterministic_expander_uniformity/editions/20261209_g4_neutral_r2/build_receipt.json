@@ -1,0 +1,54 @@
+{
+    "paper_id":  "PAP-0009",
+    "edition":  "20261209_g4_neutral_r2",
+    "status":  "MATCHED_AND_REGISTERED",
+    "built_utc":  "2026-12-09T22:31:21.0852983Z",
+    "source":  {
+                   "git_blob":  "3100755cc7ef5ecaf2336b7ba3473d9112f18ca2",
+                   "path":  "papers/deterministic_expander_uniformity/editions/20261209_g4_neutral_r2/main.tex",
+                   "sha256":  "75052519c1f1cdcebd0a45780cee33c22fa0a2daea0fbd5eafe1ce30091bcde4",
+                   "previous_neutral_source_sha256":  "eba0c8ec0e7c86026e06534b044e9a8d69cabb1dce71130482ccd992d704fd8b"
+               },
+    "build":  {
+                  "exit_codes":  [
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                  "log_sha256":  "138ef2aff71344174eb1e9faf4b7cf6987592da788d99286551bafa7fa7d423a",
+                  "command":  "pdflatex --disable-installer -interaction=nonstopmode -halt-on-error -file-line-error main.tex x3; package installation disabled",
+                  "package_installation":  "DISABLED",
+                  "source_date_epoch":  "1796853600",
+                  "engine":  "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)"
+              },
+    "pdf":  {
+                "rendered_dpi":  100,
+                "path":  "papers/deterministic_expander_uniformity/editions/20261209_g4_neutral_r2/main.pdf",
+                "page_count":  5,
+                "font_count":  6,
+                "rendered_page_sha256":  [
+                                             "9baac03ef805443934ea24c68ffd76fa8e1530f29d9569c8767d86d1c3675e60",
+                                             "1d58661c424d9a70ef3897104bb64c9ec60b1669ef4848e91d4f41508025d719",
+                                             "d01f1c54f0fe95cfc623b138d6637acd06c7c1cd2d08c376131b7df4db4e842d",
+                                             "0902aab96d869361fd922bbd52f8acbbd7bd73f6febf50bbda4dde219b375c1b",
+                                             "631f0b11f707683d989bb64937c97b5ece2e635e91a84b2c3c03b4edfee55f02"
+                                         ],
+                "sha256":  "79ab9094687bafb9032dae27ea8ed8c1587e5adbeec58398ffc75538c3e1d784",
+                "bytes":  171649,
+                "unembedded_font_count":  0,
+                "git_blob":  "d180316a4159b9a2d3ca89e75cb74cc9bcc1e298",
+                "page_size":  "A4"
+            },
+    "checks":  {
+                   "pdffonts":  true,
+                   "role_labels_absent_from_all_pdf_text":  true,
+                   "page_count_matches":  true,
+                   "first_page_author_neutral":  true,
+                   "overfull_hbox_count":  0,
+                   "pdfinfo":  true,
+                   "all_fonts_embedded":  true,
+                   "unresolved_references":  0,
+                   "all_pages_rasterized":  true
+               },
+    "note":  "r2 source adjusts only the LaTeX emergency stretch from 3em to 10em to remove a 2pt overfull box; mathematical content and byline are unchanged. Failed first build preserved under build_attempts/0001_overfull_hbox."
+}

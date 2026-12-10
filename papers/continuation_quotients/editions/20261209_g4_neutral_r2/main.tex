@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\title{Continuation Quotients and the Cost\\of Late Side Information}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We distinguish a representation sufficient for current readouts
+from one sufficient for every permitted future transformation.
+For finite linear systems the latter is the classical observability
+quotient. We study exact one-shot encoding of that quotient when the
+decoder receives one of several linear side-information maps after
+encoding. We give rank and projective-direction bounds, sharp
+examples with the same individual uncertainty dimension but
+arbitrarily different common code size, and a criterion for when
+linear projections of the observable quotient suffice. We also give
+counterexamples separating reconstruction geometry and aggregate
+loss from functional equivalence. The proofs are elementary
+deductions in specified models; priority and full formal verification
+remain unresolved.
+\end{abstract}
+
+\section{Scope and related work}
+A representation is useful only relative to the functions it must
+preserve, the admissible future operations, and the information
+available to its decoder. Zero-error side information is classically
+characterized by a confusability graph \cite{witsenhausen};
+index coding with coded side information studies related linear
+constraints \cite{indexcoding,codedside}. The linear continuation
+construction below is a form of switched-system observability.
+Neither the coloring equivalence nor observability is claimed new.
+Our aim is to connect these precisely to conditional encoding,
+resource accounting, and explicit distinctions between static
+and dynamically sufficient quotients. The mathematical arguments
+do not concern any particular learned model or empirical capability.
+
+\section{Continuation quotient over a finite field}
+Let \(V=\F_q^n\), with linear endomorphisms \(A_1,\ldots,A_m\)
+and a linear observation \(C:V\to\F_q^p\). For a finite word \(w\)
+of endomorphism indices, \(A_w\) is the corresponding product,
+in chronological application order, with the empty product equal
+to the identity. Put
+\[
+ K=\bigcap_w\ker(CA_w),\qquad W=V/K,\qquad
+ r=\dim W,\qquad \pi:V\to W.
+\]
+We require a deterministic stored state, an update for each
+index, and exact observation after every finite word including
+the empty word. All initial vectors are allowed. The entire
+persistent information is the stored state, and the future word
+is supplied sequentially.
+\begin{theorem}
+The minimum number of states is exactly \(q^r\).
+The quotient \(W\) has well-defined induced transitions and output.
+The row space
+\(\spn\{\text{rows of }CA_w:w\text{ finite}\}\) has dimension \(r\)
+and is computable by finite invariant-space closure.
+\end{theorem}
+\begin{proof}
+Two vectors with the same stored state produce equal observations
+after every common word by determinism; their difference is in
+\(K\). Thus at least one distinct state is necessary per coset.
+Conversely \(A_jK\subseteq K\), since applying any observation
+after \(A_j\) is one of the tested words. Hence each \(A_j\)
+descends to \(W\), and \(C\) descends because the empty word
+is included. This yields exactly \(q^r\) states. For the closure,
+start with the span of the rows of \(C\); repeatedly add all
+right-products of current row-space basis elements by each \(A_j\).
+Equality at any stage implies invariance and hence no later increase.
+Every strict inclusion increases dimension, so at most \(n\)
+strict inclusions occur. The final row space annihilates precisely
+\(K\).
+\end{proof}
+A present output of rank one need not have a one-dimensional
+continuation quotient. For example, take \(C(x)=x_1\) and a cyclic
+coordinate shift on \(\F_q^n\). The first \(n\) successive reads
+recover all coordinates. Conversely a redundant coordinate can be
+removed exactly when it lies in the common unobservable subspace.
+The closure computation does not by itself account for acquiring
+the operators or the input vector.
+
+\section{A quotient with late linear side information}
+Let \(S_i:V\to U_i\), \(1\le i\le m\), be linear maps known to
+the encoder as a family, but the selected index is revealed only
+to the decoder. A fixed encoding \(E:V\to\mathcal M\) must permit
+the decoder to recover \(\pi(x)\) from \(E(x),i,S_i x\) for every
+\(x,i\). This is a one-shot problem: once recovered, the quotient
+supports the preceding continuation system without more side
+information. The cost of the \(S_i x\) is deliberately kept separate.
+Set \(L_i=\pi(\ker S_i)\le W\) and \(r_i=\dim L_i\).
+
+\begin{theorem}[Known versus late context]
+If the index is known to the encoder, exactly \(q^{r_i}\)
+messages suffice and are necessary for context \(i\).
+For a common encoder depending only on \(\pi(x)\), the optimal
+number of messages is the chromatic number of the graph on
+\(W\) with edges \(u\ne v\) when
+\(u-v\in\bigcup_i L_i\).
+For an arbitrary encoder on \(V\), the analogous graph on \(V\)
+has edges \(x\ne y\) when \(x-y\in\ker S_i\) and
+\(\pi(x-y)\ne0\) for some \(i\).
+\end{theorem}
+\begin{proof}
+On a fiber \(S_i x=s\) the possible quotient values form an affine
+translate of \(L_i\). All \(q^{r_i}\) distinct values need distinct
+messages. A linear map on \(W\) injective on \(L_i\) into
+\(\F_q^{r_i}\) suffices: for every side-information fiber the
+message determines the unique quotient value. Such a map exists
+by extending a basis of \(L_i\) to a basis of \(W\).
+For a common quotient encoder, two quotient values are confusable
+precisely when their difference is a nonzero element of some
+\(L_i\). In fact a lift of this difference in \(\ker S_i\), added
+to a lift of the first quotient value, gives an actual pair
+with equal \(S_i\). Conversely equal \(S_i\) implies that difference
+condition. Correct codes therefore give proper colorings; a
+coloring determines at most one quotient value on every fiber,
+so it defines a decoder. Without the quotient restriction, apply
+the same argument directly to pairs in \(V\). This is the usual
+zero-error coloring principle, stated with the desired output
+rather than the entire original input.
+\end{proof}
+An encoder restricted to the quotient may be strictly suboptimal.
+Let \(V=\F_q^{r+1}\), \(W=\F_q^r\) with \(r\ge2\), and
+\(\pi(x,c)=x\). For each line in \(W\) choose a nonzero
+representative \(v_i\), and take \(\ker S_i=\spn\{(v_i,1)\}\).
+The quotient uncertainty spaces \(L_i\) range over every line,
+so any quotient-only encoder must distinguish every pair in \(W\)
+and needs \(q^r\) messages. However the arbitrary encoder
+\(E(x,c)=c\) uses only \(q\) messages and suffices: on any fiber
+of \(S_i\), the difference between two inputs is
+\(\lambda(v_i,1)\), and knowing \(c\) determines \(\lambda\).
+At least \(q\) messages are needed by the fixed-context lower
+bound. The coordinate discarded by the functional quotient
+therefore provides an exact coding advantage in the presence
+of these particular external observations. We make the
+quotient restriction explicit whenever used.
+
+\section{Linear common encoders and projective uncertainty}
+Write \(\mathcal D\) for the set of one-dimensional subspaces
+of \(W\) contained in at least one \(L_i\), and let \(D=|\mathcal D|\).
+For \(s=0\) a linear map into \(\F_q^0\) is the zero map.
+\begin{theorem}
+A quotient-linear encoder \(H:W\to\F_q^s\) works if and only if
+\(\ker H\cap L_i=\{0\}\) for all \(i\).
+Consequently its minimum possible output dimension is
+\[
+ s_{\rm lin}=r-\max\{\dim T:T\le W,\ T\cap L_i=\{0\}\ \forall i\}.
+\]
+It satisfies
+\[
+ \max_i r_i\ \le s_{\rm lin}\le
+ \min\{r,\lfloor\log_q D\rfloor+1\}\quad(D>0).
+\]
+If \(D=0\), then \(s_{\rm lin}=0\).
+\end{theorem}
+\begin{proof}
+The kernel condition is exactly injectivity on every possible
+quotient-value fiber of each side map, as in the previous theorem.
+Every eligible kernel has a quotient projection; redundant output
+coordinates can be dropped, proving the dimension formula.
+Each restriction to \(L_i\) must be injective, proving the lower
+bound. For a uniformly random \(s\)-by-\(r\) matrix over \(\F_q\),
+each fixed nonzero vector is killed with probability \(q^{-s}\).
+One representative per projective direction suffices since the map
+is linear. The union bound gives failure probability at most
+\(Dq^{-s}\). Thus a good map exists when \(q^s>D\).
+The identity always works, and \(D=0\) needs no message.
+\end{proof}
+The number \(D\) is at most
+\(\sum_i(q^{r_i}-1)/(q-1)\), but overlap among the uncertainty
+subspaces can reduce it dramatically. If every \(r_i\le a\)
+and \(m(q^a-1)/(q-1)<q^a\), a code of dimension \(a\)
+suffices. This is a sufficient condition, not a converse.
+Computing \(D\) by explicit enumeration may itself be expensive;
+the existence bound is not a claim about a fast algorithm for
+the minimum code.
+
+\begin{corollary}[Sharp separation for identical local dimensions]
+For \(W=V=\F_q^r\), consider any nonzero one-dimensional
+uncertainty spaces \(L_i=\ker S_i\).
+If the \(L_i\) are the coordinate lines, one field symbol
+suffices for a common linear or nonlinear code.
+If the \(L_i\) range over every line in \(V\), the common
+encoder needs \(q^r\) messages even without a linearity restriction.
+Each fixed context needs exactly \(q\) messages in both examples.
+\end{corollary}
+\begin{proof}
+The sum of coordinates is injective on each coordinate line,
+and one varying symbol is necessary. For all lines, every pair
+of distinct inputs lies in some common side-information fiber.
+The confusability graph is complete, forcing an injective encoder.
+The individual costs follow from the known-context theorem.
+\end{proof}
+More generally, if \(\bigcup_iL_i\) is a subspace \(L\),
+the quotient graph is a disjoint union of cliques on cosets of \(L\).
+Its chromatic number is \(q^{\dim L}\), attained by any linear
+projection injective on \(L\). The same small conditional
+description in one context is therefore not a sufficient guarantee
+for a common representation across unknown future contexts.
+
+\section{Acquisition and two-part descriptions}
+Suppose an unknown vector is available through a specified family
+of linear tests \(P_j\). With a fixed linear side map \(S\),
+a deterministic adaptive algorithm computing a linear target
+\(\pi\) exactly on all inputs admits a fixed sufficient query
+list whenever feasibility depends only on the list. Follow the
+algorithm on the zero vector: every vector annihilated by \(S\)
+and these \(P_j\) has the same transcript, so must lie in
+\(\ker\pi\). Conversely this kernel inclusion determines
+\(\pi(x)\) from the indicated tests and \(Sx\).
+This standard zero-transcript argument holds for a more general
+homomorphic observation model. It is not a novelty claim.
+In particular, on \(\F_2^n\), the scalar parity target has
+a two-valued output, but acquisition via individual coordinate
+tests requires all \(n\) coordinates: any missing coordinate can
+change parity while keeping the observed transcript unchanged.
+The encoding-size lower bound and the acquisition lower bound
+refer to different resources.
+
+For a separate description model, let \(\mathcal X\) be a finite
+set of objects modulo the exact desired functional equivalence.
+If one common decoder has a fixed-length description of \(B\)
+bits and it is chosen jointly with fixed-length per-object codes
+of \(b_1,\ldots,b_k\) bits, then at most
+\(2^{B+\sum_j b_j}\) ordered \(k\)-tuples can be recovered.
+Thus representing all of \(\mathcal X^k\) requires
+\[
+ B+\sum_j b_j\ \ge k\log_2|\mathcal X|.
+\]
+This follows just by counting complete descriptions, assuming a
+fixed interpreter and no other object-dependent inputs. If the
+interpreter, shapes, code lengths, architecture identifiers,
+ordering, or other side information vary, their information
+must be included or the universe must be conditioned on them.
+A shared decoder may amortize information across a restricted
+family or distribution; the count does not imply that every
+specific family is incompressible. It also says nothing about
+the time to form the decoder, encode, or evaluate. A full cost
+comparison should account for all those terms separately.
+
+\section{Counterexamples to proxy equivalence}
+For scalar factors \(a,b>0\), the functional observable \(f(a,b)=ab\)
+is invariant under \((a,b)\mapsto(ta,b/t)\), \(t>0\).
+The orbit of product \(p>0\) contains \((R,p/R)\) for every \(R>0\).
+For distinct products \(p,p'\), the infimum of Euclidean distances
+between their two orbits is zero because
+\[
+ \|(R,p/R)-(R,p'/R)\|=|p-p'|/R\longrightarrow0.
+\]
+Thus a naive minimum distance between noncompact symmetry orbits
+need not separate functions. The same issue arises for matrix
+factorizations \(UV\): use pairs \((R I,M/R)\) for distinct square
+matrices \(M\) under unrestricted scaling. This is a gauge
+counterexample, not a statement about a particular learned latent.
+Canonical balanced scalar factors give a genuine distance
+\(\sqrt 2|\sqrt p-\sqrt{p'}|\) on positive products, but controlling
+its relation to output error requires scale bounds.
+
+An aggregate loss need not identify the function either.
+For a uniform binary target, log loss averaged over the two
+outcomes is invariant under swapping the predicted probabilities
+\(p,1-p\). Predictions \((p,1-p)\) and \((1-p,p)\) have
+identical aggregate log loss, yet their total variation distance
+is \(|2p-1|\), arbitrarily near one. Such examples concern the
+insufficiency of a scalar certificate, and motivate checking the
+required observation family directly. They provide no method for
+substituting or evading a required evaluation.
+
+\section{Research questions and verification}
+The exact common-code rate for powers of a confusability graph
+belongs to the classical zero-error coding programme. Relevant
+further questions are: when is the optimal common quotient code
+linear for a structured arrangement of subspaces; how much can
+a nonlinear encoding on \(V\) save over a quotient-only encoding;
+and what changes if only a uniformly accurate approximate
+continuation is required? Our bounds distinguish these problems;
+none is asserted to be an established unresolved problem without
+an independent literature audit. The finite-field proofs do not
+extend to continuous spaces by a cardinality argument. A
+candidate Lean file isolates the kernel obstruction, closure
+invariance and count for finite descriptions; no compiled
+formalization of the full theorems is claimed.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

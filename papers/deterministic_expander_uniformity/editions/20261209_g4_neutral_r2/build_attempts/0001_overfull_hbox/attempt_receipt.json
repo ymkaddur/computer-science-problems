@@ -1,0 +1,15 @@
+{
+    "attempt":  "0001",
+    "status":  "BUILD_FAILED_OVERFULL_HBOX",
+    "source_sha256":  "eba0c8ec0e7c86026e06534b044e9a8d69cabb1dce71130482ccd992d704fd8b",
+    "pdf_sha256":  "37c288d3c99fc652193bcf39f7b2b626f7c2d6d1361dc73bb922fc058c101f21",
+    "log_sha256":  "20e3719ccb9b24269904738bb48e936f02693231faa27bcd807ab2060a7cb296",
+    "pdflatex_exit_codes":  [
+                                0,
+                                0,
+                                0
+                            ],
+    "overfull_hbox_count":  1,
+    "largest_overfull_pt":  2.00955,
+    "note":  "The first r2 build compiled but failed the professional-layout gate due to a 2.00955pt overfull box in the long TV-to-Q paragraph. Preserved here; no MATCHED_AND_REGISTERED credit."
+}

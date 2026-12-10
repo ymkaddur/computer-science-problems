@@ -1,0 +1,91 @@
+﻿{
+    "status":  "KERNEL_VERIFIED_RATIONAL_ABSOLUTE_VALUE_AUXILIARY",
+    "source":  "formalizations/Scientific/Inference/FinitePacketRatAbsCore.lean",
+    "source_sha256":  "c2cbd9a2881d27d294859f0ab20cc3cda248b752725291981b812e4655ac7590",
+    "execution_worktree":  "QLA_CS_LAB_4_B_20261209/publication_worktree",
+    "lean_toolchain":  "leanprover/lean4:v4.33.1",
+    "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+    "mathlib_imports":  false,
+    "imports":  [
+                    "Init",
+                    "Scientific.Inference.FinitePacketListSumCore",
+                    "Scientific.Inference.FinitePacketRatCore"
+                ],
+    "manifest_sha256":  "5536d9c7a86597563f44e19e65b23f8718fb89167e8fed1bedc6e7a10c37d408",
+    "started_utc":  "2026-12-10T01:11:06.563731721Z",
+    "finished_utc":  "2026-12-10T01:11:13.634575142Z",
+    "exit_code":  0,
+    "limits":  {
+                   "memory_bytes":  805306368,
+                   "threads":  1,
+                   "warning_as_error":  true,
+                   "cpu_seconds":  27,
+                   "pids":  32,
+                   "wall_seconds":  28,
+                   "memory_swap_bytes":  0,
+                   "controller":  "systemd-user-cgroup-v2"
+               },
+    "verified_declarations":  [
+                                  "ratAbs_add_le",
+                                  "ratAbs_nonneg",
+                                  "ratAbs_pos",
+                                  "ratAbs_bounds",
+                                  "ratAbs_mul_of_nonneg",
+                                  "sumList_nonneg",
+                                  "sumList_single_le",
+                                  "sumList_mul_left",
+                                  "sumList_abs_le"
+                              ],
+    "axioms":  {
+                   "sumList_nonneg":  [
+                                          "propext",
+                                          "Classical.choice",
+                                          "Quot.sound"
+                                      ],
+                   "ratAbs_nonneg":  [
+                                         "propext",
+                                         "Quot.sound"
+                                     ],
+                   "ratAbs_pos":  [
+                                      "propext",
+                                      "Classical.choice",
+                                      "Quot.sound"
+                                  ],
+                   "ratAbs_add_le":  [
+                                         "propext",
+                                         "Classical.choice",
+                                         "Quot.sound"
+                                     ],
+                   "ratAbs_mul_of_nonneg":  [
+                                                "propext",
+                                                "Classical.choice",
+                                                "Quot.sound"
+                                            ],
+                   "sumList_abs_le":  [
+                                          "propext",
+                                          "Classical.choice",
+                                          "Quot.sound"
+                                      ],
+                   "sumList_single_le":  [
+                                             "propext",
+                                             "Classical.choice",
+                                             "Quot.sound"
+                                         ],
+                   "sumList_mul_left":  [
+                                            "propext",
+                                            "Classical.choice",
+                                            "Quot.sound"
+                                        ],
+                   "ratAbs_bounds":  [
+                                         "propext",
+                                         "Classical.choice",
+                                         "Quot.sound"
+                                     ]
+               },
+    "sorryAx_absent":  true,
+    "log":  "formalizations/Scientific/Inference/FinitePacketRatAbsCore.check.log",
+    "log_sha256":  "c4d0b72f354614f702932e18f84fc936f65bbdabec54b526b6d0bde04bca0ebd",
+    "scope_limit":  "Rational absolute-value inequalities and finite-list absolute-sum bounds over Lean Rat. This does not instantiate arbitrary real transition probabilities, stationary existence/normalization, occupation charts, entropy inequalities, or the principal CSP-0028 theorem.",
+    "lease_acquired_and_released":  true,
+    "command":  "powershell.exe -NoProfile -ExecutionPolicy Bypass -File run_one_module_bounded.ps1 -Module FinitePacketRatAbsCore -ManifestName manifest_csp0028_rat_abs_core.txt"
+}

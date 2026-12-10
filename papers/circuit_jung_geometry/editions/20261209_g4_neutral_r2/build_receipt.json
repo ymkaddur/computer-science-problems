@@ -1,0 +1,62 @@
+{
+    "paper_id":  "PAP-0004",
+    "edition":  "20261209_g4_neutral_r2",
+    "status":  "MATCHED_AND_REGISTERED",
+    "built_utc":  "2026-12-09T22:26:12.9795347Z",
+    "source":  {
+                   "git_blob":  "bbd7c1479bb463910d63ff18743c08b9eaec460d",
+                   "path":  "papers/circuit_jung_geometry/editions/20261209_g4_neutral_r2/main.tex",
+                   "sha256":  "9dcda1c2178f52d110691f38cd99cc03d7ce7dee4bc07dee9225c019a2e8966b",
+                   "previous_neutral_source_sha256":  "9dcda1c2178f52d110691f38cd99cc03d7ce7dee4bc07dee9225c019a2e8966b"
+               },
+    "build":  {
+                  "exit_codes":  [
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                  "lean_or_math_state":  "unchanged",
+                  "log_sha256":  "c20a11435bd252423db75ddd376b984673b81ee943c2d2c4e98b63e5c64206b9",
+                  "package_installation":  "DISABLED",
+                  "engine":  "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
+                  "source_date_epoch":  1796853600,
+                  "biber_exit":  null,
+                  "bibtex_exit":  null,
+                  "command":  "pdflatex --disable-installer -interaction=nonstopmode -halt-on-error -file-line-error main.tex x3; optional Biber/BibTeX; package installation disabled"
+              },
+    "pdf":  {
+                "rendered_dpi":  100,
+                "path":  "papers/circuit_jung_geometry/editions/20261209_g4_neutral_r2/main.pdf",
+                "extracted_text_sha256":  "fc27fc323681e7a64614dc34d6404fe34637adb82884bcfe09159bac8be5c243",
+                "page_count":  9,
+                "font_count":  16,
+                "rendered_page_sha256":  [
+                                             "6881ccc2e6f6f6fe0c5b8655267cd55941dd48eefd814e77abad265b8a281390",
+                                             "83f0e9a8738b8368299bf7c499d099cf5ec359a94e66481d794497f171bd38b7",
+                                             "3f2aaf420f1954f187044e51e70be0c29bfcf7fde13343480206e44a19c209e8",
+                                             "c11269145c3241b5fa322e60702673536264a30d73812078c3c007596b282e6c",
+                                             "4d1ddc797e71de80ce18592ee7bd16acf0505027025f1864cc631ec122829f21",
+                                             "5e3c9a497debc55512b27542a0f607e932c5e5d656247d0396c1ef2584ec8eb0",
+                                             "fdbba69c9a823d29a94ca88a6f0e63615acf10444e2e025bfffafbb7dc292001",
+                                             "55317ef4cb56fc26e14265749ba10912be2fcee33ef15122ba8828ce35bc9731",
+                                             "7d7239e1f02aa779876d23080f02bef0fc1fba5f30ee82552936ebb09a943290"
+                                         ],
+                "sha256":  "ebe34b68b6f0c732532f6ce5b40106ce64a050e6aa7a256061244b5fd57e44ad",
+                "bytes":  237538,
+                "unembedded_font_count":  0,
+                "git_blob":  "d3e20de97eab54fc95c3ceabbdcb43a489083246",
+                "page_size":  "A4"
+            },
+    "checks":  {
+                   "pdffonts":  true,
+                   "role_labels_absent_from_all_pdf_text":  true,
+                   "page_count_matches":  true,
+                   "first_page_author_neutral":  true,
+                   "overfull_hbox_count":  0,
+                   "pdfinfo":  true,
+                   "all_fonts_embedded":  true,
+                   "unresolved_references":  0,
+                   "all_pages_rasterized":  true
+               },
+    "note":  "Rebuilt r2 from the current neutral TeX source because the earlier neutral-edition receipt SHA-256 did not match its source snapshot. Earlier neutral PDF/receipt preserved at the prior edition path; original historical edition also preserved."
+}

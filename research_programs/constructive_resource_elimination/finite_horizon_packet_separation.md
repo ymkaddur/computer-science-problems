@@ -169,3 +169,20 @@ the end-to-end lower proof. Finite Markov-chain decomposition, stationary
 probability rows and the finite linear algebra used here are standard;
 the claimed contribution is their assembly into the earlier sparse
 chart and a finite-horizon decision certificate.
+
+## 5. Generation-5 reader-specific refinement
+
+The later [reader-specific Poisson certificate](finite_reader_poisson_certificate.md)
+strengthens the proof-economy conclusion for a fixed decision event. Instead
+of bounding the complete class row in \(L^1\), it solves
+\((I-M_j)h_j=g_j-(\sigma_jg_j)\mathbf1\) and pairs the finite class residual
+directly with \(h_j\). The resulting bound
+\[
+ \left|b_Hg-\sum_j\beta_j\sigma_jg_j\right|
+ \le \frac{2X+\kappa(X+2)}H
+\]
+uses only the oscillations of the finite Poisson solutions. The final
+limsup-to-horizon contradiction therefore does not require the reverse-chain
+minimum edge, minimum stationary coordinate, or full total-variation packet
+estimate. The common stationary rows and class masses, sparse entropy
+alternative, source-model alignment and formal composition remain necessary.

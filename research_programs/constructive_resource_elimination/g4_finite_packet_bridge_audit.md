@@ -1,0 +1,30 @@
+
+## Bounded kernel evidence added on 10 December 2026
+
+Three exact-source, Mathlib-free auxiliary modules now have bounded Lean 4.33.1 receipts:
+
+1. FinitePacketListSumCore.lean proves finite-list sum distributivity and double-sum interchange over an explicit additive commutative monoid. The exact source SHA-256 is f6aa7770233a4258d2d9971c6391eb589373e5cdeb6f8dd09f2aef85e7605bfb; the independent D audit exited 0, and both printed axiom lists are empty.
+2. FinitePacketRatCore.lean instantiates that interface for Rat and proves the rational finite-sum and double-sum specializations. Source SHA-256: 562a33cb3e8f61b27b3ea33780005a191e4bacdd65ce943a1e1bd8a249323211; exit code 0.
+3. FinitePacketRatAbsCore.lean proves nine rational absolute-value, order, and finite-list bounds. Source SHA-256: c2cbd9a2881d27d294859f0ab20cc3cda248b752725291981b812e4655ac7590; exit code 0.
+
+All three runs used Lean 4.33.1, the pinned Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474 (no Mathlib imports in these three source files), a 28-second wall/CPU ceiling, 805306368-byte memory ceiling, zero swap, one Lean thread, and 32 process slots. The Rat modules' #print axioms outputs contain only the standard propext, Classical.choice, and Quot.sound dependencies arising from the core rational quotient; no declaration has sorryAx. The exact logs and JSON receipts are adjacent to the source files. These results establish rational finite algebra only; they do not instantiate arbitrary real transition probabilities or prove any stationary, occupation, entropy, or decision theorem.
+
+## Exact remaining theorem blockers
+
+The principal statement in Section 9 of sparse_indistinguishability_and_entropy_thresholds.md remains unchanged:
+\[
+S^*(n;\alpha,\varepsilon,\delta)\ \ge\ (n-1)\,2^{-\varepsilon/w},
+\qquad
+h_2(w)+w\log_2(n-1)=\alpha\log_2 n,
+\]
+with w the specified interior root. No weakening is made. It is still a written working proof, not a kernel-verified theorem. The following links are not yet formalized as one proof:
+
+- The transient occupation equation and terminal stationary rows must be instantiated for the actual real-valued machine transition matrices. FinitePacketOccupation.lean and FinitePacketStationaryPositiveCore.lean remain Mathlib-dependent candidates; the reduced positive-row import graph previously hit the 768 MiB memory exception (exit 255) before any target declaration was checked. The selected positive-row source has had a direct mul_inv_cancel₀ tactic correction, but that edited source has not been rechecked.
+- The residual path lemma assumes a pointwise finite-block residual inequality and a positive lower bound gamma on every reversed support edge. The current candidate does not derive those premises from the stochastic matrix identity. The geometric envelope needed to replace the exact amplification recurrence by the displayed D(P)/H bound also remains to be proved and checked.
+- The affine chart must be proved to preserve the same transient occupation, class fluxes, and normalized stationary rows for every strictly positive input law. The current D chart candidate has a field/notation mismatch in its class-exit coordinate and is not kernel-verified; it is not used as theorem evidence.
+- The entropy alternative requires a kernel-checked mixture inequality for H((1-lambda)rho_*+lambda u_N), the dyadic choice of lambda, and the strict gap against alpha log_2 n-epsilon over Real. Current entropy candidates assume some of these inequalities rather than derive them.
+- The finite-horizon contradiction must derive cutoffs T0,T1 from the pointwise limsup error contract, then choose H>=max(T0,T1) large enough for both the lower decision separation and the upper packet-distance bound. A D candidate lemma assumes the error bound for every positive horizon, which is stronger than the original limsup hypothesis and is not an acceptable replacement.
+- The exact input-law/transition-matrix semantics, the common packet, the threshold event, and the final entropy-separated pair have not been composed in Lean. FinitePacketIntegration.lean remains an import/axiom-report bundle, not this theorem.
+
+Accordingly, the verified contribution is the finite-list and rational auxiliary algebra above. The real-valued occupation/stationary bridge, the entropy mixture, the limsup-to-finite-horizon composition, and the principal CSP-0028 theorem remain pending. No candidate module, paper receipt, or partial lemma is represented as verification of the principal theorem.
+`n`n## G4 verified rational finite-state bridge (10 December 2026)`n`n`Scientific.Inference.FinitePacketOccupationRatCore` is now kernel-verified under Lean 4.33.1 with the pinned Mathlib revision and no Mathlib imports. The module proves that a nonnegative subinvariant row on a finite rational state list is invariant under row conservation; then, if every state has a positive support path to a positive leak, the row is identically zero. Exact source SHA-256: `99a2c27cc38eb6012dc328f7ce8c9e510206b846e0be30b46163264ede95d489`; receipt: `formalizations/Scientific/Inference/FinitePacketOccupationRatCore.receipt.json`; log SHA-256: `c413e183d80335ad5911740b09dcd0c1eb369f072729c936ea36a8cd2af7e49c`. The bounded run used one thread, 768 MiB, 27 seconds CPU, 28 seconds wall, no swap, warning-as-error, exit 0. The two substantive theorems report only `propext`, `Classical.choice`, `Quot.sound` under `#print axioms`; no `sorryAx` is present.`n`nThis closes a useful rational finite-state residual lemma, not the CSP-0028 principal theorem. The actual manuscript uses real-valued transition/occupation data. The remaining bridge is an ordered-real instantiation and a verified construction of the stationary row on terminal recurrent classes, followed by normalization, chart identification, and the final occupation/entropy composition. The prior `memory_exception` occurs in the Mathlib ordered-field/matrix import path under the 768 MiB limit; this Rat-only result avoids that import graph but does not erase the real-valued obligations.

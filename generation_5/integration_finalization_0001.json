@@ -1,0 +1,64 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "receipt_id":  "G5-INTEGRATION-FINALIZATION-0001",
+    "recorded_utc":  "2026-12-10T08:32:41.1389475Z",
+    "safe_base":  "a593918ee4777800c3ef3b11d7d964cba98f2f20",
+    "branch":  "research/b-g5-canonical-20261210",
+    "commit_sequence":  [
+                            {
+                                "commit":  "c7f54548bcfda5dd4e828281fe547d92addecc81",
+                                "source_commit":  "98de454c6e7469c729654ae3690bf4daded28dda",
+                                "purpose":  "Replay the preserved G4 substantive batch onto the current public safe base."
+                            },
+                            {
+                                "commit":  "f0d0e2896350241a7e51690faac730a6d8117c7a",
+                                "purpose":  "Reconcile 74/80/84, publish exact G4 audit receipts, validate 38 paper editions, and add the CSP-0028 reader-Poisson refinement."
+                            }
+                        ],
+    "validated_commit":  "f0d0e2896350241a7e51690faac730a6d8117c7a",
+    "validation":  {
+                       "receipt":  "generation_5/reconciliation_validation_0002.json",
+                       "sha256":  "841b67a36d8dcdb47f7c50115ba5c9bacf782d7d1563f469ae19f2ec29b75d54",
+                       "status":  "PASS",
+                       "errors":  0
+                   },
+    "canonical_writer_receipt":  {
+                                     "path":  "generation_5/canonical_writer.json",
+                                     "sha256":  "1af579700302fbba09f313424018b9be19818d58613184210e7b0920bd82aa15",
+                                     "private_atomic_claim_sha256":  "218c6cc03cc4e2fa4c01e90c323bb2447ca7847c9b3642b57a92bd5ba6de68f0"
+                                 },
+    "canonical_state":  {
+                            "candidate_records":  107,
+                            "open_supported":  84,
+                            "stable_ids":  85,
+                            "unassigned_candidates":  22,
+                            "problem_registry_sha256":  "4f0d7791a2d4f68f5d7f24e68ac36287cd72cc2b2f56cfd7bba6a15485c23118",
+                            "paper_records":  38,
+                            "matched_and_registered":  38,
+                            "papers_registry_sha256":  "56ff570ddd89a179c053137e7dac6ffa98dbe0ee3af6d323acb68ab5722b9f00",
+                            "maturity_promotions":  0
+                        },
+    "mathematics":  {
+                        "path":  "research_programs/constructive_resource_elimination/finite_reader_poisson_certificate.md",
+                        "sha256":  "2aa79dddc2e542671b18e1855d3c900edf353081bc30f3b0613c667de7e4375a",
+                        "status":  "WORKING_PROOF",
+                        "independent_review":  "PENDING",
+                        "formal_verification":  "PENDING"
+                    },
+    "preservation":  {
+                         "predecessor_snapshot":  "B5-PREDECESSOR-SNAPSHOT-0001",
+                         "predecessor_snapshot_manifest_sha256":  "0a30dc3ed08e03b60b135c8b39ec7faf4a0403569e17813159207ea9e25ac295",
+                         "predecessor_worktree_modified":  false,
+                         "root_main_used":  false,
+                         "force_push_or_history_rewrite":  false
+                     },
+    "prohibited_actions":  {
+                               "external_model_invocation":  false,
+                               "local_model_invocation":  false,
+                               "lean_execution":  false,
+                               "system_configuration_change":  false,
+                               "compute_limit_change":  false
+                           },
+    "publication_state":  "READY_FOR_PUSH_AND_REVIEW"
+}

@@ -1,0 +1,33 @@
+﻿{
+    "status":  "KERNEL_VERIFIED_RATIONAL_FINITE_OCCUPATION_RESIDUAL_LEMMA",
+    "source":  "formalizations/Scientific/Inference/FinitePacketOccupationRatCore.lean",
+    "source_sha256":  "99a2c27cc38eb6012dc328f7ce8c9e510206b846e0be30b46163264ede95d489",
+    "created_utc":  "2026-12-10T01:03:02.6909237Z",
+    "imports":  [
+                    "Init",
+                    "Scientific.Inference.FinitePacketListSumCore",
+                    "Scientific.Inference.FinitePacketRatCore",
+                    "Scientific.Inference.FinitePacketRatAbsCore"
+                ],
+    "scope":  "Rational finite-state mass-balance and positive-path transient-residual lemma. It assumes a supplied nonnegative subinvariant row, row-conservation with nonnegative leak, and positive support path from every state to a positive-leak state. It is not instantiated to real-valued kernels and does not prove stationary existence, normalization, occupation formation, or the principal CSP-0028 theorem.",
+    "last_attempts":  [
+                          {
+                              "source_sha256":  "0e78b59cbd5367449af2048364b77ff283fbf0c58deb47b3e625554c53537aee",
+                              "result":  "NOT_RUN_SHARED_LEASE_HELD",
+                              "reason":  "G4-A held the shared compute lease at the time of the last attempt. Earlier versions had elaboration errors; this latest source revision has no successful kernel receipt."
+                          }
+                      ],
+    "sorry_in_source":  false,
+    "credit":  "AUXILIARY_VERIFIED_RATIONAL_FINITE_STATE_LEMMA_ONLY",
+    "verified_receipt":  "formalizations/Scientific/Inference/FinitePacketOccupationRatCore.receipt.json",
+    "verified_log_sha256":  "c413e183d80335ad5911740b09dcd0c1eb369f072729c936ea36a8cd2af7e49c",
+    "verified_attempt":  {
+                             "source_sha256":  "99a2c27cc38eb6012dc328f7ce8c9e510206b846e0be30b46163264ede95d489",
+                             "receipt":  "formalizations/Scientific/Inference/FinitePacketOccupationRatCore.receipt.json",
+                             "receipt_sha256":  "bc860fe0e6bef1876f5d64b5387bf6b95cb24581f9dd023ce40bd5d9110778b7",
+                             "exit_code":  0,
+                             "log_sha256":  "c413e183d80335ad5911740b09dcd0c1eb369f072729c936ea36a8cd2af7e49c",
+                             "started_utc":  "2026-12-10T01:06:22.688169665Z",
+                             "finished_utc":  "2026-12-10T01:06:31.626924256Z"
+                         }
+}
