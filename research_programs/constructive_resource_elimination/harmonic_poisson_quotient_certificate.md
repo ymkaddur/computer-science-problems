@@ -368,4 +368,3 @@ The exact theorem source under human review remains commit
 `e5b510b5c81a54a4a7652828d7edc840e6e11c49`, SHA-256
 `d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16`.
 This supplement is optional strengthening and does not move that review target.
-
