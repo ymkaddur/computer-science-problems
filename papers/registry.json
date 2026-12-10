@@ -1,7 +1,7 @@
 {
     "schema_version":  "1.0",
-    "updated_utc":  "2026-12-10T12:10:15.6101781Z",
-    "canonical_main_commit":  "0c534f98f7c54dd7e98f9da8c48413cdd6213e20",
+    "updated_utc":  "2026-12-10T13:07:26.1130091Z",
+    "canonical_main_commit":  "fb0f781fb393d67ac616ec861818fa0db54790d1",
     "entries":  [
                     {
                         "paper_id":  "PAP-0001",
@@ -3284,7 +3284,7 @@
                         "byline_basis":  "UNKNOWN",
                         "version":  "1",
                         "created_utc":  "2026-12-10T12:10:15.6101781Z",
-                        "updated_utc":  "2026-12-10T12:10:15.6101781Z",
+                        "updated_utc":  "2026-12-10T13:07:26.1130091Z",
                         "manuscript_type":  "WORKING_PAPER",
                         "proof_state":  "WORKING_PROOF",
                         "lean_state":  "NONE",
@@ -3382,7 +3382,9 @@
                                             "Source-only edition: no bounded build runner established, no PDF or compute job.",
                                             "No independent review or kernel check; targeted priority comparison only.",
                                             "Sharp support bound for general readers is not a sharp testing-complexity result.",
-                                            "Conventional author attribution not designated; human-directed AI assistance recorded in provenance."
+                                            "Conventional author attribution not designated; human-directed AI assistance recorded in provenance.",
+                                            "Independent exact-pin review requested in issue #52; no independent verdict. See peer_review/pap0039_b6_author_scope_recheck_20261210.md.",
+                                            "Unchecked rational performance difference and pivot candidate formalizations/Scientific/Inference/DiscountedReaderRatCore.lean; no kernel receipt; status note records non-dispatch."
                                         ],
                         "related_paper_ids":  [
                                                   "PAP-0030"
@@ -3390,7 +3392,150 @@
                         "supersedes":  null,
                         "corrects":  null,
                         "changelog":  [
-                                          "2026-12-10: source-only v1; one-sided sparse maximum, joint Abel limit, entropy corollary, boundary and sharpness examples, row-coupling comparator."
+                                          "2026-12-10: source-only v1; one-sided sparse maximum, joint Abel limit, entropy corollary, boundary and sharpness examples, row-coupling comparator.",
+                                          "2026-12-10: PR #50 confirmed merged, exact pins unchanged; author recheck and independent review request #52; rational candidate not checked. No maturity promotion."
+                                      ]
+                    },
+                    {
+                        "paper_id":  "PAP-0040",
+                        "slug":  "approximate-reader-frontiers",
+                        "path":  "papers/PAP-0040-approximate-reader-frontiers",
+                        "title":  "Product obstructions and facial constraints for approximate finite-state entropy readers",
+                        "abstract":  "An exact product-chain entropy-deficit asymptotic obstructs universal one-reference approximate compression. Full-promise facial equality for positive leading forest polynomials, subset moment constraints, a conditional stronger state lower bound and a uniform reader-window lower bound are proved in writing.",
+                        "keywords":  [
+                                         "finite-state inference",
+                                         "entropy testing",
+                                         "positive polynomials",
+                                         "Newton polyhedra",
+                                         "reader window"
+                                     ],
+                        "byline":  "UNKNOWN / BYLINE_PENDING",
+                        "byline_basis":  "UNKNOWN",
+                        "version":  "1",
+                        "created_utc":  "2026-12-10T13:07:26.1130091Z",
+                        "updated_utc":  "2026-12-10T13:07:26.1130091Z",
+                        "manuscript_type":  "WORKING_PAPER",
+                        "proof_state":  "WORKING_PROOF",
+                        "lean_state":  "NONE",
+                        "mathematical_review_state":  "NONE",
+                        "formal_review_state":  "NONE",
+                        "prior_art_state":  "PARTIAL",
+                        "pdf_state":  "PDF_PENDING",
+                        "external_status":  "NOT_SUBMITTED",
+                        "linked_problem_ids":  [
+                                                   "CSP-0028"
+                                               ],
+                        "claims":  [
+                                       {
+                                           "label":  "Product obstruction",
+                                           "statement_file":  "papers/PAP-0040-approximate-reader-frontiers/main.tex",
+                                           "scope":  "d+1-state reader; fixed threshold below reference; maximum group entropy deficit is O(1/d) with explicit limiting coefficient. Not a correct full-promise tester.",
+                                           "claim_id":  "product-obstruction"
+                                       },
+                                       {
+                                           "label":  "Full-promise facial equality",
+                                           "statement_file":  "papers/PAP-0040-approximate-reader-frontiers/main.tex",
+                                           "scope":  "On every sufficiently large face, equality of accepting and rejecting projected lower Newton polyhedra, inherited leading-form promises and remaining-degree bound.",
+                                           "claim_id":  "facial-equality"
+                                       },
+                                       {
+                                           "label":  "Subset moment restriction and conditional lower bound",
+                                           "statement_file":  "papers/PAP-0040-approximate-reader-frontiers/main.tex",
+                                           "scope":  "Exact subset moment identity; conditional stronger constant under stated distinct-symbol restrictions. No unrestricted improved bound.",
+                                           "claim_id":  "subset-moments"
+                                       },
+                                       {
+                                           "label":  "Uniform reader-window tradeoff",
+                                           "statement_file":  "papers/PAP-0040-approximate-reader-frontiers/main.tex",
+                                           "scope":  "Under uniform reader approximation on the fixed-atom slice, h=Omega(sqrt(n)) at fixed parameters and error margin. Uniform contraction transfers; not a universal horizon assumption.",
+                                           "claim_id":  "reader-window"
+                                       }
+                                   ],
+                        "source_commit":  "2f7406a3d860eb8636cc859467b15291a7b80029",
+                        "edition":  {
+                                        "path":  "papers/PAP-0040-approximate-reader-frontiers",
+                                        "commit":  "2f7406a3d860eb8636cc859467b15291a7b80029",
+                                        "main_tex":  "papers/PAP-0040-approximate-reader-frontiers/main.tex",
+                                        "tex_sha256":  "b0335bd26e6adb07dea249a6f67ebe9352fcfa57b370d258066f70680210a917",
+                                        "tex_git_blob":  "adf59df37510379b06451852145774f4acaaead0",
+                                        "references_bib":  "papers/PAP-0040-approximate-reader-frontiers/references.bib",
+                                        "bib_sha256":  "f563600f7a0d4e5b36f54f1537035de408ef34458ceec00cd4f9e011aa1ecc2e",
+                                        "bib_git_blob":  "ab0f22576bcc243a95b986937d0c23ff4ff89fea",
+                                        "main_pdf":  null,
+                                        "pdf_sha256":  null,
+                                        "pdf_git_blob":  null,
+                                        "build_receipt":  null,
+                                        "page_count":  null
+                                    },
+                        "formalization":  {
+                                              "modules":  [
+
+                                                          ],
+                                              "declarations":  [
+
+                                                               ],
+                                              "toolchain":  "NOT_RUN",
+                                              "mathlib_revision":  "NOT_RUN",
+                                              "source_hashes":  [
+
+                                                                ],
+                                              "receipts":  [
+
+                                                           ],
+                                              "axiom_reports":  [
+
+                                                                ]
+                                          },
+                        "reviews":  [
+
+                                    ],
+                        "sources":  [
+                                        {
+                                            "url":  "https://arxiv.org/html/2406.06312v3",
+                                            "relevance":  "BOS original ordinary-time promise and model.",
+                                            "version":  "v3",
+                                            "kind":  "PRIMARY_PAPER"
+                                        },
+                                        {
+                                            "url":  "https://github.com/ymkaddur/computer-science-problems/blob/343be0dd9793f519d67e779a2e6d71aa1bcd3593/papers/PAP-0039-sparse-reader-domination/main.tex",
+                                            "relevance":  "Sparse one-sided reader maximum.",
+                                            "version":  "343be0dd9793f519d67e779a2e6d71aa1bcd3593",
+                                            "kind":  "REPOSITORY_ANTECEDENT"
+                                        },
+                                        {
+                                            "url":  "https://github.com/ymkaddur/computer-science-problems/blob/1c1ab801de3ce121f155d0acbf04174f16f8bf00/peer_review/csp0028_g5_independent_composition_review_g_20261210.md",
+                                            "relevance":  "Grouped star, Proposition G.",
+                                            "version":  "1c1ab801de3ce121f155d0acbf04174f16f8bf00",
+                                            "kind":  "REPOSITORY_ANTECEDENT"
+                                        },
+                                        {
+                                            "url":  "https://github.com/ymkaddur/computer-science-problems/blob/b85611e80faa99c5fa129af60f311f2b22d5f48d/research_programs/causal_forest_gaussian_transfer_20261210.md",
+                                            "relevance":  "F6 forest-load interface and common factor cancellation.",
+                                            "version":  "b85611e80faa99c5fa129af60f311f2b22d5f48d",
+                                            "kind":  "REPOSITORY_ANTECEDENT"
+                                        },
+                                        {
+                                            "url":  "https://arxiv.org/abs/2612.14427v1",
+                                            "relevance":  "Sections 2.2 equation (5) and 8.1 refresh: uniform forward contraction implies a reader window.",
+                                            "version":  "2026-12-09 v1",
+                                            "kind":  "PRIMARY_COMPARATOR"
+                                        }
+                                    ],
+                        "limitations":  [
+                                            "Written proof only; no independent mathematical or formal review, kernel check or PDF build.",
+                                            "Product and star machines are not correct full-promise testers.",
+                                            "The state lower bound improvement is conditional on monomial restrictions; reader-window bound requires uniform approximation.",
+                                            "Forest expansion may be exponential; no efficient global algorithm or unrestricted improved state constant asserted.",
+                                            "Priority partial; no conventional byline designated."
+                                        ],
+                        "related_paper_ids":  [
+                                                  "PAP-0039",
+                                                  "PAP-0030"
+                                              ],
+                        "supersedes":  null,
+                        "corrects":  null,
+                        "changelog":  [
+                                          "2026-12-10: source-only v1; product and reciprocal-star entropy extrema, facial equality, subset moments and reader window."
                                       ]
                     }
                 ]

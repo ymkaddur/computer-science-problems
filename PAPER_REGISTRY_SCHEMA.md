@@ -47,6 +47,8 @@ The current observed status values are:
 
 These are observed values, not permission to promote maturity. Any new status value must be defined in this document and supported by evidence before use. UNKNOWN is a valid explicit state, not a missing value.
 
+The G6 source-only records also use NONE for Lean or review fields (no qualifying check or verdict), PDF_PENDING (no matching PDF receipt), and NOT_SUBMITTED (no external submission). In a PDF_PENDING edition the PDF path/hash/blob, receipt and page count are null. A review request or author recheck is recorded in limitations and changelog, not as a completed independent review. An unchecked candidate is not a verified module in the formalization inventory.
+
 ## 3. Current edition object
 
 edition is an object containing:
