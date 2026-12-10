@@ -1,0 +1,89 @@
+{
+    "receipt_id":  "G5-CSP0028-CORRECTION-0004",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "recorded_utc":  "2026-12-10T09:36:25.9694808Z",
+    "canonical_main_before_correction":  "a4430a989f8fb80eb48c3b3b38c67eecfaace224",
+    "correction_branch_head":  "6175be9b98f4fb47e3a2336a89a092cc1107353e",
+    "corrected_theorem":  {
+                              "path":  "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+                              "source_commit":  "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+                              "source_sha256":  "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16",
+                              "git_blob":  "73ccffeec8fed738df8ee47a75980062c038e312",
+                              "prior_superseded_commit":  "e71ee1abb5f5ebe6021fc54828e8ce1be3e537f1",
+                              "prior_superseded_sha256":  "7bdbd7564e993fba9db5d85d484faa9f3a390a7bb07de4c249f689548a758cd2"
+                          },
+    "corrections":  [
+                        {
+                            "defect":  "Global Poisson solutions were described as unique modulo one global additive constant.",
+                            "repair":  "Use one grounded solution per terminal class; all global solutions differ by ker(I-P), of dimension c, and the endpoint term annihilates every harmonic gauge.",
+                            "theorem_effect":  "No change to the finite lower bound or affine-rank theorem."
+                        },
+                        {
+                            "defect":  "The synthesis displayed the older 20261209 upper constants while naming the C5 literal machine.",
+                            "repair":  "Use exact C5 bounds 88*16384*n*d0^6*(ell+3)^2+R*d0+1 and T_*\u003c=640*n*d0^3*(ell+3).",
+                            "theorem_effect":  "No change to the O(n) order or threshold transfer."
+                        }
+                    ],
+    "formalization":  {
+                          "specification":  "formalizations/Scientific/Inference/CSP0028EndToEndSpecification.md",
+                          "coverage_map":  "formalizations/Scientific/Inference/CSP0028HarmonicTreeEndToEnd.md",
+                          "status":  "STRUCTURED_WRITTEN_FORMALIZATION; VERIFIED_SUBINTERFACES_ONLY",
+                          "end_to_end_kernel_verified":  false,
+                          "lean_executed_in_this_continuation":  false
+                      },
+    "review":  {
+                   "corrected_author_audit":  "peer_review/csp0028_g5_corrected_end_to_end_adversarial_audit_b_20261210.md",
+                   "erratum":  "peer_review/csp0028_g5_poisson_gauge_erratum_b_20261210.md",
+                   "review_packet":  "peer_review/csp0028_g5_end_to_end_and_sharpness_review_packet_20261210.md",
+                   "independent_request_receipt":  "generation_5/csp0028_independent_review_request_0001.json",
+                   "independent_request_sha256":  "4c9f309c1fff93eb5e44b51761630d299ed1c20ff02b0943ee6fd27ce9238fce",
+                   "github_issue":  32,
+                   "github_issue_state":  "OPEN",
+                   "qualifying_independent_verdict_present":  false,
+                   "interpretation":  "Author audit and request routing do not constitute independent review."
+               },
+    "priority":  {
+                     "dossier":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+                     "receipt":  "generation_5/csp0028_priority_search_0002.json",
+                     "receipt_sha256":  "5f1a055302da7123417bc534da4ff9ea9dafe55da7b89c8e4af31e35dd5d3ce5",
+                     "disposition":  "TARGETED_COMPARISON_UPDATED; EXHAUSTIVE_PRIORITY_NOT_CLOSABLE_WITH_AVAILABLE_EVIDENCE",
+                     "novelty_claimed":  false
+                 },
+    "validation":  {
+                       "correction_receipt":  "generation_5/csp0028_correction_validation_0002.json",
+                       "correction_sha256":  "f745875964b2f03e9694af94dfc544ee6b789c6c43ddedf0ed85d858d99736a9",
+                       "correction_status":  "PASS",
+                       "reconciliation_receipt":  "generation_5/reconciliation_validation_0011.json",
+                       "reconciliation_sha256":  "292d202eac810ee0914bbf313c7d5fcc46d2110fc01a008a835021ea6710ebeb",
+                       "reconciliation_status":  "PASS",
+                       "errors":  0
+                   },
+    "registries":  {
+                       "candidates":  107,
+                       "open_supported":  84,
+                       "stable_ids":  85,
+                       "historical_open_counts":  [
+                                                      74,
+                                                      80,
+                                                      84
+                                                  ],
+                       "papers":  38,
+                       "problem_registry_sha256":  "c8a4c243134cb9fa1ff1b394db10eedbb4c6faaf2c7c609d256a82bf1ee00f15",
+                       "papers_registry_sha256":  "e1a54b8b7851c1e98f1db3b3987e4b943724d3329c4c05903a2acc613538fee6"
+                   },
+    "status_preservation":  {
+                                "CSP_0028":  "OPEN_SUPPORTED",
+                                "PAP_0030_proof":  "WORKING_PROOF",
+                                "PAP_0030_lean":  "PARTIAL",
+                                "PAP_0030_external":  "UNKNOWN"
+                            },
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "status":  "CORRECTED_PAYLOAD_VALIDATED_READY_FOR_PUBLICATION"
+}

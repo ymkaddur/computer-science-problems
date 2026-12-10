@@ -1,0 +1,110 @@
+{
+    "validation_id":  "G5-RECONCILIATION-VALIDATION-0001",
+    "executed_utc":  "2026-12-10T09:36:01.2088528Z",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "head_before_commit":  "6175be9b98f4fb47e3a2336a89a092cc1107353e",
+    "origin_main":  "a4430a989f8fb80eb48c3b3b38c67eecfaace224",
+    "safe_base":  "a593918ee4777800c3ef3b11d7d964cba98f2f20",
+    "problem_registry":  {
+                             "sha256":  "c8a4c243134cb9fa1ff1b394db10eedbb4c6faaf2c7c609d256a82bf1ee00f15",
+                             "candidate_records":  107,
+                             "open_supported":  84,
+                             "stable_ids":  85,
+                             "unique_candidate_ids":  107,
+                             "unique_problem_ids":  85,
+                             "cards_checked":  85,
+                             "safe_base_candidates_preserved":  true,
+                             "batches":  [
+                                             {
+                                                 "batch_id":  "0004",
+                                                 "records_before":  97,
+                                                 "records_after":  99,
+                                                 "open_before":  74,
+                                                 "open_after":  76,
+                                                 "stable_ids_before":  75,
+                                                 "stable_ids_after":  77,
+                                                 "previous_registry_sha256":  "5148b6f04b30a99b85b7060c99bed58949cb2ced32246019e3541bb711bd429c",
+                                                 "registry_sha256":  "486402ab6ba8521523802225c4fc64136726ca798ed56ed1ed7f0494c1529558",
+                                                 "admissions":  2
+                                             },
+                                             {
+                                                 "batch_id":  "0007",
+                                                 "records_before":  99,
+                                                 "records_after":  103,
+                                                 "open_before":  76,
+                                                 "open_after":  80,
+                                                 "stable_ids_before":  77,
+                                                 "stable_ids_after":  81,
+                                                 "previous_registry_sha256":  "486402ab6ba8521523802225c4fc64136726ca798ed56ed1ed7f0494c1529558",
+                                                 "registry_sha256":  "a494f278cf4597899af7c688b94175f1546962357b574c733b218adffb93811d",
+                                                 "admissions":  4
+                                             },
+                                             {
+                                                 "batch_id":  "0008",
+                                                 "records_before":  103,
+                                                 "records_after":  107,
+                                                 "open_before":  80,
+                                                 "open_after":  84,
+                                                 "stable_ids_before":  81,
+                                                 "stable_ids_after":  85,
+                                                 "previous_registry_sha256":  "a494f278cf4597899af7c688b94175f1546962357b574c733b218adffb93811d",
+                                                 "registry_sha256":  "7d58af5961b866639caa7084f38602edebe3861f2283cf5c398ad18b20b4b5a5",
+                                                 "admissions":  4
+                                             }
+                                         ]
+                         },
+    "papers_registry":  {
+                            "sha256":  "e1a54b8b7851c1e98f1db3b3987e4b943724d3329c4c05903a2acc613538fee6",
+                            "records":  38,
+                            "unique_ids":  38,
+                            "edition_assets_checked":  83,
+                            "maturity":  {
+                                             "manuscript_type":  {
+                                                                     "PREPRINT":  1,
+                                                                     "RESEARCH_NOTE":  1,
+                                                                     "WORKING_PAPER":  36
+                                                                 },
+                                             "proof_state":  {
+                                                                 "UNKNOWN":  36,
+                                                                 "WORKING_PROOF":  2
+                                                             },
+                                             "lean_state":  {
+                                                                "PARTIAL":  1,
+                                                                "UNKNOWN":  37
+                                                            },
+                                             "mathematical_review_state":  {
+                                                                               "PASSED_WITH_SCOPE":  1,
+                                                                               "UNKNOWN":  37
+                                                                           },
+                                             "formal_review_state":  {
+                                                                         "UNKNOWN":  38
+                                                                     },
+                                             "prior_art_state":  {
+                                                                     "PARTIAL":  1,
+                                                                     "UNKNOWN":  37
+                                                                 },
+                                             "pdf_state":  {
+                                                               "MATCHED_AND_REGISTERED":  38
+                                                           },
+                                             "external_status":  {
+                                                                     "UNKNOWN":  38
+                                                                 }
+                                         },
+                            "critical_maturity_fields_unchanged_from_safe_base":  true
+                        },
+    "checks":  {
+                   "json_parsed":  true,
+                   "paths_and_cards":  true,
+                   "sha256":  true,
+                   "git_blobs":  true,
+                   "build_receipts":  true,
+                   "cross_registry_links":  true,
+                   "no_lean_execution":  true,
+                   "no_model_invocation":  true
+               },
+    "errors":  [
+
+               ],
+    "status":  "PASS"
+}
