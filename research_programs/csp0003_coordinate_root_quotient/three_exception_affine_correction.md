@@ -335,11 +335,29 @@ The matrix has `2(h+s)` rows, `e` columns, four nonzero entries per column, degr
 
 ### 9.3 Exact frontier
 
-The grouped exceptional rank is in fact polynomial-time equivalent to unrestricted CSP-0003 rank. For any bipartite graph `G=(L,R,E)`, add `max(0,4-deg(j))` private left leaves at each right vertex and, if `|R|<4`, add `4-|R|` new right vertices with four private left leaves each. If `ell` is the number of real leaves and `q=max(0,4-|R|)`, the padded graph `Gamma` has all right degrees at least four and at least four right vertices. Every added leaf edge adds exactly one Jacobian rank. The exceptional sets `I_j=[h'] minus N_Gamma(j)` then satisfy the coordinate-root hypotheses, and the grouped space obeys
+The grouped exceptional rank is polynomial-time equivalent to unrestricted CSP-0003 rank as a rank function. For any bipartite graph `G=(L,R,E)`, add `d_j=max(0,4-deg(j))` private left leaves at each right vertex and, if `|R|<4`, add `q=4-|R|` new right vertices with four private left leaves each. If `ell=sum_j d_j`, the padded graph `Gamma` has all right degrees at least four and at least four right vertices. Every added leaf edge adds exactly one Jacobian rank. The exceptional sets `I_j=[h'] minus N_Gamma(j)` then satisfy the coordinate-root hypotheses, and the grouped space obeys
 
 `rank J_G = dim H_*^Gamma + 2|R| - ell - 2q`.
 
-The padding adds at most `3|R|+20` vertices and `3|R|+16` edges. Conversely, every grouped `H_*` incidence graph is itself a rank-two completion Jacobian instance, with `rank J_Gamma=dim H_*+2s`. This is an exact rank reduction in both directions, not an NP-hardness or impossibility result. The remaining deterministic worst-case polynomial-bit operation outside this equivalent core is the coordinate-class residual rank / affine-potential projection. No Laman shortcut or withdrawn generic tensor sum-rank formula is used. The manuscript remains v0.3 WORKING_PROOF, Lean NONE, independent review NONE, prior art PARTIAL, PDF_PENDING and NOT_SUBMITTED.
+The padding adds at most `4|R|+20` vertices and `4|R|+16` edges; the `4|R|` term is necessary for isolated right vertices. Conversely, every grouped `H_*` incidence graph with `s>=4` and `|J_j|>=4` is itself a rank-two completion Jacobian instance, with `rank J_Gamma=dim H_*+2s`. These transformations are polynomial-bit and contain no rank or identity oracle. Thus rank functions are polynomial-time equivalent. The original CSP independence decision reduces in one query to the grouped-rank threshold `dim H_*^Gamma >= |E(G)|-2|R|+ell+2q`; in the reverse direction, a CSP independence oracle computes the rank on `Gamma` by greedy scanning with at most `e` queries. Hence the decision equivalence is Turing (one direction is many-one), not claimed many-one in both directions. This is not an NP-hardness or impossibility result. The coordinate-class residual rank remains a separate symbolic-rank problem. No Laman shortcut or withdrawn generic tensor sum-rank formula is used. The manuscript remains v0.4 WORKING_PROOF, Lean NONE, independent review NONE, prior art PARTIAL, PDF_PENDING and NOT_SUBMITTED.
+
+For witness recovery, if `x^(j) in E_j`, put `g_j(z)=product_(i in I_j)(z-t_i)` and choose `J_j^0 subset J_j` of size `q_j=|J_j|-2`. Then
+
+`f_j(z)=g_j(z) sum_(i in J_j^0) [x_ij Delta'(t_i)/g_j(t_i)] product_(l in J_j^0\\{i}) (z-t_l)/(t_i-t_l)`.
+
+The remaining two coordinates follow from the two moment constraints and an invertible 2-by-2 Vandermonde matrix. The inverse interpolation circuit uses `O(h q_j)` gates and polynomial degree/height, although dense expansion may be exponential. The original unnormalized Jacobian stress is obtained by multiplying each normalized stress coefficient by `(a_i b_j)^(-1)`.
+
+## 9.4 Nested-incidence three-exception algorithm
+
+For three exceptional sets, assume `I_3 intersect (I_1 union I_2)=empty` and `|I_1 union I_2 union I_3|<=k=h-2`. This is stronger than merely having two common neighbours: every non-neighbour of the third exceptional vertex must be a common neighbour of the first two. Form three affine-circuit hypergraphs on `[h]` plus two anchors at 0 and 1: `H_A` has the ordinary triples A and pins `{i,u,v}` for `i notin I_1`; `H_B` analogously; `H_union` has the distinct triples in `A union B` and pins for `i notin I_1 intersect I_2` (the union of the two pin families). Let their `(1,2)`-sparsity ranks be `rho_A,rho_B,rho_union`. The normalized flex-space argument gives `dim K_A=h-rho_A`, `dim K_B=h-rho_B`, and the common flex space dimension `h-rho_union`; hence `dim(K_A+K_B)=h-rho_A-rho_B+rho_union`. Since `E_3=K^{I_3}` is support-disjoint from `K_A+K_B`, and the support of their sum omits at least two coordinates, the evaluation map `rho(x)=sum_i x_i ev_i/Delta'(t_i)` is injective on `E_3+K_A+K_B`. The annihilator identity therefore yields
+
+`dim(S_A intersect S_B)=rho_A+rho_B-rho_union-2-|I_3|`.
+
+Each `rho` is computable deterministically in polynomial bit time: a 3-uniform affine-circuit matrix is independent exactly on `(1,2)`-sparse edge sets; independence is tested by forced-element submodular minimization of `|X|-2-i_F(X)`, and greedy computes rank. This covers the actual `h=5` coordinate-root coupling counterexample in E3 record 0010, even though the earlier split-overlap condition fails. It does not cover arbitrary three-exception instances and necessarily has `c>=2`.
+
+## 9.5 Previously established at-most-two-exception class
+
+The E3-0008 theorem remains valid when one bipartition side has at most two vertices of degree greater than three and every other vertex on that side has degree at most three. With no exceptions, the degree-three vertices form the union of two copies of the neighborhood-expansion matroid `|N(S)|>=|S|+2`. With one exception `r_*`, one matroid is strengthened by `|N(r_*) union N(S)|>=|S|+deg(r_*)`. With two exceptions `r_1,r_2`, the two matroids are each strengthened by the corresponding condition `|N(r_j) union N(S)|>=|S|+deg(r_j)`. Private-root GM-MDS gives these exact quotient matroids; their independence tests are polynomially many forced-element SFM calls, and Edmonds' matroid-union algorithm decides full rank in deterministic polynomial bit time. This restricted theorem does not extend to three or more exceptional groups in general.
 
 ## 10. Verification and maturity
 

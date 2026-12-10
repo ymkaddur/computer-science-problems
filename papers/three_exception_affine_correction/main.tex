@@ -24,14 +24,14 @@
 
 \title{Three-Exception Rank-Two Completion: Exact Quotient Formula and Repeated-Coordinate Obstruction}
 \author{}
-\date{Version 0.3 --- 9 December 2026\\
+\date{Version 0.4 --- 10 December 2026\\
 \small WORKING PAPER; byline pending; mathematical review and formal verification pending; PDF pending}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The deterministic independence problem for the characteristic-zero generic rank-two matrix-completion matroid admits exact quotient reductions when three right vertices have degree greater than three and all remaining right vertices have degree three. We prove an arbitrary-overlap formula using three affine-circuit ranks and a two-dimensional affine-motion correction, then absorb that correction into a second glued circuit rank with two anchor pairs. This gives the compact identity $\dim(S_A\cap S_B)=r_A+r_B-r_\Delta$. For zero and one common neighbour, we give necessary-and-sufficient rank-increment tests for the correction and explicit algebraic witness traces. A coordinate-class decomposition splits each repeated-coordinate rank into a generic collapsed $(1,2)$-sparsity rank and a defect matrix with one row per duplicated class; a dual affine-potential criterion describes its annihilator. We also give a seven-left-vertex minimum example where the joint hypergraph is $(1,2)$-sparse but its specialized rank is smaller than its generic rigidity rank. For four or more exceptional groups, GM--MDS and submodular minimization form bases of all coordinate-root spaces and their sum, yielding an explicit reduced generator matrix for the exceptional quotient. A new evaluation-code identity converts its grouped Pl\"ucker rank into the rank of a sparse bipartite rigidity matrix with vertices on two coordinate axes. The complete $K_{4,4}$ instance proves that this placement is not Laman-generic. Finally, we refute the proposed subfamily-sum tensor-rank formula with a counterexample minimal in the number of summands (three) and ambient dimension (two). We also give two pairs of arrangements with identical indexed subfamily-sum dimensions but different tensor ranks, including a five-space example with pairwise-trivial intersections. The residual and axis-bipartite symbolic ranks remain unresolved; unrestricted CSP-0003 is not solved.
+The generic rank-two completion problem admits exact quotient reductions and several deterministic polynomial-bit subclasses. For three exceptional right vertices of degree greater than three, we prove an arbitrary-overlap formula using three affine-circuit ranks and a two-dimensional affine-motion correction, then absorb that correction into a second glued circuit rank with two anchor pairs. For zero and one common neighbour, the correction has necessary-and-sufficient moment rank-increment tests and explicit algebraic witnesses, but the resulting symbolic ranks remain open. We give a dual affine-potential characterization of the repeated-coordinate defect, and a nested-incidence three-exception theorem whose coupled rank is computable by $(1,2)$-sparsity matroid rank and submodular minimization. The earlier deterministic algorithm for at most two exceptional groups is retained with its exact degree hypotheses. For four or more exceptional groups, GM--MDS and submodular minimization form bases of the coordinate-root spaces. A scaled-evaluation isomorphism identifies the actual grouped exceptional sum with a normalized rank-two completion Jacobian on its incidence graph, equivalently a sparse two-axis rigidity matrix. A polynomial-size padding reduction proves polynomial-time equivalence of the rank functions with the natural rank-function extension of CSP-0003; for the original decision problem, the reduction to grouped-rank threshold is many-one in one direction and Turing in the reverse direction. This is not an algorithm for unrestricted rank. The complete $K_{4,4}$ instance has axis-rigidity rank 12 rather than generic planar rigidity rank 13, so Laman's generic theorem cannot replace the remaining computation. Finally, we refute the withdrawn subfamily-sum tensor-rank formula with a counterexample minimal in three summands and ambient dimension two. The coordinate-class residual rank and unrestricted grouped rank remain unresolved; no solution of CSP-0003 is claimed.
 \end{abstract}
 
 \noindent\textbf{Keywords:} generic matrix completion, rigidity matroids, affine circuits, polynomial interpolation, quotient linear algebra.\\
@@ -45,7 +45,7 @@ The rank-two stress formulation leads to a polynomial interpolation model. At th
 
 For a selected partition $A,B$ of ordinary vertices, the remaining linear independence condition is equivalent to two individual membership tests and one coupled intersection condition $S_A\cap S_B=U_{I_1}\cap U_{I_2}\cap U_{I_3}$. The first two are controlled by prescribed-root polynomial rank. The coupled intersection was previously handled under additional overlap hypotheses. The zero- and one-common-neighbour cases require an exact correction for the two-dimensional kernel of the evaluation map.
 
-This paper gives that correction for arbitrary overlaps, then absorbs it into a second two-anchor-pair circuit rank. The resulting identity is $\dim(S_A\cap S_B)=r_A+r_B-r_\Delta$. The joint affine-circuit matrices use duplicated vertices whose coordinates remain equal. That repeated-coordinate condition is essential: replacing the copies by independent generic points changes the represented matrix. An explicit sparse example shows that the generic $(1,2)$-sparsity rank oracle fails on this specialization.
+This paper gives that correction for arbitrary overlaps, then absorbs it into a second two-anchor-pair circuit rank. The resulting identity is $\dim(S_A\cap S_B)=r_A+r_B-r_\Delta$. A nested-incidence subclass now has a deterministic polynomial-bit algorithm using ordinary affine-circuit sparsity ranks; the general $c=0,1$ tests remain symbolic. The joint affine-circuit matrices use duplicated vertices whose coordinates remain equal. That repeated-coordinate condition is essential: replacing the copies by independent generic points changes the represented matrix. An explicit sparse example shows that the generic $(1,2)$-sparsity rank oracle fails on this specialization.
 
 Our contributions are:
 \begin{enumerate}
@@ -59,18 +59,26 @@ Our contributions are:
 \item a necessary-and-sufficient moment rank-increment characterization of $\delta$ for $c=0,1$, avoiding formation of $L$ for the decision test;
 \item a coordinate-class defect decomposition of the repeated-coordinate rank, with explicit kernel and stress recovery;
 \item a deterministic GM--MDS/SFM construction of bases of $U_{I_j}$ and $U_*$, plus a reduced explicit generator matrix for $H_*$ when there are four or more exceptions;
-\item a minimum three-subspace, two-dimensional counterexample to the proposed subfamily-sum tensor-rank formula, with a proof of minimality, plus two same-sum-rank arrangement pairs, one with pairwise-trivial intersections.
+\item a minimum three-subspace, two-dimensional counterexample to the proposed subfamily-sum tensor-rank formula, with a proof of minimality, plus two same-sum-rank arrangement pairs, one with pairwise-trivial intersections;
 \item a dual affine-potential characterization of the repeated-coordinate defect;
-\item an evaluation-code reduction of the multi-exception grouped rank to a sparse two-axis bipartite rigidity matrix, including a complete-bipartite rank formula and a $K_{4,4}$ counterexample to direct use of generic Laman rank.
+\item an evaluation-code reduction of the multi-exception grouped rank to a sparse two-axis bipartite rigidity matrix, including a complete-bipartite rank formula and a $K_{4,4}$ counterexample to direct use of generic Laman rank;
+\item a deterministic polynomial-bit three-exception algorithm under the exact nested-incidence hypothesis (6.9), and a retained statement of the earlier at-most-two-exception matroid-union algorithm;
+\item a polynomial-size rank reduction in both directions between the full degree-at-least-four grouped exceptional family and unrestricted CSP-0003, with an explicit Turing-equivalence qualification and stress correspondence.
 \end{enumerate}
 
-The result is a collection of exact characterizations and charged constructions, not an unrestricted deterministic algorithm. In particular, we do not claim a polynomial-bit algorithm for the residual coordinate-class defect rank or for the equivalent axis-bipartite rigidity rank of the multi-exception quotient.
+The result is a collection of exact characterizations, restricted deterministic algorithms and charged reductions, not an unrestricted deterministic algorithm. The $c=0,1$ moment tests and the coordinate-class residual still require symbolic rank. The multi-exception grouped rank is polynomial-time equivalent to unrestricted CSP-0003 and therefore remains open; no polynomial-bit algorithm for it is claimed.
 
 \section{Related work}
 
 Brakensiek, Chen, Dhar and Zhang identify rank-two generic matrix completion as an open deterministic case in their subspace-design framework \cite{brakensiek2025randomexplicit}. Their Theorem 5.2 gives a deterministic polynomial-time test conditional on their Mason-type matroid conjecture (Conjecture 5.5); it is not an unconditional rank-two algorithm. The subsequent rigidity-matroid treatment develops the relation between matrix completion and rigidity matroids and records restricted parameter regimes \cite{brakensiek2026rigidity}. Neither result supplies the unrestricted deterministic rank-two oracle considered here.
 
 The outer selection step is the ordinary matroid-intersection problem of Edmonds \cite{edmonds1979matroid}. Lovett's GM-MDS theorem gives exact independence criteria for prescribed-root polynomial families \cite{lovett2018gmds}; it computes the individual root-product family ranks used in earlier restricted cases, but does not determine the relative position of the two shared-coordinate affine-circuit kernels in the present quotient. The one-sided affine-circuit ranks use the generic affine-rigidity theorem for hypergraphs, in the one-dimensional specialization stated by Jord\'an and Kaszanitzky \cite{jordan2015sparsehypergraphs}. The joint system below has repeated coordinate values and falls outside that generic-coordinate theorem.
+
+Earlier coordinate-section work of this programme gives a further exact formation identity. If $X$ is the generic row matrix, $H=\ker X^t$, $D(z)=\operatorname{diag}(d_r(z))$ is the diagonal product of the forbidden coordinate factors, and every positive support contains at least two rows, then the interpolation module is $M_H=D(z)\ker(X^tD(z))$. The maximal minors of $X^tD(z)$ have gcd one, so a Bezout combination of their embedded adjugates gives a polynomial right inverse. For a formed light subspace $V\leq H$, the filtered quotient is $(M_H+V[z])/V[z]$. These identities settle target correction and polynomial lifting in that coordinate-section model; they do not compute the relation kernel or its filtered minimal-index profile. The fixed-order circuit-port criterion likewise gives a necessary-and-sufficient condition for triangular elimination in a specified order, but failure for one order does not exclude a nontriangular decomposition. Neither result is used to infer an unrestricted polynomial-bit rank algorithm here.
+
+The minimal-index and predictable-degree theory for rational polynomial modules is classical; Forney's minimal-basis results are an antecedent for any such profile calculation \cite{forney1975minimalbases}. This paper does not claim novelty for minimal indices, Popov reduction, or interpolation-basis algorithms, and does not use a black-box polynomial-matrix rank routine as a graph-input algorithm.
+
+A conditional bounded-treewidth route is also known: given a graph tree decomposition of width $w$, the actual rank-two Jacobian has a weighted-exterior scope decomposition with row/variable widths at most $2(w+1)$ and live degree product at most $(1+\Delta)^{2(w+1)}$, where $\Delta$ is the maximum degree. Conditional on the weighted-exterior dynamic-programming theorem in the separate working manuscript, this gives $f(w)\operatorname{poly}(|G|,(1+\Delta)^{2(w+1)})$ bit complexity. That theorem remains a working proof without independent review or formal verification, so this is a conditional FPT route, not an unconditional solution of CSP-0003.
 
 For completeness, the two individual tests in Corollary~\ref{cor:MI} are polynomial-bit GM--MDS tests. For $I\subseteq[h]$ put $q=k-|I|$ and $p_I(z)=\prod_{i\in I}(z-t_i)$. Choose $q(q-1)$ distinct integers $1,\ldots,q(q-1)$ and divide them into pairwise disjoint sets $B_1,\ldots,B_q$ of size $q-1$. These private roots are disjoint from the algebraically independent $t_i$ and have $O(\log h)$ bits. Set
 \[
@@ -474,6 +482,89 @@ On the minimum $c=0$ examples of Proposition~\ref{prop:counterexamples}, $T$ is 
 
 The constraint matrix has $O(h)$ rows and $|A|+|B|$ columns; $M$ adds two rows and $c\leq1$ columns. Every entry of $T$ has degree at most one in the $t_i$, and every entry of $M$ has degree at most two. Since each circuit column has only three nonzero entries, each matrix entry is a sum of at most three monomials (at most six for the combined row $m_1-t_qm_0$); the matrices are formed in $O(h+|A|+|B|)$ arithmetic operations and have polynomial sparse encoding length. A square minor of order $s$ in the $c=0$ augmented matrix has degree at most $s+2$, and one in the $c=1$ test has degree at most $s+1$. Its integer coefficient height is bounded by $s!6^s$, hence has $O(s\log(s+1))$ bits. The number of possible monomials is at most $\binom{h+s+2}{s+2}$, which may be exponential. This removes the need to form a basis of $L$ merely to decide $\delta$, but does not remove the symbolic-rank problem: the two rank tests are over $\mathbb Q(t_1,\ldots,t_h)$, and no deterministic polynomial-bit rank algorithm for these constraint matrices is claimed.
 
+\subsection{A deterministic three-exception algorithm under nested incidence}
+
+The general moment test does not yield a polynomial-bit algorithm for $c=0$ or $c=1$. There is, however, a nontrivial three-exception class with an exact combinatorial rank oracle. Assume
+\[
+ I_3\cap(I_1\cup I_2)=\varnothing,
+ \qquad |I_1\cup I_2\cup I_3|\leq k=h-2.
+ \tag{6.9}
+\]
+Equivalently, every non-neighbour of the third exceptional vertex is a common neighbour of the first two, and the three exceptional vertices have at least two common neighbours. The first condition is essential; the common-neighbour count alone is not the theorem's hypothesis.
+
+For a 3-uniform hypergraph $H$ on coordinates $t_w$, let $C(H)$ be its affine-circuit matrix, with one column for each triple $\{a,b,c\}$ and entries $(t_b-t_c,t_c-t_a,t_a-t_b)$ on its three vertices. Form three hypergraphs, all with the same vertex set $[h]\cup\{u,v\}$ and anchor coordinates $t_u=0,t_v=1$:
+\begin{itemize}
+\item $H_A$ has the triples in $A$ and pins $\{i,u,v\}$ for every $i\notin I_1$;
+\item $H_B$ has the triples in $B$ and pins $\{i,u,v\}$ for every $i\notin I_2$;
+\item $H_\cup$ has the distinct triples in $A\cup B$ and pins $\{i,u,v\}$ for every $i\notin I_1\cap I_2$ (the union of the two pin families).
+\end{itemize}
+Remove duplicate triples, which give identical circuit columns, and write $\rho_A,\rho_B,\rho_\cup$ for the ranks of their circuit matrices.
+
+\begin{theorem}[Nested-incidence three-exception rank formula]\label{thm:nested-three}
+Under (6.9),
+\[
+ \boxed{\dim(S_A\cap S_B)=\rho_A+\rho_B-\rho_\cup-2-|I_3|.}
+ \tag{6.10}
+\]
+Each of the three ranks is deterministically computable in polynomial bit time from its hypergraph. Hence the coupled quotient-independence test of Corollary~\ref{cor:MI} is deterministic polynomial-bit on this nested-incidence class.
+\end{theorem}
+
+\begin{proof}
+Let $C_A$ be the affine-circuit matrix of the ordinary triples in $A$, and define
+\[
+ K_A=\{x\in K^h:\operatorname{supp}(x)\subseteq I_1,\ C_A^t x=0\}.
+\]
+Define $K_B$ analogously. A flex of $H_A$, after subtracting the unique affine function agreeing with its anchor heights at 0 and 1, has zero heights on every pin vertex $i\notin I_1$ and satisfies the ordinary circuit equations. Thus its normalized flex space is exactly $K_A$. The affine-circuit rank theorem gives
+\[
+ \dim K_A=h-\rho_A,\qquad \dim K_B=h-\rho_B,
+ \tag{6.11}
+\]
+because each hypergraph has $h+2$ vertices and the two-dimensional global affine-motion space has been normalized away.
+
+Consider
+\[
+ R=\{(x,y)\in K_A\oplus K_B:x_i+y_i=0\text{ for }i\notin I_3\}.
+\]
+Since $I_3$ is disjoint from $I_1\cup I_2$, both $x$ and $y$ vanish on $I_3$. Hence the defining equality is equivalent to $x+y=0$ on all of $[h]$. After replacing $y$ by $-y$, the two flex assignments agree on every original vertex. Their ordinary triples and pin families are exactly those of $H_\cup$. Normalizing the common anchor heights gives a linear bijection between $R$ and the normalized flex space of $H_\cup$, so
+\[
+ \dim R=h-\rho_\cup.
+ \tag{6.12}
+\]
+The addition map has kernel $R$, and therefore
+\[
+ \dim(K_A+K_B)=h-\rho_A-\rho_B+\rho_\cup.
+ \tag{6.13}
+\]
+
+Let $E_3=K^{I_3}$ and $L=E_3+K_A+K_B$, as in Lemma~\ref{lem:annihilator}. That lemma gives $(S_A\cap S_B)^\perp=\rho(L)$, where $\rho(x)=\sum_i x_i\operatorname{ev}_{t_i}/\Delta'(t_i)$ and $\ker\rho=\Aff_1(t)$. The support of $L$ is contained in $I_1\cup I_2\cup I_3$. By the second condition in (6.9), at least two distinct coordinates lie outside this union. An affine vector supported on the union must vanish at those two distinct coordinates, and hence is zero. Therefore $L\cap\ker\rho=0$ and $\rho$ is injective on $L$. Also $E_3$ has support disjoint from $K_A+K_B$. Consequently
+\[
+ \begin{aligned}
+ \dim(S_A\cap S_B)
+ &=k-\dim(E_3+K_A+K_B)\\
+ &=(h-2)-\bigl(|I_3|+h-\rho_A-\rho_B+\rho_\cup\bigr),
+ \end{aligned}
+\]
+which is (6.10).\end{proof}
+
+For completeness, the rank oracle used here is explicit. The circuit columns are invariant up to a common nonzero scalar under affine changes of the coordinate line, so fixing the two anchor coordinates to $0$ and $1$ is the generic affine normalization; the remaining $t_i$ are algebraically independent. By the affine-rigidity theorem for generic points on a line, the circuit columns of a 3-uniform hypergraph are independent exactly when the hypergraph is $(1,2)$-sparse:
+\[
+ i_H(X)\leq |X|-2\qquad(|X|\geq2).
+\]
+The family is a represented matroid. To test a candidate edge set $F$, a violating vertex set must contain an edge of $F$; for each edge $e\in F$, minimize $|X|-2-i_F(X)$ over $X\supseteq e$. The function $i_F(X)$ is a sum of supermodular triple-containment indicators, so the objective is submodular. Its value is computed by scanning the explicit triple list in $O(|F|)$ operations and has $O(\log(h+|F|))$ bits. Forced-element submodular minimization gives a deterministic polynomial-bit independence oracle, and greedy computes the matroid rank with polynomially many calls. Each circuit matrix has $h+2$ rows, at most $|A|+|B|+2h$ columns, three nonzeros per column and degree-one integer coefficients. Its sparse encoding, each SFM value and each witness vertex set have polynomial bit length. This proves the claimed complexity without a symbolic-rank oracle.
+
+The two individual quotient-membership conditions in Corollary~\ref{cor:MI} are the GM--MDS prescribed-root tests already used in Section~11. Thus the complete independence oracle for the matroid-intersection algorithm is polynomial bit time. If $n=|R_3|$ and $m=|A|+|B|+2h$, one independence call uses two GM--MDS tests, each requiring at most $O(n)$ forced-element SFM calls, and three affine-circuit rank computations, each requiring at most $O(m^2)$ SFM calls. The standard $O(n^3)$ matroid-intersection bound therefore gives at most $O(n^3(n+m^2))$ SFM calls. Every SFM ground set has size $O(h+n)$ and integer objective values of $O(\log(h+n))$ bits. This is a deterministic polynomial-bit algorithm, with no symbolic-rank or polynomial-identity oracle.
+
+The minimal actual coordinate-root example in E's record 0010 (with $h=5$, $I_1=I_2=\{1\}$, $I_3=\{2\}$ and two ordinary groups) satisfies (6.9). Thus the theorem handles that genuine failure of the split-overlap condition. It does not cover arbitrary three-exception inputs, and it does not cover the $c=0$ or $c=1$ boundary, since (6.9) forces $c\geq2$.
+
+\subsection{The previously established two-exception polynomial-bit class}
+
+For completeness, the low-multiplicity theorem of the earlier rank-two analysis is retained here as a scope boundary. Suppose one bipartition class has at most two vertices $r_1,r_2$ of degree greater than three, and every other vertex on that side has degree at most three. For each exceptional vertex $r_j$, put $d_j=\deg(r_j)$ and define a matroid $M_j$ on the degree-three vertices by declaring $T$ independent exactly when, for every nonempty $S\subseteq T$,
+\[
+ |N(S)|\geq |S|+2,
+ \qquad |N(r_j)\cup N(S)|\geq |S|+d_j.
+\]
+With no exceptional vertex, the criterion is union of two copies of the matroid defined by the first inequality. With one exceptional vertex, the two matroids are that ordinary matroid and its strengthened version for the exceptional neighborhood. With two exceptions, the Jacobian is independent exactly when the degree-three vertices partition into an $M_1$-independent and an $M_2$-independent set. This is a deterministic polynomial-bit algorithm: private-root GM--MDS bases prove the inequalities, each independence test uses at most $O(n)$ forced-element submodular minimizations of explicit coverage-minus-cardinality functions, and Edmonds' matroid-union algorithm computes the maximum partitionable set in polynomially many oracle calls. Thus the SFM count is polynomial (at most $O(n^4)$ under the standard $O(n^3)$ matroid-union oracle bound). This is the established E3-0008 restricted theorem, not an extension of the present arbitrary three-exception oracle. It does not handle three or more exceptional vertices in general.
+
 \section{Formation and bit-complexity boundary}
 
 The matrices in Theorem~\ref{thm:main} have polynomial dimensions. The A and B systems have $h+2$ vertices; $H_G$ has $h+|I_3|+2$ vertices; and $H_\Delta$ has $h+|I_3|+4$. Each has at most $|A|+|B|+2h$ triple columns, with exactly three nonzero entries per column. Every nonzero entry is a difference of two coordinates from $\{t_1,\ldots,t_h,0,1\}$. The combinatorial construction takes polynomial time and the sparse symbolic matrix descriptions have $O((h+|A|+|B|)\log h)$ bits, apart from the input graph encoding.
@@ -781,6 +872,7 @@ because each is an invertible fractional-linear change of its own original varia
   Q_*&=(V_k\otimes K_{\mathrm{exc}}^2)/H_*.
  \end{aligned}
 \]
+The space $H_*$ is indeed a grouped tensor sum of the form considered in the withdrawn discussion (7.1), with the special coordinate-root subspaces $U_{I_j}$ and their actual shared coefficient directions. We do not assert that its rank is determined by subfamily-sum dimensions, and we do not apply the false minimum formula (7.1). When $q_j=\dim U_{I_j}>1$, all basis vectors in group $j$ share the same coefficient direction $\xi_j$; the one-scalar-per-column lemma below does not apply within that group. The evaluation-code reduction in Theorem~\ref{thm:axis-bipartite} is an exact isomorphism of this concrete grouped map to $R_\Gamma$, preserving every within-group Pl\"ucker cancellation. It is therefore a legitimate exact reformulation, not a sum-rank shortcut or an assumption that the withdrawn formula holds on coordinate-root spaces.
 For every ordinary degree-three group $r$, let $p_r$ be its root product and set
 \[
  a_r=[(p_r,0)]\in Q_*,\qquad b_r=[(0,p_r)]\in Q_*.
@@ -945,7 +1037,7 @@ Equations (11.14)--(11.15) together say $R_\Gamma x=0$. Thus $\ker\Psi=\ker R_\G
  =(e-2s)-(e-\rank R_\Gamma)
  =\rank R_\Gamma-2s.
 \]
-For the completion-Jacobian statement, the edge function is $f_{ij}=X_i\cdot Y_j$. Its derivative column has the two coordinates of $Y_j$ in the left block and the two coordinates of $X_i$ in the right block. On the dense open set where the first coordinate of every factor vector is nonzero, write $X_i=a_i(1,t_i)$ and $Y_j=b_j(1,s_j)$. The group action $X_i\mapsto a_i^{-1}X_i$, $Y_j\mapsto b_j^{-1}Y_j$ scales output coordinate $f_{ij}$ by $a_i^{-1}b_j^{-1}$, an invertible diagonal transformation. Equivariance of the measurement map under these domain and output transformations implies that its Jacobian rank is unchanged. Hence the generic Jacobian rank is exactly the rank of $R_\Gamma$ over $\mathbb Q(t_1,\ldots,t_h,s_1,\ldots,s_s)$.
+For the completion-Jacobian statement, write the generic factor vectors on the dense open chart as $X_i=(a_i,a_it_i)$ and $Y_j=(b_j,b_js_j)$, where all $a_i,b_j,t_i,s_j$ are algebraically independent. The transpose Jacobian has one column per edge $(i,j)$, with endpoint blocks $Y_j$ at left vertex $i$ and $X_i$ at right vertex $j$. Multiply this edge column by $(a_ib_j)^{-1}$, then multiply the two rows at left vertex $i$ by $a_i$ and the two rows at right vertex $j$ by $b_j$. These are invertible column and row scalings over $\mathbb Q(a,b,t,s)$, and the resulting edge column has blocks $(1,s_j)$ and $(1,t_i)$. Thus it is exactly $R_\Gamma$. Since every minor of the normalized matrix belongs to the subfield $K_{\mathrm{exc}}=\mathbb Q(t_1,\ldots,t_h,s_1,\ldots,s_s)$, its rank over the purely transcendental extension $\mathbb Q(a,b,t,s)$ equals its rank over $K_{\mathrm{exc}}$. This proves the claimed equality with the original generic Jacobian rank over $\mathbb Q(X,Y)$.
 
 For the rigidity statement, the column of $R_\Gamma$ at edge $(i,j)$ has left block $(1,s_j)$ and right block $(1,t_i)$. Applying $A_i$ gives $(s_j,-t_i)=q_j-p_i$, while applying $B_j$ gives $(-s_j,t_i)=p_i-q_j$. These are precisely the two endpoint blocks of the planar rigidity column. Each row transformation is invertible over $K_{\mathrm{exc}}$ because $t_i$ and $s_j$ are nonzero elements of that field.\end{proof}
 
@@ -984,7 +1076,7 @@ This is a necessary count condition; no sufficiency assertion is made.
 \begin{proof}
 Restrict the framework to the vertices in $X$. The two translations, the rotation with left velocities $(-t_i,0)$ and right velocities $(0,s_j)$, and the reciprocal motion with left velocities $(0,-1/t_i)$ and right velocities $(1/s_j,0)$ are four linearly independent infinitesimal motions. Independence follows from the distinct $t_i$ on the left: a linear combination vanishing at two left vertices forces the coefficients of the horizontal translation, rotation, vertical translation and reciprocal motion to vanish. Hence the rigidity rank on $X$ is at most $2|X|-4$. An independent set of columns supported on $X$ cannot exceed this rank.\end{proof}
 
-\begin{proposition}[The grouped exceptional rank contains unrestricted CSP-0003]\label{prop:exception-universal}
+\begin{proposition}[Polynomial-size padding reduction to the grouped exceptional rank]\label{prop:exception-universal}
 Let $G=(L,R,E)$ be any finite bipartite graph, with $s=|R|$. Put
 \[
  d_j=\max\{0,4-\deg_G(j)\},\qquad
@@ -1000,7 +1092,7 @@ we have the exact identity
 \boxed{\rank J_G=\dim H_*^\Gamma+2s-\ell-2q,}
 \tag{11.16}
 \]
-where $J_G$ is the generic rank-two matrix-completion Jacobian of $G$. The construction adds at most $3s+20$ vertices and $3s+16$ edges, so it is polynomial in the input size.
+where $J_G$ is the generic rank-two matrix-completion Jacobian of $G$. Since $0\leq d_j\leq4$, $\ell\leq4s$, and $q\leq4$, the construction adds at most $4s+20$ vertices and $4s+16$ edges, so it is polynomial in the input size.
 \end{proposition}
 
 \begin{proof}
@@ -1015,9 +1107,30 @@ Every right vertex of $\Gamma$ has degree at least four, so its non-neighbour se
 \]
 Rearranging proves (11.16).\end{proof}
 
-Consequently, a deterministic polynomial-bit algorithm for the grouped exceptional rank in the full $s\geq4$ coordinate-root family would yield one for unrestricted CSP-0003. Conversely, every such $H_*^\Gamma$ rank instance is a rank-two completion Jacobian instance with the known additive correction $2s$. This is an exact polynomial-size reduction/equivalence of rank problems, not an NP-hardness result and not an impossibility theorem. The private-root GM--MDS/SFM construction of the $U_{I_j}$ bases remains polynomial-bit; the unresolved operation is precisely the rank of the resulting completion Jacobian.
+Consequently, the grouped exceptional rank problem on the full family $s\geq4$, $|J_j|\geq4$ is polynomial-time equivalent, as a rank-function problem, to the natural rank-function extension $G\mapsto\rank J_G$ of CSP-0003. This rank function is stronger output than the original CSP-0003 yes/no independence question. In the direction from a graph $G$ to $H_*^\Gamma$, (11.16) recovers the original rank with one grouped-rank query. In particular, CSP independence is equivalent to
+\[
+ \dim H_*^\Gamma\geq |E(G)|-2s+\ell+2q,
+\]
+because the right-hand side is the largest possible value and $\rank J_G\leq|E(G)|$. This is a one-query many-one reduction from the original decision problem to the grouped-rank threshold problem. In the reverse direction, form the incidence graph $\Gamma$ from the complements $J_j=[h]\setminus I_j$ and use $\rank J_\Gamma=\dim H_*+2s$. If the CSP interface supplies only an independence decision oracle rather than a rank function, its rank on $\Gamma$ is recovered by the standard greedy scan of its $e$ edges, with at most $e$ independence queries. Thus the reverse decision reduction is polynomial-time Turing; no many-one equivalence of the two yes/no languages is claimed. These are explicit incidence transformations, not hidden linear-rank or polynomial-identity oracle calls. They do not give an algorithm for either rank problem, and they imply neither NP-hardness nor impossibility. The private-root GM--MDS/SFM construction of the $U_{I_j}$ bases remains polynomial-bit; the unresolved operation is precisely the rank of the resulting completion Jacobian.
 
 \paragraph{Padding algorithm.} On input $G=(L,R,E)$, compute $d_j=\max(0,4-\deg(j))$ and add $d_j$ private left leaves at each right vertex. If $|R|<4$, add $4-|R|$ private right vertices, each with four new left leaves. Set $h'=|L(\Gamma)|$ and $I_j=[h']\setminus N_\Gamma(j)$. Output the exceptional root-space instance $(I_j)_{j\in R(\Gamma)}$ and the correction $2|R|-\ell-2q$. The graph padding is linear in $|R|$; forming the incidence complements and private-root bases is polynomial in the padded input size. The output rank recovers $\rank J_G$ by (11.16).
+
+In the reverse direction, an instance is encoded by the explicit incidence sets $I_1,\ldots,I_s$ and the dimensions $h,s$; no coefficient polynomial is part of the input. Construct $\Gamma$ with edge $(i,j)$ exactly when $i\notin I_j$. This takes $O(hs)$ bit operations in a dense incidence encoding and gives the exact correction $\rank J_\Gamma=\dim H_*+2s$. Both transformations therefore have polynomial output length and deterministic polynomial-bit formation cost. The field is $K_{\mathrm{exc}}=\mathbb Q(t_1,\ldots,t_h,s_1,\ldots,s_s)$, with all displayed parameters algebraically independent. The original Jacobian field is $\mathbb Q(X_i,Y_j)=\mathbb Q(a_i,b_j,t_i,s_j)$ under $X_i=a_i(1,t_i)$, $Y_j=b_j(1,s_j)$; the row/column scalings in the proof of Theorem~\ref{thm:axis-bipartite} show that the rank is already attained over the subfield $K_{\mathrm{exc}}$. Thus no algebraic extension, specialization oracle or field-rank primitive is used by either reduction.
+
+\paragraph{Primal witness correspondence.} Let $\mathcal E(f)=(f(t_i)/\Delta'(t_i))_i$ be the scaled evaluation isomorphism (11.8). If $x=(x_{ij})_{(i,j)\in F(\Gamma)}$ is a stress of the normalized Jacobian, its right-vertex equations put each column $x^{(j)}$ in $E_j$. There is a unique $f_j\in U_{I_j}$ with $\mathcal E(f_j)=x^{(j)}$. This inverse is explicit: put $g_j(z)=\prod_{i\in I_j}(z-t_i)$, choose any $J_j^0\subseteq J_j$ of size $q_j=|J_j|-2$, and set
+\[
+ f_j(z)=g_j(z)\sum_{i\in J_j^0}
+ \frac{x_{ij}\Delta'(t_i)}{g_j(t_i)}
+ \prod_{\ell\in J_j^0\setminus\{i\}}\frac{z-t_\ell}{t_i-t_\ell}.
+ \tag{11.17}
+\]
+This interpolates the polynomial factor $f_j/g_j$ on $J_j^0$. The two remaining coordinates agree automatically: the difference of the two scaled-evaluation vectors is supported on two indices and has both zeroth and first moments zero, so the corresponding $2\times2$ Vandermonde matrix forces it to vanish. The circuit encoding of (11.17) uses $O(hq_j)$ arithmetic gates per group, degree $O(hq_j)$ after clearing denominators and coefficient height $O(hq_j\log(hq_j+1))$; its dense monomial expansion may be exponential. Thus the witness lift has polynomial-size rational-function circuits whenever the stress is supplied.
+
+The left-vertex equations are exactly
+\[
+ \sum_j f_j=0,\qquad \sum_j s_j f_j=0,
+\]
+so $(f_j)_j$ is a relation among the actual summands defining $H_*$. Conversely every such relation maps under $\mathcal E$ to a vector in $\ker R_\Gamma$, hence to a normalized-Jacobian stress. If $X_i=a_i(1,t_i)$ and $Y_j=b_j(1,s_j)$ are the original factor vectors, the corresponding stress of the original transpose Jacobian has edge coefficient $x_{ij}/(a_i b_j)$, by the invertible column scaling in the normalization proof. In the padding construction, every added edge has a private left endpoint; its stress coefficient must be zero. Therefore the stress space of $\Gamma$ is the stress space of $G$, extended by zero on all padding edges. A nonzero rational specialization of a pivot minor certifies a rank lower bound on both sides. A full stress witness transfers exactly as above. Producing a polynomial-bit stress from an arbitrary deficient symbolic instance is not solved by this reduction; it still requires a polynomial-bit kernel-basis algorithm for $R_\Gamma$ (or $H_*$).
 
 For exact arithmetic, $R_\Gamma$ has $e$ columns, $2(h+s)$ rows, four nonzero entries per column, total degree one, and coefficient height zero (all coefficients are $0,1,-1$). Its sparse representation has $O(e\log(h+s))$ bits in addition to the binary encodings of the vertex labels. An $r\times r$ minor has degree at most $r$ and integer coefficient height at most $r!$, hence $O(r\log(r+1))$ bits, but can have $\binom{h+s+r}{r}$ possible monomials. Forming the matrix is deterministic in $O(e)$ arithmetic operations. A basis of $\ker R_\Gamma$ would give all exceptional relations by (11.13)--(11.15); a basis of a complement lifts to a basis of $H_*$. Computing either basis still requires the exact symbolic rank and kernel of this axis-bipartite rigidity matrix. The determinant/Pl\"ucker expansion is therefore compressed to a sparse rigidity representation, not eliminated as a symbolic-rank problem.
 
@@ -1039,7 +1152,7 @@ The manuscript has not received independent mathematical review or formal/model-
 
 \section{Conclusion}
 
-The three-exception coupled quotient admits an exact arbitrary-overlap description by two ordinary affine-circuit ranks and one two-anchor-pair repeated-coordinate rank. For zero and one common neighbour, the correction is characterized by necessary-and-sufficient moment rank increments on an explicit overlap constraint matrix, with algebraic witness recovery. Repeated-coordinate rank splits into the deterministic generic rank of the collapsed hypergraph plus a residual symbolic matrix with one row per duplicated coordinate class; its annihilator has an exact affine-potential description. For four or more exceptions, every coordinate-root space and their sum have deterministic polynomial-bit bases. The grouped-scalar rank is exactly the rank of a sparse bipartite rigidity matrix for a framework with one part on each coordinate axis. The complete $K_{4,4}$ example shows that this placement is not Laman-generic, while every independent edge set obeys a necessary $(2,4)$ count on subgraphs with at least two vertices in each part. The unresolved deterministic-complexity questions are the residual defect rank and this axis-bipartite rigidity rank. The generic sparsity shortcut fails even on a minimum valid instance, but no impossibility or hardness result is claimed.
+The three-exception coupled quotient has an exact arbitrary-overlap formula and a necessary-and-sufficient moment test for its affine-motion correction. The correction vanishes for at least two common neighbours; for zero or one common neighbour, the moment test is exact but its symbolic rank remains an open deterministic-complexity problem. A deterministic polynomial-bit algorithm is available for the nested-incidence three-exception class (6.9), and the earlier at-most-two-exception matroid-union algorithm remains valid. Repeated-coordinate rank splits into the generic collapsed $(1,2)$-sparsity rank plus a residual matrix; its annihilator has the exact affine-potential description, but the residual rank remains open. For four or more exceptional groups, all coordinate-root spaces and their sum have deterministic polynomial-bit bases. The grouped exceptional rank is exactly a normalized rank-two completion Jacobian on an incidence graph, equivalently a two-axis bipartite rigidity matrix. The padding theorem makes its rank problem polynomial-time equivalent to unrestricted CSP-0003; it does not solve it. The complete $K_{4,4}$ example shows that the two-axis placement is not Laman-generic, and independent edge sets obey a necessary $(2,4)$ count. No hardness or impossibility result is claimed.
 
 \section*{Contributions and provenance}
 
