@@ -394,6 +394,32 @@ The collapsed matroid is the generic affine-circuit `(1,2)`-sparsity matroid, wi
 
 The minimum nontrivial example has two triples `e_1={1_a,2,3}`, `e_2={1_b,2,3}` with `1_a,1_b` copies of class 1. The collapsed columns are identical, so `r_M(E)=1`; the copy `1_b` is a leaf, `E_0={e_2}`, `E_c={e_1}`, and `r_(M*)(E_0)=1+1-1=1`. The original two-column circuit matrix is full rank two. One edge cannot exhibit a nonzero collapsed stress, so this is edge-minimal.
 
+## 9.8 v0.9 multiplicity-two saturation for the BCDZ potential
+
+The v0.8 line and two-block theorems admit a new extension that is independent of the three-exception moment oracle. Let the distinct supports of size at least four be `S_a`, and assume every such support occurs with multiplicity `mu_a>=2`. All remaining supports have size at most three. Set
+
+`V_a=C_col intersect K^(S_a)`,
+
+`V_*=sum_a V_a`,
+
+`N=M/V_*`,
+
+`kappa=sum_a mu_a dim(V_a)-2dim(V_*)`,
+
+where `M` is the affine-circuit matroid on the labelled triple-support columns `J_3`. Then
+
+`Phi(E)=kappa+|J_3|-r_(N union N)(J_3)`,
+
+`r_P(E)=r_BR(E)=|E|-Phi(E)`.
+
+For the potential, adding `V_a` to a candidate `U` raises the objective by at least `(mu_a-2)dim(V_a/(U intersect V_a))`, so an optimum contains `V_*`. It can then be reduced to `V_*+span{v_j:j in I}` without losing any term, and its residual objective is `kappa+|I|-2r_N(I)`. Edmonds' union min-max identity gives the formula.
+
+For the completion stress map, two generic coefficient directions from every repeated support class span the coefficient plane. The exceptional image is therefore exactly `V_* direct sum V_*`, and its kernel dimension is `kappa`. Modulo that image, every triple column has the form `(v_j mod V_*,s_j(v_j mod V_*))`, whose generic column matroid is `N union N`. The two stress nullities add.
+
+The contraction is deterministic. Anchor each `S_a` at two coordinates and form its `|S_a|-2` labelled circuit triples. Greedy `(1,2)`-sparsity extraction gives a basis `B_*` of `V_*`; then `r_N(I)=r_Mhat(B_* union I)-|B_*|`. With `e=|E|`, `L=m+n+e`, `b=sum_a(|S_a|-2)` and `q=|J_3|`, the total conservative cost is `O(L log L+(b+q^3)(m^2+b+q))` word operations, including deterministic support canonicalization and grouping. The algorithm uses only incidence labels and `O(log L)`-bit integer counters.
+
+Multiplicity one is a real boundary to this proof. At `m=6,n=3`, the singleton supports `1234`, `1256`, `3456` have pairwise-disjoint two-dimensional sections that span `C_col`. Their exceptional graph image has dimension six rather than eight, although the actual map is injective and `Phi=0`. Thus this is a falsifier of singleton coefficient-plane saturation, not of potential/completion equality. Mixed singleton families and global `P_(2,2)` representability remain open.
+
 ## 10. Verification and maturity
 
 This is a written algebraic proof only. No Lean source or kernel receipt exists. No scripts, solvers, numerical experiments or local computation were used. Independent mathematical review, formal/model alignment review and comprehensive prior-art assessment remain pending. The result does not resolve CSP-0003.

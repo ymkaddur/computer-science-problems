@@ -1,9 +1,48 @@
 # Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure
 
-**Version:** 0.8 working paper, 10 December 2026.
+**Version:** 0.9 working paper, 10 December 2026.
 **Linked problem:** CSP-0003.
 **Byline:** UNKNOWN / BYLINE_PENDING.
 **Proof:** WORKING_PROOF. **Lean:** NONE. **Independent review:** NONE. **Prior art:** PARTIAL. **PDF:** PDF_PENDING. **External status:** NOT_SUBMITTED.
+
+## v0.9 — multiplicity-two exceptional-section saturation
+
+Let the distinct column supports of size at least four be `S_a`, and suppose every such support occurs with multiplicity `mu_a>=2`. Put
+
+    V_a = C_col intersect K^(S_a),
+    V_* = sum_a V_a,
+    N = M/V_*,
+    kappa = sum_a mu_a dim(V_a) - 2 dim(V_*),
+
+where `M` is the affine-circuit matroid on the remaining labelled triple-support columns `J_3`. The new theorem proves
+
+    Phi(E) = kappa + |J_3| - r_(N union N)(J_3),
+    r_P(E) = r_BR(E)
+           = |E| - kappa - |J_3| + r_(N union N)(J_3).
+
+The potential proof is an exact saturation argument. Adding `V_a` to a candidate subspace changes the objective by at least
+
+    (mu_a-2) dim(V_a/(U intersect V_a)),
+
+so an optimum contains `V_*`. The residual objective is the ordinary two-fold union deficiency of `M/V_*`. On the completion side, two generic coefficient directions from every repeated support type span the coefficient plane. The exceptional graph subspaces therefore have image exactly `V_* direct_sum V_*`, with kernel dimension `kappa`; quotienting leaves the standard generic matrix `[Vbar;Vbar D_s]` for two copies of `M/V_*`.
+
+The theorem has a deterministic incidence-only implementation. For each distinct exceptional support, anchor at two coordinates and form its `|S_a|-2` affine-circuit triples. Greedy `(1,2)`-sparsity extraction from their labelled union gives a basis `B_*` of `V_*`. Then
+
+    r_(M/V_*)(I) = r_Mhat(B_* union I) - |B_*|,
+
+so the same hypergraph pebble game is the contraction oracle for Edmonds union. With `e=|E|`, `L=m+n+e`, `b=sum_a(|S_a|-2)` and `q=|J_3|`, a conservative cost, including the input scan and deterministic grouping of equal support lists, is
+
+    O(L log L + (b+q^3)(m^2+b+q))
+
+word operations and polynomial space; labels and counters have `O(log L)` bits. The terminal union obstruction gives the exact potential maximizer `V_*+span{v_j:j in I}`. No symbolic rank, PIT, field specialization, solver or SFM call is hidden.
+
+The old three-identical-full-support example is now a positive case: `mu=3`, `V_*=C_col`, `kappa=2`, hence `Phi=2`. A new sharp boundary uses three singleton four-supports on six rows,
+
+    1234, 1256, 3456.
+
+Their two-dimensional local sections are pairwise disjoint and span `C_col`, but their three graph subspaces have image dimension six rather than the saturated dimension eight. The actual stress map is injective and `Phi=0`, so this is not a potential/completion counterexample; it falsifies only the step that would let one singleton copy fill both coefficient axes. It is minimum for the pairwise-trivial three-singleton pattern.
+
+This extends v0.8 from at most two arbitrary-dimensional sections to arbitrarily many exceptional support types when every type is duplicated. The family is not deletion-closed, so the theorem is stated pointwise rather than as one fixed-ground-set matroid restriction. Mixed families containing singleton exceptional types, global representability of `P_(2,2)`, and unrestricted CSP-0003 remain open.
 
 ## v0.7 — exact repeated-direction characterizations
 
@@ -39,11 +78,11 @@ Theorem 1.2 extends this to at most two arbitrary-dimensional exceptional sectio
 
 For a fixed set I of line columns, the best potential subspace is W_I=span(v_j:j in I): adding any further directions changes the objective by at most -a-b+2c≤0, where a,b are the new dimensions from V_1,V_2 and c their common quotient dimension. The resulting objective is |I|-r_(M/V_1)(I)-r_(M/V_2)(I). On the completion side, quotient W⊕W by the injective sum of the two exceptional graphs {(u,s_1u):u in V_1} and {(u,s_2u):u in V_2}. The remaining line columns become (v_j mod V_2, z_j(v_j mod V_1)) with independent z_j=(s_j-s_2)/(s_j-s_1), whose generic matroid is the union of the two contracted matroids.
 
-Each contraction oracle is formed explicitly. Choose two anchor coordinates p_a,q_a in the exceptional support E_{j_a}; the |E_{j_a}|-2 circuit vectors on triples {p_a,q_a,r} form a basis B_a of V_a. Then r_(M/V_a)(I)=r_{\hat M}(B_a union I)-|B_a|. Thus independence is exactly (1,2)-sparsity of the augmented labelled triple hypergraph. The same pebble-game oracle and Edmonds union algorithm give a deterministic polynomial-bit algorithm. This extends the BCDZ potential-equality result to the complete at-most-two-arbitrary-exception family already treated by the paper's earlier completion algorithm; it does not cover three or more arbitrary-dimensional sections.
+Each contraction oracle is formed explicitly. Choose two anchor coordinates p_a,q_a in the exceptional support E_{j_a}; the |E_{j_a}|-2 circuit vectors on triples {p_a,q_a,r} form a basis B_a of V_a. Then r_(M/V_a)(I)=r_{\hat M}(B_a union I)-|B_a|. Thus independence is exactly (1,2)-sparsity of the augmented labelled triple hypergraph. The same pebble-game oracle and Edmonds union algorithm give a deterministic polynomial-bit algorithm. Within v0.8 this covers the complete at-most-two-arbitrary-exception family already treated by the paper's earlier completion algorithm; v0.9 extends beyond two exceptions under the multiplicity-two hypothesis above.
 
 This yields a deterministic polynomial-bit algorithm: form the 3-uniform hypergraph of right-neighbourhood triples; test its one-dimensional affine-circuit matroid by the (1,2)-sparsity hypergraph pebble game; compute the union of two copies by Edmonds' augmenting-path matroid-union algorithm. The min-max obstruction I gives the maximizing subspace U_I=span(v_j:j in I), the exact Phi, and a compact dependence certificate. The computation uses only the incidence list and integer counts; it does not perform symbolic Gaussian elimination, PIT or generic-field specialization. Determinant degrees and coefficient heights remain polynomial (degree at most 2r and height at most r! 2^r), but the algorithm does not expand them.
 
-This does not extend to supports of size four or more: then dim V_j can be at least two and all basis directions in a single block share the same scalar s_j. The generic determinant argument no longer gives ordinary matroid union. Global representability of P_{2,2} and unrestricted CSP-0003 remain open. The max-degree-three completion algorithm was already included in the earlier at-most-two-exception family; v0.8 identifies its exact BCDZ-potential equality mechanism rather than claiming a new unrestricted graph family.
+The line-section determinant argument alone does not extend to an arbitrary singleton support of size four or more: then `dim V_j` can be at least two and all basis directions in that block share one scalar `s_j`. Theorem 1.2 handles at most two such blocks, and v0.9 handles arbitrarily many when each support type occurs at least twice. General mixed singleton families, global representability of `P_(2,2)` and unrestricted CSP-0003 remain open. The max-degree-three completion algorithm was already included in the earlier at-most-two-exception family; v0.8 identifies its exact BCDZ-potential equality mechanism rather than claiming a new unrestricted graph family.
 
 The minimal two-line example has m=5,n=6, with triple supports S1={1,2,3} repeated three times and S2={3,4,5} repeated three times. Its unique potential maximizer is V1+V2, not a coordinate-supported subspace; Phi=2 while the best coordinate-supported value is 1. Adding an unused sixth row gives the same counterexample at m=n=6. This is not an Ingleton violation or a nonrepresentability proof: the line-section theorem gives r_P=r_BR=16 on this example.
 
