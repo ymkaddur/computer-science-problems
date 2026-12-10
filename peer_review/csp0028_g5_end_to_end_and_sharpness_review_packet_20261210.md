@@ -134,6 +134,11 @@ A completed review should record:
 
 Until such a review exists, the canonical status remains unchanged.
 
+The nonblocking human review request is GitHub issue `#32`. It is assigned for
+coordination only. The issue explicitly requires an identity/conflict
+declaration and does not count as a completed review until a qualifying verdict
+is committed or submitted against the exact target above.
+
 ## Known correction history
 
 The source merged by PR #29 incorrectly stated that global Poisson solutions

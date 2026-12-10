@@ -1,0 +1,45 @@
+{
+    "receipt_id":  "G5-CSP0028-INDEPENDENT-REVIEW-REQUEST-0001",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "recorded_utc":  "2026-12-10T09:34:45.6947922Z",
+    "target":  {
+                   "source":  "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+                   "source_commit":  "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+                   "source_sha256":  "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16",
+                   "git_blob":  "73ccffeec8fed738df8ee47a75980062c038e312",
+                   "review_packet":  "peer_review/csp0028_g5_end_to_end_and_sharpness_review_packet_20261210.md"
+               },
+    "issue":  {
+                  "number":  32,
+                  "title":  "Independent review: corrected CSP-0028 end-to-end theorem",
+                  "url":  "https://github.com/ymkaddur/computer-science-problems/issues/32",
+                  "state":  "OPEN",
+                  "created_utc":  "2026-12-10T09:34:09Z",
+                  "coordinator_assignees":  [
+                                                "ymkaddur"
+                                            ]
+              },
+    "independence_contract":  {
+                                  "declaration_required":  true,
+                                  "material_contributors_excluded_from_full_independent_verdict":  [
+                                                                                                       "B5",
+                                                                                                       "D5",
+                                                                                                       "C5",
+                                                                                                       "canonical synthesis authors"
+                                                                                                   ],
+                                  "issue_assignment_counts_as_review":  false,
+                                  "completed_qualifying_verdict_present":  false
+                              },
+    "current_disposition":  "PENDING_HUMAN_CONFLICT_DECLARATION_AND_VERDICT",
+    "maturity_effect":  "NONE",
+    "problem_status":  "OPEN_SUPPORTED",
+    "paper_status":  "WORKING_PROOF / PARTIAL / UNKNOWN",
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              }
+}

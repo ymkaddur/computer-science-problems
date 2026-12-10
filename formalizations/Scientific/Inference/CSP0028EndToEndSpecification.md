@@ -4,6 +4,13 @@
 
 Status: **STRUCTURED WRITTEN FORMALIZATION; VERIFIED SUBINTERFACES ONLY**.
 
+Exact mathematical target:
+
+* source commit `e5b510b5c81a54a4a7652828d7edc840e6e11c49`;
+* source SHA-256
+  `d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16`;
+* Git blob `73ccffeec8fed738df8ee47a75980062c038e312`.
+
 This document states the complete theorem as a sequence of typed mathematical
 interfaces. It separates:
 
