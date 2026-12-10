@@ -2,7 +2,7 @@
   "edition": "20261210_trace_semantics",
   "status": "PDF_PENDING",
   "pdf_build_attempted": false,
-  "reason": "The authorized mathematical kernel check was the necessary computation in this round. A separate PDF build was not mathematically necessary and was not started merely for cosmetic completion.",
+  "reason": "The authorized mathematical kernel checks were the necessary computations in these rounds. A separate PDF build was not mathematically necessary and was not started merely for cosmetic completion.",
   "source": "main.tex",
   "requirements_before_build": [
     "single shared compute lease acquired atomically",

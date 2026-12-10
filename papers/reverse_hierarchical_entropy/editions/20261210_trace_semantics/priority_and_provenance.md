@@ -43,8 +43,10 @@ The `Omega(n)` lower bound, entropy chain rule, binomial plug-in bias inequality
 The trace supplement preserves the earlier reverse-hierarchy manuscript and its historical editions. It adds a different proof interface for the previously open complete-trial, cardinality and BOS-composition links:
 
 - the complete written finite-trace proof is `../../finite_trace_semantics_and_bos_bridge.md`;
-- the new `Init`-only kernel sources are `../../../../formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean` and `../../../../formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean`;
-- the exact bounded verification receipt is `../../verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json`; and
+- the `Init`-only kernel sources are `../../../../formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean`, `../../../../formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean`, `../../../../formalizations/reverse_hierarchical_entropy/ConcreteScheduleRisk.lean`, and the integrated padded-machine continuation `../../../../formalizations/reverse_hierarchical_entropy/ShannonIntegratedBridge.lean`;
+- the exact bounded verification receipts are `../../verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json`, `../../verification_receipts/G5_C5/formalization_check_0002_concrete_schedule_risk_success.json`, `../../verification_receipts/G5_C5/formalization_check_0003_integrated_shannon_bridge_success.json`, and `../../verification_receipts/G5_C5/formalization_check_0004_actual_machine_analytic_adapter_success.json`; and
 - the formal/written boundary is recorded in `formalization_scope.md`.
+
+Section 10 of the written source now audits the full dependency chain against the inherited BOS contract. The conclusion uses the same fixed initial state, finite state count, one-iid-symbol homogeneous randomized update, fixed decoder and `sup_p limsup_t` order as equations (1)--(3). The upper proof is independent of the BOS lower bound; the lower bound is invoked only after the machine has met that contract. No stationarity, irreducibility, reset, free-clock or positive-mass lower-bound hypothesis is added.
 
 This edition does not transfer review, PDF provenance or verification status from an older source. It does not claim the broader signed-partition-family upper theorem, external peer review, arXiv submission, journal acceptance or certified priority.
