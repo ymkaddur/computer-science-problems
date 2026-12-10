@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{156mm}
+\setlength{\oddsidemargin}{\dimexpr 27mm-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 25mm-1in-\headheight-\headsep\relax}
+\setlength{\textheight}{243mm}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Rational parity factories for finite-state Shannon entropy estimation}
+\author{}
+\date{10 December 2026\\\small Working proof; byline pending; independent review and principal kernel verification pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a different upper construction for the original homogeneous randomized finite-state entropy estimation problem of Berg, Ordentlich and Shayevitz. An even-length parity experiment with rational stopping hazards approximates half the binary entropy uniformly. A finite remainder identity proves its bias, and a fourth-moment calculation proves the risk without an exponential-moment inequality. Finite-prefix harmonic and work potentials identify the actual ordinary-time law and bound its risk without an infinite-history or stopping-time theorem. The construction uses \(O(n\varepsilon^{-5}\delta^{-1})\) states and uniform mean absorption time \(O(n\varepsilon^{-2}\delta^{-1/2}(1+\log(1/\varepsilon)))\) for \(0<\varepsilon,\delta<1\). These imply the linear order at fixed tolerances together with the published lower bound. In particular the entire transition table and decoder may be rational. This is a written working proof, not an end-to-end checked or independently reviewed resolution.
+\end{abstract}
+\noindent\textbf{Keywords:} finite-state estimation, Shannon entropy, Bernoulli factory, parity, finite-horizon conservation.
+
+\section{Contract and relation to the previous construction}
+Write \(H(p)=-\sum_{x=0}^{n-1}p(x)\log_2p(x)\), with \(0\log 0=0\). The protected contract is \cite[eqs.~(1)--(3)]{bos}: a fixed initial state, a homogeneous input-conditioned stochastic update, one ordinary iid letter per transition, and a fixed decoder in \([0,\log_2n]\). The performance criterion is
+\[
+  \sup_{p\in\Delta_n}\limsup_{t\to\infty}
+       \Prb_p(|d(M_t)-H(p)|>\varepsilon).
+\]
+No free clock, externally supplied stopping signal, oracle for \(p\), or extra persistent register is permitted. The state measure is the number of allocated states, not the number of bits in a description of a transition table. We additionally charge table formation and rational bit sizes below.
+
+The previous reverse-hierarchy trace and finite-prefix potential proofs in the same repository are preserved \cite{trace,clock}. They use a plug-in entropy coin at the end of a deterministic-length collection, with triangular count memory \(m(m+1)/2\), and a uniform bound derived using binomial bias and exponential concentration. The finite-prefix approach already eliminates the need for stopped-time freshness and countable rejection-gap laws. Here we retain its actual ordinary-time conservation principle but replace the statistical primitive and concentration argument. This is a different machine in the same BOS model, not an assertion that the earlier machine's kernel proof extends unchanged. We also give a separate finite-moment adapter for the earlier machine.
+
+\section{A rational parity experiment}
+For \(M\ge1\) set
+\[
+ a_j=\frac1{(2j-1)2j},\quad A_M=\sum_{j=1}^M a_j,\quad
+ w_j=\frac{a_j}{A_M},\qquad 1\le j\le M.
+\]
+Let \(x=|1-2q|\) for \(q\in[0,1]\), and set
+\[
+ h_M(q)=1-\frac{\sum_{j=1}^Ma_jx^{2j}}{A_M}.
+\]
+\begin{lemma}[Finite entropy approximation]\label{lem:bias}
+For binary entropy \(h(q)\) in bits,
+\[
+ 0\le h_M(q)\le h(q)\le1,\qquad
+ 0\le h(q)-h_M(q)\le\frac{2}{2M+1}<\frac1M .
+\]
+At \(q=0,1/2,1\) the approximation is exact.
+\end{lemma}
+\begin{proof}
+Put \(F(x)=\tfrac12[(1+x)\ln(1+x)+(1-x)\ln(1-x)]\) on \([0,1]\) by continuity. Then \(F(0)=F'(0)=0\), \(F''(x)=1/(1-x^2)\) for \(x<1\), \(F(1)=\ln2\), and \(h(q)=1-F(x)/\ln2\).
+A finite geometric identity and two integrations give
+\[
+ F(x)=S_M(x)+R_M(x),\quad S_M(x)=\sum_{j=1}^Ma_jx^{2j},
+ \quad R_M(x)=\int_0^x\frac{(x-u)u^{2M}}{1-u^2}\,du.
+\]
+At \(x=1\) the integrand simplifies to \(u^{2M}/(1+u)\); the identity extends to the endpoint, for example by continuity or by bounding the omitted integrable part. In detail the substitution \(u=xt\) gives
+\[
+ 0\le R_M(x)\le x^{2M+2}R_M(1),
+ \qquad 0\le R_M(1)\le\frac1{2M+1}.
+\]
+The integrand after substitution, divided by \(x^{2M+2}\), is bounded by \(t^{2M}/(1+t)\) and converges to it at \(x=1\). For any \(0<\eta<1\), convergence on \([0,1-\eta]\) is uniform by the denominator bound there; the two tail integrals over \([1-\eta,1]\) are each at most \(\eta\). Let \(x\) approach one and then let \(\eta\) approach zero. This elementary estimate establishes the endpoint identity without an integration convergence theorem. Thus \(\ln2=A_M+R_M(1)\ge1/2\).
+As \(x^{2j}\ge x^{2M}\) for \(j\le M\), \(S_M(x)/A_M\ge x^{2M}\ge x^{2M+2}\). Consequently
+\[
+ h(q)-h_M(q)=
+ \frac{(S_M(x)/A_M)R_M(1)-R_M(x)}{\ln2}
+ \in[0,R_M(1)/\ln2].
+\]
+Since \(S_M(x)/A_M\in[0,1]\), \(h_M\in[0,1]\); the formula for \(F\) gives \(h\le1\). At \(x=0,1\) both expressions coincide. This proves the claimed finite bound without relying on an infinite entropy series or a divergence inequality.
+\end{proof}
+
+A Bernoulli-\(q\) bit \(B\) has \(\E(-1)^B=1-2q\). In a finite product of \(k\) independent bits their XOR \(C\) has \(\E(-1)^C=(1-2q)^k\); thus \(\Prb(C=1)=(1-(1-2q)^k)/2\). If a length \(2J\), \(J\sim w\), is chosen independently, its parity has mean \(h_M(q)/2\).
+
+The length can be generated without retaining \(J\), without a categorical draw, and without an extra transition. Keep the number \(v\in\{0,\ldots,2M-1\}\) of accepted bits so far and the parity \(b\in\{0,1\}\). On an accepted input, increment \(v\), flip \(b\) if its child label is one, and at \(v'=2j\) finish with the new parity with probability
+\[
+ \lambda_j=\frac{a_j}{\sum_{i=j}^M a_i}.
+\]
+Otherwise continue, deterministically at odd \(v'\). The last hazard is exactly one. All hazards are rational in \([0,1]\) and independent of the child labels. The survival product telescopes:
+\[
+ \prod_{i<j}(1-\lambda_i)=\frac{\sum_{i=j}^M a_i}{A_M},
+ \qquad
+ \lambda_j\prod_{i<j}(1-\lambda_i)=w_j.
+\]
+The experiment uses at most \(4M\) allocated collection states per parent. It replaces the empirical count by the quotient given by parity; histories with the same remaining stage and parity have identical continuation laws. With \(\overline L_M=2\sum j w_j\), its expected accepted length satisfies
+\[
+ \overline L_M=\frac{\sum_{j=1}^M(2j-1)^{-1}}{A_M}
+ \le2\sum_{j=1}^M j^{-1}
+ \le2(1+\log_2 M)\quad(M\text{ a power of two}).
+\]
+The last inequality follows by grouping the integers from \(2^{i-1}+1\) through \(2^i\), with each block contributing at most one.
+
+\section{The complete machine}
+For \(n=1\) use the one-state zero decoder. For \(n\ge2\) take \(R=\lceil\log_2 n\rceil\) and pad the alphabet to \(2^R\) leaves of a complete binary tree with zero additional probability mass. Number layers from the bottom, \(r=0,\ldots,R-1\). For a real input \(x\), its parent and child at layer \(r\) are
+\[
+ U_r(x)=\lfloor x/2^{r+1}\rfloor,\quad
+ b_r(x)=\lfloor x/2^r\rfloor\bmod2,\quad
+ P_r=2^{R-r-1}.
+\]
+Write \(p_U=p(U)\), \(q_U=p(U_1)/p_U\) only when \(p_U>0\). Set
+\[
+ z_r=\sum_{U:p_U>0}p_Uh(q_U),\quad 0\le z_r\le1,\quad
+ H(p)=\sum_r z_r.
+\]
+Indeed \(p_U h(q_U)=p_U\log_2p_U-\sum_b p(U_b)\log_2p(U_b)\) by the logarithm product identity. Sum on the tree, including zero terms, and cancel internal masses. This also proves \(H(p)\le R\); the sharper \(H(p)\le\log_2 n\) follows from \(\ln x\le x-1\) applied to \(1/(np(x))\) for positive \(p(x)\) and summing.
+
+Choose a power of two \(d_0\ge2\) with \(132/d_0<\varepsilon\), and an integer \(c\ge1\) with \(c^2\ge1/\delta\), both independently of \(p\). Use
+\[
+ d_r=d_0 2^{\lfloor r/16\rfloor},\quad
+ \alpha_r=d_r^{-1},\quad M_r=d_r,\quad
+ N_r=4c\,d_r^2(r+1),\quad B_r=(r+1)N_r+1 .
+\]
+The allocated state set has an output part \(o\in\{0,\ldots,Rd_0\}\) and, for each layer, the product of
+\[
+ t\in\{0,\ldots,N_r-1\},\quad A\in\{0,\ldots,B_r-1\},
+ \quad \{\text{select}\}\ \sqcup\
+  \{0,\ldots,P_r-1\}\times\{0,\ldots,2M_r-1\}\times\{0,1\}.
+\]
+The initial state is \((0,0,0,\text{select})\). Selection consumes exactly one input and sets parent \(U_r(x)\), \(v=0,b=0\). Collection rejects outside-parent inputs by a self-loop; on an inside-parent input it uses the rational parity transition of the previous section. When a trial finishes with parity \(e\), apply the following deterministic finish map \(F(e)\).
+If \(t+1<N_r\), go to \((r,t+1,A+e,\text{select})\).
+Otherwise define \(j=\lfloor d_r(A+e)/N_r\rfloor\). For \(r+1<R\) go to
+\((r+1,0,(N_{r+1}/d_r)j,\text{select})\); at the last layer go to output
+\(o=\lfloor d_0 j/d_r\rfloor\). Output states absorb every input.
+Define any arithmetic overflow on allocated but unreachable slots to go to output zero. This totalizes the fixed transition table; it never occurs on the following invariant.
+
+At a boundary or collection stage, \(A=N_r u_r+s\), where \(u_0=0\), \(0\le u_r\le r\), \(N_r u_r\) is integral and \(0\le s\le t\). On finishing a layer,
+\[
+ u_{r+1}=\frac1{d_r}\left\lfloor d_r\left(u_r+\widehat y_r\right)\right\rfloor,\qquad
+ \widehat y_r=\frac1{N_r}\sum e .
+\]
+Since \(d_r\mid N_{r+1}\), this is exactly the integer register update; it satisfies \(0\le u_{r+1}\le r+1\). The final output index is in the allocated range. Rejections and intermediate acceptances do not change the register. Induction establishes the invariant for all reachable histories and also both possible finish bits, so no overflow occurs. A selected parent of mass zero cannot occur on a positive-weight path.
+
+The decoder on output \(o\) is \(2\min(o,J_*)/d_0\), with
+\[
+ J_*=\lfloor (d_0/2)\log_2 n\rfloor
+     =\operatorname{bitlength}(n^{d_0/2})-1 .
+\]
+Here \(d_0/2\) is an integer; the equality proves that formation is exact using integers. Decode active states as zero. The decoder is rational, fixed, and in the required interval \([0,\log_2n]\), including when \(n\) is not a power of two.
+
+\section{The actual finite-horizon law}
+Define the real row \(Q_p(s,s')=\sum_x p(x)Q_x(s,s')\), where the \(Q_x\) are precisely the rational transitions above. Every row is nonnegative and sums to one, including unreachable slots. Define \(\mu_0\) as unit mass at the fixed initial state and \(\mu_{t+1}=\mu_t Q_p\). These are the actual finite prefix probabilities of the BOS machine by multiplication and summation of its finite input/coin products; no infinite path construction is needed. Positive-mass states satisfy the invariant proved above. In particular division by a zero parent mass is never required.
+
+For each layer let
+\[
+ \theta_r=\frac12\sum_{U:p_U>0}p_U h_{M_r}(q_U).
+\]
+Define an \emph{ideal finite experiment}: independently generate \(N_r\) Bernoulli-\(\theta_r\) bits at layer \(r\) and apply exactly the deterministic register finish maps above. Denote its output law by \(\nu_p\). Independence is part of this finite comparison experiment; it is not assumed for the actual machine at stopped times.
+
+Fix an arbitrary set \(D\) of output indices. At an output state set \(G={\bf1}_D\). At a selection boundary \(B\) define
+\[
+ G(B)=(1-\theta_r)G(F_B(0))+\theta_rG(F_B(1)).
+\]
+This recursion is finite because the remaining number of trials decreases by one. It gives \(0\le G\le1\), and \(G(s_0)=\nu_p(D)\) by expansion of the finite product. To extend \(G\) to a collection state with current parity \(b\), define, for \(M=M_r\),
+\[
+ \pi(v,b)=\frac{\sum_{j:2j>v} w_j[1-(-1)^b(1-2q_U)^{2j-v}]}
+                   {2\sum_{j:2j>v} w_j}.
+\]
+The denominator is positive, and each summand represents a finite parity probability; hence \(\pi\in[0,1]\), including \(q_U=0,1\). Set \(G(s)=(1-\pi(v,b))G(F_B(0))+\pi(v,b)G(F_B(1))\).
+Conditioning the finite length distribution on \(2J>v\) and splitting the first remaining child bit gives exactly the accepted-step continuation recurrence: the probability of finishing at \(v+1=2j\) is \(\lambda_j\), and the continuation on failure is the same distribution conditioned on \(2J>v+1\). At odd \(v+1\) the finish probability is zero. At \(v+1=2M\) it is one, so there is no undefined continuation. This equality can also be verified by splitting the numerator sum at \(2j=v+1\) and multiplying the remaining sign expectation by \(1-2q_U\).
+Thus the accepted-step expected \(G\) equals current \(G\). A rejected step preserves \(G\); their mixture does as well. At selection, \(\pi(0,0)=h_{M_r}(q_U)/2\) and averaging over the selecting input yields exactly the boundary recursion. Outputs are absorbing. Therefore \(Q_pG=G\) on every good state, and finite induction gives
+\[
+ \mu_tG=G(s_0)=\nu_p(D).
+\]
+In particular, with \(u_t=\mu_t(\text{active})\),
+\begin{equation}\label{eq:interval}
+ 0\le \nu_p(D)-\mu_t(\text{output in }D)\le u_t .
+\end{equation}
+
+The ordinary-time work potential uses a different finite recurrence. For a stage \(v<2M\) put
+\[
+ L_v=\frac{\sum_{j:2j>v} w_j(2j-v)}{\sum_{j:2j>v}w_j}.
+\]
+Then \(L_0=\overline L_M\) and \(L_v=1+(1-\lambda)L_{v+1}\), with \(\lambda=0\) at odd \(v+1\), the hazard at even \(v+1\), and \(L_{2M}=0\). At a boundary in layer \(r\) define
+\[
+ C_r(p)=1+P_r^+(p)\overline L_{M_r},\quad
+ V(B)=(N_r-t)C_r(p)+\sum_{i>r}N_i C_i(p),
+\]
+where \(P_r^+(p)\) counts positive-mass parents. Both finish destinations have the same residual work \(W=V(B)-C_r(p)\). On collection put \(V(s)=W+L_v/p_U\); on outputs put \(V=0\). These are proof observables, not additional machine state. At a collection state, a rejection leaves \(V\) fixed, whereas the accepted-step expected \(V\) is \(W+(L_v-1)/p_U\). Consequently \(Q_pV=V-1\) on collection. At selection the expectation is \(W+P_r^+(p)L_0=V(B)-1\), because the selection weight of each positive parent is exactly \(p_U\). The identity at outputs is \(Q_pV=V=0\).
+For \(t\ge1\), finite telescoping and absorption now give
+\[
+ \mu_t V+\sum_{j=0}^{t-1}u_j=V(s_0)=T(p),
+ \qquad t u_t\le T(p)\le T_*,
+ \quad T_*=\sum_rN_r(1+P_r\overline L_{M_r}).
+\]
+The second inequality uses monotonicity \(u_{j+1}\le u_j\) and nonnegativity, not a separately imported Markov inequality. Equation \eqref{eq:interval} shows that any event agreeing with \(D\) on outputs has probability within \(T_*/t\) of \(\nu_p(D)\). For fixed \(p\), \(V\) is bounded on its finite good set, hence \(\mu_tV\to0\). If a usual infinite realization is used, this proves almost-sure completion and the exact mean absorption time \(T(p)=\sum_{j\ge0}u_j\). The asymptotic risk theorem itself requires only finite prefixes.
+
+\section{Accuracy without exponential moments}
+By Lemma \ref{lem:bias}, \(0\le z_r/2-\theta_r<\alpha_r/2\). For a finite product of \(N\) Bernoulli-\(\theta\) bits let \(Y_i=B_i-\theta\). They have zero means, \(\E Y_i^2\le1/4\) and \(\E Y_i^4\le\E Y_i^2\) because \(|Y_i|\le1\). In the fourth power of the sum all mixed monomials with a singleton index vanish. The only other monomials have two distinct squared indices, with coefficient six. Hence
+\[
+ \E\left(\sum_iY_i\right)^4
+ =\sum_i\E Y_i^4+6\sum_{i<j}\E Y_i^2\E Y_j^2
+ \le N/4+3N(N-1)/16\le N^2/4.
+\]
+By the pointwise indicator bound for \(|\sum Y_i|>N\alpha/2\), taking the finite expectation gives
+\[
+ \Prb(|\widehat y_r-\theta_r|>\alpha_r/2)
+ \le\frac{4d_r^4}{N_r^2}
+ =\frac1{4c^2(r+1)^2}.
+\]
+Summing across the finite schedule uses
+\(\sum_{k=1}^R k^{-2}\le2\), by bounding \(k^{-2}\le1/[k(k-1)]\) for \(k\ge2\) and telescoping. Thus the probability that any \(|\widehat y_r-z_r/2|>\alpha_r\) is at most \(1/(2c^2)\le\delta/2\). This is an exact finite product argument; no analytic concentration import.
+
+On the simultaneous good event the accumulated rounding and estimation errors satisfy \(|u_R-H(p)/2|\le2\sum_r\alpha_r\). The final grid rounding adds at most \(\alpha_0\); rational clipping adds at most \(\alpha_0\) to the distance from \(H(p)/2\), since that target lies below \(\log_2 n/2\) and the cap falls short of that value by less than \(\alpha_0\). Grouping layers into blocks of 16 gives \(\sum_r\alpha_r\le32/d_0\) by a finite geometric sum. Consequently the decoded error is at most \(132/d_0<\varepsilon\). Combining this with the finite-horizon law comparison yields
+\[
+ \sup_{p\in\Delta_n}\Prb_p(|d(M_t)-H(p)|>\varepsilon)
+ \le\delta/2+T_*/t,\qquad t\ge1 .
+\]
+
+\section{Cost and conclusion}
+\begin{theorem}\label{thm:main}
+For every \(n\ge2\), \(\varepsilon>0\), \(0<\delta<1\), the above rational-transition and rational-decoder machine satisfies the BOS criterion with risk at most \(\delta/2\). Its exact allocated cardinality and uniform ordinary-time work bound are
+\[
+ S=Rd_0+1+\sum_rN_rB_r(1+4M_rP_r),\qquad
+ T_*=\sum_rN_r(1+P_r\overline L_{M_r}).
+\]
+In particular \(S=O(n c^2 d_0^5)\) and \(T_*=O(n c d_0^2(1+\log_2 d_0))\).
+\end{theorem}
+\begin{proof}
+Only the cost envelopes remain. Since \(P_r\le n2^{-r}\), \(B_r\le2(r+1)N_r\), and \(1+4d_rP_r\le5d_rP_r\),
+\[
+ S_r\le160c^2n d_0^5(r+1)^3\,2^{-r+5\lfloor r/16\rfloor}.
+\]
+For \(r=16k+j,\ 0\le j<16\), use \(r+1\le16(k+1)\le16\cdot2^k\). The sum of the displayed factors over all finitely many layers is less than
+\(2\cdot16^3/(1-2^{-8})<16384\). Here and below the geometric bound means a bound on a finite partial sum. For work, \(\overline L_{M_r}\le2(1+\log_2d_0+k)\); each block is bounded using \(3+2\log_2d_0+2k\le(3+2\log_2d_0)2^k\). Thus
+\[
+ T_*\le256c n d_0^2(3+2\log_2d_0).
+\]
+The output term is \(O(nd_0)\), and \(S\) is an exact count of the allocated disjoint union. The risk conclusion follows from the preceding section for every real \(p\). At fixed \(\varepsilon=\delta=0.1\), take \(d_0=2048,\ c=4\). The lower bound of BOS \cite[Theorem~2, eq.~(7)]{bos} applies at these parameters, so the resulting working proof gives \(S^*(n,0.1,0.1)=\Theta(n)\) under the original model.
+\end{proof}
+
+Choosing the least admissible power of two \(d_0\) and \(c=\lceil\delta^{-1/2}\rceil\) proves the stated tolerance dependence for \(0<\varepsilon,\delta<1\). The previous plug-in bound has a collection-state factor \(O(d_r^2)\) and a work factor \(O(d_r)\); here these are \(4d_r\) and \(O(1+\log d_r)\), respectively. The fourth-moment schedule trades worse confidence dependence for removal of exponential concentration. It does not improve every tolerance parameter.
+
+Alternatively keep the parity experiment and take \(N_r=2d_r^2(\ell+r+3)\), where \(\ell=\lceil\log_2(1/\delta)\rceil\). The finite-product Hoeffding argument from the preceding proof lineage gives
+\[
+ \Prb(|\widehat y_r-\theta_r|>\alpha_r/2)
+ \le 2\exp(-N_r/(2d_r^2))
+ \le 2^{-\ell-r-2}.
+\]
+The sum is at most \(\delta/2\). The same register, state count, clipping and ordinary-time identities hold since \(d_r\mid N_{r+1}\). In the state envelope replace \(160c^2\) by \(40(\ell+3)^2\), using \(\ell+r+3\le(\ell+3)(r+1)\); the work envelope uses \(2(\ell+3)\) in place of \(4c\). Thus this optional analytic route gives \(O(n\varepsilon^{-5}(1+\log(1/\delta))^2)\) states and uniform mean absorption time \(O(n\varepsilon^{-2}(1+\log(1/\delta))(1+\log(1/\varepsilon)))\). It retains exponential concentration but still eliminates triangular collection memory and transcendental private coins.
+
+The transition table can be formed exactly. A common denominator for the \(a_j\) is \(D_M=\prod_{j=1}^M(2j-1)2j\), with \(O(M\log(2M))\) bits. Compute integer weights \(D_M/[(2j-1)2j]\) and suffix sums; the hazards are ratios of such integers. This takes polynomial bit cost in \(M\), e.g. \(O(M^3\log^2(2M))\) by schoolbook integer multiplication and division, and \(O(M^2\log(2M))\) bits if all hazards are stored unreduced. The decoder cap uses an integer with \(O(d_0\log n)\) bits. Parent, child, counter and register transitions use integer shifts, comparisons and fixed integer arithmetic on \(O(\log S+\log n)\)-bit integers. A fully enumerated input-conditioned table takes \(O(nS)\) entries of at most two destinations; each stores \(O(\log S+M_{\max}\log(2M_{\max}))\) bits. It is constructible in polynomial bit time in these explicit sizes. The compressed description instead stores layer hazard lists, parameters and transition formulas. Table formation is not free, and a rational Bernoulli instruction is part of the BOS randomized transition model. In a separate fair-random-bit computation model, exact rational sampling can be implemented by repeated uniform integer proposals with expected polynomial bit cost, but a bounded number of fair bits cannot in general sample a non-dyadic hazard exactly. We do not claim a one-fair-bit implementation. The actual BOS transition takes one input per update and at most one fixed rational private coin; the worst-case number of ordinary inputs to collect a rare parent is unbounded, whereas the law-uniform expected work bound is as above.
+
+\section{Adapter for the preserved plug-in machine}
+The finite law algebra of the previous ordinary-clock module \cite{clock} uses abstract normalized weights and order hypotheses. In written mathematics instantiate its \(W\) by \(\mathbb R\) with \(0,1,+,\cdot,\le\) and ordinary finite distributivity, associativity, commutativity and monotonicity under nonnegative multiplication. The input law has one atom per original letter with weight \(p(x)\). The original coin is \(e=h(k/m_r)\) only at the last accepted observation, zero elsewhere, with complementary probability \(1-e\). Lemma \ref{lem:bias}'s entropy formula also shows \(h\in[0,1]\), so all actual rows are nonnegative and normalized. Finite bind gives precisely the ordinary-time law of that binary-coin compiler, not a scaled-natural risk supplied as input.
+
+For the old selection boundary use its actual finish maps and \(\theta_r=\sum_U p_U \E h(K/m_r)\), \(K\) a finite binomial product at \(q_U\). At collection with \(v,k\), use the affine continuation in the expected coin \(h((k+J)/m_r)\), \(J\) a product of the \(m_r-v\) remaining conditional child bits. Splitting its first factor gives the harmonic equation; the same calculation with work \(W+(m_r-v)/p_U\) gives the unit drift. The concrete no-wrap invariant and the positive-parent support restriction in \cite{clock,trace} apply without change. Nonnegative row normalization, local identities and pointwise finite indicator comparison are now actual real identities of that compiler in writing. The missing kernel instantiation is not inferred from them.
+
+In particular the old plug-in bias follows from \(\ln x\le x-1\) as in the trace proof: for \(0<q<1\), \(v=K/m\),
+\[
+ 0\le v\ln(v/q)+(1-v)\ln((1-v)/(1-q))
+ \le (v-q)^2/[q(1-q)].
+\]
+The lower bound follows by applying the inequality to \(q/v,(1-q)/(1-v)\) on positive summands, with endpoints by continuity; the upper bound applies it to the opposite ratios. Averaging uses \(\E v=q\) and \(\E(v-q)^2=q(1-q)/m\), giving \(0\le h(q)-\E h(v)\le1/(m\ln2)\). At \(q=0,1\) the bias is zero.
+For the previous \(m_r=4d_r\) this is at most \(\alpha_r/2\). With the same old schedule form \(N_r=2d_r^2(\ell+r+3)\), the fourth-moment calculation gives failure at most \(1/(\ell+r+3)^2\) per layer. Its sum is at most \(1/(\ell+2)\); choose \(\ell+2\ge2/\delta\). This replaces exponential concentration by finite polynomial inequalities for that parameter choice, preserving all old transitions and register formulas as a family (not necessarily a previously fixed smaller \(\ell\)). The old decoder and ordinary-time proof then apply. The new parity construction further removes the logarithmic coin and plug-in bias dependency.
+
+\section{Adversarial checks and boundary of the method}
+For \(M=2\), \(A_2=7/12\), \(w=(6/7,1/7)\), \(\lambda=(6/7,1)\). At \(q=1/4\) the length-two and length-four odd probabilities are \(3/8,15/32\); the mixture is \(87/224\). The mean accepted length is \(16/7\). For a single trial with one parent of mass one, after three ordinary steps (selection plus two accepted inputs) output-one mass is \(9/28\), active mass \(1/7\), and remaining expected work \(2/7\). The work balance is \(3+2/7=23/7=1+16/7\), and the unabsorbed harmonic output-one mass is \(87/224-9/28=15/224\le1/7\). After five steps the active mass is zero. This is an exact hand calculation from the actual row rules.
+
+For a padded three-letter distribution \((1/2,1/4,1/4)\) and the same toy \(M=2\), layer zero has parent masses \(3/4,1/4\) and child parameters \(1/3,0\). Its mixture mean is \(64/189\); the root layer mean is \(87/224\). The expected ordinary durations for one trial are \(39/7,23/7\), respectively. The zero padded child contributes zero parity. These are local trial tests, not the production schedule or empirical checks.
+
+Negative checks: an odd accepted length gives parity one with certainty at \(q=1\) and so cannot be used with positive weight in an endpoint-exact entropy approximation. Failing to multiply the half-entropy estimate by two gives error \(1/2\) at a fair binary input even in the noiseless mean limit. Using \(1/p_U\) as a uniform parent-conditional duration bound fails as \(p_U\downarrow0\); only the selection-weighted identity cancels this factor. Unnormalized coefficients \(a_j\) give the wrong fair-input output. Finally, exact finite-state entropy factories are obstructed by rationality.
+
+\begin{proposition}[Known rationality mechanism applied to entropy]\label{prop:obstruction}
+No fixed finite-state machine with real, input-conditioned stochastic transitions, an initial state independent of \(q\), and two absorbing outputs can have output-one probability \(h(q)/2\) for every \(0<q<1\), if it completes almost surely for each such \(q\).
+\end{proposition}
+\begin{proof}
+The support of every affine transition probability \((1-q)P_0+qP_1\) is constant for \(q\in(0,1)\), by nonnegativity. Restrict to states reachable from the initial state before absorption. At each fixed interior \(q\), every reachable active state has almost-sure absorption, since it is reached with positive probability. Finitely many such states give a finite block length and positive minimum probability of absorption in one block (choose one positive path to an output from each). Thus the active transition matrix \(A(q)\) has powers tending to zero. If \((I-A(q))u=0\), then \(u=A(q)^ku\to0\), so \(I-A(q)\) is invertible. The vector of output-one probabilities solves \((I-A(q))u=b(q)\) with affine entries in \(q\). Cramer's rule gives a rational function with real coefficients for the initial probability. A bounded rational function on a right neighborhood of zero has at most a removable singularity there after factoring out powers of \(q\); in particular its finite extension has finite right derivative. But \(h(q)/2\) has derivative \(\tfrac12\log_2((1-q)/q)\) diverging to \(+\infty\) as \(q\downarrow0\). This is impossible.
+\end{proof}
+This is the classical finite-automaton rationality obstruction of Mossel and Peres \cite{mp} specialized to entropy and allowing real private transition probabilities. It is not a new general Bernoulli factory characterization. The univariate argument does not assert a multivariate converse; the latter has a known counterexample in \cite{ps}. The parity approximation avoids this obstruction by approximating the target at finite \(M\), with a quantified error. It does not solve the exact entropy-factory task or any deterministic-machine variant.
+
+\section{Verification status and provenance}
+The earlier finite-prefix supplement and its successful check 0005 are preserved at their pinned bytes: the generic \texttt{FiniteOrdinaryClock.lean} proves finite expectation composition, support, harmonic conservation, work balance, nonnegative order and terminal intervals under explicit local hypotheses. Its SHA-256 is \texttt{36a26e7467d4a51787cbdb6b08550b10ed552b3c0605bb2c06b6e5e259ba2a8d}; Lean 4.33.1, Init-only dependency closure. That check was not rerun and does not check the new parity machine. The present proof derives the new local equations and risk in real arithmetic in writing. The remaining kernel tasks are a finite parity-product and hazard recursion, ordered-real instantiation and the finite entropy remainder bridge, exact state compiler and full BOS theorem. The fourth-moment proof avoids exponential/log concentration but the logarithm remains in the mathematical specification and finite remainder proof. No principal kernel check, matching PDF, independent review of this edition or complete priority assessment is claimed. The scope is one Shannon tree; general signed conditional families, deterministic machines and optimal dependence on both tolerances remain separate questions.
+
+Human-directed AI-assisted mathematical derivation; the consenting byline is pending. The prior hierarchy and finite-prefix conservation are attributed to the preserved repository proofs; the lower bound and finite-automaton rationality mechanism are external known results. This source is a working supplement to the existing entropy paper, not a separate problem resolution or priority claim.
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
