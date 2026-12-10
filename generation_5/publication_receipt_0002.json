@@ -1,0 +1,74 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "publication_id":  "G5-PUBLICATION-0002",
+    "recorded_utc":  "2026-12-10T08:53:30.9311880Z",
+    "repository":  "ymkaddur/computer-science-problems",
+    "canonical_branch":  "main",
+    "pull_request":  {
+                         "number":  25,
+                         "title":  "Strengthen CSP-0028 with global harmonic-Poisson certificates",
+                         "state":  "MERGED",
+                         "merged_utc":  "2026-12-10T08:52:50Z",
+                         "merge_commit":  "25b04c458676b0778c9c4d1be315175daa0eca74",
+                         "base_commit":  "305ae2c178333aae4d634b8bddfe35df1d3abac9",
+                         "head_commit":  "43ffd87b4dc83b60ca47df06ed87b41e25fadde0",
+                         "merge_method":  "MERGE_COMMIT",
+                         "remote_status_checks":  "NONE_CONFIGURED"
+                     },
+    "payload_commits":  [
+                            "a148a752c7ba778e2267fa9a57c09544627a647d",
+                            "9988d0ce45041ae4127cde6ae6a28323aecbd434",
+                            "77602cc43e3573e4783a37fd7fa143f4c9e8fb2d",
+                            "f88d4a871dce5009a13f0ad9c4d7b0fa4aa74850",
+                            "43ffd87b4dc83b60ca47df06ed87b41e25fadde0"
+                        ],
+    "verified_main":  {
+                          "commit":  "25b04c458676b0778c9c4d1be315175daa0eca74",
+                          "candidate_records":  107,
+                          "open_supported":  84,
+                          "stable_ids":  85,
+                          "unique_problem_ids":  85,
+                          "paper_records":  38,
+                          "unique_paper_ids":  38,
+                          "problem_registry_sha256":  "ccd047f2f1f58b3d9eada5c32daf54141a338a879dbc8ac788b8c809232301b0",
+                          "papers_registry_sha256":  "56ff570ddd89a179c053137e7dac6ffa98dbe0ee3af6d323acb68ab5722b9f00",
+                          "harmonic_poisson_note_present":  true,
+                          "finite_tree_bridge_present":  true,
+                          "independent_scoped_review_present":  true
+                      },
+    "validation":  {
+                       "receipt":  "generation_5/reconciliation_validation_0007.json",
+                       "sha256":  "e6bedf2e35b4fd56c9ac677ed2852094d4663faa3c0b6f4911ba4b3d0d0505b5",
+                       "validated_commit":  "25b04c458676b0778c9c4d1be315175daa0eca74",
+                       "status":  "PASS",
+                       "errors":  0,
+                       "safe_base":  "a593918ee4777800c3ef3b11d7d964cba98f2f20"
+                   },
+    "scientific_scope":  {
+                             "continuation_receipt":  "generation_5/csp0028_continuation_0002.json",
+                             "continuation_receipt_sha256":  "cea53c0cb1d0b5cd96ad7cf1ca94833b98e54cbcd7959d498ed7835a11e47643",
+                             "global_identity":  "b_H g - Pi_g = (xi - mu_H) h / H under Pa=a, xi a=Pi_g, and (I-P)h=g-a",
+                             "global_bound":  "|b_H g - Pi_g| \u003c= osc(h)/H",
+                             "finite_tree_bridge_commit":  "a148a752c7ba778e2267fa9a57c09544627a647d",
+                             "finite_tree_review":  "FAVORABLE_WITHIN_FINITE_PACKET_SCOPE",
+                             "problem_status":  "OPEN_SUPPORTED",
+                             "claimed_resolution":  false,
+                             "independent_complete_proof_review":  "PENDING",
+                             "formal_verification":  "PENDING",
+                             "priority_clearance":  "PENDING"
+                         },
+    "provenance":  {
+                       "formal_source_blob_audit":  "generation_5/formal_source_blob_audit_0001.json",
+                       "formal_source_blob_audit_sha256":  "d7c1b1685eea25d4506c86b32f4fa76ca00da159de84dd64f443467fc924bf9b",
+                       "eol_correction":  "Four receipt-addressed Lean sources are pinned to LF; Git blob, corrected checkout, and binary log hashes match adjacent receipts."
+                   },
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "note":  "This receipt records the already-merged continuation payload at main commit 25b04c458676b0778c9c4d1be315175daa0eca74. It is created afterward and does not claim to be contained in that merge commit."
+}
