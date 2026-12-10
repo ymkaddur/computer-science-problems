@@ -462,7 +462,7 @@ For three singleton sections `A_1,A_2,A_3`, the exact pure potential identity is
 
 `=dim(A_1 intersect A_2 intersect A_3)`.
 
-The three-direction exceptional graph map has the same kernel. Therefore three singleton exceptional columns with no support-three residual have an exact triple-intersection deficiency. More generally, if a formed subspace `U` attains equality and contains every residual line vector, the restricted graph image is `U direct sum U`, so every such line is absorbed and adds one stress dimension. Common-core and full-axis incidence criteria follow. Version 0.11 below resolves the high-common-neighbour portion by pair saturation; the remaining mixed core has at least three owner colours or violates that incidence hypothesis.
+The three-direction exceptional graph map has the same kernel. Therefore three singleton exceptional columns with no support-three residual have an exact triple-intersection deficiency. More generally, if a formed subspace `U` attains equality and contains every residual line vector, the restricted graph image is `U direct sum U`, so every such line is absorbed and adds one stress dimension. Common-core and full-axis incidence criteria follow. Version 0.11 below performs pair saturation; v0.12 resolves arbitrary one-dimensional owner colours and replaces the remaining mixed boundary by the higher-dimensional saturation defect or the explicit non-distributive overlap quotient.
 
 ## 9.10 v0.11 pair saturation and coloured coordinate-root core
 
@@ -535,7 +535,79 @@ Then `Omega={1,2,3}`, each owner block is one coordinate and `kappa_Omega=1`. Th
 
 The BCDZ residual potential is also one, attained at the full `K^3`, so the total deficiency is two. This is an actual coordinate-root falsifier of uncoloured matroid union, not one of the inherited abstract tensor counterexamples and not a `P!=BR` certificate.
 
-The high-common-neighbour residual is now exactly the coloured port matroid with at least three owner colours. Outside the union-size hypothesis, evaluation no longer supplies a coordinate basis and the earlier non-distributive three-subspace core remains relevant.
+Version 0.12 resolves arbitrary numbers of one-dimensional owner colours and identifies the exact saturation defect for higher-dimensional owner blocks. Outside the union-size hypothesis, evaluation no longer supplies a coordinate basis; the next section gives the replacement quotient.
+
+## 9.11 v0.12 saturation defect and non-distributive overlap
+
+Retain the v0.11 quotient
+
+`Q=K^B direct_sum direct_sum_i E_i`,
+
+`H_chi=direct_sum_i E_i tensor (1,s_i)`.
+
+For `W<=Q`, put
+
+`delta(W)=dim((W tensor K^2) intersect H_chi)`,
+
+`sigma(W)=max_(U>=W)[sum_i dim(U intersect E_i)-2(dim U-dim W)]`.
+
+If `W_T` is the span of residual lines indexed by `T`, then
+
+`q-rank C_chi=max_T[|T|-2dim W_T+delta(W_T)]`,
+
+`Phi_chi=max_T[|T|-2dim W_T+sigma(W_T)]`.
+
+Let `theta_W:direct_sum_i E_i -> (Q/W) tensor K^2` be the owner graph map, `K_W=ker theta_W`, and `D_U=direct_sum_i(U intersect E_i)`. For every `U>=W`,
+
+`delta(W)-[sum_i dim(U intersect E_i)-2(dim U-dim W)]`
+
+is exactly
+
+`codim_(K_W)(K_W intersect D_U)`
+
+plus
+
+`codim_((U/W) tensor K^2)(im theta_(W,U))`.
+
+Thus a residual span has zero defect exactly when one subspace captures the whole port kernel and fills the quotient coefficient square. The instance satisfies the specific BCDZ equality exactly when at least one completion-nullity-maximizing residual subset has such a witness. Strict inequality on every completion maximizer would be a generic-code nonrepresentability certificate for the specific potential.
+
+If every nonempty owner block has size one, adjoin its coordinate vector `e_i` to the residual affine-circuit family and let `M^+` be the resulting matroid on `G=J_3 disjoint_union O`. Then, for any number of colours,
+
+`Phi(E)=kappa_Omega+|G|-r_(M^+ union M^+)(G)`
+
+`=|E|-r_BR(E)`.
+
+Choose two global common-neighbour anchors `p,q`. The pair-saturated space is represented by anchor triples `{p,q,a}` on `[h]\Omega`, and owner `i` by `{p,q,a_i}`. Hence `M^+` is an ordinary affine-circuit contraction, tested by `(1,2)`-sparsity. With `g=|G|`, `b=max(0,h-|Omega|-2)`, `e=|E|` and `L=h+n+e`, the complete cost is
+
+`O(hs+L log L+(b+g^3)(h^2+b+g))`
+
+word operations and polynomial space. This theorem handles arbitrary colours, repeated supports, labelled parallel residuals and arbitrary circuit dependencies. It subsumes the v0.11 three-colour calibration.
+
+For arbitrary exceptional supports, let `Bcal` be the distinct pair-support intersections `T_i intersect T_j` of size at least three and let `S` be the sum of their coordinate sections. Let `rho:K^h->V_(h-2)^*` be scaled evaluation with affine kernel and define
+
+`P_Bcal={y:y restricted to every C in Bcal is affine in t}`.
+
+Then
+
+`S^perp=rho(P_Bcal)`,
+
+`dim S=h-dim P_Bcal`.
+
+Adding exceptional type `i` adds the condition that `y|_(T_i)` be affine. Therefore, for `E_i=(U_(I_i)+S)/S`,
+
+`dim sum_(i in J) E_i`
+
+`=dim P_Bcal-dim P_(Bcal union {T_i:i in J})`.
+
+Anchor triples and the affine-circuit sparsity matroid form this complete subfamily-sum rank function deterministically. Equivalently, one affine parameter pair per pair-overlap block, with equality constraints at shared coordinates, gives a sparse direction-network presentation of `P_Bcal`.
+
+The minimum non-distributive coordinate-root obstruction has
+
+`h=6`,
+
+`T_1=1234, T_2=1235, T_3=1456`.
+
+Only the pair block `123` is nonzero, so its saturation space has dimension one. The v0.11 coordinate set would be `{6}` and would incorrectly predict dimension three. In the quotient by the actual pair line, the exceptional images have dimensions `1,1,2`, every pair intersects trivially, but their sum has dimension three. Thus a genuine one-dimensional three-way relation survives after all original pair intersections are removed. This is a registered coordinate-root incidence, not an abstract tensor arrangement.
 
 ## 10. Verification and maturity
 

@@ -2,9 +2,61 @@
 
 This programme studies the deterministic rank-two generic matrix-completion oracle through the exact coordinate-root interpolation model.
 
-The current result advances the full working manuscript in [`../../papers/three_exception_affine_correction/`](../../papers/three_exception_affine_correction/) to v0.11. The inherited arbitrary-overlap three-exception formula remains recorded in [`three_exception_affine_correction.md`](three_exception_affine_correction.md). The newest theorem removes all pair-saturated coordinate-root directions, identifies an exact coloured residual, and gives a deterministic union-of-two-contractions oracle whenever at most two owner colours survive.
+The current result advances the full working manuscript in [`../../papers/three_exception_affine_correction/`](../../papers/three_exception_affine_correction/) to v0.12. The inherited arbitrary-overlap three-exception formula remains recorded in [`three_exception_affine_correction.md`](three_exception_affine_correction.md). The newest theorems classify the completion/potential gap of the coloured quotient, give a deterministic oracle for arbitrarily many one-dimensional owner colours, and replace the failed coordinate quotient outside the common-neighbour regime by an exact piecewise-affine overlap system.
 
-The programme retains the exact arbitrary-overlap three-exception rank formula, moment correction, repeated-coordinate cycle-space duality, 3-core peeling, cubic gain balance, copy-core reductions, BCDZ line/two-block equality, duplicated-section saturation and the v0.10 repeated-plus-two-singleton theorem. The new v0.11 result does not replace those layers. It identifies the remaining high-common-neighbour quotient directly from the non-neighbour incidences and isolates the first genuinely coloured port-matroid obstruction. The unrestricted grouped rank, general coloured core, copy core and noncubic endpoint-weighted incidence rank remain unresolved; CSP-0003 is not solved.
+The programme retains the exact arbitrary-overlap three-exception rank formula, moment correction, repeated-coordinate cycle-space duality, 3-core peeling, cubic gain balance, copy-core reductions, BCDZ line/two-block equality, duplicated-section saturation, the v0.10 repeated-plus-two-singleton theorem and the v0.11 coloured quotient. The new v0.12 result does not replace those layers. It resolves every high-common-neighbour core whose owner blocks are one-dimensional, gives a necessary-and-sufficient saturation witness for the general coloured gap, and identifies the exact non-distributive overlap arrangement when evaluation independence fails. The unrestricted grouped rank, higher-dimensional positive-defect coloured core, copy core and noncubic endpoint-weighted incidence rank remain unresolved; CSP-0003 is not solved.
+
+## v0.12 — coloured saturation defect and non-distributive overlap
+
+For the v0.11 quotient
+
+    Q=K^B direct_sum direct_sum_i E_i,
+    H_chi=direct_sum_i E_i tensor (1,s_i),
+
+put
+
+    delta(W)=dim((W tensor K^2) intersect H_chi),
+
+    sigma(W)=max_(U>=W)
+      [sum_i dim(U intersect E_i)-2(dim U-dim W)].
+
+If `W_T` is the span of residual affine-circuit vectors indexed by `T`, then
+
+    q-rank C_chi
+      =max_T [|T|-2dim W_T+delta(W_T)],
+
+    Phi_chi
+      =max_T [|T|-2dim W_T+sigma(W_T)].
+
+For each `U>=W`, the exact difference between `delta(W)` and the corresponding potential term is the sum of the port-kernel dimension not captured by `U` and the cokernel dimension left in `(U/W) tensor K^2`. Thus equality holds on the incidence instance exactly when one completion-nullity-maximizing residual span admits a subspace that captures the full port kernel and fills the quotient coefficient square. Strict inequality on every completion maximizer would be a direct generic-code certificate that the specific BCDZ potential differs from `BR` and is not linearly representable.
+
+If every nonempty owner set `A_i` has size one, adjoin its coordinate vector to the residual affine-circuit vectors and call the resulting matroid `M^+` on `G=J_3 disjoint_union O`. Then, for any number of colours,
+
+    Phi(E)=kappa_Omega+|G|-r_(M^+ union M^+)(G)
+          =|E|-r_BR(E).
+
+Choose two global common-neighbour anchors `p,q`; owner `i` is represented by the labelled triple `{p,q,a_i}` and `U_Omega` by the anchor family on `[h]\\Omega`. The contraction oracle is ordinary `(1,2)`-sparsity. With `g=|G|`, `b=max(0,h-|Omega|-2)`, `e=|E|` and `L=h+n+e`, the complete cost is
+
+    O(hs+L log L+(b+g^3)(h^2+b+g))
+
+word operations and polynomial space. Repeated supports, parallel residual columns and arbitrary affine-circuit dependencies are allowed.
+
+For arbitrary exceptional supports, let `Bcal` be the distinct pair-support intersections of size at least three. If `S` is the sum of their coordinate sections, then
+
+    S^perp=rho(P_Bcal),
+
+where `P_Bcal` is the piecewise-affine space of vectors affine on every block. Adding exceptional type `i` adds the condition “affine on `T_i`”, so every exceptional subfamily-sum rank is
+
+    dim P_Bcal-dim P_(Bcal union {T_i}).
+
+Anchor triples and the affine-circuit sparsity matroid form these ranks deterministically.
+
+The minimum non-distributive example is
+
+    h=6,
+    T_1=1234, T_2=1235, T_3=1456.
+
+Only the pair block `123` is nonzero. After quotienting its line, the three exceptional sections have dimensions `1,1,2`, pairwise zero intersections and a one-dimensional three-way relation in a three-dimensional ambient space. This is a realizable coordinate-root obstruction to extending the v0.11 coordinate-block model outside its hypothesis.
 
 ## v0.11 — pair saturation, coloured core and two-owner oracle
 
@@ -48,7 +100,7 @@ word operations and polynomial space. The result applies to arbitrarily many exc
 
 The first three-colour calibration is realizable in the registered model. At `h=6`, exceptional supports `1456,2456,3456` and residual triples `123,124,134,234` give `Omega={1,2,3}` and three one-coordinate owners. The four uncoloured restricted circuits form `U_(2,4)`, whose two-fold union has rank four, while the actual coloured quotient has rank three. The total nullity and BCDZ deficiency are both two, giving Jacobian rank 22. This proves that owner colours are mathematically essential; it is not a `P!=BR` certificate.
 
-The remaining high-common-neighbour core has at least three owner colours. Outside the union-size hypothesis, the earlier non-distributive coordinate-root core remains open.
+Version 0.12 resolves any number of one-dimensional owner colours. The remaining high-common-neighbour core requires a higher-dimensional owner block and positive saturation defect on every completion maximizer. Outside the union-size hypothesis, the quotient arrangement is now explicitly piecewise-affine; its tensor interaction remains open.
 
 ## v0.10 — repeated background plus two singleton sections
 
@@ -76,7 +128,7 @@ The exact three-singleton terminal identity is also recorded:
     max_U[-2 dim U+sum_i dim(U intersect A_i)]
       =dim(A_1 intersect A_2 intersect A_3).
 
-Thus three singleton exceptional sections without residual lines have an exact triple-intersection deficiency. A subspace attaining equality and containing all residual line vectors absorbs those graph columns; common-core and full-axis incidence criteria are explicit. Version 0.11 resolves the high-common-neighbour portion by pair saturation; the residual requires at least three owner colours or lies outside that incidence hypothesis.
+Thus three singleton exceptional sections without residual lines have an exact triple-intersection deficiency. A subspace attaining equality and containing all residual line vectors absorbs those graph columns; common-core and full-axis incidence criteria are explicit. Version 0.11 performs pair saturation; v0.12 resolves arbitrary one-dimensional owner colours and replaces the remaining boundary by the higher-dimensional saturation defect or the explicit non-distributive overlap quotient.
 
 ## v0.9 — duplicated exceptional sections
 
@@ -98,7 +150,7 @@ The contraction is formed without symbolic rank. Anchor each `S_a` at two coordi
 
 The previous `m=4,n=3` example with three identical full supports is now a positive case with `kappa=2`. A new boundary uses singleton supports `1234`, `1256`, `3456` at `m=6,n=3`; it is minimum for the pairwise-trivial three-singleton pattern. Their two-dimensional sections are pairwise disjoint and span `C_col`, but the three graph subspaces have image dimension six rather than eight. The actual stress map is injective and `Phi=0`; hence this falsifies singleton coefficient-plane saturation without refuting potential/completion equality.
 
-The theorem permits arbitrarily many exceptional columns and distinct exceptional types, but every type must be duplicated. The class is not deletion-closed, so this is a pointwise equality theorem rather than a global representation of one fixed-ground-set restriction. Version 0.10 adds up to two singleton types after repeated contraction, and v0.11 adds the pair-saturated high-common-neighbour class. General coloured cores with at least three owners, global `P_(2,2)` representability, copy cores, unbounded noncubic cores and unrestricted CSP-0003 remain open. No Lean, mathematical-computation script, solver, compiler, experiment or model execution was used.
+The theorem permits arbitrarily many exceptional columns and distinct exceptional types, but every type must be duplicated. The class is not deletion-closed, so this is a pointwise equality theorem rather than a global representation of one fixed-ground-set restriction. Version 0.10 adds up to two singleton types after repeated contraction, v0.11 adds pair saturation, and v0.12 resolves arbitrary one-dimensional owner colours and identifies the non-distributive quotient. Higher-dimensional positive-defect cores, global `P_(2,2)` representability, copy cores, unbounded noncubic cores and unrestricted CSP-0003 remain open. No Lean, mathematical-computation script, solver, compiler, experiment or model execution was used.
 **G4 v0.6 continuation.** When every non-representative copy in the terminal core has degree two, its row matrix is a gain-incidence matrix on the graph whose vertices are triples and whose edges are copies. If `b_c` components are balanced and `X` is their factored kernel basis, then `rank C=|E_0|+|E_c|-b_c+rank(Cbar X)`. Pairwise disjoint representative-support sets with one singleton representative incidence per component force `rank(Cbar X)=b_c`, hence full column rank even with a nonempty copy core. A four-edge example has collapsed stress nullity two but full original rank. For a 3-core with fixed number `q` of noncubic vertices and fixed maximum degree `Delta`, the stress problem reduces to a `2q`-row interface matrix. Bounded-top-fanin depth-three PIT over a polynomial list of finite fields, together with a coefficient-height bound, gives exact polynomial-bit rank and stress recovery. This handles bounded-interface noncubic cores and all three-exception neighborhood-overlap patterns within that class, including bounded `c=0,1` cases. It does not cover unbounded `q` or `Delta`. Tyomkyn's 2026 counterexample refutes global Mason maximality, but does not decide equality of the specific BCDZ potential matroid `P_{2,2}` with generic birigidity.
 **G4 v0.6 copy-core refinement.** For degree-two non-representative copies, the residual rank is exactly `rank(Cbar X)` after gain-graph reduction. If the number of balanced components `b_c` and maximum representative-copy incidence count `delta` are fixed, this remaining matrix has fixed column count and each entry is a sum of at most `delta` factored products. Its minors have constant top fan-in; the Saxena--Seshadhri finite-field PIT plus the coefficient-height prime-product argument computes its exact rank in deterministic polynomial bit time. The same pivot-minor/adjugate procedure recovers the stress basis. This handles dependent `Cbar X` cases, not only the earlier representative-support full-rank condition. If `b_c` or `delta` grows with the input, the general residual remains open.
 ## G4 v0.7 — audited direction-network characterizations

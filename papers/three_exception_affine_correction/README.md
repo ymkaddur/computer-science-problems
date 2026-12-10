@@ -1,9 +1,59 @@
 # Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure
 
-**Version:** 0.11 working paper, 10 December 2026.
+**Version:** 0.12 working paper, 10 December 2026.
 **Linked problem:** CSP-0003.
 **Byline:** UNKNOWN / BYLINE_PENDING.
 **Proof:** WORKING_PROOF. **Lean:** NONE. **Independent review:** NONE. **Prior art:** PARTIAL. **PDF:** PDF_PENDING. **External status:** NOT_SUBMITTED.
+
+## v0.12 — saturation defect and the non-distributive overlap core
+
+In the v0.11 high-common-neighbour quotient, write
+
+    Q = K^B direct_sum direct_sum_i E_i,
+    H_chi = direct_sum_i E_i tensor (1,s_i).
+
+For `W<=Q`, define
+
+    delta(W)=dim((W tensor K^2) intersect H_chi),
+
+    sigma(W)=max_(U>=W)
+      [sum_i dim(U intersect E_i)-2(dim U-dim W)].
+
+If `W_T` is the span of a labelled residual subset `T`, the completion nullity and BCDZ residual are exactly
+
+    nu_chi=max_T [|T|-2dim W_T+delta(W_T)],
+
+    Phi_chi=max_T [|T|-2dim W_T+sigma(W_T)].
+
+The pointwise gap `delta(W)-sigma(W)` is the minimum, over `U>=W`, of two nonnegative terms: the dimension of the port kernel not captured by the owner parts of `U`, plus the cokernel dimension left when those owner graphs map to `(U/W) direct_sum (U/W)`. Thus `P=BR` on the instance exactly when some completion-nullity-maximizing residual span has a subspace that captures the whole port kernel and fills the quotient square. A strict gap on every completion maximizer would be a generic-code nonrepresentability certificate for the specific BCDZ potential, not merely an abstract Mason counterexample.
+
+When every nonempty owner block `A_i` has size one, the defect always vanishes for any number of colours. Adjoin the owner coordinate vectors `e_i` to the residual affine-circuit vectors and call the resulting matroid `M^+` on
+
+    G=J_3 disjoint_union O.
+
+Then
+
+    Phi(E)=kappa_Omega+|G|-r_(M^+ union M^+)(G)
+          =|E|-r_BR(E).
+
+Two common-neighbour anchors `p,q` represent owner `i` by the labelled triple `{p,q,a_i}`. Contracting the anchor basis of `U_Omega` turns `M^+` into an ordinary affine-circuit matroid. With `g=|G|`, `b=max(0,h-|Omega|-2)`, `e=|E|` and `L=h+n+e`, the complete deterministic cost is
+
+    O(hs + L log L + (b+g^3)(h^2+b+g))
+
+word operations and polynomial space. This handles arbitrarily many colours, repeated supports, parallel residual columns and arbitrary affine-circuit dependencies. The v0.11 three-colour example is a direct instance of this theorem.
+
+Outside the high-common-neighbour regime, let `Bcal` be the distinct pair-support intersections `T_i intersect T_j` of size at least three, and let `S` be the sum of their coordinate sections. The exact dual quotient is
+
+    S^perp=rho(P_Bcal),
+
+where `P_Bcal` consists of vectors whose restriction to every block in `Bcal` is affine in the coordinate labels. Adding exceptional type `i` adds the condition “affine on `T_i`”, so every exceptional subfamily-sum rank is a difference of two dimensions of such piecewise-affine spaces. Anchor triples and `(1,2)`-sparsity compute all these dimensions from incidence.
+
+A minimum non-distributive coordinate-root example has
+
+    h=6,
+    T_1=1234, T_2=1235, T_3=1456.
+
+Only the pair block `123` contributes to `S`, so `dim S=1`, while the v0.11 coordinate set would give a three-dimensional space. In `C_col/S`, the exceptional images have dimensions `1,1,2`, every pair intersects trivially, but their sum has dimension three. This is a genuine one-dimensional three-way relation after all original pair intersections are removed. It is an actual CSP-0003 incidence obstruction, distinct from the inherited abstract tensor counterexamples.
 
 ## v0.11 — pair saturation and the coloured coordinate-root core
 
@@ -55,7 +105,7 @@ and residual triples
 
 Here `Omega={1,2,3}`, each owner block is one coordinate and `kappa_Omega=1`. The four uncoloured restricted circuits form `U_(2,4)`, whose two-fold union has rank four, while the actual coloured matrix has rank three. The total stress nullity and BCDZ deficiency are both two, so the Jacobian rank is 22. This is a genuine coordinate-root falsifier of colour-forgetting, not an abstract tensor example and not a counterexample to the specific BCDZ potential.
 
-The remaining high-common-neighbour residual is the coloured port matroid with at least three owner colours. Outside the union-size hypothesis, the earlier non-distributive three-subspace core remains relevant. Global representability and unrestricted CSP-0003 remain open.
+Version 0.12 resolves arbitrary numbers of colours when every owner block is one-dimensional and gives the exact saturation-defect criterion for larger owner blocks. Outside the union-size hypothesis it replaces the informal non-distributive boundary by a piecewise-affine overlap system. Global representability and unrestricted CSP-0003 remain open.
 
 ## v0.10 — mixed repeated and singleton sections
 
@@ -89,7 +139,7 @@ For three singleton sections, the paper proves the universal identity
     max_U (-2 dim U + sum_i dim(U intersect A_i))
       = dim(A_1 intersect A_2 intersect A_3).
 
-Hence three singleton exceptional columns with no support-three residual have an exact triple-intersection rank formula. More generally, if a formed subspace attains this equality and contains every residual line vector, its three graph subspaces fill `U direct_sum U` and absorb all those line columns. This yields common-core and full-axis incidence criteria. Version 0.11 further resolves the high-common-neighbour portion by pair saturation; the remaining frontier requires at least three owner colours or failure of that incidence hypothesis.
+Hence three singleton exceptional columns with no support-three residual have an exact triple-intersection rank formula. More generally, if a formed subspace attains this equality and contains every residual line vector, its three graph subspaces fill `U direct_sum U` and absorb all those line columns. This yields common-core and full-axis incidence criteria. Version 0.11 performs pair saturation, while v0.12 resolves arbitrary one-dimensional owner colours and identifies the exact higher-dimensional saturation defect and non-distributive overlap quotient.
 
 ## v0.9 — multiplicity-two exceptional-section saturation
 
@@ -128,7 +178,7 @@ The old three-identical-full-support example is now a positive case: `mu=3`, `V_
 
 Their two-dimensional local sections are pairwise disjoint and span `C_col`, but their three graph subspaces have image dimension six rather than the saturated dimension eight. The actual stress map is injective and `Phi=0`, so this is not a potential/completion counterexample; it falsifies only the step that would let one singleton copy fill both coefficient axes. It is minimum for the pairwise-trivial three-singleton pattern.
 
-This extends v0.8 from at most two arbitrary-dimensional sections to arbitrarily many exceptional support types when every type is duplicated. The family is not deletion-closed, so the theorem is stated pointwise rather than as one fixed-ground-set matroid restriction. Version 0.10 further permits up to two singleton exceptional types after the repeated background is contracted, and v0.11 adds the pair-saturated high-common-neighbour class. General coloured cores with at least three owners, global representability of `P_(2,2)`, and unrestricted CSP-0003 remain open.
+This extends v0.8 from at most two arbitrary-dimensional sections to arbitrarily many exceptional support types when every type is duplicated. The family is not deletion-closed, so the theorem is stated pointwise rather than as one fixed-ground-set matroid restriction. Version 0.10 further permits up to two singleton exceptional types after the repeated background is contracted, v0.11 adds pair saturation, and v0.12 resolves arbitrary one-dimensional owner colours. Higher-dimensional positive-defect cores, global representability of `P_(2,2)`, and unrestricted CSP-0003 remain open.
 
 ## v0.7 — exact repeated-direction characterizations
 
