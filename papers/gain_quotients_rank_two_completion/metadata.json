@@ -1,0 +1,45 @@
+{
+  "title": "Gain-graph quotients and bounded ternary cores in rank-two matrix completion",
+  "slug": "gain_quotients_rank_two_completion",
+  "version": "0.1",
+  "date": "2026-12-10",
+  "problem_ids": [
+    "CSP-0003"
+  ],
+  "paper_id": null,
+  "authors": [],
+  "byline_status": "PENDING",
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "WORKING_PROOF",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "claims": [
+    {
+      "id": "thm1",
+      "scope": "Binary projected triples, common-neighbour regime; rank and potential equality"
+    },
+    {
+      "id": "thm2",
+      "scope": "At most two ternary residuals; potential equality"
+    },
+    {
+      "id": "thm3",
+      "scope": "Fixed ternary count; deterministic polynomial-bit rank"
+    },
+    {
+      "id": "thm4",
+      "scope": "Pairwise-disjoint five-block MDS exclusion for dimensions (3,3,2,2,2) and span six, including eight-row instances"
+    }
+  ],
+  "formal_verification": "NOT_RUN",
+  "independent_review": "NONE",
+  "priority": "PARTIAL",
+  "source_commit": null,
+  "predecessor_commit": "5a80b73b36a0da9336dcd548c4321f8349069e9b",
+  "limitations": [
+    "Common-neighbour regime for first three theorems",
+    "Exponent depends on ternary count",
+    "No general representability, PIT or P versus NP result",
+    "No compiled PDF"
+  ]
+}
