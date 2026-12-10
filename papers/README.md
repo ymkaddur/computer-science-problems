@@ -49,6 +49,8 @@ PAP-0030 is the 2026-12-09 working preprint linked to CSP-0008 and CSP-0028. The
 
 The preserved C5 trace-semantics supplement adds a complete written single-tree Shannon machine, two Init-only formal sources and an exact bounded receipt for finite complete-trial normalization, ranked trial concatenation, literal state coding, scaled ordinary-time risk and a BOS-shaped compiler. It does not replace the registered 2026-12-09 PDF edition, cover arbitrary signed partition families, or kernel-check the real entropy coin, concentration inequalities or complete analytic schedule. PAP-0030 therefore remains WORKING_PROOF / PARTIAL / UNKNOWN; the new evidence is recorded as scoped formalization provenance only.
 
+The corrected CSP-0028 synthesis now quotes the exact C5 literal-state bounds, rather than the different conservative constants in the historical 2026-12-09 manuscript. This is a source-alignment correction only. The registered PAP-0030 edition, proof state, partial Lean state, scoped review state, prior-art state and external status remain unchanged.
+
 ## Historical editorial audit 0002 - 9 December 2026
 
 All 37 existing PDFs open successfully with `pdfinfo`; their 37 TeX and PDF Git blob IDs match the immutable edition commits recorded in `registry.json`. All 37 are A4, all fonts are embedded, and the audited PDFs contain 268 pages in total (3–13 pages each).

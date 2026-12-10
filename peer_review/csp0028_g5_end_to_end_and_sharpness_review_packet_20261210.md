@@ -11,13 +11,13 @@ Primary target:
 `research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md`
 
 Exact target commit:
-`e71ee1abb5f5ebe6021fc54828e8ce1be3e537f1`
+`e5b510b5c81a54a4a7652828d7edc840e6e11c49`
 
 Exact source SHA-256:
-`7bdbd7564e993fba9db5d85d484faa9f3a390a7bb07de4c249f689548a758cd2`
+`d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16`
 
 Exact Git blob:
-`b16afb6a0d3b4ddc5209b2315fccf622b949abc5`
+`73ccffeec8fed738df8ee47a75980062c038e312`
 
 A review must identify this exact triple. Review of an earlier or later file
 does not transfer automatically.
@@ -76,10 +76,16 @@ but it must not be labelled independent for the complete chain.
 1. The harmonic column is well-defined on every transient/terminal block.
 2. Its initial expectation equals the common scalar packet.
 3. The global Poisson equation is solvable.
-4. The sign in
+4. With several terminal classes, the full solution set is a translate of the
+   harmonic space of dimension \(c\), rather than only the global constants.
+5. Grounding one coordinate in each terminal class selects a unique displayed
+   certificate, and every other solution differs by a harmonic column.
+6. The endpoint term is gauge invariant because
+   \((\xi-\xi P^H)q=0\) for harmonic \(q\).
+7. The sign in
    \(b_Hg-\Pi_g=(\xi-\mu_H)h/H\) is correct.
-5. Oscillation, rather than a norm dependent on an additive constant, gives
-   the stated finite bound.
+8. Oscillation of the representative-grounded certificate gives the stated
+   finite bound; no gauge-independent optimal span is claimed.
 
 ### F. Risk contradiction
 
@@ -107,7 +113,9 @@ but it must not be labelled independent for the complete chain.
 1. The C5 compiler matches the original BOS state/update/decoder semantics.
 2. The threshold margins are strict at accuracy \(\varepsilon/3\).
 3. State and ordinary-time constants are copied consistently from the exact
-   source.
+   C5 source: the corrected theorem uses the \(88\cdot16384\) state constant
+   and the \(640\) expected-time constant, rather than the older 20261209
+   inventory.
 4. The priority dossier distinguishes finite-state counts from constant-word
    streaming space and marks the negative search as non-exhaustive.
 
@@ -125,3 +133,14 @@ A completed review should record:
 * whether the review supports any status change.
 
 Until such a review exists, the canonical status remains unchanged.
+
+## Known correction history
+
+The source merged by PR #29 incorrectly stated that global Poisson solutions
+differed only by a global constant. The corrected target above replaces that
+claim by the full harmonic gauge theorem and pins one representative per
+terminal class. The old author self-audit is retained with a superseding
+notice, and
+`peer_review/csp0028_g5_poisson_gauge_erratum_b_20261210.md` records the
+counterexample and repair. A reviewer must assess the corrected target rather
+than transferring the earlier favorable self-audit.
