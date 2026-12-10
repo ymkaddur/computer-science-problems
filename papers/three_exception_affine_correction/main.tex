@@ -1,0 +1,1980 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\setlength{\textwidth}{156mm}
+\setlength{\oddsidemargin}{\dimexpr 27mm-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 25mm-1in-\headheight-\headsep\relax}
+\setlength{\textheight}{243mm}
+\setlength{\parindent}{15pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\K}{\mathbb K}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Aff}{\operatorname{Aff}}
+
+\title{Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure}
+\author{}
+\date{Version 0.8 --- 10 December 2026\\
+\small WORKING PAPER; byline pending; mathematical review and formal verification pending; PDF pending}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study exact quotient reductions and restricted deterministic algorithms for generic rank-two matrix completion. For three exceptional vertices, an arbitrary-overlap formula reduces the coupled quotient to affine-circuit ranks and a two-dimensional correction; its zero- and one-common-neighbour moment tests are exact but their unrestricted symbolic ranks remain open. For arbitrary repeated-coordinate copy degrees, the stress space is isomorphic to the intersection of two diagonally related graphic cycle spaces in a coloured star-forest direction graph. The pinned zero/one moment matrix has a corresponding exact network representation, but neither representation alone derandomizes the general rank. We prove that the BCDZ potential rank equals generic rank-two completion on every input whose column supports have size at most three, and compute this rank by the two-fold union of a one-dimensional affine-circuit matroid. A minimal two-line example at $m=5,n=6$, padded to $m=n=6$, shows that the BCDZ potential maximizer need not be coordinate-supported. We also give a minimal repeated-direction counterexample to independent-direction matroid union, an endpoint-weighted incidence description of general stresses, and the smallest noncubic $3$-core $K_{3,4}$ with stress dimension two. For four or more exceptional groups, the grouped rank remains equivalent to unrestricted CSP-0003 by the established padding reduction. Global representability of the specific BCDZ potential and a deterministic polynomial-bit algorithm for unrestricted CSP-0003 remain open. The withdrawn subfamily-sum tensor formula is not used.
+\end{abstract}
+
+\noindent\textbf{Keywords:} generic matrix completion, rigidity matroids, affine circuits, polynomial interpolation, quotient linear algebra.\\
+\textbf{Maturity:} working proof; no Lean formalization; independent review pending; prior-art assessment partial.
+
+\section{Introduction}
+
+Let $G=(L,R,E)$ be a bipartite graph. The rank-two generic matrix-completion matroid is represented by the Jacobian rows of the coordinate functions $f_{ij}=X_i\cdot Y_j$, where the two coordinates of every $X_i$ and $Y_j$ are algebraically independent. The open deterministic question asks whether independence can be decided in polynomial bit complexity from the graph. The source problem and its randomized and conditional deterministic bounds are described by Brakensiek, Chen, Dhar and Zhang \cite{brakensiek2025randomexplicit}.
+
+The rank-two stress formulation leads to a polynomial interpolation model. At the decision degree, each ordinary degree-three right vertex contributes a root product $p_r(z)$ and a generic scalar $u_r$. With three exceptional right vertices, their common coefficient directions can be normalized to $(1,0)$, $(0,1)$ and $(1,1)$. The exceptional span is then a joint diagonal quotient, and the ordinary columns have the form $(p_r,u_rp_r)$ in that quotient. The generic-scalar lemma reduces their rank to a matroid-intersection problem on the two quotient classes associated with each ordinary vertex \cite{edmonds1979matroid}.
+
+For a selected partition $A,B$ of ordinary vertices, the remaining linear independence condition is equivalent to two individual membership tests and one coupled intersection condition $S_A\cap S_B=U_{I_1}\cap U_{I_2}\cap U_{I_3}$. The first two are controlled by prescribed-root polynomial rank. The coupled intersection was previously handled under additional overlap hypotheses. The zero- and one-common-neighbour cases require an exact correction for the two-dimensional kernel of the evaluation map.
+
+This paper gives that correction for arbitrary overlaps, then absorbs it into a second two-anchor-pair circuit rank. The resulting identity is $\dim(S_A\cap S_B)=r_A+r_B-r_\Delta$. A nested-incidence subclass has a deterministic polynomial-bit algorithm using ordinary affine-circuit sparsity ranks. The general $c=0,1$ moment tests remain symbolic, although the fixed-interface theorem of §12 gives a polynomial-bit algorithm when the entire reduced graph has a fixed number of bounded-degree noncubic vertices. The joint affine-circuit matrices use duplicated vertices whose coordinates remain equal. That repeated-coordinate condition is essential: replacing the copies by independent generic points changes the represented matrix. An explicit sparse example shows that the generic $(1,2)$-sparsity rank oracle fails on this specialization.
+
+Our contributions are:
+\begin{enumerate}
+\item an exact formula for the coupled three-exception quotient for arbitrary non-neighbour-set overlaps;
+\item a direct bijection between the joint quotient relation space and normalized flexes of an explicitly formed duplicated-coordinate affine-circuit system;
+\item an exact affine-motion correction $\delta\in\{0,1,2\}$, with automatic vanishing when there are at least two common neighbours;
+\item a two-anchor-pair gluing theorem that absorbs $\delta$ into one additional circuit rank;
+\item minimal six-left-vertex examples showing every possible $\delta$ value for zero and one common neighbour;
+\item an $h=7$ minimum example for the two-pair repeated-coordinate dependence pattern, disproving direct use of generic $(1,2)$-sparsity for the joint rank;
+\item an explicit counterexample to the withdrawn generic subspace-sum rank shortcut, with the same subfamily-sum rank function but different generic tensor ranks;
+\item a necessary-and-sufficient moment rank-increment characterization of $\delta$ for $c=0,1$, avoiding formation of $L$ for the decision test;
+\item a coordinate-class defect decomposition of the repeated-coordinate rank, with explicit kernel and stress recovery;
+\item a deterministic GM--MDS/SFM construction of bases of $U_{I_j}$ and $U_*$, plus a reduced explicit generator matrix for $H_*$ when there are four or more exceptions;
+\item a minimum three-subspace, two-dimensional counterexample to the proposed subfamily-sum tensor-rank formula, with a proof of minimality, plus two same-sum-rank arrangement pairs, one with pairwise-trivial intersections;
+\item a dual affine-potential characterization of the repeated-coordinate defect;
+\item an evaluation-code reduction of the multi-exception grouped rank to a sparse two-axis bipartite rigidity matrix, including a complete-bipartite rank formula and a $K_{4,4}$ counterexample to direct use of generic Laman rank;
+\item a deterministic polynomial-bit three-exception algorithm under the exact nested-incidence hypothesis (6.9), and a retained statement of the earlier at-most-two-exception matroid-union algorithm;
+\item a polynomial-size rank reduction in both directions between the full degree-at-least-four grouped exceptional family and unrestricted CSP-0003, with an explicit Turing-equivalence qualification and stress correspondence;
+\item an exact 3-core reduction for the rank-two completion Jacobian and a multiplicative gain-balance criterion for cubic 3-core components, with deterministic polynomial-bit rank and stress recovery;
+\item a copy-leaf peeling theorem, the exact degree-two copy-core gain-graph formula, a representative-support pivot criterion, and a polynomial-bit residual algorithm when the balanced-component count and maximum representative incidence are fixed;
+\item a fixed-interface stress theorem and deterministic polynomial-bit rank/witness algorithm for 3-cores with a fixed number of bounded-degree noncubic vertices;
+\item an exact direction-network duality for arbitrary repeated-coordinate affine-circuit matrices, reducing their stress spaces to simultaneous circulations in two diagonally related graphic cycle spaces;
+\item an exact pinned repeated-direction network characterization of the $c=0,1$ moment matrix and its correction functionals, together with a minimum two-pair counterexample to replacing repeated directions by independent generic directions;
+\item a precise conditional route from BCDZ's potential matroid to deterministic CSP-0003 via Tyomkyn's linear-matroid-product theorem, with the representability premise explicitly left open.
+\item an exact line-section theorem: when every column support has size at most three, the BCDZ potential equals the generic completion rank and is computable by the two-fold union of the one-dimensional affine-circuit matroid;
+\item a two-block extension: with at most two arbitrary-dimensional exceptional column sections and all remaining sections of dimension at most one, the BCDZ potential equals the completion rank and is computable by matroid union of two explicit contractions of the affine-circuit matroid;
+\item a minimal two-line counterexample to restricting the BCDZ potential maximum to coordinate-supported subspaces, with an explicit non-coordinate maximizer and a stress basis.
+\end{enumerate}
+
+The result is a collection of exact characterizations, restricted deterministic algorithms and charged reductions, not an unrestricted deterministic algorithm. The unrestricted $c=0,1$ moment tests, copy cores with higher-degree copies or dependent interface columns, and 3-cores with an unbounded noncubic interface still require symbolic rank. The multi-exception grouped rank is polynomial-time equivalent to unrestricted CSP-0003 and therefore remains open; no polynomial-bit algorithm for it is claimed.
+
+\section{Related work}
+
+Brakensiek, Chen, Dhar and Zhang identify rank-two generic matrix completion as an open deterministic case in their subspace-design framework \cite{brakensiek2025randomexplicit}. Their Theorem 5.2 gives a deterministic polynomial-time test conditional on their Mason-type matroid conjecture (Conjecture 5.5); it is not an unconditional rank-two algorithm. The subsequent rigidity-matroid treatment develops the relation between matrix completion and rigidity matroids and records restricted parameter regimes \cite{brakensiek2026rigidity}. Neither result supplies the unrestricted deterministic rank-two oracle considered here.
+
+The outer selection step is the ordinary matroid-intersection problem of Edmonds \cite{edmonds1979matroid}. Lovett's GM-MDS theorem gives exact independence criteria for prescribed-root polynomial families \cite{lovett2018gmds}; it computes the individual root-product family ranks used in earlier restricted cases, but does not determine the relative position of the two shared-coordinate affine-circuit kernels in the present quotient. The one-sided affine-circuit ranks use the generic affine-rigidity theorem for hypergraphs, in the one-dimensional specialization stated by Jord\'an and Kaszanitzky \cite{jordan2015sparsehypergraphs}. The joint system below has repeated coordinate values and falls outside that generic-coordinate theorem.
+
+A distinct route to derandomizing CSP-0003 comes from the potential matroid of Brakensiek--Chen--Dhar--Zhang (BCDZ) \cite{brakensiek2025randomexplicit}. For a generic $[m,m-2]$ column MDS code $C_{\mathrm{col}}\leq\mathbb Q^m$ and an edge set $E\subseteq[m]\times[n]$, BCDZ define
+\[
+ \Phi(E)=\max_{U\leq C_{\mathrm{col}}}
+ \left(-2\dim U+\sum_{j=1}^n\dim(U\cap\mathbb Q^{E_j})\right),
+ \qquad r_P(E)=|E|-\Phi(E).
+ \tag{1.1}
+\]
+Their Lemmas 5.8--5.10 prove that $r_P$ is an abstract $(m,n,2,2)$-birigidity matroid and dominates the generic matrix-completion matroid. BCDZ Theorem 5.2 gives a deterministic polynomial-time algorithm conditional on equality of this particular potential matroid with generic birigidity; their randomized exact-evaluation test is unconditional. Tyomkyn's Theorem 1.2 and Corollary 1.4 \cite{tyomkyn2026linearmatroidproducts} prove that the generic birigidity matroid is the freest among *linearly representable* abstract birigidity matroids, and that linear representability of the BCDZ potential matroids would imply deterministic polynomial-time independence for fixed $(a,b)$. This does not prove that $P_{2,2}(m,n)$ is linearly representable. BCDZ's known small-side range and its transpose cover $m\leq5$ or $n\leq5$ for $a=b=2$; the first unresolved symmetric square is $m=n=6$. The statement of BCDZ Lemma 5.10 prints a code dimension $[m,m-b]$, whereas the definition in §5.2 and the proof use $[m,m-a]$; the target $a=b=2$ is unaffected, but general-parameter reuse must follow the definition/proof.
+
+An important subsequent correction to the *global* Mason maximality route is Tyomkyn's Theorem 1.2 in \emph{Generic tensor products are not maximal} \cite{tyomkyn2026generictensorproductsnotmaximal}. For every $a,b\geq2$ and $k\geq2$, it constructs a tensor product strictly freer than the generic tensor product of $U_{4k-1,4k-1+a}$ and $U_{4k-1,4k-1+b}$. At $k=2,a=b=2$, the dual construction is a relaxation of an explicit 32-edge circuit-hyperplane in $BR_{2,2}(9,9)$, disproving the uniform tensor-product formulation of Mason's conjecture and the corresponding assertion that generic birigidity is freest among *all* abstract birigidity matroids. This does **not** show that the specific BCDZ potential matroid $P_{2,2}(9,9)$ is nonrepresentable or differs from $BR_{2,2}(9,9)$. The narrower equality $P=BR$ needed by BCDZ's algorithm remains open; representability of $P$ is a sufficient route to that equality, not a consequence of the now-refuted global maximality conjecture.
+
+For $(m,n)=(6,6)$, three exact potential-rank facts follow directly from the definition. For the full grid, each $E_j=[m]$, so the maximum is attained at $U=C_{\mathrm{col}}$ and $\Phi([m]\times[n])=(n-2)(m-2)$; hence its rank is $mn-(n-2)(m-2)=2m+2n-4=20$. For a complete $3\times3$ rectangle with row set $A$, the MDS property gives $\dim(C_{\mathrm{col}}\cap\mathbb Q^A)=1$. This same line is contained in all three column sections, while every intersection is at most that line; choosing it as $U$ gives $\Phi=3-2=1$, and any larger $U$ containing it decreases the objective. Thus the rectangle has rank eight. Also, if $E$ is supported on at most two columns, then for every $U\leq C_{\mathrm{col}}$,
+\[
+ -2\dim U+\sum_j\dim(U\cap\mathbb Q^{E_j})\leq0,
+\]
+with equality at $U=0$. Hence $\Phi(E)=0$ and $r_P(E)=|E|$: every such set is independent. These are seed constraints, not an Ingleton certificate.
+
+Every linearly representable matroid satisfies Ingleton's inequality. For four edge subsets $A,B,C,D$, the potential rank must satisfy
+\[
+\begin{aligned}
+ r_P(A\cup B)+r_P(A\cup C)+r_P(A\cup D)+r_P(B\cup C)+r_P(B\cup D)\\
+ \geq r_P(A)+r_P(B)+r_P(A\cup B\cup C)+r_P(A\cup B\cup D)+r_P(C\cup D).
+\end{aligned}
+\tag{1.2}
+\]
+A strict violation for the *generic* potential rank function would disprove its linear representability. A violation for a single rational MDS specialization certifies nonrepresentability of that specialized potential matroid, but does not by itself identify the generic potential matroid used in BCDZ's generic-code corollary; one must additionally prove that the ten ranks in (1.2) are unchanged under specialization, or work over the rational-function field of generic code parameters. Passing Ingleton is not sufficient for representability. No Ingleton violation or representation is established here; this is a precise independent research route, not a result of the present paper.
+
+\begin{theorem}[Line-section exactness of the BCDZ potential]\label{thm:potential-lines}
+Let $K=\mathbb Q(t_1,\ldots,t_m,s_1,\ldots,s_n)$. After independent nonzero column scalings of a generic parity-check matrix (which preserve every coordinate subspace and all intersection dimensions), write the generic $[m,m-2]$ MDS code as the kernel of
+\[
+ H=\begin{bmatrix}1&\cdots&1\\t_1&\cdots&t_m\end{bmatrix},
+ \qquad C_{\rm col}=\ker H,
+\]
+and let $E\subseteq[m]\times[n]$ satisfy $|E_j|\leq3$ for every column $j$. Put $J_3=\{j:|E_j|=3\}$. For $j\in J_3$, let $v_j$ be the nonzero vector spanning $C_{\rm col}\cap K^{E_j}$, with coordinates on $E_j=\{a,b,c\}$ equal, in that order, to
+\[
+ (t_b-t_c,\ t_c-t_a,\ t_a-t_b).
+\]
+Let $M$ be the vector matroid on $J_3$ represented by the columns $v_j$, and let $M\vee M$ denote the union of two copies of $M$. Then
+\[
+ \boxed{\Phi(E)=|J_3|-r_{M\vee M}(J_3),\qquad
+ r_P(E)=|E|-|J_3|+r_{M\vee M}(J_3).}
+\tag{1.3}
+\]
+Moreover the generic rank-two completion Jacobian has exactly the same rank:
+\[
+ \boxed{r_{\rm BR}(E)=r_P(E).}
+\tag{1.4}
+\]
+Consequently, for any fixed supports $T_j\subseteq[m]$ with $|T_j|\leq3$, the restriction of $P_{2,2}(m,n)$ to the ground set $\bigcup_j(T_j\times\{j\})$ is linearly represented by the generic rank-two completion Jacobian.
+\end{theorem}
+\begin{proof}
+Write $V_j=C_{\rm col}\cap K^{E_j}$. Since $H$ is full spark, $\dim V_j=\max(0,|E_j|-2)$. Thus $V_j=0$ for $|E_j|\leq2$, and $V_j=Kv_j$ for $j\in J_3$. For any $U\leq C_{\rm col}$, let $I_U=\{j\in J_3:v_j\in U\}$. Then
+\[
+ -2\dim U+\sum_j\dim(U\cap V_j)
+ =|I_U|-2\dim U
+ \leq |I_U|-2r_M(I_U),
+\]
+where $r_M(I_U)=\dim\operatorname{span}\{v_j:j\in I_U\}$. Conversely, for any $I\subseteq J_3$, choosing $U=\operatorname{span}\{v_j:j\in I\}$ gives
+\[
+ -2\dim U+\sum_j\dim(U\cap V_j)
+ \geq |I|-2r_M(I).
+\]
+Taking maxima proves
+\[
+ \Phi(E)=\max_{I\subseteq J_3}\bigl(|I|-2r_M(I)\bigr).
+\]
+Edmonds' matroid-union min--max formula gives \cite{edmonds1965matroidpartition,schrijver2003combinatorial}
+\[
+ r_{M\vee M}(J_3)
+ =\min_{I\subseteq J_3}\bigl(|J_3\setminus I|+2r_M(I)\bigr),
+\]
+which proves (1.3).
+
+For (1.4), use the normalized Jacobian representation (13.10). A stress $x$ satisfies $B^tx=0$ and $A^tx=0$. At a right vertex $j$, these equations are
+\[
+ \sum_{i\in E_j}x_{ij}=0,\qquad
+ \sum_{i\in E_j}t_ix_{ij}=0,
+\]
+so the local stress vector belongs to $V_j=C_{\rm col}\cap K^{E_j}$. This space is zero for $|E_j|\leq2$ and is $Kv_j$ for $j\in J_3$. Hence every stress is uniquely parameterized by scalars $\lambda_j$, $j\in J_3$. The two stress equations at the left vertices are exactly
+\[
+ \sum_{j\in J_3}\lambda_jv_j=0,\qquad
+ \sum_{j\in J_3}s_j\lambda_jv_j=0.
+\]
+Thus the stress space is the kernel of the stacked matrix
+\[
+ S=\begin{bmatrix}V\\VD_s\end{bmatrix},
+ \qquad V=(v_j)_{j\in J_3},\quad D_s=\operatorname{diag}(s_j).
+\]
+Its column matroid is $M\vee M$. Indeed, if a set of columns partitions as $I_1\dot\cup I_2$ with both parts independent in $M$, choose row sets $R_1,R_2$ giving nonzero minors of $V_{R_1,I_1}$ and $V_{R_2,I_2}$. The corresponding square minor of $S$ has coefficient
+\[
+ \pm\det(V_{R_1,I_1})\det(V_{R_2,I_2})\ne0
+\]
+at the monomial $\prod_{j\in I_2}s_j$. Conversely, a nonzero minor of $S$ has a nonzero coefficient at some monomial $\prod_{j\in I_2}s_j$; its determinant expansion then contains a nonzero product of minors on $I_1$ and $I_2$, so both parts are independent in $M$. This proves the generic matroid-union representation. Consequently the stress nullity is $|J_3|-r_{M\vee M}(J_3)=\Phi(E)$ by (1.3). Since the Jacobian has $|E|$ rows, rank-nullity gives (1.4).\\end{proof}
+
+\paragraph{Deterministic algorithm and certificates.}
+The input is the bipartite incidence list, with $m+n$ vertices and $|E|$ edges. Form the 3-uniform hypergraph on $[m]$ whose hyperedges are the sets $E_j$ for $j\in J_3$; repeated hyperedges are retained as distinct labelled elements. Its generic one-dimensional affine-circuit matroid is $M$. By Jordán--Kaszanitzky, a set $F$ of these triples is independent exactly when every vertex set $X$ with $|X|\geq3$ spans at most $|X|-2$ members of $F$ \cite{jordan2015sparsehypergraphs}. The $(1,2)$-sparsity matroid admits a deterministic polynomial-time hypergraph pebble-game independence/rank algorithm \cite{streinu2009sparsehypergraphs}. Run Edmonds' deterministic union algorithm for two copies of this matroid. With $q=|J_3|$, it uses polynomially many (in particular $O(q^3)$) independence-oracle calls, so the complete bit complexity is polynomial in $m+n+|E|$. The computation uses only integer incidence data: no rational-function elimination, field evaluation, PIT, optimization oracle or hidden rank subroutine is used.
+
+\paragraph{Explicit combinatorial cost.}
+For the 3-uniform hypergraph pebble game, the parameters in Streinu--Theran are $s=3$ and $\ell=2$; they satisfy the required range $0\leq\ell\leq sk-1$ with $k=1$. Their basic decision pebble game takes $O((s+\ell)sn^2+q)=O(m^2+q)$ operations on $m$ left vertices and $q$ labelled triples. The two-fold matroid-union algorithm uses $O(q^3)$ independence-oracle calls for fixed union multiplicity two. Thus a direct bound is $O(q^3(m^2+q))$ elementary combinatorial operations and polynomial space. The input labels and all intermediate counters have $O(\log(m+n+|E|))$ bits; no field element or polynomial coefficient is computed. \cite{streinu2009sparsehypergraphs,edmonds1965matroidpartition}
+
+If the pebble-game theorem's auxiliary small-vertex threshold $m_0(s,k,\ell)$ is needed, handle $m<m_0(3,1,2)$ by directly checking all $2^m$ vertex subsets and counting their contained labelled triples. Since $m_0(3,1,2)$ is an absolute constant, this branch costs $O(q)$ up to a constant factor and preserves the polynomial bound.
+
+The deterministic augmenting-path union algorithm returns a maximum union-independent set and its min--max obstruction $I\subseteq J_3$ \cite{edmonds1965matroidpartition,schrijver2003combinatorial}. The latter gives the exact potential maximizer
+\[
+ U_I=\operatorname{span}_K\{v_j:j\in I\},\qquad
+ \Phi(E)=|I|-2r_M(I).
+\]
+It is a polynomial-size certificate of the rank and of any dependence. The factor vectors have linear entries $t_b-t_c$; an $r$-minor of $V$ has degree at most $r$ and coefficient height at most $r!2^r$, while an $r$-minor of $S$ has degree at most $2r$ and the same height bound. These bounds are polynomial in bits, although the algorithm never expands these polynomials: the generic-field representation is used only in the proof, and all algorithmic decisions are combinatorial. The output is an exact rank/independence certificate; an expanded rational-function stress basis is not required for the decision problem.
+
+The rank-two completion algorithmic family $|E_j|\leq3$ is already contained in the earlier at-most-two-exception theorem. The contribution here is the exact identification of that low-degree regime with BCDZ potential equality, together with a direct matroid-union certificate and an explicit boundary example showing why coordinate-supported maximizers cannot replace the full subspace maximum.
+
+\begin{theorem}[Two-block exactness of the BCDZ potential]\label{thm:potential-two-blocks}
+Suppose at most two columns, indexed by $j_1,j_2$, have support size at least four, and every other column has support size at most three. Put
+\[
+ V_a=C_{\rm col}\cap K^{E_{j_a}}\quad(a=1,2),
+\]
+taking $V_a=0$ for an absent exceptional column, and let $J_3$ be the remaining columns of support size exactly three. Let $M$ be the affine-circuit vector matroid on $J_3$, and let $M/V_a$ be its represented-matroid contraction by the subspace $V_a$. If an exceptional column is absent, use a fresh algebraically independent dummy scalar $\sigma_a$ for its zero block; this field extension does not change the original Jacobian rank. Then
+\[
+ \boxed{\Phi(E)=|J_3|-r_{(M/V_1)\vee(M/V_2)}(J_3),\qquad
+ r_P(E)=|E|-|J_3|+r_{(M/V_1)\vee(M/V_2)}(J_3)=r_{\rm BR}(E).}
+\tag{1.5}
+\]
+In particular, the BCDZ potential is linearly represented by the generic rank-two completion Jacobian on every fixed-support ground set with at most two exceptional columns of arbitrary degree.
+\end{theorem}
+\begin{proof}
+For $U\leq C_{\rm col}$ let $I_U=\{j\in J_3:v_j\in U\}$ and $W_I=\operatorname{span}\{v_j:j\in I_U\}$. We first show that replacing $U$ by $W_I$ cannot decrease the potential objective. Write
+\[
+ A=U\cap V_1,\quad B=U\cap V_2,\quad
+ a=\dim((A+W_I)/W_I),\quad b=\dim((B+W_I)/W_I),
+\]
+and
+\[
+ c=\dim\bigl(((A+W_I)\cap(B+W_I))/W_I\bigr).
+\]
+Since $(A+W_I)+(B+W_I)\subseteq U$, we have
+\[
+ \dim U-\dim W_I\geq a+b-c.
+\]
+Also $\dim(U\cap V_1)-\dim(W_I\cap V_1)=a$ and similarly the increment for $V_2$ is $b$. Therefore
+\[
+ \begin{aligned}
+ &\bigl[-2\dim U+\dim(U\cap V_1)+\dim(U\cap V_2)\bigr]\\
+ &\quad-\bigl[-2\dim W_I+\dim(W_I\cap V_1)+\dim(W_I\cap V_2)\bigr]\\
+ &\leq -2(a+b-c)+a+b=-a-b+2c\leq0,
+ \end{aligned}
+\]
+because $c\leq\min(a,b)$. Thus a maximizer may be chosen as $U=W_I$.
+
+Let $r_M(I)=\dim W_I$ and $r_{M/V_a}(I)=\dim(W_I+V_a)-\dim V_a$. The dimension formula gives
+\[
+ \dim(W_I\cap V_a)=r_M(I)-r_{M/V_a}(I).
+\]
+Consequently the potential objective at $W_I$ is
+\[
+ |I|-2r_M(I)+\sum_{a=1}^2\dim(W_I\cap V_a)
+ =|I|-r_{M/V_1}(I)-r_{M/V_2}(I).
+\]
+Taking maxima and applying Edmonds' matroid-union min--max formula proves the first equality in (1.5).
+
+For the completion rank, after eliminating all degree-at-most-two right vertices, the stress domain is
+\[
+ V_1\oplus V_2\oplus\bigoplus_{j\in J_3}Kv_j.
+\]
+The two exceptional blocks map to $W\oplus W$ by
+\[
+ (u_1,u_2)\longmapsto(u_1+u_2,\ \sigma_1u_1+\sigma_2u_2),
+\]
+where $\sigma_a=s_{j_a}$ for an actual exceptional column and is the dummy scalar otherwise. The scalars are distinct, so this map is injective. Apply the invertible transformation
+\[
+ (x,y)\longmapsto(y-\sigma_1x,\ y-\sigma_2x).
+\]
+The exceptional image becomes $0\oplus V_1$ plus $V_2\oplus0$, so the quotient is $(W/V_2)\oplus(W/V_1)$. A line column $(v_j,s_jv_j)$ maps, after division by the nonzero scalar $s_j-\sigma_1$, to
+\[
+ \bigl(\overline v_j^{\,V_2},\ z_j\overline v_j^{\,V_1}\bigr),
+ \qquad z_j=\frac{s_j-\sigma_2}{s_j-\sigma_1}.
+\]
+The $z_j$ are algebraically independent over $\mathbb Q(t_1,\ldots,t_m,\sigma_1,\sigma_2)$, since each is an invertible fractional-linear change of its own independent variable $s_j$. The same determinant-monomial argument proved in Theorem 1.1 shows that the column matroid of the quotient matrix is $(M/V_2)\vee(M/V_1)$. The exceptional image has dimension $\dim V_1+\dim V_2$, so the total stress nullity is
+\[
+ |J_3|-r_{(M/V_2)\vee(M/V_1)}(J_3)=\Phi(E).
+\]
+Rank-nullity for the $|E|$ Jacobian rows proves the last equality of (1.5).\\end{proof}
+
+\paragraph{Deterministic formation of the two contraction oracles.}
+If $V_a\ne0$, choose two distinct anchors $p_a,q_a\in E_{j_a}$. The vectors
+\[
+ b_{a,r}= (t_{q_a}-t_r)e_{p_a}
+ +(t_r-t_{p_a})e_{q_a}
+ +(t_{p_a}-t_{q_a})e_r,\qquad
+ r\in E_{j_a}\setminus\{p_a,q_a\},
+\]
+are independent (each has a unique nonzero coordinate $r$ outside the anchor pair) and form a basis of $V_a$ by dimension count. Let $B_a$ be this labelled family of $|E_{j_a}|-2$ anchor triples; if $V_a=0$, put $B_a=\varnothing$. Let $\widehat M$ be the affine-circuit vector matroid on all labelled triples of $[m]$. For every $I\subseteq J_3$,
+\[
+ r_{M/V_a}(I)=r_{\widehat M}(B_a\cup I)-|B_a|.
+\]
+Thus $I$ is independent in $M/V_a$ exactly when the augmented triple family $B_a\cup I$ is independent in $\widehat M$, equivalently $(1,2)$-sparse. Both contraction independence oracles are therefore implemented by the same deterministic hypergraph pebble game, on at most $q+m$ labelled triples. For fixed pebble-game parameters $(s,k,\ell)=(3,1,2)$, one call takes $O(m^2+q+m)$ combinatorial operations; the two-fold matroid-union algorithm uses $O(q^3)$ oracle calls. The total is $O(q^3(m^2+q+m))$ operations and polynomial space. If the pebble-game theorem's fixed small-$m$ threshold is invoked, handle those finitely many $m$ by checking all $2^m$ vertex subsets, a constant-factor $O(q)$ branch. A min--max obstruction $I$ returns the maximizing subspace $W_I$ and exact potential deficiency. The algorithm uses only the incidence list and the two anchor choices; no symbolic basis, rank oracle or optimization subroutine is hidden.
+
+The finite small-$m$ threshold of the pebble-game theorem is handled by the same constant-size vertex-subset enumeration described after Theorem~\\ref{thm:potential-lines}. Each anchor vector has linear entries $t_p-t_q$. An order-$r$ minor of either augmented affine-circuit matrix has degree at most $r$ and coefficient height at most $r!2^r$. The quotient completion matrix can be column-scaled to entries $(s_j-\sigma_1)v_j$ and $(s_j-\sigma_2)v_j$, each with at most four monomials, so its order-$r$ minors have degree at most $2r$ and coefficient height at most $r!4^r$. These are polynomial bit bounds; the combinatorial algorithm does not expand the minors.
+
+\paragraph{A minimal three-block boundary for the two-contraction formula.}
+Take $m=4$, $n=3$ and $E_1=E_2=E_3=[4]$. Then $C_{\rm col}$ has dimension two and $V_1=V_2=V_3=C_{\rm col}$. For every $U\leq C_{\rm col}$ the potential objective is
+\[
+ -2\dim U+\sum_{j=1}^3\dim(U\cap V_j)=\dim U,
+\]
+so $\Phi(E)=2$ and $r_P(E)=12-2=10$. The actual stress map is
+\[
+ C_{\rm col}^3\longrightarrow C_{\rm col}^2,\qquad
+ (u_1,u_2,u_3)\longmapsto
+ (u_1+u_2+u_3,\ s_1u_1+s_2u_2+s_3u_3).
+\]
+Its scalar coefficient matrix has rank two, hence the stress nullity is $6-4=2$ and $r_{\rm BR}(E)=10$. Since $J_3=\varnothing$, the two-contraction formula applied to any chosen pair would predict $\Phi=0$, missing the true value two. This is not a counterexample to potential/completion equality; it is a counterexample to extending the two-contraction formula by simply retaining two exceptional blocks and ignoring a third. The common local subspace contributes two units of potential for each of its dimensions. Three blocks are necessary for this obstruction, and $m=4$ is minimal for a local section of dimension at least two, so $(m,n)=(4,3)$ is minimal for this common-block pattern.
+
+\begin{proposition}[A minimal two-line non-coordinate potential maximizer]\label{prop:noncoordinate-potential}
+Let $m=6$, $n=6$, and let $C_{\rm col}$ be the generic $[6,4]$ MDS code above. Put
+\[
+ S_1=\{1,2,3\},\qquad S_2=\{3,4,5\},
+ \qquad E_1=E_2=E_3=S_1,\quad E_4=E_5=E_6=S_2.
+\]
+Let $V_i=C_{\rm col}\cap K^{S_i}$, which are distinct lines. Then
+\[
+ \boxed{\Phi(E)=2,}
+\]
+and the unique maximizing subspace is $U=V_1+V_2$, of dimension two. In contrast,
+\[
+ \max_{S\subseteq[6]}
+ \left[-2\dim(C_{\rm col}\cap K^S)
+ +\sum_{j=1}^6\dim(C_{\rm col}\cap K^{S\cap E_j})\right]=1.
+\]
+Thus restricting the BCDZ maximum to coordinate-supported subspaces is false, already at the first unresolved symmetric parameter $(m,n)=(6,6)$. This is not a nonrepresentability certificate: by Theorem~\\ref{thm:potential-lines}, this instance satisfies $r_P(E)=r_{\rm BR}(E)=16$.
+\end{proposition}
+\begin{proof}
+Each $V_i$ is one-dimensional by the MDS property, and the two lines are independent because their nonzero vectors have different supports. For any $U\leq C_{\rm col}$, put $d=\dim U$ and $a_i=\dim(U\cap V_i)\in\{0,1\}$. If $d=1$, the two distinct lines cannot both be contained in $U$, so $3a_1+3a_2-2d\leq1$. If $d\geq2$, then $3a_1+3a_2-2d\leq6-2d\leq2$. Equality two forces $d=2$ and $a_1=a_2=1$, hence $U=V_1+V_2$. This proves the exact maximum and uniqueness. It also gives an explicit two-dimensional stress basis: on the first three repeated columns take $\lambda=(s_2-s_3,s_3-s_1,s_1-s_2)$ and set all other coefficients to zero; on the last three columns use $\lambda=(s_5-s_6,s_6-s_4,s_4-s_5)$. Each vector satisfies both equations $V\lambda=0$ and $VD_s\lambda=0$, and their disjoint supports make them independent.
+
+For a coordinate support $S$, write $d=|S|$ and $a_i=|S\cap S_i|$. The MDS property gives
+\[
+ \dim(C_{\rm col}\cap K^S)=(d-2)_+,\qquad
+ \dim(C_{\rm col}\cap K^{S\cap S_i})=(a_i-2)_+.
+\]
+The coordinate-supported objective is therefore
+\[
+ -2(d-2)_+ +3(a_1-2)_+ +3(a_2-2)_+.
+\]
+If $a_1,a_2\leq2$, this is nonpositive. If exactly one $a_i$ equals three, then $d\geq3$ and the expression is at most $3-2(d-2)_+\leq1$. If both equal three, then $d\geq|S_1\cup S_2|=5$, and the expression is at most $6-2(d-2)\leq0$. The value one is attained at $S=S_1$ or $S_2$.
+
+This two-line construction is minimal within the family of two distinct 3-support lines. Their supports must have union at least five for their span not to be a coordinate section, so $m\geq5$. If there are $p$ columns of type $S_1$ and $q$ of type $S_2$, the same argument gives
+\[
+ \Phi=\max\{0,p-2,q-2,p+q-4\}.
+\]
+The best coordinate-supported value is $\max\{0,p-2,q-2,p+q-6\}$: the last term comes from the coordinate section on $S_1\\cup S_2$, and any other support either contains only one full triple or has a smaller intersection with both. A strict gap therefore requires $p+q-4$ to exceed $p-2$, $q-2$ and zero, which is equivalent to $p,q\\geq3$; hence $n\\geq6$. At $m=5,n=6$ the construction is minimal; the displayed $6\\times6$ instance is its one-unused-row padding.\\end{proof}
+
+Earlier coordinate-section work of this programme gives a further exact formation identity. If $X$ is the generic row matrix, $H=\ker X^t$, $D(z)=\operatorname{diag}(d_r(z))$ is the diagonal product of the forbidden coordinate factors, and every positive support contains at least two rows, then the interpolation module is $M_H=D(z)\ker(X^tD(z))$. The maximal minors of $X^tD(z)$ have gcd one, so a Bezout combination of their embedded adjugates gives a polynomial right inverse. For a formed light subspace $V\leq H$, the filtered quotient is $(M_H+V[z])/V[z]$. These identities settle target correction and polynomial lifting in that coordinate-section model; they do not compute the relation kernel or its filtered minimal-index profile. The fixed-order circuit-port criterion likewise gives a necessary-and-sufficient condition for triangular elimination in a specified order, but failure for one order does not exclude a nontriangular decomposition. Neither result is used to infer an unrestricted polynomial-bit rank algorithm here.
+
+The minimal-index and predictable-degree theory for rational polynomial modules is classical; Forney's minimal-basis results are an antecedent for any such profile calculation \cite{forney1975minimalbases}. This paper does not claim novelty for minimal indices, Popov reduction, or interpolation-basis algorithms, and does not use a black-box polynomial-matrix rank routine as a graph-input algorithm.
+
+A related recent rank-stabilization theorem by Li for sparse coordinate completion of unit-norm tight frames gives an exact Rado-type rank formula for missing-coordinate-pair Jacobians after a critical-length realization argument \cite{li2026rankstabilization}. Its hypotheses include the tight-frame equation and unit column norms, and its coordinate pattern is not the unrestricted rank-two rectangular factorization model here. In particular, its local-subspace/Rado upper bound does not transfer to the repeated-coordinate affine-circuit matrix without a new local arrangement and a separate realization theorem. We use it only as a methodological precedent: a local-subspace rank bound must be accompanied by a sharpness/realization proof; no Li theorem is invoked in any CSP-0003 reduction here.
+
+A conditional bounded-treewidth route is also known: given a graph tree decomposition of width $w$, the actual rank-two Jacobian has a weighted-exterior scope decomposition with row/variable widths at most $2(w+1)$ and live degree product at most $(1+\Delta)^{2(w+1)}$, where $\Delta$ is the maximum degree. Conditional on the weighted-exterior dynamic-programming theorem in the separate working manuscript, this gives $f(w)\operatorname{poly}(|G|,(1+\Delta)^{2(w+1)})$ bit complexity. That theorem remains a working proof without independent review or formal verification, so this is a conditional FPT route, not an unconditional solution of CSP-0003.
+
+For completeness, the two individual tests in Corollary~\ref{cor:MI} are polynomial-bit GM--MDS tests. For $I\subseteq[h]$ put $q=k-|I|$ and $p_I(z)=\prod_{i\in I}(z-t_i)$. Choose $q(q-1)$ distinct integers $1,\ldots,q(q-1)$ and divide them into pairwise disjoint sets $B_1,\ldots,B_q$ of size $q-1$. These private roots are disjoint from the algebraically independent $t_i$ and have $O(\log h)$ bits. Set
+\[
+ \phi_a(z)=p_I(z)\prod_{\beta\in B_a}(z-\beta),\qquad 1\leq a\leq q.
+\]
+The GM--MDS criterion shows that these $q$ degree-$(k-1)$ polynomials are independent, hence form a basis of $U_I$. The union of this basis with $\{p_r:r\in A\}$ is independent exactly when $\operatorname{span}(P_A)\cap U_I=0$. GM--MDS reduces that test to checking
+\[
+ |S|+\left|\bigcap_{f\in S}Z(f)\right|\leq k
+\]
+for every nonempty subfamily $S$. The intersection-cardinality term is supermodular in $S$, so violation is detected by minimizing its negative plus $-|S|$ subject to a forced element. There are at most $q+|A|$ forced-element submodular-minimization calls; the root-incidence input has size $O(h^2+h|A|)$ and the integer objective has magnitude $O(h+|A|)$. The same construction applies to $I_2,B$. Thus these individual tests do not hide the remaining oracle.
+
+\begin{proposition}[Minimal failure of the two-contraction extension to three exceptional blocks]\label{prop:three-block-boundary}
+Let $m=4$, $n=3$, and let $E_1=E_2=E_3=[4]$. Then $C_{\rm col}=\ker[1;t_i]$ has dimension two and $V_1=V_2=V_3=C_{\rm col}$. Consequently
+\[
+ \boxed{\Phi(E)=2,\qquad r_P(E)=r_{\rm BR}(E)=10.}
+\]
+The two-contraction formula of Theorem~\ref{thm:potential-two-blocks} cannot be extended by simply choosing two of the three exceptional blocks and ignoring the third: here $J_3=\varnothing$, so that formula would give $\Phi=0$.
+\end{proposition}
+\begin{proof}
+For any $U\leq C_{\rm col}$ the potential objective is
+\[
+ -2\dim U+\sum_{j=1}^3\dim(U\cap V_j)
+ =-2\dim U+3\dim U=\dim U.
+\]
+It is maximized uniquely at $U=C_{\rm col}$, giving $\Phi=2$. There are twelve observed entries, so $r_P(E)=12-2=10$.
+
+For the generic completion Jacobian, the stress domain after the three right-vertex local equations is $C_{\rm col}^3$. The remaining left-vertex equations are the map
+\[
+ (u_1,u_2,u_3)\longmapsto
+ (u_1+u_2+u_3,\ s_1u_1+s_2u_2+s_3u_3)
+ \quad\text{from }C_{\rm col}^3\text{ to }C_{\rm col}^2.
+\]
+The scalar $2\times3$ coefficient matrix has rank two because the $s_j$ are distinct indeterminates. Tensoring with the two-dimensional space $C_{\rm col}$ gives rank four and nullity $6-4=2$. Hence the Jacobian stress dimension is two and $r_{\rm BR}(E)=12-2=10$.
+
+At least three exceptional blocks are necessary for this failure, since Theorem~\ref{thm:potential-two-blocks} covers one or two arbitrary-dimensional blocks. A local section of dimension at least two requires support size at least four in an $[m,m-2]$ MDS code, so $m\geq4$. The example attains both lower bounds with $(m,n)=(4,3)$ and is minimal for this common-block obstruction.\\end{proof}
+
+\section{Model and quotient reduction}
+
+Let $h\geq 6$, put $k=h-2$, and work over
+\[
+  K=\mathbb Q(t_1,\ldots,t_h),\qquad V_k=K[z]_{<k},
+\]
+where the $t_i$ are algebraically independent. For $I\subseteq[h]$, define
+\[
+  U_I=\{f\in V_k:f(t_i)=0\text{ for every }i\in I\}.
+\]
+If $r_j$ is one of three exceptional right vertices, let $I_j=[h]\setminus N(r_j)$. Its degree exceeds three, so $|I_j|\leq h-4=k-2$. For an ordinary degree-three vertex $r$, let $N_r=\{a_r,b_r,c_r\}$ and
+\[
+  p_r(z)=\prod_{i\notin N_r}(z-t_i).
+\]
+For disjoint $A,B$ among the ordinary vertices, put
+\begin{align*}
+  S_A&=U_{I_3}\cap\left(U_{I_1}+\operatorname{span}\{p_r:r\in A\}\right),\\
+  S_B&=U_{I_3}\cap\left(U_{I_2}+\operatorname{span}\{p_r:r\in B\}\right).
+\end{align*}
+
+The exact three-exception quotient test asks for $\dim(S_A\cap S_B)$. It is the only coupled condition after the two individual tests
+\[
+ \operatorname{span}\{p_r:r\in A\}\cap U_{I_1}=0,
+ \qquad
+ \operatorname{span}\{p_r:r\in B\}\cap U_{I_2}=0.
+\]
+These are retained throughout; the formula below concerns the coupled term.
+
+For a fixed partition $A\dot\cup B$ of the ordinary degree-three groups, write $P_A=\operatorname{span}\{p_r:r\in A\}$ and $P_B=\operatorname{span}\{p_r:r\in B\}$. After normalizing the three exceptional coefficient directions to $(1,0),(0,1),(1,1)$, their exceptional subspace is
+\[
+ H_{\mathrm{exc}}=U_{I_1}\otimes(1,0)+U_{I_2}\otimes(0,1)
+                  +U_{I_3}\otimes(1,1)
+ \subseteq V_k\otimes K^2.
+\]
+Let $Q=(V_k\otimes K^2)/H_{\mathrm{exc}}$, and denote the quotient classes of $(p_r,0)$ and $(0,p_r)$ by $a_r,b_r$.
+
+\begin{lemma}[Fixed-partition quotient criterion]\label{lem:partition}
+The selected transversal $\{a_r:r\in A\}\cup\{b_r:r\in B\}$ is linearly independent in $Q$ if and only if
+\[
+ P_A\cap U_{I_1}=0,\qquad P_B\cap U_{I_2}=0,
+ \qquad S_A\cap S_B=U_{I_1\cup I_2\cup I_3}.
+\]
+\end{lemma}
+\begin{proof}
+A dependence in the quotient is equivalent to the existence of $f_A\in P_A$, $f_B\in P_B$ and $g_j\in U_{I_j}$ such that
+\[
+ (f_A,f_B)=(g_1+g_3,g_2+g_3).
+\]
+Thus $g_3\in S_A\cap S_B$. If the three displayed conditions hold, then $g_3\in U_{I_1\cup I_2\cup I_3}$, so $f_A=g_1+g_3\in U_{I_1}$ and $f_B=g_2+g_3\in U_{I_2}$. The first two conditions force $f_A=f_B=0$, so the selected vectors are independent.
+
+Conversely, if $P_A\cap U_{I_1}\ne0$ or $P_B\cap U_{I_2}\ne0$, there is an immediate dependence supported on that side. Otherwise, if $S_A\cap S_B$ strictly contains $U_{I_1\cup I_2\cup I_3}$, choose $g_3$ in the difference and write $g_3=g_1+f_A=g_2+f_B$ with $g_j\in U_{I_j}$ and $f_A\in P_A,f_B\in P_B$. Since $g_3$ is outside the triple intersection, at least one of $f_A,f_B$ is nonzero. Then $(f_A,f_B)=(g_1+g_3,g_2+g_3)$ lies in $H_{\mathrm{exc}}$, giving a nontrivial quotient dependence. QED.
+\end{proof}
+
+\section{Scaled evaluation and the affine-motion kernel}
+
+Let $\operatorname{ev}_i\in V_k^*$ be evaluation at $t_i$, and define
+\[
+ \rho:K^h\longrightarrow V_k^*,\qquad
+ \rho(x)=\sum_{i=1}^h\frac{x_i}{\Delta'(t_i)}\operatorname{ev}_i,
+ \qquad \Delta(z)=\prod_{i=1}^h(z-t_i).
+\]
+The Vandermonde matrix has rank $k$, so $\rho$ is onto and its kernel has dimension two. Lagrange interpolation gives
+\[
+ \ker\rho=\Aff_1(t)=\operatorname{span}\{\mathbf 1,t\},
+\]
+where $\mathbf 1=(1,\ldots,1)$ and $t=(t_1,\ldots,t_h)$.
+
+For a triple $e=\{a,b,c\}$, define its affine-circuit vector
+\[
+ c_e=(t_b-t_c)e_a+(t_c-t_a)e_b+(t_a-t_b)e_c.
+\]
+Let $C_A$ and $C_B$ be the matrices with columns $c_{N_r}$ for $r\in A$ and $r\in B$. Define
+\begin{align*}
+ K_A&=\{x\in K^h:\supp(x)\subseteq I_1,\ C_A^t x=0\},\\
+ K_B&=\{y\in K^h:\supp(y)\subseteq I_2,\ C_B^t y=0\},\\
+ E_3&=K^{I_3},\qquad L=E_3+K_A+K_B,\\
+ \delta&=\dim(L\cap\Aff_1(t)).
+\end{align*}
+
+\begin{lemma}\label{lem:annihilator}
+The annihilator of the coupled intersection is
+\[
+ (S_A\cap S_B)^\perp=\rho(L).
+\]
+Consequently,
+\[
+ \dim(S_A\cap S_B)=k-\dim L+\delta.
+ \tag{2.1}
+\]
+\end{lemma}
+
+\begin{proof}
+For $|I_j|<k$, the annihilator of $U_{I_j}$ is the span of the evaluation functionals indexed by $I_j$. The evaluation matrix for the family $\{p_r:r\in A\}$ on $I_1$ has entries
+\[
+ M_A(i,r)=p_r(t_i)=
+ \begin{cases}
+ \displaystyle\frac{\Delta'(t_i)}{\prod_{j\in N_r\setminus\{i\}}(t_i-t_j)},&i\in N_r,\\[1.2ex]
+ 0,&i\notin N_r.
+ \end{cases}
+\]
+For $e=\{a,b,c\}$, put $P_e=(t_a-t_b)(t_a-t_c)(t_b-t_c)$. Directly,
+\[
+ p_e(t_i)=\frac{\Delta'(t_i)c_e(i)}{P_e}\qquad(i\in e).
+\]
+Thus, on the rows indexed by $I_1$,
+\[
+ M_A=\operatorname{diag}(\Delta'(t_i))\,C_A\,\operatorname{diag}(P_e^{-1})_{e\in A}.
+\]
+The column scaling is invertible in $K$. Hence $M_A^t a=0$ exactly when $C_A^t x=0$ for $x_i=\Delta'(t_i)a_i$, and the corresponding evaluation functional is $\sum_i a_i\operatorname{ev}_i=\rho(x)$. Therefore the annihilator coefficient vectors are exactly the images of $K_A$ under $\rho$. The same argument applies to $B$. Since the annihilator of an intersection is the sum of annihilators,
+\[
+ (S_A\cap S_B)^\perp
+ =\operatorname{span}\{\operatorname{ev}_i:i\in I_3\}
+   +\rho(K_A)+\rho(K_B)=\rho(L).
+\]
+Now $\dim\rho(L)=\dim L-\dim(L\cap\ker\rho)=\dim L-\delta$. Subtracting from $\dim V_k^*=k$ proves (2.1).\end{proof}
+
+\section{Duplicated-coordinate affine-circuit systems}
+
+For a triple family on a vertex set $W$ with assigned coordinates $\tau_w$, its affine-circuit matrix has one column for each triple $\{a,b,c\}$, with entries
+\[
+ (\tau_b-\tau_c)e_a+(\tau_c-\tau_a)e_b+(\tau_a-\tau_b)e_c.
+\]
+Its kernel contains the two-dimensional space of global affine heights $q_w=\alpha+\beta\tau_w$. If two anchor vertices have distinct coordinates and their heights are fixed to zero, each affine height can be subtracted uniquely. Therefore the dimension of normalized flexes is $|W|-\rank(C)-2$ when the two anchors are included in $W$.
+
+Construct $H_A$ on $[h]\cup\{u,v\}$, with coordinates $\tau_i=t_i$, $\tau_u=0$, $\tau_v=1$. Its triples are the ordinary triples $N_r$ for $r\in A$ and the pins $\{i,u,v\}$ for every $i\notin I_1$. Let its affine-circuit rank over $K$ be $r_A$. Construct $H_B$ analogously using $I_2$, $B$, and rank $r_B$.
+
+For the joint system, use the vertex set
+\[
+ W_G=([h]\setminus I_3)\ \dot\cup\ I_3^A\ \dot\cup\ I_3^B\ \dot\cup\ \{u,v\}.
+\]
+The coordinate of either copy $i_A,i_B$ is the same indeterminate $t_i$. The anchors again have coordinates 0 and 1.
+
+Lift each A-triple by replacing its vertices in $I_3$ by A-copies, and each B-triple by replacing its vertices in $I_3$ by B-copies. Vertices outside $I_3$ remain common. Lift the A-pins for $i\notin I_1$ by the A rule and the B-pins for $i\notin I_2$ by the B rule. Remove duplicate triples. Let $r_G$ be the rank of this explicit affine-circuit matrix over $K$.
+
+\begin{theorem}[Exact arbitrary-overlap formula]\label{thm:main}
+For every three exceptional non-neighbour sets $I_1,I_2,I_3$ and every disjoint pair $A,B$ of ordinary degree-three vertices,
+\[
+ \boxed{\dim(S_A\cap S_B)=r_A+r_B-r_G-2+\delta,}
+ \tag{3.1}
+\]
+where $\delta=\dim(L\cap\Aff_1(t))\in\{0,1,2\}$.
+\end{theorem}
+
+\begin{proof}
+Normalized flexes of $H_A$ are in bijection with $K_A$. The pin triples force every coordinate outside $I_1$ to be zero, and the ordinary triples impose exactly $C_A^t x=0$. Since $H_A$ has $h+2$ vertices and two affine motions,
+\[
+ \dim K_A=h-r_A.
+\]
+Similarly $\dim K_B=h-r_B$.
+
+Define
+\[
+ R=\{(x,y)\in K_A\oplus K_B:x_i+y_i=0\text{ for }i\notin I_3\}.
+\]
+There is a linear bijection from $R$ to normalized flexes of $H_G$. At a common vertex $i\notin I_3$, assign height $x_i=-y_i$. At $i_A$ assign height $x_i$, and at $i_B$ assign height $-y_i$. Set both anchor heights to zero. The lifted pins enforce the support conditions, and the lifted ordinary triples impose the two circuit systems. Conversely, every normalized flex yields exactly one pair $(x,y)$ satisfying the displayed relation. Since $|W_G|=h+|I_3|+2$,
+\[
+ \dim R=h+|I_3|-r_G.
+\]
+
+The map $K_A\oplus K_B\to K^h/E_3$ given by $(x,y)\mapsto x+y+E_3$ has kernel $R$ and image $L/E_3$. Thus
+\begin{align*}
+ \dim L
+ &=|I_3|+\dim K_A+\dim K_B-\dim R\\
+ &=|I_3|+(h-r_A)+(h-r_B)-(h+|I_3|-r_G)\\
+ &=h-r_A-r_B+r_G.
+\end{align*}
+Finally, $\dim\rho(L)=\dim L-\delta$. Substitute this and $k=h-2$ into Lemma~\ref{lem:annihilator} to obtain (3.1).\end{proof}
+
+\begin{theorem}[Two-anchor-pair gluing formula]\label{thm:two-anchor}
+Form a second pinned affine-circuit hypergraph $H_\Delta$ as follows. Its vertex set is
+\[
+ W_\Delta=([h]\setminus I_3)\ \dot\cup\ I_3^A\ \dot\cup\ I_3^B
+ \ \dot\cup\ \{u_A,v_A,u_B,v_B\}.
+\]
+The coordinates of original vertices and both copies of $i\in I_3$ are $t_i$; both $u_A,u_B$ have coordinate $0$, and both $v_A,v_B$ have coordinate $1$. For each $r\in A$, lift $N_r$ by replacing every $i\in I_3$ with $i_A$ and retaining all other vertices; for each $r\in B$, use $i_B$. For every $i\notin I_1$, add the A-pin $\{i^A,u_A,v_A\}$, where $i^A=i_A$ if $i\in I_3$ and $i^A=i$ otherwise. For every $i\notin I_2$, add the B-pin $\{i^B,u_B,v_B\}$, where $i^B=i_B$ if $i\in I_3$ and $i^B=i$ otherwise. Remove duplicate triples within each pin family. Let $r_\Delta$ be the rank over $K$ of this explicitly formed affine-circuit matrix. Then
+\[
+ \boxed{\dim(S_A\cap S_B)=r_A+r_B-r_\Delta.}
+ \tag{3.2}
+\]
+Equivalently, the barycentric correction is the rank difference
+\[
+ \delta=r_G+2-r_\Delta.
+ \tag{3.3}
+\]
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ \mathcal T=\{(x,y,z)\in K_A\oplus K_B\oplus E_3:
+                  x+y+z\in\Aff_1(t)\}.
+\]
+The map $K_A\oplus K_B\oplus E_3\to L$ given by $(x,y,z)\mapsto x+y+z$ is onto. Its inverse image of $L\cap\Aff_1(t)$ is $\mathcal T$, so rank-nullity gives
+\[
+ \dim\mathcal T=\dim K_A+\dim K_B+|I_3|-\dim L+\delta.
+\]
+Using $\dim L=|I_3|+\dim K_A+\dim K_B-\dim R$ from the proof of Theorem~\ref{thm:main}, we obtain $\dim\mathcal T=\dim R+\delta$.
+
+We claim that the flex space of $H_\Delta$ is linearly isomorphic to $\mathcal T\oplus\Aff_1(t)$. Given a flex $q$, let $g_A,g_B$ be the unique affine functions whose values at $0,1$ are the heights at the two respective anchor pairs. For each A-view of an original vertex define $x_i=q(i_A)-g_A(t_i)$, and for each B-view define $y_i=g_B(t_i)-q(i_B)$; at vertices outside $I_3$, the two views are the same common vertex. The pins force $\supp(x)\subseteq I_1$ and $\supp(y)\subseteq I_2$, while the ordinary circuit equations give $C_A^t x=C_B^t y=0$. On a common vertex, equality of the two heights gives
+\[
+ x_i+y_i=(g_B-g_A)(t_i)\qquad(i\notin I_3).
+\]
+Let $f=g_B-g_A$ and set $z_i=f(t_i)-x_i-y_i$ for $i\in I_3$. Then $(x,y,z)\in\mathcal T$. The remaining free affine function is $g_A$.
+
+Conversely, given $(x,y,z)\in\mathcal T$ and an arbitrary $g_A\in\Aff_1(t)$, write $f=x+y+z\in\Aff_1(t)$ and put $g_B=g_A+f$. Set the A-view heights to $g_A(t_i)+x_i$ and the B-view heights to $g_B(t_i)-y_i$. These agree on every common vertex because $z_i=0$ outside $I_3$. Give the four anchors the corresponding values of $g_A,g_B$. The support and circuit equations ensure all pins and triples are satisfied. These constructions are inverse linear maps. Hence
+\[
+ \dim\ker C_\Delta=\dim\mathcal T+2=\dim R+\delta+2.
+\]
+Since $H_\Delta$ has $h+|I_3|+4$ vertices, this dimension is also $h+|I_3|+4-r_\Delta$. Theorem~\ref{thm:main} gives $\dim R=h+|I_3|-r_G$, and comparison yields (3.3). Substituting (3.3) into (3.1) proves (3.2).\end{proof}
+
+The two-anchor-pair construction absorbs the entire evaluation-kernel correction into one additional rank. It is an exact characterization, not yet an algorithm: $H_\Delta$ also has coordinate coincidences, both among the A/B copies of $I_3$ and between the two anchor pairs. The rank oracle has moved into a single relative-flex matrix; it has not disappeared.
+
+\begin{corollary}[Exact coupled-independence test]\label{cor:decision}
+Since $U_{I_1}\cap U_{I_2}\cap U_{I_3}=U_{I_1\cup I_2\cup I_3}$ is contained in $S_A\cap S_B$, equality holds if and only if
+\[
+ r_A+r_B-r_\Delta
+ =\max\{0,k-|I_1\cup I_2\cup I_3|\}.
+\]
+In particular, when there are zero or one common neighbours, the right-hand side is zero.
+\end{corollary}
+
+\begin{corollary}[Exact three-exception matroid-intersection oracle]\label{cor:MI}
+For three exceptional groups, the generic rank-two completion rank is the maximum size of a common independent set of the linear matroid on the quotient pairs $a_r=[(p_r,0)]$, $b_r=[(0,p_r)]$ and the capacity-one partition matroid on $\{a_r,b_r\}$. A proposed transversal partition $A,B$ is independent precisely when
+\[
+ \operatorname{span}(P_A)\cap U_{I_1}=0,\qquad
+ \operatorname{span}(P_B)\cap U_{I_2}=0,
+\]
+and
+\[
+ r_A+r_B-r_\Delta=\max\{0,k-|I_1\cup I_2\cup I_3|\}.
+\]
+The first two conditions have deterministic polynomial-bit GM--MDS independence tests. The ranks $r_A,r_B$ have deterministic polynomial-bit $(1,2)$-sparsity rank algorithms. Let $n=|R_3|$ and let $N$ denote the graph input length. A standard augmenting-path matroid-intersection implementation uses $O(n^3)$ independence-oracle calls on the $2n$ labelled quotient elements. Each call performs two GM--MDS tests (each using polynomially many forced-element SFM calls), two $(1,2)$-sparsity rank computations, and one $r_\Delta$ computation on a matrix with $O(h+n)$ rows and columns. If $T_\Delta(N)$ is the bit complexity of this specialized rank, the resulting total bound is $O(n^3(T_\Delta(N)+\operatorname{poly}(N)))$. Thus a deterministic polynomial-bit algorithm for $r_\Delta$ would give one for the complete three-exception case. The present paper does not supply $T_\Delta(N)=\operatorname{poly}(N)$.
+\end{corollary}
+
+\begin{remark}[Recovery of the nested-incidence case]
+Suppose $I_3\cap(I_1\cup I_2)=\varnothing$ and $|I_1\cup I_2\cup I_3|\leq k$. Then every $i\in I_3$ has both copies pinned in $H_G$. Identifying each pinned pair $i_A,i_B$ with the single pinned vertex used in the earlier joint hypergraph reduces the joint rank by exactly $|I_3|$. Also $c=h-|I_1\cup I_2\cup I_3|\geq2$, so $\delta=0$. Formula (3.1) therefore reduces to the earlier restricted identity
+\[
+ \dim(S_A\cap S_B)=r_A+r_B-r_G^{\mathrm{old}}-2-|I_3|.
+\]
+Thus Theorem~\ref{thm:main} extends the earlier restricted coupled-intersection identity; in this nested-incidence regime the joint rank reduces to the ordinary generic-coordinate case.
+\end{remark}
+
+\section{The zero- and one-common-neighbour boundary}
+
+Put $c=h-|I_1\cup I_2\cup I_3|$. This is the number of common neighbours of the three exceptional vertices. Since $L$ is supported on this union, every vector in $L\cap\Aff_1(t)$ is an affine function $f(z)=\alpha+\beta z$ vanishing at all $c$ coordinates outside the union. Thus the exact possibilities are
+\[
+ \delta=0\quad(c\geq2),\qquad
+ \delta\in\{0,1\}\quad(c=1),\qquad
+ \delta\in\{0,1,2\}\quad(c=0).
+\]
+When $c=1$ and $q$ is the unique common neighbour, the only possible nonzero correction is the line spanned by $(t_i-t_q)_{i=1}^h$; hence $\delta=1$ exactly when this vector belongs to $L$. When $c=0$, $\delta$ is the dimension of the subspace of the two-dimensional space $\operatorname{span}\{\mathbf1,t\}$ contained in $L$.
+
+\begin{proposition}[Minimal counterexamples to a neighbour-count correction]\label{prop:counterexamples}
+The identity $\delta=c$ is false for both $c=0$ and $c=1$. In each case a counterexample exists with $h=6$, the smallest possible left-side size when three exceptional degrees exceed three.
+\end{proposition}
+
+\begin{proof}
+For $c=0$, take $k=4$ and
+\[
+ I_1=\{1,2\},\quad I_2=\{3,4\},\quad I_3=\{5,6\}.
+\]
+All exceptional degrees are four. If $A=B=\varnothing$, then $L=K^6$ and $\delta=2$. Instead take one ordinary triple $e=\{1,2,5\}$ in $A$, with $B=\varnothing$. The restricted circuit equation gives
+\[
+ K_A=\{x:\supp(x)\subseteq\{1,2\},\
+ (t_2-t_5)x_1+(t_5-t_1)x_2=0\}.
+\]
+The spaces $K_B=K^{\{3,4\}}$ and $E_3=K^{\{5,6\}}$ are full coordinate spaces, so $L$ is a hyperplane. Its defining functional restricted to $x_i=f(t_i)$ is
+\[
+ \ell(f)=(t_2-t_5)f(t_1)+(t_5-t_1)f(t_2).
+\]
+For $f(z)=\alpha+\beta z$, this is a nonzero functional: evaluation at the two distinct points $t_1,t_2$ is an isomorphism on affine polynomials, and both coefficients are nonzero. Thus $\delta=1$. With the same exceptional sets, adding a single ordinary triple changes $\delta$ from two to one, while $c=0$.
+
+For $c=1$, take
+\[
+ I_1=\{1,2\},\quad I_2=\{3,4\},\quad I_3=\{1,5\}.
+\]
+The union is $\{1,2,3,4,5\}$, so vertex 6 is the unique common neighbour. With $A=B=\varnothing$, $L=K^{\{1,2,3,4,5\}}$; hence $L\cap\Aff_1(t)$ consists of affine vectors with $f(t_6)=0$, and $\delta=1$. Now put the single ordinary triple $e=\{2,3,6\}$ in $A$, with $B=\varnothing$. The restricted circuit equation forces $x_2=0$, so $K_A=K e_1$. It follows that
+\[
+ L=\operatorname{span}\{e_1,e_3,e_4,e_5\}.
+\]
+A vector in $L\cap\Aff_1(t)$ must satisfy $f(t_2)=f(t_6)=0$. Since $f$ is affine and $t_2\ne t_6$, it is zero. Thus $\delta=0$, although $c=1$.
+
+The third value $\delta=0$ is also attained when $c=0$. Keep the same sets $I_1=\{1,2\}$, $I_2=\{3,4\}$, $I_3=\{5,6\}$, put two ordinary triples $\{1,2,5\}$ and $\{1,2,6\}$ in $A$, and let $B=\varnothing$. Their two circuit equations on the support $I_1$ have coefficient matrix
+\[
+ \begin{pmatrix}
+ t_2-t_5&t_5-t_1\\
+ t_2-t_6&t_6-t_1
+ \end{pmatrix},
+ \qquad \det=(t_2-t_1)(t_6-t_5)\ne0.
+\]
+Thus $K_A=0$, while $K_B=K^{\{3,4\}}$ and $E_3=K^{\{5,6\}}$. Hence $L=\operatorname{span}\{e_3,e_4,e_5,e_6\}$, which contains no nonzero affine-motion vector because such a vector would vanish at both $t_1,t_2$. Therefore $\delta=0$. Together with the empty and one-triple examples, all three values $0,1,2$ occur at $c=0$ with the same exceptional sets and the same minimum $h=6$.
+
+Finally, $|I_j|\leq h-4$ for each exceptional vertex. If $c\leq1$, then $|I_1\cup I_2\cup I_3|\geq h-1$, so $3(h-4)\geq h-1$ and $h\geq6$. Both examples attain this bound.\end{proof}
+
+\subsection{A necessary-and-sufficient moment test for the correction}
+
+The preceding classification can be sharpened to an exact rank test using only a small augmentation of the overlap circuit matrix. Put
+\[
+ J=[h]\setminus I_3,\qquad O=I_1\cap I_2\cap J,
+ \qquad C=[h]\setminus(I_1\cup I_2\cup I_3).
+\]
+Thus $|C|=c$. Let $\widehat C_A$ be the restriction of $C_A$ to rows $I_1$, and similarly let $\widehat C_B$ be the restriction of $C_B$ to rows $I_2$. Define the constraint matrix
+\[
+ T=\begin{bmatrix}
+   \widehat C_A[I_1\cap I_3,:]&0\\
+   0&\widehat C_B[I_2\cap I_3,:]\\
+   \widehat C_A[O,:]&-\widehat C_B[O,:]
+ \end{bmatrix}
+ \in K^{(|I_1\cap I_3|+|I_2\cap I_3|+|O|)\times(|A|+|B|)}.
+\]
+For $j=0,1$, define a row $m_j$ on $K^A\oplus K^B\oplus K^C$ by
+\begin{align*}
+ m_j|_{K^A}(r)&=\sum_{i\in I_1\cap J}t_i^j C_A(i,r),\\
+ m_j|_{K^B}(r)&=\sum_{i\in (I_2\cap J)\setminus I_1}t_i^j C_B(i,r),\\
+ m_j|_{K^C}(q)&=t_q^j.
+\end{align*}
+Write $\widetilde T=[T\mid0]$ for the matrix on the same parameter space, and let $M$ be the two-row matrix with rows $m_0,m_1$.
+
+\begin{theorem}[Exact moment characterization of $\delta$]\label{thm:delta-moments}
+If $c=0$, then
+\[
+ \boxed{\delta=2-\bigl(\rank_K\begin{bmatrix}\widetilde T\\M\end{bmatrix}
+                         -\rank_K\widetilde T\bigr).}
+\]
+In particular, $\delta=2,1,0$ if and only if the displayed rank increment is $0,1,2$, respectively.
+
+If $c=1$ and $q$ is the unique element of $C$, put $m_q=m_1-t_qm_0$. Then
+\[
+ \boxed{\delta=1\iff
+ \rank_K\begin{bmatrix}\widetilde T\\m_q\end{bmatrix}
+ =\rank_K\widetilde T,}
+\]
+and otherwise $\delta=0$.
+\end{theorem}
+
+\begin{proof}
+Let $W=L^\perp\subseteq K^h$. Since $E_3\subseteq L$, every $w\in W$ is supported on $J$. Moreover,
+\[
+ K_A^\perp\cap K^{I_1}=\operatorname{im}\widehat C_A,
+ \qquad K_B^\perp\cap K^{I_2}=\operatorname{im}\widehat C_B,
+\]
+by $(\ker D^t)^\perp=\operatorname{im}D$. Consequently
+\[
+ W=\{w\in K^J:(w|_{I_1\cap J},0_{I_1\cap I_3})\in\operatorname{im}\widehat C_A,
+                 \ (w|_{I_2\cap J},0_{I_2\cap I_3})\in\operatorname{im}\widehat C_B\},
+ \tag{6.1}
+\]
+For every $c$, the sets $I_1\cap J$ and $I_2\cap J$ cover $J\setminus C$ and intersect in $O$. Define $\Phi:\ker\widetilde T\to K^J$ by
+\[
+ \Phi(\lambda_A,\lambda_B,z)_i=
+ \begin{cases}
+ (C_A\lambda_A)_i,&i\in I_1\cap J,\\
+ (C_B\lambda_B)_i,&i\in(I_2\cap J)\setminus I_1,\\
+ z_i,&i\in C.
+ \end{cases}
+\]
+The row blocks of $T$ make this definition compatible on overlaps and force the zero values required on $I_1\cap I_3$ and $I_2\cap I_3$. Thus $\Phi$ maps into $W$. Conversely, if $w\in W$, orthogonality to $K_A$ and $K_B$ gives representations of its restrictions by $C_A\lambda_A$ and $C_B\lambda_B$; because $w$ is supported on $J$, these representatives vanish on the respective intersections with $I_3$, and because both equal $w$ on $O$, their parameters satisfy $T(\lambda_A,\lambda_B)=0$. Taking $z=w|_C$ gives $\Phi(\lambda_A,\lambda_B,z)=w$. Hence $\Phi$ is onto $W$.
+
+In particular, different choices of $\lambda_A,\lambda_B$ representing the same $w$ differ by an element of $\ker\Phi$, and all moment rows vanish on that kernel. Thus the moment functionals are independent of the chosen representations. Explicitly, every $w\in W$ is obtained by choosing $\lambda_A\in K^A$, $\lambda_B\in K^B$, and $z\in K^C$ such that
+\[
+ T(\lambda_A,\lambda_B)=0,
+\]
+with $w=\Phi(\lambda_A,\lambda_B,z)$.
+
+Under this surjection, the two moments of $w$ are exactly $m_0,m_1$. The argument below uses only the fact that the affine-motion space has dimension two and that its vectors must vanish on C; it therefore yields the stated rank tests when $c=0$ or $c=1$. For a linear map $T:X\to Y$ and a linear map $M:X\to Z$,
+\[
+ \rank\begin{bmatrix}T\\M\end{bmatrix}-\rank T
+ =\rank(M|_{\ker T}),
+ \tag{6.2}
+\]
+by rank-nullity applied to the restriction of $M$ to $\ker T$. Since the parameter map is onto $W$, (6.2) says that the rank increment in the theorem is the dimension of the moment image
+\[
+ \mathcal M(W)=\operatorname{span}\left\{
+       \left(\sum_{i\in J}w_i,\sum_{i\in J}t_iw_i\right):w\in W\right\}
+ \subseteq K^2.
+ \tag{6.3}
+\]
+
+If $c=0$, the map from $\operatorname{Aff}_1(t)$ to $W^*$ given by restriction of the standard pairing has, in the basis $\{\mathbf1,t\}$, matrix equal to the transpose of the moment map (6.3). Its kernel is exactly $\operatorname{Aff}_1(t)\cap W^\perp=\operatorname{Aff}_1(t)\cap L$. Therefore $\delta=2-\dim\mathcal M(W)$, which is the first formula.
+
+If $c=1$, every affine vector in $L$ must vanish at $t_q$. The resulting one-dimensional candidate space is generated by $(t_i-t_q)_{i=1}^h$. This vector belongs to $L=W^\perp$ exactly when
+\[
+ \sum_{i\in J}(t_i-t_q)w_i=0\qquad\text{for every }w\in W.
+\]
+Under the parameterization, this is precisely the vanishing of $m_1-t_qm_0$ on $\ker\widetilde T$, equivalently the zero rank increment in the second formula. This proves both directions.\end{proof}
+
+The theorem gives a verifiable necessary-and-sufficient condition directly from the original circuit matrices. It also gives witness traces. For $c=0$, a basis of $\ker\widetilde T$ yields the moment image (6.3): rank increment two gives two separating vectors in $L^\perp$ and certifies $\delta=0$; rank increment one gives a nonzero affine vector in its annihilator and hence in $L$; rank increment zero gives both $1$ and $t$ in $L$. For $c=1$, if the rank increment is zero, solving the defining linear system recovers $x\in K_A$, $y\in K_B$, and $z\in E_3$ with $x+y+z=(t_i-t_q)_i$; if it is one, a parameter in $\ker\widetilde T$ with nonzero $m_q$ gives a separating vector $w\in L^\perp$ certifying $\delta=0$. These are exact algebraic witness procedures once the indicated kernels are formed.
+
+On the minimum $c=0$ examples of Proposition~\ref{prop:counterexamples}, $T$ is empty and the moment rank increments are respectively $0,1,2$ for zero, one, and two ordinary triples. In the two-triple case the determinant of $M$ is $(t_2-t_1)^2(t_6-t_5)\ne0$. For $c=1$, the no-triple example has zero increment, while adding the triple $\{2,3,6\}$ gives the nonzero scalar $m_q=(t_2-t_6)(t_3-t_6)$, so the correction drops from one to zero.
+
+The constraint matrix has $O(h)$ rows and $|A|+|B|$ columns; $M$ adds two rows and $c\leq1$ columns. Every entry of $T$ has degree at most one in the $t_i$, and every entry of $M$ has degree at most two. Since each circuit column has only three nonzero entries, each matrix entry is a sum of at most three monomials (at most six for the combined row $m_1-t_qm_0$); the matrices are formed in $O(h+|A|+|B|)$ arithmetic operations and have polynomial sparse encoding length. A square minor of order $s$ in the $c=0$ augmented matrix has degree at most $s+2$, and one in the $c=1$ test has degree at most $s+1$. Its integer coefficient height is bounded by $s!6^s$, hence has $O(s\log(s+1))$ bits. The number of possible monomials is at most $\binom{h+s+2}{s+2}$, which may be exponential. This removes the need to form a basis of $L$ merely to decide $\delta$, but does not remove the symbolic-rank problem: the two rank tests are over $\mathbb Q(t_1,\ldots,t_h)$, and no deterministic polynomial-bit rank algorithm for these constraint matrices is claimed.
+
+\subsection{A deterministic three-exception algorithm under nested incidence}
+
+The general moment test does not yield a polynomial-bit algorithm for $c=0$ or $c=1$. There is, however, a nontrivial three-exception class with an exact combinatorial rank oracle. Assume
+\[
+ I_3\cap(I_1\cup I_2)=\varnothing,
+ \qquad |I_1\cup I_2\cup I_3|\leq k=h-2.
+ \tag{6.9}
+\]
+Equivalently, every non-neighbour of the third exceptional vertex is a common neighbour of the first two, and the three exceptional vertices have at least two common neighbours. The first condition is essential; the common-neighbour count alone is not the theorem's hypothesis.
+
+For comparison, the earlier split-overlap sufficient condition in E3-0009, equation (4.1), is exactly
+\[
+ U_3=(U_3\cap U_1)+(U_3\cap U_2).
+ \tag{6.8}
+\]
+It is not automatic for coordinate-root spaces: E3-0010 gives the actual instance $h=5$, $I_1=I_2=\{1\}$, $I_3=\{2\}$ where it fails. The nested-incidence condition (6.9) is a different sufficient hypothesis and handles that example. Neither statement gives a general algorithm for three arbitrary exceptions; in particular, $c\geq2$ by itself is not the nested-incidence hypothesis.
+
+For a 3-uniform hypergraph $H$ on coordinates $t_w$, let $C(H)$ be its affine-circuit matrix, with one column for each triple $\{a,b,c\}$ and entries $(t_b-t_c,t_c-t_a,t_a-t_b)$ on its three vertices. Form three hypergraphs, all with the same vertex set $[h]\cup\{u,v\}$ and anchor coordinates $t_u=0,t_v=1$:
+\begin{itemize}
+\item $H_A$ has the triples in $A$ and pins $\{i,u,v\}$ for every $i\notin I_1$;
+\item $H_B$ has the triples in $B$ and pins $\{i,u,v\}$ for every $i\notin I_2$;
+\item $H_\cup$ has the distinct triples in $A\cup B$ and pins $\{i,u,v\}$ for every $i\notin I_1\cap I_2$ (the union of the two pin families).
+\end{itemize}
+Remove duplicate triples, which give identical circuit columns, and write $\rho_A,\rho_B,\rho_\cup$ for the ranks of their circuit matrices.
+
+\begin{theorem}[Nested-incidence three-exception rank formula]\label{thm:nested-three}
+Under (6.9),
+\[
+ \boxed{\dim(S_A\cap S_B)=\rho_A+\rho_B-\rho_\cup-2-|I_3|.}
+ \tag{6.10}
+\]
+Each of the three ranks is deterministically computable in polynomial bit time from its hypergraph. Hence the coupled quotient-independence test of Corollary~\ref{cor:MI} is deterministic polynomial-bit on this nested-incidence class.
+\end{theorem}
+
+\begin{proof}
+Let $C_A$ be the affine-circuit matrix of the ordinary triples in $A$, and define
+\[
+ K_A=\{x\in K^h:\operatorname{supp}(x)\subseteq I_1,\ C_A^t x=0\}.
+\]
+Define $K_B$ analogously. A flex of $H_A$, after subtracting the unique affine function agreeing with its anchor heights at 0 and 1, has zero heights on every pin vertex $i\notin I_1$ and satisfies the ordinary circuit equations. Thus its normalized flex space is exactly $K_A$. The affine-circuit rank theorem gives
+\[
+ \dim K_A=h-\rho_A,\qquad \dim K_B=h-\rho_B,
+ \tag{6.11}
+\]
+because each hypergraph has $h+2$ vertices and the two-dimensional global affine-motion space has been normalized away.
+
+Consider
+\[
+ R=\{(x,y)\in K_A\oplus K_B:x_i+y_i=0\text{ for }i\notin I_3\}.
+\]
+Since $I_3$ is disjoint from $I_1\cup I_2$, both $x$ and $y$ vanish on $I_3$. Hence the defining equality is equivalent to $x+y=0$ on all of $[h]$. After replacing $y$ by $-y$, the two flex assignments agree on every original vertex. Their ordinary triples and pin families are exactly those of $H_\cup$. Normalizing the common anchor heights gives a linear bijection between $R$ and the normalized flex space of $H_\cup$, so
+\[
+ \dim R=h-\rho_\cup.
+ \tag{6.12}
+\]
+The addition map has kernel $R$, and therefore
+\[
+ \dim(K_A+K_B)=h-\rho_A-\rho_B+\rho_\cup.
+ \tag{6.13}
+\]
+
+Let $E_3=K^{I_3}$ and $L=E_3+K_A+K_B$, as in Lemma~\ref{lem:annihilator}. That lemma gives $(S_A\cap S_B)^\perp=\rho(L)$, where $\rho(x)=\sum_i x_i\operatorname{ev}_{t_i}/\Delta'(t_i)$ and $\ker\rho=\Aff_1(t)$. The support of $L$ is contained in $I_1\cup I_2\cup I_3$. By the second condition in (6.9), at least two distinct coordinates lie outside this union. An affine vector supported on the union must vanish at those two distinct coordinates, and hence is zero. Therefore $L\cap\ker\rho=0$ and $\rho$ is injective on $L$. Also $E_3$ has support disjoint from $K_A+K_B$. Consequently
+\[
+ \begin{aligned}
+ \dim(S_A\cap S_B)
+ &=k-\dim(E_3+K_A+K_B)\\
+ &=(h-2)-\bigl(|I_3|+h-\rho_A-\rho_B+\rho_\cup\bigr),
+ \end{aligned}
+\]
+which is (6.10).\end{proof}
+
+For completeness, the rank oracle used here is explicit. The circuit columns are invariant up to a common nonzero scalar under affine changes of the coordinate line, so fixing the two anchor coordinates to $0$ and $1$ is the generic affine normalization; the remaining $t_i$ are algebraically independent. By the affine-rigidity theorem for generic points on a line, the circuit columns of a 3-uniform hypergraph are independent exactly when the hypergraph is $(1,2)$-sparse:
+\[
+ i_H(X)\leq |X|-2\qquad(|X|\geq2).
+\]
+The family is a represented matroid. To test a candidate edge set $F$, a violating vertex set must contain an edge of $F$; for each edge $e\in F$, minimize $|X|-2-i_F(X)$ over $X\supseteq e$. The function $i_F(X)$ is a sum of supermodular triple-containment indicators, so the objective is submodular. Its value is computed by scanning the explicit triple list in $O(|F|)$ operations and has $O(\log(h+|F|))$ bits. Forced-element submodular minimization gives a deterministic polynomial-bit independence oracle, and greedy computes the matroid rank with polynomially many calls. Each circuit matrix has $h+2$ rows, at most $|A|+|B|+2h$ columns, three nonzeros per column and degree-one integer coefficients. Its sparse encoding, each SFM value and each witness vertex set have polynomial bit length. This proves the claimed complexity without a symbolic-rank oracle.
+
+The two individual quotient-membership conditions in Corollary~\ref{cor:MI} are the GM--MDS prescribed-root tests already used in Section~11. Thus the complete independence oracle for the matroid-intersection algorithm is polynomial bit time. If $n=|R_3|$ and $m=|A|+|B|+2h$, one independence call uses two GM--MDS tests, each requiring at most $O(n)$ forced-element SFM calls, and three affine-circuit rank computations, each requiring at most $O(m^2)$ SFM calls. The standard $O(n^3)$ matroid-intersection bound therefore gives at most $O(n^3(n+m^2))$ SFM calls. Every SFM ground set has size $O(h+n)$ and integer objective values of $O(\log(h+n))$ bits. This is a deterministic polynomial-bit algorithm, with no symbolic-rank or polynomial-identity oracle.
+
+The minimal actual coordinate-root example in E's record 0010 (with $h=5$, $I_1=I_2=\{1\}$, $I_3=\{2\}$ and two ordinary groups) satisfies (6.9). Thus the theorem handles that genuine failure of the split-overlap condition. It does not cover arbitrary three-exception inputs, and it does not cover the $c=0$ or $c=1$ boundary, since (6.9) forces $c\geq2$.
+
+\subsection{The previously established two-exception polynomial-bit class}
+
+For completeness, the low-multiplicity theorem of the earlier rank-two analysis is retained here as a scope boundary. Suppose one bipartition class has at most two vertices $r_1,r_2$ of degree greater than three, and every other vertex on that side has degree at most three. For each exceptional vertex $r_j$, put $d_j=\deg(r_j)$ and define a matroid $M_j$ on the degree-three vertices by declaring $T$ independent exactly when, for every nonempty $S\subseteq T$,
+\[
+ |N(S)|\geq |S|+2,
+ \qquad |N(r_j)\cup N(S)|\geq |S|+d_j.
+\]
+With no exceptional vertex, the criterion is union of two copies of the matroid defined by the first inequality. With one exceptional vertex, the two matroids are that ordinary matroid and its strengthened version for the exceptional neighborhood. With two exceptions, the Jacobian is independent exactly when the degree-three vertices partition into an $M_1$-independent and an $M_2$-independent set. This is a deterministic polynomial-bit algorithm: private-root GM--MDS bases prove the inequalities, each independence test uses at most $O(n)$ forced-element submodular minimizations of explicit coverage-minus-cardinality functions, and Edmonds' matroid-union algorithm computes the maximum partitionable set in polynomially many oracle calls. Thus the SFM count is polynomial (at most $O(n^4)$ under the standard $O(n^3)$ matroid-union oracle bound). This is the established E3-0008 restricted theorem, not an extension of the present arbitrary three-exception oracle. It does not handle three or more exceptional vertices in general.
+
+\section{Formation and bit-complexity boundary}
+
+The matrices in Theorem~\ref{thm:main} have polynomial dimensions. The A and B systems have $h+2$ vertices; $H_G$ has $h+|I_3|+2$ vertices; and $H_\Delta$ has $h+|I_3|+4$. Each has at most $|A|+|B|+2h$ triple columns, with exactly three nonzero entries per column. Every nonzero entry is a difference of two coordinates from $\{t_1,\ldots,t_h,0,1\}$. The combinatorial construction takes polynomial time and the sparse symbolic matrix descriptions have $O((h+|A|+|B|)\log h)$ bits, apart from the input graph encoding.
+
+The ranks $r_A,r_B$ are ordinary generic one-dimensional affine-rigidity ranks. By the affine-rigidity theorem of Whiteley, in the hypergraph form stated by Jord\'an and Kaszanitzky \cite{jordan2015sparsehypergraphs}, these are the ranks of the $(1,2)$-sparsity matroid. For an edge set $F$, independence is the condition $i_F(X)\leq |X|-2$ for every $X$ with $|X|\geq2$. A violation is found by minimizing the submodular function $|X|-2-i_F(X)$ with the vertices of a fixed edge forced into $X$; testing each edge uses at most $|F|$ forced-element SFM calls. A greedy rank basis therefore takes at most $O(|F|^2)$ SFM calls. The objective has integer values of $O(h+|F|)$ magnitude, so the bit lengths are logarithmic in the input size; SFM is deterministic polynomial time \cite{schrijver2003combinatorial}.
+
+The joint matrix for $r_G$ is different: two vertices $i_A,i_B$ have the same coordinate indeterminate $t_i$. The generic-coordinate hypothesis of the $(1,2)$-sparsity theorem does not apply to this repeated-coordinate specialization. Giving the copies independent indeterminates changes the represented matrix and is not a valid replacement. The exact matrix in Theorem~\ref{thm:main} exposes the remaining algebraic rank problem directly.
+
+There is a useful exact way to expose its symbolic structure. Assign each non-anchor vertex $w$ a coordinate-class label $\kappa(w)\in[h]$, so that $\tau_w=t_{\kappa(w)}$, and retain the fixed anchor coordinates $0,1$. For an edge $e=\{a,b,c\}$,
+\[
+ c_e=\tau_b(e_a-e_c)+\tau_c(e_b-e_a)+\tau_a(e_c-e_b).
+\]
+Consequently every joint matrix has an affine matrix-pencil representation
+\[
+ C_H(t)=C_0+\sum_{i=1}^h t_i M_i,
+\]
+where $C_0,M_1,\ldots,M_h$ are integer matrices obtained by grouping the three displayed incidence contributions edge by edge. Their total sparse encoding size is $O(|E(H)|\log |W(H)|)$. The repeated-coordinate condition is exactly that different row vertices can have the same label $\kappa(w)$, so their columns share the same pencil variable. Thus $r_G$ and $r_\Delta$ are generic ranks of a highly structured affine matrix space over $\mathbb Q(t_1,\ldots,t_h)$. This identifies the remaining algebraic operation more sharply than a bare rank notation, but we prove neither equivalence with unrestricted affine matrix-space rank nor a deterministic polynomial-bit algorithm for this subclass.
+
+\subsection{Separating the generic quotient from the repeated-coordinate defect}
+
+The repeated-coordinate structure admits a further exact decomposition. It isolates all rank loss beyond the collapsed generic hypergraph in a matrix with one row per duplicated coordinate class.
+
+\begin{theorem}[Coordinate-class defect decomposition]\label{thm:class-defect}
+Let $H$ be a triple hypergraph on $W$, and suppose every edge contains vertices from three distinct coordinate classes of a map $\kappa:W\to[g]$. Give class $i$ coordinate $\tau_i$, where the $\tau_i$ are algebraically independent except for at most two fixed affine-normalization anchors at $0,1$. Let $C$ be the affine-circuit matrix of $H$. Let $\bar H$ be the hypergraph obtained by collapsing each coordinate class to one vertex, and let $\bar C$ be its generic affine-circuit matrix. Write $d=|W|-g$ for the number of non-representative vertices and $m=|E(H)|$.
+
+Choose one representative in each class. For every other vertex $w$ in a class, let the corresponding row of $R\in K^{d\times m}$ record the coefficient of $e_w$ in each circuit column. If $\mathcal B\subseteq E(H)$ is any column basis of $\bar C$, put $r_0=|\mathcal B|$, $F=E(H)\setminus\mathcal B$, and let $\Lambda$ be the unique matrix satisfying
+\[
+ \bar C_F=\bar C_{\mathcal B}\Lambda.
+\]
+Then
+\[
+ \boxed{\rank_K C=r_0+\rank_K\bigl(R_F-R_{\mathcal B}\Lambda\bigr).}
+ \tag{6.4}
+\]
+In particular, the second rank has at most $d$ rows. The basis $\mathcal B$ can be found deterministically in polynomial time from the $(1,2)$-sparsity matroid of $\bar H$.
+\end{theorem}
+
+\begin{proof}
+Let $P:K^W\to K^g$ sum coordinates within each class. Let $S:K^g\to K^W$ put each class coordinate on its chosen representative and zero on all other vertices. Let $D:K^d\to K^W$ have columns $e_w-e_{\rho(\kappa(w))}$ for every non-representative vertex $w$, where $\rho(i)$ is the representative of class $i$. If $Q:K^W\to K^d$ reads all non-representative coordinates, then
+\[
+ x=S(Px)+D(Qx)\qquad(x\in K^W).
+\]
+Thus $(P,Q)$ is an invertible row-coordinate change, and the transformed circuit matrix is the vertical stack
+\[
+ \begin{bmatrix}\bar C\\R\end{bmatrix}.
+\]
+Because each edge uses three distinct coordinate classes, $\bar C$ is exactly the affine-circuit matrix of $\bar H$. Its coordinates are generic after the fixed affine normalization, so its column matroid is the $(1,2)$-sparsity matroid. In particular $\mathcal B$ is an exact basis over $K$.
+
+The columns indexed by $F$ satisfy $\bar C_F=\bar C_{\mathcal B}\Lambda$. For a coefficient vector $(x_{\mathcal B},x_F)$, the top block vanishes precisely when $x_{\mathcal B}=-\Lambda x_F$. The bottom block on this kernel is therefore
+\[
+ R_{\mathcal B}x_{\mathcal B}+R_Fx_F
+   =(R_F-R_{\mathcal B}\Lambda)x_F.
+\]
+The rank of a stacked linear map is the rank of its first component plus the rank of the second component restricted to the kernel of the first. This gives (6.4).\end{proof}
+
+The rational matrix $\Lambda$ can be formed without searching for a symbolic row pivot. If $r_0=0$, take $\Lambda$ empty and the defect matrix to be $R_F$. Otherwise put $B=\bar C_{\mathcal B}$ and $G=B^tB$. Since $B$ has full column rank over $\mathbb Q(\tau)$, some real specialization of the independent coordinates preserves that rank; at this specialization $G$ is positive definite. Hence $\det G$ is a nonzero polynomial and
+\[
+ \Lambda=G^{-1}B^t\bar C_F.
+\]
+Equivalently, the residual rank in (6.4) is the rank of the polynomial matrix
+\[
+ \widetilde Z=(\det G)R_F-R_{\mathcal B}\operatorname{adj}(G)B^t\bar C_F,
+ \tag{6.5}
+\]
+whose entries have total degree at most $2r_0+1$. The sparse matrices $B,R$ have $O(m)$ nonzero entries. Forming $G$, $B^t\bar C_F$, and the arithmetic circuits for $\det G$ and $\operatorname{adj}(G)$ takes polynomially many arithmetic operations; the coefficient height of the expanded entries of $\widetilde Z$ has $O((r_0+1)\log(r_0+g+m))$ bits, while their number of monomials can still be exponential. Thus (6.4) is an exact reduction to a $d$-row symbolic rank problem with explicit witness recovery: a basis of $\ker(R_F-R_{\mathcal B}\Lambda)$ lifts via $x_{\mathcal B}=-\Lambda x_F$ to a basis of $\ker C$.
+
+For $H_G$, every duplicated class has multiplicity two and the non-representatives are exactly the B-copies of $I_3$, so $d=|I_3|$; for $H_\Delta$, they are the B-copies of $I_3$ and the second copies of the two anchor classes, so $d=|I_3|+2$. The $h=7$ example above has $d=1$: after collapsing $1_A,1_B$, the four ordinary columns become two duplicate pairs, and the defect row on their two fundamental dependencies is $(t_2-t_3,\ t_4-t_5)$, of rank one. Formula (6.4) therefore recovers the specialized rank drop as a one-dimensional defect over the generic collapsed rank.
+
+The decomposition is algorithmically useful when $d$ is small and removes the generic part at deterministic polynomial cost. For unrestricted three-exception inputs $d$ can grow with $h$, and testing the rank of (6.5) remains a commutative symbolic-rank problem. No deterministic polynomial-bit bound for that final step is claimed. Random evaluation gives a one-sided Monte Carlo rank test. If $q=\rank_K\widetilde Z$, a nonzero $q\times q$ minor has degree at most $q(2r_0+1)$, while $\det G$ has degree at most $2r_0$. Sample the $t_i$ independently from a finite integer set of size $N$ and reject a sample when $\det G=0$. The probability of either missing the nonzero minor or rejecting because $\det G=0$ is at most $[q(2r_0+1)+2r_0]/N$. Since $q\leq d$, taking $N\geq[d(2r_0+1)+2r_0]/\varepsilon$ gives error at most $\varepsilon$ per trial. The polynomial entries have degree $D=2r_0+1$, coefficient height $H=O(r_0\log(r_0+g+m))$, and at most $\binom{h+D}{D}$ monomials. For sample values of magnitude at most $N$, each evaluated integer has $O(H+D\log(h+D)+D\log N)$ bits. Exact fraction-free elimination therefore runs in polynomial bit time in $d,m,h,\log N$. Numeric rank never exceeds generic rank; a full-column-rank specialization certifies independence, and repeated independent trials with the maximum observed rank reduce the probability of underestimating $q$.
+
+There is a dual potential description of the same defect. Choose representatives $\rho(i)$, and for a non-representative vertex $w$ write $y_w$ for a scalar; set $y_{\rho(i)}=0$. Define $\mathcal P$ to be the subspace of all $y\in K^d$ for which there exists $\eta\in K^g$ such that, for every edge $e=\{a,b,c\}$ with three distinct classes $i=\kappa(a)$, $j=\kappa(b)$, $k=\kappa(c)$,
+\[
+ (\eta_i-y_a)(t_j-t_k)
+ +(\eta_j-y_b)(t_k-t_i)
+ +(\eta_k-y_c)(t_i-t_j)=0.
+ \tag{6.6}
+\]
+Equivalently, the three values $\eta_{\kappa(v)}-y_v$ on each edge are the restrictions of an affine function of the class coordinate.
+
+\begin{proposition}[Dual affine-potential characterization of the defect]\label{prop:dual-defect}
+For the residual matrix $Z=R_F-R_{\mathcal B}\Lambda$ in Theorem~\ref{thm:class-defect},
+\[
+ \boxed{\rank Z=d-\dim\mathcal P.}
+ \tag{6.7}
+\]
+Thus a dual vector $y$ annihilates every collapsed stress exactly when its copy offsets can be absorbed into class potentials $\eta_i$ with an edge-wise affine correction.
+\end{proposition}
+
+\begin{proof}
+The map $Z$ is the restriction of $R$ to $\ker\bar C$, expressed in the fundamental-stress coordinates determined by $\mathcal B$. Its transpose has kernel
+\[
+ \{y\in K^d:y^tR\alpha=0\text{ for all }\alpha\in\ker\bar C\}
+ =\{y:y^tR\in\operatorname{rowspan}(\bar C)\},
+\]
+because $(\ker\bar C)^\perp=\operatorname{rowspan}(\bar C)$. Write $y^tR=\eta^t\bar C$. On an edge $e=\{a,b,c\}$, the corresponding column equality is exactly (6.6), since the affine-circuit column has entries $(t_j-t_k,t_k-t_i,t_i-t_j)$. Conversely, (6.6) for every edge says precisely that $y^tR=\eta^t\bar C$. Hence $\ker Z^t=\mathcal P$, and rank-nullity gives (6.7).\end{proof}
+
+This gives explicit primal/dual certificates once a basis of the collapsed stress space is formed. A primal witness is a stress $\alpha\in\ker\bar C$ with $R\alpha\ne0$; its copy imbalance is $Zx_F$. A dual witness is a vector $y\notin\mathcal P$, equivalently a copy-offset assignment for which no class potential and edge-wise affine corrections satisfy (6.6). Pairing the two witnesses gives $y^tR\alpha\ne0$. The dimension formula is exact but computing $\mathcal P$ or a nonzero pairing still entails the same residual symbolic-rank problem.
+
+For a direct dual-system representation, introduce variables $\eta_i$ for classes, $y_w$ for non-representative copies, and two variables $a_e,b_e$ for each hyperedge. The three equations on edge $e=\{v_1,v_2,v_3\}$ are
+\[
+ \eta_{\kappa(v_r)}-y_{v_r}=a_e+b_et_{\kappa(v_r)},\qquad r=1,2,3,
+ \tag{6.8}
+\]
+with $y_{\rho(i)}=0$. This is a sparse system with $g+d+2m$ variables, $3m$ equations, $O(m)$ nonzero entries and coefficients of degree at most one. Its projection onto the $y$-coordinates is exactly $\mathcal P$. An $r\times r$ minor has degree at most $r$ and coefficient height at most $r!$, or $O(r\log(r+1))$ bits; there can be $\binom{h+r}{r}$ monomials. Thus the dual formulation charges a concrete sparse linear system, but computing its projected dimension remains a symbolic-rank task.
+
+Given a collapsed column basis $B=\bar C_{\mathcal B}$, every nonbasis edge $f$ gives a fundamental stress supported on $\mathcal B\cup\{f\}$ with coefficients $(-\Lambda_{:,f},1)$. These form a basis of $\ker\bar C$. The primal copy imbalances are obtained by multiplying by $R$. Conversely, any $y\notin\mathcal P$ has nonzero pairing with at least one such fundamental stress; a nonsingular matrix of these pairings certifies a lower bound on $\rank Z$. All entries have rational-function straight-line representations through $G^{-1}B^t\bar C_F$; after clearing $\det G$, degrees are at most $2r_0+1$ and coefficient heights are $O((r_0+1)\log(r_0+g+m))$. Expanded witness polynomials may still have exponentially many monomials. This gives effective witness representations conditional on the symbolic rank/basis decisions, not a polynomial-bit decision algorithm for them.
+
+\section{Field representation and witness recovery}
+
+The three-exception coefficient field is exactly $K=\mathbb Q(t_1,\ldots,t_h)$. The $t_i$ are formal algebraically independent variables; no numerical specialization or extension field is used. The anchor coordinates are rational constants 0 and 1. Both $H_G$ and $H_\Delta$ have at most $2h+4$ rows and at most $|A|+|B|+2h$ columns, with three nonzero entries per column. Each entry is a difference of two labels from $\{t_1,\ldots,t_h,0,1\}$. Their sparse encodings therefore have $O((h+|A|+|B|)\log h)$ bits, up to fixed delimiters and the graph's own incidence encoding.
+
+For an $m\times m$ minor, the determinant has total degree at most $m$. Since each entry is a difference of two variables or constants with coefficients in $\{-1,0,1\}$, expansion bounds every integer coefficient in absolute value by $m!2^m$, hence by $O(m\log m)$ bits. The number of possible monomials is at most $\binom{h+m}{m}$, and the determinant expansion has at most $m!2^m$ signed product terms; either bound can be exponential. A determinant can be retained as a polynomial-size arithmetic circuit, but deciding identically zero for the structured repeated-coordinate family is precisely part of the unresolved rank problem. We do not count a symbolic determinant or a field-rank oracle as a deterministic polynomial-bit algorithm.
+
+Witness recovery is also conditional on exact rank and basis formation. Given bases of $K_A,K_B$ and a basis of the normalized flex space of $H_G$, the flex correspondence recovers a basis of
+\[
+ R=\{(x,y)\in K_A\oplus K_B:x_i+y_i=0\text{ for }i\notin I_3\}.
+\]
+It then gives a basis of $L/E_3$ and hence of $L$. A basis of $\rho(L)$ is obtained by applying the explicit scaled evaluation map. Solving its orthogonal complement in $V_k$ recovers a basis of $S_A\cap S_B$. To witness failure of the coupled quotient test, select a vector outside $U_{I_1}\cap U_{I_2}\cap U_{I_3}$ and solve its two representations in $U_{I_1}+\operatorname{span}\{p_r:r\in A\}$ and $U_{I_2}+\operatorname{span}\{p_r:r\in B\}$; the resulting coefficients give the quotient dependence in the original columns. For an independent set, the generic-scalar matroid-intersection trace supplies a partition and the corresponding nonzero minor.
+
+Every step above is an exact linear-algebra operation over $K$. Cramer's rule expresses coordinates using minors of degree at most the matrix dimension and coefficient height bounded as above, and determinant arithmetic circuits give compact formal representations. The collapsed basis in Theorem~\ref{thm:class-defect} and the bases of $U_{I_j},U_*$ in Section~11 do have deterministic polynomial-bit constructions. The unresolved symbolic steps are the rank and kernel of the coordinate-class defect matrix, the grouped-scalar rank of (11.4), and the associated quotient and flex lifts. No deterministic polynomial-bit procedure or polynomial bound for expanded rational-function witnesses is claimed for these remaining steps.
+
+The two-anchor construction gives an alternative witness trace. A basis of $\ker C_\Delta$ is mapped by the proved flex correspondence to a basis of $\mathcal T\oplus\Aff_1(t)$. Subtracting the two-dimensional common affine-motion factor gives a basis of $\mathcal T$; applying $(x,y,z)\mapsto x+y+z$ gives a spanning set for $L\cap\Aff_1(t)$. In the one-common-neighbour case this decides membership of the single candidate vector $(t_i-t_q)_i$. This trace is constructive once the specialized kernel basis is available; it does not supply the missing deterministic polynomial-bit rank or basis algorithm.
+
+An equivalent identity, when a basis of $L$ is already available, is the rank of at most two additional columns:
+\[
+ \delta=2+\dim L-\rank\bigl([\,L\mid\mathbf 1\mid t\,]\bigr).
+\]
+Theorem~\ref{thm:delta-moments} gives a direct alternative for $c\leq1$ that avoids forming $L$. The remaining cost is the symbolic rank of its explicit constraint and moment matrices; no deterministic polynomial-bit algorithm for those rank tests is claimed. Forming bases of $K_A,K_B$ is needed only for the constructive witness lift, not for the rank-increment statement itself.
+
+The result sharpens the boundary: two common neighbours force $\delta=0$; one common neighbour leaves a one-dimensional possible correction; no common neighbour leaves a two-dimensional possible correction. The last two dimensions depend on the ordinary triple families, as Proposition~\ref{prop:counterexamples} demonstrates.
+
+\section{A repeated-coordinate counterexample to generic sparsity}
+
+The external affine-rigidity theorem used for $r_A,r_B$ states that a 3-uniform hypergraph on a generic one-dimensional configuration has independent circuit columns exactly when it is $(1,2)$-sparse. The coordinates in $H_G$ and $H_\Delta$ are not generic configurations: the A- and B-copies of $i\in I_3$ have the same coordinate. The following example shows that this distinction changes the rank even when the underlying hypergraph is $(1,2)$-sparse.
+
+\begin{proposition}[A sparse repeated-coordinate rank drop]\label{prop:repeated}
+Let $h=7$, $k=5$, and take
+\[
+ I_1=I_2=\{1,2,3\},\qquad I_3=\{1\}.
+\]
+The exceptional degrees are $4,4,6$. Let $A$ contain two ordinary triples $\{1,2,3\}$ and $\{1,4,5\}$, and let $B$ contain two distinct ordinary groups with the same respective neighborhoods. Then the joint hypergraph $H_G$ has eight edges and is $(1,2)$-sparse, but its affine-circuit matrix over $K$ has rank exactly seven. Its generic-coordinate $(1,2)$-sparsity rank is eight.
+\end{proposition}
+
+\begin{proof}
+The vertex set of $H_G$ consists of the common vertices $2,3,4,5,6,7$, the two copies $1_A,1_B$, and anchors $u,v$. Its four ordinary triples are
+\[
+ \{1_A,2,3\},\quad \{1_B,2,3\},\quad
+ \{1_A,4,5\},\quad \{1_B,4,5\},
+\]
+and its four distinct pins are $\{i,u,v\}$ for $i\in\{4,5,6,7\}$; the A- and B-pins coincide and are removed as duplicate rows.
+
+The ordinary four-edge subhypergraph is $(1,2)$-sparse on its six incident vertices: every four-vertex subset contains at most two edges, every five-vertex subset at most two, and the full six-vertex set contains four. For a subset $S$ of the six core vertices, put $r=|S\cap\{1_A,1_B\}|$, $x=|S\cap\{2,3\}|$ and $p=|S\cap\{4,5\}|$. Its ordinary edge count is
+\[
+ i_{\mathrm{ord}}(S)=r\bigl(\mathbf1_{x=2}+\mathbf1_{p=2}\bigr).
+\]
+For $r\in\{0,1,2\}$ this gives $i_{\mathrm{ord}}(S)+p\leq r+x+p=|S|$. Thus adding the pins at 4 and 5 preserves the required count on sets containing both anchors; the pins at 6 and 7 each add one new vertex and one edge. Sets omitting either anchor contain no pin edge. Hence every vertex set $X$ satisfies $i_{H_G}(X)\leq |X|-2$ for $|X|\geq2$.
+
+Write $c_{1_A23}$ for the affine-circuit column of $\{1_A,2,3\}$, and similarly for the other triples. Since $t_{1_A}=t_{1_B}=t_1$,
+\[
+ c_{1_A23}-c_{1_B23}=(t_2-t_3)(e_{1_A}-e_{1_B}),\qquad
+ c_{1_A45}-c_{1_B45}=(t_4-t_5)(e_{1_A}-e_{1_B}).
+\]
+Therefore
+\[
+ \frac{c_{1_A23}-c_{1_B23}}{t_2-t_3}
+ -\frac{c_{1_A45}-c_{1_B45}}{t_4-t_5}=0.
+\]
+The four ordinary columns have rank exactly three: in any dependence, rows $2,3$ force the two coefficients of the first pair to sum to zero, rows $4,5$ force the same for the second pair, and row $1_A$ leaves one nontrivial scalar equation. The four pin columns are independent. Their span meets the ordinary column span trivially: if a pin combination lies in the ordinary span, rows 6 and 7 force its coefficients at those pins to vanish; the anchor rows then give a nonsingular two-by-two system for the coefficients at pins 4 and 5, so those vanish as well. Thus $\rank C_G=3+4=7$. Since the hypergraph is $(1,2)$-sparse, the generic-coordinate rigidity theorem would give rank eight; its genericity hypothesis fails precisely at the repeated coordinate $t_{1_A}=t_{1_B}$.
+
+This example is minimal for this two-pair dependence pattern among $(1,2)$-sparse instances. The four-edge core on $\{1_A,1_B,2,3,4,5\}$ is tight, so at most two pin edges may be supported on its four common vertices and two copies of the repeated index. If the repeated index lies in both $I_1,I_2$, it receives no pin, and at least two of the four common vertices must lie in $I_1\cap I_2$; hence both exceptional sets have size at least three. If it lies in exactly one of $I_1,I_2$, it receives one pin, so at least three of the four common vertices must lie in $I_1\cap I_2$; the exceptional set not containing the repeated index then has size at least three. If it lies in neither set, its two copies receive two pins, so all four common vertices must lie in $I_1\cap I_2$. In every case $\max(|I_1|,|I_2|)\geq3$. Since $|I_j|\leq h-4$, this forces $h\geq7$, attained by the construction.\end{proof}
+
+For this example $c=4$, so $\delta=0$. In $H_\Delta$, the eight A/B pin columns on the four common pinned vertices have rank six: a relation has opposite coefficients on each A/B pin pair, and the two anchor equations impose the independent conditions $\sum_i\alpha_i=\sum_i t_i\alpha_i=0$. Their span meets the ordinary four-column span trivially. Indeed, a vector in the intersection must be supported on rows 4 and 5, since the pin span has no rows $1_A,1_B,2,3$ and the ordinary span has no anchor, 6 or 7 rows. The ordinary four columns have no nonzero combination supported only on rows 4 and 5: rows 2,3 force opposite coefficients in the first pair, rows $1_A,1_B$ then force opposite coefficients in the second pair, and these cancel rows 4,5. The ordinary rank is three, so $r_\Delta=6+3=9=r_G+2$, in agreement with Theorem~\ref{thm:two-anchor}. This also illustrates why the two-anchor rank is a useful exact characterization but does not restore the generic sparsity oracle.
+
+\section{The withdrawn sum-rank shortcut}
+
+The original statement of CSP-0003 asks for a deterministic polynomial-bit independence test for the generic Jacobian; it does not posit a subspace-polymatroid formula. A concrete intermediate simplification considered in the earlier reduction was the following assertion for arbitrary fixed subspaces $U_1,\ldots,U_m\leq W$ and independent generic $x_i\in K^2$:
+\[
+ \rank\left(\bigoplus_i U_i\ni(u_i)\mapsto\sum_i u_i\otimes x_i\right)
+ \stackrel{?}{=}
+ \min_{J\subseteq[m]}\left\{2\dim\left(\sum_{i\in J}U_i\right)
+                 +\sum_{i\notin J}\dim U_i\right\}.
+ \tag{7.1}
+\]
+This assertion is false for arbitrary arrangements, already with three summands in ambient dimension two. The first counterexample below is minimal in both parameters. We also give two pairs of arrangements with identical indexed subfamily-sum dimensions but different ranks, including a five-space example where every pair of distinct source subspaces intersects trivially. None of these abstract arrangements is known to be a coordinate-root instance, so they are not hardness results for CSP-0003.
+
+This is the exact generic-row formula (2.1) in E3-0007; that record explicitly withdraws it in §10.1 after the five-space counterexample of E3-0005, Proposition 7. The GM--MDS/SFM algorithm in E3-0007 §10.2 for computing $\dim(\sum_iU_i)$ remains valid, as does the grouped Cauchy--Binet coefficient identity in §10.3. What fails is the replacement of the grouped tensor rank by the subfamily-sum dimension function alone. The present paper uses the valid subspace-sum algorithm only to form bases and does not infer the grouped rank from it.
+
+\begin{proposition}[Smallest counterexample to the subfamily-sum formula]\label{prop:sumrank-minimal}
+Over any field of characteristic different from two, (7.1) fails with three summands in an ambient space of dimension two. No counterexample exists with fewer than three summands or in ambient dimension one.
+\end{proposition}
+
+\begin{proof}
+Let $W=K^2$, let $U_1=W$, and let $U_2=U_3=L$ for a fixed line $L\leq W$. Normalize the three generic directions to $(1,0),(0,1),(1,u)$ with $u\ne0$. The tensor kernel consists of triples satisfying
+\[
+ v_1+v_3=0,\qquad v_2+uv_3=0.
+\]
+Since $v_1\in W$ is unrestricted and $v_2,v_3\in L$, the kernel is isomorphic to $L$ and has dimension one. The domain has dimension four, so the tensor-map rank is three. The proposed right-hand side is four: the empty and full index sets give four, a singleton gives at least five, and the pair $\{2,3\}$ gives four. Thus (7.1) fails.
+
+With one summand the tensor map is injective. With two summands the generic directions are independent, so the map is the direct-sum embedding and has rank $\dim U_1+\dim U_2$. The right side of (7.1) equals this value: the empty set gives the sum, a singleton cannot decrease it, and the full set gives $2\dim(U_1+U_2)\geq\dim U_1+\dim U_2$. Thus three summands are minimal.
+
+If $\dim W=1$, every subspace is either zero or $W$. Let $n$ be the number of nonzero $U_i$ among the three. The generic tensor-map rank is $\min(n,2)$. In (7.1), the empty set gives $n$, while taking $J$ to be the set of all nonzero indices gives $2$ when $n>0$ (and zero when $n=0$); every other choice is at least $\min(n,2)$. Hence the formula holds in dimension one. This proves ambient-dimension minimality.\end{proof}
+
+\begin{proposition}[Subfamily-sum data do not determine generic tensor rank]\label{prop:sumrank-pair}
+There are two three-subspace arrangements in a three-dimensional space for which every indexed subfamily has the same sum dimension, but the generic rank-two tensor map has nullity one in the first arrangement and zero in the second.
+\end{proposition}
+
+\begin{proof}
+Let $e_1,e_2,e_3$ be a basis of $W$. In the first arrangement take
+\[
+ U_1=\langle e_1,e_2\rangle,\quad
+ U_2=\langle e_1,e_3\rangle,\quad
+ U_3=\langle e_1,e_2+e_3\rangle.
+\]
+In the second take
+\[
+ U'_1=\langle e_1,e_2\rangle,\quad
+ U'_2=\langle e_2,e_3\rangle,\quad
+ U'_3=\langle e_1,e_3\rangle.
+\]
+In either arrangement every singleton has dimension two, every pair sum is $W$, and the full sum is $W$. But the triple intersections have dimensions one and zero. The same normalized-direction kernel calculation as above identifies the tensor kernel with the triple intersection. Thus the ranks are five and six despite identical indexed subfamily-sum dimensions.\end{proof}
+
+\begin{proposition}[Pairwise-disjoint subspace counterexample]\label{prop:sumrank}
+There are two five-subspace arrangements in a six-dimensional space for which every indexed subfamily has the same sum dimension and every pair of distinct subspaces intersects trivially, but the generic rank-two tensor map has nullity one in the first arrangement and zero in the second.
+\end{proposition}
+
+\begin{proof}
+Let $W=U\oplus V$ with $U=V=K^3$ and bases $e_1,e_2,e_3$. Set
+\[
+ A_1=0\oplus V,\qquad A_2=U\oplus0,
+\]
+and
+\[
+ D_1=\langle e_2,e_3\rangle,\quad
+ D_2=\langle e_1,e_3\rangle,\quad
+ D_3=\langle e_1,e_2\rangle.
+\]
+For injective maps $V_i:D_i\to V$, write $G_i=\{(u,V_i u):u\in D_i\}$. In both arrangements take
+\[
+ V_1e_2=e_3,\quad V_1e_3=-e_2,\qquad
+ V_2e_1=e_3,\quad V_2e_3=e_1.
+\]
+For the third map use either
+\[
+ V_3^-e_1=e_2,\quad V_3^-e_2=-e_1,
+ \qquad\text{or}\qquad
+ V_3^+e_1=e_1,\quad V_3^+e_2=2e_1+e_2.
+\]
+
+Each $G_i$ has dimension two and meets $A_1,A_2$ trivially. Any two graph spaces meet trivially: their domains meet in a coordinate line and the images of that line are distinct. Their pairwise sums therefore have dimension four. Also $A_1+G_i$ and $A_2+G_i$ have dimension five, while $A_1+A_2=W$. Any two domains $D_i,D_j$ span $U$, and any two images $V_i(D_i),V_j(D_j)$ span $V$. Hence a sum containing $A_1$ and two graph spaces, or $A_2$ and two graph spaces, is all of $W$. Consequently the dimension of an indexed subfamily sum depends only on its type and cardinality: singleton dimensions are $3,3,2,2,2$; pair dimensions are $6$ for $A_1,A_2$, $5$ for an $A_i,G_j$ pair and $4$ for a graph pair; triple dimensions are $5$ for $G_1,G_2,G_3$ and $6$ for every triple containing an $A_i$; every four- or five-member sum has dimension six. These values are identical for the two choices of $V_3$.
+
+It remains to compare $G_1+G_2+G_3$. A relation among their U-components has the form
+\[
+ u_1=(0,x_2,x_3),\quad
+ u_2=(x_1,0,-x_3),\quad
+ u_3=(-x_1,-x_2,0).
+\]
+The remaining V-equation is a $3\times3$ linear system in $(x_1,x_2,x_3)$. For $V_3^-$ its matrix is
+\[
+ \begin{pmatrix}0&1&-1\\-1&0&-1\\1&1&0\end{pmatrix},
+\]
+which is nonzero and skew-symmetric, hence has rank two. For $V_3^+$ its columns are $(-1,0,1)$, $(-2,-1,1)$ and $(-1,-1,0)$; the middle is the sum of the other two, so the rank is again two. Thus $\dim(G_1+G_2+G_3)=5$ in both arrangements. The preceding cases cover every indexed subfamily, proving equality of all subfamily-sum dimensions.
+
+Now give $A_1,A_2,G_1,G_2,G_3$ generic coefficient directions $(1,0),(0,1),(1,t_1),(1,t_2),(1,t_3)$, respectively. Identify $W\otimes K^2$ with two copies of $W=U\oplus V$. The $A_1$ and $A_2$ columns eliminate the $V$-coordinates in the first copy and the $U$-coordinates in the second. The remaining six coordinates of a tensor-kernel vector from the graph summands are
+\[
+ \sum_{i=1}^3u_i=0\quad\text{in }U,
+ \qquad \sum_{i=1}^3t_iV_i u_i=0\quad\text{in }V.
+\]
+The first equation parametrizes the domains by $u_1=(0,x_2,x_3)$, $u_2=(x_1,0,-x_3)$, $u_3=(-x_1,-x_2,0)$. Substitution in the second equation gives the following $3\times3$ matrix for the remaining tensor kernel. For $V_3^-$ it is
+\[
+ \begin{pmatrix}
+ 0&t_3&-t_2\\-t_3&0&-t_1\\t_2&t_1&0
+ \end{pmatrix},
+\]
+which has generic rank two, so the tensor nullity is one. For $V_3^+$ it is
+\[
+ \begin{pmatrix}
+ -t_3&-2t_3&-t_2\\0&-t_3&-t_1\\t_2&t_1&0
+ \end{pmatrix},
+\]
+whose determinant is $-t_3(t_1-t_2)^2\ne0$. The tensor nullity is therefore zero. QED.
+\end{proof}
+
+In both arrangements the right-hand side of (7.1) is exactly 12. For a singleton $J$, its value is at least 14; for a pair, at least 16; for a triple, at least 16; and for a four-member set, at least 14. The empty and full sets give 12. The domain and codomain of the tensor map both have dimension 12. Thus the $V_3^-$ arrangement has actual rank 11 while (7.1) predicts 12; the $V_3^+$ arrangement has rank 12. The subfamily-sum data are identical, so no formula depending only on those data can recover both ranks.
+
+This counterexample is an arbitrary subspace arrangement. No realization as the coordinate-root spaces $U_I$ in this paper is known here. The valid general three-exception quotient and generic-scalar matroid-intersection reductions do not use (7.1); they retain the actual common-field quotient vectors.
+
+\section{Four or more exceptional groups}
+
+For any number $s\geq3$ of exceptional groups, write the original coefficient directions as $x_j=(1,s_j)$, where the $s_j$ are algebraically independent. Use $x_1,x_2$ as a basis of the two-dimensional coefficient space. For $j\geq3$, after a nonzero scalar rescaling the exceptional direction becomes $(1,\lambda_j)$, where
+\[
+ \lambda_j=\frac{s_j-s_1}{s_2-s_j}.
+\]
+For an ordinary group $r$, the same basis change and a nonzero group rescaling give direction $(1,u_r)$, where
+\[
+ u_r=\frac{s_r-s_1}{s_2-s_r}.
+\]
+The $\lambda_j$ are algebraically independent over $\mathbb Q(s_1,s_2)$, and the $u_r$ are algebraically independent over the exceptional coefficient field
+\[
+ K_{\mathrm{exc}}=\mathbb Q(t_1,\ldots,t_h,s_1,s_2,\lambda_3,\ldots,\lambda_s),
+\]
+because each is an invertible fractional-linear change of its own original variable $s_r$. Let $K_{\mathrm{all}}=K_{\mathrm{exc}}(u_r:r\in R_3)$. Define the exceptional quotient over $K_{\mathrm{exc}}$ by
+\[
+ \begin{aligned}
+  \xi_1&=(1,0),\quad \xi_2=(0,1),\quad \xi_j=(1,\lambda_j)\ (j\geq3),\\
+  H_*&=\sum_{j=1}^s U_{I_j}\otimes \xi_j
+  \subseteq V_k\otimes K_{\mathrm{exc}}^2,\\
+  Q_*&=(V_k\otimes K_{\mathrm{exc}}^2)/H_*.
+ \end{aligned}
+\]
+The space $H_*$ is indeed a grouped tensor sum of the form considered in the withdrawn discussion (7.1), with the special coordinate-root subspaces $U_{I_j}$ and their actual shared coefficient directions. We do not assert that its rank is determined by subfamily-sum dimensions, and we do not apply the false minimum formula (7.1). When $q_j=\dim U_{I_j}>1$, all basis vectors in group $j$ share the same coefficient direction $\xi_j$; the one-scalar-per-column lemma below does not apply within that group. The evaluation-code reduction in Theorem~\ref{thm:axis-bipartite} is an exact isomorphism of this concrete grouped map to $R_\Gamma$, preserving every within-group Pl\"ucker cancellation. It is therefore a legitimate exact reformulation, not a sum-rank shortcut or an assumption that the withdrawn formula holds on coordinate-root spaces.
+For every ordinary degree-three group $r$, let $p_r$ be its root product and set
+\[
+ a_r=[(p_r,0)]\in Q_*,\qquad b_r=[(0,p_r)]\in Q_*.
+\]
+The vectors $a_r,b_r$ are defined over $K_{\mathrm{exc}}$. If the ordinary generic direction is $(1,u_r)$, the corresponding quotient column over $K_{\mathrm{all}}$ is $a_r+u_rb_r$. The generic-scalar lemma gives the exact rank formula
+\[
+ \rank_{K_{\mathrm{all}}} M=\dim_{K_{\mathrm{exc}}}H_*+\max\{|J|:\text{choose one of }a_r,b_r\text{ for each }r\in J
+ \text{ and the chosen vectors are independent in }Q_*\}.
+\]
+The maximum is a matroid-intersection rank between the linear matroid on the quotient vectors and the partition matroid with capacity one on each pair $\{a_r,b_r\}$. This is an exact characterization for every exceptional count. It applies the valid generic-scalar lemma only after quotienting by the full exceptional span; it does not use the withdrawn formula that attempted to determine arbitrary tensor rank from subfamily-sum dimensions. Equivalently, if $B_*$ is a formed basis matrix for $H_*$ and $v_r$ denotes the selected lift $(p_r,0)$ or $(0,p_r)$, a proposed selection is independent precisely when
+\[
+ \rank[\,B_*\mid v_r\ (r\in J)\,]=\rank(B_*)+|J|.
+\]
+
+\begin{lemma}[Generic-scalar rank lemma]\label{lem:generic-scalar}
+Let $a_r,b_r\in Q$ be vectors in one vector space over a field $K_0$, and let the $u_r$ be algebraically independent over $K_0$. Then the rank of the columns $a_r+u_rb_r$ is the maximum size of a set $J$ for which one can choose, for every $r\in J$, either $a_r$ or $b_r$ so that the chosen vectors are linearly independent together in $Q$.
+\end{lemma}
+\begin{proof}
+Fix a selected set $J$ of size $q$. If the columns $a_r+u_rb_r$ are independent, some $q\times q$ minor is nonzero. Expand that minor multilinearly. Its terms are indexed by subsets $B\subseteq J$: the term for $B$ is
+\[
+ \left(\prod_{r\in B}u_r\right)
+ \det\bigl(w_r(B):r\in J\bigr),\qquad
+ w_r(B)=\begin{cases}b_r,&r\in B,\\a_r,&r\notin B.\end{cases}
+\]
+Different subsets give different squarefree monomials in the algebraically independent $u_r$. Thus a nonzero minor has at least one nonzero coefficient, which proves that one selected family is independent. Conversely, if one selected family is independent, choose a nonzero $q\times q$ minor of that family and expand the same minor of the columns $a_r+u_rb_r$. Its monomial has nonzero coefficient and cannot cancel with another assignment. The columns indexed by $J$ are therefore independent. Taking the maximum over $J$ proves the rank formula.\end{proof}
+
+\subsection{Effective formation of the exceptional coordinate space}
+
+Although the basis of $H_*$ remains a grouped symbolic-rank problem, the coordinate space $U_*:=\sum_{j=1}^s U_{I_j}\subseteq V_k$ can itself be formed deterministically in polynomial bit time. This gives a concrete smaller ambient representation for $H_*$ and charges the construction of every $U_{I_j}$ basis.
+
+For each $j$, put $q_j=k-|I_j|$ and $Q=\sum_jq_j$. Choose $R_{\mathrm{priv}}=\sum_jq_j(q_j-1)=O(Qk)$ pairwise distinct integers, all greater than $1$, and partition them into pairwise disjoint sets $B_{j,a}$ of size $q_j-1$, for $1\leq a\leq q_j$. Define
+\[
+ f_{j,a}(z)=\prod_{i\in I_j}(z-t_i)
+             \prod_{\beta\in B_{j,a}}(z-\beta).
+ \tag{11.1}
+\]
+Each $f_{j,a}$ has degree $k-1$ and belongs to $U_{I_j}$. The GM--MDS theorem \cite{lovett2018gmds} implies that, for fixed $j$, the $q_j$ polynomials $f_{j,1},\ldots,f_{j,q_j}$ are independent: for every nonempty subfamily $T$, the private root sets are disjoint, so $|T|+|\cap_{f\in T}Z(f)|=|T|+|I_j|\leq q_j+|I_j|=k$. They therefore form a basis of $U_{I_j}$.
+
+More generally, for any subfamily $S$ of the full list $\mathcal F=\{f_{j,a}\}$, the GM--MDS criterion gives
+\[
+ S\text{ independent}\quad\Longleftrightarrow\quad
+ |T|+\left|\bigcap_{f\in T}Z(f)\right|\leq k
+ \quad\text{for every nonempty }T\subseteq S.
+ \tag{11.2}
+\]
+The set function $T\mapsto |T|+|\cap_{f\in T}Z(f)|$ is supermodular (with the empty intersection equal to the full finite root universe). Thus its maximum over nonempty subsets of $S$ is found by at most $|S|$ forced-element submodular-minimization calls applied to its negative \cite{schrijver2003combinatorial}. Greedily scanning the $Q$ polynomials and retaining a polynomial exactly when (11.2) holds constructs a basis $F_*$ of $U_*$ using at most $O(Q^2)$ forced-element SFM calls. The root universe has size $O(h+Qk)$, the set-function values have $O(\log(h+Qk))$ bits, and each oracle evaluation is a bitset intersection of polynomial size. This is a deterministic polynomial-bit basis algorithm for $U_*$.
+
+For the supermodularity assertion, write $R_X=\cap_{f\in X}Z(f)$, with $R_\varnothing$ the full root universe. Then $R_{X\cup Y}=R_X\cap R_Y$ and $R_{X\cap Y}\supseteq R_X\cup R_Y$. Hence $|R_X|+|R_Y|\leq|R_{X\cup Y}|+|R_{X\cap Y}|$; adding the modular term $|X|$ preserves supermodularity. A nonempty maximum is the maximum of the $Q$ forced-element maxima, one for each possible required member of the subfamily.
+
+Let $r_*=\dim U_*$ and let $F_*$ also denote the $k\times r_*$ coefficient matrix of this basis. For each $j$, let $F_j$ be the $k\times q_j$ coefficient matrix of the basis (11.1). The Gram matrix $G_*=F_*^tF_*$ is invertible over $\mathbb Q(t_1,\ldots,t_h)$: the columns of $F_*$ are independent, hence remain independent at some real specialization, where their Gram matrix is positive definite. Therefore the exact coordinate matrix of $F_j$ in the basis $F_*$ is
+\[
+ X_j=G_*^{-1}F_*^tF_j.
+ \tag{11.3}
+\]
+Under the isomorphism $U_*\otimes K_{\mathrm{exc}}^2\cong K_{\mathrm{exc}}^{2r_*}$, the exceptional space $H_*$ is represented by the explicit $2r_*\times Q$ matrix with column blocks
+\[
+ \begin{array}{ll}
+ j=1:&\begin{bmatrix}X_1\\0\end{bmatrix},\qquad
+ j=2:\begin{bmatrix}0\\X_2\end{bmatrix},\\[1ex]
+ j\geq3:&\begin{bmatrix}X_j\\\lambda_jX_j\end{bmatrix}.
+ \end{array}
+ \tag{11.4}
+\]
+Let $Y_j=(\det G_*)X_j=\operatorname{adj}(G_*)F_*^tF_j$, and let $H'$ be the polynomial matrix obtained from (11.4) by replacing each $X_j$ by $Y_j$. Since $\det G_*\ne0$, $H'$ and (11.4) have the same rank over $K_{\mathrm{exc}}$. The remaining grouped-scalar obstruction can be written exactly as a Pl\"ucker convolution. Let $J=J_1\sqcup\cdots\sqcup J_s$ be a selected set of columns, with $J_j$ drawn from the basis block of $U_{I_j}$, and let $P$ and $Q$ be selected top and bottom row sets with $|P|+|Q|=|J|$. A Laplace expansion along the bottom rows gives
+\[
+ \det H'_{P\cup Q,J}
+ =\sum_{\substack{S_j\subseteq J_j,\ j\geq3\\
+                  \sum_{j\geq3}|S_j|=|Q|-|J_2|}}
+   (-1)^{\epsilon(S)}\left(\prod_{j=3}^s\lambda_j^{|S_j|}\right)
+   \det Y_{P,\,J_1\cup\bigcup_{j\geq3}(J_j\setminus S_j)}
+   \det Y_{Q,\,J_2\cup\bigcup_{j\geq3}S_j}.
+ \tag{11.5}
+\]
+Here $\epsilon(S)$ is the usual Laplace sign for the selected lower row set $Q$ and lower column set $J_2\cup\bigcup_{j\geq3}S_j$, with the inherited row and column orders. A summand is understood to be zero unless the indicated column counts match the row counts. For a fixed exponent vector $(a_3,\ldots,a_s)$, its coefficient is the sum of all terms with $|S_j|=a_j$. The number of allocations in that coefficient can be as large as $\prod_{j\geq3}\binom{|J_j|}{a_j}$, and the number of possible exponent vectors is at most $\prod_{j\geq3}(|J_j|+1)$. Thus the determinant has a polynomial-size arithmetic-circuit description, but its grouped coefficients are sums of potentially exponentially many mixed Pl\"ucker products. Distinct allocations with the same exponent vector can cancel. The five-subspace counterexample in Section~10 shows why these cancellations cannot in general be discarded or replaced by the dimensions of subfamily sums. Formula (11.5) is an exact coefficient description of the remaining obstruction; it is not a polynomial-bit coefficient-extraction algorithm.
+
+Equivalently, $\rank H_*$ is the largest $q$ for which there exist a $q$-column set $J$, row sets $P,Q$ with $|P|+|Q|=q$, and an exponent vector $(a_3,\ldots,a_s)$ whose grouped coefficient in (11.5) is nonzero. This is a necessary-and-sufficient exterior-algebra characterization of the grouped-scalar rank, with the coefficient cancellation made explicit.
+
+There is a lower-dimensional structural form of the same rank problem. Put $\Delta(z)=\prod_{i=1}^h(z-t_i)$ and define the scaled evaluation map
+\[
+ \mathcal E:V_k\longrightarrow K^h,\qquad
+ f\longmapsto\left(\frac{f(t_i)}{\Delta'(t_i)}\right)_{i=1}^h,
+ \qquad k=h-2.
+ \tag{11.6}
+\]
+For every polynomial $f$ of degree at most $h-3$, Lagrange interpolation gives
+\[
+ \sum_i\frac{f(t_i)}{\Delta'(t_i)}=0,
+ \qquad
+ \sum_i\frac{t_if(t_i)}{\Delta'(t_i)}=0,
+ \tag{11.7}
+\]
+because the coefficients of $z^{h-1}$ in $f(z)$ and $zf(z)$ vanish. The map is injective and both sides of the following identity have dimension $h-2$:
+\[
+ \mathcal E(V_k)=E:=\left\{x\in K^h:\sum_i x_i=\sum_i t_ix_i=0\right\}.
+ \tag{11.8}
+\]
+For $J_j=[h]\setminus I_j$, the image of $U_{I_j}$ is exactly
+\[
+ E_j:=E\cap K^{J_j}
+ =\left\{x\in K^{J_j}:\sum_{i\in J_j}x_i=\sum_{i\in J_j}t_ix_i=0\right\}.
+ \tag{11.9}
+\]
+Indeed, inclusion follows from (11.7), and both spaces have dimension $|J_j|-2=k-|I_j|$; here $|J_j|\geq4$ because the exceptional right degree is at least four.
+
+Undoing the coefficient-plane basis change used in (11.4), and expressing the same exceptional subspace in the original coefficient coordinates, gives directions $(1,s_j)$ for every exceptional group $j$. This is an invertible common change of the two coefficient coordinates, so it preserves $\dim H_*$ and all quotient-rank questions. The variables $s_1,\ldots,s_s$ are algebraically independent over $\mathbb Q(t_1,\ldots,t_h)$.
+
+This does not change the coefficient field: for $j\geq3$, $\lambda_j=(s_j-s_1)/(s_2-s_j)$ and $s_j=(\lambda_js_2+s_1)/(1+\lambda_j)$, so $\mathbb Q(t,s_1,s_2,\lambda_3,\ldots,\lambda_s)=\mathbb Q(t,s_1,\ldots,s_s)$.
+
+Let $\Gamma$ be the bipartite graph with left vertex set $[h]$, right vertex set $[s]$, and edge set
+\[
+ F(\Gamma)=\{(i,j):i\in J_j\}.
+\]
+Write $e=|F(\Gamma)|=\sum_j|J_j|$ and $Q=\sum_j(|J_j|-2)=e-2s$. Define a matrix $R_\Gamma$ with one column for each edge $(i,j)$ and two rows at each vertex. Its edge column has entries $(1,s_j)$ in the two rows of left vertex $i$, entries $(1,t_i)$ in the two rows of right vertex $j$, and zero elsewhere.
+
+\begin{theorem}[Exceptional quotient as a completion Jacobian and axis-bipartite rigidity]\label{thm:axis-bipartite}
+Over $K_{\mathrm{exc}}=\mathbb Q(t_1,\ldots,t_h,s_1,\ldots,s_s)$, the exceptional-space dimension satisfies
+\[
+ \boxed{\dim H_*=\rank R_\Gamma-2s.}
+ \tag{11.11}
+\]
+Moreover, multiplying the two left rows at vertex $i$ by
+\[
+ A_i=\begin{pmatrix}0&1\\-t_i&0\end{pmatrix}
+\]
+and the two right rows at vertex $j$ by
+\[
+ B_j=\begin{pmatrix}-s_j&0\\0&1\end{pmatrix}
+\]
+turns $R_\Gamma$ into the ordinary planar bar-and-joint rigidity matrix of the bipartite graph $\Gamma$ at the placement
+\[
+ p_i=(0,t_i)\quad(i\in[h]),\qquad q_j=(s_j,0)\quad(j\in[s]).
+ \tag{11.12}
+\]
+In particular, $R_\Gamma$ is exactly the normalized generic rank-two matrix-completion Jacobian of the bipartite graph $\Gamma$. The grouped-scalar rank problem for $H_*$ is therefore a rank-two completion instance on $\Gamma$, equivalently its axis-bipartite rigidity representation.
+\end{theorem}
+
+\begin{proof}
+Use the evaluation isomorphism (11.8) on both coordinates of $V_k\otimes K^2$. The map whose image is $H_*$ becomes
+\[
+ \Psi:\bigoplus_{j=1}^s E_j\longrightarrow E\oplus E,
+ \qquad (x^{(j)})_j\longmapsto
+ \left(\sum_jx^{(j)},\sum_js_jx^{(j)}\right).
+ \tag{11.13}
+\]
+Represent the domain by edge coordinates $x_{ij}$ for $(i,j)\in F(\Gamma)$. Membership of the $j$th column in $E_j$ is exactly the pair of equations
+\[
+ \sum_{i:(i,j)\in F}x_{ij}=0,
+ \qquad \sum_{i:(i,j)\in F}t_ix_{ij}=0.
+ \tag{11.14}
+\]
+The condition that (11.13) vanish is exactly
+\[
+ \sum_{j:(i,j)\in F}x_{ij}=0,
+ \qquad \sum_{j:(i,j)\in F}s_jx_{ij}=0
+ \quad(i\in[h]).
+ \tag{11.15}
+\]
+Equations (11.14)--(11.15) together say $R_\Gamma x=0$. Thus $\ker\Psi=\ker R_\Gamma$ as subspaces of the same edge-coordinate space $K^{F(\Gamma)}$. Since $\dim\bigoplus_jE_j=Q=e-2s$,
+\[
+ \dim H_*=\rank\Psi
+ =Q-\dim\ker R_\Gamma
+ =(e-2s)-(e-\rank R_\Gamma)
+ =\rank R_\Gamma-2s.
+\]
+For the completion-Jacobian statement, write the generic factor vectors on the dense open chart as $X_i=(a_i,a_it_i)$ and $Y_j=(b_j,b_js_j)$, where all $a_i,b_j,t_i,s_j$ are algebraically independent. The transpose Jacobian has one column per edge $(i,j)$, with endpoint blocks $Y_j$ at left vertex $i$ and $X_i$ at right vertex $j$. Multiply this edge column by $(a_ib_j)^{-1}$, then multiply the two rows at left vertex $i$ by $a_i$ and the two rows at right vertex $j$ by $b_j$. These are invertible column and row scalings over $\mathbb Q(a,b,t,s)$, and the resulting edge column has blocks $(1,s_j)$ and $(1,t_i)$. Thus it is exactly $R_\Gamma$. Since every minor of the normalized matrix belongs to the subfield $K_{\mathrm{exc}}=\mathbb Q(t_1,\ldots,t_h,s_1,\ldots,s_s)$, its rank over the purely transcendental extension $\mathbb Q(a,b,t,s)$ equals its rank over $K_{\mathrm{exc}}$. This proves the claimed equality with the original generic Jacobian rank over $\mathbb Q(X,Y)$.
+
+For the rigidity statement, the column of $R_\Gamma$ at edge $(i,j)$ has left block $(1,s_j)$ and right block $(1,t_i)$. Applying $A_i$ gives $(s_j,-t_i)=q_j-p_i$, while applying $B_j$ gives $(-s_j,t_i)=p_i-q_j$. These are precisely the two endpoint blocks of the planar rigidity column. Each row transformation is invertible over $K_{\mathrm{exc}}$ because $t_i$ and $s_j$ are nonzero elements of that field.\end{proof}
+
+The theorem replaces the $2r_*\times Q$ polynomial generator (11.4) by a $2(h+s)\times e$ matrix with four nonzero entries per column and entries of degree one. It also explains the grouped Pl\"ucker cancellations: after the evaluation isomorphism, they are exactly the cancellations in rigidity minors of the two-axis placement. The reduction does not make the rank combinatorial by itself. The placement (11.11) is a structured specialization of a generic planar placement; the ordinary Laman theorem cannot be invoked unless its genericity hypothesis is separately proved for this two-axis family. The next proposition shows that this distinction is real, even for a complete bipartite graph.
+
+\begin{proposition}[The two-axis placement is not Laman-generic]\label{prop:axis-complete}
+For $\Gamma=K_{h,s}$ with $h,s\geq2$, the kernel of $R_\Gamma$ is $E_h\otimes E_s$, where
+\[
+ E_h=\{x\in K^h:\sum_i x_i=\sum_i t_ix_i=0\},\qquad
+ E_s=\{y\in K^s:\sum_j y_j=\sum_j s_jy_j=0\}.
+\]
+Consequently
+\[
+ \rank R_\Gamma=hs-(h-2)(s-2)=2h+2s-4.
+\]
+In particular, for $K_{4,4}$ this rank is $12$, whereas its generic planar rigidity rank is $13$.
+\end{proposition}
+
+\begin{proof}
+Identify an edge vector with an $h\times s$ matrix $X=(x_{ij})$. The right-vertex equations (11.14) say that every column of $X$ lies in $E_h$. The left-vertex equations (11.15) say that every row lies in $E_s$. The intersection of these two tensor-product subspaces is exactly $E_h\otimes E_s$, of dimension $(h-2)(s-2)$ because the two Vandermonde moment maps have rank two. Subtracting the kernel dimension from $hs$ gives the rank formula.
+
+For $K_{4,4}$, a generic planar framework has rigidity rank $2(8)-3=13$ by Laman's theorem \cite{laman1970graphs}: the graph contains a spanning Laman graph obtained from $K_{3,3}$ by adding one left and one right vertex, each with two incident edges, and each such degree-two addition preserves generic rigidity. The two-axis rank is $2\cdot4+2\cdot4-4=12$. The additional infinitesimal flex is explicit: give left vertex $p_i$ velocity $(0,-1/t_i)$ and right vertex $q_j$ velocity $(1/s_j,0)$. For every edge,
+\[
+ (q_j-p_i)\cdot(v_j-v_i)
+ =(s_j,-t_i)\cdot(1/s_j,1/t_i)=0.
+\]
+This motion is independent of the three Euclidean rigid motions: if it were a rigid motion, its left horizontal velocity would force the rotation and horizontal translation to vanish, after which its left vertical velocity would have to be constant, contrary to the distinct $t_i$.\end{proof}
+
+\begin{corollary}[A necessary $(2,4)$ count for axis-bipartite independence]\label{cor:axis-24}
+If an edge set $F'$ of a bipartite graph is independent in the axis-bipartite rigidity matrix, then every vertex subset $X$ with at least two vertices in each part satisfies
+\[
+ |F'[X]|\leq 2|X|-4.
+\]
+This is a necessary count condition; no sufficiency assertion is made.
+\end{corollary}
+\begin{proof}
+Restrict the framework to the vertices in $X$. The two translations, the rotation with left velocities $(-t_i,0)$ and right velocities $(0,s_j)$, and the reciprocal motion with left velocities $(0,-1/t_i)$ and right velocities $(1/s_j,0)$ are four linearly independent infinitesimal motions. Independence follows from the distinct $t_i$ on the left: a linear combination vanishing at two left vertices forces the coefficients of the horizontal translation, rotation, vertical translation and reciprocal motion to vanish. Hence the rigidity rank on $X$ is at most $2|X|-4$. An independent set of columns supported on $X$ cannot exceed this rank.\end{proof}
+
+\begin{proposition}[Polynomial-size padding reduction to the grouped exceptional rank]\label{prop:exception-universal}
+Let $G=(L,R,E)$ be any finite bipartite graph, with $s=|R|$. Put
+\[
+ d_j=\max\{0,4-\deg_G(j)\},\qquad
+ \ell=\sum_{j\in R}d_j,\qquad
+ q=\max\{0,4-s\}.
+\]
+Construct a bipartite graph $\Gamma$ by adding $d_j$ new left leaves adjacent only to each $j\in R$, and by adding $q$ new right vertices, each with four new private left leaves. Then every right vertex of $\Gamma$ has degree at least four and $|R(\Gamma)|=s+q\geq4$. Let $h'=|L(\Gamma)|$, index its left vertices by $[h']$, and for each right vertex $j$ set $I_j=[h']\setminus N_\Gamma(j)$. These are valid exceptional sets, with $|I_j|\leq h'-4$. For
+\[
+ H_*^\Gamma=\sum_{j\in R(\Gamma)}U_{I_j}\otimes(1,s_j),
+\]
+we have the exact identity
+\[
+\boxed{\rank J_G=\dim H_*^\Gamma+2s-\ell-2q,}
+\tag{11.16}
+\]
+where $J_G$ is the generic rank-two matrix-completion Jacobian of $G$. Since $0\leq d_j\leq4$, $\ell\leq4s$, and $q\leq4$, the construction adds at most $4s+20$ vertices and $4s+16$ edges, so it is polynomial in the input size.
+\end{proposition}
+
+\begin{proof}
+By the normalization argument in Theorem~\ref{thm:axis-bipartite}, the rank-two completion Jacobian rank of a graph equals the rank of its normalized matrix with edge columns $(1,s_j)$ at the left endpoint and $(1,t_i)$ at the right endpoint. Adding a left leaf of degree one adds exactly one to this rank: its unique edge column has a nonzero two-entry block in the new left vertex rows, and no other column uses those rows. The $\ell$ leaves therefore increase the rank by $\ell$. Each of the $q$ new right vertices has four private left leaves; its four columns are independent by the same unique-left-row argument, so these components add $4q$ to the rank. Hence
+\[
+ \rank J_\Gamma=\rank J_G+\ell+4q.
+\]
+Every right vertex of $\Gamma$ has degree at least four, so its non-neighbour set $I_j$ satisfies the exceptional-degree hypothesis and $\dim U_{I_j}=\deg_\Gamma(j)-2$. Theorem~\ref{thm:axis-bipartite} applies and gives
+\[
+ \dim H_*^\Gamma=\rank J_\Gamma-2(s+q)
+ =\rank J_G+\ell+2q-2s.
+\]
+Rearranging proves (11.16).\end{proof}
+
+Consequently, the grouped exceptional rank problem on the full family $s\geq4$, $|J_j|\geq4$ is polynomial-time equivalent, as a rank-function problem, to the natural rank-function extension $G\mapsto\rank J_G$ of CSP-0003. This rank function is stronger output than the original CSP-0003 yes/no independence question. In the direction from a graph $G$ to $H_*^\Gamma$, (11.16) recovers the original rank with one grouped-rank query. In particular, CSP independence is equivalent to
+\[
+ \dim H_*^\Gamma\geq |E(G)|-2s+\ell+2q,
+\]
+because the right-hand side is the largest possible value and $\rank J_G\leq|E(G)|$. This is a one-query many-one reduction from the original decision problem to the grouped-rank threshold problem. In the reverse direction, form the incidence graph $\Gamma$ from the complements $J_j=[h]\setminus I_j$ and use $\rank J_\Gamma=\dim H_*+2s$. If the CSP interface supplies only an independence decision oracle rather than a rank function, its rank on $\Gamma$ is recovered by the standard greedy scan of its $e$ edges, with at most $e$ independence queries. Thus the reverse decision reduction is polynomial-time Turing; no many-one equivalence of the two yes/no languages is claimed. These are explicit incidence transformations, not hidden linear-rank or polynomial-identity oracle calls. They do not give an algorithm for either rank problem, and they imply neither NP-hardness nor impossibility. The private-root GM--MDS/SFM construction of the $U_{I_j}$ bases remains polynomial-bit; the unresolved operation is precisely the rank of the resulting completion Jacobian.
+
+\paragraph{Padding algorithm.} On input $G=(L,R,E)$, compute $d_j=\max(0,4-\deg(j))$ and add $d_j$ private left leaves at each right vertex. If $|R|<4$, add $4-|R|$ private right vertices, each with four new left leaves. Set $h'=|L(\Gamma)|$ and $I_j=[h']\setminus N_\Gamma(j)$. Output the exceptional root-space instance $(I_j)_{j\in R(\Gamma)}$ and the correction $2|R|-\ell-2q$. The graph padding is linear in $|R|$; forming the incidence complements and private-root bases is polynomial in the padded input size. The output rank recovers $\rank J_G$ by (11.16).
+
+In the reverse direction, an instance is encoded by the explicit incidence sets $I_1,\ldots,I_s$ and the dimensions $h,s$; no coefficient polynomial is part of the input. Construct $\Gamma$ with edge $(i,j)$ exactly when $i\notin I_j$. This takes $O(hs)$ bit operations in a dense incidence encoding and gives the exact correction $\rank J_\Gamma=\dim H_*+2s$. Both transformations therefore have polynomial output length and deterministic polynomial-bit formation cost. The field is $K_{\mathrm{exc}}=\mathbb Q(t_1,\ldots,t_h,s_1,\ldots,s_s)$, with all displayed parameters algebraically independent. The original Jacobian field is $\mathbb Q(X_i,Y_j)=\mathbb Q(a_i,b_j,t_i,s_j)$ under $X_i=a_i(1,t_i)$, $Y_j=b_j(1,s_j)$; the row/column scalings in the proof of Theorem~\ref{thm:axis-bipartite} show that the rank is already attained over the subfield $K_{\mathrm{exc}}$. Thus no algebraic extension, specialization oracle or field-rank primitive is used by either reduction.
+
+\paragraph{Primal witness correspondence.} Let $\mathcal E(f)=(f(t_i)/\Delta'(t_i))_i$ be the scaled evaluation isomorphism (11.8). If $x=(x_{ij})_{(i,j)\in F(\Gamma)}$ is a stress of the normalized Jacobian, its right-vertex equations put each column $x^{(j)}$ in $E_j$. There is a unique $f_j\in U_{I_j}$ with $\mathcal E(f_j)=x^{(j)}$. This inverse is explicit: put $g_j(z)=\prod_{i\in I_j}(z-t_i)$, choose any $J_j^0\subseteq J_j$ of size $q_j=|J_j|-2$, and set
+\[
+ f_j(z)=g_j(z)\sum_{i\in J_j^0}
+ \frac{x_{ij}\Delta'(t_i)}{g_j(t_i)}
+ \prod_{\ell\in J_j^0\setminus\{i\}}\frac{z-t_\ell}{t_i-t_\ell}.
+ \tag{11.17}
+\]
+This interpolates the polynomial factor $f_j/g_j$ on $J_j^0$. The two remaining coordinates agree automatically: the difference of the two scaled-evaluation vectors is supported on two indices and has both zeroth and first moments zero, so the corresponding $2\times2$ Vandermonde matrix forces it to vanish. The circuit encoding of (11.17) uses $O(hq_j)$ arithmetic gates per group, degree $O(hq_j)$ after clearing denominators and coefficient height $O(hq_j\log(hq_j+1))$; its dense monomial expansion may be exponential. Thus the witness lift has polynomial-size rational-function circuits whenever the stress is supplied.
+
+The left-vertex equations are exactly
+\[
+ \sum_j f_j=0,\qquad \sum_j s_j f_j=0,
+\]
+so $(f_j)_j$ is a relation among the actual summands defining $H_*$. Conversely every such relation maps under $\mathcal E$ to a vector in $\ker R_\Gamma$, hence to a normalized-Jacobian stress. If $X_i=a_i(1,t_i)$ and $Y_j=b_j(1,s_j)$ are the original factor vectors, the corresponding stress of the original transpose Jacobian has edge coefficient $x_{ij}/(a_i b_j)$, by the invertible column scaling in the normalization proof. In the padding construction, every added edge has a private left endpoint; its stress coefficient must be zero. Therefore the stress space of $\Gamma$ is the stress space of $G$, extended by zero on all padding edges. A nonzero rational specialization of a pivot minor certifies a rank lower bound on both sides. A full stress witness transfers exactly as above. Producing a polynomial-bit stress from an arbitrary deficient symbolic instance is not solved by this reduction; it still requires a polynomial-bit kernel-basis algorithm for $R_\Gamma$ (or $H_*$).
+
+For exact arithmetic, $R_\Gamma$ has $e$ columns, $2(h+s)$ rows, four nonzero entries per column, total degree one, and coefficient height zero (all coefficients are $0,1,-1$). Its sparse representation has $O(e\log(h+s))$ bits in addition to the binary encodings of the vertex labels. An $r\times r$ minor has degree at most $r$ and integer coefficient height at most $r!$, hence $O(r\log(r+1))$ bits, but can have $\binom{h+s+r}{r}$ possible monomials. Forming the matrix is deterministic in $O(e)$ arithmetic operations. A basis of $\ker R_\Gamma$ would give all exceptional relations by (11.13)--(11.15); a basis of a complement lifts to a basis of $H_*$. Computing either basis still requires the exact symbolic rank and kernel of this axis-bipartite rigidity matrix. The determinant/Pl\"ucker expansion is therefore compressed to a sparse rigidity representation, not eliminated as a symbolic-rank problem.
+
+If a nonzero pivot minor of order $r$ is supplied, Cramer's rule expresses each fundamental kernel vector by ratios of minors of order at most $r$; numerator and denominator degrees are at most $r$, coefficient heights are $O(r\log(r+1))$, and determinant arithmetic circuits have polynomial size. The dense rational-function witness can still have exponentially many monomials. A nonzero minor of degree at most $r$ has a nonzero evaluation on the grid $\{1,\ldots,r+1\}^{h+s}$, so a lower-bound certificate can specify integer values of $t_i,s_j$ of $O(\log(r+1))$ bits and an evaluated nonzero minor; its total bit length is $O((h+s)\log(r+1)+r\log(r+1))$. An upper-bound certificate can be given as a rank-$r$ factorization over $K_{\mathrm{exc}}$, but checking the resulting rational-function identities from circuits is itself a polynomial-identity problem unless the expressions are expanded, which may take exponential space. No deterministic polynomial-bit verifier or rank algorithm is claimed for this structured symbolic rank.
+
+\paragraph{Deterministic construction procedure.} Given the sets $I_1,\ldots,I_s$, compute $J_j=[h]\setminus I_j$, create one graph edge $(i,j)$ for each $i\in J_j$, and insert the four entries $(1,s_j)$ at left vertex $i$ and $(1,t_i)$ at right vertex $j$. Return $R_\Gamma$ and the exact identity $\dim H_*=\rank R_\Gamma-2s$. This construction uses $O(e)$ arithmetic operations and $O(e\log(h+s))$ sparse bits. It is an algorithm for forming the exact rank instance; it does not calculate its symbolic rank.
+
+Thus all subspaces $U_{I_j}$, their bases, and their embeddings in the common ambient space are explicitly formed. Multiplying (11.4) by $\det G_*$ clears denominators; the resulting polynomial matrix has $2r_*$ rows, $Q$ columns, total degree at most $2r_*(k-1)+1$, and a polynomial-size arithmetic-circuit description. Since each coefficient of (11.1) has bit height $O(h+k\log(Qk))$, the expanded coefficient height of the cleared matrix is bounded by $O(r_*[h+k\log(Qk)+k\log(h+k)+\log r_*])$ bits. Its monomial count can nevertheless be exponential. A basis of $H_*$ is exactly a column basis of (11.4); finding it still requires the generic rank of this grouped-scalar polynomial matrix. The construction therefore removes the hidden cost of forming $U_{I_j}$ and reduces the ambient row count from $2k$ to $2r_*$, while exposing the remaining basis-selection problem as a concrete symbolic-rank instance. No deterministic polynomial-bit rank algorithm for (11.4) is claimed.
+
+For three exceptions, Theorem~\ref{thm:main} gives a more structured affine-circuit representation of this quotient oracle. For four or more exceptions, the exact matroid-intersection reduction remains. The spaces $U_{I_j}$ and their sum $U_*$ have deterministic polynomial-bit bases. The grouped-scalar rank of (11.4) is now exactly reduced to the axis-bipartite rigidity rank in Theorem~\ref{thm:axis-bipartite}; its complete-bipartite special case and its failure to be Laman-generic are explicit. The unresolved step is a deterministic polynomial-bit algorithm for that structured rigidity rank, followed by quotient-basis and witness recovery. In particular, this paper establishes neither a deterministic polynomial-bit algorithm for unrestricted CSP-0003 nor a hardness boundary.
+
+
+\section{Stress-support cores and multiplicative gains}
+
+The axis-bipartite representation has two local equilibrium equations at every vertex. This gives a deterministic peeling reduction which is independent of the number of exceptional coordinate-root groups.
+
+Let $G=(L,R,E)$ be a finite simple bipartite graph. Work over
+\[
+ K=\mathbb Q(t_i:i\in L,\ s_j:j\in R),
+\]
+where all displayed variables are algebraically independent. The normalized Jacobian transpose has one column for each edge $ij$, with blocks $(1,s_j)$ at $i$ and $(1,t_i)$ at $j$. A stress $x=(x_{ij})$ satisfies
+\[
+ \sum_{j:ij\in E}x_{ij}=\sum_{j:ij\in E}s_jx_{ij}=0\quad(i\in L),
+ \qquad
+ \sum_{i:ij\in E}x_{ij}=\sum_{i:ij\in E}t_ix_{ij}=0\quad(j\in R).
+ \tag{12.1}
+\]
+
+\begin{lemma}[Degree-two stress peeling]\label{lem:two-peel}
+Let $G^{(3)}$ be the $3$-core obtained by repeatedly deleting vertices of current degree at most two and their incident edges. Every stress of $G$ is zero on all deleted edges, and restriction/zero-extension gives a canonical isomorphism
+\[
+ \ker J_G^t\cong\ker J_{G^{(3)}}^t.
+\]
+Consequently
+\[
+ \rank J_G=|E(G)\setminus E(G^{(3)})|+\rank J_{G^{(3)}}.
+ \tag{12.2}
+\]
+The core and the removed edge set are computable in $O(|V|+|E|)$ time.
+\end{lemma}
+\begin{proof}
+Consider a vertex $v$ when it is deleted. By induction, all stress coefficients on edges deleted earlier are zero. At most two incident coefficients remain. If there are two, their local equations in (12.1) have coefficient matrix
+\[
+ \begin{pmatrix}1&1\\ \xi_1&\xi_2\end{pmatrix},
+\]
+where $\xi_1,\xi_2$ are the distinct algebraically independent parameters of the two opposite endpoints. Its determinant $\xi_2-\xi_1$ is nonzero in $K$, so both coefficients vanish. The cases of zero or one remaining edge are immediate. Induction proves that every deleted edge has zero stress coefficient. Conversely a stress of the core extends by zero and satisfies (12.1) at every deleted vertex. Thus the stress spaces are identified. Since the number of columns removed is exactly $|E(G)\setminus E(G^{(3)})|$, rank-nullity gives (12.2).\end{proof}
+
+Suppose now that every vertex of $G^{(3)}$ has degree exactly three. For a vertex $v$ with incident edges $e_1,e_2,e_3$ and opposite endpoints $w_1,w_2,w_3$, write $\xi(w)=s_w$ if $w\in R$ and $\xi(w)=t_w$ if $w\in L$. Define the local affine-circuit coefficients
+\[
+ c_{v,e_1}=\xi(w_2)-\xi(w_3),\quad
+ c_{v,e_2}=\xi(w_3)-\xi(w_1),\quad
+ c_{v,e_3}=\xi(w_1)-\xi(w_2).
+ \tag{12.3}
+\]
+They are all nonzero and span the one-dimensional kernel of the two local equations at $v$. Changing the ordering of the three incident edges changes this generator only by a nonzero scalar, so the cycle-balance condition below is independent of these local ordering choices.
+
+For an oriented edge $e=uv$, define its gain
+\[
+ g_{u v}(e)=\frac{c_{u,e}}{c_{v,e}},\qquad
+ g_{v u}(e)=g_{u v}(e)^{-1}.
+ \tag{12.4}
+\]
+A connected cubic component is called *balanced* if the product of these gains around every cycle is one in $K^\times$. This is the standard balanced-gain-graph notion \cite{zaslavsky1989biasedgraphs}, specialized here to the rational-function gains (12.4). Equivalently, it suffices to check the fundamental cycles of any spanning tree.
+
+\begin{theorem}[Cubic-core gain criterion]\label{thm:cubic-gain}
+Let $G^{(3)}$ be a bipartite cubic graph, possibly disconnected, with $b$ connected components balanced in the sense of (12.4). Then
+\[
+ \boxed{\rank J_G=|E(G)|-b.}
+ \tag{12.5}
+\]
+Each balanced component contributes exactly one stress dimension; each unbalanced component contributes none. In particular, independence of $G$ is equivalent to the absence of a balanced component in its cubic $3$-core.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:two-peel}, it suffices to consider one connected cubic component $H$. At each vertex $v$, the local stress equations force the three incident coefficients to have the form
+\[
+ x_e=\lambda_v c_{v,e}\qquad(e\ni v)
+\]
+for a unique scalar $\lambda_v$. For an edge $e=uv$, equality of the two expressions for $x_e$ is equivalent to
+\[
+ \lambda_v=\lambda_u g_{uv}(e).
+ \tag{12.6}
+\]
+If a nonzero stress exists, one $\lambda_v$ is nonzero, and (12.6) propagates nonzero values to every vertex. Multiplying (12.6) around a cycle gives the gain-balance condition. Thus an unbalanced cycle forces every $\lambda_v=0$, so the stress space is zero-dimensional.
+
+Conversely, if every cycle is balanced, fix a root vertex and set its $\lambda$ equal to one. Define $\lambda_v$ as the product of gains along any path from the root to $v$. Cycle balance makes this independent of the path. Then (12.6) holds on every edge, and $x_e=\lambda_u c_{u,e}$ defines a nonzero stress. Any stress is determined by its value at the root, so the stress space is exactly one-dimensional. Summing over connected components and applying (12.2) proves (12.5).\end{proof}
+
+The gain test is a polynomial-bit combinatorial test, not a symbolic rational-function identity test. Every local coefficient in (12.3) is, up to sign, one irreducible linear factor $t_i-t_{i'}$ or $s_j-s_{j'}$. Canonicalize each factor by ordering its two vertex labels and storing the resulting sign and unordered pair. In the polynomial ring $\mathbb Q[t_i,s_j]$, two such factors are associates exactly when they use the same unordered pair of vertices on the same side. Unique factorization therefore gives the following exact cycle test: the holonomy is one if and only if (i) the signed multisets of unordered left-vertex pairs in its numerator and denominator agree and (ii) the corresponding signed multisets of unordered right-vertex pairs agree. No polynomial expansion is needed.
+
+\paragraph{Algorithm and bit complexity.} Compute the $3$-core and a spanning forest. For every non-tree edge, form its fundamental cycle, list the local pair factors from (12.3), and compare the signed pair-count vectors in (12.4). There are at most $|E|$ such cycles, each of length at most $|V|$. A direct implementation uses $O(|V||E|)$ pair-count operations; labels and counters use $O(\log |V|)$ bits. Hence rank and independence are deterministically computable in polynomial bit time. The input is the graph incidence list; the field is exactly $K$ above, and all comparisons are equality of integer multiplicity vectors plus one sign bit. There are no calls to symbolic rank, polynomial identity testing, or an external oracle.
+
+\paragraph{Witnesses and certificates.} For a balanced component, the spanning-tree propagation constructs $\lambda_v$ as a signed quotient of at most $|V|$ local linear factors. The stress $x_e=\lambda_u c_{u,e}$ is therefore represented by a numerator/denominator factor list of $O(|V|)$ factors, each indexed by a pair of vertices; its factored encoding uses $O(|V|\log |V|)$ bits per edge coefficient. The numerator and denominator degrees are at most $|V|+1$, and their expanded integer coefficient heights are at most $2^{O(|V|)}$ (hence have $O(|V|)$ bits), although the dense monomial count can be exponential. Under the original, unnormalized factor vectors $X_i=a_i(1,t_i)$ and $Y_j=b_j(1,s_j)$, the corresponding transpose-Jacobian stress coefficient is $x_{ij}/(a_ib_j)$, by the invertible normalization scaling. For an unbalanced component, a fundamental cycle whose signed factor multisets differ is a polynomial-bit certificate that no nonzero stress can exist on that component. A rank certificate consists of one such unbalanced cycle for each unbalanced component and one factored stress for each balanced component. This recovers the exact rank in (12.5), not merely a one-sided independence test.
+
+\begin{corollary}[A new tractable class beyond the low-multiplicity bound]\label{cor:cubic-core-extension}
+The algorithm of Theorem~\ref{thm:cubic-gain} applies to graphs for which both bipartition classes may contain arbitrarily many vertices of degree greater than three, provided their $3$-core is cubic. This class is not asserted to contain the earlier at-most-two-exception class, but it strictly enlarges the union of tractable classes when added to that theorem.
+\end{corollary}
+\begin{proof}
+The algorithm depends only on the $3$-core, so the original graph may have arbitrarily many high-degree vertices whose excess edges are removed during peeling. For strictness, take the cube graph $Q_3$ as the core and attach two private leaves to every core vertex. Every core vertex then has degree five in the original graph, so each side has four vertices of degree greater than three; neither orientation satisfies the earlier at-most-two-exception hypothesis. The $3$-core is still $Q_3$. It is unbalanced: on the square $000-001-011-010-000$, the right-coordinate numerator pair factors are $(s_{010}-s_{100})(s_{001}-s_{111})$, whereas the denominator factors are $(s_{010}-s_{111})(s_{001}-s_{100})$, which are different multisets. Thus $Q_3$ has no stress and the attached graph, with 28 edges, is independent by Theorem~\ref{thm:cubic-gain}.\end{proof}
+
+\paragraph{Consequence for the grouped exceptional space.} If $\Gamma$ is the incidence graph in Theorem~\ref{thm:axis-bipartite} and its $3$-core is cubic, then
+\[
+ \dim H_* = |E(\Gamma)|-b(\Gamma^{(3)})-2|R(\Gamma)|.
+\]
+Thus the grouped rank is polynomial-bit computable on this additional incidence-graph class. The padding equivalence remains valid; this restricted algorithm does not extend to arbitrary incidence graphs.
+
+\subsection{Copy-leaf reduction of the repeated-coordinate defect}
+
+The same stress-support principle gives a separate exact reduction for the residual matrix in Theorem~\ref{thm:class-defect}. Let $H=(W,E)$ be a triple hypergraph with coordinate classes $\kappa:W\to[g]$, and assume every triple uses three distinct classes. Let $\bar C$ be its collapsed generic affine-circuit matrix, with labelled column matroid $M$ on $E$, and let $R$ be the non-representative-copy block. Put $S_F=\ker\bar C_F$ for a labelled edge subset $F\subseteq E$. A non-representative copy $w$ is a *copy leaf* in $F$ if it belongs to exactly one edge of $F$.
+
+Starting with $F_0=E$, repeatedly remove every edge incident to at least one copy leaf of the current labelled hypergraph. Let $E_0$ be the set of all removed edges and let $E_c=E\setminus E_0$ be the terminal copy core. Let $Z=R|_{\ker\bar C}$ be the defect map.
+
+\begin{theorem}[Copy-core decomposition]\label{thm:copy-core}
+The residual rank decomposes exactly as
+\[
+ \boxed{\rank Z=r_{M^*}(E_0)+\rank\bigl(R_c|_{S_{E_c}}\bigr),}
+ \tag{12.7}
+\]
+where $M^*$ is the dual of the collapsed affine-circuit matroid and $R_c$ consists of the copy rows remaining on $E_c$. Equivalently,
+\[
+ r_{M^*}(E_0)=|E_0|+r_M(E_c)-r_M(E).
+ \tag{12.8}
+\]
+At termination every non-representative copy has degree zero or at least two in $E_c$. In particular, if the copy core is empty, then $\rank Z=|E|-r_M(E)$ and the original repeated-coordinate circuit matrix $C$ has full column rank $|E|$.
+\end{theorem}
+\begin{proof}
+At an intermediate stage with edge set $F$, a copy leaf $w$ has a unique incident edge $e$. Its row in $R_F$ has the single nonzero entry $c_{w,e}$, which is a difference of two distinct class coordinates and hence is nonzero. Thus its equation on $S_F$ is exactly $x_e=0$. If several copy leaves share the same edge, they impose the same coordinate equation, so let $L\subseteq F$ be the set of distinct edges removed at this stage.
+
+The joint map of all leaf rows has kernel $S_{F\setminus L}$. Its rank is therefore
+\[
+ \dim S_F-\dim S_{F\setminus L}
+ =(|F|-r_M(F))-(|F\setminus L|-r_M(F\setminus L))
+ =|L|+r_M(F\setminus L)-r_M(F).
+\]
+This is precisely the rank $r_{(M|F)^*}(L)$ in the dual of the current restriction. The rank of the full copy map equals this leaf-row rank plus the rank of the remaining copy rows restricted to $S_{F\setminus L}$. Iterate. The rank increments telescope, giving (12.7) and (12.8). If $E_c=\varnothing$, then $r_{M^*}(E)=|E|-r_M(E)$, so $\rank C=r_M(E)+\rank Z=|E|$.\end{proof}
+\noindent Moreover, every full stress is zero on $E_0$: when an edge is removed, its witnessing leaf row is supported on that edge and edges removed in earlier rounds. Induction in peeling order forces its coefficient to vanish. Conversely, a stress of the terminal stacked core matrix extends by zero to a full stress. Thus restriction to $E_c$ is a canonical stress-space isomorphism.
+
+\paragraph{Complexity and certificates.} The copy-core peeling is a queue-based incidence operation taking $O(|W|+|E|)$ time. The collapsed matroid $M$ is the generic one-dimensional affine-circuit $(1,2)$-sparsity matroid, including parallel labelled columns when distinct copies collapse to the same triple. To test independence of a proposed labelled edge set $F$, a violating vertex set must contain one of its edges; forcing each edge in turn and minimizing the submodular function $|X|-2-i_F(X)$ gives at most $|F|$ SFM calls. Greedy rank formation therefore takes $O(|F|^2)$ forced-element SFM calls, with ground set size $g$ and objective values of $O(\log(g+|F|))$ bits. The two ranks $r_M(E)$ and $r_M(E_c)$ in (12.8) are consequently deterministic polynomial-bit computations. Thus the peeled contribution is exact and uses no symbolic-rank oracle. For a certificate, order removed edges by peeling round, choose one witnessing leaf-copy row per removed edge, and retain a row exactly when the dual rank of the removed-edge prefix increases. For every prefix $P\subseteq E_0$, this dual rank is $r_{M^*}(P)=|P|-r_M(E)+r_M(E\setminus P)$ and is computable by one collapsed-rank call. At the round when edge $e$ is removed, its witnessing row is supported on $e$ and on edges removed in earlier rounds, but on no later edge. After scaling the nonzero coefficient at $e$ to one, these rows form a unit lower-triangular transform of the coordinate projections on the removed-edge set. At most $|E_0|$ additional collapsed-rank computations therefore select a basis of the leaf-row functionals on $\ker\bar C$. If the copy core is empty, these rows certify full column rank of $C$. If the copy core is nonempty, the remaining term in (12.7) is still a structured symbolic rank in general; §12.6 gives an exact gain-graph reduction and §12.7 a polynomial-bit full-rank subclass.
+
+\begin{proposition}[Minimum two-edge copy-leaf example]\label{prop:copy-leaf-minimal}
+There is a repeated-coordinate affine-circuit matrix with two columns whose collapsed matrix has a nonzero stress but whose original matrix has full column rank, and two columns are minimal for this phenomenon.
+\end{proposition}
+\begin{proof}
+Take two distinct triples $e_1=\{1_a,2,3\}$ and $e_2=\{1_b,2,3\}$, where $1_a,1_b$ are two copies of class $1$ and the three class coordinates $t_1,t_2,t_3$ are distinct indeterminates. The collapsed columns are identical, so $r_M(\{e_1,e_2\})=1$ and the collapsed stress space is spanned by $(1,-1)$. The copy $1_b$ is a degree-one non-representative vertex, so $E_0=\{e_2\}$ and $E_c=\{e_1\}$. Formula (12.8) gives $r_{M^*}(E_0)=1+1-1=1$, and the terminal residual is zero. Hence the original two-column circuit matrix has rank two. This is minimal in the number of edges: one affine-circuit column on three distinct classes is nonzero and has no collapsed stress.\end{proof}
+
+\subsection{Degree-two copy cores as gain graphs}
+
+The copy-core theorem leaves a symbolic residual when some non-representative copies have degree at least two. A further exact reduction is available when every non-representative copy in the terminal core has degree exactly two.
+
+Let $E_c$ be the terminal copy core and let $\Gamma_c$ be the multigraph whose vertices are the labelled triples $e\in E_c$. Each non-representative copy $w$ of degree two, incident with triples $e,f$, gives an edge $ef$ of $\Gamma_c$, labelled by $w$. Distinct copies may give parallel edges. If $c_{w,e}$ denotes the nonzero coefficient of row $w$ in column $e$ of the repeated-coordinate affine-circuit matrix, orient this graph edge from $e$ to $f$ and set
+\[
+ \gamma_w(e,f)=-\frac{c_{w,e}}{c_{w,f}}\in K_c^\times.
+ \tag{12.9}
+\]
+A connected component is balanced if the product of these gains around every cycle is one.
+
+\begin{theorem}[Degree-two copy-core gain formula]\label{thm:copy-gain}
+Suppose every non-representative copy in $E_c$ has degree exactly two. Let $b_c$ be the number of balanced connected components of $\Gamma_c$, counting isolated triple-vertices as balanced. For each balanced component $Q$, let $x^Q\in K_c^{E_c}$ be the factored vector obtained by setting one root coordinate to one and propagating the relations $x_f=\gamma_w(e,f)x_e$ along a spanning tree. Let $X$ be the matrix with these $b_c$ vectors as columns. Then
+\[
+ \boxed{
+ \rank C=|E_0|+|E_c|-b_c+\rank(\bar C_{E_c}X).
+ }
+ \tag{12.10}
+\]
+In particular, the remaining copy-core residual is exactly the rank of the explicit $g\times b_c$ matrix $\bar C_{E_c}X$, not an unrestricted rank oracle on the original repeated-coordinate matrix.
+\end{theorem}
+\begin{proof}
+By the copy-core decomposition, it is enough to calculate the rank of the stacked core matrix $[\bar C_{E_c};R_c]$. For a degree-two copy $w$ incident with $e,f$, its row has exactly two nonzero entries, and its kernel equation is
+\[
+ c_{w,e}x_e+c_{w,f}x_f=0,
+\]
+which is equivalent to $x_f=\gamma_w(e,f)x_e$. Thus $\ker R_c$ is the gain-incidence kernel of $\Gamma_c$. On a connected component, a nonzero solution propagates nonzero values to every vertex; it exists exactly when every cycle gain is one, and is then unique up to one scalar. An unbalanced component has zero kernel. Therefore $\dim\ker R_c=b_c$, the columns of $X$ form a basis of $\ker R_c$, and
+\[
+ \rank R_c=|E_c|-b_c.
+\]
+For any two linear maps $A,B$ with common domain, $\rank(A,B)=\rank B+\rank(A|_{\ker B})$. Applying this with $A=\bar C_{E_c}$ and $B=R_c$ gives
+\[
+ \rank[\bar C_{E_c};R_c]
+ =|E_c|-b_c+\rank(\bar C_{E_c}X).
+\]
+The peeled edges contribute $|E_0|$ by (12.7)--(12.8), proving (12.10).\end{proof}
+
+Every gain factor in (12.9) is a quotient of irreducible differences of class coordinates. Hence balance and the factored columns of $X$ are computable in deterministic polynomial bit time by the same signed-pair-multiset test as in Theorem~\ref{thm:cubic-gain}. The unresolved part is now confined to $\rank(\bar C_{E_c}X)$, a matrix with one column per balanced copy-graph component.
+
+\begin{corollary}[A nonempty copy-core class with full column rank]\label{cor:copy-core-full}
+Assume the hypotheses of Theorem~\ref{thm:copy-gain}. For each balanced component $Q$, let $S_Q$ be the set of coordinate classes whose representative copy occurs in a triple of $Q$. Suppose the sets $S_Q$ are pairwise disjoint and each $Q$ contains a class $i_Q$ whose representative copy occurs in exactly one triple of $Q$. Then
+\[
+ \rank(\bar C_{E_c}X)=b_c,\qquad \rank C=|E|.
+\]
+These conditions are combinatorial and can be checked in $O(|W|+|E|)$ time after gain balance has been decided.
+\end{corollary}
+\begin{proof}
+On a vector $x^Q\in\ker R_c$, every non-representative-copy row vanishes. The collapsed row for class $i$ is the sum of all copy rows in that class. Therefore
+\[
+ (\bar C_{E_c}x^Q)_i
+ =\sum_{e:\,v_i^{\rm rep}\in e\in Q}c_{v_i^{\rm rep},e}x^Q_e.
+ \tag{12.11}
+\]
+For $i=i_Q$, this sum has exactly one term, which is nonzero: all coordinates of a balanced-component gain vector are nonzero, and every affine-circuit coefficient is a difference of distinct class indeterminates. Thus column $Q$ of $\bar C X$ has a nonzero entry in row $i_Q$. Pairwise disjointness of the representative-support sets implies that this row is zero in every other column. The selected rows form a diagonal nonsingular $b_c\times b_c$ minor, so $\rank(\bar C X)=b_c$. Substitute in (12.10).\end{proof}
+
+\paragraph{A four-edge example with a nonempty core.} Take the four triples
+\[
+ e_1=\{1_a,2_a,3_*\},\quad e_2=\{1_a,2_*,4_*\},\quad
+ e_3=\{1_*,3_a,4_*\},\quad e_4=\{2_a,3_a,4_*\},
+\]
+where $1_a,2_a,3_a$ are non-representative copies and starred vertices are representatives. Each non-representative copy has degree two. The copy graph is the tree $e_2-e_1-e_4-e_3$, so $b_c=1$. The collapsed four columns are the four affine-circuit vectors on the four classes; they lie in the two-dimensional kernel of the generic $2\times4$ evaluation matrix and span it, so $r_M(E_c)=2$ and the collapsed stress dimension is two. On the unique copy-graph stress $x^Q$, the class-$1$ collapsed row has only the representative incidence in $e_3$ remaining after the non-representative row for $1_a$ cancels the contributions from $e_1,e_2$. Hence $(\bar Cx^Q)_1=(t_3-t_4)x^Q_{e_3}\ne0$. Formula (12.10) gives $\rank C=4-1+1=4$. Thus the repeated-coordinate matrix has full column rank although the collapsed matrix has a two-dimensional stress space and the copy core is nonempty.
+
+\subsection{A fixed-interface algorithm for noncubic 3-cores}
+
+The cubic gain theorem extends to a 3-core with a fixed number of vertices of degree greater than three. The extension exposes a bounded-size interface matrix; a deterministic identity test for its minors removes the last symbolic-rank oracle when both the number and degrees of exceptional vertices are fixed.
+
+Let $G$ be a bipartite graph of minimum degree at least three. Put
+\[
+ S=\{v\in V(G):\deg_G(v)>3\},\qquad q=|S|,
+\]
+and suppose $q$ and $\Delta=\max_v\deg_G(v)$ are fixed constants. Let $H=G-S$. Every vertex of $H$ has degree three in $G$, so the local cubic coefficients (12.3) apply. A component of $H$ is balanced if its internal gain graph is balanced; tree components are balanced by convention. For each balanced component $Q$, choose a root and let $\rho_v$ be the path-gain from the root to $v$.
+
+For $z\in S$ and a neighbor $v\in H$, write $\eta_z(v)=s_v$ if $z\in L$ and $\eta_z(v)=t_v$ if $z\in R$. Define a matrix $A_G$ with two rows $(z,0),(z,1)$ for every $z\in S$. It has one column for every balanced component $Q$ and one column for every edge $f=zz'$ with both endpoints in $S$. The component column is
+\[
+ (A_G)_{(z,0),Q}=\sum_{e=zv,\ v\in Q}\rho_vc_{v,e},\qquad
+ (A_G)_{(z,1),Q}=\sum_{e=zv,\ v\in Q}\eta_z(v)\rho_vc_{v,e}.
+ \tag{12.12}
+\]
+The column for an internal exceptional edge $f=zz'$ has entries $1,\eta_z(z')$ in the two rows of $z$, entries $1,\eta_{z'}(z)$ in the two rows of $z'$, and zero elsewhere.
+
+\begin{theorem}[Fixed-interface stress characterization]\label{thm:fixed-interface}
+With the notation above, the stress space of $G$ is canonically isomorphic to $\ker A_G$. In particular,
+\[
+ \boxed{\rank J_G=|E(G)|-\nullity A_G.}
+ \tag{12.13}
+\]
+This is an exact characterization for arbitrary overlaps among the exceptional neighborhoods; no common-neighbor hypothesis is required.
+\end{theorem}
+\begin{proof}
+At every vertex of $H$, the local two-moment equations force the three incident stress coefficients to be $\lambda_v c_{v,e}$. Along an edge internal to $H$, the two expressions agree precisely when the vertex scalars propagate by the gain (12.4). In an unbalanced component, a cycle forces every scalar, and hence every incident stress, to vanish. In a balanced component, all scalars are uniquely determined by one scalar $\alpha_Q$, namely $\lambda_v=\alpha_Q\rho_v$. Thus all stresses on edges internal to $H$ and on its boundary are parameterized by one scalar per balanced component. Every edge inside $S$ has its own unconstrained scalar. The only remaining equations are the two local moment equations at each $z\in S$. Substituting these parameters gives exactly the matrix (12.12). Hence its kernel is the full stress space, and rank-nullity proves (12.13).\end{proof}
+
+\begin{theorem}[Polynomial-bit algorithm for fixed exceptional interface]\label{thm:fixed-interface-alg}
+For every fixed pair of constants $(q,\Delta)$, the rank of $J_G$ for graphs in Theorem~\ref{thm:fixed-interface} is deterministically computable in polynomial bit time. The algorithm also returns a polynomial-size arithmetic-circuit description of a basis of the stress space and rank certificates.
+\end{theorem}
+\begin{proof}
+First compute the gain balance of every component of $H$ by the signed factor-multiset test. This takes polynomial bit time and constructs each $\rho_v$ as a quotient of at most $|V|$ linear coordinate differences. There are at most $|V|$ balanced components and at most $q\Delta/2$ edges internal to $S$; hence $A_G$ has $2q$ rows and $O(|V|+q\Delta)$ columns.
+
+Each component column has at most $\Delta$ summands in each row. Clear its denominators by multiplying the entire column by the product of the denominators appearing in its boundary terms; this is a nonzero column scaling and preserves rank. Each resulting entry is an integer polynomial given as a sum of at most $\Delta$ products of $O(q\Delta |V|)$ affine-linear forms with coefficients in $\{0,\pm1\}$. A minor of order $r\leq2q$ therefore has a depth-three representation
+\[
+ P=\sum_{\nu=1}^{K_r}\prod_{j=1}^{D_\nu}\ell_{\nu j},
+ \qquad K_r\leq r!\Delta^r\leq (2q)!\Delta^{2q}=:K,
+ \tag{12.14}
+\]
+where each $\ell_{\nu j}$ is an integer affine-linear form of coefficient $\ell_1$-norm at most two and $D_\nu\leq D=O(q^2\Delta |V|)$. If the chosen version of the PIT theorem is stated for homogeneous forms, homogenize all terms to degree $D$ with one extra variable; this preserves polynomial identity and the coefficient bound. Consequently every integer coefficient of $P$ has absolute value at most
+\[
+ H:=K\,2^D.
+ \tag{12.15}
+\]
+
+Saxena--Seshadhri's deterministic black-box identity test for bounded-top-fan-in depth-three circuits works over every field and has running time $\operatorname{poly}(n,D)D^K$ \cite{saxena2012blackbox}. Its finite-field construction can be used directly once the field has size greater than $2Dn^K$. To obtain an exact bit algorithm over $\mathbb Q$, put $X_0=2Dn^K$ and choose $L=D+\lceil\log_2K\rceil+1$ distinct primes $p_1,\ldots,p_L$ larger than $X_0$. Since $\pi(X_0)\leq X_0$, the largest selected prime is at most the $(X_0+L)$th prime. The Rosser--Schoenfeld bound $p_m=O(m\log m)$ therefore gives $p_i=O((X_0+L)\log(X_0+L))$; a sieve generates these primes in polynomial time, with $O(K\log n+\log D)$-bit values for fixed $K$ \cite{rosser1962approximate}. Their product exceeds $2^L>H$. Run the Saxena--Seshadhri hitting-set test over every $\mathbb F_{p_i}$. If $P=0$ over $\mathbb Z$, every evaluation is zero. If $P\ne0$, some integer coefficient $c$ satisfies $0<|c|\leq H$; if all finite-field tests returned zero, every $p_i$ would divide $c$, contradicting $\prod_i p_i>H$. Thus $P=0$ over $\mathbb Q$ if and only if every finite-field test returns zero. Because $p_i>X_0$, no extension field is needed; every evaluation uses polynomially many bits.
+
+Since $q,\Delta$ are fixed, $K$ is constant, $D=O(|V|)$, and each finite-field test uses polynomially many field operations on $O(\log |V|)$-bit elements. The number of primes is $O(|V|)$, so the bit complexity is polynomial. The rank of a $2q\times m$ matrix is found by testing its $O(m^{2q})$ minors. A nonzero $r$-minor together with zero tests for all $(r+1)$-minors certifies rank $r$.
+
+For witness recovery, choose a nonzero pivot minor $A_{I,J}$. For each nonpivot column $k$, the vector with coordinate $\det(A_{I,J})$ at $k$, coordinates $-\operatorname{adj}(A_{I,J})A_{I,k}$ on $J$, and zero elsewhere lies in $\ker A_G$. These vectors form a basis. Substituting them into the gain-propagation formulas recovers all edge stresses. Their entries are rational arithmetic circuits of polynomial size, with numerator and denominator degrees $O(q^2\Delta |V|)$ and coefficient heights bounded by $2^{O(q^2\Delta |V|)}$. Dense expansion is unnecessary. The finite-field identity-test transcripts give exact zero/nonzero certificates for every pivot minor.\end{proof}
+
+This theorem includes the three-exception boundary cases $c=0$ and $c=1$ whenever the reduced completion graph has a fixed total number of noncubic vertices and fixed maximum degree. It does not cover the general three-exception problem when degrees grow with the input, nor graphs with an unbounded number of noncubic core vertices. It is a fixed-interface polynomial-bit subclass, not a solution of unrestricted CSP-0003.
+
+\begin{corollary}[Polynomial-bit algorithm for bounded balanced copy cores]\label{cor:copy-core-bounded}
+Assume the hypotheses of Theorem~\ref{thm:copy-gain}. If the number $b_c$ of balanced components and the maximum number $\delta$ of representative-copy incidences of any coordinate class in $E_c$ are fixed constants, then $\rank(\bar C_{E_c}X)$, and hence $\rank C$, are deterministically computable in polynomial bit time. A basis of the repeated-coordinate stress space is also recoverable.
+\end{corollary}
+\begin{proof}
+For a balanced component $Q$, the $i$th entry of its column in $\bar C X$ is the sum (12.11), with at most $\delta$ terms. Clear denominators columnwise by multiplying by the product of all gain denominators in that component. Every entry becomes an integer polynomial represented as a sum of at most $\delta$ products of $O(|E_c|)$ coordinate-difference linear forms. A minor of order $r\leq b_c$ is therefore a depth-three circuit with top fan-in at most $r!\delta^r\leq b_c!\delta^{b_c}$, a constant, and degree $O(b_c|E_c|)$. Its coefficient height is bounded by the top fan-in times two to that degree. The finite-field modular PIT construction in the proof of Theorem~\ref{thm:fixed-interface-alg} applies verbatim. Since $b_c,\delta$ are fixed, there are polynomially many minors and each identity test has polynomial bit complexity. A nonzero pivot minor and zero tests for all larger minors give the exact rank.
+
+Theorem~\ref{thm:copy-gain} identifies the terminal-core stress space with
+\[
+ \{\,X\alpha:\alpha\in\ker(\bar C_{E_c}X)\,\}.
+\]
+The copy-leaf decomposition shows that every full stress is zero on $E_0$, and restriction to $E_c$ is an isomorphism onto the terminal-core stress space. A nonzero pivot minor of $\bar C_{E_c}X$, together with its adjugate, therefore gives a basis of the full stress space by zero extension to $E_0$.\\end{proof}
+
+This copy-core reduction is distinct from the graph $3$-core theorem. The grouped Jacobian has two local moment equations per vertex, so degree two can be peeled; the affine-circuit residual has one row equation per copy, so only degree one can be peeled. The two reductions share the same stress-support principle but leave different terminal cores. No equivalence between the remaining copy-core rank and the unrestricted grouped rank is asserted.
+
+\section{Direction-network duality for repeated-coordinate circuits}
+
+The copy-core formulas above have a complementary dual description that works for arbitrary copy degrees. It identifies the remaining symbolic rank with the intersection of two diagonally related graphic cycle spaces.
+
+Let $H=(W,E)$ be a labelled $3$-uniform hypergraph with a class map $\chi:W\to\mathcal I$, and suppose each edge contains one vertex from each of three distinct classes. Work over $K=\mathbb Q(t_1,\ldots,t_h,s_1,\ldots,s_k)$, and assign to every class $\alpha\in\mathcal I$ a distinct coordinate value $\xi_\alpha\in\{t_1,\ldots,t_h,s_1,\ldots,s_k,0,1\}$. For $e=\{w_i,w_j,w_k\}$, where $\chi(w_i)=i$, $\chi(w_j)=j$, $\chi(w_k)=k$, write
+\[
+ c_{w_i,e}=\xi_j-\xi_k,\qquad
+ c_{w_j,e}=\xi_k-\xi_i,\qquad
+ c_{w_k,e}=\xi_i-\xi_j.
+\]
+Thus $\sum_{w\in e}c_{w,e}=\sum_{w\in e}\xi_{\chi(w)}c_{w,e}=0$.
+Define the affine-circuit matrix $C_H\in K^{W\times E}$ by
+\[
+ (C_H)_{w,e}=
+ \begin{cases}
+ c_{w,e},&w\in e,\\
+ 0,&w\notin e.
+ \end{cases}
+\]
+Every column has exactly three nonzero entries. The degree $\deg_H(w)$ is the number of hyperedges containing the labelled copy $w$.
+
+Construct a coloured multigraph $D(H)$ with vertex set $E$. For each copy $w$ of degree at least two, choose a root edge $e_w\in\delta_H(w)$ and add one edge $f=(e_w,e)$ for every $e\in\delta_H(w)\setminus\{e_w\}$, coloured by $\chi(w)$ and oriented from $e_w$ to $e$. Copies of degree zero or one contribute no graph edge. Distinct copies give distinct graph edges, even if their endpoints coincide. Fix the incidence convention
+\[
+ B_{f,e_w}=+1,\qquad B_{f,e}=-1
+ \quad\text{for }f=(e_w,e),
+\]
+with all other entries zero. Thus $B$ has rows indexed by graph edges and columns by $E$. Put
+\[
+ \Lambda=\operatorname{diag}(\xi_{\chi(f)}:f\in E(D(H))),\qquad
+ \mathcal Z(D)=\ker B^t.
+ \tag{13.1}
+\]
+
+\begin{theorem}[Repeated-coordinate cycle-space duality]\label{thm:copy-cycle-duality}
+For every such labelled triple hypergraph, with no restriction on copy degrees,
+\[
+ \boxed{\ker C_H\cong
+ \mathcal Z(D(H))\cap\Lambda^{-1}\mathcal Z(D(H))
+ =\ker B^t\cap\ker(B^t\Lambda).}
+ \tag{13.2}
+\]
+Here $\Lambda^{-1}\mathcal Z(D)$ denotes the preimage $\{y:\Lambda y\in\mathcal Z(D)\}$, not multiplication by an inverse matrix; $\Lambda$ may be singular when a coordinate anchor is zero.
+Consequently, if $m_D=|E(D(H))|=\sum_{w\in W}(\deg_H(w)-1)_+$, then
+\[
+ \boxed{\rank_K C_H
+ =|E|-m_D+
+ \rank_K\begin{bmatrix}B^t\\B^t\Lambda\end{bmatrix}.}
+ \tag{13.3}
+\]
+The isomorphism gives explicit mutually inverse stress/flow witness maps. Degree-zero copies are zero rows of $C_H$ and are discarded. A degree-one copy contributes no edge to $D(H)$, but its circuit row forces the stress coefficient of its unique incident hyperedge to be zero; this is also enforced by the inverse map below.
+\end{theorem}
+\begin{proof}
+For $x\in\ker C_H$, the row equation at a copy $w$ is
+\[
+ \sum_{e\in\delta_H(w)}c_{w,e}x_e=0.
+ \tag{13.4}
+\]
+For each oriented star edge $f=(e_w,e)$ of colour $\chi(w)$, set
+\[
+ y_f=c_{w,e}x_e.
+ \tag{13.5}
+\]
+At a non-root vertex $e$ of this star, its contribution to $(B^ty)_e$ is $-c_{w,e}x_e$. At the root $e_w$, the contribution is
+\[
+ \sum_{e\ne e_w}c_{w,e}x_e=-c_{w,e_w}x_{e_w}
+\]
+by (13.4). Thus, at every hyperedge-vertex $e$, the contribution of the star belonging to copy $w\in e$ is $-c_{w,e}x_e$. Summing over the three copies in $e$ gives
+\[
+ (B^ty)_e=-x_e\sum_{w\in e}c_{w,e}=0,\qquad
+ (B^t\Lambda y)_e=-x_e\sum_{w\in e}\xi_{\chi(w)}c_{w,e}=0.
+\]
+Hence $y\in\ker B^t\cap\ker(B^t\Lambda)$.
+
+Conversely, let $y$ belong to this intersection. For each copy-star $S_w$ and each incident hyperedge $e\in\delta_H(w)$, define $z_{w,e}$ to be the negative of the divergence at vertex $e$ contributed only by the edges of $S_w$. The two equations $B^ty=0$ and $B^t\Lambda y=0$, evaluated at a hyperedge-vertex $e$, give
+\[
+ \sum_{w\in e}z_{w,e}=0,\qquad
+ \sum_{w\in e}\xi_{\chi(w)}z_{w,e}=0.
+\]
+The three classes in $e$ have distinct coordinate values, so the kernel of the $2\times3$ matrix with columns $(1,\xi_{\chi(w)})^t$ is one-dimensional and is spanned by $(c_{w,e})_{w\in e}$. There is therefore a unique $x_e\in K$ such that $z_{w,e}=c_{w,e}x_e$. If a copy $w$ has degree one at $e$, its star has no edges and therefore $z_{w,e}=0$; since $c_{w,e}\ne0$, this forces $x_e=0$, exactly as its degree-one row of $C_H$ requires. For every copy of degree at least two, the sum of the divergences over all vertices of its star is zero, since every star edge has one head and one tail. Hence $\sum_{e\in\delta_H(w)}z_{w,e}=0$, which is exactly (13.4). Degree-zero copies impose no equation. Thus $x\in\ker C_H$. The constructions are inverse: on each non-root star edge (13.5) recovers its flow, and the root divergence is fixed by (13.4). This proves (13.2).
+
+Finally, the nullity of the stacked matrix in (13.3) is the dimension of the intersection in (13.2). Rank-nullity proves (13.3).\\end{proof}
+
+Each colour class of $D(H)$ is a disjoint union of stars: a labelled triple contains only one copy from a given coordinate class, so distinct copies of that class have disjoint incident hyperedge sets. The original matrix $C_H$ has $|W|$ rows, $|E|$ columns and exactly three nonzero entries per column. Its class-label component has encoding length $O((|W|+|E|)\log(g+2))$ bits; including copy identifiers, the full sparse incidence-list input length is $O((|W|+|E|)\log(|W|+g+2))$ bits, where $g$ is the number of indeterminate coordinate labels. The matrix
+\[
+ S_H=\begin{bmatrix}B^t\\B^t\Lambda\end{bmatrix}
+\]
+has $2|E|$ rows, $m_D$ columns and at most four nonzero entries per column, all in $\{0,\pm1,\pm\xi_\alpha\}$. It is formed in $O(|W|+|E|)$ incidence operations from the sparse hypergraph encoding. If there are $g$ distinct indeterminate coordinate labels and $r$ is a minor order, every $r$-minor has degree at most $r$ and integer coefficient height at most $r!$; its number of possible monomials is at most $\binom{g+r}{r}$, which can be exponential. The stress-to-flow and flow-to-stress maps themselves require $O(|W|+|E|)$ field operations and divisions only by the nonzero linear forms $c_{w,e}$. They give compact factored witness conversion, but forming a basis of the stress space still requires the exact rank/kernel of $S_H$. Thus (13.3) replaces the opaque copy-core residual by a sparse, explicit repeated-direction cycle-space intersection, but does not by itself provide a deterministic polynomial-bit rank algorithm for unbounded instances.
+
+For comparison, if every graph edge had its own algebraically independent direction parameter, the generic direction-network theorem identifies the row matroid with the union of two copies of the graphic matroid; Whiteley's theorem gives the corresponding two-forest criterion \cite{whiteley1988matroidunion}. The present network is different: all edges in a colour class share the same coordinate value $\xi_\alpha$, which may be an indeterminate or a fixed anchor. The star-forest property of each colour class does not make these directions independent.
+
+\subsection{The zero/one moment matrix as a pinned repeated-direction network}
+
+Return to Theorem~\ref{thm:delta-moments}. Apply the invertible column sign change that multiplies every $B$-parameter by $-1$, and apply the same sign change to the moment rows. This preserves all rank increments. After this change, each column of $T$ is the usual affine-circuit column restricted to active copy rows
+\[
+ W_A=\{(A,i):i\in I_1\cap I_3\},\quad
+ W_B=\{(B,i):i\in I_2\cap I_3\},\quad
+ W_O=\{(*,i):i\in O\}.
+\]
+The $O$-copy is shared by the $A$- and $B$-columns; when $i\in I_1\cap I_2\cap I_3$, the $A$- and $B$-rows are distinct copies. An endpoint of an ordinary triple not represented by one of these active rows is called pinned. Discard zero rows of $T$, and let $r$ be the number of remaining active copies and $n=|A|+|B|$ the number of ordinary columns.
+
+Construct a pinned coloured multigraph $D_T$ with vertex set $\mathcal E\cup\{0\}$, where $\mathcal E$ is the set of labelled $A$- and $B$-columns and $0$ is a fixed ground vertex. For each active copy $w$ of class $i$ and degree at least two, choose a root column among those incident to $w$ and add a star joining that root to every other incident column, with colour $i$. An active copy of degree one contributes no star edge; its singleton row of $T_0$ forces its incident column coefficient to zero. For every pinned endpoint of class $i$ in a column $e$, add an edge from $e$ to $0$ of colour $i$. Orient each star edge from its root to its leaf and each pin edge from its column vertex to $0$, with incidence entries $+1$ at the tail and $-1$ at the head. Let $B_T$ be this oriented incidence matrix and let $\Lambda_T$ be diagonal with entry $t_i$ on every edge of colour $i$. If $D$ is the total number of incidences of active copies with ordinary columns, the active stars contribute $D-r$ edges and the pinned endpoints contribute $3n-D$ edges. Thus $D_T$ has exactly $3n-r$ edges, including degree-one and pinned cases.
+
+\begin{theorem}[Pinned direction-network form of the $c=0,1$ oracle]\label{thm:moment-direction}
+Let $T_0$ denote the constraint matrix $T$ on its $n$ ordinary columns, after the sign change above. Then
+\[
+ \boxed{\ker T_0\cong
+ \ker B_T^t\cap\ker(B_T^t\Lambda_T).}
+ \tag{13.6}
+\]
+In particular,
+\[
+ \boxed{\rank T_0
+ =n-\dim\bigl(\ker B_T^t\cap\ker(B_T^t\Lambda_T)\bigr).}
+ \tag{13.7}
+\]
+Let $\Theta_T$ denote the isomorphism in (13.6), and for $y$ in the cycle-space intersection let $x(y)=\Theta_T^{-1}(y)$. Define $\mu_j(y)=m_j(x(y))$ using the sign-transformed moment rows. Then the correction is characterized exactly by
+\[
+ \boxed{\begin{array}{ll}
+ c=0:&\displaystyle
+ \delta=2-\rank\bigl(y\mapsto(\mu_0(y),\mu_1(y))\bigr),\\[1ex]
+ c=1,\ C=\{q\}:&\displaystyle
+ \delta=1\ \Longleftrightarrow\
+ \mu_1-t_q\mu_0\text{ vanishes identically on the cycle-space intersection}.
+ \end{array}}
+ \tag{13.8}
+\]
+\end{theorem}
+\begin{proof}
+For a vector $\alpha$ in the row-coordinate space of $T_0$, the equation $T_0^t\alpha=0$ says that, on each ordinary triple $e$, the three heights assigned to its endpoints are collinear as points $(t_i,\alpha_i)$; a pinned endpoint has height zero. Hence there is a unique affine function $f_e(z)=a_e+b_ez$ interpolating the three endpoint heights. At an active copy $w$ of class $i$, all incident functions $f_e$ have the same value at $t_i$. These equalities are exactly the direction-network constraints
+\[
+ (a_e-a_{e'})+t_i(b_e-b_{e'})=0
+\]
+on the star edges of $w$. At a pinned endpoint they are $f_e(t_i)=0$, exactly the constraint on the edge from $e$ to the ground vertex. Conversely, a realization of this pinned direction network defines the active height $\alpha_w$ as the common value $f_e(t_i)$ and assigns height zero to every pinned endpoint; the three points on each ordinary triple are collinear, so $T_0^t\alpha=0$. The constructions are inverse. Thus
+\[
+ \ker T_0^t\cong
+ \ker[\,B_{T,0}\mid\Lambda_TB_{T,0}\,],
+\]
+where $B_{T,0}$ is the incidence matrix with the ground column deleted. Taking dimensions gives
+\[
+ \rank T_0=r-2n+\rank[\,B_{T,0}\mid\Lambda_TB_{T,0}\,].
+\]
+
+For the primal kernel, take $x\in\ker T_0$. On an active-copy star rooted at $e_w$, put flow $c_{w,e}x_e$ on the oriented edge $e_w\to e$ for every non-root $e$. On a pinned endpoint of class $i$ in column $e$, put flow $-c_{i,e}x_e$ on the oriented edge $e\to0$. At each ordinary column vertex, the divergence is the negative of $x_e$ times the sum of its three affine-circuit coefficients, and its $t$-weighted divergence is the negative of $x_e$ times the corresponding first moment. Both vanish. The ground divergence also vanishes because the sum of all divergences in a graph is zero. This defines an element of $\ker B_T^t\cap\ker(B_T^t\Lambda_T)$.
+
+Conversely, for a simultaneous circulation, take at each column vertex the negative divergence contribution from each of its three endpoint stars or pin edges. The two circulation equations say that these three contributions have zero zeroth and first moments. They are therefore a unique scalar multiple of the affine-circuit coefficient triple. The scalar is $x_e$. Summing the endpoint contributions over any active-copy star gives zero, so the resulting $x$ satisfies every row equation of $T_0$. This recovers (13.6). Since the graph has $3n-r$ edges, the nullity of the stacked incidence matrix equals the nullity of $T_0$, yielding (13.7).
+
+For $c=0$, (13.8) is Theorem~\ref{thm:delta-moments} transported through $\Theta_T$. For $c=1$, the extra $z$-column in $\widetilde T$ is zero and the row $m_1-t_qm_0$ is also zero on that coordinate, so it can be deleted; the same transport gives the second equivalence.\\end{proof}
+
+\subsection{The unbounded noncubic 3-core and the general grouped rank}
+
+There is a related exact incidence description for the grouped rank-two completion Jacobian. Let $G=(L,R,E)$ be bipartite, with independent generic coordinates $t_i$ on $L$ and $s_j$ on $R$. Orient every edge from left to right. Let $B$ be the ordinary edge-vertex incidence matrix, with entries $+1$ at the left endpoint and $-1$ at the right endpoint. Define the endpoint-weighted incidence matrix $A$ by, for $e=(i,j)$,
+\[
+ A_{e,i}=s_j,\qquad A_{e,j}=-t_i,
+\]
+and zero elsewhere. Up to invertible sign changes on the right-vertex coordinate rows, the transpose of the normalized rank-two completion Jacobian is
+\[
+ J_G^t\ \sim\
+ \begin{bmatrix}B^t\\A^t\end{bmatrix}.
+\]
+Consequently its stress space has the exact description
+\[
+ \boxed{\ker J_G^t=\ker B^t\cap\ker A^t,\qquad
+ \rank J_G=|E|-\dim(\ker B^t\cap\ker A^t).}
+ \tag{13.10}
+\]
+This is a pair of sparse incidence operators, but unlike the repeated-direction matrix in (13.3), $A$ is not a diagonal rescaling of $B$: the weight at the left endpoint is $s_j$, while the weight at the right endpoint is $t_i$. This endpoint asymmetry is exactly the generic matrix-completion Jacobian, not an ordinary direction network.
+
+At a vertex $v$, the local stress equations are the two moments
+\[
+ \sum_{e\ni v}x_e=0,\qquad
+ \sum_{e=vw}\xi_w x_e=0,
+\]
+where $\xi_w$ is the opposite endpoint coordinate. For distinct generic neighbour coordinates, the local kernel has dimension $\max(0,\deg(v)-2)$. Degree at most two therefore peels, degree three leaves one scalar and permits the multiplicative gain propagation of Theorem~12.2, but degree four or more leaves at least two local degrees of freedom. An unbounded noncubic 3-core is thus an endpoint-weighted incidence-rank problem with growing-dimensional local stress spaces; the scalar gain-balance argument cannot be extended by assigning one gain scalar to each high-degree vertex. The fixed-interface theorem handles fixed $q,\Delta$ by its $2q$-row matrix. When either parameter grows, the minors of the interface matrix have growing top fan-in, and the bounded-top-fan-in PIT no longer yields a polynomial bound.
+
+\begin{proposition}[The smallest noncubic 3-core has two stresses]\label{prop:k34-stress}
+Among simple bipartite graphs with minimum degree at least three and at least one vertex of degree greater than three, the smallest example by number of vertices is $K_{3,4}$ (up to swapping the sides). Its rank-two completion Jacobian has rank $10$ and a two-dimensional stress space:
+\[
+ |E(K_{3,4})|=12,\qquad
+ \rank J_{K_{3,4}}=2(3+4-2)=10,\qquad
+ \dim\ker J_{K_{3,4}}^t=2.
+\]
+In particular, a rule assigning at most one stress dimension to a connected noncubic 3-core is false.
+\end{proposition}
+\begin{proof}
+For a simple bipartite graph with minimum degree at least three, both parts have size at least three. If the graph is noncubic, one part has size at least four, so there are at least seven vertices. With exactly seven vertices the part sizes are three and four; every vertex on the four-vertex side must be adjacent to all three vertices on the other side, forcing $K_{3,4}$. This proves minimality. The complete observation map for $K_{3,4}$ is the generic $3\times4$ matrix of rank at most two. The smooth rank-two determinantal variety has dimension $2(3+4-2)=10$, which is the Jacobian rank at a generic rank-two point. Since there are twelve observed entries, the stress dimension is two.\\end{proof}
+
+The grouped exceptional rank $H_*$ for four or more exceptional groups is, by Theorem~11.2, the rank of a normalized rank-two completion Jacobian on its incidence graph $\Gamma$. Thus (13.10) applies to that general grouped rank, but does not compute it: it is the original endpoint-weighted incidence rank problem. The repeated-direction duality (13.2) applies to the affine-circuit copy matrix in the three-exception quotient; it does not turn the endpoint-weighted matrix in (13.10) into a diagonal rescaling of an incidence matrix. No reduction from the general BCDZ potential matroid $P_{2,2}$ to the repeated-direction network is established. Tyomkyn's linear-representability implication remains conditional on representability of that specific potential matroid; the global Mason maximality counterexample does not settle it.
+
+The network in Theorem~\ref{thm:moment-direction} has a concrete finite representation. Its incidence matrix has $3n-r$ rows and $n+1$ columns; the stacked matrix has $2(n+1)$ rows, at most four nonzeros per column, and entries $0,\pm1,\pm t_i$. The moment functionals are recovered from a simultaneous circulation by reading the three endpoint divergences at each column, dividing by one nonzero coefficient $t_j-t_k$, and applying the explicit rows $m_0,m_1$ or $m_1-t_qm_0$. Thus the field is exactly $\mathbb Q(t_1,\ldots,t_h)$, no factor oracle or hidden basis is used, and witness conversion has rational-function degree at most one for the local stress coordinates before the final moment evaluation. The deterministic polynomial-bit problem is now precisely the rank/functional-image problem for this repeated-direction network. Its minors have unbounded top fan-in when $n$ grows, so the bounded-top-fan-in PIT used in the fixed-interface theorem does not apply. No deterministic polynomial-bit algorithm for the unrestricted $c=0,1$ case is claimed.
+
+A randomized polynomial-bit baseline is immediate and does not use a rank oracle. For $T_0$ and its moment augmentation $T_+=\begin{bmatrix}T_0\\M\end{bmatrix}$, every minor of order $s$ has degree at most $2s$ in the $t_i$ and coefficient height at most $s!6^s$. Choose the $t_i$ independently and uniformly from $\{1,\ldots,N\}$ and compute both specialized ranks over $\mathbb Q$ by fraction-free elimination. A nonzero generic maximal minor of either matrix vanishes with probability at most its degree divided by $N$; hence, with $N\geq 4(n+2)/\varepsilon$, both ranks are simultaneously correct with probability at least $1-\varepsilon$. The specialized entries have $O(\log N)\) bits and all intermediate minors have $O(s(\log s+\log N))$ bits, so the bit cost is polynomial. The output is a Monte Carlo value of $\delta$; a specialized kernel basis is not a basis over $\mathbb Q(t)$, and a rank drop at a sample is not a certificate of generic dependence. This does not derandomize the requested oracle.
+
+\subsection{A minimal failure of independent-direction sparsity}
+
+\paragraph{Case-specific randomized baseline.} The two-row augmentation described immediately above is the $c=0$ test: here $C=\varnothing$ and $\widetilde T=T_0$. For $c=1$ with $C=\{q\}$, the correct rank comparison is between $T_0$ and $[T_0;m_1-t_qm_0]$; the extra zero column of $\widetilde T$ and its zero entry in $m_1-t_qm_0$ are deleted first. The same degree, coefficient-height and Schwartz--Zippel bounds apply, since the single added row has entries of degree at most two and at most six monomials. Thus both boundary cases have a polynomial-bit Monte Carlo rank-increment algorithm, but neither has a deterministic derandomization here.
+
+\begin{proposition}[A $(2,2)$-tight repeated-direction network with a rank drop]\label{prop:repeated-direction}
+The eight-edge hypergraph of Proposition~\ref{prop:repeated} produces a coloured direction graph $D$ with eight vertices and fourteen edges. Its underlying multigraph is $(2,2)$-tight and is the union of two spanning trees, but its repeated-direction matrix
+\[
+ \begin{bmatrix}B^t\\B^t\Lambda\end{bmatrix}
+\]
+has rank $13$, not $14$. Its cycle-space intersection in (13.2) is one-dimensional. The example is minimal in the number $h$ of coordinate classes for the two-pair repeated-coordinate dependence pattern of Proposition~\ref{prop:repeated}: $h=7$ is necessary and attained.
+\end{proposition}
+\begin{proof}
+Write the eight hyperedge-vertices as $e_1,e_2,e_3,e_4,p_4,p_5,p_6,p_7$, where $e_1,\ldots,e_4$ are the four ordinary triples and $p_i=\{i,u,v\}$. The pin anchors have fixed coordinate values $\xi_u=0$ and $\xi_v=1$; the remaining colour labels carry the corresponding independent $t_i$. The coloured graph has the following edges:
+\[
+\begin{array}{c|l}
+\text{colour}&\text{edges of }D\\ \hline
+1&e_1e_3,\ e_2e_4\\
+2&e_1e_2\\
+3&e_1e_2\\
+4&e_3e_4,\ e_3p_4\\
+5&e_3e_4,\ e_3p_5\\
+u&p_4p_5,\ p_4p_6,\ p_4p_7\\
+v&p_4p_5,\ p_4p_6,\ p_4p_7
+\end{array}
+\tag{13.9}
+\]
+There are fourteen edges. They partition into the two spanning trees
+\[
+\begin{aligned}
+T_1={}&\{e_3e_4,e_3p_4,p_4p_5,p_4p_6,p_4p_7,e_1e_3,e_1e_2\},\\
+T_2={}&\{e_3e_4,e_3p_5,p_4p_5,p_4p_6,p_4p_7,e_2e_4,e_1e_2\},
+\end{aligned}
+\]
+where parallel edges are distinguished by colour. Thus the graph is $(2,2)$-tight. More generally, for any subset $F$ of hyperedge-vertices, the number of induced direction edges is at most
+\[
+ \sum_w\max(0,\deg_F(w)-1)
+ \leq 3|F|-|W_F|
+ \leq 2|F|-2,
+\]
+where $W_F$ is the set of copy-vertices incident with $F$ and the last inequality is the $(1,2)$-sparsity of $H_G$ from Proposition~\ref{prop:repeated}. Hence every induced subgraph satisfies the $(2,2)$ count.
+
+The affine-circuit matrix of Proposition~\ref{prop:repeated} has rank seven and eight columns, so its stress space is one-dimensional. The isomorphism (13.2) therefore makes the cycle-space intersection one-dimensional and the stacked incidence rank $14-1=13$. If the fourteen directions were independent generic directions, Whiteley's two-graphic-matroid union theorem would instead give rank fourteen from the two-tree partition. The repeated coordinate labels invalidate that replacement. Proposition~\ref{prop:repeated}, whose final paragraph proves $h\geq7$ for this two-pair dependence pattern, establishes the claimed minimality.\\end{proof}
+
+The result does not prove that the repeated-direction rank problem is NP-hard or that a deterministic polynomial-bit algorithm is impossible. It proves a narrower boundary: ordinary $(2,2)$-sparsity, even together with an explicit partition into two spanning trees and star-forest colour classes, is not a sufficient rank criterion once directions are repeated by coordinate class.
+
+\section{Formal verification and limitations}
+
+No Lean formalization or kernel receipt accompanies this manuscript. The proofs are written field-linear arguments. The fixed-interface algorithm uses the published Saxena--Seshadhri bounded-top-fanin identity-test theorem, with an explicit coefficient-height and modular-lifting conversion to bit complexity. The new direction-network dualities are proved by explicit stress/flow maps and do not use a symbolic-rank oracle; they characterize the unrestricted copy and $c=0,1$ residuals but do not derandomize their rank computation. The BCDZ potential theorems are deterministic and polynomial-bit: their independence tests reduce to (1,2)-sparsity hypergraph pebble games and Edmonds' matroid-union algorithm. Theorem 1.1 proves $r_P=r_{\rm BR}$ when every right support has size at most three; Theorem 1.2 extends this equality to at most two arbitrary-dimensional local sections, with all remaining supports of size at most three. Neither theorem establishes global representability of $P_{2,2}$ or handles three or more arbitrary-dimensional local sections. The rank-two Jacobian statement and its equivalence with algebraic independence are inherited from the characteristic-zero model of the original problem.
+
+The manuscript has not received independent mathematical review or formal/model-alignment review. Prior-art assessment is partial. The cubic-core, copy-core, fixed-interface and direction-network arguments are written proofs only and have not been independently reviewed or formally checked. The comparison with Whiteley's generic independent-direction matroid-union theorem is limited to the exact scope stated in §13; it does not apply to repeated coordinate directions. No PDF has been built, no external submission has been made, and no claim of problem resolution or priority is advanced.
+
+\section{Conclusion}
+
+The three-exception coupled quotient has an exact arbitrary-overlap formula and a necessary-and-sufficient moment test for its affine-motion correction. The correction vanishes for at least two common neighbours; for zero or one common neighbour, the unrestricted moment rank remains open. Sections 13.1--13.2 give exact repeated-direction cycle-space characterizations for arbitrary copy degrees and for the pinned $c=0,1$ moment matrix; they do not give a deterministic polynomial-bit rank algorithm for unbounded colour multiplicities. A minimal h=7 two-pair example shows that even a $(2,2)$-tight direction graph partitionable into two spanning trees can lose rank when directions repeat. Theorems 1.1 and 1.2 prove exact BCDZ-potential/completion rank equality and deterministic polynomial-bit matroid-union algorithms for line sections and for at most two arbitrary-dimensional local sections. Proposition 1.1 shows that the maximizing subspace need not be coordinate-supported, even at $m=n=6$; this is not a nonrepresentability certificate. These BCDZ equalities do not establish global representability of $P_{2,2}$: three or more arbitrary-dimensional local sections remain outside the two-block theorem. The deterministic completion algorithms from earlier sections remain available for the nested-incidence class, at most two exceptional vertices, degree-two copy cores with fixed interface parameters, and reduced graphs whose 3-core has a fixed number of bounded-degree noncubic vertices. The 3-core theorem gives an exact rank for cubic cores by gain balance. For unbounded noncubic 3-cores, the stress space is an endpoint-weighted incidence-kernel intersection; $K_{3,4}$ is the smallest noncubic simple 3-core and has stress dimension two, so a scalar gain per connected component is insufficient. For four or more exceptional groups, all coordinate-root spaces and their sum have deterministic polynomial-bit bases, but the grouped exceptional rank remains exactly a normalized rank-two completion Jacobian on an incidence graph, equivalently a two-axis bipartite rigidity matrix. The padding theorem makes its rank problem polynomial-time equivalent to unrestricted CSP-0003; it does not solve it. Tyomkyn's 2026 result refutes global Mason maximality, but global representability of the specific BCDZ potential matroid remains open. The complete $K_{4,4}$ example shows that the two-axis placement is not Laman-generic, and independent edge sets obey a necessary $(2,4)$ count. No hardness or impossibility result is claimed.
+
+\section*{Contributions and provenance}
+
+This is an AI-assisted mathematical working manuscript prepared under direct human research direction. The exact mathematical claims and their limitations are stated above; the author byline remains pending and no human authorship or affiliation is inferred.
+
+\begin{proposition}[Minimal failure of the two-contraction extension to three exceptional blocks]\label{prop:three-block-boundary}
+Let $m=4$, $n=3$, and let $E_1=E_2=E_3=[4]$. Then $C_{\rm col}=\ker[1;t_i]$ has dimension two and $V_1=V_2=V_3=C_{\rm col}$. Consequently
+\[
+ \boxed{\Phi(E)=2,\qquad r_P(E)=r_{\rm BR}(E)=10.}
+\]
+The two-contraction formula of Theorem~\ref{thm:potential-two-blocks} cannot be extended by simply choosing two of the three exceptional blocks and ignoring the third: here $J_3=\varnothing$, so that formula would give $\Phi=0$.
+\end{proposition}
+\begin{proof}
+For any $U\leq C_{\rm col}$ the potential objective is
+\[
+ -2\dim U+\sum_{j=1}^3\dim(U\cap V_j)
+ =-2\dim U+3\dim U=\dim U.
+\]
+It is maximized uniquely at $U=C_{\rm col}$, giving $\Phi=2$. There are twelve observed entries, so $r_P(E)=12-2=10$.
+
+For the generic completion Jacobian, the stress domain after the three right-vertex local equations is $C_{\rm col}^3$. The remaining left-vertex equations are the map
+\[
+ (u_1,u_2,u_3)\longmapsto
+ (u_1+u_2+u_3,\ s_1u_1+s_2u_2+s_3u_3)
+ \quad\text{from }C_{\rm col}^3\text{ to }C_{\rm col}^2.
+\]
+The scalar $2\times3$ coefficient matrix has rank two because the $s_j$ are distinct indeterminates. Tensoring with the two-dimensional space $C_{\rm col}$ gives rank four and nullity $6-4=2$. Hence the Jacobian stress dimension is two and $r_{\rm BR}(E)=12-2=10$.
+
+At least three exceptional blocks are necessary for this failure, since Theorem~\ref{thm:potential-two-blocks} covers one or two arbitrary-dimensional blocks. A local section of dimension at least two requires support size at least four in an $[m,m-2]$ MDS code, so $m\geq4$. The example attains both lower bounds with $(m,n)=(4,3)$ and is minimal for this common-block obstruction.\\end{proof}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
