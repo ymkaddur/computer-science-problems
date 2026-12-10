@@ -1,0 +1,8 @@
+# Raz — exponential lower bounds for noncommutative circuits
+
+- **Primary source:** Ran Raz, *Exponential Lower Bounds for Non-Commutative Circuits*, ECCC TR26-359, revision 1 accepted 9 December 2026 at 17:09, https://eccc.weizmann.ac.il/report/2026/359/ .
+- **RECENT48 status:** qualifies at the 10 December 2026 F5 cut because the substantive revision falls inside the preceding 48 hours.
+- **Exact results read:** for every field, every `n>=2`, and every even degree `d`, an explicit `n`-variable degree-`d` noncommutative polynomial requires noncommutative circuit size `n^Omega(d)`; noncommutative determinant and permanent require `2^Omega(n)`. The report transfers these to arithmetic functions over free noncommutative rings through the cited Raz reduction.
+- **Proof architecture read:** circuit homogenization; balanced interval decomposition of the coefficient tensor; flattening-rank wire factorization; compatible Euclidean tensor prices; high price of the explicit tensor; upper price of each summand; ordinary-sum inequality. The displayed quantitative conclusion is `s >= n^(d/6)/d^(2+3 pi)` before asymptotic simplification.
+- **Portfolio boundary:** this externally resolves a long-standing noncommutative circuit-lower-bound problem outside the current CSP roster. It does not solve commutative PIT (CSP-0051 or CSP-0082), construct a hitting set, or transfer through abelianization without additional work.
+- **Audit debt:** full independent checking of the imported Euclidean-price theorem, balanced decomposition, ordinary-sum price inequality, determinant/permanent embedding, and free-ring reduction.

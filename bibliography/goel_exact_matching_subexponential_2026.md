@@ -1,0 +1,7 @@
+# Goel — deterministic subexponential Exact Matching and low-degree PIT
+
+- **Primary source:** Dave Goel, *Deterministic Exact Matching in Subexponential Time*, arXiv:2612.04427v1, https://arxiv.org/abs/2612.04427 ; manuscript version 2.20 dated 1 December 2026.
+- **Exact results read:** conditional on the cited November 2026 permanent lower bound, low-degree integer PIT and Exact Matching on general graphs admit deterministic `2^(n^o(1))`-type algorithms; the matching result includes witness recovery and extends to polynomially bounded integer weights and polynomial-order finite abelian label groups.
+- **Reduction used by F5:** Proposition 3.1 constructs, in polynomial time, a division-free integer circuit of polynomial encoding length, degree at most `n/2`, and coefficients in `{-1,0,1}` whose polynomial is nonzero exactly when a perfect matching with the prescribed label sum exists. Therefore polynomial-time CSP-0051 would imply polynomial-time CSP-0049.
+- **Scope:** the source does not give polynomial time and does not solve deterministic NC perfect matching. Its quantitative time theorem depends on the stated permanent lower-bound premise; its reported formal verification scope and the running-time analysis remain distinct.
+- **Audit debt:** full independent audit of the permanent premise, reconstruction lemma, group-ring Pfaffian circuit, witness self-reduction, and bit/time analysis.
