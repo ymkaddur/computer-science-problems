@@ -1,6 +1,6 @@
 # Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure
 
-**Version:** 0.7 working paper, 10 December 2026.
+**Version:** 0.8 working paper, 10 December 2026.
 **Linked problem:** CSP-0003.
 **Byline:** UNKNOWN / BYLINE_PENDING.
 **Proof:** WORKING_PROOF. **Lean:** NONE. **Independent review:** NONE. **Prior art:** PARTIAL. **PDF:** PDF_PENDING. **External status:** NOT_SUBMITTED.
@@ -20,6 +20,32 @@ For c=0,1, the moment constraint matrix is separately represented by a pinned re
 The h=7 two-pair example induces a (2,2)-tight direction graph partitionable into two spanning trees but with repeated-direction rank 13 rather than 14. It is minimal in the number of generic coordinate classes for that pattern, with two fixed pin anchors 0 and 1. This falsifies direct substitution of Whiteley's independent-direction two-forest criterion.
 
 The unbounded noncubic 3-core is an endpoint-weighted incidence-kernel intersection, not the repeated-direction diagonal rescaling. K_{3,4} is the smallest noncubic simple 3-core and has stress dimension two. The grouped rank remains equivalent to the original rank-two completion Jacobian and hence to unrestricted CSP-0003 by the existing padding reduction. Li's 2026 unit-norm tight-frame Rado theorem is cited as methodological precedent only; its hypotheses do not match CSP-0003. BCDZ P_{2,2} representability remains open; Tyomkyn's representability theorem is conditional on that premise, and the global Mason maximality refutation does not settle it.
+
+## v0.8 — exact BCDZ potential on line sections
+
+For the generic [m,m-2] MDS code C_col=ker([1; t_i]), put V_j=C_col intersect K^{E_j}. If every column support has size at most three, each V_j is zero or a line. Let v_j generate the nonzero line for the three-element supports, and let M be their one-dimensional affine-circuit matroid. The exact identity is
+
+    Phi(E) = |J_3| - r_(M union M)(J_3),
+    r_P(E) = |E| - |J_3| + r_(M union M)(J_3)
+           = r_BR(E).
+
+In particular, for any fixed choice of at most three allowed row coordinates T_j per column, the restriction of P_{2,2}(m,n) to the ground set union_j(T_j x {j}) is represented by the generic rank-two completion Jacobian.
+
+The proof has two parts. First, for line subspaces, maximizing -2 dim U + sum_j dim(U intersect V_j) is exactly the matroid-union deficiency max_I(|I|-2 r_M(I)). Second, the generic rank-two completion stress matrix after eliminating each degree-three right vertex is [V; V diag(s_j)]; its generic column matroid is M union M because determinant coefficients are indexed by the partition of columns between the two blocks.
+
+Theorem 1.2 extends this to at most two arbitrary-dimensional exceptional sections V_1,V_2, with every other V_j a line or zero. It proves
+
+    Phi(E) = |J_3| - r_((M/V_1) union (M/V_2))(J_3).
+
+For a fixed set I of line columns, the best potential subspace is W_I=span(v_j:j in I): adding any further directions changes the objective by at most -a-b+2c≤0, where a,b are the new dimensions from V_1,V_2 and c their common quotient dimension. The resulting objective is |I|-r_(M/V_1)(I)-r_(M/V_2)(I). On the completion side, quotient W⊕W by the injective sum of the two exceptional graphs {(u,s_1u):u in V_1} and {(u,s_2u):u in V_2}. The remaining line columns become (v_j mod V_2, z_j(v_j mod V_1)) with independent z_j=(s_j-s_2)/(s_j-s_1), whose generic matroid is the union of the two contracted matroids.
+
+Each contraction oracle is formed explicitly. Choose two anchor coordinates p_a,q_a in the exceptional support E_{j_a}; the |E_{j_a}|-2 circuit vectors on triples {p_a,q_a,r} form a basis B_a of V_a. Then r_(M/V_a)(I)=r_{\hat M}(B_a union I)-|B_a|. Thus independence is exactly (1,2)-sparsity of the augmented labelled triple hypergraph. The same pebble-game oracle and Edmonds union algorithm give a deterministic polynomial-bit algorithm. This extends the BCDZ potential-equality result to the complete at-most-two-arbitrary-exception family already treated by the paper's earlier completion algorithm; it does not cover three or more arbitrary-dimensional sections.
+
+This yields a deterministic polynomial-bit algorithm: form the 3-uniform hypergraph of right-neighbourhood triples; test its one-dimensional affine-circuit matroid by the (1,2)-sparsity hypergraph pebble game; compute the union of two copies by Edmonds' augmenting-path matroid-union algorithm. The min-max obstruction I gives the maximizing subspace U_I=span(v_j:j in I), the exact Phi, and a compact dependence certificate. The computation uses only the incidence list and integer counts; it does not perform symbolic Gaussian elimination, PIT or generic-field specialization. Determinant degrees and coefficient heights remain polynomial (degree at most 2r and height at most r! 2^r), but the algorithm does not expand them.
+
+This does not extend to supports of size four or more: then dim V_j can be at least two and all basis directions in a single block share the same scalar s_j. The generic determinant argument no longer gives ordinary matroid union. Global representability of P_{2,2} and unrestricted CSP-0003 remain open. The max-degree-three completion algorithm was already included in the earlier at-most-two-exception family; v0.8 identifies its exact BCDZ-potential equality mechanism rather than claiming a new unrestricted graph family.
+
+The minimal two-line example has m=5,n=6, with triple supports S1={1,2,3} repeated three times and S2={3,4,5} repeated three times. Its unique potential maximizer is V1+V2, not a coordinate-supported subspace; Phi=2 while the best coordinate-supported value is 1. Adding an unused sixth row gives the same counterexample at m=n=6. This is not an Ingleton violation or a nonrepresentability proof: the line-section theorem gives r_P=r_BR=16 on this example.
 
 The manuscript proves an exact arbitrary-overlap formula for the three-exception quotient in rank-two generic matrix completion. It first expresses the coupled intersection through three affine-circuit ranks and an affine-motion correction of dimension at most two, then absorbs that correction into a second glued circuit rank with two anchor pairs, giving `dim(S_A intersect S_B)=r_A+r_B-r_Delta`. The correction is characterized by necessary-and-sufficient rank-increment tests for `c=0,1`; these are exact but still require symbolic ranks. For `c>=2`, `delta=0`. A further nested-incidence condition gives a deterministic polynomial-bit three-exception algorithm through three `(1,2)`-sparsity matroid ranks. The earlier at-most-two-exception matroid-union algorithm is retained with its precise degree assumptions.
 

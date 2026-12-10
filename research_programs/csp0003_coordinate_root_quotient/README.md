@@ -26,3 +26,32 @@ For the unrestricted rank-two completion Jacobian, the stress space is the inter
 The multi-exception grouped rank remains the original rank-two completion Jacobian on its incidence graph and is polynomial-time equivalent to unrestricted CSP-0003 by the already established padding reduction. This network representation is not a deterministic rank algorithm. The BCDZ potential matroid P_{2,2} is not represented by the new copy-network theorem. Tyomkyn's linear-matroid-product theorem gives a sufficient implication conditional on representability of that specific P; global Mason maximality has been refuted but the P=BR question remains open. Li's 2026 unit-norm tight-frame Rado theorem is a methodological precedent only; its frame and norm constraints prevent direct transfer.
 
 The cycle-space duality is retained as a proved written structural result after explicit sign, root, multiplicity, degree-zero and degree-one audit. It is not independently reviewed or formally verified. No deterministic polynomial-bit algorithm is claimed for the general c=0,1 oracle, unbounded copy-core, unbounded endpoint-weighted 3-core, grouped rank or CSP-0003.
+## G4 v0.8 — BCDZ potential equals completion for line sections
+
+Let C_col=ker([1; t_i]) be the generic [m,m-2] MDS code and V_j=C_col intersect K^{E_j}. If every column support has size at most three, each V_j is zero or a line. For each three-element support choose its affine-circuit generator v_j and let M be the vector matroid of these generators. Then
+
+    Phi(E)=|J_3|-r_(M union M)(J_3),
+    r_P(E)=|E|-|J_3|+r_(M union M)(J_3)=r_BR(E).
+
+Thus, for any fixed allowed triple T_j in each column, the restriction of the BCDZ potential matroid to the union of those column supports is linearly represented by the generic rank-two completion Jacobian.
+
+The potential identity follows because dim(U intersect V_j) is 1 exactly when v_j lies in U; maximizing over U is the deficiency max_I(|I|-2r_M(I)). The completion identity follows by eliminating each degree-three right-vertex stress into one scalar lambda_j. The remaining left-vertex stress equations form [V;V D_s]. Its generic column matroid is the union of two copies of M: a determinant minor has a nonzero coefficient at monomial product_{j in I_2}s_j exactly when the selected columns partition into two M-independent sets.
+
+This is an effective deterministic polynomial-bit algorithm. The input is the bipartite incidence list. The M independence oracle is the (1,2)-sparsity test on the 3-uniform neighbourhood hypergraph, by Jordán-Kaszanitzky's one-dimensional affine-rigidity theorem; Streinu-Theran's hypergraph pebble game supplies a deterministic polynomial-time implementation. Edmonds' matroid-union algorithm computes the two-fold union rank and returns a min-max obstruction I. The subspace U_I=span(v_j:j in I) attains Phi. No symbolic Gaussian elimination, PIT, field specialization, generic-rank oracle or submodular optimization is hidden in the algorithm. Its decisions depend only on integer incidence data. A dependence certificate is the min-max set I; the explicit stress nullity is q-r_(M union M).
+
+The algorithmic family |E_j|<=3 was already covered by the earlier at-most-two-exception completion theorem. The new result identifies the exact BCDZ potential-equality mechanism and supplies a matroid-union certificate; it does not enlarge the unrestricted CSP-0003 family.
+
+The coordinate-support shortcut is false. For m=5,n=6, take three columns with support S1={1,2,3} and three with support S2={3,4,5}. The two coordinate sections V1,V2 are independent lines. Their span U=V1+V2 is the unique maximizer and Phi=2, whereas every coordinate-supported subspace achieves at most one. This is minimal within the two-distinct-3-support-line family: m>=5 is needed for the union of the supports to exceed four, and p,q>=3 (hence n>=6) are needed for a strict gap. Adding an unused sixth row gives the same example at m=n=6. It is not an Ingleton violation: on this instance r_P=r_BR=16 and two explicit stresses are given in the paper.
+
+This result does not determine global representability of P_{2,2}. If any |E_j|>=4, then V_j may have dimension at least two, and multiple basis directions in the same block share the same scalar s_j. The ordinary two-fold matroid-union determinant argument no longer applies. Global BCDZ representability, general grouped rank, unbounded copy-core rank, the pinned c=0,1 oracle and CSP-0003 remain open.
+
+### Two arbitrary-dimensional exceptional sections
+
+Theorem 1.2 removes the line restriction for at most two columns. If V_1,V_2 are the two exceptional local sections and all other nonzero V_j are lines Kv_j, then
+
+    Phi(E)=max_I (|I|-r_(M/V_1)(I)-r_(M/V_2)(I))
+          = |J_3|-r_((M/V_1) union (M/V_2))(J_3).
+
+For fixed I, W=span(v_j:j in I) is an optimal potential subspace: any extra directions from U intersect V_1 and V_2 in quotient dimensions a,b with common part c, and change the objective by at most -a-b+2c≤0. For the Jacobian stress map, quotient Wambient⊕Wambient by the two exceptional graph subspaces. The remaining line columns become (v_j mod V_2, z_j(v_j mod V_1)), with independent z_j=(s_j-s_2)/(s_j-s_1); hence their column matroid is the union of the two contractions.
+
+The contraction M/V_a is computed without a field-rank oracle. Choose anchors p_a,q_a in E_{j_a}; the circuit triples {p_a,q_a,r} for r in E_{j_a}\\{p_a,q_a} form an explicit basis B_a of V_a. Then r_(M/V_a)(I)=r_{\hat M}(B_a union I)-|B_a|, so independence is exactly (1,2)-sparsity of the augmented triple family. Run the same deterministic pebble-game test and Edmonds union algorithm. The total number of augmented triples is at most |J_3|+m. This proves potential/completion equality and a polynomial-bit algorithm on the entire at-most-two-arbitrary-exception family; that completion family was already present in the earlier manuscript, so the new contribution is its BCDZ potential representation and certificate. Three or more arbitrary-dimensional local sections remain open.
