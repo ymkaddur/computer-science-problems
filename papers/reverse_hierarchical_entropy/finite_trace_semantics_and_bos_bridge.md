@@ -165,6 +165,22 @@ For either child,
  \tag{3.8}
 \]
 
+The kernel-checked finite form keeps the rejection tail explicit. For every integer \(L\ge0\),
+
+\[
+ \sum_{g=0}^{L-1}(1-a_U)^g a_U+(1-a_U)^L=1.
+ \tag{3.8a}
+\]
+
+This finite polynomial identity is enough to isolate the only analytic limit in (3.8). If \(0<a_U\le1\), then
+
+\[
+ (1-a_U)^L\le\frac{1}{1+La_U}.
+ \tag{3.8b}
+\]
+
+Indeed, \(1/(1-a_U)\ge1+a_U\), while Bernoulli's inequality gives \((1+a_U)^L\ge1+La_U\); inversion preserves the displayed order because all terms are positive. Given any \(\eta>0\), choosing \(L\) with \(1+La_U\ge1/\eta\) makes the tail at most \(\eta\). Thus the finite identity implies the countable geometric normalization for every positive selected parent, while a zero-mass parent is never selected. No uniform lower bound on \(a_U\) is used.
+
 Therefore the total mass of all traces with selected parent \(U\) is
 
 \[
@@ -735,7 +751,7 @@ The complete-trial law follows from the trace weights (3.4), finite concatenatio
 
 ### 9.1 Init-only kernel coverage
 
-Two accompanying Lean 4.33.1 modules now kernel-check the finite core without importing Mathlib probability, `Fintype.card`, a measure library, or the external BOS formalization:
+Three accompanying Lean 4.33.1 modules now kernel-check the finite core without importing Mathlib probability, `Fintype.card`, a measure library, or the external BOS formalization:
 
 1. `FiniteTraceKernel.lean` checks the deterministic execution of complete selected-parent traces, including every rejection self-loop, the accepted/one counter invariant, the terminal private bit and exact ordinary trace length. It also checks a generic normalized finite-law calculus after the written first-hit reduction, finite ranked product factorization, the exact remaining-trial decrement, and scaled terminal-plus-tail risk inequalities.
 2. `LiteralStateBOS.lean` checks an explicit list code with decode-after-encode, the triangular count
@@ -743,15 +759,20 @@ Two accompanying Lean 4.33.1 modules now kernel-check the finite core without im
    |\mathcal T_m|=m(m+1)/2,
    \]
    the literal heterogeneous hierarchy slot count, compilation to `Fin S`, and exact simulation of a semantic binary-private-coin transition and fixed decoder on the compiled carrier.
+3. `ConcreteScheduleRisk.lean` instantiates the actual schedules (d_r,m_r,N_r,P_r,B_r), proves their literal hierarchy cardinality, defines the real same-layer/next-layer/final-output finish operation, and proves the shared-register no-wrap invariant. It also checks the exact remaining-trial decrement on all boundary cases, the finite first-hit identity
+   \[
+   \sum_{g=0}^{L-1} r^g(1-r)+r^L=1,
+   \]
+   in abstract nonnegative-weight form, and a single all-laws deterministic threshold for terminal risk plus unfinished mass.
 
-The bounded receipt `G5-C5-CSP0008-KERNEL-0001` records exit code zero under one thread, 768 MiB internal and cgroup memory limits, no swap, 27 seconds CPU and 28 seconds wall time. None of its checked declarations depends on `sorryAx`. The exact declaration-to-proof map and the axiom lists are preserved in the edition's formalization-scope record and receipt.
+The bounded receipts `G5-C5-CSP0008-KERNEL-0001` and `G5-C5-CSP0008-KERNEL-0002` record exit code zero under one thread, 768 MiB internal and cgroup memory limits, no swap, 27 seconds CPU and 28 seconds wall time. None of their checked declarations depends on `sorryAx`. The exact declaration-to-proof maps and axiom lists are preserved in the edition's formalization-scope record and receipts.
 
-This is component verification, not an end-to-end formal certificate of Theorem 1.1. The kernel does not yet instantiate the abstract weight algebra with nonnegative real probabilities, sum the countably many rejection gaps, formalize the entropy coin `h(k/m)`, prove the plug-in bias or Hoeffding/Markov inequalities as probability theorems, construct the complete concrete layer schedule in one Lean object, or express the final topological limsup. Those links remain complete written arguments in Sections 3--8 and explicit certification debts.
+This is component verification, not an end-to-end formal certificate of Theorem 1.1. The kernel now contains the concrete schedule, register finish map, literal schedule cardinality, finite first-hit prefix with its exact rejection tail, and the uniform eventual BOS quantifier. It does not yet prove that the real rejection tail tends to zero, instantiate the abstract weight algebra with nonnegative real probabilities and the entropy coin `h(k/m)`, prove the plug-in bias or Hoeffding/Markov inequalities as probability theorems, connect every input symbol to the padded parent/child maps in one full machine object, or express the final topological supremum-limsup. Those links remain complete written arguments in Sections 3--8 and explicit certification debts.
 
 The remaining obligations are therefore separated as follows:
 
 - **written mathematics:** Theorem 1.1 and its Shannon-only proof chain are complete at the stated scope;
-- **kernel code:** the finite structural core above is checked, while the real-probability and analytic adapters remain unencoded;
+- **kernel code:** the finite structural core, concrete schedule/register transition, first-hit prefix identity and uniform risk quantifier are checked, while the real-probability tail limit and analytic adapters remain unencoded;
 - **certification:** independent mathematical/model review, a comprehensive priority assessment, a matching typeset PDF/build receipt and canonical adjudication remain pending.
 
 The earlier broad signed-partition statement remains a separate open theorem.

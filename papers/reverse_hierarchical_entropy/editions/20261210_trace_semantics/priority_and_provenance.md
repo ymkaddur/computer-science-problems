@@ -43,8 +43,8 @@ The `Omega(n)` lower bound, entropy chain rule, binomial plug-in bias inequality
 The trace supplement preserves the earlier reverse-hierarchy manuscript and its historical editions. It adds a different proof interface for the previously open complete-trial, cardinality and BOS-composition links:
 
 - the complete written finite-trace proof is `../../finite_trace_semantics_and_bos_bridge.md`;
-- the new `Init`-only kernel sources are `../../../../formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean` and `../../../../formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean`;
-- the exact bounded verification receipt is `../../verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json`; and
+- the `Init`-only kernel sources are `../../../../formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean`, `../../../../formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean`, and the additive concrete continuation `../../../../formalizations/reverse_hierarchical_entropy/ConcreteScheduleRisk.lean`;
+- the exact bounded verification receipts are `../../verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json` and `../../verification_receipts/G5_C5/formalization_check_0002_concrete_schedule_risk_success.json`; and
 - the formal/written boundary is recorded in `formalization_scope.md`.
 
 This edition does not transfer review, PDF provenance or verification status from an older source. It does not claim the broader signed-partition-family upper theorem, external peer review, arXiv submission, journal acceptance or certified priority.

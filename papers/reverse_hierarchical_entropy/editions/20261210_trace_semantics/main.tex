@@ -168,6 +168,21 @@ Fix \(U\) with \(a_U>0\).  Summing over the terminal bit removes
  =\frac{a_{U,b}}{a_U}.
  \label{eq:gap-sum}
 \end{equation}
+The finite identity checked by the Init-only kernel keeps the rejection tail
+explicit: for every \(L\ge0\),
+\begin{equation}
+ \sum_{g=0}^{L-1}(1-a_U)^g a_U+(1-a_U)^L=1.
+ \label{eq:gap-prefix}
+\end{equation}
+For \(0<a_U\le1\),
+\begin{equation}
+ (1-a_U)^L\le\frac{1}{1+La_U}.
+ \label{eq:gap-tail}
+\end{equation}
+Indeed, \(1/(1-a_U)\ge1+a_U\) and Bernoulli's inequality gives
+\((1+a_U)^L\ge1+La_U\).  Thus the explicit tail tends to zero for each
+positive selected parent, proving \eqref{eq:gap-sum} without a uniform lower
+bound on \(a_U\).
 Therefore all finite traces selecting \(U\) have total mass
 \[
  a_U\sum_{w\in\{0,1\}^m}
@@ -433,16 +448,23 @@ ranked product law and scaled ordinary-time risk.  The module
 \texttt{LiteralStateBOS.lean} kernel-checks an explicit finite list code,
 decode-after-encode, \(|\mathcal T_m|=m(m+1)/2\), the heterogeneous hierarchy
 slot count, compilation to \(\operatorname{Fin}(S)\), and transition/decoder
-simulation.  Both import only \texttt{Init}.  The bounded receipt records one
-thread, no swap, a 768 MiB memory ceiling, exit code zero and no
-\texttt{sorryAx}.
+simulation.  The module \texttt{ConcreteScheduleRisk.lean} instantiates the
+actual finite layer schedule, proves its literal cardinality, defines the
+same-layer, next-layer and final-output finish map, and proves the reachable
+shared-register invariant and exact remaining-trial decrement.  It also checks
+the finite geometric identity with explicit rejection tail and a uniform
+all-input-laws terminal-plus-tail threshold.  All three import only
+\texttt{Init}.  Two bounded receipts record one thread, no swap, a 768 MiB
+memory ceiling, exit code zero and no \texttt{sorryAx}.
 
-This component receipt does not formalize the countable geometric series in
-\eqref{eq:gap-sum}, instantiate the abstract weight algebra with nonnegative
-reals and the entropy coin, prove Lemma \ref{lem:bias}, Hoeffding or Markov in a
-probability library, construct the complete scheduled hierarchy as one Lean
-object, or express the topological limsup in \eqref{eq:bos}.  Those are explicit
-formalization debts, not assumptions omitted from the written proof.
+The checked geometric prefix identity isolates the only remaining first-hit
+analytic step: for a positive selected-parent mass, the rejection tail must
+tend to zero.  The receipts do not instantiate the abstract weight algebra with
+nonnegative reals and the entropy coin, prove Lemma \ref{lem:bias}, Hoeffding or
+Markov in a probability library, connect every input symbol to the padded
+parent/child maps in one full machine object, or express the topological
+supremum-limsup in \eqref{eq:bos}.  Those are explicit formalization debts, not
+assumptions omitted from the written proof.
 
 The theorem is only for Shannon entropy on one complete padded tree.  An
 earlier working statement for arbitrary signed families of nested partitions
