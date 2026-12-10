@@ -43,6 +43,7 @@ Canonical inventory. PAP identifiers are stable and independent of CSP problem i
 | PAP-0037 | `tree_exponent_and_statistical_minimality` | MATCHED_AND_REGISTERED | A Sharper Eight-State Risk Bound and Statistical Minimality of Affine Markov Realizations |
 | PAP-0038 | `tree_joint_reader_observability` | MATCHED_AND_REGISTERED | Polynomial Certification of Joint Linear Readers on Tree-Structured Rank Fibers |
 | PAP-0039 | [PAP-0039-sparse-reader-domination](PAP-0039-sparse-reader-domination/README.md) | PDF_PENDING | Sparse one-sided reader domination in finite-state inference |
+| PAP-0040 | [PAP-0040-approximate-reader-frontiers](PAP-0040-approximate-reader-frontiers/README.md) | PDF_PENDING | Product obstructions and facial constraints for approximate finite-state entropy readers |
 
 The `registry.json` file is the machine-readable source of truth. Its field contract and edition invariants are documented in the repository-root [PAP Registry Schema](../PAPER_REGISTRY_SCHEMA.md). Existing folders and editions remain in place. A registration entry does not imply external submission, acceptance, exhaustive prior-art review, or end-to-end formal verification.
 

@@ -1,0 +1,30 @@
+{
+    "paper_id":  "PAP-0040",
+    "title":  "Product obstructions and facial constraints for approximate finite-state entropy readers",
+    "version":  "1",
+    "date":  "2026-12-10",
+    "byline":  "UNKNOWN / BYLINE_PENDING",
+    "byline_basis":  "UNKNOWN",
+    "contribution":  "Human-directed AI-assisted mathematical research; see repository provenance.",
+    "manuscript_type":  "WORKING_PAPER",
+    "proof_state":  "WORKING_PROOF",
+    "lean_state":  "NONE",
+    "mathematical_review_state":  "NONE",
+    "formal_review_state":  "NONE",
+    "prior_art_state":  "PARTIAL",
+    "pdf_state":  "PDF_PENDING",
+    "pdf_blocker":  "No verified bounded build receipt; no PDF build run.",
+    "external_status":  "NOT_SUBMITTED",
+    "linked_problem_ids":  [
+                               "CSP-0028"
+                           ],
+    "related_paper_ids":  [
+                              "PAP-0039",
+                              "PAP-0030"
+                          ],
+    "source_sha256":  {
+                          "papers/PAP-0040-approximate-reader-frontiers/main.tex":  "b0335bd26e6adb07dea249a6f67ebe9352fcfa57b370d258066f70680210a917",
+                          "papers/PAP-0040-approximate-reader-frontiers/references.bib":  "f563600f7a0d4e5b36f54f1537035de408ef34458ceec00cd4f9e011aa1ecc2e",
+                          "papers/PAP-0040-approximate-reader-frontiers/README.md":  "337c58ddb270f768911de3b899461048f307269ab56a8ca75d9f6c2d3996e8b1"
+                      }
+}

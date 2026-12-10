@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Product obstructions and facial constraints for approximate finite-state entropy readers}
+\author{}
+\date{10 December 2026 --- Version 1, working proof}
+\begin{document}
+\maketitle
+\begin{abstract}
+A one-reference entropy compression method for a finite-state reader
+cannot in general be strengthened by a fixed positive entropy deficit,
+even if a fixed decrease of the reader is permitted. We construct
+\(d+1\) state randomized homogeneous machines whose accepting reader
+requires tail entropy \(\log_2 d-O(1/d)\) at any fixed positive threshold
+below the reference reader, and compute the exact asymptotic deficit
+coefficient. The construction is an obstruction to a proof method, not
+a correct entropy tester. Exploiting the full null and alternative
+promises, we prove equality of lower Newton polyhedra of accepting and
+rejecting leading forest polynomials on every sufficiently large face
+and derive inherited entropy tests for their leading forms. A uniform
+subset moment identity gives necessary forest-width and reuse
+inequalities and a stronger lower bound under a precise square-free
+structural hypothesis. A separate finite-reader-window theorem connects
+approximate compression to temporal forgetting. These are written
+working proofs; review, priority and formal verification remain pending.
+\end{abstract}
+\noindent\textbf{Keywords:} finite-state entropy testing, Markov chains,
+sparsification, positive polynomials, Newton polyhedra, ordinary time.
+\section{Contract and relationship to the preceding work}
+We use the homogeneous finite-state model of Berg, Ordentlich and
+Shayevitz \cite[Sections I and VII]{bos}. There are \(n=N+1\) input
+symbols, a finite state set, fixed initial state, and a binary reader
+\(g\); one independent symbol is consumed per update. Symbol-conditioned
+row-stochastic matrices \(K_a\) can incorporate fresh randomization.
+Write \(P(p)=\sum_a p_aK_a\), and define the ordinary Ces\`aro reader
+\[
+ R(p)=\lim_{T\to\infty}\frac1T\sum_{t<T}\xi P(p)^t g .
+\]
+This limit exists for every finite stochastic matrix. For completeness,
+\(\ker(I-P)\cap\operatorname{im}(I-P)=0\), since a harmonic
+\(z=(I-P)h\) obeys \(Tz=h-P^Th\), uniformly bounded.
+Rank-nullity then gives the direct sum; its projection of \(g\) onto
+the harmonic space is the Ces\`aro limit. No uniform mixing time is
+assumed. Ordinary-time limsup risk implies the corresponding Ces\`aro
+inequalities for each fixed law.
+
+Let \(H_0=\alpha\log_2 n\), \(0<\alpha<1\), \(\epsilon>0\),
+\(0<\delta<1/2\), and write \(C=(1-\delta)/\delta>1\).
+The protected test requires \(R(p)\ge1-\delta\) when \(H(p)=H_0\),
+and \(R(p)\le\delta\) when \(H(p)\le H_0-\epsilon\).
+These are necessary for the stronger original pointwise ordinary-time
+limsup contract. The previous working proof \cite{sparse}
+establishes \(S\ge1+\lceil N2^{-\epsilon/w}\rceil\) on the nonempty
+alternative, where \(S\) is allocated states and \(w\) is the
+increasing-branch root of
+\[
+ h_2(w)+w\log_2 N=H_0.
+\]
+It maximizes one reader over a regularized fixed-atom input simplex
+instead of preserving a full affine packet. The earlier grouped
+hub--leaf example \cite{grouped} has exact reader level sets with
+minimum tail entropy \(\log_2(s-1)\) for equal groups.
+Relaxing the reader there permits significant entropy compression.
+The following different legal machine shows that this effect is not
+universal.
+\section{A product-chain obstruction and its exact deficit}
+Fix \(0<w<1\), a reference acceptance \(0<r_0<1\), and
+\(0<\tau<r_0\). The latter two are independent of \(d\);
+\(w\) may even depend on \(d\) while remaining in \((0,1)\).
+Partition \(N=kd\) tail symbols into \(d\ge2\) equal nonempty groups
+\(G_i\). For \(p=(1-w,w\rho)\), let \(y_i=\rho(G_i)\) and
+\(x_i=wy_i\). Use states \(0,1,\dots,d\), start at 0, and let
+\(g=\mathbf1_{\{d\}}\). At state \(i<d\), advance to \(i+1\) exactly
+on a symbol in \(G_{i+1}\), otherwise reset to 0.
+At state \(d\), return to 0 with a fixed probability \(b\in(0,1)\)
+independent of the symbol; otherwise stay. All updates consume one
+ordinary input. This machine is homogeneous, with a binary reader.
+
+Set
+\[
+ T(y)=\prod_{i=1}^{d}x_i,\qquad
+ Z(y)=\sum_{i=0}^{d-1}\prod_{j=1}^{i}x_j .
+\]
+The empty product is one. When all group masses are positive the
+chain is irreducible and aperiodic (state 0 has a positive self-loop).
+Stationary balance at the positive-index states gives
+\[
+ \pi_i=\pi_0\prod_{j=1}^{i}x_j\ (i<d),\qquad
+ \pi_d=\pi_0 T(y)/b,\qquad
+ R(y)=\frac{T(y)}{T(y)+bZ(y)} .
+\]
+If a group mass vanishes, state \(d\) is unreachable from 0, so its
+ordinary reader is zero. At the uniform reference \(y_i^0=1/d\), put
+\(T_0=(w/d)^d,\ Z_0=\sum_{i=0}^{d-1}(w/d)^i\), and choose
+\[
+ b=\frac{1-r_0}{r_0}\frac{T_0}{Z_0}.
+\]
+For all sufficiently large \(d\), \(0<b<1\); for \(r_0>1/2\)
+this holds already for \(d\ge2\). Thus \(R(y^0)=r_0\).
+The constants are mathematical transition probabilities, allowed
+under the real-valued machine model. No uniform rate or low
+precision description of \(b\) is assumed.
+
+Let \(\beta=\tau(1-r_0)/(r_0(1-\tau))\in(0,1)\) and
+\(L=-\ln\beta>0\).
+Define on \(z>0\)
+\[
+ \phi(z)=z-1-\ln z,\qquad f(z)=z\ln z-z+1 .
+\]
+There is a unique \(a_L>1\) with \(\phi(a_L)=L\).
+\begin{theorem}[Exact asymptotic obstruction]\label{thm:product}
+For the calibrated machines just constructed, write \(E_d\) for the
+infimum of \(H_2(y)\) over strictly positive group laws satisfying
+\(R(y)\ge\tau\). Then
+\[
+ \lim_{d\to\infty}d\bigl(\log_2 d-E_d\bigr)
+   =\frac{f(a_L)}{\ln 2}.
+\]
+The convergence is uniform in the choice of \(0<w<1\), so in
+particular it applies to the actual increasing-branch reference
+weight \(w=w_n\) at fixed \(\alpha\). The same infimum holds for
+the full tail entropy if each group has
+the same number of symbols, with strictly positive conditional laws
+allowed to approach point masses. In particular a universal
+one-reference compression theorem with fixed allowed reader loss
+cannot guarantee tail entropy at most \(\log_2(s-1)-c\) for any
+fixed \(c>0\) on this family with \(s=d+1\).
+\end{theorem}
+\begin{proof}
+Write \(z_i=dy_i\). These satisfy \(\sum_i z_i=d\). From the exact odds
+formula,
+\[
+ R(y)\ge\tau
+ \ \Longleftrightarrow\
+ \prod_i z_i\ge\beta\,Z(y)/Z_0 .
+\]
+Thus
+\[
+ \sum_i\phi(z_i)=-\sum_i\ln z_i
+     \le L+\ln Z_0-\ln Z(y)\le L+\ln Z_0=:L_d.
+\]
+Here \(Z(y)\ge1\) and \(Z_0\le(1-w/d)^{-1}\), so \(L_d\to L\).
+For a coarse explicit bound, if \(z\ge2\), \(\ln z\le z/2\), hence
+\(\phi(z)\ge z/2-1\). Each \(z_i\le 2(L_d+1)\).
+Since \(f''(z)=1/z\) and \(\phi''(z)=1/z^2\), and both functions
+and their derivatives vanish at 1, we have
+\(f(z_i)\le 2(L_d+1)\phi(z_i)\).
+Consequently
+\(\log_2 d-H_2(y)=\sum_i f(z_i)/(d\ln2)=O(1/d)\).
+
+For the exact constant, \(f(z)\le\phi(z)\) when \(0<z\le1\),
+by the same second-derivative comparison on that interval.
+For \(z>1\), the derivative ratio
+\[
+ \frac{f'(z)}{\phi'(z)}=\frac{z\ln z}{z-1}
+\]
+is increasing, since its derivative has numerator
+\(z-1-\ln z>0\). Integrating from 1 shows that
+\(f(z)/\phi(z)\) is increasing there and at least 1.
+For each \(z_i>1\), monotonicity of \(\phi\) and
+\(\phi(z_i)\le L_d\) imply \(z_i\le a_{L_d}\). Including the
+coordinates at or below 1 gives
+\[
+ \sum_i f(z_i)\le \frac{f(a_{L_d})}{L_d}
+                      \sum_i\phi(z_i)\le f(a_{L_d}).
+\]
+Continuity of the inverse on \((1,\infty)\) proves the upper
+limit on the deficit coefficient.
+
+Conversely fix \(a\in(1,a_L)\) and choose \(z_d=a\) and
+\(z_i=1-(a-1)/(d-1)\) for \(i<d\). They are positive for large
+\(d\), have sum \(d\), and
+\[
+ \sum_i\phi(z_i)\longrightarrow\phi(a)<L,\qquad
+ \sum_i f(z_i)\longrightarrow f(a).
+\]
+The remaining terms are \(O(1/d)\) by Taylor's theorem on a
+neighborhood of 1. Also all \(x_i\le wa/d\) for large \(d\), so
+\(1\le Z(y)\le (1-wa/d)^{-1}\) and \(Z(y)/Z_0\to1\).
+Therefore the strict inequality \(R(y)>\tau\) holds eventually.
+The resulting deficit coefficient approaches \(f(a)/\ln2\);
+let \(a\uparrow a_L\). Finally the group entropy chain rule gives
+\(H_2(\rho)\ge H_2(y)\), with the conditional contribution
+arbitrarily small at fixed group masses by concentrating each group's
+conditional law. This proves the assertion for full tail entropy.
+\end{proof}
+A two-coordinate check independently shows a positive deficit of
+order \(1/d\): decrease the penultimate \(z_i\) by \(a\in(0,1)\)
+and increase the last by \(a\), all other coordinates unchanged.
+Then \(Z(y)\le Z_0\), the product ratio is \(1-a^2\), and any
+\(1-a^2>\beta\) gives \(R>\tau\).
+The entropy deficit is
+\([f(1-a)+f(1+a)]/(d\ln2)>0\).
+The missing-group case, where \(R=0\), cannot be treated by
+division by \(T\). The counterexample does not claim that these
+machines are correct entropy testers. Indeed, if the complement
+of one group admits an entropy-\(H_0\) law, such a null law never
+reaches the accepting state. This is the hypothesis a stronger
+general argument must exploit.
+\section{Reciprocal-star comparison}
+For comparison with the grouped example of \cite{grouped}, take a
+hub and \(d\) leaves, with hub-to-leaf transition probabilities
+\(\kappa w/d^2\) each and leaf \(i\)-to-hub probability \(wy_i\).
+Here \(\kappa>0\) is fixed and \(d\) is sufficiently large that the
+hub probabilities sum to less than one. The hub reader is
+\[
+ R_{\rm star}(y)=\left(1+\kappa d^{-2}\sum_i y_i^{-1}\right)^{-1}
+\]
+by stationary balance; any missing group traps the chain away
+from the hub in the limit. Set \(L=(\tau^{-1}-1)/\kappa\ge1\).
+Over positive laws with \(R_{\rm star}\ge\tau\), the normalized
+entropy infimum tends to \(1/L\) as \(d\to\infty\).
+Indeed, sort the coordinates in descending order, put
+\(j=\lfloor d/\ln d\rfloor\), and let \(b=\sum_{i>j}y_i\).
+Cauchy--Schwarz gives \(b\ge(d-j)^2/(Ld^2)\).
+Every tail coordinate is at most \(1/j\), so
+\(H_2(y)\ge b\log_2 j\). For the reverse bound when \(L>1\), fix
+\(m\in(1/L,1)\) and take one coordinate \(1-m\), all the others
+\(m/(d-1)\). The normalized reciprocal sum tends to \(1/m<L\),
+and the entropy divided by \(\log_2 d\) tends to \(m\).
+Let \(m\downarrow1/L\); at \(L=1\) only the uniform law is feasible.
+Thus the product-chain theorem sharply contrasts two legal
+families: a reciprocal-star reader can lose a constant fraction
+of its entropy at fixed acceptance, while the product reader
+can lose only order \(1/d\). Neither is asserted to be a correct
+tester for the full entropy promises.
+\section{Positive forest odds and constraints from the full promises}
+A representation used in the earlier finite-state proof and in the
+recent forest-load note \cite{forest} provides the necessary
+algebraic interface. We give its short derivation for the randomized
+model. Restrict to the \(s\) states reachable from the initial
+state on the union of symbol graphs. For strictly positive \(p\),
+restart with probability \(t\in(0,1)\) to the initial state, solely
+as a proof device. The resulting chain is irreducible and its
+stationary row is
+\(t\sum_{h\ge0}(1-t)^h\xi P(p)^h\).
+By the harmonic/image decomposition this tends to the ordinary
+Ces\`aro row as \(t\downarrow0\): the Abel mean of a harmonic
+column is itself, while the mean of \((I-P)h\) has norm at most
+\(2t\|h\|_\infty\), by summing the telescoping geometric series.
+Expand the directed Markov-chain tree formula for this restarted
+kernel into terms
+\[
+ c\,t^j(1-t)^{s-1-j}p^\kappa,\qquad
+ c>0,\quad |\kappa|=s-1-j.
+\]
+The smallest restart exponent \(j_*\) across all roots is independent
+of a strictly positive \(p\), because coefficients are nonnegative.
+Retaining only that exponent in the numerator and denominator gives
+\[
+ R(p)=\frac{A(p)}{A(p)+B(p)}
+ \quad(p_i>0),
+\]
+where \(A,B\) are the accepting and rejecting leading polynomials
+with nonnegative coefficients and common homogeneous degree
+\(D=s-1-j_*\). No tree enumeration is needed for this existence
+statement, and no efficient expansion claim follows. In a correct
+test with \(H_0>\epsilon\), both are nonzero: there are strictly
+positive null and alternative laws. Common monomial factors may be
+cancelled on the positive simplex, reducing \(D\), with no assertion
+at a zero-coordinate law. The forest-load observation and common
+factor cancellation are credited to \cite{forest}; the following
+facial and moment statements are separate deductions.
+
+For a polynomial \(Q\) with strictly positive coefficients on its
+finite exponent set \(\mathcal E_Q\), define
+\(m_Q(u)=\min_{\kappa\in\mathcal E_Q}u\cdot\kappa\).
+\begin{theorem}[Full-promise facial equality]\label{thm:face}
+Suppose \(H_0>\epsilon>0\) and \(R=A/(A+B)\) satisfies the
+original entropy promises on strictly positive laws. For every
+nonempty proper coordinate set \(J\subset[n]\) with
+\(\log_2 |J|>H_0\), and every vector \(u\) which is zero on \(J\)
+and strictly positive off \(J\),
+\[
+ m_A(u)=m_B(u).
+\]
+Equivalently, the upper-closed convex hulls of the projected
+exponent sets on \(J^c\) agree:
+\[
+ \operatorname{conv}(\mathcal E_A|_{J^c})+
+       \R_{\ge0}^{J^c}
+ =\operatorname{conv}(\mathcal E_B|_{J^c})+
+       \R_{\ge0}^{J^c}.
+\]
+For arbitrary fixed positive outside coefficients \(b_i\) and
+strictly positive laws \(q\) on \(J\), the leading forms
+\[
+ Q_{J,u,b}(q)=
+   \sum_{\substack{\kappa\in\mathcal E_Q\\u\cdot\kappa=m_Q(u)}}
+       c_\kappa \prod_{i\notin J}b_i^{\kappa_i}
+                     \prod_{i\in J}q_i^{\kappa_i}
+\]
+for \(Q=A,B\) inherit both entropy promises on the relative
+interior of the \(J\) simplex at the same absolute thresholds
+\(H_0,H_0-\epsilon\).
+\end{theorem}
+\begin{proof}
+Fix \(u,b\). For a real parameter \(t\downarrow0\) assign outside
+mass \(p_i(t)=b_i t^{u_i}\). Its total \(e(t)\to0\).
+Assign inside masses \(p_i(t)=(1-e(t))q_i(t)\),
+where \(q(t)\to q\) with \(q_i>0\).
+Then
+\[
+ t^{-m_Q(u)}Q(p(t))\longrightarrow Q_{J,u,b}(q)>0.
+\]
+A positive null law on \(J\) exists because \(0<H_0<\log_2|J|\).
+For any such \(q\), it is nonuniform, and its entropy has nonzero
+derivative along a direction transferring mass between two unequal
+coordinates. The entropy chain rule requires the inside law to have
+entropy
+\[
+ \frac{H_0-h_2(e(t))-e(t)H_2(p(t)|_{J^c}/e(t))}{1-e(t)}
+       \longrightarrow H_0 .
+\]
+This nearby target can be obtained by a perturbation
+\(q(t)\to q\), via strict local monotonicity along the selected
+direction. Thus there are strictly positive global null paths
+approaching every positive null on \(J\).
+For a positive inside law with entropy strictly below
+\(H_0-\epsilon\), simply take \(q(t)=q\); by continuity the global
+path is eventually alternative. Such an inside law exists by
+concentration near a point mass. If \(m_A(u)>m_B(u)\) the odds
+\(A/B\) vanish along the null path, contradicting \(A/B\ge C\).
+If \(m_A(u)<m_B(u)\), the odds diverge along the alternative path,
+contradicting \(A/B\le1/C\). Equality follows. With equality,
+passing to the scaled limit in each inequality proves inheritance.
+An inside alternative at equality \(H_0-\epsilon>0\) is nonuniform
+and can be approximated by positive inside laws of lower entropy,
+so continuity extends the inherited alternative to the inclusive
+threshold. This uses the polynomials' positivity in the relative
+interior, not continuity of the original chain at a boundary.
+
+For the convex claim, minima of linear functions over the two
+upper-closed convex hulls are precisely \(m_A(u),m_B(u)\) on
+nonnegative outside weights. Strictly positive weights are dense
+and the finite-exponent minima are continuous, so equality extends
+to nonnegative weights. Both sets are closed convex polyhedra.
+A point outside one has a strict separating linear functional,
+which must be nonnegative on the positive-orthant recession
+directions if its infimum on that set is finite. Thus equality
+of these infima forces equality of the sets.
+\end{proof}
+In particular the accepting and rejecting minimum numbers of
+outside occurrences agree for each sufficiently large face.
+For \(u_i=1\) off \(J\), the leading forms are homogeneous of
+common degree \(D_J=D-m_A(u)\) on \(J\).
+Their inherited tests imply a quantitative remaining-degree bound:
+let \(v_+>v_->0\) be the increasing-branch roots of
+\(h_2(v)+v\log_2(|J|-1)=H_0\) and \(H_0-\epsilon\).
+Then
+\[
+ D_J\ge
+ \frac{2\ln C}
+ {\ln\!\left(\frac{v_+(1-v_-)}{v_-(1-v_+)}\right)}.
+\]
+Indeed the two inside laws with head \(1-v_\pm\) and uniform
+tail \(v_\pm/(|J|-1)\) have coordinate likelihood ratios bounded
+between \(v_-/v_+\) and \((1-v_-)/(1-v_+)\).
+Each homogeneous positive polynomial of degree \(D_J\) changes
+by a factor between the \(D_J\)-th powers of these endpoints.
+The odds must change by a factor at least \(C^2\), proving the
+inequality. This is not a state realization for the reduced
+polynomials. The assumption \(H_0>\epsilon\) excludes an
+alternative consisting solely of boundary point masses; the
+argument does not silently apply to that regime.
+
+The product machine violates facial equality when a group can be
+removed while preserving both promise entropies: its accepting
+numerator contains a positive product factor from that group and
+its rejecting denominator has a term independent of that group.
+The full-promise theorem therefore addresses precisely the
+limitation of the one-reference obstruction.
+\section{Uniform-subset forest moments}
+Return to the fixed-atom reference \(p^0=(1-w,w u_N)\).
+Substitute the fixed head in \(A,B\), keeping their nonnegative
+tail monomials, and weight each monomial by its value at \(p^0\)
+divided by the total polynomial value. Denote the resulting
+probability weights by \(\nu_A,\nu_B\). For a tail exponent vector
+write \(r\) for its total degree and \(k\) for the number of its
+distinct positive coordinates, so \(0\le k\le r\).
+For \(1\le m\le N\), choose a uniform \(m\)-subset \(I\) of the
+tail and set \(q^I=(1-w,w u_I)\).
+Define
+\[
+ W_m(r,k)=
+ \begin{cases}
+ \dfrac{(m)_k}{(N)_k}(N/m)^r,&k\le m,\\
+ 0,&k>m,
+ \end{cases}
+ \qquad
+ V_m(k)=\prod_{j=0}^{k-1}\frac{1-j/m}{1-j/N}
+ \quad(k\le m).
+\]
+Here \((m)_k=m(m-1)\cdots(m-k+1)\), and \((m)_0=1\).
+\begin{theorem}[Exact subset odds criterion]\label{thm:subset}
+If \(w\log_2(N/m)>\epsilon\) and the original entropy tester is
+correct, then necessarily
+\[
+ \E_{\nu_B}W_m(r,k)\ \ge\ C^2\,\E_{\nu_A}W_m(r,k).
+\]
+More generally, for a reader with reference acceptance \(r_0\in(0,1)\)
+and a threshold \(0<\tau<r_0\), if
+\[
+ \frac{r_0}{1-r_0}\E_{\nu_A}W_m
+    >\frac{\tau}{1-\tau}\E_{\nu_B}W_m ,
+\]
+there is an \(m\)-support precursor whose sufficiently small positive
+mixture with the reference has reader above \(\tau\).
+\end{theorem}
+\begin{proof}
+A monomial survives on the random subset precisely when all its
+\(k\) distinct coordinates belong to it, an event of probability
+\((m)_k/(N)_k\) for \(k\le m\). Conditional on survival the ratio
+of its value to its reference value is \((N/m)^r\).
+Thus the expectation of \(A(q^I)\) equals
+\(A(p^0)\E_{\nu_A}W_m\), and analogously for \(B\).
+If the displayed general inequality holds, the expectation of
+\(A(q^I)-[\tau/(1-\tau)] B(q^I)\) is positive, so some subset
+makes it strictly positive. Polynomial continuity preserves
+strict positivity on a small positive mixture. This argument
+does not divide by a possibly zero boundary denominator.
+
+For a correct test all the subset laws have entropy below
+\(H_0-\epsilon\); their small positive mixtures do too, by
+continuity. Hence \(A\le B/C\) on these positive mixtures.
+Passing to the boundary gives the same polynomial inequality even
+when both polynomials vanish. Taking expectations and using
+\(A(p^0)\ge C B(p^0)>0\) yields the necessary inequality.
+\end{proof}
+Two useful structural consequences follow.
+\begin{corollary}[Distinct-symbol domination]\label{cor:width}
+Suppose all rejecting monomials have exactly \(k_*\ge1\) tail
+occurrences, all distinct, and every accepting monomial uses at most
+\(k_*\) distinct tail symbols (repetitions are permitted).
+Then for any \(\tau<r_0\) there is a positive mixture of a precursor
+with support \(k_*\) having reader above \(\tau\).
+For a correct test necessarily \(k_*\ge N2^{-\epsilon/w}\).
+If in addition \(k_*\le\theta(s-1)\) for a fixed \(0<\theta<1\),
+then \(S\ge s\ge1+\lceil N2^{-\epsilon/w}/\theta\rceil\).
+\end{corollary}
+\begin{proof}
+For \(m=k_*\), all rejecting ratios equal \(V_m(k_*)>0\).
+For accepting ratios, \(W_m=(N/m)^{r-k} V_m(k)\ge V_m(k_*)\)
+since \(r\ge k\) and the factors in \(V_m\) are in \([0,1]\).
+The theorem proves both claims. If \(k_*=N\) the support bound
+is tautological and the necessary inequality still holds.
+If all tail degrees are zero, the reader is constant on the
+slice, which is already impossible when the slice contains both
+promises.
+\end{proof}
+Thus a genuine constant-factor improvement holds for this
+explicitly restricted family, not for arbitrary forest supports.
+The restriction is testable on supplied exponent sets, but those
+sets may have exponentially many terms.
+
+Let \(a\) be the largest distinct tail count among accepting
+monomials and let \(b\) be the maximum repeat count \(r-k\) among
+rejecting monomials. For each \(m\ge\max(1,a)\) with strict
+entropy gap, Theorem~\ref{thm:subset} gives the further necessary
+condition
+\[
+ C^2 V_m(a)\le (N/m)^b,\qquad
+ V_m(a)\ge 1-\frac{a(a-1)}{2m}.
+\]
+This follows from monotonicity of \(V_m\), its lower bound by
+\(\prod_{j=0}^{a-1}(1-j/m)\), and \(W_m\le(N/m)^b\) on
+rejecting monomials (including zero ratios).
+For example when rejecting tail monomials are square-free,
+one must have \(a(a-1)\ge2m(1-C^{-2})\).
+This does not turn the general forest representation into a
+small-degree representation. The product obstruction has an
+accepting monomial that uses every group, and sparse subsets may
+annihilate it, so the positive moment condition cannot be assumed
+universally.
+\section{A temporal-window compression principle}
+The previous results concern limiting readers. A different
+structural route uses a finite window, without equality of
+occupations, stationary rows, or tree polynomials.
+
+Let \(F_h(p)=\E_p f(X_1,\ldots,X_h)\), where the \(X_i\) are iid
+ordinary input symbols and \(0\le f\le1\). For example \(f\) can
+be the conditional expected reader after \(h\) updates, given
+the input word, integrating out fresh private randomness.
+Assume that on the positive fixed-atom slice
+\[
+ |F_h(p)-R(p)|\le e
+\]
+for some \(e\ge0\). This is an additional uniform approximation
+hypothesis, not a consequence of pointwise Ces\`aro convergence.
+\begin{theorem}[Reader-window tradeoff]\label{thm:window}
+For a correct test and each integer \(1\le m\le N\) with
+\(w\log_2(N/m)>\epsilon\), one necessarily has
+\[
+ 2e+\frac{w^2 h(h-1)}{2m}\ge 1-2\delta.
+\]
+Consequently if \(e<(1-2\delta)/2\) is fixed, the uniform reader
+window must have order at least \(\sqrt n\) at fixed
+\(\alpha,\epsilon,\delta\).
+\end{theorem}
+\begin{proof}
+Draw \(m\) independent uniform tail labels and let \(q\) be their
+empirical distribution. Put \(p_\lambda=(1-w,w[(1-\lambda)q+
+\lambda u_N])\) with a fixed sufficiently small \(\lambda>0\).
+Conditional on the labels, simulate each of the \(h\) inputs by
+choosing the head, an independent uniform tail label, or a uniform
+index in the empirical list, with respective probabilities
+\(1-w,w\lambda,w(1-\lambda)\).
+Unconditionally, couple this simulation with iid reference inputs
+by using the same choices and independent labels at each new
+empirical index, and a fresh independent reference label at a
+repeated empirical index. A repeated index among reused draws is
+the only potential mismatch. Its probability is bounded by the
+union bound over pairs, namely
+\(w^2(1-\lambda)^2h(h-1)/(2m)\). Thus
+\(\E_q F_h(p_\lambda)\ge F_h(p^0)-
+w^2(1-\lambda)^2h(h-1)/(2m)\).
+Uniform approximation at both laws gives
+\[
+ \E_q R(p_\lambda)\ge 1-\delta-2e-
+        w^2(1-\lambda)^2h(h-1)/(2m).
+\]
+Every empirical law has entropy at most \(\log_2 m\). The entropy
+of its positive tail mixture is at most
+\(h_2(\lambda)+(1-\lambda)\log_2 m+\lambda\log_2 N\).
+The strict gap permits one small \(\lambda\) working for every
+empirical law. Hence every resulting \(p_\lambda\) is alternative
+and its reader is at most \(\delta\). Rearranging and letting
+\(\lambda\downarrow0\) proves the claim. As \(w\to\alpha>0\),
+there are integers \(m\) proportional to \(n\) with strict gap,
+giving the asymptotic consequence.
+\end{proof}
+In particular uniformly rapid forgetting of input history cannot
+be assumed for a correct tester. If a separate contraction
+hypothesis ensures the actual ordinary \(h\)-step reader is within
+\(e\) uniformly on the slice for bounded \(h\), the hypothesis
+contradicts the theorem for large \(n\). This is not a general
+lower bound on the sufficient sample count of every machine:
+the proof requires uniform approximation of the Ces\`aro reader,
+including laws outside the promises. The theorem is an existence
+argument for an input law, not a new inference algorithm.
+A concrete reader-only sufficient condition for the approximation
+hypothesis is
+\[
+ \sup_{p\ \mathrm{in\ the\ positive\ slice}}
+       \operatorname{osc}(P(p)^h g)\le e,
+ \qquad \operatorname{osc}(v)=\max_i v_i-\min_i v_i .
+\]
+Indeed the Ces\`aro limit row \(\pi_p\) from \(\xi\) is stationary,
+so \(R(p)=\pi_p P(p)^h g\); both this and
+\(F_h(p)=\xi P(p)^h g\) lie between the minimum and maximum
+coordinates of \(P(p)^h g\). This imposes no convergence of
+unread coordinates, and is sufficient even for reducible or
+periodic chains. A uniform one-step contraction of the whole
+state law is stronger than needed.
+A recent independent comparator is Xiang and Zhang \cite{refresh},
+Section 2.2, equation (5), and Section 8.1. In the homogeneous
+finite-state specialization, suppose their forward total-variation
+bound holds uniformly on the slice with a common block length \(b\):
+\(\|P(p)^h(i,\cdot)-\xi P(p)^h\|_{\rm TV,full}
+\le 2\,4^{-\lfloor h/b\rfloor}\), where the full norm is the supremum
+over functions bounded in absolute value by one. Averaging over a
+stationary row and testing against \(0\le g\le1\) gives
+\(\lvert R(p)-F_h(p)\rvert\le4^{-\lfloor h/b\rfloor}\).
+Choose a fixed integer \(k\) with \(2\,4^{-k}<1-2\delta\) and set
+\(h=kb\). The window theorem forces \(b=\Omega(\sqrt n)\) at
+fixed \(\alpha,\epsilon,\delta\), under this uniform hypothesis.
+In the refresh specialization \(P=(1-a)I+a\mathbf1\nu(p)\)
+with common \(a>0\), direct powers give
+\(\operatorname{osc}(P^h g)\le(1-a)^h\).
+This also contradicts a correct test for large \(n\) at fixed
+\(a\). These deductions use the comparator's contraction condition;
+its matrix moment results do not assert entropy testing bounds.
+\section{Costs and unresolved obligations}
+The product chain uses \(d+1\) allocated states, one update per
+sample, and a fixed calibration constant that can be exponentially
+small in \(d\). For rational \(w,r_0\), that constant has polynomial
+binary length in \(d\) and the parameter encodings: it is a ratio
+of a power and finite geometric sum. No fast physical mixing,
+free random sampling, or exact finite-bit implementation of
+arbitrary real parameters is claimed.
+Dense transition input has \(O(ns^2)\) entries. Expanding leading
+tree polynomials may be exponential; common factors and exponent
+sets cannot be treated as cheaply supplied features. Given such
+expansions, the subset moments need one pass over monomials and
+falling-factorial evaluations; the facial condition quantifies over
+all large faces and nonnegative directions and is not an efficient
+global certification algorithm. The finite-window proof does not
+form the empirical law from machine observations.
+
+The open obligation is to combine the full-promise facial equality
+with constraints imposed by a single transition graph so as to
+force a stronger unrestricted alphabet-size state bound. The
+conditional distinct-symbol improvement does not discharge that
+obligation. The new proofs do not change the original test model,
+the prior upper construction, or the maturity of the protected
+problem. Independent mathematical and model-alignment review,
+kernel verification, and exhaustive priority assessment are
+pending. The author-neutral manuscript records human-directed
+AI assistance in repository provenance; no external submission
+or conventional human byline is asserted.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
