@@ -1,0 +1,464 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HH}{\mathsf H}
+\title{Finite elimination and bounded drift for intermediate-entropy testing, with a variance-based upper construction}
+\author{Byline pending}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite-algebra alternative to the real resolvent and Ces\`aro
+parts of the repository's working proof for CSP-0028. The construction
+uses positive pivots on killed chains, one anchor per closed class, and
+a bounded potential on a window starting after the two law-specific
+risk cutoffs. It handles arbitrary real randomized transition kernels,
+including reducible and periodic chains. The entropy and sparse-fibre
+arguments are retained and explicitly composed with the new temporal
+argument. For the upper reduction, a one-sided inclusive threshold
+eliminates rational literal division and scaled estimates; its required
+strict accuracy gap is sharp for interval-only guarantees. We also give
+a variance-based schedule for the attributed reverse-hierarchical
+architecture: one global second-moment bound replaces the layerwise
+exponential concentration, preserving the linear state order at fixed
+tolerances. This is a written proof candidate, not an independently
+reviewed or kernel-certified resolution; no priority claim is made.
+\end{abstract}
+
+\section{Contract and result}
+The binary entropy problem is posed by Berg, Ordentlich and Shayevitz
+in \cite[Sec.~VII]{bos}. Fix $n\ge2$, $0<\alpha<1$,
+$\varepsilon>0$, and $0\le\delta<1/2$. Let $K_i$, $1\le i\le n$,
+be real nonnegative row-stochastic matrices on $S\ge1$ states,
+$\xi$ a fixed initial probability row (in particular a deterministic
+initial state), and $g$ a fixed column with entries in $[0,1]$.
+In the usual deterministic-reader model $g$ has entries in $\{0,1\}$.
+On each ordinary update one independent symbol with law $p$ is
+sampled, giving
+\[
+ P(p)=\sum_i p_i K_i,\qquad \mu_t(p)=\xi P(p)^t,\qquad
+ r_t(p)=\mu_t(p)g .
+\]
+The output one declares the equality hypothesis. Assume that for each
+law in the respective promise,
+\[
+ \HH(p)=\alpha\log_2 n\Rightarrow
+ \limsup_{t\to\infty}(1-r_t(p))\le\delta,\qquad
+ \HH(p)\le\alpha\log_2 n-\varepsilon\Rightarrow
+ \limsup_{t\to\infty}r_t(p)\le\delta .
+\]
+The supremum of these pointwise limsups is therefore at most $\delta$.
+There is no uniform-in-law cutoff assumption. Here
+$\HH(p)=-\sum_i p_i\log_2 p_i$ with $0\log_2 0=0$.
+
+\begin{theorem}[Original lower contract]\label{thm:main}
+Let $w=w_n$ be the unique root on $(0,(n-1)/n)$ of
+\[
+ h_2(w)+w\log_2(n-1)=\alpha\log_2 n .
+\]
+Then every such machine has
+\[
+ S\ \ge\ (n-1)2^{-\varepsilon/w_n}.
+\]
+In particular, for fixed $\alpha,\varepsilon,\delta$, it has
+$S=\Omega(n)$.
+\end{theorem}
+
+The earlier tree, lazy-minorization and harmonic--Poisson repository
+proofs are the antecedents of this statement
+\cite{repositorytree,repositorypoisson,repositoryreal}. We replace
+their formation and final temporal steps, not their theorem or
+entropy witness. Positive-pivot state elimination is classical:
+the GTH stationary-distribution algorithm dates to 1985
+\cite{gth}; matrix-based complementation is treated by Seneta
+\cite{seneta}. The block-elimination formula in
+Bu and Zhao \cite[Sec.~2, Eq.~(2.4)]{buzhao} specializes to the
+scalar update used below. Our claim here concerns the particular proof
+composition, not invention of Markov state elimination.
+
+\section{A finite killed-chain solver}
+\begin{lemma}[Positive elimination]\label{lem:elim}
+Over any ordered field, let $Q$ be a nonnegative substochastic
+matrix on a finite set $D$, and put $\ell=\one-Q\one$.
+Suppose each state has a directed positive-edge path to some state
+$i$ with $\ell_i>0$ (a length-zero path is allowed).
+For every column $b$ and row $c$ the equations
+\[
+ (I-Q)u=b,\qquad x(I-Q)=c
+\]
+have unique solutions. Nonnegative right-hand sides yield nonnegative
+solutions. They can be formed using finite arithmetic, with no
+completeness, determinant, or spectral theorem.
+\end{lemma}
+\begin{proof}
+For $D$ empty this is immediate. Otherwise select any $k\in D$.
+The pivot
+\[
+ d=1-Q_{kk}=\ell_k+\sum_{j\ne k}Q_{kj}
+\]
+is strictly positive: if it were zero, $k$ would have neither a
+positive exit nor an outgoing edge to another state, contrary to
+the path hypothesis. On $D'=D\setminus\{k\}$ define
+\[
+ Q'_{ij}=Q_{ij}+\frac{Q_{ik}Q_{kj}}d,\qquad
+ \ell'_i=\ell_i+\frac{Q_{ik}\ell_k}d .
+\]
+Summing over $j\in D'$ proves $1-\sum_{j\in D'}Q'_{ij}=\ell'_i$:
+indeed $\sum_{j\ne k}Q_{kj}=d-\ell_k$. Both the reduced
+matrix and the new leakage are nonnegative. From any remaining
+state take a simple path to positive leakage, shortening a walk
+by deleting loops if necessary. If it passes through $k$ internally,
+replace the two incident edges by the positive new edge. If it ends
+at $k$, the preceding state has positive new leakage. A path
+avoiding $k$ survives. Thus the hypothesis is invariant, including
+the empty remainder.
+
+For the column equation, the eliminated coordinate is
+\[
+ u_k=(b_k+\sum_{j\ne k}Q_{kj}u_j)/d.
+\]
+Substitution yields $(I-Q')u'=b'$ with
+$b'_i=b_i+Q_{ik}b_k/d$. For the row equation,
+\[
+ x_k=(c_k+\sum_{i\ne k}x_iQ_{ik})/d,\qquad
+ c'_j=c_j+c_kQ_{kj}/d .
+\]
+Substitution yields $x'(I-Q')=c'$. Each substitution is reversible,
+so induction proves existence and uniqueness on the original set.
+All updates and back substitutions preserve nonnegativity when the
+right-hand side is nonnegative. Signed right-hand sides are allowed
+for existence and uniqueness. This is a finite induction.
+\end{proof}
+
+Computing and retaining the dense pivots and their factors requires
+$O(|D|^3)$ field operations and $O(|D|^2)$ field elements of storage;
+after factor formation, each right-hand side costs $O(|D|^2)$ field
+operations. These are exact-arithmetic counts, not a floating-point
+error estimate or a bit-complexity assertion for arbitrary real inputs.
+The pivot may be written as a nonnegative sum as above. No uniform
+positive lower bound on pivots across input laws is asserted.
+
+\begin{lemma}[Stationary row from a single anchor]\label{lem:stationary}
+For an irreducible finite stochastic matrix $M$ over an ordered field
+there is a unique normalized nonnegative stationary row $\sigma$,
+and all its entries are positive.
+\end{lemma}
+\begin{proof}
+Fix an anchor $r$. On its complement $D$, $Q=M_{D,D}$ satisfies
+Lemma~\ref{lem:elim}: every state reaches $r$, so the last state before
+$r$ has positive leakage in the killed matrix. Form
+$v(I-Q)=M_{r,D}$ and put $z_r=1,z_D=v$. The stationary equations
+hold on $D$ by construction, and on $r$ by the equality of total
+mass of $z$ and $zM$. Normalize by $z\one\ge1$.
+If a stationary nonnegative row has positive mass at $i$ and
+$M_{ij}>0$, its mass at $j$ is positive; propagate from $r$.
+Any normalized stationary row $\tau$ must have
+$\tau_D=\tau_r v$ by the row equation and its uniqueness, so
+$\tau_r=1/(1+v\one)$. The one-state case uses an empty complement.
+\end{proof}
+
+\section{Constructing the preserved packet}
+At a full-support input $p^0$, restrict to the states reachable from
+$\supp\xi$ in the union of positive-edge supports of all $K_i$;
+write their number $s\le S$. For every full-support $p$, the graph is
+this same graph: each positive summand remains positive, and
+nonnegativity prevents cancellation. The restriction is closed and
+does not change $\mu_t$. Its strongly connected components form
+a finite acyclic graph after condensation. Its sinks are nonempty
+closed irreducible classes $C_1,\ldots,C_c$; all other states form $T$
+and each of them reaches a sink. Write $Q=P_{T,T}$,
+$R_j=P_{T,C_j}$ and $M_j=P_{C_j,C_j}$; the closed classes have no
+outgoing edges outside themselves. All statements below are at
+full-support laws.
+
+At $p^0$ construct $x(I-Q)=\xi_T$ by Lemma~\ref{lem:elim} and
+$\sigma_j M_j=\sigma_j$, $\sigma_j\one=1$ by
+Lemma~\ref{lem:stationary}. Both constructions are nonnegative.
+The packet is
+\[
+ \beta_j=\xi(C_j)+xR_j\one,\qquad
+ \Pi=\sum_j\beta_j(\sigma_jg_j).
+\]
+Since $(I-Q)\one=\sum_jR_j\one$, we have
+$\sum_j\beta_j=\sum_j\xi(C_j)+\xi_T\one=1$.
+
+Choose an anchor $r_j\in C_j$ and omit the last class flux.
+For each symbol $i$ form these $s-1$ real features:
+\[
+ \begin{split}
+ &\sum_{u\in T}x_u(K_i)_{uk}\quad(k\in T),\\
+ &\sum_{u\in T,v\in C_j}x_u(K_i)_{uv}\quad(j<c),\\
+ &\sum_{u\in C_j}\sigma_{j,u}(K_i)_{uk}\quad
+     (k\in C_j\setminus\{r_j\},\ 1\le j\le c).
+ \end{split}
+\]
+Their count is $|T|+(c-1)+\sum_j(|C_j|-1)=s-1$.
+If a full-support $p$ preserves the averages of these features,
+the fixed reference row $x$ still satisfies the transient equation.
+The class fluxes are preserved, including the omitted one because
+their sum equals $\xi_T\one$. Each $\sigma_j$ still satisfies
+stationarity at every non-anchor; mass conservation gives the
+anchor equation. Uniqueness from Lemmas~\ref{lem:elim}
+and \ref{lem:stationary} proves these are the actual solutions
+at $p$. Hence $\Pi$ is identical across the full-support fibre.
+This argument forms the reference certificate once; it is not an
+assumption that a suitable packet is supplied by an oracle.
+
+\section{One grounded global Poisson solve}
+At any of those positive laws define the column $a$ on $C_j$
+as the constant $\sigma_jg_j$. Define $a_T$ by the finite
+column solve
+\[
+ (I-Q)a_T=\sum_j R_j\one\,(\sigma_jg_j).
+\]
+Then $Pa=a$, and left multiplication by $x$ gives
+$\xi a=\sum_j\beta_j\sigma_jg_j=\Pi$.
+
+Set $D=U\setminus\{r_1,\ldots,r_c\}$, where $U$ is the reachable
+state set. Each state in $D$ has a positive path to an anchor.
+Consequently $P_{D,D}$ satisfies the killed-chain hypothesis.
+Solve a \emph{single} column equation
+\[
+ (I-P_{D,D})h_D=(g-a)_D,\qquad h_{r_j}=0.
+\]
+This constructs $h$ satisfying $(I-P)h=g-a$ on $D$.
+On a closed class $C_j$, multiply the residual
+$(I-M_j)h_j-(g_j-a|_{C_j})$ by $\sigma_j$. Its stationary part
+vanishes; its reader part also vanishes by the definition of $a_j$.
+Every residual entry except possibly the anchor is zero; since
+$\sigma_{j,r_j}>0$, the anchor residual is zero too.
+There is no division by a stationary mass in formation of the
+grounded solve. This produces the full Poisson equation without
+a separately supplied solvability hypothesis or infinite series.
+The solution is unique under the $c$ anchor constraints, by
+Lemma~\ref{lem:elim}; we make no uniqueness assertion modulo a
+single global constant.
+
+\section{A bounded drift on any ordinary-time window}
+\begin{proposition}[Window identity and separation]\label{prop:drift}
+For any $t,H\ge0$ integers, the formed certificate satisfies
+\[
+ \left|\sum_{k=t}^{t+H-1}(r_k(p)-\Pi)\right|\le \osc(h),
+ \qquad\osc(h)=\max_i h_i-\min_i h_i .
+\]
+If two full-support laws share $\Pi$, they cannot have an eventual
+strictly positive reader gap $r_t(p^0)-r_t(p^1)\ge\gamma>0$.
+\end{proposition}
+\begin{proof}
+By induction $\mu_t$ is a probability row and
+$\mu_t a=\xi a=\Pi$. Multiplying the Poisson equation by $\mu_t$
+gives $r_t-\Pi=\mu_th-\mu_{t+1}h$. The finite sum telescopes;
+both endpoint expectations are in the interval of the values
+of $h$.
+
+For the two laws put $F_t=\mu_t(p^0)h^0-\mu_t(p^1)h^1$.
+Cancellation of the common packet gives
+\[
+ F_t-F_{t+1}=r_t(p^0)-r_t(p^1).
+\]
+All $F_t$ lie in
+$[\min h^0-\max h^1,\max h^0-\min h^1]$,
+of width $D_*=\osc(h^0)+\osc(h^1)$.
+If $t\ge T$ implies the stated positive gap, induction over $H$
+gives $H\gamma\le F_T-F_{T+H}\le D_*$. An integer
+$H>D_*/\gamma$ contradicts this. Only the Archimedean property
+of the scalar field is needed for this last selection; over a
+non-Archimedean ordered field the finite inequality still holds.
+\end{proof}
+This proves the contradiction directly on a window beginning
+at $T=\max(T_0,T_1)$, where the two cutoffs are law-specific.
+It requires neither Ces\`aro convergence nor a mean or a
+bound on the initial prefixes. It is not a claim that the
+absolute observation time is uniformly bounded in $p$.
+
+\section{Entropy separation and the complete lower theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $N=n-1$. The function
+$f(w)=h_2(w)+w\log_2 N$ is continuous on $[0,N/(N+1)]$,
+with endpoints $0,\log_2 n$ and derivative
+$\log_2(N(1-w)/w)>0$ in the interior. This establishes the
+unique root in the statement, also when $N=1$.
+Take $p^0=(1-w,w u_N)$ where $u_N$ is uniform on the last $N$
+symbols. Then $\HH(p^0)=\alpha\log_2 n$.
+
+Write $z_i$ for the feature columns of the last $N$ symbols and
+$r$ for their affine dimension. Keep the first atom fixed. The
+uniform tail average is a convex combination of the $z_i$.
+Whenever its representation by a nonnegative normalized $\rho$
+has more than $r+1$ positive coordinates, there is a nonzero
+vector $v$ supported on those coordinates with
+$\sum v_i=0,\ \sum v_i z_i=0$ (linear dependence of the
+augmented columns $(1,z_i)$). Such $v$ has both signs.
+Replace $\rho$ by $\rho+\tau v$ with
+$\tau=\min_{v_i<0}\rho_i/(-v_i)>0$.
+All constraints remain exact, no coordinate becomes negative,
+and at least one positive coordinate becomes zero. Finite
+iteration gives $\rho_*$ supported on $m\le r+1\le s$ symbols.
+
+For $0<\lambda<1$ put
+$p^1=(1-w,w[(1-\lambda)\rho_*+\lambda u_N])$.
+It has full support and preserves the exact feature averages.
+No transition matrix at the potentially singular boundary
+$\lambda=0$ is used. By the entropy chain rule,
+\[
+ \HH(p^0)-\HH(p^1)
+ \ge w\{(1-\lambda)\log_2(N/m)-h_2(\lambda)\}.
+\]
+Indeed $\HH(\rho_*)\le\log_2 m$ by concavity of the logarithm,
+and the entropy of the mixture is bounded by the joint entropy
+of a binary selector and its sampled tail symbol. If
+$r+1<N2^{-\varepsilon/w}$, then $\log_2(N/m)>\varepsilon/w$.
+As $\lambda$ tends to zero, the bracket tends to
+$\log_2(N/m)$. Thus choose a strictly positive $\lambda$
+with entropy difference greater than $\varepsilon$.
+This uses only scalar entropy continuity, not convergence of any
+state law. An explicit choice procedure is to test
+$\lambda=2^{-k}$ for increasing $k$; the elementary bound
+$h_2(2^{-k})\le(k+2)2^{-k}$ proves termination under the
+strict gap: $-(1-\lambda)\ln(1-\lambda)\le\lambda$ follows
+from $\ln x\le x-1$ with $x=1/(1-\lambda)$, and
+$1/\ln2<2$.
+
+The two laws have equal $\Pi$ by the packet construction.
+Let $\zeta=(1-2\delta)/4>0$. By the definition of limsup
+as the infimum of tail suprema, each of the two error bounds
+gives its own finite cutoff; after their maximum,
+\[
+ r_t(p^0)\ge1-\delta-\zeta,\qquad
+ r_t(p^1)\le\delta+\zeta.
+\]
+Thus the gap is at least $\gamma=(1-2\delta)/2>0$.
+Proposition~\ref{prop:drift} contradicts this with a finite
+window, so $r+1\ge N2^{-\varepsilon/w}$, and $S\ge s\ge r+1$.
+
+Finally $0\le h_2(w)\le1$ implies
+$w=(\alpha\log_2 n-h_2(w))/\log_2(n-1)\to\alpha$ as
+$n\to\infty$ (the formula with denominator is used only for $n>2$).
+Hence the lower bound is linear for fixed parameters.
+For $N=1$, the numerical lower bound is at most one, as required;
+if the lower promise is empty, the strict sparse-witness
+assumption above would itself produce a member of it and hence
+is impossible. No special irreducibility, period, or nonempty
+transient set is needed.
+\end{proof}
+
+\section{The upper reduction without rational literal normalization}
+\begin{theorem}[Inclusive threshold]\label{thm:threshold}
+Let $\eta\ge0$, $\varepsilon>2\eta$, and let $L$ be the
+equality entropy. Suppose an estimator with a fixed numeric
+reader $\widehat H$ obeys the required ordinary-time error
+bound for $|\widehat H-\HH(p)|>\eta$. The fixed decision
+reader $\mathbf{1}\{\widehat H+\eta\ge L\}$ obeys the
+binary promise error bound with exactly the same states.
+\end{theorem}
+\begin{proof}
+On the accuracy event under equality, $L\le\widehat H+\eta$.
+Under the lower promise,
+$\widehat H+\varepsilon\le L+\eta$.
+Then
+\[
+ (\widehat H+\eta)+\eta
+ <\widehat H+\varepsilon\le L+\eta,
+\]
+hence $\widehat H+\eta<L$. The classifier is correct on
+both accuracy events, including the equality-side endpoint.
+At each deterministic time its error event is contained in the
+estimator error event. Taking the respective limsups and the
+supremum over laws preserves the bound. There are no new states.
+\end{proof}
+The scalar proof works in any linearly ordered additive group,
+without rational literal normalization, multiplication or division.
+The endpoint $\varepsilon=2\eta$ cannot be accepted for this
+interval-only implication: the estimate $L-\eta$ belongs to the
+accuracy intervals at truths $L$ and $L-2\eta$. The same decoder
+output cannot be correct on both. This is not a lower bound for
+estimators with additional information.
+
+For $\eta=\varepsilon/3$ the theorem recovers the upper reduction
+from the repository's separately attributed reverse-hierarchical
+estimator \cite{repositoryupper}. The next section supplies a
+different accuracy schedule and its full finite ordinary-time proof.
+
+\input{variance_upper}
+
+\section{Exact regressions and scope}
+Consider five states $(t_0,t_1,A,B,C)$ with
+\[
+ P=\begin{pmatrix}
+ 1/2&1/4&1/4&0&0\\
+ 1/4&1/4&0&0&1/2\\
+ 0&0&0&1&0\\
+ 0&0&1&0&0\\
+ 0&0&0&0&1
+ \end{pmatrix},\qquad \xi=e_{t_0},\quad
+ g=(0,1,1,0,1)^\top.
+\]
+Here the two-cycle and singleton are the terminal classes.
+Eliminating $t_0$ in the transient block gives $d=1/2$,
+$Q'_{11}=3/8$, $\ell'_1=5/8$, and reduced row RHS $1/2$.
+Back substitution yields $x=(12/5,4/5)$, with fluxes
+$\beta=(3/5,2/5)$. The stationary rows are $(1/2,1/2)$ and
+$(1)$, so $\Pi=7/10$. Ground at $B,C$. The proposed columns
+\[
+ a=(7/10,9/10,1/2,1/2,1)^\top,\quad
+ h=(-13/10,-3/10,1/2,0,0)^\top
+\]
+give $Pa=a$ and $(I-P)h=g-a$ by direct multiplication.
+Eliminating the other transient state first gives pivot $3/4$,
+remaining diagonal $7/12$ and leakage $5/12$; back substitution
+gives the same row $(12/5,4/5)$. The potential span is $9/5$; the matrix is neither globally
+irreducible nor aperiodic. As a smaller sharpness example,
+on a deterministic two-cycle with reader $(1,0)^\top$,
+$\Pi=1/2$ and $h=(1/2,0)^\top$ give equality in the
+window bound for odd $H$ and a deterministic starting phase.
+Conversely $Q=(1)$ has no accessible leakage: the pivot
+vanishes and $(I-Q)u=1$ is inconsistent. This falsifies dropping
+the leak-accessibility hypothesis. At an input with zero mass,
+the common support graph can change; for example $K_1=I$ and
+$K_2$ a swap. We never instantiate the graph at the sparse boundary.
+
+For input size $n s^2$, formation of the reference mixture and
+feature columns costs at most $O(ns^2)$ field operations.
+Dense support decomposition can be computed by finite reachability
+(for example $O(s^3)$ Boolean operations after reading the
+supports). The reference and each witness law require only finitely
+many block solves and one grounded global solve, in total
+$O(s^3)$ field operations per law, beyond mixture construction.
+Feature storage is $O(ns)$ in addition to the original input and
+$O(s^2)$ solver storage. Sparse-fibre reduction can use Gaussian
+elimination on at most $s$ rows and $N$ columns at each of at
+most $N$ eliminations, so a conservative $O(s^2N^2)$ field-operation
+bound applies (one may first find a dependence on at most $s+1$
+columns). Witness formation requires exact real comparisons and
+the scalar entropy root; no bit bound is claimed for arbitrary
+real transition entries or for the positive mixture parameter.
+No algorithm for efficient identification of the eventual
+risk cutoffs from arbitrary machines is claimed.
+The upper reduction changes only the decoder; the alternate
+upper schedule has its own cost analysis in
+Theorem~\ref{thm:upper}. All operation
+counts refer to proof/certificate construction and not to the
+persistent state count of the tester.
+
+\paragraph{Verification status.}
+The above is a manual mathematical proof of both bounds and
+hand-checked exact regression. A separate Init-only Lean candidate states the finite
+drift and threshold composition over rationals; it is not a
+verification of the real packet construction or of this complete
+theorem. The candidate was not run in this edition. The full
+entropy theorem still needs independent adversarial review,
+real-model formalization and source/priority adjudication.
+The source is deposited without a matching newly built PDF.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

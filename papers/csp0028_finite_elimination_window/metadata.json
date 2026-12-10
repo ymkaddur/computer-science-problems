@@ -1,0 +1,17 @@
+{
+  "title": "Finite elimination and bounded drift for intermediate-entropy testing, with a variance-based upper construction",
+  "date": "2026-12-10",
+  "problem": "CSP-0028",
+  "byline": "BYLINE_PENDING",
+  "base_commit": "0c534f98f7c54dd7e98f9da8c48413cdd6213e20",
+  "status": "WORKING_PROOF",
+  "pdf_status": "PDF_PENDING",
+  "formal_status": "CANDIDATE_NOT_RUN",
+  "independent_review": "PENDING",
+  "priority": "PARTIAL_NOT_ADJUDICATED",
+  "canonical_registration": "PENDING",
+  "scope": "Written proof of both bounds for the original fixed-parameter intermediate-entropy problem; variance-only schedule and exact upper threshold; corollary for ordinary-time entropy estimation at arbitrary fixed additive tolerance (CSP-0008); not a certified resolution",
+  "source": "main.tex",
+  "included_source": "variance_upper.tex",
+  "bibliography": "references.bib"
+}

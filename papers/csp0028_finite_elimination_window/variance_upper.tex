@@ -1,0 +1,303 @@
+\section{A variance-only schedule for the upper theorem}
+\begin{theorem}[Linear states without exponential concentration]\label{thm:upper}
+For $n\ge2$, $\eta>0$, $0<\delta<1$, put
+$d_0=\lceil\max\{1,128/\eta\}\rceil$ and
+$\kappa=\lceil32/\delta\rceil$. There is a randomized homogeneous
+machine with fixed numeric reader, at most
+\[
+ S\le n(1408\kappa^2d_0^6+d_0)
+\]
+states and, for every law $p$ and integer $t\ge1$,
+\[
+ \Pr_p(|\widehat H_t-\HH(p)|>\eta)
+ \le\delta/6+\frac{20n\kappa d_0^3}{t}.
+\]
+It uses one iid symbol per ordinary update. It needs no external
+clock, stopped-process theorem, exponential concentration or
+general probability-space construction for its finite-time law.
+\end{theorem}
+
+\begin{proof}
+We use the existing reverse-hierarchical architecture and shared
+register, including its finite-prefix work and harmonic continuation
+ideas \cite{repositoryupper,repositoryupperfinite}. The new part is
+the variance-only schedule, its accuracy allocation, and the
+corresponding complete state and risk accounting. This trades the
+earlier logarithmic confidence dependence for a polynomial one.
+
+\paragraph{Finite entropy decomposition.}
+Pad the $n$ symbols by empty leaves in a complete binary tree of
+height $R=\lceil\log_2 n\rceil$. Layer $r$, $0\le r<R$,
+has $P_r=2^{R-r-1}$ parents; order the layers from deepest to root.
+The parents in each layer partition the symbols. Write $a_U=p(U)$
+and $q_U=p(U_1)/a_U$ when $a_U>0$. Put
+$z_r=\sum_{U:a_U>0}a_Uh_2(q_U)$.
+Expanding the binary entropy identity
+$a_Uh_2(q_U)=a_U\log_2 a_U-\sum_{b=0}^1 a_{U_b}\log_2 a_{U_b}$
+and telescoping over the internal nodes proves
+$\HH(p)=\sum_r z_r$, including all zero-mass cases.
+
+There is a related transport interpretation of entropy grouping
+in Tabri \cite{tabri}. In the present finite setting, let $X$
+have law $p$, and let $\mathcal B$ refine $\mathcal A$. On the
+positive support, $U=p(\mathcal B(X))\le V=p(\mathcal A(X))$.
+For any coupling of the marginal mass laws, the expectation of
+$|\log_2 U-\log_2 V|$ is at least the absolute difference of
+the marginal log expectations. The displayed ordered coupling
+attains this lower bound, namely
+$H(\mathcal B(X))-H(\mathcal A(X))$. Thus each $z_r$ is such
+a finite transport cost, without constructing a transport solver.
+This does not preserve the symbol-conditioned state packet:
+the point masses at two different symbols have identical
+mass laws, but a reader whose transition distinguishes the two
+symbols can have opposite outputs.
+
+\paragraph{Schedule and literal machine.}
+Set
+\[
+ d_r=d_0\,2^{\lfloor r/16\rfloor},\qquad
+ m_r=4d_r,\qquad N_r=\kappa d_r^2,\qquad
+ B_r=(r+1)N_r+1.
+\]
+Each layer runs exactly $N_r$ trials. A trial uses a selecting
+symbol to retain its parent $U$, and then consumes symbols until
+exactly $m_r$ subsequent symbols in $U$ have been accepted;
+all others are rejection self-loops. The last accepted symbol
+completes the trial with a binary coin of fixed probability
+$h_2(k/m_r)$, where $k$ is the completed child-one count.
+The binary entropy lies in $[0,1]$ by its derivative and endpoint
+values. Thus this is a legitimate fixed real transition probability,
+independent of the unknown law.
+
+The allocated selection states are $(r,i,A)$ with
+$0\le i<N_r$ and $0\le A<B_r$; collection states add the parent
+$U$ and triangular counters $(v,k)$ with $0\le k\le v<m_r$.
+The state at the initial selection has $r=i=A=0$.
+The register invariant is $A=N_ra_r+s$, where $a_r$ is the
+incoming rounded accumulator and $0\le s\le i$ is the number of
+completed trial successes. Here $a_0=0$; for $r>0$, $a_r$ is a
+multiple of $1/d_{r-1}$ and $0\le a_r\le r$. The divisibility
+$d_{r-1}\mid N_r$ ensures integrality.
+
+On finishing a bit $c\in\{0,1\}$, put $A'=A+c$.
+If $i+1<N_r$ go to the selection state $(r,i+1,A')$.
+Otherwise put $j=\lfloor d_r A'/N_r\rfloor$ and
+$a_{r+1}=j/d_r$. If another layer exists, enter its initial
+selection with register $N_{r+1}j/d_r$, an integer since
+$d_r\mid N_{r+1}$. On finishing the last layer enter absorbing
+output $o=\lfloor d_0j/d_r\rfloor$, with $0\le o\le Rd_0$,
+and decoder $o/d_0$ (arbitrary fixed decoder on active states).
+At each step the register bound holds: $A'\le rN_r+i+1\le
+(r+1)N_r$, and $j/d_r\le r+1$. Every selection and collection
+transition consumes exactly one symbol, including the last
+acceptance on which the coin and finish arithmetic are applied.
+All registers, phase indices, parent labels, and counters are
+counted. On unreachable allocated states, define any fixed
+transition for which the displayed arithmetic does not give a
+valid destination; the invariant proves it is never used.
+
+\paragraph{Finite product reference and its accuracy.}
+For positive-mass $U$ let $J_U$ be the sum of $m_r$ independent
+Bernoulli$(q_U)$ bits in the finite product law. Define
+\[
+ \theta_r=\sum_{U:a_U>0} a_U\,\mathbb E h_2(J_U/m_r).
+\]
+The ideal experiment consists of independent Bernoulli$(\theta_r)$
+bits, $N_r$ per layer, with exactly the same deterministic finish
+arithmetic. Denote by $\nu_p$ its output law. This law is initially
+only a finite product; its connection to the ordinary machine is
+proved below, not presumed.
+
+For $0<q<1$, if $V=J/m$ then
+\[
+ (\ln2)\{h_2(q)-\mathbb E h_2(V)\}
+ =\mathbb E D_{\rm nat}(\operatorname{Ber}(V)\|
+                                      \operatorname{Ber}(q)).
+\]
+Expand both sides and use $\mathbb E V=q$. The inequality
+$\ln x\le x-1$ gives nonnegativity (apply it to the inverse
+ratios on positive terms) and the upper bound
+$D_{\rm nat}\le(V-q)^2/[q(1-q)]$ (apply it to the ratios).
+The finite Bernoulli variance is $q(1-q)/m$; both endpoint
+cases are deterministic. Hence $0\le z_r-\theta_r
+\le1/(m_r\ln2)\le1/(2d_r)$, using $\ln2>1/2$.
+
+Write $\widehat z_r$ for the ideal layer's bit mean and set
+$Z=\sum_r(\widehat z_r-\theta_r)$. Then $\mathbb E Z=0$.
+The independent finite products make cross terms vanish,
+so
+\[
+ \mathbb E Z^2=\sum_r\frac{\theta_r(1-\theta_r)}{N_r}
+ \le\frac{16}{3\kappa d_0^2}.
+\]
+The last step uses $\theta(1-\theta)\le1/4$ and
+$\sum_{r<R}d_r^{-2}\le(16/d_0^2)(1-1/4)^{-1}$.
+The elementary pointwise inequality
+$\mathbf 1_{\{|Z|>1/d_0\}}\le d_0^2 Z^2$ yields ideal
+failure probability at most $16/(3\kappa)\le\delta/6$.
+There is a single second-moment event for the whole sum.
+On its complement, the sum of the biases is at most
+$16/d_0$, the layer roundings and final rounding cost at
+most $33/d_0$ (since $\sum_{r<R}1/d_r\le32/d_0$), and
+the random deviation is at most $1/d_0$. The total error
+is at most $50/d_0<\eta$. The estimates of these finite
+sums follow from finite geometric bounds; no limit theorem
+is needed for the law. This proves $\nu_p$-bad mass
+at most $\delta/6$ for each $p$.
+
+\paragraph{Identification at ordinary times.}
+For completeness, fix any subset $E$ of absorbing output
+indices. On output states set $H_E=\mathbf1_E$.
+For a selection boundary $b$, its two possible finish
+destinations $F_b(c)$ have one fewer remaining trial.
+Recursively define
+\[
+ H_E(b)=(1-\theta_r)H_E(F_b(0))
+                      +\theta_r H_E(F_b(1)).
+\]
+It is a finite recursion bounded in $[0,1]$; expanding
+gives $H_E(s_0)=\nu_p(E)$.
+For a collection state with $v$ accepted symbols, $k$
+ones and $a_U>0$, put
+\[
+ H_E(s)=\mathbb E\big[(1-h_2((k+J)/m_r))H_E(F_b(0))
+                   +h_2((k+J)/m_r)H_E(F_b(1))\big],
+\]
+where $J$ is the finite sum of $m_r-v$ Bernoulli$(q_U)$
+bits. The expectation of the one-step continuation equals
+this value: rejection has weight $1-a_U$ and changes
+nothing; the two accepted children have weights
+$a_U(1-q_U)$ and $a_Uq_U$, and splitting the first
+remaining ideal bit gives the binomial recursion.
+When the accepted count reaches $m_r$, the actual
+coin implements exactly the completed expression.
+At selection the mixture with weights $a_U$ is precisely
+the definition of $\theta_r$. Thus $PH_E=H_E$ on
+all states reachable with positive probability, including
+absorbing ones. States with a zero-mass retained parent
+are unreachable from the prescribed initial state; their
+values may be arbitrary. The finite distribution recurrence
+$\mu_{t+1}=\mu_tP$ implies $\mu_tH_E=\nu_p(E)$.
+
+Let $P_r^+(p)$ be the number of positive-mass parents and
+$c_r=1+m_rP_r^+(p)$. On a selection boundary $b=(r,i,A)$
+put
+\[
+ V(b)=(N_r-i)c_r+\sum_{j>r}N_jc_j,\qquad
+ W_b=V(b)-c_r.
+\]
+The potential at either finish destination equals $W_b$;
+on a reachable collection state put
+$V=W_b+(m_r-v)/a_U$, and on an output put $V=0$.
+At collection, rejection changes nothing and acceptance
+decreases the potential by $1/a_U$, including the last
+acceptance. Its expected decrease is exactly one.
+At selection,
+$PV(b)=\sum_{U:a_U>0}a_U(W_b+m_r/a_U)
+=W_b+m_rP_r^+(p)=V(b)-1$.
+Thus $V-PV=\mathbf1_{\rm active}$ on the reachable support.
+If $u_t=\mu_t(\mathrm{active})$, then finite telescoping
+and absorption yield
+\[
+ t u_t\le\sum_{j=0}^{t-1}u_j
+ =V(s_0)-\mu_t V\le V(s_0)
+ \le \sum_rN_r(1+m_rP_r).
+\]
+There is no uniform bound on the conditional cost for a
+particular rare parent; its selection weight cancels the
+denominator exactly. The law of any event agreeing with $E$
+on output states and $\nu_p(E)$ both lie in the same interval
+$[\mu_t(E),\mu_t(E)+u_t]$, by harmonic conservation and
+$0\le H_E\le1$. Their difference is at most $u_t$.
+Take $E$ to be the bad output event for $p$ to transfer
+the finite product risk to the ordinary machine.
+
+\paragraph{Total literal cost.}
+The exact allocated count is
+\[
+ Rd_0+1+\sum_{r=0}^{R-1}N_r B_r
+             \left(1+P_r\frac{m_r(m_r+1)}2\right).
+\]
+With $P_r\le n2^{-r}$,
+$B_r\le2(r+1)N_r$, and
+$1+P_rm_r(m_r+1)/2\le11P_rd_r^2$,
+the summand is at most
+$22n\kappa^2d_0^6(r+1)2^{-r+6\lfloor r/16\rfloor}$.
+Write $r=16k+j$, $0\le j<16$, and use
+$r+1\le16(k+1)\le16\cdot2^k$.
+The finite sum of these weights is bounded by
+$32/(1-2^{-9})<64$. Also $Rd_0+1\le nd_0$.
+This proves the stated state bound. The cost potential
+obeys
+\[
+ \sum_rN_r(1+m_rP_r)
+ \le5n\kappa d_0^3\sum_{r<R}2^{-r+3\lfloor r/16\rfloor}
+ <20n\kappa d_0^3.
+\]
+Here the last finite sum is bounded by
+$2/(1-2^{-13})<4$. Substituting these into the ordinary-time
+comparison proves the claim. All law-dependent potentials are
+proof observables, never machine states. A full table can be
+formed by visiting all $nS$ input-state pairs, each with at
+most two destinations; real entropy coin formation/precision
+is separate from literal state complexity. No bit-cost bound
+for an exact arbitrary real coin is asserted.
+\end{proof}
+
+\begin{corollary}[Complete fixed-parameter order]\label{cor:theta}
+For the original intermediate-entropy promise and fixed
+$0<\alpha<1,\varepsilon>0,0<\delta<1/2$, the minimum number
+of randomized homogeneous states is $\Theta(n)$ as $n$ grows.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} is the lower bound. Apply
+Theorem~\ref{thm:upper} at $\eta=\varepsilon/3$, and
+Theorem~\ref{thm:threshold} with $L=\alpha\log_2 n$.
+At each ordinary time the decision error is bounded by the
+estimation error, with the displayed uniform bound tending
+to at most $\delta/6$. The new schedule uses $O(n)$ states
+for fixed tolerances. The extra confidence cost relative to
+the earlier exponential-concentration schedule is
+polynomial in $1/\delta$, so this is not a uniform
+improvement in all parameters. The exact fixed-parameter
+problem is unchanged.
+\end{proof}
+
+\begin{corollary}[Entropy estimation at arbitrary fixed additive tolerance]
+For every fixed $\eta>0$ and $0<\delta<1/2$, the minimum
+number of states for ordinary-time Shannon entropy estimation
+with tolerance $\eta$ and pointwise limsup error at most $\delta$
+is $\Theta(n)$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:upper} gives the upper bound. Any such estimator
+can be converted by Theorem~\ref{thm:threshold} into a tester
+with $\alpha=1/2$ and $\varepsilon=3\eta$, without adding
+states. Theorem~\ref{thm:main} then supplies
+$S\ge(n-1)2^{-3\eta/w_n}=\Omega(n)$.
+The statement concerns fixed tolerances, not tolerances
+growing with the alphabet size.
+\end{proof}
+
+\paragraph{Small exact structural regression.}
+For checking the arithmetic only, choose $n=3$, $d_0=\kappa=1$
+(these parameters are not the theorem's accuracy schedule).
+Then $R=2$, $m_r=4$, $N_r=1$, and the allocated count is
+$3+2(1+2\cdot10)+3(1+10)=78$.
+At $p=(1/2,1/4,1/4)$ the first-layer parent masses
+are $3/4$ and $1/4$. The layer entropies are
+$z_0=(3/4)\log_2 3-1/2$ and $z_1=2-(3/4)\log_2 3$,
+whose sum is $3/2$. The initial work is $14$; after
+the first selection the two potential values are $31/3$ and
+$21$, with expectation $13$. At $p=(1,0,0)$ both ideal bits
+are zero and the ordinary machine reaches output zero after
+exactly ten updates. No positive-support assumption is needed
+for this upper construction. A further register regression
+across $r=15$ to $16$ with the same structural schedule is
+$N_{15}=1$, $N_{16}=4$: from $A=15$, the final bit one gives
+$j=16$ and next register $64<69=B_{16}$.
+The independence in the ideal variance calculation is essential:
+two identical fair Bernoulli bits have sum variance one,
+not the sum $1/2$ of their marginal variances. It is the
+finite harmonic recursion above that justifies use of the
+independent ideal law for output events.
