@@ -44,9 +44,55 @@ ring portion has bit length
   B_R=\Theta(n^2\log n).
 \]
 
-The input is promised to belong to the protected domain. The algorithms below
-can additionally verify the displayed chain certificate, but they do not need
-to enumerate all ideals of an arbitrary finite ring.
+The input may either be promised to belong to the protected domain or be
+accompanied by the verification below. No enumeration of all ideals is needed.
+
+### Proposition 1.1 — polynomial recognition of the tabular domain
+
+From the two complete tables one can verify in polynomial time that they define
+a finite commutative unital chain ring of characteristic \(2^s\), \(s\geq2\),
+and produce a chain certificate.
+
+#### Proof
+
+First verify the ring identities directly. Associativity and distributivity use
+at most \(O(n^3)\) table comparisons; commutativity, identities and additive
+inverses use at most \(O(n^2)\).
+
+Find the units by scanning for multiplicative inverses and put
+
+\[
+  M=R\setminus R^\times .
+\]
+
+Verify that \(M\) is an additive subgroup and is closed under multiplication by
+arbitrary ring elements. The set of nonunits is then an ideal. Every maximal
+ideal consists of nonunits, while every element outside \(M\) is a unit, so
+\(M\) is the unique maximal ideal and the ring is local.
+
+Search for \(\pi\in M\) with \(M=\pi R\), and form
+\(I_i=\pi^iR\) until either the sequence fails to be strictly decreasing or
+reaches zero. Require
+
+\[
+  R=I_0\supsetneq I_1\supsetneq\cdots\supsetneq I_L=0.
+\]
+
+For a nonzero \(x\), choose the unique \(i<L\) such that
+\(x\in I_i\setminus I_{i+1}\), and write \(x=\pi^iy\). If \(y\) were a
+nonunit, then \(y\in M=\pi R\), contrary to
+\(x\notin I_{i+1}\). Thus \(y\) is a unit and
+
+\[
+  xR=I_i.                                                       \tag{1.1}
+\]
+
+If \(J\neq0\) is any ideal, choose an element of minimum value \(i\). Equation
+(1.1) gives \(I_i\subseteq J\), while minimality puts every element of \(J\)
+inside \(I_i\). Hence \(J=I_i\). All ideals are therefore the displayed chain.
+Finally compute the additive order of one and require it to be \(2^s\) with
+\(s\geq2\). Every check and every witness is a polynomial number of table
+lookups. ∎
 
 ## 2. Intrinsic data recovered from the tables
 
