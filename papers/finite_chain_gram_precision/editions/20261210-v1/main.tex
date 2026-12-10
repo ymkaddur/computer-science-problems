@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\operatorname{GL}}
+\title{Intrinsic Precision Reduction for Minimum Gram Width over Finite Chain Rings}
+\author{}
+\date{10 December 2026\\Working paper: written proof; byline, independent review and PDF pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(R\) be a finite commutative chain ring of characteristic \(2^s\), \(s\geq2\), with maximal ideal \((\pi)\), length \(L\), and \(e=v_\pi(2)\). For a nonzero symmetric matrix let \(\lambda\) be the largest valuation of its nonzero Smith elementary divisors. We prove that, after separating zero rows and columns by congruence, every fixed-width Gram factorization exists over \(R\) if and only if it exists modulo \(\pi^{\min(L,\lambda+2e+1)}\). Any quotient witness lifts by a sequence of explicit near-identity congruences, with logarithmically many precision-doubling corrections. The argument uses only finite-ring operations and promised ideal division, with no division by a nonunit by cancellation. A scalar Artin--Schreier obstruction proves sharpness of the congruence threshold and of the width threshold for even \(\lambda\). We give exact finite decision and recovery algorithms, including their exponential search costs. This is a complementary route to, not a complexity improvement over, the previously proposed parameter-polynomial dyadic-lattice constructor. Priority and formal verification remain open.
+\end{abstract}
+\noindent\textbf{Keywords:} finite chain rings; symmetric Gram factorization; congruence; precision; Smith elementary divisors; constructive lifting.
+
+\section{Problem and scope}
+For a symmetric \(N\times N\) matrix \(A\) over \(R\), write
+\[
+\nu_R(A)=\min\{m\geq0:\exists X\in R^{N\times m},\ XX^T=A\},
+\]
+with value \(+\infty\) for the empty feasible set. We use the convention that the zero matrix has width zero. An, Kim, Liu and Luo \cite[Proposition 4.4 and Theorem 4.10]{akll} prove the diagonal-square-modulo-\(2R\) existence criterion and the four-width bound \(r\leq\nu_R(A)\leq r+3\), where \(r\) is the number of nonzero elementary divisors, for the factorable matrices of this characteristic. Their paper explicitly assumes commutative rings with identity. Their proof of the upper bound uses a complete DVR quotient and a local sum-of-squares result.
+
+The earlier effective minimum-factor route \cite{previous} uses compatible local lifts, Beli's classification and representation theorems \cite{beli}, finite invariant tables, saturation and a terminal constructor. Its stated complexity is polynomial in the matrix dimension and precision for fixed numerical residue size and ramification. We instead study whether a finite-ring decision can be separated entirely from those local-field objects. The new ingredient is the valuation gain of a congruence correction against a symmetric matrix with a \emph{scaled right inverse}, not an assumed primitive Gram witness. The usual bilinear expansion and unimodular precision correction are antecedents, not novelty claims. Historical priority for the general finite-chain threshold is not established.
+
+\section{Active block and a scaled inverse}
+Put \(I_j=\pi^jR\) for \(0\leq j<L\) and \(I_j=0\) for \(j\geq L\). For a matrix, membership in \(I_j\) is entrywise. Set \(v_\pi(0)=L\). The maximal ideal is nilpotent, the residue field \(F\) has size \(q=2^f\), and \(2=u\pi^e\) for a unit \(u\) and \(1\leq e<L\). Thus \(2I_j=I_{j+e}\) and \(I_aI_b=I_{a+b}\), including the zero ideal. Every promised division by \(\pi^j\) or \(2\) below means choosing a preimage, with the specified ideal membership, not cancelling a nonunit.
+
+\begin{lemma}[Active compression]\label{lem:active}
+There are an invertible \(Q\in\GL_N(R)\) and a symmetric \(r\times r\) matrix \(B\) such that
+\[
+Q^TAQ=B\oplus0_{N-r},\quad
+\nu_R(A)=\nu_R(B).
+\]
+Here \(r=\mu_R(\im A)\) and the nonzero elementary divisors of \(B\) are precisely those of \(A\).
+\end{lemma}
+\begin{proof}
+A least-valuation nonzero pivot divides all entries. Swap it to the leading position, normalize its unit part, and clear its row and column by elementary operations using promised divisions. Recurse on the remaining matrix. This yields invertible \(U,V\) with
+\(UAV=\operatorname{diag}(\pi^{a_1},\ldots,\pi^{a_r},0,\ldots,0)\), \(0\leq a_1\leq\cdots\leq a_r<L\).
+In particular the last \(N-r\) columns of \(AV\) vanish; take \(Q=V\). Symmetry forces the corresponding rows of \(Q^TAQ\) to vanish. Equivalence of the full matrices and the diagonal form preserves the nonzero elementary divisors. The image of the diagonal form is a direct sum of \(r\) nonzero cyclic ideals, each with a one-dimensional quotient by its maximal-ideal multiple. It has minimum generator count \(r\), by the residue-field lower bound and the displayed generators. Any factor of \(A\) transports by \(Q^T\), and restricting to its first \(r\) rows factors \(B\). Conversely append zero rows to a factor of \(B\) and multiply by \(Q^{-T}\). These maps preserve the width.
+\end{proof}
+
+If \(A\ne0\), let \(\lambda=a_r\). In particular \(\lambda<L\). From a Smith decomposition \(UBV=\operatorname{diag}(\pi^{a_i})\) of the active block, form
+\[
+W=V\operatorname{diag}(\pi^{\lambda-a_i})U,\qquad BW=\pi^\lambda I_r.
+\tag{1}
+\]
+The right-hand side is not required to be invertible. This witness is formed, not assumed as a factorization oracle.
+
+\section{Congruence rigidity}
+\begin{theorem}[Finite scaled-inverse correction]\label{thm:rigidity}
+Let \(B,B_0\in\Sym_r(R)\) and suppose \(BW=\pi^\lambda I_r\) for a formed matrix \(W\) and \(0\leq\lambda<L\). If
+\[
+B-B_0\in I_{\lambda+2e+1}^{r\times r},
+\]
+then there is a constructible \(P\in\GL_r(R)\), \(P\equiv I_r\pmod{I_{e+1}}\), with \(B=PB_0P^T\). If \(\lambda+2e+1\geq L\), take \(P=I_r\). Otherwise at most
+\(\lceil\log_2(L-\lambda-2e)\rceil\) correction rounds suffice.
+\end{theorem}
+\begin{proof}
+The zero-error case is immediate. Suppose at some stage \(B_i\) is symmetric and
+\[
+E=B-B_i\in I_{\lambda+t+e}^{r\times r},\qquad t>e.
+\]
+We only perform a round if \(E\ne0\), hence \(\lambda+t+e<L\).
+Choose \(H\in I_{t+e}^{r\times r}\) with \(\pi^\lambda H=EW\). Such a choice exists because \(EW\in I_{\lambda+t+e}\); entrywise choose a preimage under multiplication by \(\pi^{\lambda+t+e}\) and multiply by \(\pi^{t+e}\). The matrix \(I-H\) is invertible: \(H\) is nilpotent. Thus
+\[
+W_i=W(I-H)^{-1},\quad B_iW_i=\pi^\lambda I,\quad W_i^TB_i=\pi^\lambda I.
+\tag{2}
+\]
+Here the last equality uses symmetry and transpose, not a cancellation.
+
+Since \(2I_{\lambda+t}=I_{\lambda+t+e}\), choose a symmetric \(T\in I_{\lambda+t}^{r\times r}\) with \(2T=E\), by choosing one preimage per unordered index pair. Choose \(M\in I_t^{r\times r}\) with \(\pi^\lambda M=T\). Set
+\[
+K=MW_i^T,\quad D=I+K,\quad B_{i+1}=DB_iD^T.
+\tag{3}
+\]
+Then \(K\in I_t\), so \(D\) is invertible, and (2) gives \(KB_i=T\). Transposing gives \(B_iK^T=T\). Expanding the exact congruence,
+\[
+\begin{aligned}
+B_{i+1}
+ &=B_i+KB_i+B_iK^T+KB_iK^T\\
+ &=B+TK^T .
+\end{aligned}
+\]
+Consequently \(B-B_{i+1}=-TK^T\in I_{\lambda+2t}\). The extra \(\lambda\) in this residual is the key gain over correcting a rectangular Gram factor directly using a scaled inverse of that factor. Use \(t'=2t-e\), for which \(\lambda+t'+e=\lambda+2t\). Start at \(t_0=e+1\); then \(t_j=e+2^j\) and the discrepancy lies in \(I_{\lambda+2e+2^j}\). Once the exponent reaches \(L\), the discrepancy is zero. The product of the successive matrices \(D\) is the required \(P\), and every factor is identity modulo \(I_{e+1}\). No infinite limit, field of fractions, or lift beyond length \(L\) occurs.
+\end{proof}
+
+\begin{corollary}[All-width precision reduction]\label{cor:width}
+Let \(B\) be the active block of \(A\ne0\), let \(k=\min(L,\lambda+2e+1)\), and let \(S=R/I_k\). For every integer \(m\geq0\),
+\[
+A=XX^T\text{ for some }X\in R^{N\times m}
+\quad\Longleftrightarrow\quad
+\bar B=YY^T\text{ for some }Y\in S^{r\times m}.
+\tag{4}
+\]
+In particular \(\nu_R(A)=\nu_S(\bar B)\), with \(+\infty\) allowed.
+\end{corollary}
+\begin{proof}
+Compress and reduce in one direction. For the other, choose any entrywise lift \(X_0\) of \(Y\) to \(R\). Then \(B_0=X_0X_0^T\) agrees with \(B\) modulo \(I_k\). If \(k=L\) the equality already holds. Otherwise (1) and Theorem~\ref{thm:rigidity} construct \(P\) with \(B=PB_0P^T\). Therefore \(PX_0\) is an exact factor, and Lemma~\ref{lem:active} restores the zero rows and initial congruence. It is not necessary to lift a chosen factor to a characteristic-zero lattice. Each nonzero elementary divisor survives modulo \(I_k\) since \(k>\lambda\). No primitive-rank hypothesis on \(Y\) was used.
+\end{proof}
+
+\section{Falsifiers, sharpness and exact regressions}
+\begin{proposition}[One fewer digit fails]\label{prop:sharp}
+Suppose \(L\geq\lambda+2e+1\). There exist two scalar symmetric matrices with nonzero elementary-divisor valuation \(\lambda\) agreeing modulo \(I_{\lambda+2e}\) that are not congruent. For every even \(\lambda\), they can be chosen to have different minimum Gram widths.
+\end{proposition}
+\begin{proof}
+Write \(2=u\pi^e\). Over the residue field, the additive map \(z\mapsto z^2+\bar u z\) has kernel \(\{0,\bar u\}\) and therefore image of cardinality \(q/2\). Choose \(c\in R\) whose residue is outside the image. Then \(1+c\pi^{2e}\) is not a square modulo \(I_{2e+1}\). Indeed any candidate root reduces to \(1\). Write it as \(1+d\), with \(d=0\) or valuation \(h\geq1\). For \(h<e\), \(d^2\) has strictly smaller valuation than \(2d\), hence the error from \(1\) has valuation \(2h<2e\). For \(h>e\) or \(d=0\) the error lies in \(I_{2e+1}\). For \(h=e\), writing \(d=\pi^ez\) gives the residue equation \(z^2+\bar u z=\bar c\), impossible. The argument concerns only the nonvanishing layers below \(2e+1\).
+Take the scalars \(a=\pi^\lambda\) and \(b=\pi^\lambda(1+c\pi^{2e})\). Congruence would imply that \(1+c\pi^{2e}\) is a square modulo \(I_{L-\lambda}\), impossible. To justify this implication without cancellation, \(\pi^\lambda x=0\) is equivalent to \(x\in I_{L-\lambda}\) by the chain-ring valuation rule. If \(\lambda=2a_0\), the first scalar is a square. Any square root of the second would have valuation \(a_0\); its normalized unit would be a square root modulo \(I_{L-\lambda}\), the same contradiction. Both scalars are squares modulo \(2R\) in the even-\(\lambda\) case. They are factorable by \cite[Proposition 4.4]{akll} (or by the finite construction below), and their minimum widths differ. This establishes sharpness for congruence for all \(\lambda\), and for width in the even-\(\lambda\) subfamily; it does not assert width sharpness for each odd \(\lambda\).
+\end{proof}
+
+Here are exact hand calculations, including negative cases.
+\begin{itemize}
+\item Arbitrary lifts fail: \([1]\) over \(\mathbb Z/4\) has width one, but the lift \(5\) is not a square even modulo \(8\), since all odd squares are \(1\) modulo \(8\).
+\item Omitting \(\lambda\) fails: \(4\) and \(20\) over \(\mathbb Z/32\) agree modulo \(16\), have \(\lambda=2,e=1\), and have widths one and two. A square root of \(20\) would be \(2\) times an odd unit, whose square is \(4\) modulo \(32\); yet \(20=2^2+4^2\).
+\item The four widths occur already over \(\mathbb Z/8\): the scalars \(1,2,3,7\) have minimum widths \(1,2,3,4\). The available square residues are \(0,1,4\); sums of at most two exclude \(3,7\), sums of at most three exclude \(7\), and \(7=4+1+1+1\).
+\item A nonprimitive mixed-scale lift: over \(\mathbb Z/64\), take \(X_0=\operatorname{diag}(1,2)\), \(B_0=\operatorname{diag}(1,4)\), and \(B=\begin{pmatrix}33&32\\32&36\end{pmatrix}\). The difference is \(32\) in every entry; \(\lambda=2\) and \(k=5\). The scaled inverse of \(B_0\) is \(\operatorname{diag}(4,1)\). With \(T\) all \(16\), \(M\) all \(4\), (3) gives \(D=\begin{pmatrix}17&4\\16&5\end{pmatrix}\), so
+\(DX_0=\begin{pmatrix}17&8\\16&10\end{pmatrix}\). Its three Gram entries are \(353,352,356\), which reduce to \(33,32,36\). The determinant of \(D\) is \(21\), a unit. Thus \(B\) indeed has elementary divisors \(1,4\), and the width remains two.
+\item A two-round example over \(\mathbb Z/32\): \(B_0=I_2\), \(B=\begin{pmatrix}1&8\\8&9\end{pmatrix}\). At \(t=2\), choose \(D_1=\begin{pmatrix}1&4\\4&5\end{pmatrix}\); its Gram is \(\begin{pmatrix}17&24\\24&9\end{pmatrix}\). The new discrepancy is \(\begin{pmatrix}16&16\\16&0\end{pmatrix}\). At \(t=3\), take \(D_2=\begin{pmatrix}9&8\\8&1\end{pmatrix}\); the current Gram inverse is \(I_2\) modulo \(8\), so multiplying its transpose by \(T=\begin{pmatrix}8&8\\8&0\end{pmatrix}\) gives \(T\) modulo \(32\). The product \(D_2D_1=\begin{pmatrix}9&12\\12&5\end{pmatrix}\) modulo \(32\) has Gram entries \(225,168,169\), reducing to \(1,8,9\).
+\item Active compression is essential. For example \(\operatorname{diag}(1,0)\) and \(\operatorname{diag}(1,8)\) over \(\mathbb Z/64\) agree modulo \(8\) but their nonzero elementary-divisor counts differ. The second cannot have width one, since a cyclic module over a chain ring has only cyclic submodules and its image needs two generators. The zero matrix is handled before defining \(\lambda\).
+\end{itemize}
+
+\section{Decision and witness cost}
+With \(M=|S|=q^k\), for a fixed \(m\) split the \(m\) columns into \(\ell=\lfloor m/2\rfloor\) and \(m-\ell\). Enumerate all \(M^{r\ell}\) left matrices, retaining their Gram values and a witness for each distinct value. Sort by the \(r(r+1)/2\) upper-triangular labels. Enumerate all right matrices, checking whether \(\bar B\) minus their Gram occurs in the left list. This is exact because a concatenated factor has Gram equal to the sum of its two parts. A hit returns actual columns. Exhaustion certifies failure, at the charged cost of that enumeration; we do not claim a succinct negative certificate. Testing the four widths in order, by \cite[Theorem 4.10]{akll}, gives the exact minimum when factorable.
+
+For clarity, the diagonal-square criterion itself also has a purely finite proof, a known fact \cite[Proposition 4.4]{akll}. The additive subgroup generated by rank-one Grams is already their additive monoid since \(-G=(2^s-1)G\). For distinct coordinate vectors \(e_i,e_j\), the rank-one Gram of \(e_i+b e_j\) minus those of \(e_i\) and \(b e_j\) gives the symmetric off-diagonal entries \(b\). On the diagonal, \((1+b)^2-1-b^2=2b\). Together with any squares \(x_i^2\) representing the diagonal modulo \(2R\), these generate every desired matrix. Necessity follows by squaring the sum of entries in characteristic two in the quotient. A breadth-first search in the additive group \(\Sym_r(S)\) with edges adding rank-one Grams finds the shortest factor or exhausts all reachable states. A shortest path to a nonzero matrix has no repeated vertex, hence length at most \(M^{r(r+1)/2}-1\). Thus even exact termination can be proved without using the local-field-derived four-width bound, although the bound greatly narrows the search.
+
+We give a complete-table complexity model. Let \(n=|R|\), and suppose the ring tables are promised to describe the stated ring with labeled elements. Scanning table rows finds units and their inverses. Among nonunits, a generator of the maximal ideal is an element whose principal ideal has largest cardinality; each such ideal can be computed by scanning its multiplication row. This costs \(O(n^2)\) table accesses including acquisition of the full tables. Form the \(\pi^j\) by successive multiplication; scanning their rows gives ideal membership, valuations, and a preimage table for multiplication by each \(\pi^j\), using \(O(Ln)\) accesses and labels. Preimages for multiplication by \(2\) follow directly from the \(2\)-row or from the unit \(u\). Form quotient labels and representatives by partitioning into cosets of \(I_k\), and their operation tables by using representatives; the cost is bounded by \(O(n^2+M^2+Ln)\) accesses. These bounds assume a promised ring; recognizing arbitrary invalid tables is a separate task.
+
+Smith elimination, transforming matrices, and scaled inverse formation cost \(O(N^3)\) ring operations, tracking elementary transformations and inverses. In (2), \(I-H\equiv I\) in the residue field, so Gaussian elimination with unit pivots computes its inverse in \(O(r^3)\) operations. Every correction round uses \(O(r^3+r^2m)\) ring operations, including updating the factor if desired. The number of rounds is \(O(\log L)\); restoration and direct verification cost \(O(N^2m+N^3)\) as a coarse bound. The resulting total deterministic cost for the finite search at width \(m\) is bounded by
+\[
+\widetilde O\!\left(n^2+Ln+N^3+
+r^2(m+1) M^{r\lceil m/2\rceil}
++(r^3+r^2m)\log L+N^2m\right)
+\]
+in labeled accesses and arithmetic, with the usual additional logarithmic bit factors for labels, table addressing and sorting. Store \(O(n^2+Ln+(r^2+r\ell)M^{r\ell}+N^2+Nm)\) labels if the input tables are resident; one side of the search can be streamed. With a succinct ring representation, the enumeration and formation costs of labels and quotient operations must instead be charged explicitly. Neither a uniformly polynomial decision algorithm nor a bound \(g(q,e)\operatorname{poly}(N,L)\) follows from this route.
+
+When \(k<L\) the search space depends on \(q,\lambda,e,r\), not on the full length \(L\); all remaining precision is recovered in polynomial work. In the complete-table model the earlier coarse \(O(n^{13}\operatorname{poly}(\log n))\) table-to-DVR-jet formation term is absent, but the new dimension-dependent search may dominate the total cost. When \(k=L\) there is no precision reduction. In particular this is a genuine elimination of an intermediate structure, not a claim that the resulting total algorithm is always faster than the preceding constructor.
+
+There is an unavoidable input cost in the explicit matrix model even with the ring fixed and all its data precomputed. A deterministic exact minimum-width decision algorithm must inspect every independent upper-triangular label on the all-zero input. If it does not inspect one, changing just that label to \(1\) (and the reflected entry when off diagonal) produces a nonzero factorable matrix, by the finite diagonal criterion above, with positive width. The observations and therefore the output would remain unchanged. This proves an \(\Omega(N^2)\) worst-case matrix-label query bound; a required explicit \(N\times m\) witness also entails \(\Omega(Nm)\) label writes. These bounds do not establish an exponential search lower bound or an unavoidable dependence on \(q,e\).
+
+\section{Verification and limitations}
+The proof uses ring operations, Smith witnesses, ideal preimages and explicit matrix identities. Its finite congruence argument does not depend on Beli's criteria, on the existence of a faithful effective characteristic-zero backend, or on arbitrary choice of a stable higher-precision lift. The numerical schedule and bilinear expansion are compatible with earlier checked abstract modules \cite{correction}, but those receipts do not instantiate (1)--(3) on finite chain rings. The first new formal obligation is the construction of \(W_i\) and \(K\) from a concrete finite-ring scaled inverse and ideal preimages, including the \(\lambda+2t\) residual bound. No new Lean kernel result, software execution, resource benchmark or PDF build is claimed for this edition. The examples above are hand-checked exact integer congruences. Independent mathematical/model review and a comprehensive priority check are pending.
+
+The next decisive mathematical question is whether the quotient predicate can be evaluated with a state count polynomial in \(r\) for fixed \(q,e\) without reconstructing the local field or importing the preceding orbit-classification machinery. A second question is the optimal width threshold at odd \(\lambda\). Both are distinct from the proved all-width reduction. The original problem's canonical status is unaffected by this working paper.
+
+\section*{Contribution and provenance}
+This is an AI-assisted mathematical derivation produced under human direction. The human byline is pending; no author identity, outside review or external submission is claimed. The cited range and local classification results belong to their respective authors; the earlier bilinear and precision-correction programme is retained as antecedent. The exact novelty of the finite scaled-inverse formulation is subject to further comparison.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

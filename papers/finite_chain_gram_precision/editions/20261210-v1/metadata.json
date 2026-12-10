@@ -1,0 +1,38 @@
+{
+  "paper_id": null,
+  "title": "Intrinsic Precision Reduction for Minimum Gram Width over Finite Chain Rings",
+  "version": "20261210-v1",
+  "created": "2026-12-10",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "COMPLETE_WRITTEN_PROOF_AUTHOR_SIDE",
+  "lean_state": "NONE_NEW",
+  "mathematical_review_state": "NONE",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "limitations": [
+    "Exponential quotient decision cost in matrix dimension; no uniform polynomial or fixed-(q,e) polynomial-time claim.",
+    "Sharpness of width precision proved for even lambda; odd lambda open.",
+    "No new kernel or independent review result; priority not established."
+  ],
+  "sources": [
+    "https://arxiv.org/html/2612.11326v1",
+    "https://arxiv.org/abs/1905.04552",
+    "https://github.com/ymkaddur/computer-science-problems/commit/c8509f930dc36050240ca92845ea09c99b19c2c5"
+  ],
+  "claims": [
+    "Finite scaled-inverse congruence rigidity",
+    "All-width quotient equivalence and exact width-preserving factor lifting",
+    "Sharp congruence threshold and even-lambda width threshold",
+    "Deterministic finite search with explicit cost"
+  ]
+}
