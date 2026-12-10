@@ -24,14 +24,14 @@
 
 \title{Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure}
 \author{}
-\date{Version 0.8 --- 10 December 2026\\
+\date{Version 0.13 --- 10 December 2026\\
 \small WORKING PAPER; byline pending; mathematical review and formal verification pending; PDF pending}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We study exact quotient reductions and restricted deterministic algorithms for generic rank-two matrix completion. For three exceptional vertices, an arbitrary-overlap formula reduces the coupled quotient to affine-circuit ranks and a two-dimensional correction; its zero- and one-common-neighbour moment tests are exact but their unrestricted symbolic ranks remain open. For arbitrary repeated-coordinate copy degrees, the stress space is isomorphic to the intersection of two diagonally related graphic cycle spaces in a coloured star-forest direction graph. The pinned zero/one moment matrix has a corresponding exact network representation, but neither representation alone derandomizes the general rank. We prove that the BCDZ potential rank equals generic rank-two completion on every input whose column supports have size at most three, and compute this rank by the two-fold union of a one-dimensional affine-circuit matroid. A minimal two-line example at $m=5,n=6$, padded to $m=n=6$, shows that the BCDZ potential maximizer need not be coordinate-supported. We also give a minimal repeated-direction counterexample to independent-direction matroid union, an endpoint-weighted incidence description of general stresses, and the smallest noncubic $3$-core $K_{3,4}$ with stress dimension two. For four or more exceptional groups, the grouped rank remains equivalent to unrestricted CSP-0003 by the established padding reduction. Global representability of the specific BCDZ potential and a deterministic polynomial-bit algorithm for unrestricted CSP-0003 remain open. The withdrawn subfamily-sum tensor formula is not used.
+We study exact quotient reductions and restricted deterministic algorithms for generic rank-two matrix completion. For three exceptional vertices, an arbitrary-overlap formula reduces the coupled quotient to affine-circuit ranks and a two-dimensional correction; its zero- and one-common-neighbour moment tests are exact but their unrestricted symbolic ranks remain open. Repeated-coordinate stresses admit exact cycle-space and fixed-interface descriptions. For the BCDZ potential, earlier results cover line sections, two arbitrary-dimensional sections, repeated exceptional types, mixed repeated--singleton families, and a high-common-neighbour coloured port quotient. The saturation-defect theorem identifies the precise generic-code representability gate, and one-dimensional owner blocks reduce to ordinary two-fold affine-circuit union. We now prove a different arbitrary-colour class: if the support-incidence graph of the coloured residual is a forest, its generic rank is exactly a capacitated bipartite matching number, while the residual potential is the matching Hall deficiency. This gives a deterministic incidence-only oracle for owner blocks of arbitrary dimension, uncovered two-row coordinates, repeated support-one columns and arbitrary affine coefficients. An acyclic maximum-matching minor is a certificate even when the whole support graph has cycles; isolated owner cycles are also classified exactly. Outside the high-common-neighbour regime, an iterated pair-saturation closure is forced into every potential maximizer and its square into the exceptional image. A realizable $h=7$ four-exception instance shows that a new pair intersection can appear only after the first quotient, while the earlier $h=6$ example shows that a genuine three-way relation can survive after pairwise closure. Thus the remaining obstruction requires an essential cyclic coloured core or a higher-order non-distributive relation. Global representability of the specific BCDZ potential and deterministic polynomial-bit unrestricted CSP-0003 remain open. The withdrawn subfamily-sum tensor formula is not used.
 \end{abstract}
 
 \noindent\textbf{Keywords:} generic matrix completion, rigidity matroids, affine circuits, polynomial interpolation, quotient linear algebra.\\
@@ -72,10 +72,36 @@ Our contributions are:
 \item a precise conditional route from BCDZ's potential matroid to deterministic CSP-0003 via Tyomkyn's linear-matroid-product theorem, with the representability premise explicitly left open.
 \item an exact line-section theorem: when every column support has size at most three, the BCDZ potential equals the generic completion rank and is computable by the two-fold union of the one-dimensional affine-circuit matroid;
 \item a two-block extension: with at most two arbitrary-dimensional exceptional column sections and all remaining sections of dimension at most one, the BCDZ potential equals the completion rank and is computable by matroid union of two explicit contractions of the affine-circuit matroid;
+\item a multiplicity-two saturation theorem: arbitrarily many exceptional support types of arbitrary dimension are allowed when each type occurs at least twice; their graph subspaces fill $V_*\oplus V_*$, and the residual rank is the two-fold union of the affine-circuit matroid contracted by $V_*$;
+\item a deterministic anchor-triple formation algorithm and min--max certificate for that repeated-section family, together with a six-row three-singleton falsifier, minimum for its pairwise-trivial pattern, showing why one copy cannot be replaced by two coefficient-axis copies;
+\item a mixed repeated--singleton theorem allowing arbitrarily many repeated exceptional support types together with up to two singleton exceptional types, with exact deficiency
+\[
+ \kappa_R+c_1+c_2+|J_3|-r_{P_1\vee P_2}(J_3);
+\]
+\item an incidence-only construction of the two mixed contractions $P_b=M/(V_R+W_b)$ and a polynomial bit bound including support grouping, basis extension and Edmonds union;
+\item a universal three-subspace identity
+\[
+ \max_U\{-2\dim U+\textstyle\sum_{i=1}^3\dim(U\cap A_i)\}
+ =\dim(A_1\cap A_2\cap A_3),
+\]
+together with a saturation certificate for residual line sections and explicit common-core and full-axis corollaries;
+\item an exact pair-saturation theorem for any number of exceptional columns under the condition that their combined non-neighbour set has size at most $h-2$;
+\item a coloured coordinate-root core in which every surviving coordinate is owned by at most one exceptional column, with an exact generic-rank matrix and a corresponding residual BCDZ potential;
+\item a deterministic union-of-two-contractions oracle whenever at most two owner colours survive, valid for arbitrarily many exceptional columns and with a complete incidence-formation cost;
+\item an $h=6$ coordinate-root three-colour falsifier: the uncoloured residual matroid is $U_{2,4}$ and its two-fold union has rank four, while the true coloured quotient has rank three;
+\item an exact saturation-defect theorem expressing completion nullity and BCDZ potential as two maxima and decomposing their pointwise gap into a missing-port-kernel term plus a quotient-square cokernel term;
+\item a necessary-and-sufficient instance criterion for $P_{2,2}=BR_{2,2}$ on the coloured core: some completion-maximizing residual span must admit a complete saturation witness;
+\item an arbitrary-colour theorem when every owner block is one-dimensional, reducing the exact rank to the two-fold union of one augmented affine-circuit matroid and giving a deterministic incidence-only oracle;
+\item a piecewise-affine overlap representation for the regime $|\bigcup I_i|>h-2$, including a deterministic oracle for every exceptional subfamily-sum rank;
+\item a minimum $h=6$ non-distributive coordinate-root obstruction whose quotient exceptional sections have dimensions $1,1,2$, pairwise zero intersections and a one-dimensional three-way relation;
+\item an exact capacitated-matching rank theorem for coloured residuals whose support-incidence graph is acyclic, valid for arbitrary owner dimensions and any number of colours, together with a Hall-deficiency formula for the BCDZ potential;
+\item a deterministic matching oracle with an explicit acyclic-minor certificate, plus a two-term determinant classification of isolated owner cycles;
+\item an iterated pair-saturation closure valid without evaluation independence, forced simultaneously into a potential maximizer and the exceptional graph square;
+\item an $h=7$ coordinate-root four-exception construction in which the first pair-saturation quotient creates a new one-dimensional pair intersection, proving that one-step saturation need not be closed;
 \item a minimal two-line counterexample to restricting the BCDZ potential maximum to coordinate-supported subspaces, with an explicit non-coordinate maximizer and a stress basis.
 \end{enumerate}
 
-The result is a collection of exact characterizations, restricted deterministic algorithms and charged reductions, not an unrestricted deterministic algorithm. The unrestricted $c=0,1$ moment tests, copy cores with higher-degree copies or dependent interface columns, and 3-cores with an unbounded noncubic interface still require symbolic rank. The multi-exception grouped rank is polynomial-time equivalent to unrestricted CSP-0003 and therefore remains open; no polynomial-bit algorithm for it is claimed.
+The result is a collection of exact characterizations, restricted deterministic algorithms and charged reductions, not an unrestricted deterministic algorithm. The unrestricted $c=0,1$ moment tests, copy cores with higher-degree copies or dependent interface columns, and 3-cores with an unbounded noncubic interface still require symbolic rank. In the high-common-neighbour regime the multi-exception quotient is reduced exactly to a coloured port matroid. Any number of one-dimensional owner colours is deterministic, and the new capacity-forest theorem covers arbitrary owner dimensions whenever a maximum rank certificate is acyclic. A strict potential/completion gap must therefore survive every maximum capacitated matching through an essential cycle and have positive saturation defect. Outside that regime, the piecewise-affine first quotient is exact, but pair overlaps may reappear after quotienting and higher-order relations may remain after the iterated pair closure. The unrestricted grouped-rank problem retains its established polynomial-time equivalence to CSP-0003.
 
 \section{Related work}
 
@@ -175,7 +201,7 @@ Its column matroid is $M\vee M$. Indeed, if a set of columns partitions as $I_1\
 \[
  \pm\det(V_{R_1,I_1})\det(V_{R_2,I_2})\ne0
 \]
-at the monomial $\prod_{j\in I_2}s_j$. Conversely, a nonzero minor of $S$ has a nonzero coefficient at some monomial $\prod_{j\in I_2}s_j$; its determinant expansion then contains a nonzero product of minors on $I_1$ and $I_2$, so both parts are independent in $M$. This proves the generic matroid-union representation. Consequently the stress nullity is $|J_3|-r_{M\vee M}(J_3)=\Phi(E)$ by (1.3). Since the Jacobian has $|E|$ rows, rank-nullity gives (1.4).\\end{proof}
+at the monomial $\prod_{j\in I_2}s_j$. Conversely, a nonzero minor of $S$ has a nonzero coefficient at some monomial $\prod_{j\in I_2}s_j$; its determinant expansion then contains a nonzero product of minors on $I_1$ and $I_2$, so both parts are independent in $M$. This proves the generic matroid-union representation. Consequently the stress nullity is $|J_3|-r_{M\vee M}(J_3)=\Phi(E)$ by (1.3). Since the Jacobian has $|E|$ rows, rank-nullity gives (1.4).\end{proof}
 
 \paragraph{Deterministic algorithm and certificates.}
 The input is the bipartite incidence list, with $m+n$ vertices and $|E|$ edges. Form the 3-uniform hypergraph on $[m]$ whose hyperedges are the sets $E_j$ for $j\in J_3$; repeated hyperedges are retained as distinct labelled elements. Its generic one-dimensional affine-circuit matroid is $M$. By Jordán--Kaszanitzky, a set $F$ of these triples is independent exactly when every vertex set $X$ with $|X|\geq3$ spans at most $|X|-2$ members of $F$ \cite{jordan2015sparsehypergraphs}. The $(1,2)$-sparsity matroid admits a deterministic polynomial-time hypergraph pebble-game independence/rank algorithm \cite{streinu2009sparsehypergraphs}. Run Edmonds' deterministic union algorithm for two copies of this matroid. With $q=|J_3|$, it uses polynomially many (in particular $O(q^3)$) independence-oracle calls, so the complete bit complexity is polynomial in $m+n+|E|$. The computation uses only integer incidence data: no rational-function elimination, field evaluation, PIT, optimization oracle or hidden rank subroutine is used.
@@ -263,7 +289,7 @@ The $z_j$ are algebraically independent over $\mathbb Q(t_1,\ldots,t_m,\sigma_1,
 \[
  |J_3|-r_{(M/V_2)\vee(M/V_1)}(J_3)=\Phi(E).
 \]
-Rank-nullity for the $|E|$ Jacobian rows proves the last equality of (1.5).\\end{proof}
+Rank-nullity for the $|E|$ Jacobian rows proves the last equality of (1.5).\end{proof}
 
 \paragraph{Deterministic formation of the two contraction oracles.}
 If $V_a\ne0$, choose two distinct anchors $p_a,q_a\in E_{j_a}$. The vectors
@@ -279,20 +305,1033 @@ are independent (each has a unique nonzero coordinate $r$ outside the anchor pai
 \]
 Thus $I$ is independent in $M/V_a$ exactly when the augmented triple family $B_a\cup I$ is independent in $\widehat M$, equivalently $(1,2)$-sparse. Both contraction independence oracles are therefore implemented by the same deterministic hypergraph pebble game, on at most $q+m$ labelled triples. For fixed pebble-game parameters $(s,k,\ell)=(3,1,2)$, one call takes $O(m^2+q+m)$ combinatorial operations; the two-fold matroid-union algorithm uses $O(q^3)$ oracle calls. The total is $O(q^3(m^2+q+m))$ operations and polynomial space. If the pebble-game theorem's fixed small-$m$ threshold is invoked, handle those finitely many $m$ by checking all $2^m$ vertex subsets, a constant-factor $O(q)$ branch. A min--max obstruction $I$ returns the maximizing subspace $W_I$ and exact potential deficiency. The algorithm uses only the incidence list and the two anchor choices; no symbolic basis, rank oracle or optimization subroutine is hidden.
 
-The finite small-$m$ threshold of the pebble-game theorem is handled by the same constant-size vertex-subset enumeration described after Theorem~\\ref{thm:potential-lines}. Each anchor vector has linear entries $t_p-t_q$. An order-$r$ minor of either augmented affine-circuit matrix has degree at most $r$ and coefficient height at most $r!2^r$. The quotient completion matrix can be column-scaled to entries $(s_j-\sigma_1)v_j$ and $(s_j-\sigma_2)v_j$, each with at most four monomials, so its order-$r$ minors have degree at most $2r$ and coefficient height at most $r!4^r$. These are polynomial bit bounds; the combinatorial algorithm does not expand the minors.
+The finite small-$m$ threshold of the pebble-game theorem is handled by the same constant-size vertex-subset enumeration described after Theorem~\ref{thm:potential-lines}. Each anchor vector has linear entries $t_p-t_q$. An order-$r$ minor of either augmented affine-circuit matrix has degree at most $r$ and coefficient height at most $r!2^r$. The quotient completion matrix can be column-scaled to entries $(s_j-\sigma_1)v_j$ and $(s_j-\sigma_2)v_j$, each with at most four monomials, so its order-$r$ minors have degree at most $2r$ and coefficient height at most $r!4^r$. These are polynomial bit bounds; the combinatorial algorithm does not expand the minors.
 
-\paragraph{A minimal three-block boundary for the two-contraction formula.}
-Take $m=4$, $n=3$ and $E_1=E_2=E_3=[4]$. Then $C_{\rm col}$ has dimension two and $V_1=V_2=V_3=C_{\rm col}$. For every $U\leq C_{\rm col}$ the potential objective is
+\begin{theorem}[Multiplicity-two exceptional-section saturation]\label{thm:potential-duplicated-sections}
+Let the distinct supports of size at least four be $S_1,\ldots,S_g\subseteq[m]$. Suppose support $S_a$ occurs in a labelled class $J_a$ of multiplicity $\mu_a=|J_a|\geq2$, and every remaining column has support size at most three. Put
 \[
- -2\dim U+\sum_{j=1}^3\dim(U\cap V_j)=\dim U,
+ V_a=C_{\rm col}\cap K^{S_a},\qquad
+ V_*=\sum_{a=1}^gV_a,
+ \qquad d_*=\dim V_*,
 \]
-so $\Phi(E)=2$ and $r_P(E)=12-2=10$. The actual stress map is
+let $J_3$ be the remaining columns of support size exactly three, and let $M$ be their affine-circuit vector matroid. Let
 \[
- C_{\rm col}^3\longrightarrow C_{\rm col}^2,\qquad
+ N=M/V_*
+\]
+denote the represented matroid obtained by mapping the affine-circuit vectors to $C_{\rm col}/V_*$, and define
+\[
+ \kappa=\sum_{a=1}^g\mu_a\dim V_a-2d_*.
+\]
+Then
+\[
+ \boxed{\Phi(E)=\kappa+|J_3|-r_{N\vee N}(J_3),}
+ \tag{1.6}
+\]
+and
+\[
+ \boxed{r_P(E)=|E|-\kappa-|J_3|+r_{N\vee N}(J_3)=r_{\rm BR}(E).}
+ \tag{1.7}
+\]
+The rank and a min--max certificate are computable in deterministic polynomial bit time from the incidence list by anchor-triple formation, a $(1,2)$-sparsity oracle and ordinary two-fold matroid union.
+\end{theorem}
+\begin{proof}
+For $U\leq C_{\rm col}$, let
+\[
+ I_U=\{j\in J_3:v_j\in U\}
+\]
+and write the potential objective as
+\[
+ F(U)=-2\dim U+\sum_{a=1}^g\mu_a\dim(U\cap V_a)+|I_U|.
+ \tag{1.8}
+\]
+Fix $a$, set $U'=U+V_a$, and put
+\[
+ \delta=\dim U'-\dim U
+ =\dim V_a-\dim(U\cap V_a).
+\]
+The $a$-term in (1.8) increases by $\mu_a\delta$, while every other intersection term and the line count weakly increase. Hence
+\[
+ F(U')-F(U)\geq(\mu_a-2)\delta\geq0.
+ \tag{1.9}
+\]
+Adding all $V_a$ one at a time proves that some maximizer contains $V_*$. For such a subspace $U$, let $I=I_U$ and $W_I=\operatorname{span}\{v_j:j\in I\}$. The subspace $U_0=V_*+W_I$ lies in $U$, contains every $V_a$, and contains exactly the same labelled line sections as $U$: if another $v_j$ belonged to $U_0$, it would also belong to $U$. Thus $F(U_0)\geq F(U)$, and a maximizer may be chosen in the form $V_*+W_I$.
+
+By the definition of the quotient representation,
+\[
+ \dim(V_*+W_I)=d_*+r_N(I).
+\]
+Therefore
+\[
+ F(V_*+W_I)
+ =\sum_a\mu_a\dim V_a-2d_*+|I|-2r_N(I)
+ =\kappa+|I|-2r_N(I).
+ \tag{1.10}
+\]
+Here $I=I_U$ is the full labelled line set contained in the chosen subspace. Thus every maximizing value is at most
+\[
+ \kappa+\max_{I\subseteq J_3}\bigl(|I|-2r_N(I)\bigr).
+\]
+Conversely, for an arbitrary $I\subseteq J_3$, the subspace $V_*+W_I$ has dimension $d_*+r_N(I)$ and contains at least the labelled lines in $I$. It may contain additional elements of the $N$-closure of $I$, which only increase the potential objective. Its value is therefore at least $\kappa+|I|-2r_N(I)$. The two inequalities show that the potential maximum is exactly $\kappa$ plus the unrestricted set maximum below.
+
+Edmonds' union min--max identity now gives
+\[
+ \max_{I\subseteq J_3}\bigl(|I|-2r_N(I)\bigr)
+ =|J_3|-r_{N\vee N}(J_3),
+\]
+which proves (1.6). In particular $\kappa\geq0$, since $d_*\leq\sum_a\dim V_a$ and every $\mu_a\geq2$.
+
+For the completion rank, after imposing the two local equations at every right vertex, the exceptional stress domain is
+\[
+ D_{\rm exc}=\bigoplus_{a=1}^g V_a^{\mu_a}.
+\]
+Its map to the two left-equilibrium blocks is
+\[
+ T_{\rm exc}((u_{a,\ell}))
+ =\left(\sum_{a,\ell}u_{a,\ell},
+        \sum_{a,\ell}s_{a,\ell}u_{a,\ell}\right).
+ \tag{1.11}
+\]
+For a fixed $a$, any two of the distinct generic directions $(1,s_{a,\ell})$ span the coefficient plane. Since $\mu_a\geq2$, the image of the class-$a$ summand is exactly $V_a\oplus V_a$. Consequently
+\[
+ \operatorname{im}T_{\rm exc}=V_*\oplus V_*,
+ \qquad
+ \dim\ker T_{\rm exc}
+ =\sum_a\mu_a\dim V_a-2d_*=\kappa.
+ \tag{1.12}
+\]
+Quotienting the target by $V_*\oplus V_*$ sends a degree-three column to
+\[
+ (\overline v_j,s_j\overline v_j)
+ \quad\text{in}\quad
+ (C_{\rm col}/V_*)\oplus(C_{\rm col}/V_*).
+\]
+The determinant-monomial proof from Theorem~\ref{thm:potential-lines}, applied to the quotient vectors, shows that these columns represent $N\vee N$. Their residual stress nullity is therefore $|J_3|-r_{N\vee N}(J_3)$. Every residual vector whose image lies in $\operatorname{im}T_{\rm exc}$ has an affine coset of exceptional lifts with translation space $\ker T_{\rm exc}$. Hence the full stress nullity is the sum of the two nullities in (1.12) and the quotient, equal to (1.6). Rank--nullity for the $|E|$ Jacobian rows proves (1.7).\end{proof}
+
+\paragraph{Deterministic formation and certificates.}
+For every distinct support $S_a$, choose anchors $p_a,q_a\in S_a$ and form the labelled anchor triples $\{p_a,q_a,r\}$ for $r\in S_a\setminus\{p_a,q_a\}$. Their affine-circuit vectors form a basis $B_a$ of $V_a$, by the same unique-coordinate argument used above. Let $B$ be the labelled union of the $B_a$. Greedily retain a maximum independent subfamily $B_*\subseteq B$ using the $(1,2)$-sparsity pebble game. Then $B_*$ represents a basis of $V_*$, so $d_*=|B_*|$, and for every $I\subseteq J_3$,
+\[
+ r_N(I)=r_{\widehat M}(B_*\cup I)-|B_*|.
+ \tag{1.13}
+\]
+Because $B_*$ is independent, $I$ is independent in $N$ exactly when the labelled triple family $B_*\cup I$ is $(1,2)$-sparse. Thus the same deterministic pebble-game oracle implements both copies of $N$ in Edmonds' union algorithm.
+
+Let $e=|E|$, $L=m+n+e$, $b=\sum_a(|S_a|-2)$ and $q=|J_3|$. First sort each input neighbourhood and insert the resulting integer word into a deterministic comparison trie; this groups equal exceptional supports and records the multiplicities in $O(L\log L)$ word operations, including the complete input scan. Greedy formation of $B_*$ uses at most $b$ oracle calls and two-fold union uses $O(q^3)$ calls, each on at most $b+q$ labelled triples. With the fixed-parameter pebble-game bound, a conservative total is
+\[
+ O\bigl(L\log L+(b+q^3)(m^2+b+q)\bigr)
+ \tag{1.14}
+\]
+word operations and polynomial space. All labels and counters use $O(\log L)$ bits, so this is polynomial bit complexity. The calculation of $\kappa$ uses only the recorded multiplicities, the integer dimensions $|S_a|-2$ and $|B_*|$. A union partition certifies the lower bound; the terminal min--max set $I$ certifies the deficiency and gives the potential maximizer
+\[
+ V_*+\operatorname{span}\{v_j:j\in I\}.
+\]
+No symbolic elimination, PIT, field specialization, generic-rank oracle or SFM call is hidden in this procedure. The theorem is pointwise on the stated multiplicity class. That class is not deletion-closed, so we do not claim that it defines one fixed-ground-set matroid restriction.
+
+\begin{theorem}[Repeated background with at most two singleton sections]\label{thm:potential-mixed-sections}
+Let $S_1,\ldots,S_g$ be the exceptional support types of multiplicity $\mu_a\geq2$, with local sections
+\[
+ V_a=C_{\rm col}\cap K^{S_a},
+ \qquad
+ V_R=\sum_{a=1}^gV_a,
+ \qquad d_R=\dim V_R,
+\]
+and put
+\[
+ \kappa_R=\sum_{a=1}^g\mu_a\dim V_a-2d_R.
+\]
+Allow in addition at most two exceptional supports $T_1,T_2$, each occurring once. Write
+\[
+ W_b=C_{\rm col}\cap K^{T_b},
+ \qquad c_b=\dim(W_b\cap V_R)
+ \quad(b=1,2),
+\]
+taking $W_b=0$ and $c_b=0$ when the corresponding singleton is absent. Every remaining column has support size at most three. Let $J_3$ and $M$ be the labelled support-three affine-circuit family and its represented matroid, and define
+\[
+ P_b=M/(V_R+W_b),
+ \tag{1.15}
+\]
+represented by the images of the affine-circuit vectors in $C_{\rm col}/(V_R+W_b)$. Then
+\[
+ \boxed{\Phi(E)=\kappa_R+c_1+c_2+|J_3|-r_{P_1\vee P_2}(J_3),}
+ \tag{1.16}
+\]
+and
+\[
+ \boxed{r_P(E)=r_{\rm BR}(E)
+ =|E|-\kappa_R-c_1-c_2-|J_3|+r_{P_1\vee P_2}(J_3).}
+ \tag{1.17}
+\]
+The rank and a min--max certificate are computable in deterministic polynomial bit time from the incidence list.
+\end{theorem}
+\begin{proof}
+For $U\leq C_{\rm col}$, write the potential objective as
+\[
+ F(U)=-2\dim U
+ +\sum_a\mu_a\dim(U\cap V_a)
+ +\sum_{b=1}^2\dim(U\cap W_b)
+ +|\{j\in J_3:v_j\in U\}|.
+ \tag{1.18}
+\]
+Adding a repeated section $V_a$ changes (1.18) by at least
+\[
+ (\mu_a-2)\dim\bigl(V_a/(U\cap V_a)\bigr)\geq0,
+\]
+because every other intersection term and the line count can only increase. Thus a maximizer may be chosen with $V_R\leq U$.
+
+Put
+\[
+ \overline C=C_{\rm col}/V_R,
+ \qquad \overline U=U/V_R,
+ \qquad \overline W_b=(W_b+V_R)/V_R.
+\]
+The natural map $U\cap W_b\to\overline U\cap\overline W_b$ is onto and has kernel $W_b\cap V_R$, so
+\[
+ \dim(U\cap W_b)=c_b+\dim(\overline U\cap\overline W_b).
+ \tag{1.19}
+\]
+A line $v_j$ belongs to $U$ exactly when its image $\overline v_j$ belongs to $\overline U$, including the case $\overline v_j=0$. Hence
+\[
+ \Phi(E)=\kappa_R+c_1+c_2+\overline\Phi,
+ \tag{1.20}
+\]
+where
+\[
+ \overline\Phi=\max_{X\leq\overline C}
+ \left[-2\dim X+\sum_{b=1}^2\dim(X\cap\overline W_b)
+ +|\{j:\overline v_j\in X\}|\right].
+\]
+The proof of Theorem~\ref{thm:potential-two-blocks} is purely linear and applies in $\overline C$. Contracting the line representation by $\overline W_b$ is the same represented quotient as contracting the original line representation by $V_R+W_b$. Therefore
+\[
+ \overline\Phi=|J_3|-r_{P_1\vee P_2}(J_3),
+\]
+which proves (1.16).
+
+For the completion rank, the repeated exceptional domain has image $V_R\oplus V_R$ and kernel dimension $\kappa_R$, by Theorem~\ref{thm:potential-duplicated-sections}. Quotient the target by that image. Singleton $b$ induces the graph of $\overline W_b$ in $\overline C\oplus\overline C$, and its domain kernel has dimension $c_b$. The induced two-singleton map
+\[
+ \overline W_1\oplus\overline W_2\longrightarrow
+ \overline C\oplus\overline C,
+ \qquad
+ (u_1,u_2)\longmapsto(u_1+u_2,s_1u_1+s_2u_2)
+ \tag{1.21}
+\]
+is injective: the invertible transformation $(x,y)\mapsto(y-s_1x,y-s_2x)$ sends its two graph subspaces to the two coordinate axes. Thus the repeated-plus-singleton exceptional kernel has dimension $\kappa_R+c_1+c_2$.
+
+After quotienting by the image of (1.21), a line column becomes, up to a nonzero scalar,
+\[
+ \left(v_j\bmod(V_R+W_2),
+ z_j\bigl(v_j\bmod(V_R+W_1)\bigr)\right),
+ \tag{1.22}
+\]
+where $z_j$ is an invertible fractional-linear transform of the independent parameter $s_j$. The determinant-monomial lemma therefore gives the residual matroid $P_2\vee P_1$. Its nullity is $|J_3|-r_{P_1\vee P_2}(J_3)$. Adding the exceptional kernel proves that the stress nullity equals (1.16), and row rank--nullity gives (1.17).
+\end{proof}
+
+\paragraph{Deterministic formation and certificates.}
+For every distinct exceptional support, choose two anchors and use the corresponding $|S|-2$ labelled anchor triples as a basis of its coordinate section. Greedily extract a $(1,2)$-sparse basis $B_R$ of the union of the repeated-type bases. For singleton $b$, extend $B_R$ greedily by the anchor basis of $W_b$ to an independent basis $B_b$ of $V_R+W_b$. Then
+\[
+ d_R=|B_R|,
+ \qquad c_b=\dim W_b+d_R-|B_b|,
+ \tag{1.23}
+\]
+and, for every $I\subseteq J_3$,
+\[
+ r_{P_b}(I)=r_{\widehat M}(B_b\cup I)-|B_b|.
+ \tag{1.24}
+\]
+Thus $I$ is independent in $P_b$ exactly when $B_b\cup I$ is $(1,2)$-sparse, and Edmonds' ordinary union algorithm applies to the two generally different oracles.
+
+Let $e=|E|$, $L=m+n+e$, let $b$ be the sum of $|S|-2$ over all distinct repeated and singleton exceptional supports, and put $q=|J_3|$. Deterministic support sorting and grouping costs $O(L\log L)$ word operations. Basis formation and union have the conservative total cost
+\[
+ O\bigl(L\log L+(b+q^3)(m^2+b+q)\bigr)
+ \tag{1.25}
+\]
+word operations and polynomial space, with $O(\log L)$-bit labels and counters. The bases $B_R,B_1,B_2$ certify the constants and contraction oracles; the union partition and terminal min--max set certify the residual rank and the potential maximizer. No symbolic rank, PIT, field specialization or SFM call is hidden.
+
+The smallest actual coordinate-root coupling example from the earlier three-exception analysis is contained in Theorem~\ref{thm:potential-mixed-sections}: two exceptional columns have the same four-element support, the third is a singleton support, and the two remaining columns are support-three lines. Its coupled quotient dependence is therefore no longer a residual obstruction after the repeated type is saturated.
+
+\begin{lemma}[Three-subspace potential identity]\label{lem:three-subspace-potential}
+For arbitrary subspaces $A_1,A_2,A_3$ of a finite-dimensional vector space $Q$, put
+\[
+ \tau=\dim(A_1\cap A_2\cap A_3).
+\]
+Then
+\[
+ \boxed{\max_{U\leq Q}
+ \left[-2\dim U+\sum_{i=1}^3\dim(U\cap A_i)\right]=\tau.}
+ \tag{1.26}
+\]
+\end{lemma}
+\begin{proof}
+Put $B_i=U\cap A_i$, $n=\dim U$ and $t=\dim(B_1\cap B_2\cap B_3)$. In $U/(B_1\cap B_2\cap B_3)$ the three quotient subspaces have zero common intersection. Their annihilators therefore span the full dual, so
+\[
+ n-t\leq\sum_{i=1}^3\operatorname{codim}_U B_i
+ =3n-\sum_{i=1}^3\dim B_i.
+\]
+Hence $\sum_i\dim B_i\leq2n+t\leq2n+\tau$. Equality $\tau$ in (1.26) is attained at $U=A_1\cap A_2\cap A_3$.
+\end{proof}
+
+\begin{theorem}[Three singleton sections and a saturation certificate]\label{thm:three-singleton-terminal}
+First contract any repeated background as in Theorem~\ref{thm:potential-mixed-sections}. Let three singleton exceptional sections $W_1,W_2,W_3$ remain, and put
+\[
+ \overline W_i=(W_i+V_R)/V_R,
+ \qquad c_i=\dim(W_i\cap V_R),
+ \qquad
+ \tau=\dim(\overline W_1\cap\overline W_2\cap\overline W_3).
+ \tag{1.27}
+\]
+If $J_3=\varnothing$, then
+\[
+ \boxed{\Phi(E)=\kappa_R+c_1+c_2+c_3+\tau=|E|-r_{\rm BR}(E).}
+ \tag{1.28}
+\]
+More generally, suppose a formed subspace $U$ of $C_{\rm col}/V_R$ satisfies
+\[
+ \sum_{i=1}^3\dim(U\cap\overline W_i)=2\dim U+\tau
+ \tag{1.29}
+\]
+and contains the image of every support-three line vector. Then
+\[
+ \boxed{\Phi(E)=\kappa_R+c_1+c_2+c_3+\tau+|J_3|=|E|-r_{\rm BR}(E).}
+\]
+\end{theorem}
+\begin{proof}
+After the repeated contraction, Lemma~\ref{lem:three-subspace-potential} gives the pure three-singleton potential value $\tau$. For three distinct coefficient directions, the kernel of the exceptional graph map
+\[
+ \overline W_1\oplus\overline W_2\oplus\overline W_3
+ \longrightarrow \overline C\oplus\overline C
+\]
+is canonically isomorphic to the triple intersection: a vector $w$ maps to the kernel tuple
+\[
+ ((s_2-s_3)w,(s_3-s_1)w,(s_1-s_2)w),
+\]
+and every kernel tuple has this form. Adding the repeated and quotient-domain kernels proves (1.28).
+
+For the second assertion, (1.29) attains the upper bound in Lemma~\ref{lem:three-subspace-potential}. Equality in its proof forces the full triple intersection into $U$. The graph map restricted to the three subspaces $U\cap\overline W_i$ has domain dimension $2\dim U+\tau$ and kernel dimension $\tau$, so its image has dimension $2\dim U$. Since that image lies in $U\oplus U$, it equals the whole square. Every residual line graph with vector in $U$ is therefore already in the exceptional image and contributes one independent kernel dimension. The potential is at most the pure value plus $|J_3|$ and attains that value at $U$, proving the formula.
+\end{proof}
+
+\paragraph{Incidence-only corollaries.}
+When $V_R=0$, coordinate sections give
+\[
+ \tau=\max\{0,|T_1\cap T_2\cap T_3|-2\}.
+\]
+Thus three singleton exceptional columns with no support-three residual have an immediate incidence-only rank formula. If every support-three column lies in the common support $T_1\cap T_2\cap T_3$, take $U=C_{\rm col}\cap K^{T_1\cap T_2\cap T_3}$ in (1.29). At the other extreme, if
+\[
+ \sum_{i=1}^3(|T_i|-2)=2(m-2)+\tau,
+\]
+then $U=C_{\rm col}$ satisfies (1.29), the three singleton graph subspaces fill both coefficient axes, and arbitrary support-three columns are absorbed. Hence a surviving three-singleton obstruction requires line directions outside every available saturation witness; three arbitrary singleton sections alone are not an obstruction.
+
+\subsection{Pair saturation and the coloured coordinate-root core}
+
+The preceding terminal criterion is sharpened by retaining the actual coordinate-root incidence. Put $k=m-2$ and use the polynomial model $V_k=K[z]_{<k}$. Let the exceptional columns be indexed by $i=1,\ldots,s$, with non-neighbour sets $I_i\subseteq[m]$, so their local sections are
+\[
+ U_{I_i}=\{f\in V_k:f(t_a)=0\text{ for }a\in I_i\}.
+\]
+Repeated supports are allowed. Assume
+\[
+ \left|\bigcup_{i=1}^s I_i\right|\leq k.
+ \tag{1.32}
+\]
+This is the exact condition that the exceptional columns have at least two common neighbours.
+
+Define
+\[
+ \Omega=\bigcap_{1\leq i<j\leq s}(I_i\cup I_j),
+ \qquad
+ A_i=\Omega\setminus I_i,
+ \qquad
+ B=\bigcap_{i=1}^s I_i.
+ \tag{1.33}
+\]
+Thus $a\in\Omega$ exactly when it is absent from at most one $I_i$. Consequently
+\[
+ \Omega=B\ \dot\cup\ A_1\ \dot\cup\cdots\dot\cup\ A_s.
+ \tag{1.34}
+\]
+
+\begin{theorem}[Pair saturation and coloured-core reduction]\label{thm:pair-saturation-coloured}
+Under (1.32), put
+\[
+ S=\sum_{i<j}U_{I_i\cup I_j}.
+\]
+Then
+\[
+ \boxed{S=U_\Omega.}
+ \tag{1.35}
+\]
+A BCDZ-potential maximizer may be chosen to contain $S$, the exceptional graph image contains $S\oplus S$, and evaluation on $\Omega$ identifies $V_k/S$ with $K^\Omega$. Under this identification the image of $U_{I_i}$ is exactly the coordinate subspace $K^{A_i}$.
+
+Put
+\[
+ c_i=k-|I_i\cup\Omega|,
+ \qquad d_S=k-|\Omega|,
+ \qquad
+ \kappa_\Omega=\sum_i c_i-2d_S.
+ \tag{1.36}
+\]
+For every labelled support-three column $r\in J_3$, let $x_r\in K^\Omega$ be the restriction of its scaled affine-circuit vector and let $u_r$ be its independent coefficient scalar. The exceptional map has kernel dimension $\kappa_\Omega$. After quotienting by its image, the residual target is
+\[
+ Q_\chi=K^B\oplus K^B\oplus\bigoplus_iK^{A_i},
+\]
+and the residual column $g_r$ has entries
+\[
+ \begin{array}{ll}
+ a\in B:&(x_r(a),u_rx_r(a)),\\
+ a\in A_i:&(u_r-s_i)x_r(a).
+ \end{array}
+ \tag{1.37}
+\]
+If $C_\chi=(g_r)_{r\in J_3}$ and $q=|J_3|$, then
+\[
+ \boxed{\operatorname{nullity}_{\rm BR}(E)
+ =\kappa_\Omega+q-\rank C_\chi.}
+ \tag{1.38}
+\]
+The BCDZ potential is
+\[
+ \boxed{\Phi(E)=\kappa_\Omega+\Phi_\chi,}
+ \qquad
+ \Phi_\chi=\max_{U\leq K^\Omega}
+ \left[-2\dim U+\sum_i\dim(U\cap K^{A_i})
+ +|\{r:x_r\in U\}|\right].
+ \tag{1.39}
+\]
+Thus equality of the specific BCDZ potential with generic completion on this family is exactly
+\[
+ \Phi_\chi=q-\rank C_\chi.
+ \tag{1.40}
+\]
+\end{theorem}
+
+\begin{proof}
+Condition (1.32) makes the evaluation functionals indexed by the global union independent. Hence
+\[
+ S^\perp
+ =\bigcap_{i<j}\operatorname{span}\{\operatorname{ev}_a:a\in I_i\cup I_j\}
+ =\operatorname{span}\{\operatorname{ev}_a:a\in\Omega\},
+\]
+which proves (1.35). If $Z\leq U_{I_i}\cap U_{I_j}$ and $U$ is replaced by $U+Z$, the dimension penalty increases by twice the new dimension, while the two indicated intersection terms each increase by at least that amount and all other terms weakly increase. Adding the pair intersections successively therefore forces $S$ into a maximizer.
+
+Evaluation on $\Omega$ has kernel $U_\Omega$ and rank $|\Omega|$. The image of $U_{I_i}$ vanishes on $\Omega\cap I_i$ and is arbitrary on $A_i$: prescribed values on $A_i$ together with zeros on $I_i$ impose at most $|\bigcup_jI_j|\leq k$ independent interpolation conditions. This proves the quotient description and (1.34).
+
+Every pair intersection has two distinct exceptional coefficient directions, so its graph sum contains its full square. Hence $S\oplus S$ lies in the exceptional image. Quotienting each exceptional domain by its intersection with $S$ gives the disjoint coordinate spaces $K^{A_i}$; their graph map is injective. The kernel before target quotient therefore has dimension
+\[
+ \sum_i\dim(U_{I_i}\cap S)-2\dim S
+ =\kappa_\Omega.
+\]
+At a coordinate in $B$ no exceptional graph remains, while at a coordinate in $A_i$ quotienting by direction $(1,s_i)$ leaves the functional $(X,Y)\mapsto Y-s_iX$. This gives (1.37)--(1.38).
+
+For a potential maximizer containing $S$, the natural map
+\[
+ U\cap U_{I_i}\longrightarrow (U/S)\cap K^{A_i}
+\]
+is onto with kernel $U_{I_i}\cap S$, and a line belongs to $U$ exactly when its image $x_r$ belongs to $U/S$. Substitution proves (1.39).\end{proof}
+
+The coloured columns have the generic-scalar form
+\[
+ g_r=a_r+u_rb_r,
+ \tag{1.41}
+\]
+where
+\[
+ a_r=(x_r|_B,0,(-s_ix_r|_{A_i})_i),
+ \qquad
+ b_r=(0,x_r|_B,(x_r|_{A_i})_i).
+\]
+Thus $\rank C_\chi$ is also the maximum size of a common independent set between the linear matroid on the port vectors $\{a_r,b_r\}$ and the capacity-one partition matroid on the pairs $\{a_r,b_r\}$. This is an exact characterization; for three or more colours the missing object is a combinatorial independence oracle for this specific port matroid.
+
+Let
+\[
+ \mathcal O=\{i:A_i\ne\varnothing\}
+\]
+be the active owner set. For $R\subseteq\Omega$, let $M_R$ be the vector matroid represented by the restrictions $x_r|_R$. Equivalently, in the full affine-circuit representation,
+\[
+ M_R=M/\bigl(C_{\rm col}\cap K^{[m]\setminus R}\bigr).
+ \tag{1.42}
+\]
+
+\begin{theorem}[Two-owner combinatorial oracle]\label{thm:two-owner-core}
+Under (1.32), suppose $|\mathcal O|\leq2$. Define $R_1,R_2$ by
+\[
+ \begin{array}{c|c|c}
+ \mathcal O&R_1&R_2\\ \hline
+ \varnothing&B&B\\
+ \{a\}&\Omega&B\\
+ \{a,b\}&B\cup A_a&B\cup A_b.
+ \end{array}
+ \tag{1.43}
+\]
+Then
+\[
+ \boxed{\Phi(E)=\kappa_\Omega+q-r_{M_{R_1}\vee M_{R_2}}(J_3)
+ =|E|-r_{\rm BR}(E).}
+ \tag{1.44}
+\]
+This rank and a min--max certificate are computable deterministically from the incidence list using anchor triples, the $(1,2)$-sparsity pebble game and Edmonds' ordinary two-matroid union algorithm.
+\end{theorem}
+
+\begin{proof}
+With two owners, use their two directions as a coefficient-plane basis. At coordinates in $A_a$ only the first transformed row survives; at coordinates in $A_b$ only the second survives; coordinates in $B$ retain both rows. After nonzero column scalings, (1.37) becomes
+\[
+ \begin{bmatrix}X_{R_1}\\X_{R_2}D_z\end{bmatrix},
+ \tag{1.45}
+\]
+where the $z_r$ are independent fractional-linear transforms of the $u_r$. The determinant-monomial lemma gives the union $M_{R_1}\vee M_{R_2}$. The one-owner case uses a fresh dummy second direction and the zero-owner case is the line-section theorem. The potential side is exactly Theorem~\ref{thm:potential-two-blocks} in the quotient $K^\Omega$.\end{proof}
+
+For $\ell=1,2$, an anchor-triple basis of the coordinate section supported on $[m]\setminus R_\ell$ has size
+\[
+ b_\ell=\max\{0,m-|R_\ell|-2\}.
+\]
+If $\widehat M$ is the full affine-circuit matroid and $B_\ell$ is this basis, then
+\[
+ r_{M_{R_\ell}}(I)=r_{\widehat M}(B_\ell\cup I)-|B_\ell|.
+ \tag{1.46}
+\]
+Let $e=|E|$, $L=m+n+e$, $b=b_1+b_2$. Computing all non-neighbour counts and the partition (1.34), forming the two bases and running union has the conservative cost
+\[
+ O\bigl(ms+L\log L+(b+q^3)(m^2+b+q)\bigr)
+ \tag{1.47}
+\]
+word operations and polynomial space, with $O(\log L)$-bit labels and counters. The union partition and terminal min--max set are exact certificates. No symbolic rank, PIT, numerical specialization or SFM call is hidden.
+
+The theorem permits any number of exceptional columns. Repeated support types are absorbed automatically: a coordinate adjacent to two identical supports is absent from two non-neighbour sets and therefore cannot belong to $\Omega$. In particular, $\Omega=\varnothing$ is a direct incidence certificate that the exceptional columns saturate the whole coefficient plane and absorb every residual line.
+
+\begin{proposition}[A realizable three-colour obstruction]\label{prop:three-colour-core}
+Let $m=6$, and take three singleton exceptional supports
+\[
+ T_1=\{1,4,5,6\},\qquad
+ T_2=\{2,4,5,6\},\qquad
+ T_3=\{3,4,5,6\},
+ \tag{1.48}
+\]
+with four labelled support-three columns on
+\[
+ 123,\qquad124,\qquad134,\qquad234.
+ \tag{1.49}
+\]
+Then $\Omega=\{1,2,3\}$, $B=\varnothing$, $A_i=\{i\}$ and $\kappa_\Omega=1$. The four uncoloured restricted circuit vectors represent $U_{2,4}$, whose two-fold union has rank four, while the true coloured matrix has rank three. Consequently
+\[
+ \boxed{\Phi(E)=2=|E|-r_{\rm BR}(E),\qquad r_{\rm BR}(E)=22.}
+ \tag{1.50}
+\]
+This is a coordinate-root falsifier of replacing the coloured core by $M_\Omega\vee M_\Omega$. It is not a counterexample to the equality or representability of the specific BCDZ potential.
+\end{proposition}
+
+\begin{proof}
+The non-neighbour sets are $I_1=\{2,3\}$, $I_2=\{1,3\}$ and $I_3=\{1,2\}$. Every pair intersection of exceptional sections is the line supported on $\{4,5,6\}$, so $\kappa_\Omega=3-2=1$. The four restricted circuits come from the two-dimensional section supported on $\{1,2,3,4\}$. Restriction to $\{1,2,3\}$ is injective, and their distinct zero patterns exclude parallel pairs; hence their matroid is $U_{2,4}$.
+
+The coloured core has three rows. For the columns $124,134,234$, its determinant is
+\[
+ \begin{aligned}
+ &(t_2-t_4)(t_3-t_4)(t_4-t_1)\\
+ &\quad\cdot\bigl[(u_{134}-s_1)(u_{124}-s_2)(u_{234}-s_3)
+ -(u_{124}-s_1)(u_{234}-s_2)(u_{134}-s_3)\bigr].
+ \end{aligned}
+ \tag{1.51}
+\]
+It is nonzero: setting $u_{124}=s_1$ kills only the second product. Thus the residual rank is three and its nullity is one; adding $\kappa_\Omega$ gives total nullity two.
+
+For the potential, the four restricted vectors form a plane $L\leq K^3$ containing no coordinate axis. Any two span $L$. The residual potential is zero at $L$, one at $K^3$, at most minus one on a subspace containing exactly one residual line, and at most zero on a subspace containing none. Hence $\Phi_\chi=1$, proving (1.50).\end{proof}
+
+The example is minimum for this three-colour $U_{2,4}$ mechanism: three owners require at least three surviving coordinates; with $m\leq5$ the supports in (1.48) would not be exceptional; and four residual columns are the first size at which the uncoloured two-fold rank of a rank-two matroid can exceed the three-row coloured core. No absolute minimality claim is made for every possible coloured obstruction.
+
+Equations (1.37)--(1.41) also sharpen the specific representability route. In the high-common-neighbour family, a strict inequality
+\[
+ q-\rank C_\chi>\Phi_\chi
+\]
+would be a direct generic-code counterexample to $P_{2,2}=BR_{2,2}$ and therefore to linear representability of the specific BCDZ potential. Proposition~\ref{prop:three-colour-core} is the first nontrivial three-colour calibration, but equality holds. The remaining object is now the coloured port matroid with at least three owner colours, rather than an arbitrary tensor-rank problem.
+
+\subsection{Saturation defect, arbitrary singleton colours and the non-distributive boundary}
+
+We first record the exact-sequence audit of the v0.11 constant. Let $S=U_\Omega$, let $T_{\rm exc}$ be the exceptional graph map before quotienting, and let $\pi$ quotient its target by $S\oplus S$. Pairwise graph sums contain $S\oplus S$, while the quotient owner blocks are disjoint, so
+\[
+ 0\longrightarrow\ker T_{\rm exc}
+ \longrightarrow\ker(\pi T_{\rm exc})
+ \longrightarrow S\oplus S\longrightarrow0.
+\]
+The middle kernel has dimension $\sum_i\dim(U_{I_i}\cap S)$, and the last map is onto. Hence its dimension drops by exactly $2\dim S$, proving the stated $\kappa_\Omega$. The same audit confirms that adding each pair intersection to a potential candidate loses exactly twice its new dimension and gains at least that amount in the two corresponding exceptional terms. Thus the saturation, quotient and nullity steps used below require no correction.
+
+The coloured quotient admits a sharper comparison that identifies exactly where a strict potential/completion gap could occur. Retain the notation
+\[
+ Q=K^B\oplus\bigoplus_iE_i,
+ \qquad E_i=K^{A_i},
+ \qquad d_i=(1,s_i),
+\]
+and put
+\[
+ H_\chi=\bigoplus_i E_i\otimes Kd_i\leq Q\otimes K^2.
+\]
+For $W\leq Q$, define
+\[
+ \delta(W)=\dim\bigl((W\otimes K^2)\cap H_\chi\bigr),
+ \tag{1.52}
+\]
+and
+\[
+ \sigma(W)=\max_{U\geq W}
+ \left[\sum_i\dim(U\cap E_i)-2(\dim U-\dim W)\right].
+ \tag{1.53}
+\]
+For $T\subseteq J_3$, write $W_T=\operatorname{span}\{x_r:r\in T\}$.
+
+\begin{theorem}[Exact coloured saturation defect]\label{thm:coloured-saturation-defect}
+The residual generic completion nullity and the residual BCDZ potential are
+\[
+ \boxed{\nu_\chi=\max_{T\subseteq J_3}
+ \bigl(|T|-2\dim W_T+\delta(W_T)\bigr),}
+ \tag{1.54}
+\]
+and
+\[
+ \boxed{\Phi_\chi=\max_{T\subseteq J_3}
+ \bigl(|T|-2\dim W_T+\sigma(W_T)\bigr).}
+ \tag{1.55}
+\]
+For every $W\leq Q$ one has $\sigma(W)\leq\delta(W)$. More precisely, let
+\[
+ \theta_W:\bigoplus_iE_i\longrightarrow(Q/W)\otimes K^2,
+ \qquad (y_i)\longmapsto\sum_i y_i\otimes d_i,
+\]
+put $K_W=\ker\theta_W$, and for $U\geq W$ put
+\[
+ D_U=\bigoplus_i(U\cap E_i).
+\]
+If $\theta_{W,U}$ is the restriction of $\theta_W$ to $D_U$, with target $(U/W)\otimes K^2$, then
+\[
+ \begin{aligned}
+ &\delta(W)-\left[\sum_i\dim(U\cap E_i)-2(\dim U-\dim W)\right]\\
+ &\quad=\operatorname{codim}_{K_W}(K_W\cap D_U)
+ +\operatorname{codim}_{(U/W)\otimes K^2}
+       \operatorname{im}\theta_{W,U}.
+ \end{aligned}
+ \tag{1.56}
+\]
+Consequently, if
+\[
+ \Delta(W)=\min_{U\geq W}
+ \left[
+ \operatorname{codim}_{K_W}(K_W\cap D_U)
+ +\operatorname{codim}_{(U/W)\otimes K^2}
+       \operatorname{im}\theta_{W,U}
+ \right],
+ \tag{1.57}
+\]
+then $\sigma(W)=\delta(W)-\Delta(W)$. In particular $\Delta(W)=0$ exactly when some $U\geq W$ both captures the whole port kernel and fills the quotient coefficient square:
+\[
+ K_W\leq D_U,
+ \qquad
+ \operatorname{im}\theta_{W,U}=(U/W)\otimes K^2.
+ \tag{1.58}
+\]
+\end{theorem}
+\begin{proof}
+For each residual line let $L_r$ be the image of $x_r\otimes K^2$ in $(Q\otimes K^2)/H_\chi$. The scalar $u_r$ makes the completion column a generic vector of $L_r$. Rado's generic-subspace theorem, equivalently linear matroid intersection for the port pairs, gives
+\[
+ \nu_\chi=\max_T\left(|T|-\dim\sum_{r\in T}L_r\right).
+\]
+The sum of the port subspaces is the image of $W_T\otimes K^2$, so its dimension is $2\dim W_T-\delta(W_T)$. This proves (1.54).
+
+For any $U\leq Q$, let $T(U)=\{r:x_r\in U\}$. Its potential value is
+\[
+ |T(U)|-2\dim W_{T(U)}
+ +\sum_i\dim(U\cap E_i)-2(\dim U-\dim W_{T(U)}).
+\]
+Conversely, every $U\geq W_T$ counts at least the lines indexed by $T$. Taking both maxima proves (1.55).
+
+The owner blocks are disjoint, so $\bigoplus_iE_i\to H_\chi$ is injective and $\dim K_W=\delta(W)$. Rank--nullity for $\theta_{W,U}$ gives
+\[
+ \sum_i\dim(U\cap E_i)
+ =\dim(K_W\cap D_U)+\rank\theta_{W,U}.
+\]
+Subtracting from $\dim K_W$ and adding $2\dim(U/W)$ gives (1.56). Both summands are nonnegative, and (1.57)--(1.58) follow.\end{proof}
+
+\begin{corollary}[Necessary and sufficient instance criterion]\label{cor:coloured-gap-criterion}
+Put
+\[
+ A(T)=|T|-2\dim W_T+\delta(W_T).
+\]
+Then
+\[
+ q-\rank C_\chi=\Phi_\chi
+ \tag{1.59}
+\]
+if and only if at least one subset $T$ attaining $\max A(T)$ has $\Delta(W_T)=0$. Equivalently, strict inequality holds exactly when every completion-nullity-maximizing residual span has positive saturation defect.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:coloured-saturation-defect}, the two sides are the maxima of $A(T)$ and $A(T)-\Delta(W_T)$. A zero-defect completion maximizer makes them equal. Conversely, if the maxima agree, any potential maximizer attaining the common value must also maximize $A(T)$ and have zero defect.\end{proof}
+
+Thus a strict inequality in (1.59) is a generic-code counterexample to $P_{2,2}=BR_{2,2}$ on the given incidence instance. Since BCDZ prove that the potential is an abstract birigidity matroid dominating $BR$, Tyomkyn's representability theorem would then also imply nonrepresentability of that specific potential matroid. This criterion is narrower than global Mason maximality and does not assert that every positive pointwise defect produces a rank gap: it must occur on every completion-maximizing residual span.
+
+The first broad zero-defect class permits arbitrarily many colours.
+
+\begin{theorem}[Arbitrary colours with one-dimensional owner blocks]\label{thm:singleton-owner-union}
+Assume the high-common-neighbour hypothesis (1.32) and
+\[
+ |A_i|\leq1\qquad\text{for every }i.
+ \tag{1.60}
+\]
+Let $\mathcal O=\{i:A_i\ne\varnothing\}$ and let $e_i$ span the coordinate line $K^{A_i}$. Let $M^+$ be the vector matroid on
+\[
+ G=J_3\ \dot\cup\ \mathcal O
+ \tag{1.61}
+\]
+represented in $K^\Omega$ by $\{x_r:r\in J_3\}\cup\{e_i:i\in\mathcal O\}$. Then
+\[
+ \boxed{\Phi(E)=\kappa_\Omega+|G|-r_{M^+\vee M^+}(G)
+ =|E|-r_{\rm BR}(E).}
+ \tag{1.62}
+\]
+The formula allows any number of exceptional colours, repeated supports, labelled parallel residual columns and arbitrary affine-circuit dependencies.
+\end{theorem}
+\begin{proof}
+For a one-dimensional owner block,
+\[
+ \dim(U\cap K^{A_i})=\mathbf1_{\{e_i\in U\}}.
+\]
+Hence the residual potential is exactly the line-section potential of the labelled vector family representing $M^+$. Theorem~\ref{thm:potential-lines} gives the right side of (1.62).
+
+Before quotienting by the owner graph columns, the remaining completion matrix has columns $(e_i,s_ie_i)$, $i\in\mathcal O$, and $(x_r,u_rx_r)$, $r\in J_3$. Every element of $G$ has its own independent coefficient scalar, so this full matrix represents $M^+\vee M^+$. The owner columns are independent. Quotienting by their span subtracts $|\mathcal O|$ from the full rank and leaves $C_\chi$. Thus
+\[
+ q-\rank C_\chi
+ =q+|\mathcal O|-r_{M^+\vee M^+}(G),
+\]
+equal to the residual potential. Adding $\kappa_\Omega$ proves the theorem.\end{proof}
+
+\paragraph{Incidence-only formation.}
+The common-neighbour hypothesis supplies two coordinates $p,q$ outside every $I_i$; they also lie outside $\Omega$. The pair-saturated section $S=U_\Omega$ is represented by the independent anchor family
+\[
+ B_S=\{\{p,q,a\}:a\in[h]\setminus(\Omega\cup\{p,q\})\}.
+ \tag{1.63}
+\]
+If $A_i=\{a_i\}$, the labelled triple
+\[
+ o_i=\{p,q,a_i\}
+ \tag{1.64}
+\]
+lies in the exceptional support $T_i$ and its quotient vector spans $K^{A_i}$. Therefore, for every $F\subseteq G$,
+\[
+ r_{M^+}(F)=r_{\widehat M}(B_S\cup F)-|B_S|.
+ \tag{1.65}
+\]
+Independence is the $(1,2)$-sparsity of the augmented labelled triple family. Put $g=q+|\mathcal O|$, $b_S=\max\{0,h-|\Omega|-2\}$, $e=|E|$ and $L=h+n+e$. Computing the owner partition, forming (1.63)--(1.64), and running two-fold matroid union has conservative cost
+\[
+ O\bigl(hs+L\log L+(b_S+g^3)(h^2+b_S+g)\bigr)
+ \tag{1.66}
+\]
+word operations and polynomial space, with $O(\log L)$-bit labels and counters. The union partition and its terminal min--max set are exact certificates. No symbolic rank, PIT, numerical specialization or SFM call is hidden.
+
+Theorem~\ref{thm:singleton-owner-union} subsumes Proposition~\ref{prop:three-colour-core}. There the augmented ground set consists of the four residual vectors and the three owner axes; its two-fold union has rank six. Equality is therefore structural and not an accident of the displayed determinant.
+
+We next remove the evaluation-independence hypothesis from the pair-saturation step. Let $T_i=[h]\setminus I_i$ and let $\mathcal B$ be the set of distinct pair intersections $T_i\cap T_j$ of size at least three. Put
+\[
+ S=\sum_{C\in\mathcal B}(C_{\rm col}\cap K^C).
+ \tag{1.67}
+\]
+Let $\rho:K^h\to V_{h-2}^*$ be scaled evaluation, whose kernel is $\Aff_1(t)=\operatorname{span}\{1,t\}$. Define
+\[
+ \mathcal P_{\mathcal B}
+ =\{y\in K^h:y|_C\text{ is affine in }t\text{ for every }C\in\mathcal B\}.
+ \tag{1.68}
+\]
+
+\begin{theorem}[Piecewise-affine non-distributive quotient]\label{thm:piecewise-affine-quotient}
+For arbitrary exceptional supports,
+\[
+ \boxed{S^\perp=\rho(\mathcal P_{\mathcal B}),
+ \qquad \dim S=h-\dim\mathcal P_{\mathcal B}.}
+ \tag{1.69}
+\]
+For $J\subseteq[s]$, put
+\[
+ \mathcal B_J=\mathcal B\cup\{T_i:i\in J,\ |T_i|\geq3\}
+\]
+and $E_i=(U_{I_i}+S)/S$. Then the complete exceptional subfamily-sum rank function is
+\[
+ \boxed{\dim\sum_{i\in J}E_i
+ =\dim\mathcal P_{\mathcal B}-\dim\mathcal P_{\mathcal B_J}.}
+ \tag{1.70}
+\]
+These dimensions are deterministically computable from incidence by anchor triples and the $(1,2)$-sparsity matroid.
+\end{theorem}
+\begin{proof}
+For $J_0\subseteq[h]$, the preimage under $\rho$ of $U_{J_0}^\perp$ is $K^{J_0}+\Aff_1(t)$. Writing $C=[h]\setminus J_0$, membership is exactly the condition that the restriction to $C$ agree with an affine function. Taking the intersection over the pair blocks gives (1.69); the dimension identity uses $\dim V_{h-2}=h-2$ and $\ker\rho=\Aff_1(t)\leq\mathcal P_{\mathcal B}$.
+
+Adding $U_{I_i}$ to $S$ adds the dual condition ``affine on $T_i$''. Hence
+\[
+ \left(S+\sum_{i\in J}U_{I_i}\right)^\perp
+ =\rho(\mathcal P_{\mathcal B_J}),
+\]
+and codimension differences give (1.70). For formation, use two anchors in each block $C$ to form its $|C|-2$ affine-circuit basis and greedily extract a basis of their union. Adding the corresponding anchor families for the $T_i$ gives every rank increment in (1.70), all through the ordinary $(1,2)$-sparsity oracle.\end{proof}
+
+The dual space also has a sparse overlap-network presentation. Put $N=\bigcup_{C\in\mathcal B}C$, assign parameters $(\alpha_C,\beta_C)$ to each block, and, for every coordinate $a$ incident with several blocks, choose one incident block as root and impose
+\[
+ \alpha_C+\beta_Ct_a
+ =\alpha_{C_0}+\beta_{C_0}t_a
+ \tag{1.71}
+\]
+for every other incident block. If $R_{\mathcal B}$ is this direction-network matrix, then every block has at least three coordinates, so the parameter-to-value map is injective and
+\[
+ \dim\mathcal P_{\mathcal B}=h-|N|+\dim\ker R_{\mathcal B},
+ \qquad
+ \dim S=|N|-\dim\ker R_{\mathcal B}.
+ \tag{1.72}
+\]
+Thus the non-distributive correction is a concrete affine-consistency network, not an unspecified tensor arrangement.
+
+\begin{proposition}[Minimum non-distributive coordinate-root obstruction]\label{prop:nondistributive-overlap}
+Let $h=6$ and take three singleton exceptional supports
+\[
+ T_1=\{1,2,3,4\},\qquad
+ T_2=\{1,2,3,5\},\qquad
+ T_3=\{1,4,5,6\}.
+ \tag{1.73}
+\]
+Then $|I_1\cup I_2\cup I_3|=5>h-2$. The only nonzero pair-intersection section is
+\[
+ S=C_{\rm col}\cap K^{\{1,2,3\}},
+\]
+which is one-dimensional, whereas the v0.11 set expression gives $\Omega=\{6\}$ and $\dim U_\Omega=3$. In $Q=C_{\rm col}/S$, the three exceptional images $E_i$ satisfy
+\[
+ \dim Q=3,\qquad
+ (\dim E_1,\dim E_2,\dim E_3)=(1,1,2),
+ \tag{1.74}
+\]
+\[
+ E_i\cap E_j=0\quad(i\ne j),
+ \tag{1.75}
+\]
+but
+\[
+ \dim(E_1+E_2+E_3)=3<4.
+ \tag{1.76}
+\]
+Thus one genuine three-way relation survives after all original pair intersections have been removed.
+\end{proposition}
+\begin{proof}
+The non-neighbour sets are $I_1=\{5,6\}$, $I_2=\{4,6\}$ and $I_3=\{2,3\}$. The pair supports are $123$, $14$ and $15$, so only the first contributes to (1.67). The line $S$ lies in the first two exceptional sections and meets the third trivially, proving (1.74).
+
+The other two original pair intersections vanish. Since $S\leq V(T_1)$, modular law gives
+\[
+ V(T_1)\cap(V(T_3)+S)
+ =S+(V(T_1)\cap V(T_3))=S,
+\]
+and similarly for every pair, proving (1.75). Finally $E_1+E_3=Q$ by dimensions, so (1.76) follows.\end{proof}
+
+At $h\leq5$, every exceptional non-neighbour set has size at most $h-4\leq1$, so the union of three such sets has size at most $h-2$. Hence Proposition~\ref{prop:nondistributive-overlap} is minimum for leaving the high-common-neighbour regime with three exceptional columns. Its quotient relation is realizable by CSP-0003 incidences and is distinct from the inherited abstract counterexamples to the withdrawn tensor formula. The generic three-direction exceptional graph map is still injective, because the quotient triple intersection is zero; the obstruction becomes active only through residual line ports.
+
+\begin{corollary}[The former three-identical-block boundary]\label{cor:three-identical-blocks}
+For $m=4$, $n=3$ and $E_1=E_2=E_3=[4]$, one has
+\[
+ \Phi(E)=2,
+ \qquad r_P(E)=r_{\rm BR}(E)=10.
+\]
+\end{corollary}
+\begin{proof}
+There is one exceptional type with $V_1=C_{\rm col}$, $\mu_1=3$, $d_*=2$ and $J_3=\varnothing$. Hence $\kappa=3\cdot2-2\cdot2=2$, and Theorem~\ref{thm:potential-duplicated-sections} applies. This example still shows why one cannot choose two exceptional blocks and ignore a third; it is now also the first nontrivial positive case of coefficient-plane saturation.\end{proof}
+
+\begin{proposition}[Singleton sections do not saturate the coefficient plane]\label{prop:singleton-saturation-boundary}
+Let $m=6$, $n=3$, and take the three singleton exceptional supports
+\[
+ T_1=\{1,2,3,4\},\qquad
+ T_2=\{1,2,5,6\},\qquad
+ T_3=\{3,4,5,6\}.
+\]
+Then $\Phi(E)=0$ and all twelve completion rows are independent, but the exceptional image has dimension six whereas
+\[
+ (V_1+V_2+V_3)\oplus(V_1+V_2+V_3)
+\]
+has dimension eight. Thus the saturation step in Theorem~\ref{thm:potential-duplicated-sections} fails if a support type occurs only once. This is not a counterexample to $r_P=r_{\rm BR}$.
+\end{proposition}
+\begin{proof}
+Put $V_i=C_{\rm col}\cap K^{T_i}$. Each $V_i$ has dimension two. Every pair of supports intersects in exactly two coordinates, so the MDS dimension formula gives
+\[
+ V_i\cap V_j=0\quad(i\ne j).
+ \tag{1.77}
+\]
+Also $\dim(V_1+V_2)=4=\dim C_{\rm col}$, whence $V_1+V_2+V_3=C_{\rm col}$. For $U\leq C_{\rm col}$, put $d=\dim U$ and $a_i=\dim(U\cap V_i)$. Equation (1.77) gives $a_i+a_j\leq d$ for every pair. Summing the three inequalities yields $2(a_1+a_2+a_3)\leq3d$, and therefore
+\[
+ -2d+a_1+a_2+a_3\leq-\frac d2.
+\]
+The potential maximum is zero, attained at $U=0$.
+
+The exceptional stress map is
+\[
+ V_1\oplus V_2\oplus V_3\longrightarrow
+ C_{\rm col}\oplus C_{\rm col},
+ \qquad
  (u_1,u_2,u_3)\longmapsto
  (u_1+u_2+u_3,\ s_1u_1+s_2u_2+s_3u_3).
+ \tag{1.78}
 \]
-Its scalar coefficient matrix has rank two, hence the stress nullity is $6-4=2$ and $r_{\rm BR}(E)=10$. Since $J_3=\varnothing$, the two-contraction formula applied to any chosen pair would predict $\Phi=0$, missing the true value two. This is not a counterexample to potential/completion equality; it is a counterexample to extending the two-contraction formula by simply retaining two exceptional blocks and ignoring a third. The common local subspace contributes two units of potential for each of its dimensions. Three blocks are necessary for this obstruction, and $m=4$ is minimal for a local section of dimension at least two, so $(m,n)=(4,3)$ is minimal for this common-block pattern.
+If (1.78) vanishes, eliminating $u_3$ gives
+\[
+ (s_1-s_3)u_1+(s_2-s_3)u_2=0.
+\]
+Thus $u_1$ is a scalar multiple of $u_2$, and (1.77) forces both to vanish; then $u_3=0$. The map is injective, so $r_{\rm BR}(E)=12=r_P(E)$. Its image has dimension six, while $V_1+V_2=C_{\rm col}$ makes the proposed saturated target $C_{\rm col}\oplus C_{\rm col}$ eight-dimensional.
+
+This example is minimum for the pairwise-trivial three-singleton pattern. A two-dimensional coordinate section requires a four-element support. On five coordinates, two four-element supports intersect in at least three points, and their coordinate sections intersect nontrivially. Hence $m\geq6$, while three singleton classes require $n\geq3$.\end{proof}
+
+\subsection{Capacity forests and iterated pair closure}
+
+Retain the high-common-neighbour coloured quotient of Theorem~\ref{thm:pair-saturation-coloured}. Let
+\[
+ A=\dot\bigcup_iA_i
+\]
+and form the bipartite support-incidence graph $\Gamma_\chi$ with coordinate part $\Omega=A\dot\cup B$ and column part $J_3$, joining $a$ to $r$ exactly when the coordinate $x_r(a)$ is nonzero. Give a coordinate the capacity
+\[
+ \gamma(a)=
+ \begin{cases}
+ 1,&a\in A,\\
+ 2,&a\in B.
+ \end{cases}
+ \tag{1.79}
+\]
+A $\gamma$-matching is a set of residual columns together with an assignment of each selected column to an incident coordinate, using coordinate $a$ at most $\gamma(a)$ times. Let $\nu_\gamma$ be its maximum cardinality and, for $F\subseteq J_3$, put
+\[
+ \gamma(N(F))=|N(F)\cap A|+2|N(F)\cap B|.
+\]
+The capacitated Hall formula is
+\[
+ q-\nu_\gamma
+ =\max_{F\subseteq J_3}\bigl(|F|-\gamma(N(F))\bigr).
+ \tag{1.80}
+\]
+
+For a fixed $\gamma$-matching $\mu$ on a selected set $F$, let $\Gamma_\mu$ be the graph whose right vertices are $F$, whose left vertices are the coordinates used by $\mu$, and which retains every support edge between those vertices, not only the matched edges.
+
+\begin{theorem}[Capacity-forest rank and potential]\label{thm:capacity-forest}
+If $\Gamma_\chi$ is a forest, then
+\[
+ \boxed{\rank C_\chi=\nu_\gamma,\qquad
+ \Phi_\chi=q-\nu_\gamma
+ =\max_{F\subseteq J_3}\bigl(|F|-\gamma(N(F))\bigr).}
+ \tag{1.81}
+\]
+Consequently
+\[
+ \Phi(E)=\kappa_\Omega+q-\nu_\gamma
+ =|E|-r_{\rm BR}(E).
+ \tag{1.82}
+\]
+More generally, the same conclusions hold whenever some maximum $\gamma$-matching $\mu$ has acyclic selected support graph $\Gamma_\mu$, even if $\Gamma_\chi$ itself contains cycles.
+\end{theorem}
+
+\begin{proof}
+Every nonzero square minor of $C_\chi$ contains a nonzero determinant term. Assign each selected column to the coordinate supporting the row used by that term. An owner coordinate supplies one row and a coordinate in $B$ supplies two rows, so this assignment is a $\gamma$-matching. Hence $\rank C_\chi\leq\nu_\gamma$.
+
+Conversely, let $\mu$ be a $\gamma$-matching of size $\nu_\gamma$ with $\Gamma_\mu$ a forest. Select the sole row at every used owner coordinate. At $a\in B$, select the first row if one column is assigned to $a$ and both rows if two columns are assigned. This gives a square submatrix on the matched columns.
+
+We prove its determinant nonzero by induction on the number of columns. A leaf coordinate supports one selected column and contributes one selected row, so expansion along that row removes a nonzero pivot. If there is no coordinate leaf, choose a leaf column $r$, attached to its unique selected coordinate $a$. When $a$ contributes one row, expand along column $r$. When $a\in B$ contributes two rows, replace the second row by $\text{row}_2-u_r\text{row}_1$. Column $r$ then has entries $(x_r(a),0)$. Expanding along it removes the first row and leaves one row at $a$ with coefficient $(u_f-u_r)x_f(a)$ on every remaining incident column $f$. These coefficients are nonzero. Thus the induction continues with a capacity-one row carrying arbitrary nonzero coefficients. Acyclicity is preserved at every deletion, so the determinant is a product of nonzero pivots. This proves $\rank C_\chi\geq\nu_\gamma$.
+
+For the potential upper bound, let $U\leq K^\Omega$ and put $T(U)=\{r:x_r\in U\}$. The columns indexed by $T(U)$ lie in the image of $U\otimes K^2$ modulo the owner graph subspaces. Therefore
+\[
+ \rank C_\chi[T(U)]
+ \leq2\dim U-\sum_i\dim(U\cap K^{A_i}).
+\]
+Its potential value is at most the nullity of $C_\chi[T(U)]$, which is at most the nullity of the full matrix. Hence $\Phi_\chi\leq q-\rank C_\chi$.
+
+For the reverse inequality, fix $F\subseteq J_3$ and take the coordinate subspace $U=K^{N(F)}$. It contains every $x_r$, $r\in F$, and gives potential value at least
+\[
+ |F|-2|N(F)|+|N(F)\cap A|
+ =|F|-\gamma(N(F)).
+\]
+Maximizing and using (1.80) proves $\Phi_\chi\geq q-\nu_\gamma$. The rank equality completes the proof.\end{proof}
+
+\paragraph{Formation, certificates and saturation defect.}
+For a support-three column, the support of $x_r$ on $\Omega$ is exactly $N_r\cap\Omega$, so $\Gamma_\chi$ has at most $3q$ edges and is formed directly from the incidence list. Clone each vertex of $B$ twice and run ordinary bipartite matching. Forest recognition, matching and a Hall-deficient set take
+\[
+ O\bigl(hs+L\log L+q\sqrt{q+|\Omega|}\bigr)
+ \tag{1.83}
+\]
+word operations under the standard Hopcroft--Karp bound, and linear space apart from the input. All labels and counters use $O(\log L)$ bits. A matching of size $\nu_\gamma$ and the leaf-elimination order certify the rank lower bound; a Hall set attaining (1.80) certifies the potential deficiency. In the language of Theorem~\ref{thm:coloured-saturation-defect}, the coordinate space $K^{N(F)}$ supplied by a maximizing Hall set is a complete saturation witness. Thus a strict $P_{2,2}$ versus $BR_{2,2}$ gap requires every maximum capacitated matching certificate to contain an essential cycle.
+
+The first cyclic block can also be classified exactly. Suppose a connected component has no $B$-coordinate and is the simple cycle
+\[
+ a_1,r_1,a_2,r_2,\ldots,a_\ell,r_\ell,a_1,
+\]
+where $r_j$ is supported on $\{a_j,a_{j+1}\}$ inside the component. Let $c(a)$ be the owner colour of $a$. Its square block has determinant
+\[
+ \begin{aligned}
+ D={}&\prod_{j=1}^{\ell}x_{r_j}(a_j)(u_{r_j}-s_{c(a_j)})\\
+ &\quad\pm\prod_{j=1}^{\ell}x_{r_j}(a_{j+1})(u_{r_j}-s_{c(a_{j+1})}).
+ \end{aligned}
+ \tag{1.84}
+\]
+If one cycle column joins different owner colours, the two products contain different irreducible factors in $u_{r_j}$ and $D$ is nonzero. The completion nullity is then zero, and the general inequality $\Phi_\chi\leq q-\rank C_\chi$ forces the local potential to be zero. If all cycle coordinates have the same colour, the common factor $\prod_j(u_{r_j}-s)$ can be removed and the rank is exactly the affine-circuit rank of the uncoloured cycle columns. Taking $U$ to be the span of those columns gives potential value $\ell-\dim U$, equal to their nullity; the opposite inequality is again general. Hence disjoint unions of capacity forests and isolated owner cycles have an exact deterministic rank formula by additivity on their disjoint coordinate and column sets; monochromatic cycle ranks use the ordinary affine-circuit sparsity oracle.
+
+We now return to arbitrary exceptional supports, without the high-common-neighbour assumption. Put $V=C_{\rm col}$ and let $E_i=V\cap K^{T_i}$ be the exceptional local sections. Define an increasing sequence
+\[
+ S_0=0,\qquad
+ S_{t+1}=\sum_{i<j}\bigl((E_i+S_t)\cap(E_j+S_t)\bigr).
+ \tag{1.85}
+\]
+Every summand contains $S_t$, so the sequence stabilizes after at most $\dim V$ strict steps; write its fixed point as $S_\infty$.
+
+\begin{theorem}[Iterated pair saturation]\label{thm:iterated-pair-saturation}
+For arbitrary coordinate-root exceptional sections:
+\begin{enumerate}
+\item a BCDZ-potential maximizer may be chosen to contain $S_\infty$;
+\item the exceptional graph image contains $S_\infty\oplus S_\infty$;
+\item the quotient sections
+\[
+ \overline E_i=(E_i+S_\infty)/S_\infty
+\]
+are pairwise disjoint;
+\item $S_\infty$ is the least subspace $R$ for which the images $(E_i+R)/R$ are pairwise disjoint.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume a potential maximizer contains $S_t$ and pass to $V/S_t$. For any pair $i,j$, the image of $(E_i+S_t)\cap(E_j+S_t)$ lies in both quotient exceptional sections. Adding it to the quotient candidate loses twice its new dimension in the penalty and gains that dimension in each of the two corresponding exceptional terms. Thus a maximizer may be chosen to contain $S_{t+1}$.
+
+Inductively assume the graph image contains $S_t\oplus S_t$. Modulo this square, the two graph directions on a common quotient subspace are distinct and therefore span its full coefficient square. Summing over all pairs gives $S_{t+1}\oplus S_{t+1}$ in the original graph image. This proves the first two assertions by induction.
+
+At a fixed point,
+\[
+ ((E_i+S_\infty)/S_\infty)
+ \cap((E_j+S_\infty)/S_\infty)=0
+ \tag{1.86}
+\]
+for every pair. Finally, the operator in (1.85) is monotone. Any $R$ whose quotient sections are pairwise disjoint is a fixed point containing $S_0$, so induction gives $S_t\leq R$ for every $t$ and hence $S_\infty\leq R$.\end{proof}
+
+The first step $S_1$ is the piecewise-affine space formed in Theorem~\ref{thm:piecewise-affine-quotient}. Later steps require actual quotient intersections, rather than only the original subfamily-sum ranks; no incidence-only polynomial-bit formation algorithm for $S_\infty$ is claimed. The next coordinate-root instance proves that this distinction is real.
+
+\begin{proposition}[A second-generation coordinate-root overlap]\label{prop:second-pair-saturation}
+Let $h=7$, $k=5$, and take four exceptional non-neighbour sets
+\[
+ I_1=\{5,6\},\qquad
+ I_2=\{3,4,7\},\qquad
+ I_3=\{1,2,3\},\qquad
+ I_4=\{1,2,4\}.
+ \tag{1.87}
+\]
+All corresponding supports have size at least four. The only nonzero original pair intersection is
+\[
+ S_1=U_{I_3\cup I_4}=U_{\{1,2,3,4\}},
+ \qquad \dim S_1=1.
+ \tag{1.88}
+\]
+Nevertheless
+\[
+ \dim\frac{(U_{I_1}+S_1)\cap(U_{I_2}+S_1)}{S_1}=1,
+ \tag{1.89}
+\]
+so $S_2$ strictly contains $S_1$.
+\end{proposition}
+
+\begin{proof}
+Every pair union other than $I_3\cup I_4$ has size at least $k$, so its coordinate-root intersection is zero. The dimensions are
+\[
+ \dim U_{I_1}=3,
+ \qquad \dim U_{I_2}=2,
+ \qquad U_{I_1}\cap U_{I_2}=0.
+\]
+Also $S_1$ meets each of $U_{I_1},U_{I_2}$ trivially, while $U_{I_1}+U_{I_2}=V_k$. Therefore
+\[
+ \dim((U_{I_1}+S_1)\cap(U_{I_2}+S_1))
+ =4+3-5=2.
+ \tag{1.90}
+\]
+The intersection already contains the line $S_1$, leaving the one-dimensional quotient in (1.89).\end{proof}
+
+Proposition~\ref{prop:second-pair-saturation} and Proposition~\ref{prop:nondistributive-overlap} exhibit two distinct failures outside the v0.11 hypothesis. In the former, a new pair overlap appears only after quotienting by the original pair sum. In the latter, pairwise intersections vanish after the first quotient but a genuine three-way relation remains. Thus a strict representability counterexample outside the high-common-neighbour regime must be sought after the full closure $S_\infty$ and must distinguish higher-order relations from re-emergent pair overlaps.
 
 \begin{proposition}[A minimal two-line non-coordinate potential maximizer]\label{prop:noncoordinate-potential}
 Let $m=6$, $n=6$, and let $C_{\rm col}$ be the generic $[6,4]$ MDS code above. Put
@@ -310,7 +1349,7 @@ and the unique maximizing subspace is $U=V_1+V_2$, of dimension two. In contrast
  \left[-2\dim(C_{\rm col}\cap K^S)
  +\sum_{j=1}^6\dim(C_{\rm col}\cap K^{S\cap E_j})\right]=1.
 \]
-Thus restricting the BCDZ maximum to coordinate-supported subspaces is false, already at the first unresolved symmetric parameter $(m,n)=(6,6)$. This is not a nonrepresentability certificate: by Theorem~\\ref{thm:potential-lines}, this instance satisfies $r_P(E)=r_{\rm BR}(E)=16$.
+Thus restricting the BCDZ maximum to coordinate-supported subspaces is false, already at the first unresolved symmetric parameter $(m,n)=(6,6)$. This is not a nonrepresentability certificate: by Theorem~\ref{thm:potential-lines}, this instance satisfies $r_P(E)=r_{\rm BR}(E)=16$.
 \end{proposition}
 \begin{proof}
 Each $V_i$ is one-dimensional by the MDS property, and the two lines are independent because their nonzero vectors have different supports. For any $U\leq C_{\rm col}$, put $d=\dim U$ and $a_i=\dim(U\cap V_i)\in\{0,1\}$. If $d=1$, the two distinct lines cannot both be contained in $U$, so $3a_1+3a_2-2d\leq1$. If $d\geq2$, then $3a_1+3a_2-2d\leq6-2d\leq2$. Equality two forces $d=2$ and $a_1=a_2=1$, hence $U=V_1+V_2$. This proves the exact maximum and uniqueness. It also gives an explicit two-dimensional stress basis: on the first three repeated columns take $\lambda=(s_2-s_3,s_3-s_1,s_1-s_2)$ and set all other coefficients to zero; on the last three columns use $\lambda=(s_5-s_6,s_6-s_4,s_4-s_5)$. Each vector satisfies both equations $V\lambda=0$ and $VD_s\lambda=0$, and their disjoint supports make them independent.
@@ -330,7 +1369,7 @@ This two-line construction is minimal within the family of two distinct 3-suppor
 \[
  \Phi=\max\{0,p-2,q-2,p+q-4\}.
 \]
-The best coordinate-supported value is $\max\{0,p-2,q-2,p+q-6\}$: the last term comes from the coordinate section on $S_1\\cup S_2$, and any other support either contains only one full triple or has a smaller intersection with both. A strict gap therefore requires $p+q-4$ to exceed $p-2$, $q-2$ and zero, which is equivalent to $p,q\\geq3$; hence $n\\geq6$. At $m=5,n=6$ the construction is minimal; the displayed $6\\times6$ instance is its one-unused-row padding.\\end{proof}
+The best coordinate-supported value is $\max\{0,p-2,q-2,p+q-6\}$: the last term comes from the coordinate section on $S_1\cup S_2$, and any other support either contains only one full triple or has a smaller intersection with both. A strict gap therefore requires $p+q-4$ to exceed $p-2$, $q-2$ and zero, which is equivalent to $p,q\geq3$; hence $n\geq6$. At $m=5,n=6$ the construction is minimal; the displayed $6\times6$ instance is its one-unused-row padding.\end{proof}
 
 Earlier coordinate-section work of this programme gives a further exact formation identity. If $X$ is the generic row matrix, $H=\ker X^t$, $D(z)=\operatorname{diag}(d_r(z))$ is the diagonal product of the forbidden coordinate factors, and every positive support contains at least two rows, then the interpolation module is $M_H=D(z)\ker(X^tD(z))$. The maximal minors of $X^tD(z)$ have gcd one, so a Bezout combination of their embedded adjugates gives a polynomial right inverse. For a formed light subspace $V\leq H$, the filtered quotient is $(M_H+V[z])/V[z]$. These identities settle target correction and polynomial lifting in that coordinate-section model; they do not compute the relation kernel or its filtered minimal-index profile. The fixed-order circuit-port criterion likewise gives a necessary-and-sufficient condition for triangular elimination in a specified order, but failure for one order does not exclude a nontriangular decomposition. Neither result is used to infer an unrestricted polynomial-bit rank algorithm here.
 
@@ -349,31 +1388,6 @@ The GM--MDS criterion shows that these $q$ degree-$(k-1)$ polynomials are indepe
  |S|+\left|\bigcap_{f\in S}Z(f)\right|\leq k
 \]
 for every nonempty subfamily $S$. The intersection-cardinality term is supermodular in $S$, so violation is detected by minimizing its negative plus $-|S|$ subject to a forced element. There are at most $q+|A|$ forced-element submodular-minimization calls; the root-incidence input has size $O(h^2+h|A|)$ and the integer objective has magnitude $O(h+|A|)$. The same construction applies to $I_2,B$. Thus these individual tests do not hide the remaining oracle.
-
-\begin{proposition}[Minimal failure of the two-contraction extension to three exceptional blocks]\label{prop:three-block-boundary}
-Let $m=4$, $n=3$, and let $E_1=E_2=E_3=[4]$. Then $C_{\rm col}=\ker[1;t_i]$ has dimension two and $V_1=V_2=V_3=C_{\rm col}$. Consequently
-\[
- \boxed{\Phi(E)=2,\qquad r_P(E)=r_{\rm BR}(E)=10.}
-\]
-The two-contraction formula of Theorem~\ref{thm:potential-two-blocks} cannot be extended by simply choosing two of the three exceptional blocks and ignoring the third: here $J_3=\varnothing$, so that formula would give $\Phi=0$.
-\end{proposition}
-\begin{proof}
-For any $U\leq C_{\rm col}$ the potential objective is
-\[
- -2\dim U+\sum_{j=1}^3\dim(U\cap V_j)
- =-2\dim U+3\dim U=\dim U.
-\]
-It is maximized uniquely at $U=C_{\rm col}$, giving $\Phi=2$. There are twelve observed entries, so $r_P(E)=12-2=10$.
-
-For the generic completion Jacobian, the stress domain after the three right-vertex local equations is $C_{\rm col}^3$. The remaining left-vertex equations are the map
-\[
- (u_1,u_2,u_3)\longmapsto
- (u_1+u_2+u_3,\ s_1u_1+s_2u_2+s_3u_3)
- \quad\text{from }C_{\rm col}^3\text{ to }C_{\rm col}^2.
-\]
-The scalar $2\times3$ coefficient matrix has rank two because the $s_j$ are distinct indeterminates. Tensoring with the two-dimensional space $C_{\rm col}$ gives rank four and nullity $6-4=2$. Hence the Jacobian stress dimension is two and $r_{\rm BR}(E)=12-2=10$.
-
-At least three exceptional blocks are necessary for this failure, since Theorem~\ref{thm:potential-two-blocks} covers one or two arbitrary-dimensional blocks. A local section of dimension at least two requires support size at least four in an $[m,m-2]$ MDS code, so $m\geq4$. The example attains both lower bounds with $(m,n)=(4,3)$ and is minimal for this common-block obstruction.\\end{proof}
 
 \section{Model and quotient reduction}
 
@@ -958,7 +1972,7 @@ This gives explicit primal/dual certificates once a basis of the collapsed stres
 For a direct dual-system representation, introduce variables $\eta_i$ for classes, $y_w$ for non-representative copies, and two variables $a_e,b_e$ for each hyperedge. The three equations on edge $e=\{v_1,v_2,v_3\}$ are
 \[
  \eta_{\kappa(v_r)}-y_{v_r}=a_e+b_et_{\kappa(v_r)},\qquad r=1,2,3,
- \tag{6.8}
+ \tag{6.14}
 \]
 with $y_{\rho(i)}=0$. This is a sparse system with $g+d+2m$ variables, $3m$ equations, $O(m)$ nonzero entries and coefficients of degree at most one. Its projection onto the $y$-coordinates is exactly $\mathcal P$. An $r\times r$ minor has degree at most $r$ and coefficient height at most $r!$, or $O(r\log(r+1))$ bits; there can be $\binom{h+r}{r}$ monomials. Thus the dual formulation charges a concrete sparse linear system, but computing its projected dimension remains a symbolic-rank task.
 
@@ -1695,7 +2709,7 @@ Theorem~\ref{thm:copy-gain} identifies the terminal-core stress space with
 \[
  \{\,X\alpha:\alpha\in\ker(\bar C_{E_c}X)\,\}.
 \]
-The copy-leaf decomposition shows that every full stress is zero on $E_0$, and restriction to $E_c$ is an isomorphism onto the terminal-core stress space. A nonzero pivot minor of $\bar C_{E_c}X$, together with its adjugate, therefore gives a basis of the full stress space by zero extension to $E_0$.\\end{proof}
+The copy-leaf decomposition shows that every full stress is zero on $E_0$, and restriction to $E_c$ is an isomorphism onto the terminal-core stress space. A nonzero pivot minor of $\bar C_{E_c}X$, together with its adjugate, therefore gives a basis of the full stress space by zero extension to $E_0$.\end{proof}
 
 This copy-core reduction is distinct from the graph $3$-core theorem. The grouped Jacobian has two local moment equations per vertex, so degree two can be peeled; the affine-circuit residual has one row equation per copy, so only degree one can be peeled. The two reductions share the same stress-support principle but leave different terminal cores. No equivalence between the remaining copy-core rank and the unrestricted grouped rank is asserted.
 
@@ -1779,7 +2793,7 @@ Conversely, let $y$ belong to this intersection. For each copy-star $S_w$ and ea
 \]
 The three classes in $e$ have distinct coordinate values, so the kernel of the $2\times3$ matrix with columns $(1,\xi_{\chi(w)})^t$ is one-dimensional and is spanned by $(c_{w,e})_{w\in e}$. There is therefore a unique $x_e\in K$ such that $z_{w,e}=c_{w,e}x_e$. If a copy $w$ has degree one at $e$, its star has no edges and therefore $z_{w,e}=0$; since $c_{w,e}\ne0$, this forces $x_e=0$, exactly as its degree-one row of $C_H$ requires. For every copy of degree at least two, the sum of the divergences over all vertices of its star is zero, since every star edge has one head and one tail. Hence $\sum_{e\in\delta_H(w)}z_{w,e}=0$, which is exactly (13.4). Degree-zero copies impose no equation. Thus $x\in\ker C_H$. The constructions are inverse: on each non-root star edge (13.5) recovers its flow, and the root divergence is fixed by (13.4). This proves (13.2).
 
-Finally, the nullity of the stacked matrix in (13.3) is the dimension of the intersection in (13.2). Rank-nullity proves (13.3).\\end{proof}
+Finally, the nullity of the stacked matrix in (13.3) is the dimension of the intersection in (13.2). Rank-nullity proves (13.3).\end{proof}
 
 Each colour class of $D(H)$ is a disjoint union of stars: a labelled triple contains only one copy from a given coordinate class, so distinct copies of that class have disjoint incident hyperedge sets. The original matrix $C_H$ has $|W|$ rows, $|E|$ columns and exactly three nonzero entries per column. Its class-label component has encoding length $O((|W|+|E|)\log(g+2))$ bits; including copy identifiers, the full sparse incidence-list input length is $O((|W|+|E|)\log(|W|+g+2))$ bits, where $g$ is the number of indeterminate coordinate labels. The matrix
 \[
@@ -1845,7 +2859,7 @@ For the primal kernel, take $x\in\ker T_0$. On an active-copy star rooted at $e_
 
 Conversely, for a simultaneous circulation, take at each column vertex the negative divergence contribution from each of its three endpoint stars or pin edges. The two circulation equations say that these three contributions have zero zeroth and first moments. They are therefore a unique scalar multiple of the affine-circuit coefficient triple. The scalar is $x_e$. Summing the endpoint contributions over any active-copy star gives zero, so the resulting $x$ satisfies every row equation of $T_0$. This recovers (13.6). Since the graph has $3n-r$ edges, the nullity of the stacked incidence matrix equals the nullity of $T_0$, yielding (13.7).
 
-For $c=0$, (13.8) is Theorem~\ref{thm:delta-moments} transported through $\Theta_T$. For $c=1$, the extra $z$-column in $\widetilde T$ is zero and the row $m_1-t_qm_0$ is also zero on that coordinate, so it can be deleted; the same transport gives the second equivalence.\\end{proof}
+For $c=0$, (13.8) is Theorem~\ref{thm:delta-moments} transported through $\Theta_T$. For $c=1$, the extra $z$-column in $\widetilde T$ is zero and the row $m_1-t_qm_0$ is also zero on that coordinate, so it can be deleted; the same transport gives the second equivalence.\end{proof}
 
 \subsection{The unbounded noncubic 3-core and the general grouped rank}
 
@@ -1883,7 +2897,7 @@ Among simple bipartite graphs with minimum degree at least three and at least on
 In particular, a rule assigning at most one stress dimension to a connected noncubic 3-core is false.
 \end{proposition}
 \begin{proof}
-For a simple bipartite graph with minimum degree at least three, both parts have size at least three. If the graph is noncubic, one part has size at least four, so there are at least seven vertices. With exactly seven vertices the part sizes are three and four; every vertex on the four-vertex side must be adjacent to all three vertices on the other side, forcing $K_{3,4}$. This proves minimality. The complete observation map for $K_{3,4}$ is the generic $3\times4$ matrix of rank at most two. The smooth rank-two determinantal variety has dimension $2(3+4-2)=10$, which is the Jacobian rank at a generic rank-two point. Since there are twelve observed entries, the stress dimension is two.\\end{proof}
+For a simple bipartite graph with minimum degree at least three, both parts have size at least three. If the graph is noncubic, one part has size at least four, so there are at least seven vertices. With exactly seven vertices the part sizes are three and four; every vertex on the four-vertex side must be adjacent to all three vertices on the other side, forcing $K_{3,4}$. This proves minimality. The complete observation map for $K_{3,4}$ is the generic $3\times4$ matrix of rank at most two. The smooth rank-two determinantal variety has dimension $2(3+4-2)=10$, which is the Jacobian rank at a generic rank-two point. Since there are twelve observed entries, the stress dimension is two.\end{proof}
 
 The grouped exceptional rank $H_*$ for four or more exceptional groups is, by Theorem~11.2, the rank of a normalized rank-two completion Jacobian on its incidence graph $\Gamma$. Thus (13.10) applies to that general grouped rank, but does not compute it: it is the original endpoint-weighted incidence rank problem. The repeated-direction duality (13.2) applies to the affine-circuit copy matrix in the three-exception quotient; it does not turn the endpoint-weighted matrix in (13.10) into a diagonal rescaling of an incidence matrix. No reduction from the general BCDZ potential matroid $P_{2,2}$ to the repeated-direction network is established. Tyomkyn's linear-representability implication remains conditional on representability of that specific potential matroid; the global Mason maximality counterexample does not settle it.
 
@@ -1932,48 +2946,31 @@ where parallel edges are distinguished by colour. Thus the graph is $(2,2)$-tigh
 \]
 where $W_F$ is the set of copy-vertices incident with $F$ and the last inequality is the $(1,2)$-sparsity of $H_G$ from Proposition~\ref{prop:repeated}. Hence every induced subgraph satisfies the $(2,2)$ count.
 
-The affine-circuit matrix of Proposition~\ref{prop:repeated} has rank seven and eight columns, so its stress space is one-dimensional. The isomorphism (13.2) therefore makes the cycle-space intersection one-dimensional and the stacked incidence rank $14-1=13$. If the fourteen directions were independent generic directions, Whiteley's two-graphic-matroid union theorem would instead give rank fourteen from the two-tree partition. The repeated coordinate labels invalidate that replacement. Proposition~\ref{prop:repeated}, whose final paragraph proves $h\geq7$ for this two-pair dependence pattern, establishes the claimed minimality.\\end{proof}
+The affine-circuit matrix of Proposition~\ref{prop:repeated} has rank seven and eight columns, so its stress space is one-dimensional. The isomorphism (13.2) therefore makes the cycle-space intersection one-dimensional and the stacked incidence rank $14-1=13$. If the fourteen directions were independent generic directions, Whiteley's two-graphic-matroid union theorem would instead give rank fourteen from the two-tree partition. The repeated coordinate labels invalidate that replacement. Proposition~\ref{prop:repeated}, whose final paragraph proves $h\geq7$ for this two-pair dependence pattern, establishes the claimed minimality.\end{proof}
 
 The result does not prove that the repeated-direction rank problem is NP-hard or that a deterministic polynomial-bit algorithm is impossible. It proves a narrower boundary: ordinary $(2,2)$-sparsity, even together with an explicit partition into two spanning trees and star-forest colour classes, is not a sufficient rank criterion once directions are repeated by coordinate class.
 
 \section{Formal verification and limitations}
 
-No Lean formalization or kernel receipt accompanies this manuscript. The proofs are written field-linear arguments. The fixed-interface algorithm uses the published Saxena--Seshadhri bounded-top-fanin identity-test theorem, with an explicit coefficient-height and modular-lifting conversion to bit complexity. The new direction-network dualities are proved by explicit stress/flow maps and do not use a symbolic-rank oracle; they characterize the unrestricted copy and $c=0,1$ residuals but do not derandomize their rank computation. The BCDZ potential theorems are deterministic and polynomial-bit: their independence tests reduce to (1,2)-sparsity hypergraph pebble games and Edmonds' matroid-union algorithm. Theorem 1.1 proves $r_P=r_{\rm BR}$ when every right support has size at most three; Theorem 1.2 extends this equality to at most two arbitrary-dimensional local sections, with all remaining supports of size at most three. Neither theorem establishes global representability of $P_{2,2}$ or handles three or more arbitrary-dimensional local sections. The rank-two Jacobian statement and its equivalence with algebraic independence are inherited from the characteristic-zero model of the original problem.
+No Lean formalization or kernel receipt accompanies this manuscript. The proofs are written field-linear arguments. The fixed-interface algorithm uses the published Saxena--Seshadhri bounded-top-fanin identity-test theorem, with an explicit coefficient-height and modular-lifting conversion to bit complexity. The direction-network dualities are proved by explicit stress/flow maps and do not use a symbolic-rank oracle; they characterize the unrestricted copy and $c=0,1$ residuals but do not derandomize their rank computation. The BCDZ potential theorems are deterministic and polynomial-bit on their stated subclasses: their independence tests reduce to $(1,2)$-sparsity hypergraph pebble games, matroid union or capacitated bipartite matching. Theorems~\ref{thm:potential-lines}--\ref{thm:potential-mixed-sections} cover line sections, two arbitrary-dimensional sections, repeated support types, and a repeated background with two singleton sections. Theorem~\ref{thm:three-singleton-terminal} gives a terminal three-singleton formula and saturation certificate. Theorem~\ref{thm:pair-saturation-coloured} removes all pair-saturated coordinate-root directions under (1.32), and Theorem~\ref{thm:two-owner-core} gives a combinatorial oracle whenever the resulting quotient has at most two owner colours. Theorem~\ref{thm:coloured-saturation-defect} gives an exact comparison for arbitrary owner dimensions; Theorem~\ref{thm:singleton-owner-union} gives a deterministic oracle for any number of one-dimensional owner colours; Theorem~\ref{thm:capacity-forest} gives an exact arbitrary-colour matching oracle for acyclic support; and Theorem~\ref{thm:piecewise-affine-quotient} gives an exact incidence presentation outside (1.32). Theorem~\ref{thm:iterated-pair-saturation} is a field-linear closure theorem; its full formation cost is explicitly left open. Propositions~\ref{prop:three-colour-core}, \ref{prop:nondistributive-overlap} and~\ref{prop:second-pair-saturation} are hand-checked coordinate-root calculations, not numerical experiments. The multiplicity- and colour-defined families are not deletion-closed, and none of these theorems establishes global representability of $P_{2,2}$. The rank-two Jacobian statement and its equivalence with algebraic independence are inherited from the characteristic-zero model of the original problem.
 
 The manuscript has not received independent mathematical review or formal/model-alignment review. Prior-art assessment is partial. The cubic-core, copy-core, fixed-interface and direction-network arguments are written proofs only and have not been independently reviewed or formally checked. The comparison with Whiteley's generic independent-direction matroid-union theorem is limited to the exact scope stated in §13; it does not apply to repeated coordinate directions. No PDF has been built, no external submission has been made, and no claim of problem resolution or priority is advanced.
 
 \section{Conclusion}
 
-The three-exception coupled quotient has an exact arbitrary-overlap formula and a necessary-and-sufficient moment test for its affine-motion correction. The correction vanishes for at least two common neighbours; for zero or one common neighbour, the unrestricted moment rank remains open. Sections 13.1--13.2 give exact repeated-direction cycle-space characterizations for arbitrary copy degrees and for the pinned $c=0,1$ moment matrix; they do not give a deterministic polynomial-bit rank algorithm for unbounded colour multiplicities. A minimal h=7 two-pair example shows that even a $(2,2)$-tight direction graph partitionable into two spanning trees can lose rank when directions repeat. Theorems 1.1 and 1.2 prove exact BCDZ-potential/completion rank equality and deterministic polynomial-bit matroid-union algorithms for line sections and for at most two arbitrary-dimensional local sections. Proposition 1.1 shows that the maximizing subspace need not be coordinate-supported, even at $m=n=6$; this is not a nonrepresentability certificate. These BCDZ equalities do not establish global representability of $P_{2,2}$: three or more arbitrary-dimensional local sections remain outside the two-block theorem. The deterministic completion algorithms from earlier sections remain available for the nested-incidence class, at most two exceptional vertices, degree-two copy cores with fixed interface parameters, and reduced graphs whose 3-core has a fixed number of bounded-degree noncubic vertices. The 3-core theorem gives an exact rank for cubic cores by gain balance. For unbounded noncubic 3-cores, the stress space is an endpoint-weighted incidence-kernel intersection; $K_{3,4}$ is the smallest noncubic simple 3-core and has stress dimension two, so a scalar gain per connected component is insufficient. For four or more exceptional groups, all coordinate-root spaces and their sum have deterministic polynomial-bit bases, but the grouped exceptional rank remains exactly a normalized rank-two completion Jacobian on an incidence graph, equivalently a two-axis bipartite rigidity matrix. The padding theorem makes its rank problem polynomial-time equivalent to unrestricted CSP-0003; it does not solve it. Tyomkyn's 2026 result refutes global Mason maximality, but global representability of the specific BCDZ potential matroid remains open. The complete $K_{4,4}$ example shows that the two-axis placement is not Laman-generic, and independent edge sets obey a necessary $(2,4)$ count. No hardness or impossibility result is claimed.
+The three-exception coupled quotient has an exact arbitrary-overlap formula and a necessary-and-sufficient moment test for its affine-motion correction. The correction vanishes for at least two common neighbours; for zero or one common neighbour, the unrestricted moment rank remains open. Sections 13.1--13.2 give exact repeated-direction cycle-space characterizations for arbitrary copy degrees and for the pinned $c=0,1$ moment matrix; they do not give a deterministic polynomial-bit rank algorithm for unbounded colour multiplicities. Theorems~\ref{thm:potential-lines}--\ref{thm:potential-mixed-sections} give exact BCDZ-potential/completion equality on the line, two-block, repeated-section and mixed two-singleton families. Lemma~\ref{lem:three-subspace-potential} and Theorem~\ref{thm:three-singleton-terminal} isolate the first unabsorbed three-singleton boundary.
+
+The pair-saturation theorem gives a sharper coordinate-root decomposition. If the combined non-neighbour set has size at most $m-2$, all pair intersections sum to the explicit root space $U_\Omega$. Modulo its square, the surviving singleton sections are disjoint coordinate blocks $A_i$, and the exact completion residual is the coloured matrix (1.37). With at most two owner colours, Theorem~\ref{thm:two-owner-core} converts this matrix to the union of two affine-circuit contractions. Theorem~\ref{thm:singleton-owner-union} permits arbitrarily many colours whenever every owner block is one-dimensional. Theorem~\ref{thm:capacity-forest} now covers owner blocks of arbitrary dimension and uncovered two-row coordinates whenever a maximum capacitated matching has acyclic selected support. Its matching number is the generic rank and its Hall deficiency is the BCDZ residual. Isolated owner cycles are also exact: a mixed-colour cycle is generically nonsingular, while a monochromatic one reduces to ordinary affine-circuit rank.
+
+For higher-dimensional owner blocks, Theorem~\ref{thm:coloured-saturation-defect} resolves the mathematical meaning of the remaining representability gate. Completion nullity and potential are maxima of the same base expression, separated by the nonnegative defect (1.57). Equality holds exactly when a completion-maximizing residual span admits one subspace that captures its full port kernel and fills its quotient coefficient square. A strict gap requires every completion maximizer to fail this saturation condition and would be a generic-code nonrepresentability certificate for the specific BCDZ potential.
+
+Outside the high-common-neighbour hypothesis, Theorem~\ref{thm:piecewise-affine-quotient} replaces the invalid coordinate set formula by a piecewise-affine overlap system and gives a deterministic oracle for every original exceptional subfamily-sum rank. Theorem~\ref{thm:iterated-pair-saturation} shows that the canonical square-saturated quotient is obtained by repeatedly removing pair intersections until none remain. Proposition~\ref{prop:second-pair-saturation} proves that one step need not suffice: a valid $h=7$ four-exception instance creates a new pair intersection only after the first quotient. Proposition~\ref{prop:nondistributive-overlap} exhibits the complementary phenomenon: after all original pair intersections vanish, a genuine three-way relation survives. Both are realizable coordinate-root obstructions, distinct from the abstract tensor counterexamples. None of these results establishes global representability of $P_{2,2}$.
+
+The deterministic completion algorithms remain available for the nested-incidence class, the repeated/mixed families, every high-common-neighbour quotient with one-dimensional owner blocks, every capacity-forest coloured core, the component with at most two arbitrary owner blocks, the terminal three-singleton saturation criteria, degree-two copy cores with fixed interface parameters, and reduced graphs whose 3-core has a fixed number of bounded-degree noncubic vertices. The 3-core theorem gives an exact rank for cubic cores by gain balance. For unbounded noncubic 3-cores, the stress space is an endpoint-weighted incidence-kernel intersection; $K_{3,4}$ is the smallest noncubic simple 3-core and has stress dimension two. A strict high-common-neighbour counterexample now requires both positive saturation defect on every completion maximizer and an essential cycle in every maximum capacitated matching certificate; simple isolated owner cycles do not suffice. Outside that hypothesis, the full pair closure may require iteration and the quotient can retain higher-order relations. In the unrestricted grouped family, all coordinate-root spaces and their sum have deterministic polynomial-bit bases, but the residual grouped rank remains a normalized rank-two completion Jacobian on an incidence graph. The padding theorem makes that unrestricted problem polynomial-time equivalent to CSP-0003; it does not solve it. Tyomkyn's 2026 result refutes global Mason maximality, but global representability of the specific BCDZ potential matroid remains open. No hardness or impossibility result is claimed.
 
 \section*{Contributions and provenance}
 
 This is an AI-assisted mathematical working manuscript prepared under direct human research direction. The exact mathematical claims and their limitations are stated above; the author byline remains pending and no human authorship or affiliation is inferred.
-
-\begin{proposition}[Minimal failure of the two-contraction extension to three exceptional blocks]\label{prop:three-block-boundary}
-Let $m=4$, $n=3$, and let $E_1=E_2=E_3=[4]$. Then $C_{\rm col}=\ker[1;t_i]$ has dimension two and $V_1=V_2=V_3=C_{\rm col}$. Consequently
-\[
- \boxed{\Phi(E)=2,\qquad r_P(E)=r_{\rm BR}(E)=10.}
-\]
-The two-contraction formula of Theorem~\ref{thm:potential-two-blocks} cannot be extended by simply choosing two of the three exceptional blocks and ignoring the third: here $J_3=\varnothing$, so that formula would give $\Phi=0$.
-\end{proposition}
-\begin{proof}
-For any $U\leq C_{\rm col}$ the potential objective is
-\[
- -2\dim U+\sum_{j=1}^3\dim(U\cap V_j)
- =-2\dim U+3\dim U=\dim U.
-\]
-It is maximized uniquely at $U=C_{\rm col}$, giving $\Phi=2$. There are twelve observed entries, so $r_P(E)=12-2=10$.
-
-For the generic completion Jacobian, the stress domain after the three right-vertex local equations is $C_{\rm col}^3$. The remaining left-vertex equations are the map
-\[
- (u_1,u_2,u_3)\longmapsto
- (u_1+u_2+u_3,\ s_1u_1+s_2u_2+s_3u_3)
- \quad\text{from }C_{\rm col}^3\text{ to }C_{\rm col}^2.
-\]
-The scalar $2\times3$ coefficient matrix has rank two because the $s_j$ are distinct indeterminates. Tensoring with the two-dimensional space $C_{\rm col}$ gives rank four and nullity $6-4=2$. Hence the Jacobian stress dimension is two and $r_{\rm BR}(E)=12-2=10$.
-
-At least three exceptional blocks are necessary for this failure, since Theorem~\ref{thm:potential-two-blocks} covers one or two arbitrary-dimensional blocks. A local section of dimension at least two requires support size at least four in an $[m,m-2]$ MDS code, so $m\geq4$. The example attains both lower bounds with $(m,n)=(4,3)$ and is minimal for this common-block obstruction.\\end{proof}
 
 \bibliographystyle{alpha}
 \bibliography{references}
