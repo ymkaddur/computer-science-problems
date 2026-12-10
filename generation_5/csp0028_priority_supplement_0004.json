@@ -1,0 +1,80 @@
+{
+    "receipt_id":  "G5-CSP0028-PRIORITY-SUPPLEMENT-0004",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "recorded_utc":  "2026-12-10T09:59:17.9466024Z",
+    "content_commit":  "94054da562340b3c371bd58154849aa3be526fa6",
+    "canonical_main_before_supplement":  "4187dd79d9cdec780917ebd03ce72eb9faa7d87e",
+    "dossier":  {
+                    "path":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+                    "git_blob":  "920250927508249080c66f17d009c8b8f8637a42",
+                    "sha256":  "01915a5ba61017f568de0433c77e4336ff57c5e9e62f92d98fc594baa09da95e"
+                },
+    "added_primary_comparators":  [
+                                      {
+                                          "source":  "Berg, Ordentlich and Shayevitz, Binary Hypothesis Testing with Deterministic Finite-Memory Decision Rules",
+                                          "year":  2020,
+                                          "primary_url":  "https://arxiv.org/abs/2005.07445",
+                                          "doi":  "10.1109/ISIT44484.2020.9174505",
+                                          "precedence":  "deterministic time-invariant finite-memory state/error bounds for two supplied Bernoulli laws",
+                                          "distinction":  "simple known binary hypotheses; no composite entropy promise or alphabet-order theorem"
+                                      },
+                                      {
+                                          "source":  "Flower and Hellman, Hypothesis Testing with Finite Memory in Finite Time",
+                                          "year":  1972,
+                                          "doi":  "10.1109/TIT.1972.1054820",
+                                          "precedence":  "finite-memory testing at a prescribed finite horizon",
+                                          "distinction":  "finite-time simple hypotheses, not the BOS ordinary-time limsup composite entropy problem"
+                                      },
+                                      {
+                                          "source":  "Cover, Freedman and Hellman, Optimal Finite Memory Learning Algorithms for the Finite Sample Problem",
+                                          "year":  1976,
+                                          "doi":  "10.1016/S0019-9958(76)90456-3",
+                                          "precedence":  "sample-size-aware finite-state testing of supplied simple hypotheses",
+                                          "distinction":  "finite horizon and simple hypotheses; no entropy property"
+                                      },
+                                      {
+                                          "source":  "Diakonikolas, Gouleakis, Kane and Rao, Communication and Memory Efficient Testing of Discrete Distributions",
+                                          "year":  2019,
+                                          "primary_url":  "https://proceedings.mlr.press/v99/diakonikolas19a.html",
+                                          "arxiv":  "1906.04709",
+                                          "precedence":  "one-pass distribution testing with explicit memory and sample-memory tradeoffs",
+                                          "distinction":  "workspace bits over a finite stream, not literal BOS state count; no entropy promise"
+                                      }
+                                  ],
+    "conclusion":  {
+                       "public_primary_source_comparison":  "CLOSED_AT_2026-12-10_WITH_SUPPLEMENT",
+                       "exact_matching_primary_theorem_found_in_inspected_channels":  false,
+                       "exhaustive_novelty":  "UNCERTIFIED",
+                       "novelty_claimed":  false
+                   },
+    "independent_review":  {
+                               "issue":  32,
+                               "issue_state":  "OPEN",
+                               "issue_comments":  1,
+                               "qualifying_verdict_present":  false,
+                               "duplicate_request_needed":  false,
+                               "concrete_dependency":  "Distinct authorized human reviewer with exact-version, independence/conflict and substantive-verdict declarations."
+                           },
+    "registries":  {
+                       "problem_registry_sha256":  "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
+                       "papers_registry_sha256":  "3f13513b001a1b91e08c2907548309d96de0221c978463db59b305923a85a23f",
+                       "candidates":  107,
+                       "open_supported":  84,
+                       "stable_ids":  85,
+                       "papers":  38,
+                       "csp0028_status":  "OPEN_SUPPORTED",
+                       "pap0030_proof_state":  "WORKING_PROOF",
+                       "pap0030_lean_state":  "PARTIAL",
+                       "pap0030_prior_art_state":  "PARTIAL",
+                       "pap0030_external_status":  "UNKNOWN"
+                   },
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "status":  "PUBLIC_PRIORITY_COMPARISON_SUPPLEMENTED; INDEPENDENT_HUMAN_REVIEW_PENDING"
+}

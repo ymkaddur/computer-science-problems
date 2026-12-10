@@ -2513,13 +2513,89 @@
                                             "source_id":  "BOS-2025-arXiv-v3",
                                             "title":  "Memory Complexity of Estimating Entropy and Mutual Information",
                                             "venue":  "IEEE Transactions on Information Theory 71(5), 3334-3349 (2025)"
+                                        },
+                                        {
+                                            "url":  "https://arxiv.org/abs/2005.07445",
+                                            "relevance":  "Direct finite-memory hypothesis-testing ancestry. The paper studies deterministic time-invariant S-state decisions for two supplied Bernoulli laws and derives asymptotically tight state/error bounds. It does not treat an unknown categorical distribution, a composite entropy promise or an alphabet-size state order.",
+                                            "kind":  "PRIMARY_COMPARATOR",
+                                            "version":  "IEEE ISIT 2020 / arXiv:2005.07445",
+                                            "sections":  [
+                                                             "finite-memory deterministic decision model",
+                                                             "asymptotic Bayes-error lower bound",
+                                                             "comparison with randomized finite-memory machines"
+                                                         ],
+                                            "authors":  [
+                                                            "Tomer Berg",
+                                                            "Or Ordentlich",
+                                                            "Ofer Shayevitz"
+                                                        ],
+                                            "source_id":  "BOS-2020-DETERMINISTIC-HYPOTHESIS",
+                                            "title":  "Binary Hypothesis Testing with Deterministic Finite-Memory Decision Rules",
+                                            "venue":  "2020 IEEE International Symposium on Information Theory"
+                                        },
+                                        {
+                                            "url":  "https://proceedings.mlr.press/v99/diakonikolas19a.html",
+                                            "relevance":  "Material precedence for discrete distribution testing under an explicit memory budget. The paper studies finite one-pass streaming uniformity/identity and closeness tests with sample-memory tradeoffs. Its resource is workspace bits over a finite stream, not literal state cardinality of one homogeneous ordinary-time machine, and it does not test entropy.",
+                                            "kind":  "PRIMARY_COMPARATOR",
+                                            "version":  "COLT 2019 proceedings / arXiv:1906.04709",
+                                            "sections":  [
+                                                             "one-pass streaming memory model",
+                                                             "uniformity and identity testing",
+                                                             "sample-memory lower bounds"
+                                                         ],
+                                            "authors":  [
+                                                            "Ilias Diakonikolas",
+                                                            "Themis Gouleakis",
+                                                            "Daniel M. Kane",
+                                                            "Sankeerth Rao"
+                                                        ],
+                                            "source_id":  "DGKR-2019-MEMORY-TESTING",
+                                            "title":  "Communication and Memory Efficient Testing of Discrete Distributions",
+                                            "venue":  "Proceedings of COLT 2019, PMLR 99:1070-1106"
+                                        },
+                                        {
+                                            "url":  "https://www.cs.cmu.edu/~avrim/IC10/Papers/ChienLigettMcGregor.pdf",
+                                            "relevance":  "Material precedence for entropy threshold testing with limited workspace. The paper uses a prescribed finite iid stream, workspace bits, counters and terminal post-processing; its entropy example separates absolute thresholds. It does not use the BOS ordinary-time homogeneous finite-state contract or state the intermediate-level bound.",
+                                            "kind":  "PRIMARY_COMPARATOR",
+                                            "version":  "ICS 2010 proceedings version",
+                                            "sections":  [
+                                                             "property-testing framework",
+                                                             "entropy application",
+                                                             "sample/space tradeoff"
+                                                         ],
+                                            "authors":  [
+                                                            "Steve Chien",
+                                                            "Katrina Ligett",
+                                                            "Andrew McGregor"
+                                                        ],
+                                            "source_id":  "CLM-2010-ROBUST-STATISTICS",
+                                            "title":  "Space-Efficient Estimation of Robust Statistics and Distribution Testing",
+                                            "venue":  "Innovations in Computer Science 2010"
+                                        },
+                                        {
+                                            "url":  "https://proceedings.neurips.cc/paper_files/paper/2024/hash/9a8358cb19c4e7a5baf2c4e4b7602874-Abstract-Conference.html",
+                                            "relevance":  "Entropy-identity comparator without a finite-memory constraint. At a uniform reference it treats the maximum-entropy endpoint, not the protected intermediate level 0<alpha<1.",
+                                            "kind":  "PRIMARY_COMPARATOR",
+                                            "version":  "NeurIPS 2024 proceedings",
+                                            "sections":  [
+                                                             "entropy identity testing",
+                                                             "uniform-reference specialization"
+                                                         ],
+                                            "authors":  [
+                                                            "Clément L. Canonne",
+                                                            "Joy Qiping Yang"
+                                                        ],
+                                            "source_id":  "CY-2024-ENTROPY-TESTING",
+                                            "title":  "Entropy Testing and Its Application to Testing Bayesian Networks",
+                                            "venue":  "Advances in Neural Information Processing Systems 37 (2024)"
                                         }
                                     ],
                         "limitations":  [
                                             "Working preprint; full principal theorem is not end-to-end kernel checked. Priority assessment remains partial. The preserved 20261209 edition README records matching published Git blobs and SHA-256 values; this Windows checkout has CRLF-normalized TeX bytes, while the canonical Git blob matches the published source. G4 build receipt G4-BUILD-0001 verifies the exact pinned TeX source and rendered PDF.. Byline basis is unknown.",
                                             "The G4 reproduction PDF differs from the historical PDF by metadata/object bytes; all eleven A4 rendered pages and normalized text are identical at 120 dpi, with all fonts embedded. The historical PDF remains untouched. One non-fatal underfull hbox warning remains at source lines 102-103.",
                                             "The reproduced PDF is byte-different from the historical published PDF because of metadata/object bytes; all 11 rendered pages at 120 dpi and normalized text match exactly. Historical edition remains unchanged.",
-                                            "G5 C5 scoped formal evidence: the exact Init-only receipt verifies complete selected-parent trace execution, normalized finite trial law, ranked finite concatenation, literal heterogeneous state coding, scaled ordinary-time risk and a BOS-shaped compiler. It does not check the countable rejection-gap sum, Real entropy coin, binomial bias, Hoeffding, Markov as probability theorems, the complete Real schedule, arbitrary signed partition families, or the CSP-0028 lower theorem. The registered 2026-12-09 TeX/PDF edition remains unchanged."
+                                            "G5 C5 scoped formal evidence: the exact Init-only receipt verifies complete selected-parent trace execution, normalized finite trial law, ranked finite concatenation, literal heterogeneous state coding, scaled ordinary-time risk and a BOS-shaped compiler. It does not check the countable rejection-gap sum, Real entropy coin, binomial bias, Hoeffding, Markov as probability theorems, the complete Real schedule, arbitrary signed partition families, or the CSP-0028 lower theorem. The registered 2026-12-09 TeX/PDF edition remains unchanged.",
+                                            "G5 priority closure: public primary comparators now include classical finite-statistic testing, deterministic finite-memory binary testing, finite-horizon finite-state testing, one-pass streaming distribution testing, finite-state uniformity, Chien--Ligett--McGregor finite-horizon entropy-threshold testing, Canonne--Yang entropy identity testing, and constant-word entropy estimators. This closes the reproducible public-source comparison at the 2026-12-10 cut but does not certify exhaustive novelty; prior_art_state remains PARTIAL."
                                         ],
                         "related_paper_ids":  [
 
@@ -2530,7 +2606,9 @@
                                           "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED.",
                                           "G4-2026-12-09: exact pinned TeX source compiled twice with exit code zero; eleven rendered pages and normalized extracted text match; all fonts embedded; see build_receipt_g4_0001.json.",
                                           "G4-BUILD-0002 2026-12-10: independently reproduced the exact pinned TeX source twice with exit codes 0,0; 11 A4 pages; 17 embedded fonts; all 120 dpi page image hashes match the historical PDF; normalized text matches. Reproduction artifact generation_4/builds/PAP-0030-reproduction-0005/main.pdf SHA-256 058e749bb9726ec65ae00e2e7119b8bf5da0a786802785b0968a53efc9c9e8d1. Historical TeX/PDF and G4-BUILD-0001 receipt remain untouched.",
-                                          "G5-C5 2026-12-10: added scoped formalization provenance for FiniteTraceKernel.lean and LiteralStateBOS.lean, receipt G5-C5-CSP0008-KERNEL-0001, exit 0, no sorryAx. lean_state remains PARTIAL and no current PDF edition, proof, review, priority or external status is promoted."
+                                          "G5-C5 2026-12-10: added scoped formalization provenance for FiniteTraceKernel.lean and LiteralStateBOS.lean, receipt G5-C5-CSP0008-KERNEL-0001, exit 0, no sorryAx. lean_state remains PARTIAL and no current PDF edition, proof, review, priority or external status is promoted.",
+                                          "G5-PRIORITY-0003 2026-12-10: classified additional primary comparators by clock, memory resource and promise. Chien--Ligett--McGregor 2010 establishes material precedence for limited-workspace entropy threshold testing but not the BOS homogeneous ordinary-time state contract; Canonne--Yang 2024 treats entropy identity without a memory constraint. Public-primary-source comparison is closed at this cut; exhaustive novelty remains uncertified and prior_art_state remains PARTIAL.",
+                                          "G5-PRIORITY-0004 2026-12-10: added Berg--Ordentlich--Shayevitz 2020 as direct deterministic finite-memory state/error precedence and Diakonikolas--Gouleakis--Kane--Rao 2019 as one-pass streaming distribution-testing precedence. Neither source states the intermediate entropy promise or literal BOS state theorem. No maturity state is promoted."
                                       ]
                     },
                     {

@@ -1,0 +1,55 @@
+{
+    "validation_id":  "G5-CSP0028-PRIORITY-REVIEW-CLOSURE-VALIDATION-0001",
+    "executed_utc":  "2026-12-10T10:02:44.2141986Z",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "head_before_commit":  "03222916dd7a44b8bad110a5ae5b35fded02baad",
+    "origin_main":  "03222916dd7a44b8bad110a5ae5b35fded02baad",
+    "dossier":  {
+                    "path":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+                    "sha256":  "01915a5ba61017f568de0433c77e4336ff57c5e9e62f92d98fc594baa09da95e",
+                    "public_primary_source_comparison":  "CLOSED_AT_2026-12-10",
+                    "exhaustive_novelty":  "UNCERTIFIED",
+                    "supplement_receipt":  "generation_5/csp0028_priority_supplement_0004.json",
+                    "supplement_receipt_sha256":  "9b181cde0b2c4f646da16a1c595fcf1aa04e3db84d9729b72b71acc03270aee8"
+                },
+    "review_gate":  {
+                        "path":  "peer_review/csp0028_g5_independent_review_gate_status_20261210.md",
+                        "sha256":  "708ced4db386bbf53fcbbf623c6b3e13bc66e45d74a3886a7e8169ebad64746c",
+                        "issue":  32,
+                        "issue_state":  "OPEN",
+                        "issue_comments":  1,
+                        "direct_collaborators":  [
+                                                     "ymkaddur"
+                                                 ],
+                        "PR33_reviews":  0,
+                        "PR35_reviews":  0,
+                        "qualifying_independent_verdict_present":  false
+                    },
+    "registries":  {
+                       "candidate_records":  107,
+                       "open_supported":  84,
+                       "stable_ids":  85,
+                       "paper_records":  38,
+                       "CSP0028_status":  "OPEN_SUPPORTED",
+                       "PAP0030_proof_state":  "WORKING_PROOF",
+                       "PAP0030_lean_state":  "PARTIAL",
+                       "PAP0030_prior_art_state":  "PARTIAL",
+                       "PAP0030_external_status":  "UNKNOWN",
+                       "problem_registry_sha256":  "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
+                       "papers_registry_sha256":  "3f13513b001a1b91e08c2907548309d96de0221c978463db59b305923a85a23f"
+                   },
+    "checks":  {
+                   "JSON_parsed":  true,
+                   "priority_markers":  true,
+                   "review_gate_markers":  true,
+                   "live_human_channel_checked":  true,
+                   "status_nonpromotion":  true,
+                   "no_lean_execution":  true,
+                   "no_model_invocation":  true
+               },
+    "errors":  [
+
+               ],
+    "status":  "PASS"
+}
