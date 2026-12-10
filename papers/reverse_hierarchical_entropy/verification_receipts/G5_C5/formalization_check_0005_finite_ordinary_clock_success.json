@@ -1,0 +1,79 @@
+{
+  "receipt_id": "G5-C5-CSP0008-KERNEL-0005",
+  "owner_role": "C5",
+  "recorded_utc": "2026-12-10T11:08:53.5198157Z",
+  "checked_utc": "Exact timestamp not emitted by runner; successful completed session observed before recorded_utc.",
+  "branch_at_check": "research/c5-csp0008-schedule-risk-closure-20261210",
+  "branch_head_at_check": "bba126e6073b5c596452ba49cbfa559f71462ccf",
+  "purpose": "New finite ordinary-clock law and ordered expectation calculus: construct the actual compiled machine's finite horizon law, prove support, conservation, work balance, monotone survival and harmonic intervals.",
+  "lean": "4.33.1",
+  "mathlib_revision": "none; Init-only dependency closure",
+  "threads": 1,
+  "cpu_limit_seconds": 27,
+  "wall_limit_seconds": 28,
+  "memory_max_bytes": 805306368,
+  "memory_swap_max_bytes": 0,
+  "pids_max": 32,
+  "lean_internal_memory_limit_mb": 768,
+  "warning_as_error": true,
+  "memory_controller": "systemd-user-cgroup-v2",
+  "cpu_quota": "100%",
+  "lease_released_after_observed_exit": true,
+  "observed_exit_code": 0,
+  "kernel_check": "COMPLETED",
+  "source_hashes": {
+    "formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean": "0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002",
+    "formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean": "ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce",
+    "formalizations/reverse_hierarchical_entropy/ConcreteScheduleRisk.lean": "17eb4a572e38f657c0f65dd18b6d7d8651b51d8b27dd31f526308a8b44868b86",
+    "formalizations/reverse_hierarchical_entropy/ShannonIntegratedBridge.lean": "09483cb5b0a5003d992a9d7a856792a4b52fc1c78dc465ed81a5ffd7f4fb5884",
+    "formalizations/reverse_hierarchical_entropy/FiniteOrdinaryClock.lean": "36a26e7467d4a51787cbdb6b08550b10ed552b3c0605bb2c06b6e5e259ba2a8d"
+  },
+  "runner_hashes_private": {
+    "powershell": "7812278513abb8a4c08e99afea85ce3ec0310f454eb029aebbc85c0c23bd518e",
+    "shell": "544ed6f5ea7cf079b510ccaf7894a9b31878d5ad51cd653f1ebb22de6946a59f"
+  },
+  "output_file": "finite_ordinary_clock_0005.check.log",
+  "output_representation": "Retained completed-session output, CRLF normalized to LF with final newline. No command replayed.",
+  "output_sha256": "bceb29bf169958fa3e3a8996379b9fe5598ca76d42a062230649dcc99d7998dc",
+  "new_source_checked": "formalizations/reverse_hierarchical_entropy/FiniteOrdinaryClock.lean",
+  "dependency_reuse": "Only necessary import objects rebuilt from the four exact accredited hashes in one temporary directory. Repeated dependency axiom reports are not new scientific checks.",
+  "axioms": {
+    "expectation_bind": [
+      "propext"
+    ],
+    "supported_bind": [
+      "propext",
+      "Quot.sound"
+    ],
+    "horizon_harmonic": [
+      "propext",
+      "Quot.sound"
+    ],
+    "horizon_work_balance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "expectation_mono_on_support": [
+      "propext"
+    ],
+    "horizon_work_upper": [
+      "propext",
+      "Quot.sound"
+    ],
+    "horizon_harmonic_interval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "repeat_le_horizonCost": [
+      "propext"
+    ],
+    "shannonOrdinaryLaw_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "sorry_ax": false,
+  "verified_scope": "Exact finite horizon state law constructed from the input law and actual binary-coin transition functions, including the direct Shannon compiler; normalized at every horizon. Finite expectation under bind, zero-weight support, invariant support propagation, harmonic conservation, work-cost identity, nonnegative-law propagation, order monotonicity on support, survival monotonicity, repeated-addition work bound and harmonic interval. The checked theorems use stated local identities and order axioms; they do not prove these local identities for a particular real Shannon instance.",
+  "not_verified": "Nonnegative-real instantiation of WeightAlgebra and WeightOrder, validity of the entropy table as real weights, concrete local support/harmonic/drift equations for the real Shannon program, elementary logarithmic bias and exponential-moment estimates, parameter/error and state/time envelopes in real arithmetic, and the final real risk/limit theorem remain written mathematics. No certificate of the full principal theorem, priority, independent review, PDF match or signed-partition family."
+}
