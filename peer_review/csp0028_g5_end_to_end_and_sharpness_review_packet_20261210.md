@@ -139,6 +139,13 @@ coordination only. The issue explicitly requires an identity/conflict
 declaration and does not count as a completed review until a qualifying verdict
 is committed or submitted against the exact target above.
 
+The current channel status is recorded separately in
+`peer_review/csp0028_g5_independent_review_gate_status_20261210.md`. At the
+10 December 2026 cut, the issue has no verdict, PRs `#33` and `#35` have no
+reviews, and the repository exposes no distinct human reviewer through its
+direct collaborator/assignee set. That record is a dependency statement, not a
+review.
+
 ## Known correction history
 
 The source merged by PR #29 incorrectly stated that global Poisson solutions

@@ -2,8 +2,8 @@
 
 Assessment date: 10 December 2026.
 
-Disposition: **targeted source alignment complete; exhaustive priority
-certification pending**.
+Disposition: **public-primary-source comparison closed at the 10 December 2026
+cut; exhaustive novelty certification unavailable**.
 
 This dossier accompanies the exact canonical working proof
 `research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md`.
@@ -45,9 +45,46 @@ Primary records:
 * https://arxiv.org/abs/2406.06312
 * https://ieeexplore.ieee.org/document/10909664
 
-## 2. Finite-memory antecedents
+## 2. Finite-memory hypothesis-testing antecedents
 
-The closest direct finite-state testing antecedent is:
+The finite-statistic model predates the entropy problem. These sources establish
+model and method precedence; none states the intermediate Shannon-entropy
+promise or its alphabet-dependent state order.
+
+### 2.1 Classical finite statistics
+
+Thomas M. Cover, *Hypothesis Testing with Finite Statistics*, Annals of
+Mathematical Statistics 40(3), 828--835 (1969), studies simple binary
+hypothesis testing with a finite-valued statistic. Its update may depend on the
+sample index. Cover proves that four statistic values suffice for asymptotically
+zero error under the stated simple-hypothesis assumptions. This is precedence
+for finite-statistic testing, but not for the BOS homogeneous transition
+contract or a composite entropy property.
+
+Martin E. Hellman and Thomas M. Cover, *Learning with Finite Memory*, Annals of
+Mathematical Statistics 41(3), 765--782 (1970), studies a time-invariant
+randomized finite-memory statistic for two simple iid hypotheses and a fixed
+decision partition. This is the closest classical model ancestor: it already
+contains homogeneous randomized updates and a fixed decision. Its theorem is a
+Bayes-error characterization for two supplied distributions as the number of
+states grows. It does not contain an unknown categorical distribution,
+intermediate entropy level, affine sparse fibre, or an order in alphabet size.
+
+Primary records:
+
+* https://doi.org/10.1214/aoms/1177697590
+* https://doi.org/10.1214/aoms/1177696964
+
+Tomer Berg, Or Ordentlich and Ofer Shayevitz,
+*Deterministic Finite-Memory Bias Estimation*, COLT 2021, and their related
+finite-memory binary-hypothesis work sharpen this line for deterministic
+machines and Bernoulli laws. These results are direct precedent for state/error
+tradeoffs and finite-state estimation; they are not entropy-property tests over
+an alphabet whose size grows.
+
+### 2.2 Uniformity testing in the BOS model
+
+The closest direct finite-state property-testing antecedent is:
 
 Tomer Berg, Or Ordentlich and Ofer Shayevitz,
 *On the Memory Complexity of Uniformity Testing*, COLT 2022,
@@ -72,7 +109,65 @@ Primary record:
 
 * https://proceedings.mlr.press/v134/berg21a.html
 
-## 3. Constant-word streaming comparators
+## 3. Entropy testing and estimation under nearby resource contracts
+
+### 3.1 Finite-horizon entropy threshold testing with limited workspace
+
+Steve Chien, Katrina Ligett and Andrew McGregor,
+*Space-Efficient Estimation of Robust Statistics and Distribution Testing*,
+Innovations in Computer Science 2010, gives a general finite-stream property
+testing framework. For a statistic \(\pi\), its contract separates
+\(\pi(p)<a\) from \(\pi(p)>b\) using a prescribed finite number of iid samples
+and workspace measured in bits. Its entropy specialization tests entropy below
+one sufficiently large constant against entropy above another and derives an
+explicit sample/space tradeoff.
+
+This is material precedence for **entropy threshold testing with limited
+memory**. It prevents any claim that G5 is the first limited-memory entropy
+threshold test. It is not equivalent to CSP-0028 for four concrete reasons:
+
+1. the algorithm has a prescribed finite sample horizon and uses horizon-sized
+   counters and phases, whereas BOS charges one fixed finite homogeneous state
+   machine observed at every ordinary time;
+2. memory is workspace in bits, with final post-processing treated separately,
+   rather than literal persistent-state cardinality;
+3. its entropy example separates two absolute entropy thresholds, not
+   \(H(p)=\alpha\log_2 n\) from
+   \(H(p)\le\alpha\log_2 n-\varepsilon\); and
+4. it does not state the finite bound
+   \((n-1)2^{-\varepsilon/w}\), the affine packet construction, or a matching
+   \(\Theta(n)\) state theorem under the BOS limsup contract.
+
+The BOS 2025 paper itself cites this work as prior entropy-threshold literature
+and nevertheless poses the intermediate-level finite-state question in Section
+VII. That source relationship supports the model distinction; it is not, by
+itself, novelty certification for G5.
+
+Primary record:
+
+* https://www.cs.cmu.edu/~avrim/IC10/Papers/ChienLigettMcGregor.pdf
+
+### 3.2 Entropy identity and uniformity-style tests without memory bounds
+
+Clément L. Canonne and Joy Qiping Yang,
+*Entropy Testing and Its Application to Testing Bayesian Networks*, NeurIPS
+2024, studies the finite-sample identity problem
+\(p=q\) versus an entropy gap. For uniform \(q\), this includes the endpoint
+\(H(p)=\log_2 n\) versus entropy bounded below that maximum. It is a relevant
+property-testing comparator, but it does not impose a finite-state or streaming
+memory constraint and it treats the endpoint \(\alpha=1\), not the protected
+intermediate level \(0<\alpha<1\).
+
+Primary record:
+
+* https://proceedings.neurips.cc/paper_files/paper/2024/hash/9a8358cb19c4e7a5baf2c4e4b7602874-Abstract-Conference.html
+
+Earlier generation-oracle entropy approximation, including Batu, Dasgupta,
+Kumar and Rubinfeld, gives sublinear-sample entropy approximation with no
+literal finite-state contract. It is precedence for sample access and entropy
+estimation, not for the BOS state-complexity theorem.
+
+### 3.3 Constant-word streaming comparators
 
 Two essential comparators use a constant number of machine words rather than a
 literal finite-state count:
@@ -94,6 +189,25 @@ Primary records:
 
 * https://arxiv.org/abs/1911.07976
 * https://arxiv.org/abs/2205.09804
+
+### 3.4 Equivalence and precedence matrix
+
+| Source | Clock and sampling | Charged memory | Promise / target | Relation to CSP-0028 |
+|---|---|---|---|---|
+| Cover 1969 | iid simple hypotheses; update may depend on time | finite statistic values | decide between two supplied laws | model ancestry; not homogeneous BOS and not entropy |
+| Hellman--Cover 1970 | iid simple hypotheses; homogeneous randomized update | number of finite states | Bayes error for two supplied laws | direct randomized-FSM ancestry; no composite entropy property |
+| Berg--Ordentlich--Shayevitz 2022 | iid categorical stream; asymptotic finite-state test | literal state count | uniformity versus TV separation | same resource model; different property and reference geometry |
+| Chien--Ligett--McGregor 2010 | prescribed finite iid stream and terminal decision | workspace bits, counters and stored samples | generic statistic thresholds; entropy below/above constants | material entropy-threshold precedence; different clock, resource and thresholds |
+| Batu et al. | finite generation-oracle samples | unrestricted algorithmic workspace in the stated sample theorem | multiplicative/additive entropy approximation | sample-complexity ancestry only |
+| Canonne--Yang 2024 | finite iid sample test | no finite-state constraint | entropy identity; uniform endpoint as a special case | endpoint/property comparator; no memory theorem |
+| Acharya et al. 2019; Aliakbarpour et al. 2022 | finite iid stream | constant number of words | entropy estimation | streaming-space comparator; not literal finite-state cardinality |
+| BOS 2025 | one iid symbol per homogeneous update; ordinary-time limsup | literal finite-state count | entropy estimation and the open intermediate-level test | protected source and exact contract |
+| Managoli--Prabhakaran 2026 | adaptive adversarial selection from hypothesis sets | randomized finite-state test | adversarial simple/composite hypotheses | later nearby model; not iid Shannon entropy |
+
+The matrix separates four questions that keyword searches can conflate:
+finite-sample versus ordinary-time asymptotic risk, bits/words versus literal
+states, endpoint/uniformity versus an intermediate entropy level, and simple
+hypotheses versus a composite entropy promise.
 
 ## 4. Classical mathematical ingredients
 
@@ -134,7 +248,7 @@ Every source, receipt, branch and review keeps its original identity. The
 canonical synthesis does not retroactively transfer authorship or verification
 status among those components.
 
-## 6. Targeted current-status search
+## 6. Public-primary-source comparison at the assessment cut
 
 The 10 December 2026 search was rerun after publication of PRs #29--#30. It
 covered:
@@ -145,12 +259,15 @@ covered:
 3. searches for later finite-memory entropy state bounds and affine stationary
    fibre lower bounds;
 4. the COLT finite-memory uniformity and bias-estimation sources; and
-5. the two constant-word entropy-estimation comparators above;
-6. DBLP and the current publication pages of Tomer Berg, Or Ordentlich and
+5. the finite-horizon entropy-threshold work of Chien--Ligett--McGregor and the
+   generation-oracle entropy literature;
+6. the entropy-identity result of Canonne--Yang;
+7. the two constant-word entropy-estimation comparators above;
+8. DBLP and the current publication pages of Tomer Berg, Or Ordentlich and
    Ofer Shayevitz through the available 2026 records; and
-7. 2025--2026 finite-state hypothesis-testing records using nearby terminology.
+9. 2025--2026 finite-state hypothesis-testing records using nearby terminology.
 
-No later primary item was found in those channels that states the same
+No primary item in those channels was found that states the same
 intermediate-level `Theta(n)` result under the exact BOS finite-state contract,
 the same finite-
 \(n\) bound
@@ -160,6 +277,8 @@ S\ge(n-1)2^{-\varepsilon/w},
 \]
 
 or the hub--leaf worst-case sharpness theorem for exact affine packet fibres.
+This statement is about the inspected public records, not about all possible
+prior work.
 
 One relevant 2026 comparator is M. A. Managoli and V. M. Prabhakaran,
 *Memory Constrained Adversarial Hypothesis Testing*, arXiv:2605.12063. It also
@@ -176,7 +295,7 @@ quantization and matrix multiplication. None of the surfaced records states a
 later finite-state intermediate-entropy theorem. This observation is limited
 to the records actually indexed at the assessment time.
 
-This is a targeted negative result only. It does not exhaust citation indices,
+This is a bounded negative result only. It does not exhaust citation indices,
 unpublished manuscripts, differently named equivalent constructions,
 non-English sources, theses, or results appearing after the assessment cut.
 
@@ -199,9 +318,14 @@ which is available from the repository or open indexes alone:
    bibliographic string search.
 
 Because universal absence from those channels cannot be proved from the
-available evidence, the scientifically correct disposition is
-`TARGETED_COMPARISON_UPDATED; EXHAUSTIVE_PRIORITY_NOT_CLOSABLE_WITH_AVAILABLE_EVIDENCE`.
-This is a precise unresolved gate, not a positive novelty claim.
+available evidence, the scientifically correct two-part disposition is:
+
+* `PUBLIC_PRIMARY_SOURCE_COMPARISON_CLOSED_AT_2026-12-10`; and
+* `EXHAUSTIVE_NOVELTY_UNCERTIFIED`.
+
+The first statement means that the reproducible public-source task described in
+this dossier has been completed and classified. The second records the concrete
+evidentiary limit. Neither is a positive novelty claim.
 
 ## 7. Candidate contribution boundary
 
@@ -221,7 +345,36 @@ The theorem does not claim that every machine needs `s - 1` independent
 features. Its rank-refined and structured reductions explicitly identify
 machines for which fewer suffice.
 
-## 8. Open priority obligations
+### 7.1 Precedence and candidate contribution, separated
+
+The following are established precedents and therefore excluded from any G5
+priority claim:
+
+* finite-statistic and homogeneous randomized finite-memory hypothesis testing;
+* entropy estimation and entropy threshold testing with finite samples and
+  limited workspace;
+* finite-state uniformity testing and stationary-equation lower bounds;
+* constant-word entropy estimation with linear sample dependence; and
+* every classical Markov, convexity, entropy and concentration ingredient
+  listed in Section 4.
+
+The only candidate contribution boundary left by the comparison is the exact
+combination under the BOS contract: the intermediate equality-versus-lower
+promise, the displayed finite state lower bound and actual-rank refinement, the
+ordinary-clock harmonic--Poisson composition, the literal fixed-parameter
+linear-state upper compiler, and the worst-case exact-affine-feature obstruction.
+Whether that combination is novel remains uncertified pending the inaccessible
+and human-review channels identified above.
+
+## 8. Documentary closure and residual dependencies
+
+The repository-side priority task is closed to the following extent:
+
+* the exact question and resource contract are pinned;
+* direct classical, finite-state, streaming, entropy-threshold and entropy-
+  identity comparators are classified by equivalence rather than keyword;
+* material precedence is attributed explicitly; and
+* the candidate contribution is narrowed without asserting first discovery.
 
 Before a certified novelty or resolution claim, the programme still requires:
 
@@ -235,6 +388,10 @@ Before a certified novelty or resolution claim, the programme still requires:
   human and institutional standards.
 
 Accordingly, CSP-0028 remains `OPEN_SUPPORTED`, the proof remains
-`WORKING_PROOF`, and priority remains `PARTIAL/PENDING`. The local programme
-has closed the reproducible targeted-search task but cannot honestly convert
-that result into exhaustive priority clearance.
+`WORKING_PROOF`, and priority remains `PARTIAL/PENDING`. No further repetition
+of the same open-index searches is a scientific dependency. The unresolved
+dependencies are a qualifying independent mathematical/equivalence review,
+identity-level contribution disclosure, and evidence from inaccessible or
+nonpublic channels. The local programme has closed the reproducible
+public-primary-source comparison but cannot honestly convert it into exhaustive
+novelty clearance.

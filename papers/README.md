@@ -51,6 +51,8 @@ The preserved C5 trace-semantics supplement adds a complete written single-tree 
 
 The corrected CSP-0028 synthesis now quotes the exact C5 literal-state bounds, rather than the different conservative constants in the historical 2026-12-09 manuscript. This is a source-alignment correction only. The registered PAP-0030 edition, proof state, partial Lean state, scoped review state, prior-art state and external status remain unchanged.
 
+The G5 priority dossier now adds material primary comparators. Chien--Ligett--McGregor (2010) establishes precedence for entropy threshold testing with limited workspace under a prescribed finite horizon; Canonne--Yang (2024) treats entropy identity testing without a finite-memory constraint; classical finite-statistic testing predates both. These comparisons narrow the candidate contribution to the exact BOS ordinary-time state contract and its specific intermediate-level theorem. They do not establish exhaustive novelty. PAP-0030 remains `WORKING_PROOF`, Lean `PARTIAL`, prior art `PARTIAL`, scoped review unchanged, and external status `UNKNOWN`.
+
 ## Historical editorial audit 0002 - 9 December 2026
 
 All 37 existing PDFs open successfully with `pdfinfo`; their 37 TeX and PDF Git blob IDs match the immutable edition commits recorded in `registry.json`. All 37 are A4, all fonts are embedded, and the audited PDFs contain 268 pages in total (3–13 pages each).
