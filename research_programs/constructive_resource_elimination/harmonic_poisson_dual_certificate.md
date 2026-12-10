@@ -333,4 +333,3 @@ annihilator/row-space theorem, and the already specified harmonic absorption
 basis.  The exact CSP-0028 theorem review target remains commit
 `e5b510b5c81a54a4a7652828d7edc840e6e11c49`, SHA-256
 `d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16`.
-
