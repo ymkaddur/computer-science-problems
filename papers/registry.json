@@ -1,7 +1,7 @@
 {
     "schema_version":  "1.0",
-    "updated_utc":  "2026-12-10T09:08:06.0757617Z",
-    "canonical_main_commit":  "a593918ee4777800c3ef3b11d7d964cba98f2f20",
+    "updated_utc":  "2026-12-10T12:10:15.6101781Z",
+    "canonical_main_commit":  "0c534f98f7c54dd7e98f9da8c48413cdd6213e20",
     "entries":  [
                     {
                         "paper_id":  "PAP-0001",
@@ -3265,6 +3265,132 @@
                         "changelog":  [
                                           "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED.",
                                           "G4 r2 2026-12-09: current edition moved to papers/tree_joint_reader_observability/editions/20261209_g4_neutral_r2; build receipt papers/tree_joint_reader_observability/editions/20261209_g4_neutral_r2/build_receipt.json; source SHA-256 c453574a43517bc0fae7f7ff5591889d336e1f43041eca69d41e86d81aa1aa48; PDF SHA-256 8b52155f0b0816e83ce0a92ea625868d708f5199e971c0850e803b2f607945c3. Original historical edition: path=papers/tree_joint_reader_observability; commit=4f7c61f1535247a908e0675d2edf24e657737339; TeX SHA-256=f373ab3ed6ee810fdb593d5be12fb9df459a417492306173b89e5c94fe9017af; PDF SHA-256=c9b4f3fe7a5ddde8c4bf3a06a721b9c1e550815b2c54cecc9616ea3e21a01bc9; TeX Git blob=3cc9dfe594b1385ecd04a95e3330f10710b78227; PDF Git blob=8e8afd9d8362a09c7ba61d69bea62615b54c054c. Prior G4 neutral r1 preserved: path=papers\\tree_joint_reader_observability\\editions\\20261209_g4_neutral; receipt source SHA-256=becd64b97925e85f651ed64a8975c0c5796067efd1ad4332ce0f75e189d762c4; actual TeX SHA-256=c453574a43517bc0fae7f7ff5591889d336e1f43041eca69d41e86d81aa1aa48; receipt PDF SHA-256=28683d56e54b4e1a32ff43ad5f22bdcb337ba7e4a6be3a5943fed4943f88a707; actual PDF SHA-256=28683d56e54b4e1a32ff43ad5f22bdcb337ba7e4a6be3a5943fed4943f88a707; receipt source hash matched=False. r1 is not used as the current verified edition."
+                                      ]
+                    },
+                    {
+                        "paper_id":  "PAP-0039",
+                        "slug":  "sparse-reader-domination",
+                        "path":  "papers/PAP-0039-sparse-reader-domination",
+                        "title":  "Sparse one-sided reader domination in finite-state inference",
+                        "abstract":  "A global maximum of the ordinary Cesaro reader on a regularized common-input simplex has a tail precursor supported on at most max(1,s-1) symbols. Discounted optimality and exact occupation-preserving support elimination reduce the universal support budget by one. A constant-rank joint Abel limit extends the result to reducible and periodic chains. The finite-state intermediate-entropy lower bound gains one state under the nonempty promise.",
+                        "keywords":  [
+                                         "finite-state inference",
+                                         "entropy testing",
+                                         "Markov chains",
+                                         "sparse optimization",
+                                         "Cesaro limits"
+                                     ],
+                        "byline":  "UNKNOWN / BYLINE_PENDING",
+                        "byline_basis":  "UNKNOWN",
+                        "version":  "1",
+                        "created_utc":  "2026-12-10T12:10:15.6101781Z",
+                        "updated_utc":  "2026-12-10T12:10:15.6101781Z",
+                        "manuscript_type":  "WORKING_PAPER",
+                        "proof_state":  "WORKING_PROOF",
+                        "lean_state":  "NONE",
+                        "mathematical_review_state":  "NONE",
+                        "formal_review_state":  "NONE",
+                        "prior_art_state":  "PARTIAL",
+                        "pdf_state":  "PDF_PENDING",
+                        "external_status":  "NOT_SUBMITTED",
+                        "linked_problem_ids":  [
+                                                   "CSP-0028"
+                                               ],
+                        "claims":  [
+                                       {
+                                           "claim_id":  "sparse-reader-max",
+                                           "label":  "Theorem 1",
+                                           "statement_file":  "research_programs/constructive_resource_elimination/csp0028_sparse_reader_optimization.md",
+                                           "scope":  "For a common-input finite stochastic kernel and a positive regularized fixed-atom simplex, a global reader maximizer has precursor support at most min(N,max(1,s-1))."
+                                       },
+                                       {
+                                           "claim_id":  "entropy-lower",
+                                           "label":  "Corollary 2",
+                                           "statement_file":  "research_programs/constructive_resource_elimination/csp0028_sparse_reader_optimization.md",
+                                           "scope":  "Nonempty BOS entropy alternative: S \u003e= 1 + ceil((n-1)2^(-epsilon/w)), with the original w. The linear asymptotic order and attributed upper construction are unchanged."
+                                       }
+                                   ],
+                        "source_commit":  "343be0dd9793f519d67e779a2e6d71aa1bcd3593",
+                        "edition":  {
+                                        "path":  "papers/PAP-0039-sparse-reader-domination",
+                                        "commit":  "343be0dd9793f519d67e779a2e6d71aa1bcd3593",
+                                        "main_tex":  "papers/PAP-0039-sparse-reader-domination/main.tex",
+                                        "tex_sha256":  "08dda6f207b69e13947a719ee83cbf4509ec4b232edd9b88f8dddfd3a261b1e0",
+                                        "tex_git_blob":  "d4fd4b99f089196b327b1befb517af21735a5cfb",
+                                        "references_bib":  "papers/PAP-0039-sparse-reader-domination/references.bib",
+                                        "bib_sha256":  "e43f4b6843847f9999d3fa1091ecdcaeacb269b82d656a6cced05376be4dc365",
+                                        "bib_git_blob":  "cd141cec91811e91cd9afd46555082bbb2197d94",
+                                        "main_pdf":  null,
+                                        "pdf_sha256":  null,
+                                        "pdf_git_blob":  null,
+                                        "build_receipt":  null,
+                                        "page_count":  null,
+                                        "proof_note":  "research_programs/constructive_resource_elimination/csp0028_sparse_reader_optimization.md",
+                                        "proof_note_sha256":  "1706001069886929bf46be1b156e0e6a97fc52110d60577ac10bdd914af53066",
+                                        "proof_note_git_blob":  "dd606d9305d7a01f5f0ee2cc428b289d70e19e0c"
+                                    },
+                        "formalization":  {
+                                              "modules":  [
+
+                                                          ],
+                                              "declarations":  [
+
+                                                               ],
+                                              "toolchain":  "NOT_RUN",
+                                              "mathlib_revision":  "NOT_RUN",
+                                              "source_hashes":  [
+
+                                                                ],
+                                              "receipts":  [
+
+                                                           ],
+                                              "axiom_reports":  [
+
+                                                                ]
+                                          },
+                        "reviews":  [
+
+                                    ],
+                        "sources":  [
+                                        {
+                                            "kind":  "PRIMARY_PAPER",
+                                            "url":  "https://arxiv.org/html/2406.06312v3",
+                                            "version":  "2025-04-23, v3",
+                                            "relevance":  "Exact BOS ordinary-time model and intermediate entropy problem, Sections I and VII."
+                                        },
+                                        {
+                                            "kind":  "PRIMARY_COMPARATOR",
+                                            "url":  "https://arxiv.org/html/2612.13469v1",
+                                            "version":  "2026-12-08, v1",
+                                            "relevance":  "Stationary reader extrema and Cesaro limit under irreducibility; separate row selection fails for a shared law, by the two-state counterexample."
+                                        },
+                                        {
+                                            "kind":  "REPOSITORY_ANTECEDENT",
+                                            "url":  "https://github.com/ymkaddur/computer-science-problems/blob/e5b510b5c81a54a4a7652828d7edc840e6e11c49/research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+                                            "version":  "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+                                            "relevance":  "Prior full affine packet, entropy lower bound and exact affine-feature obstruction."
+                                        },
+                                        {
+                                            "kind":  "REPOSITORY_ANTECEDENT",
+                                            "url":  "https://github.com/ymkaddur/computer-science-problems/blob/1c1ab801de3ce121f155d0acbf04174f16f8bf00/peer_review/csp0028_g5_independent_composition_review_g_20261210.md",
+                                            "version":  "1c1ab801de3ce121f155d0acbf04174f16f8bf00",
+                                            "relevance":  "Grouped hub-leaf Proposition G transfers to one-sided domination at a maximum. Not review of PAP-0039."
+                                        }
+                                    ],
+                        "limitations":  [
+                                            "Existential global optimizer; no efficient algorithm or arbitrary-real bit complexity claim.",
+                                            "Source-only edition: no bounded build runner established, no PDF or compute job.",
+                                            "No independent review or kernel check; targeted priority comparison only.",
+                                            "Sharp support bound for general readers is not a sharp testing-complexity result.",
+                                            "Conventional author attribution not designated; human-directed AI assistance recorded in provenance."
+                                        ],
+                        "related_paper_ids":  [
+                                                  "PAP-0030"
+                                              ],
+                        "supersedes":  null,
+                        "corrects":  null,
+                        "changelog":  [
+                                          "2026-12-10: source-only v1; one-sided sparse maximum, joint Abel limit, entropy corollary, boundary and sharpness examples, row-coupling comparator."
                                       ]
                     }
                 ]
