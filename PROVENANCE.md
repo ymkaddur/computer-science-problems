@@ -50,7 +50,9 @@ constants. The superseded source, missed-defect self-audit, public erratum, and
 corrected source remain separately pinned. This correction does not transfer
 independent review from any component to the complete theorem. The exact
 corrected chain still awaits a conflict-declared independent reviewer, and the
-targeted priority comparison remains non-exhaustive.
+dated public priority comparison now includes deterministic finite-memory
+testing, finite-horizon FSM testing and one-pass streaming distribution testing.
+That comparison remains non-exhaustive and makes no novelty claim.
 
 The [fixed-rank causal selector manuscript](research_programs/constructive_resource_elimination/causal_rank_selector_codes.md) preserves E's low-overlap affine-line construction, recursive rank-mixture lemma and arbitrary-length fixed-rank proof. B's [independent review](peer_review/fixed_rank_causal_selector.md) concerns those original claims. B contributed the finite recursive rank formalization, higher-degree polynomial-code extension and coalition-value counterexample. Ben Daniel's source metric, rank hierarchy, original direct-address towers and energy upper bound retain their original attribution. No full kernel proof or exhaustive priority check is inferred.
 
