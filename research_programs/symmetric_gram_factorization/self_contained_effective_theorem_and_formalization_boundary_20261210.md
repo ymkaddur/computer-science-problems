@@ -438,8 +438,9 @@ L_0\subseteq L\subseteq L_0^\#.
 
 The discriminant module `L_0^#/L_0` is isomorphic to the cokernel of the Gram
 map and has exponent `varpi^lambda_0`. The quotient `L/L_0` is a submodule of
-this discriminant module. If the inclusion matrix from a basis of `L` to a
-basis of `L_0` has Smith exponents `h_i`, then
+this discriminant module. Let `H` be the integral coordinate matrix expressing
+a basis of `L_0` in a basis of the over-lattice `L`; equivalently,
+`L_0=H L` in row-basis notation. If `H` has Smith exponents `h_i`, then
 
 \[
 L/L_0\cong\bigoplus_i\mathcal O/(\varpi^{h_i}),
