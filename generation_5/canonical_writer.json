@@ -18,8 +18,8 @@
     "predecessor_snapshot_manifest_sha256":  "0A30DC3ED08E03B60B135C8B39EC7FAF4A0403569E17813159207EA9E25AC295",
     "portfolio_state":  "RECONCILED_WORKTREE: 107 candidate records; 84 OPEN_SUPPORTED; 85 stable IDs; 22 unassigned candidates. Public 74, intermediate 80 and final 84 are successive versions, not additive totals.",
     "papers_state":  "38 PAP records editorially MATCHED_AND_REGISTERED; proof, Lean, review, priority, authorship and external-publication states preserved independently.",
-    "updated_utc":  "2026-12-10T10:01:03.8592446Z",
-    "status":  "CSP0028_PRIORITY_COMPARISON_SUPPLEMENT_VALIDATED_HUMAN_REVIEW_PENDING",
+    "updated_utc":  "2026-12-10T10:03:13.8663985Z",
+    "status":  "CSP0028_PRIORITY_SUPPLEMENT_MERGED_POSTMERGE_VALIDATED_HUMAN_REVIEW_PENDING",
     "integration_commit":  "f0d0e2896350241a7e51690faac730a6d8117c7a",
     "problem_registry_sha256":  "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
     "papers_registry_sha256":  "3f13513b001a1b91e08c2907548309d96de0221c978463db59b305923a85a23f",
@@ -138,5 +138,16 @@
     "priority_supplement_validation_status":  "PASS",
     "priority_supplement_reconciliation":  "generation_5/reconciliation_validation_0016.json",
     "priority_supplement_reconciliation_sha256":  "874e1fe488e38d9080e3129d09f8a0c868ff505458919f1788b38b59da78caad",
-    "priority_supplement_reconciliation_status":  "PASS"
+    "priority_supplement_reconciliation_status":  "PASS",
+    "priority_supplement_pull_request":  39,
+    "priority_supplement_merge_commit":  "03222916dd7a44b8bad110a5ae5b35fded02baad",
+    "priority_supplement_merged_utc":  "2026-12-10T10:02:26Z",
+    "priority_supplement_remote_main_verified":  "03222916dd7a44b8bad110a5ae5b35fded02baad",
+    "priority_supplement_postmerge_validation":  "generation_5/csp0028_priority_review_validation_0006.json",
+    "priority_supplement_postmerge_validation_sha256":  "c78ab9ab7bf59d4fa0d29512c5c6ff45d0c83526595acbb06fea49ccdea044b9",
+    "priority_supplement_postmerge_reconciliation":  "generation_5/reconciliation_validation_0017.json",
+    "priority_supplement_postmerge_reconciliation_sha256":  "f9d3e5ffa7234f66ee9ae805da87645222f81a501873f850084790e6a061941a",
+    "priority_supplement_publication_receipt":  "generation_5/publication_receipt_0006.json",
+    "priority_supplement_publication_receipt_sha256":  "d18f9edaf6c3ec078774aeae7668f8f0b8bb3fe8fe329e351d2a38a059bb9bd7",
+    "independent_review_gate_final_state":  "PENDING_DISTINCT_HUMAN_CONFLICT_DECLARATION_AND_SUBSTANTIVE_VERDICT; issue #32 OPEN; no duplicate request made"
 }
