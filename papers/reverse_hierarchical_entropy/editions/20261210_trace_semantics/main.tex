@@ -440,6 +440,143 @@ For \(0<\varepsilon<1/(4\ln2)\) and \(0<\delta<1/2\), fixed independently of
 In particular, \(S^*(n,0.1,0.1)=\Theta(n)\).
 \end{corollary}
 
+\section{Integrated real-probability bridge}
+
+This section identifies the exact real-probability instance behind the finite
+trace calculus and records the dependency order of the complete Shannon-only
+proof.  It introduces no hypothesis beyond the iid randomized finite-state
+model already stated.
+
+\begin{theorem}[Integrated ordinary-time guarantee]
+\label{thm:integrated}
+For every \(n\ge2\), \(\varepsilon>0\), and \(0<\delta<1\), the machine above
+has a law-independent finite state set, transition table and decoder and a
+constant \(T_*<\infty\) such that, for every input law \(p\) and every ordinary
+time \(t\ge1\),
+\begin{equation}
+ \Prb_p\{|d(M_t)-H(p)|>\varepsilon\}
+ \le \frac{\delta}{2}+\frac{T_*}{t}.
+ \label{eq:integrated-risk}
+\end{equation}
+One threshold \(\lceil2T_*/\delta\rceil\) therefore works simultaneously for
+all \(p\), and the machine satisfies the BOS criterion \eqref{eq:bos}.
+\end{theorem}
+
+\begin{proof}
+Put \(R=\lceil\log_2n\rceil\), enumerate the real symbols by the first \(n\)
+leaves of the complete tree, and give every padded leaf mass zero.  At reverse
+layer \(r\), define
+\[
+ U_r(x)=\left\lfloor x/2^{r+1}\right\rfloor,
+ \qquad
+ B_r(x)=\left(\left\lfloor x/2^r\right\rfloor\bmod2\right).
+\]
+Since \(x<n\le2^R\), \(U_r(x)<2^{R-r-1}\).  Thus every real input selects one
+and only one allocated parent and one child.  Empty padded parents are charged
+in the state allocation but are never selected.
+
+Instantiate the finite weight algebra with nonnegative real numbers.  The
+input law is the finite normalized list \([(x,p(x))]\), and its pushforward
+through \(U_r\) is the parent law.  For a parent of mass \(a_U>0\), the child
+weights are \(a_{U,0}/a_U\) and \(a_{U,1}/a_U\).  For \(a_U=0\), choose any
+normalized fallback; its outer weight is zero.  With \(k\) accepted ones, the
+terminal law has weights \(1-h(k/m_r)\) and \(h(k/m_r)\).  These are fixed
+program constants in \([0,1]\), including the deterministic endpoint cases.
+
+For one first-hit segment and a cutoff \(L\), the checked finite identity is
+\[
+ \sum_{g=0}^{L-1}(1-a_U)^g a_U+(1-a_U)^L=1.
+\]
+When \(a_U>0\), the identity
+\((1-a_U)(1+a_U)=1-a_U^2\le1\), followed by Bernoulli's inequality,
+gives
+\begin{equation}
+ (1-a_U)^L\le\frac{1}{1+La_U}\longrightarrow0,
+ \label{eq:real-tail}
+\end{equation}
+Hence the first accepted child has weights \(a_{U,b}/a_U\).  Repeating the nonnegative
+geometric sum over the \(m_r\) segments and appending the terminal law gives
+the complete trace weight \eqref{eq:trace-weight} and output parameter
+\eqref{eq:theta}.  A zero-mass parent is never selected, so no division by zero
+enters this argument.
+
+After any completed finite history, unused iid input coordinates and unused
+private coins have their original product law.  Partitioning by the countable
+family of finite completed histories therefore restarts the same trial law.
+Induction on the checked remaining-trial rank proves the product law of all
+scheduled outputs.  Durations may depend on the selected parent and need not be
+independent of outputs; Hoeffding is applied only to the output word.
+
+For \(K\sim\operatorname{Bin}(m,q)\), the cross-entropy identity and
+\(\ln x\le x-1\) give
+\[
+ 0\le h(q)-\E h(K/m)\le\frac1{m\ln2},
+\]
+with equality at \(q=0,1\).  Weighting by parent masses yields
+\(|z_r-\theta_r|\le\alpha_r/2\).  The checked product law and Hoeffding then
+give \eqref{eq:layer-risk}; the failure budgets sum to at most \(\delta/2\).
+
+The binary split identity telescopes over the padded tree, so
+\(H(p)=\sum_rz_r(p)\).  The shared register implements the downward-rounded
+update in the preceding section.  Its denominator divides the next trial count,
+and the checked reachable invariant prevents wrap.  On the simultaneous good
+event, trial and rounding errors give
+\[
+ |\widehat H_{\rm term}-H(p)|
+ \le2\sum_r\alpha_r+\alpha_0=65\alpha_0<\varepsilon.
+\]
+Thus terminal failure is uniformly at most \(\delta/2\).
+
+Conditionally on selecting a positive parent, one accepted observation has
+mean wait \(1/a_U\).  Multiplying by its selection mass gives
+\[
+ \E_p\tau_r=1+m_rP_r^+(p)\le1+m_rP_r.
+\]
+The schedule contains finitely many trials, so absorption is almost sure and
+linearity of expectation gives the uniform bound \eqref{eq:time-envelope}.
+On \(\{T\le t\}\), the absorbing decoder equals the terminal decoder.  The bad
+event is therefore contained in the union of terminal failure and \(\{T>t\}\).
+Markov's inequality proves \eqref{eq:integrated-risk}.
+
+The quantifier order is
+\[
+ \exists t_0\;\forall p\;\forall t\ge t_0,
+ \quad \Prb_p\{\text{error at }t\}\le\delta,
+\]
+because both the terminal budget and \(T_*\) are law independent.  Taking first
+the limsup in ordinary time and then the supremum over laws gives
+\eqref{eq:bos}.  No trial counter replaces the ordinary input clock.
+\end{proof}
+
+\paragraph{Degenerate cases.}
+For \(n=1\), a one-state zero decoder suffices.  Empty padded cells and
+zero-mass parents are unreachable.  Deterministic children \(q=0,1\) have zero
+plug-in bias, and \(h(0)=h(1)=0\).  Rare parents may have unbounded conditional
+wait, but their selection-weighted contribution is finite.  The upper theorem
+holds for all positive \(\varepsilon\) and \(0<\delta<1\); only the published
+lower-bound corollary uses the smaller-accuracy and \(\delta<1/2\) regime.
+
+\paragraph{No circularity.}
+The padded geometry is fixed before the law; the trace law is established
+before independence and concentration; terminal accuracy is established before
+Markov; and the published lower bound is invoked only after the upper machine
+has been shown to satisfy the original contract.  State cardinality never uses
+the risk conclusion, and neither Hoeffding nor Markov is used to establish the
+trial law.  The construction therefore assumes no form of the theorem it is
+proving.
+
+\paragraph{Exact registered contract.}
+The input is an arbitrary iid law on \([n]\); the state set is the literal
+finite allocation above; the initial state is predetermined; every homogeneous
+update consumes exactly one new observation, including a rejection self-loop;
+the only private randomness is the fixed terminal transition coin; and every
+state has a fixed decoder.  Equation \eqref{eq:integrated-risk} is in ordinary
+input time and yields the required order
+\(\sup_p\limsup_t\).  No irreducibility, stationary initialization, reset,
+positive mass lower bound, external clock, stopping signal or uncounted
+persistent register is assumed.  Thus the corollary at
+\(\varepsilon=\delta=0.1\) answers the registered CSP-0008 model itself.
+
 \section{Formalization and scientific boundary}
 
 The accompanying module \texttt{FiniteTraceKernel.lean} kernel-checks the
@@ -454,17 +591,36 @@ same-layer, next-layer and final-output finish map, and proves the reachable
 shared-register invariant and exact remaining-trial decrement.  It also checks
 the finite geometric identity with explicit rejection tail and a uniform
 all-input-laws terminal-plus-tail threshold.  All three import only
-\texttt{Init}.  Two bounded receipts record one thread, no swap, a 768 MiB
-memory ceiling, exit code zero and no \texttt{sorryAx}.
+\texttt{Init}.  Four bounded receipts for the successive exact source hashes
+record one thread, no swap, a 768 MiB memory ceiling, exit code zero and no
+\texttt{sorryAx}.
 
-The checked geometric prefix identity isolates the only remaining first-hit
-analytic step: for a positive selected-parent mass, the rejection tail must
-tend to zero.  The receipts do not instantiate the abstract weight algebra with
-nonnegative reals and the entropy coin, prove Lemma \ref{lem:bias}, Hoeffding or
-Markov in a probability library, connect every input symbol to the padded
-parent/child maps in one full machine object, or express the topological
-supremum-limsup in \eqref{eq:bos}.  Those are explicit formalization debts, not
-assumptions omitted from the written proof.
+The fourth module \texttt{ShannonIntegratedBridge.lean} checks the actual
+quotient-and-remainder parent and child maps, total and unique selection,
+specialization of deterministic complete traces to those maps, pushforward of
+any normalized finite input law to the padded parents, and normalization of the
+complete parent/word/terminal law.  It also defines a direct triangular
+hierarchy state, the complete homogeneous semantic transition with fixed coin
+and decoder tables, compiles it to the literal \(\operatorname{Fin}(S)\)
+carrier, proves exact state-count and transition simulation, and composes
+separately stated terminal and unfinished-mass certificates into one uniform
+ordinary-time threshold.  It too imports only \texttt{Init} through the three
+local modules.
+
+Its machine-specific adapter attaches the risk, terminal-bad and unfinished
+mass functions to that exact compiled machine.  The kernel then derives the
+literal state count and a single law-independent ordinary-time threshold for
+the same machine.  The final contract is a conclusion of the adapter theorem,
+not one of its assumptions.
+
+The remaining kernel gap is analytic rather than structural.  The receipts do
+not instantiate the abstract weight algebra with nonnegative reals and the
+entropy coin, prove the real tail limit \eqref{eq:real-tail}, Lemma
+\ref{lem:bias}, Hoeffding or Markov inside a probability library, or express
+the topological supremum-limsup in \eqref{eq:bos}.  Those are explicit
+formalization debts, not assumptions omitted from the written proof.  The
+formal uniform-threshold contract is deliberately named as such; it is not
+misrepresented as a checked real topological limsup theorem.
 
 The theorem is only for Shannon entropy on one complete padded tree.  An
 earlier working statement for arbitrary signed families of nested partitions

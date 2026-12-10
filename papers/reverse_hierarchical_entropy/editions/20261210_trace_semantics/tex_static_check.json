@@ -1,9 +1,9 @@
 {
-    "checked_utc":  "2026-12-10T09:29:24.8350469Z",
+    "checked_utc":  "2026-12-10T10:01:18.1208681Z",
     "source":  "main.tex",
-    "source_sha256":  "16968089b81d2ac2e39a584bbb24f4cd9fdf2831c2d3ce9e09408b87d597c9a8",
-    "source_bytes":  18828,
-    "source_lines":  517,
+    "source_sha256":  "6e7cf99a04d1e57362422ea6bc8539844dee75449ec0247db5c075214b9c844f",
+    "source_bytes":  27207,
+    "source_lines":  673,
     "passed":  true,
     "checks":  {
                    "document_class_present":  true,
@@ -15,11 +15,11 @@
                    "citations_resolve":  true
                },
     "counts":  {
-                   "open_braces":  287,
-                   "close_braces":  287,
-                   "environments":  33,
-                   "labels":  26,
-                   "references":  23,
+                   "open_braces":  331,
+                   "close_braces":  331,
+                   "environments":  37,
+                   "labels":  29,
+                   "references":  32,
                    "citations":  4,
                    "bibliography_items":  6
                },

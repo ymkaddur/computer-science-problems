@@ -751,7 +751,7 @@ The complete-trial law follows from the trace weights (3.4), finite concatenatio
 
 ### 9.1 Init-only kernel coverage
 
-Three accompanying Lean 4.33.1 modules now kernel-check the finite core without importing Mathlib probability, `Fintype.card`, a measure library, or the external BOS formalization:
+Four accompanying Lean 4.33.1 modules now kernel-check the finite and concrete-machine core without importing Mathlib probability, `Fintype.card`, a measure library, or the external BOS formalization:
 
 1. `FiniteTraceKernel.lean` checks the deterministic execution of complete selected-parent traces, including every rejection self-loop, the accepted/one counter invariant, the terminal private bit and exact ordinary trace length. It also checks a generic normalized finite-law calculus after the written first-hit reduction, finite ranked product factorization, the exact remaining-trial decrement, and scaled terminal-plus-tail risk inequalities.
 2. `LiteralStateBOS.lean` checks an explicit list code with decode-after-encode, the triangular count
@@ -764,18 +764,639 @@ Three accompanying Lean 4.33.1 modules now kernel-check the finite core without 
    \sum_{g=0}^{L-1} r^g(1-r)+r^L=1,
    \]
    in abstract nonnegative-weight form, and a single all-laws deterministic threshold for terminal risk plus unfinished mass.
+4. `ShannonIntegratedBridge.lean` defines the actual quotient-and-remainder parent and child maps, proves total and unique selection, specializes complete deterministic traces to those maps, pushes a normalized finite input law to the padded parents, and normalizes the full finite parent/accepted-word/terminal-bit law. It then defines the complete homogeneous semantic machine with a fixed coin table and decoder, compiles it to the literal `Fin S` carrier, proves exact state-count and transition simulation, and composes separately stated terminal and tail certificates into one law-independent ordinary-time threshold.
 
-The bounded receipts `G5-C5-CSP0008-KERNEL-0001` and `G5-C5-CSP0008-KERNEL-0002` record exit code zero under one thread, 768 MiB internal and cgroup memory limits, no swap, 27 seconds CPU and 28 seconds wall time. None of their checked declarations depends on `sorryAx`. The exact declaration-to-proof maps and axiom lists are preserved in the edition's formalization-scope record and receipts.
+The bounded receipts `G5-C5-CSP0008-KERNEL-0001` through
+`G5-C5-CSP0008-KERNEL-0004` record exit code zero under one thread, 768 MiB
+internal and cgroup memory limits, no swap, 27 seconds CPU and 28 seconds wall
+time.  The fourth receipt checks the machine-specific analytic adapter after
+the integrated source changed; it is not a replay of an already accredited
+hash.  None of the checked declarations depends on `sorryAx`.  The exact
+declaration-to-proof maps and axiom lists are preserved in the edition's
+formalization-scope record and receipts.
 
-This is component verification, not an end-to-end formal certificate of Theorem 1.1. The kernel now contains the concrete schedule, register finish map, literal schedule cardinality, finite first-hit prefix with its exact rejection tail, and the uniform eventual BOS quantifier. It does not yet prove that the real rejection tail tends to zero, instantiate the abstract weight algebra with nonnegative real probabilities and the entropy coin `h(k/m)`, prove the plug-in bias or Hoeffding/Markov inequalities as probability theorems, connect every input symbol to the padded parent/child maps in one full machine object, or express the final topological supremum-limsup. Those links remain complete written arguments in Sections 3--8 and explicit certification debts.
+This is integrated finite-machine verification, not an end-to-end formal certificate of Theorem 1.1. The kernel now contains the concrete schedule, register finish map, literal schedule cardinality, finite first-hit prefix with its exact rejection tail, padded symbol-to-parent and child maps, the complete semantic machine, the actual input-law pushforward, normalized finite trial law, exact `Fin S` compilation, and the uniform eventual risk quantifier. It does not yet instantiate Lean nonnegative reals and the entropy coin `h(k/m)`, prove the real tail limit, plug-in bias or Hoeffding/Markov inequalities as probability theorems, or express the final topological supremum-limsup. Those analytic links are proved in Section 10 and remain explicit certification debts.
 
 The remaining obligations are therefore separated as follows:
 
 - **written mathematics:** Theorem 1.1 and its Shannon-only proof chain are complete at the stated scope;
-- **kernel code:** the finite structural core, concrete schedule/register transition, first-hit prefix identity and uniform risk quantifier are checked, while the real-probability tail limit and analytic adapters remain unencoded;
+- **kernel code:** the finite structural core, concrete schedule/register transition, padded machine, normalized finite trial law, exact finite compiler and uniform risk quantifier are checked, while the real-probability tail limit and analytic probability adapters remain unencoded;
 - **certification:** independent mathematical/model review, a comprehensive priority assessment, a matching typeset PDF/build receipt and canonical adjudication remain pending.
 
 The earlier broad signed-partition statement remains a separate open theorem.
+
+## 10. Integrated Shannon-only closure
+
+This section records the complete bridge between the checked finite semantics,
+the concrete padded machine, and the real-probability theorem.  It is included
+to make every hypothesis and dependency visible and to rule out circular uses
+of the desired BOS conclusion.
+
+### 10.1 Exact theorem and parameter formation
+
+Fix an alphabet size \(n\ge2\), additive accuracy \(\varepsilon>0\), and
+confidence parameter \(0<\delta<1\).  Let
+
+\[
+ R=\lceil\log_2 n\rceil,
+ \qquad u=\min\{1,\varepsilon\},
+ \tag{10.1}
+\]
+
+and choose the power of two \(d_0\) so that
+
+\[
+ \frac{u}{256}<\alpha_0:=\frac1{d_0}\le\frac{u}{128}.
+ \tag{10.2}
+\]
+
+For \(0\le r<R\), define
+
+\[
+ d_r=d_0\,2^{\lfloor r/16\rfloor},
+ \quad \alpha_r=d_r^{-1},
+ \quad m_r=4d_r,
+ \quad \ell=\lceil\log_2(1/\delta)\rceil,
+ \quad N_r=2d_r^2(\ell+r+3).
+ \tag{10.3}
+\]
+
+All these quantities are fixed before the input law is chosen.  In particular,
+the state set, transition table, coin probabilities and decoder do not depend
+on the unknown law \(p\).
+
+The result proved below is the following stronger finite-time statement:
+
+\[
+ \exists S,T_*<\infty\;
+ \forall p\in\Delta_n\;
+ \forall t\ge1,
+ \qquad
+ \Pr_p\{|d(M_t)-H(p)|>\varepsilon\}
+ \le \frac\delta2+\frac{T_*}{t},
+ \tag{10.4}
+\]
+
+where \(S\) is the literal state count in (5.5) and \(T_*\) is independent of
+\(p\).  Consequently one threshold, for example
+
+\[
+ t_0=\left\lceil\frac{2T_*}{\delta}\right\rceil,
+ \tag{10.5}
+\]
+
+works simultaneously for every input law.  This quantifier order is stronger
+than the pointwise order \(\forall p\,\exists t_p\) and is exactly what permits
+the final supremum over \(p\).
+
+### 10.2 The real nonnegative-weight instance
+
+Instantiate the abstract weight algebra of `FiniteTraceKernel` with
+nonnegative real weights: zero and one are the ordinary real constants, and
+addition and multiplication are the ordinary operations.  Every weight used
+below lies in \([0,1]\), although the normalization argument itself needs only
+the semiring identities.
+
+For a fixed law \(p\) on the actual symbols \(\{0,\ldots,n-1\}\), the input
+law is the finite list
+
+\[
+ \bigl[(x,p(x)):0\le x<n\bigr],
+ \qquad \sum_xp(x)=1.
+ \tag{10.6}
+\]
+
+At reverse layer \(r\), symbol \(x\) is sent to
+
+\[
+ U_r(x)=\left\lfloor\frac{x}{2^{r+1}}\right\rfloor,
+ \qquad
+ B_r(x)=
+ \left(\left\lfloor\frac{x}{2^r}\right\rfloormod2\right).
+ \tag{10.7}
+\]
+
+Because \(x<n\le2^R\), the parent index lies in
+\(\{0,\ldots,2^{R-r-1}-1\}\).  Thus every real input symbol selects exactly one
+allocated parent and exactly one child.  The padded parents containing no real
+symbol remain allocated states but have probability zero and are unreachable
+from a selection state.  The kernel declarations
+`paddedParentIndexNat_lt`, `paddedAccepts_selected` and
+`paddedParent_unique` check these facts for the concrete maps.
+
+Push the input law forward through \(U_r\).  Duplicate atoms with the same
+parent may remain in the finite list; their weights still sum to one.  This is
+the checked `paddedParentLaw` construction and avoids any hidden quotient or
+choice of representatives.
+
+For a parent \(U\), write
+
+\[
+ a_U=p(U),
+ \qquad a_{U,b}=p(U_b).
+ \tag{10.8}
+\]
+
+If \(a_U>0\), define its child law by
+
+\[
+ q_U(0)=\frac{a_{U,0}}{a_U},
+ \qquad
+ q_U(1)=\frac{a_{U,1}}{a_U}.
+ \tag{10.9}
+\]
+
+The two weights are nonnegative and sum to one.  If \(a_U=0\), use any fixed
+normalized fallback, for example \((1,0)\).  This choice cannot affect any
+unconditional law because the parent itself has selection weight zero.  It is
+therefore a total definition, rather than an implicit division by zero.
+
+For \(0\le k\le m_r\), the terminal law is
+
+\[
+ \Pr(C=1\mid k)=h(k/m_r),
+ \qquad
+ \Pr(C=0\mid k)=1-h(k/m_r).
+ \tag{10.10}
+\]
+
+Binary entropy satisfies \(0\le h(q)\le1\) on \([0,1]\), so these are valid
+probabilities and sum to one.  At \(k=0\) and \(k=m_r\), the success
+probability is zero.  Each number in (10.10) is a fixed real program constant:
+it depends only on the preselected integer \(m_r\) and counter value \(k\),
+never on \(p\).  The BOS randomized-transition model permits such fixed real
+probabilities; no random-bit or finite-precision cost is silently removed from
+the persistent state count.  A rational-coin implementation would require a
+separate approximation allowance and is not used in this theorem.
+
+With these definitions, `paddedCompleteTrialLaw` is the actual finite law of
+the selected parent, the \(m_r\) accepted child bits and the terminal output,
+after first-hit reduction.  Its normalization is kernel checked by
+`paddedCompleteTrialLaw_normalized`.
+
+### 10.3 Countable rejection gaps and the complete trial law
+
+The finite law in the preceding subsection is the marginal after summing each
+rejection gap.  Here is the missing real-probability adapter.
+
+Condition on a positive-mass selected parent \(U\).  One segment consists of
+\(g\ge0\) rejected observations followed by an accepted child \(b\).  Its
+probability is
+
+\[
+ (1-a_U)^g a_{U,b}.
+ \tag{10.11}
+\]
+
+For a finite cutoff \(L\), the checked identity
+
+\[
+ \sum_{g=0}^{L-1}(1-a_U)^g a_U+(1-a_U)^L=1
+ \tag{10.12}
+\]
+
+is `firstHitPrefix_with_rejection_tail`.  Since
+\((1-a_U)(1+a_U)=1-a_U^2\le1\), raising both nonnegative sides to the
+\(L\)-th power and then using Bernoulli's inequality gives
+
+\[
+ (1-a_U)^L
+ \le \frac{1}{(1+a_U)^L}
+ \le \frac{1}{1+La_U}
+ \longrightarrow0.
+ \tag{10.13}
+\]
+
+Therefore
+
+\[
+ \sum_{g\ge0}(1-a_U)^g a_{U,b}
+ =\frac{a_{U,b}}{a_U}.
+ \tag{10.14}
+\]
+
+This proves both almost-sure first-hit termination and the conditional child
+law (10.9).  No lower bound uniform in \(U\) is asserted or needed.  Parents
+with \(a_U=0\) are never selected, so (10.13) is invoked only when its positive
+mass hypothesis holds.
+
+For \(m_r\) segments, apply Tonelli successively to the finite iterated family
+of countable geometric sums.  This gives the complete trace weight (3.4).
+All terms are nonnegative, so no conditional convergence or rearrangement
+issue arises; no infinite product is being invoked.
+The deterministic path corresponding to each finite trace is checked by
+`paddedSelectedSegments_complete`: every rejection consumes one ordinary
+transition, every accepted symbol updates the triangular counter, and the last
+accepted symbol uses the terminal bit without an extra time step.
+
+Summing the complete traces yields
+
+\[
+ \theta_r(p)=
+ \sum_{U:a_U>0}a_U
+ \sum_{k=0}^{m_r}\binom{m_r}{k}
+ q_U^k(1-q_U)^{m_r-k}h(k/m_r),
+ \tag{10.15}
+\]
+
+and its complement.  This is the law of the actual output bit, not merely the
+law of one accepted child.
+
+### 10.4 Dependence and finite concatenation
+
+The input coordinates are iid and all private terminal coins are independent
+of the input and of each other.  A complete trial consumes a finite random
+prefix almost surely.  For any completed finite history \(A\) ending at time
+\(s\), and any finite future cylinder \(D\), ordinary product independence
+gives
+
+\[
+ \Pr(A\cap\{(X_{s+1},\ldots,X_{s+j})\in D\})
+ =\Pr(A)\Pr((X_1,\ldots,X_j)\in D).
+ \tag{10.16}
+\]
+
+Partitioning an almost-surely finite completion event by its possible finite
+history and summing (10.16) proves freshness after the trial.  This is a finite
+history argument; it does not assume the estimator theorem or an unproved
+strong Markov property.
+
+Induct over the finite remaining-trial rank (4.3).  At every boundary state in
+one layer, the next trial uses the same parent partition, the same accepted
+count and the same terminal table.  Its law is therefore (10.15), regardless
+of the accumulated register and previous output bits.  The checked rank
+decreases by exactly one under the concrete finish transition.  Hence all
+trial outputs have the product law (4.2); within layer \(r\), they are iid
+Bernoulli\((\theta_r(p))\).
+
+Trial durations need not be independent of their outputs.  They may also be
+correlated with the selected parent.  Neither Hoeffding nor the time argument
+uses duration/output independence: Hoeffding is applied only to the output
+word after (4.2), while expected ordinary time is computed separately from
+the trace durations.
+
+### 10.5 Bias and concentration
+
+The true layer contribution is
+
+\[
+ z_r(p)=\sum_U a_U h(q_U),
+ \tag{10.17}
+\]
+
+with a zero contribution at \(a_U=0\).  If
+\(K\sim\operatorname{Bin}(m,q)\), the cross-entropy identity gives
+
+\[
+ (\ln2)\bigl(h(q)-\mathbb Eh(K/m)\bigr)
+ =\mathbb E D_{\rm nat}
+   (\operatorname{Bern}(K/m)\|\operatorname{Bern}(q)).
+ \tag{10.18}
+\]
+
+At \(q=0\) or \(q=1\), both sides are zero.  For \(0<q<1\), applying
+\(\ln x\le x-1\) to the two divergence terms gives
+
+\[
+ D_{\rm nat}(\operatorname{Bern}(v)\|
+             \operatorname{Bern}(q))
+ \le\frac{(v-q)^2}{q(1-q)}.
+ \tag{10.19}
+\]
+
+Since \(\operatorname{Var}(K/m)=q(1-q)/m\),
+
+\[
+ 0\le h(q)-\mathbb Eh(K/m)\le\frac1{m\ln2}.
+ \tag{10.20}
+\]
+
+Multiply (10.20) by \(a_U\) and sum over positive parents.  Their masses sum
+to one, so
+
+\[
+ 0\le z_r(p)-\theta_r(p)
+ \le\frac1{m_r\ln2}
+ \le\frac{\alpha_r}{2},
+ \tag{10.21}
+\]
+
+where \(m_r=4/\alpha_r\) and \(\ln2>1/2\).
+
+Let \(\widehat z_r\) be the mean of the \(N_r\) iid trial outputs in layer
+\(r\).  If \(|\widehat z_r-z_r|>\alpha_r\), then (10.21) implies
+\(|\widehat z_r-\theta_r|>\alpha_r/2\).  Hoeffding's inequality therefore
+gives
+
+\[
+ \Pr_p\{|
+ \widehat z_r-z_r|>\alpha_r\}
+ \le2\exp(-N_r\alpha_r^2/2)
+ =2e^{-(\ell+r+3)}
+ \le\delta2^{-r-2}=:\beta_r.
+ \tag{10.22}
+\]
+
+The last step uses \(2^{-\ell}\le\delta\) and \(e^{-x}\le2^{-x}\).
+Consequently \(\sum_r\beta_r\le\delta/2\).
+
+### 10.6 Chain rule, register and terminal error
+
+For every internal padded-tree parent,
+
+\[
+ a_U h(q_U)
+ =-\sum_{b=0}^1a_{U,b}\log_2a_{U,b}
+   +a_U\log_2a_U,
+ \tag{10.23}
+\]
+
+with \(0\log0=0\).  Summing (10.23) over the complete padded tree cancels all
+internal masses and leaves the leaf entropy.  Padded leaves have mass zero, so
+
+\[
+ H(p)=\sum_{r=0}^{R-1}z_r(p).
+ \tag{10.24}
+\]
+
+The shared register stores exactly \(N_ra_r+s\), where \(s\) is the number of
+successful completed trials in the current layer.  Because
+\(N_r\alpha_r=2d_r(\ell+r+3)\) is an integer, the rounded update is
+
+\[
+ a_{r+1}=\alpha_r
+ \left\lfloor\frac{a_r+\widehat z_r}{\alpha_r}\right\rfloor.
+ \tag{10.25}
+\]
+
+The checked divisibility \(d_r\mid N_{r+1}\) makes the next register integral;
+the checked reachable invariant prevents every `Fin` wrap.  The direct
+hierarchy code has exactly
+
+\[
+ S=Rd_0+1+
+ \sum_{r=0}^{R-1}
+ N_r\bigl((r+1)N_r+1\bigr)
+ \left(1+2^{R-r-1}\frac{m_r(m_r+1)}2\right)
+ \tag{10.26}
+\]
+
+slots.  This count includes all allocated Cartesian combinations, even those
+unreachable for a particular law.
+
+On the simultaneous good event in (10.22), downward rounding contributes less
+than \(\alpha_r\) at layer \(r\).  Iterating (10.25) and applying one final
+\(\alpha_0\)-grid rounding gives
+
+\[
+ |\widehat H_{\rm term}-H(p)|
+ \le2\sum_{r\ge0}\alpha_r+\alpha_0
+ =65\alpha_0<\varepsilon.
+ \tag{10.27}
+\]
+
+Indeed, each block of sixteen layers has one tolerance, so
+\(\sum_r\alpha_r=32\alpha_0\); (10.2) then gives the strict final inequality
+both when \(\varepsilon\le1\) and when \(\varepsilon>1\).  The union bound and
+\(\sum_r\beta_r\le\delta/2\) yield
+
+\[
+ \sup_p\Pr_p\{|
+ \widehat H_{\rm term}-H(p)|>\varepsilon\}
+ \le\delta/2.
+ \tag{10.28}
+\]
+
+### 10.7 Almost-sure absorption and ordinary time
+
+Conditionally on selecting a positive parent \(U\), one accepted observation
+has geometric waiting mean \(1/a_U\).  Hence one complete layer-\(r\) trial has
+
+\[
+ \mathbb E_p[\tau_r\mid U]=1+\frac{m_r}{a_U}.
+ \tag{10.29}
+\]
+
+Multiplying by the selection mass and summing positive parents gives the exact
+unconditional mean
+
+\[
+ \mathbb E_p\tau_r
+ =1+m_rP_r^+(p)
+ \le1+m_rP_r,
+ \tag{10.30}
+\]
+
+where \(P_r^+(p)\) is the number of positive-mass parents.  This is the
+selection/waiting cancellation; no uniform bound on \(1/a_U\) is asserted.
+
+There are finitely many scheduled trials.  Each finishes almost surely, so
+their finite sum \(T\) is finite almost surely.  Linearity of expectation does
+not require independent durations and gives
+
+\[
+ \sup_p\mathbb E_pT
+ \le T_*:=\sum_{r=0}^{R-1}N_r(1+m_rP_r)
+ \le640\,n d_0^3(\ell+3).
+ \tag{10.31}
+\]
+
+Every output state is absorbing.  Thus, on \(\{T\le t\}\), the decoder at
+ordinary time \(t\) equals the terminal decoder.  Therefore
+
+\[
+ \{|d(M_t)-H(p)|>\varepsilon\}
+ \subseteq
+ \{|\widehat H_{\rm term}-H(p)|>\varepsilon\}
+ \cup\{T>t\}.
+ \tag{10.32}
+\]
+
+Markov's inequality and (10.28)--(10.31) prove (10.4).  This conversion is from
+the actual number of input symbols consumed, not the number of accepted
+observations or completed trials.
+
+### 10.8 The concrete finite machine and BOS
+
+`ShannonIntegratedBridge.lean` now defines the complete semantic machine:
+
+* the actual input type is `Fin n`;
+* `paddedParentIndex` and `paddedChildOne` implement (10.7);
+* selection, rejection and accepted-child updates act on the direct triangular
+  state;
+* the last accepted input uses the supplied `entropyCoinOne` table;
+* the terminal branches use exactly the same integer formulas as the checked
+  `finishTrial` operation, which advances the trial, layer or output and whose
+  reachable-state theorem supplies the no-wrap invariant;
+* the decoder is zero on active states and a fixed table on outputs; and
+* `directHierarchyCode` compiles this exact semantic state into `Fin S`.
+
+Theorems `directShannonBOS_stateCount`, `directShannonBOS_initial`,
+`directShannonBOS_next` and `directShannonBOS_decoder` show that the compiled
+finite carrier has the literal count (10.26) and exactly simulates the semantic
+transition and decoder on encoded states.  Invalid duplicate encoding slots, if
+any, are unreachable extras and do not reduce the charged state count.
+
+The machine therefore has precisely the ingredients in BOS equations (1)--(3):
+a predetermined initial state, a finite state set, a time-invariant randomized
+transition depending on the current state and one fresh iid input symbol, and
+a fixed estimate on every state.  The private coin is part of the transition,
+not persistent state or an extra observation.  No irreducibility, stationarity
+or reset is used.
+
+From (10.4),
+
+\[
+ \forall p,\qquad
+ \limsup_{t\to\infty}
+ \Pr_p\{|d(M_t)-H(p)|>\varepsilon\}
+ \le\delta/2.
+ \tag{10.33}
+\]
+
+Taking the supremum preserves the bound:
+
+\[
+ \sup_p\limsup_{t\to\infty}
+ \Pr_p\{|d(M_t)-H(p)|>\varepsilon\}
+ \le\delta/2\le\delta.
+ \tag{10.34}
+\]
+
+This is the original inherited criterion, with the same order `sup_p limsup_t`.
+It is not a stopping-time-only guarantee and does not replace the ordinary
+clock by a trial counter.
+
+For fixed \(\varepsilon,\delta\), (10.26) and the geometric layer sum give
+\(S=O(n)\).  If additionally
+\(0<\varepsilon<1/(4\ln2)\) and \(0<\delta<1/2\), BOS Theorem 2, equation (7),
+gives
+
+\[
+ S^*(n,\varepsilon,\delta)
+ \ge n(1-2\sqrt{\varepsilon\ln2}).
+ \tag{10.35}
+\]
+
+The coefficient is positive in this regime.  At the registered parameters
+\(\varepsilon=\delta=0.1\), the upper and lower bounds therefore give exactly
+
+\[
+ S^*(n,0.1,0.1)=\Theta(n).
+ \tag{10.36}
+\]
+
+### 10.9 Degenerate cases
+
+The proof covers all degeneracies relevant to the protected statement.
+
+1. **One-symbol alphabet.** If \(n=1\), entropy is identically zero and a
+   one-state constant decoder suffices.  The nontrivial construction is stated
+   for \(n\ge2\).
+2. **Padding.** Empty padded leaves and parents have mass zero.  They remain in
+   the literal allocation but are never selected.
+3. **Zero-mass parent.** Its conditional law is assigned an arbitrary
+   normalized fallback.  Its selection weight is zero, so the complete law and
+   all expectations are unchanged.
+4. **Deterministic child.** At \(q_U=0\) or \(q_U=1\), the accepted word is
+   deterministic and the plug-in bias is exactly zero.
+5. **Terminal endpoints.** At \(k=0\) or \(k=m_r\), \(h(k/m_r)=0\), so the
+   terminal output is deterministically zero.
+6. **Rare parent.** Its conditional waiting mean may be arbitrarily large, but
+   (10.30) remains uniform after multiplying by the selecting mass.
+7. **Large accuracy.** The choice \(u=\min\{1,\varepsilon\}\) keeps all
+   tolerances in their stated range and still makes (10.27) strict.
+8. **Confidence near one or zero.** For every \(0<\delta<1\), \(\ell\) is
+   finite and (10.22) holds.  No asymptotic assumption on \(\delta\) is used in
+   the upper construction.
+
+### 10.10 Dependency and no-circularity audit
+
+The proof order is acyclic:
+
+1. The public alphabet enumeration fixes the padded geometry.
+2. The unknown law supplies only real weights on that fixed geometry.
+3. The geometric first-hit calculation gives the accepted child law and
+   almost-sure trial completion.
+4. The terminal table gives the complete output law.
+5. Fresh iid coordinates give the finite product law of trial outputs.
+6. The plug-in inequality compares that output mean with the deterministic
+   layer target.
+7. Hoeffding and a union bound give terminal accuracy.
+8. The state inventory and register arithmetic are independent finite
+   combinatorics.
+9. The trace duration gives a uniform expectation bound.
+10. Only after terminal accuracy and expected time are established is Markov
+    used to obtain deterministic ordinary-time risk.
+11. Only after the upper machine satisfies the BOS criterion is the published
+    lower bound invoked to identify the order \(\Theta(n)\).
+
+No step assumes the desired state-complexity conclusion.  The lower bound is
+not used to construct or analyze the upper machine.  Hoeffding is not used to
+prove independence; independence is established first from finite histories.
+Markov is not used to prove terminal accuracy; it controls only unfinished
+mass.  The state count does not depend on \(p\), observed stopping times, or a
+free clock.  The exact transition probabilities depend only on finite program
+indices.  Thus the construction introduces no extra hypothesis beyond the
+original iid randomized finite-state model and the stated positive
+\(\varepsilon,\delta\) parameters.
+
+### 10.11 Exact correspondence with CSP-0008
+
+The registered problem asks for the asymptotic state order at
+\(\varepsilon=\delta=0.1\) in the following model.  Each clause is matched by
+an object already constructed above:
+
+| Registered clause | Object in the construction |
+|---|---|
+| iid observations from an arbitrary law on \([n]\) | the law \(p\) in (10.6), used one coordinate at a time |
+| a finite persistent state set of size \(S\) | the literal allocation (10.26) and `directHierarchyCode` |
+| a predetermined initial state | `directInitialState`, independent of \(p\) |
+| a randomized time-homogeneous update | `directHierarchyStep` plus the fixed `entropyCoinOne` table |
+| exactly one new observation per update | selection, rejection self-loops and accepted updates all consume one symbol |
+| a fixed real estimate on every state | zero on active states and the fixed output table on absorbing states |
+| risk \(\sup_p\limsup_t\) in ordinary time | (10.32)--(10.34), with one law-independent threshold |
+
+No irreducibility, aperiodicity, stationary initialization, reset mechanism,
+positive lower bound on symbol or parent masses, external clock, stopping
+signal, or uncounted persistent register is assumed.  Private randomness is a
+fresh transition coin, exactly as permitted by the inherited randomized
+update rule.  Therefore (10.36) answers the registered fixed-parameter question
+rather than a stopping-time, trial-time, word-memory, or recurrent variant.
+
+### 10.12 Formal certification boundary after integration
+
+The new module `ShannonIntegratedBridge.lean` kernel-checks:
+
+* the quotient-and-remainder padded parent and child maps;
+* total and unique parent selection for every real input symbol;
+* specialization of complete deterministic traces to those maps;
+* pushforward of any normalized finite input law to the padded parents;
+* normalization of the complete finite parent/word/terminal law;
+* a direct triangular state code with its exact cardinality;
+* the complete semantic hierarchy transition, fixed coin table and decoder;
+* compilation of that machine to the literal `Fin S` carrier; and
+* non-circular composition of separately stated terminal and tail certificates
+  to one uniform ordinary-time threshold.
+
+The machine-specific adapter `DirectShannonAnalyticAdapter` attaches those
+analytic quantities to `directShannonBOS params program` itself, rather than to
+an unrelated abstract automaton.  The kernel derives both the exact state count
+and one law-independent ordinary-time threshold for that same compiled machine;
+the final contract is a conclusion and is not stored as a certificate field.
+
+The remaining kernel gap is analytic rather than structural: an actual Lean
+real-number/probability instance proving (10.13), (10.18)--(10.22), Markov's
+inequality and the topological passage from (10.4) to (10.34).  Those statements
+are proved in ordinary mathematics above.  They are not represented as checked
+declarations, and the formal `UniformOrdinaryTimeContract` is explicitly a
+stronger finite-threshold interface rather than a falsely named topological
+limsup theorem.
+
+Nothing in this section applies the machine to arbitrary signed families of
+partitions.  That extension requires additional persistent tags, inactive
+selection outcomes, coefficient-selection probabilities and signed output
+logic, and remains separate.
 
 ## References
 
