@@ -1,0 +1,6 @@
+# Verification logs are byte-addressed by adjacent SHA-256 receipts.
+# Treat these exact evidence files as binary so Git cannot normalize them.
+formalizations/Scientific/Inference/FinitePacketListSumCore.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatCore.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatAbsCore.check.log binary
+formalizations/Scientific/Inference/FinitePacketOccupationRatCore.check.log binary
