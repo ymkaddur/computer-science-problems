@@ -59,7 +59,7 @@ for every \(p\). The proof uses finite sums, induction and the single limit \(t^
 
 ## 3. Consequences recorded elsewhere
 
-The companion research note `research_programs/progressive_finite_state_reduction/progressive_reduction_entropy_and_mutual_information.md` contains the full proofs of Findings 1–3 and 6. It also gives a mutual-information consequence: \(O(nm)\) states at fixed tolerances, against the upper bound \(nm\,\mathrm{polylog}(nm)\) of BOS Theorem 3. Those new results have author review only.
+The companion research note `research_programs/progressive_finite_state_reduction/progressive_reduction_entropy_and_mutual_information.md` contains the full proofs of Findings 1–3 and 6. It also gives an explicit-constant mutual-information instance: \(O(nm)\) states at fixed tolerances, against the upper bound \(nm\,\mathrm{polylog}(nm)\) of BOS Theorem 3. That order is not new in this repository. `papers/reverse_hierarchical_entropy/main.tex` already states the linear extension and an order-\(nm\) lower bound (its eq. (20)). `research_programs/constructive_resource_elimination/sparse_indistinguishability_and_entropy_thresholds.md`, Corollary 4, gives \(S\ge nm\,2^{-2\varepsilon}-n-m+2\). The first revision of this review omitted both. The new results of the companion note (Theorem A, Corollary B, the Chebyshev closure and dyadic coins) have author review only.
 
 ## 4. Status proposal (for the canonical registry owner)
 
