@@ -1,0 +1,23 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "canonical_writer":  "QLA_CS_LAB_5_B_20261210",
+    "claimed_utc":  "2026-12-10T08:18:52.7755556Z",
+    "authority":  "SOLE_CANONICAL_MAIN_REGISTRY_PAPER_INTEGRATION_WRITER",
+    "human_attestation":  "Direct human activation on 2026-12-10; all G4 and earlier operational, scientific publication, writing, coordination, and canonical authority revoked idempotently. Preserve all predecessor records and dirty bytes. No claim that predecessor chats or processes physically stopped.",
+    "predecessor":  "QLA_CS_LAB_4_B_20261209",
+    "predecessor_receipt":  "generation_4/canonical_writer.json",
+    "predecessor_receipt_sha256":  "D7979AA1330D76754842F1990D00D270288EEF67AB34767882A1DBA6063C2964",
+    "private_atomic_claim_sha256":  "218C6CC03CC4E2FA4C01E90C323BB2447CA7847C9B3642B57A92BD5BA6DE68F0",
+    "safe_base":  "a593918ee4777800c3ef3b11d7d964cba98f2f20",
+    "remote_main_at_claim":  "a593918ee4777800c3ef3b11d7d964cba98f2f20",
+    "local_main":  "NOT_USED; pre-existing root main is dirty and behind origin/main",
+    "worktree":  "single isolated G5 integration worktree; private absolute path omitted",
+    "branch":  "research/b-g5-canonical-20261210",
+    "compute_lease":  "NOT_ACQUIRED; no Lean execution and no external or local model invocation",
+    "predecessor_snapshot":  "B5-PREDECESSOR-SNAPSHOT-0001",
+    "predecessor_snapshot_manifest_sha256":  "0A30DC3ED08E03B60B135C8B39EC7FAF4A0403569E17813159207EA9E25AC295",
+    "portfolio_state":  "RECONCILED_WORKTREE: 107 candidate records; 84 OPEN_SUPPORTED; 85 stable IDs; 22 unassigned candidates. Public 74, intermediate 80 and final 84 are successive versions, not additive totals.",
+    "papers_state":  "38 PAP records editorially MATCHED_AND_REGISTERED; proof, Lean, review, priority, authorship and external-publication states preserved independently.",
+    "updated_utc":  "2026-12-10T08:28:17.3578465Z",
+    "status":  "PUBLIC_INTEGRATION_IN_PROGRESS; full atomic claim retained in laboratory control"
+}

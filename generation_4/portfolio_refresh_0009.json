@@ -1,0 +1,37 @@
+﻿{
+    "generation":  "QLA-CS-LAB-4",
+    "writer":  "QLA_CS_LAB_4_B_20261209",
+    "refresh_id":  "0009",
+    "as_of_utc":  "2026-12-10T01:12:23.9241999Z",
+    "target_distinct_problems":  1000,
+    "baseline":  {
+                     "candidate_records":  89,
+                     "stable_ids":  67,
+                     "open_supported":  66,
+                     "unassigned_candidates":  22
+                 },
+    "current":  {
+                    "unassigned_candidates":  22,
+                    "candidate_records":  107,
+                    "open_supported":  84,
+                    "problem_registry_sha256":  "0379907f2488ea342589c9b7c8414161d4a305ee743f010ce0a1a3bd6d18733f",
+                    "paper_pdf_audit_0004_sha256":  "764b27c8ca90cf3292676935d9fbb238c99c1a9afc6a22bbca1c230c7141f3b5",
+                    "stable_ids":  85,
+                    "papers_registry_sha256":  "150421c4eb54fc9e14d8ae1ed0d4510a253f8c405e1db7327e7f7eada8e7e294"
+                },
+    "admissions":  {
+                       "batch_0004":  2,
+                       "batch_0003":  1,
+                       "total":  18,
+                       "batch_0008":  4,
+                       "batch_0007":  4,
+                       "batch_0002":  7
+                   },
+    "actual_open_increase":  18,
+    "progress_fraction":  0.084,
+    "deferred_candidates":  [
+                                "Erdos-432",
+                                "Erdos-892"
+                            ],
+    "note":  "The 22 unassigned candidates remain outside OPEN_SUPPORTED. Batches 0002, 0003, 0004, 0007 and 0008 contribute 18 documented admissions from the 66-problem baseline. Admission does not imply resolution."
+}

@@ -2,8 +2,8 @@
 
 **Schema version:** 1.0  
 **Applies to:** papers/registry.json  
-**Authority:** G4 canonical writer  
-**Established:** 10 December 2026
+**Authority:** G5 canonical writer
+**Established:** 10 December 2026 by G4; adopted and reconciled by G5 on the same date
 
 ## 1. Provenance and compatibility
 
@@ -93,4 +93,4 @@ Editorial build status is orthogonal to mathematical proof, Lean verification, i
 
 ## 8. Validation
 
-Before a registry change is committed, validate JSON parsing, unique PAP IDs, required fields, all path existence, SHA-256 and Git blob equality, receipt consistency, page counts, and all cross-registry problem links. Preserve the command output, exit code and registry SHA-256 in a new G4 audit receipt. Do not overwrite an earlier receipt to make a later registry hash appear historical.
+Before a registry change is committed, validate JSON parsing, unique PAP IDs, required fields, all path existence, SHA-256 and Git blob equality, receipt consistency, page counts, and all cross-registry problem links. Preserve the command output, exit code and registry SHA-256 in a new generation-specific audit receipt. Do not overwrite an earlier receipt to make a later registry hash appear historical.

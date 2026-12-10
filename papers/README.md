@@ -74,3 +74,11 @@ All current PDFs are A4 and fully font-embedded. All 38 current TeX/PDF Git blob
 This is an editorial/build-status upgrade only. No mathematical proof, Lean, peer-review, priority, authorship, acceptance or external-publication state has been promoted. The anonymous byline is used because authorship is not established; attribution and priority assessment remain pending.
 
 Aggregate machine-readable audit: generation_4/paper_pdf_audit_0004.json; per-edition receipts are under each 20261209_g4_neutral_r2 directory. PAP-0030 reproduction receipt and artifact are under generation_4/builds/PAP-0030-reproduction-0005/.
+
+## G5 canonical reconciliation — 10 December 2026
+
+Generation 5 revalidated the final G4 editorial inventory against the actual files rather than treating the G4 prose or an earlier registry hash as authority. All 38 PAP identifiers are unique. Every registered TeX source, PDF, optional bibliography and build receipt exists; all recorded SHA-256 values and Git blob identities match. The source/PDF audit has zero mismatches. The later G4 registry snapshot has a different byte hash from the registry hash named by `paper_pdf_audit_0004.json` because PAP-0030 review provenance was appended after that audit; G5 therefore records a fresh reconciliation receipt instead of rewriting the historical G4 audit.
+
+The reconciliation changes no scientific maturity dimension. The inventory still contains 36 records with `proof_state=UNKNOWN`, two with `WORKING_PROOF`, one scoped mathematical review, one partial Lean state, one partial prior-art state, and 38 `external_status=UNKNOWN` records. `MATCHED_AND_REGISTERED` remains an editorial statement only.
+
+The problem portfolio is likewise versioned rather than additive: the public cut has 74 `OPEN_SUPPORTED` records, the intermediate G4 cut has 80, and the final reconciled cut has 84. The ten later records retain `CSP-0076` through `CSP-0085`; no existing ID or candidate record was removed or renumbered. CSP-0028 also gains a written [reader-specific Poisson finite-horizon refinement](../research_programs/constructive_resource_elimination/finite_reader_poisson_certificate.md), still marked as a working proof with the remaining formal, review and priority obligations stated explicitly.
