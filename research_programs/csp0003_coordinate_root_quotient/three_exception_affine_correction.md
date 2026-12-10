@@ -418,7 +418,51 @@ For the completion stress map, two generic coefficient directions from every rep
 
 The contraction is deterministic. Anchor each `S_a` at two coordinates and form its `|S_a|-2` labelled circuit triples. Greedy `(1,2)`-sparsity extraction gives a basis `B_*` of `V_*`; then `r_N(I)=r_Mhat(B_* union I)-|B_*|`. With `e=|E|`, `L=m+n+e`, `b=sum_a(|S_a|-2)` and `q=|J_3|`, the total conservative cost is `O(L log L+(b+q^3)(m^2+b+q))` word operations, including deterministic support canonicalization and grouping. The algorithm uses only incidence labels and `O(log L)`-bit integer counters.
 
-Multiplicity one is a real boundary to this proof. At `m=6,n=3`, the singleton supports `1234`, `1256`, `3456` have pairwise-disjoint two-dimensional sections that span `C_col`. Their exceptional graph image has dimension six rather than eight, although the actual map is injective and `Phi=0`. Thus this is a falsifier of singleton coefficient-plane saturation, not of potential/completion equality. Mixed singleton families and global `P_(2,2)` representability remain open.
+Multiplicity one is a real boundary to this proof. At `m=6,n=3`, the singleton supports `1234`, `1256`, `3456` have pairwise-disjoint two-dimensional sections that span `C_col`. Their exceptional graph image has dimension six rather than eight, although the actual map is injective and `Phi=0`. Thus this is a falsifier of singleton coefficient-plane saturation, not of potential/completion equality. Version 0.10 below handles up to two singleton types after the repeated background is contracted.
+
+## 9.9 v0.10 mixed repeated and singleton sections
+
+Let repeated exceptional support types have sections `V_a` and multiplicities `mu_a>=2`. Allow at most two further exceptional supports occurring once, with sections `W_1,W_2`. Put
+
+`V_R=sum_a V_a`,
+
+`kappa_R=sum_a mu_a dim(V_a)-2dim(V_R)`,
+
+`c_b=dim(W_b intersect V_R)`,
+
+`P_b=M/(V_R+W_b)`.
+
+Then the exact potential and completion formula is
+
+`Phi(E)=kappa_R+c_1+c_2+|J_3|-r_(P_1 union P_2)(J_3)`,
+
+`r_P(E)=r_BR(E)=|E|-Phi(E)`.
+
+The repeated saturation step forces `V_R` into a potential maximizer and gives the constant `kappa_R`. In the quotient `C_col/V_R`, one has
+
+`dim(U intersect W_b)=c_b+dim((U/V_R) intersect ((W_b+V_R)/V_R))`,
+
+so the residual potential is exactly the v0.8 two-block theorem. On the completion side, the repeated image is `V_R direct sum V_R`; each singleton contributes kernel dimension `c_b`, and the two quotient graph subspaces are injective. Quotienting by them leaves the union of the two contractions `P_1,P_2`.
+
+Formation is deterministic. A greedy `(1,2)`-sparse basis `B_R` represents `V_R`. Extending it by the anchor basis of `W_b` gives a basis `B_b` of `V_R+W_b`, and
+
+`c_b=dim W_b+|B_R|-|B_b|`,
+
+`r_(P_b)(I)=r_Mhat(B_b union I)-|B_b|`.
+
+For `e=|E|`, `L=m+n+e`, total distinct-support anchor count `b`, and `q=|J_3|`, the complete cost is
+
+`O(L log L+(b+q^3)(m^2+b+q))`
+
+word operations and polynomial space. The historical `h=5` actual-coordinate coupling example is now in this family: two exceptional columns share a support, the third is singleton, and the two residual columns are line sections.
+
+For three singleton sections `A_1,A_2,A_3`, the exact pure potential identity is
+
+`max_U[-2dim U+sum_i dim(U intersect A_i)]`
+
+`=dim(A_1 intersect A_2 intersect A_3)`.
+
+The three-direction exceptional graph map has the same kernel. Therefore three singleton exceptional columns with no support-three residual have an exact triple-intersection deficiency. More generally, if a formed subspace `U` attains equality and contains every residual line vector, the restricted graph image is `U direct sum U`, so every such line is absorbed and adds one stress dimension. Common-core and full-axis incidence criteria follow. The first unresolved mixed singleton class requires three singleton types with line directions outside every available saturation witness.
 
 ## 10. Verification and maturity
 

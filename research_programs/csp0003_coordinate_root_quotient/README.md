@@ -2,9 +2,37 @@
 
 This programme studies the deterministic rank-two generic matrix-completion oracle through the exact coordinate-root interpolation model.
 
-The current result advances the full working manuscript in [`../../papers/three_exception_affine_correction/`](../../papers/three_exception_affine_correction/) to v0.9. The inherited arbitrary-overlap three-exception formula remains recorded in [`three_exception_affine_correction.md`](three_exception_affine_correction.md); the new theorem concerns the BCDZ potential and duplicated high-dimensional column sections.
+The current result advances the full working manuscript in [`../../papers/three_exception_affine_correction/`](../../papers/three_exception_affine_correction/) to v0.10. The inherited arbitrary-overlap three-exception formula remains recorded in [`three_exception_affine_correction.md`](three_exception_affine_correction.md); the newest theorem contracts an arbitrary repeated exceptional background and then permits up to two singleton high-dimensional sections.
 
 The result gives an exact affine-circuit representation of the coupled quotient rank, then absorbs the affine-motion correction into a second two-anchor-pair rank `r_Delta`, obtaining `dim(S_A intersect S_B)=r_A+r_B-r_Delta`. The correction has necessary-and-sufficient moment rank-increment tests for `c=0,1`, but these remain symbolic-rank tests; `delta=0` for `c>=2`. The nested-incidence subclass (third exceptional non-neighbour set disjoint from the first two, with at least two common neighbours) has a deterministic polynomial-bit algorithm via three `(1,2)`-sparsity matroid ranks. The earlier at-most-two-exception matroid-union theorem is also retained. New G4 work proves exact degree-two peeling to the graph 3-core and a cubic-core multiplicative gain-balance rank formula; it computes rank and factored stresses in deterministic polynomial bit time and includes graphs with more than two high-degree vertices on each side. The repeated-coordinate defect has a new copy-leaf peeling formula: its peeled contribution is the dual rank of the collapsed `(1,2)`-sparsity matroid, and only a copy core with minimum nonzero degree two remains. An empty copy core certifies full column rank; a nonempty core remains symbolic. GM-MDS/SFM construct bases of all `U_I` and their sum `U_*`. A scaled-evaluation isomorphism identifies the actual grouped multi-exception rank with a normalized rank-two completion Jacobian on its incidence graph. A leaf-padding reduction proves polynomial-time equivalence of rank functions with the natural rank-function extension of CSP-0003. For the original decision problem, the reduction to grouped-rank threshold is one-query many-one; the reverse direction is Turing. The BCDZ potential matroid and Tyomkyn linear-representability result give a separate conditional route, but representability of `P_{2,2}` is not established. The two-axis rigidity representation has an exact complete-bipartite rank formula and a `K4,4` counterexample to generic Laman rank. The withdrawn sum-rank shortcut is refuted by a minimum three-summand, two-dimensional counterexample. The copy-core residual and unrestricted grouped rank remain unresolved; CSP-0003 is not solved.
+
+## v0.10 — repeated background plus two singleton sections
+
+Let repeated exceptional support types have sections `V_a` and multiplicities `mu_a>=2`, and allow up to two singleton exceptional supports with sections `W_1,W_2`. Define
+
+    V_R=sum_a V_a,
+    kappa_R=sum_a mu_a dim(V_a)-2 dim(V_R),
+    c_b=dim(W_b intersect V_R),
+    P_b=M/(V_R+W_b).
+
+Then
+
+    Phi(E)=kappa_R+c_1+c_2+|J_3|-r_(P_1 union P_2)(J_3),
+    r_P(E)=r_BR(E)=|E|-Phi(E).
+
+The repeated types first saturate `V_R direct_sum V_R`. The quotient is exactly the earlier two-block problem in `C_col/V_R`, including the overlap constants `c_b`. Anchor triples form a basis `B_R` of `V_R`; extending `B_R` by each singleton anchor family forms `B_b`, and
+
+    c_b=dim(W_b)+|B_R|-|B_b|,
+    r_(P_b)(I)=r_Mhat(B_b union I)-|B_b|.
+
+The complete cost is `O(L log L+(b+q^3)(m^2+b+q))` word operations and polynomial space. This class contains the historical smallest actual coordinate-root coupling example: its first two exceptional supports coincide and the third is singleton.
+
+The exact three-singleton terminal identity is also recorded:
+
+    max_U[-2 dim U+sum_i dim(U intersect A_i)]
+      =dim(A_1 intersect A_2 intersect A_3).
+
+Thus three singleton exceptional sections without residual lines have an exact triple-intersection deficiency. A subspace attaining equality and containing all residual line vectors absorbs those graph columns; common-core and full-axis incidence criteria are explicit. General three-singleton instances with unabsorbed residual lines remain the first mixed singleton frontier.
 
 ## v0.9 — duplicated exceptional sections
 
@@ -26,7 +54,7 @@ The contraction is formed without symbolic rank. Anchor each `S_a` at two coordi
 
 The previous `m=4,n=3` example with three identical full supports is now a positive case with `kappa=2`. A new boundary uses singleton supports `1234`, `1256`, `3456` at `m=6,n=3`; it is minimum for the pairwise-trivial three-singleton pattern. Their two-dimensional sections are pairwise disjoint and span `C_col`, but the three graph subspaces have image dimension six rather than eight. The actual stress map is injective and `Phi=0`; hence this falsifies singleton coefficient-plane saturation without refuting potential/completion equality.
 
-The theorem permits arbitrarily many exceptional columns and distinct exceptional types, but every type must be duplicated. The class is not deletion-closed, so this is a pointwise equality theorem rather than a global representation of one fixed-ground-set restriction. Mixed singleton exceptional families, global `P_(2,2)` representability, general copy cores, unbounded noncubic cores and unrestricted CSP-0003 remain open. No Lean, mathematical-computation script, solver, compiler, experiment or model execution was used.
+The theorem permits arbitrarily many exceptional columns and distinct exceptional types, but every type must be duplicated. The class is not deletion-closed, so this is a pointwise equality theorem rather than a global representation of one fixed-ground-set restriction. Version 0.10 adds up to two singleton types after repeated contraction. General three-singleton instances with unabsorbed residual lines, global `P_(2,2)` representability, general copy cores, unbounded noncubic cores and unrestricted CSP-0003 remain open. No Lean, mathematical-computation script, solver, compiler, experiment or model execution was used.
 **G4 v0.6 continuation.** When every non-representative copy in the terminal core has degree two, its row matrix is a gain-incidence matrix on the graph whose vertices are triples and whose edges are copies. If `b_c` components are balanced and `X` is their factored kernel basis, then `rank C=|E_0|+|E_c|-b_c+rank(Cbar X)`. Pairwise disjoint representative-support sets with one singleton representative incidence per component force `rank(Cbar X)=b_c`, hence full column rank even with a nonempty copy core. A four-edge example has collapsed stress nullity two but full original rank. For a 3-core with fixed number `q` of noncubic vertices and fixed maximum degree `Delta`, the stress problem reduces to a `2q`-row interface matrix. Bounded-top-fanin depth-three PIT over a polynomial list of finite fields, together with a coefficient-height bound, gives exact polynomial-bit rank and stress recovery. This handles bounded-interface noncubic cores and all three-exception neighborhood-overlap patterns within that class, including bounded `c=0,1` cases. It does not cover unbounded `q` or `Delta`. Tyomkyn's 2026 counterexample refutes global Mason maximality, but does not decide equality of the specific BCDZ potential matroid `P_{2,2}` with generic birigidity.
 **G4 v0.6 copy-core refinement.** For degree-two non-representative copies, the residual rank is exactly `rank(Cbar X)` after gain-graph reduction. If the number of balanced components `b_c` and maximum representative-copy incidence count `delta` are fixed, this remaining matrix has fixed column count and each entry is a sum of at most `delta` factored products. Its minors have constant top fan-in; the Saxena--Seshadhri finite-field PIT plus the coefficient-height prime-product argument computes its exact rank in deterministic polynomial bit time. The same pivot-minor/adjugate procedure recovers the stress basis. This handles dependent `Cbar X` cases, not only the earlier representative-support full-rank condition. If `b_c` or `delta` grows with the input, the general residual remains open.
 ## G4 v0.7 — audited direction-network characterizations

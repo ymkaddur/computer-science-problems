@@ -1,9 +1,43 @@
 # Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure
 
-**Version:** 0.9 working paper, 10 December 2026.
+**Version:** 0.10 working paper, 10 December 2026.
 **Linked problem:** CSP-0003.
 **Byline:** UNKNOWN / BYLINE_PENDING.
 **Proof:** WORKING_PROOF. **Lean:** NONE. **Independent review:** NONE. **Prior art:** PARTIAL. **PDF:** PDF_PENDING. **External status:** NOT_SUBMITTED.
+
+## v0.10 — mixed repeated and singleton sections
+
+The duplicated-section theorem now composes exactly with the earlier two-block theorem. Let the repeated exceptional support types have local sections `V_a` and multiplicities `mu_a>=2`, and allow at most two further exceptional supports `T_1,T_2` occurring once, with local sections `W_1,W_2`. Put
+
+    V_R = sum_a V_a,
+    kappa_R = sum_a mu_a dim(V_a) - 2 dim(V_R),
+    c_b = dim(W_b intersect V_R),
+    P_b = M/(V_R+W_b).
+
+Then
+
+    Phi(E) = kappa_R+c_1+c_2+|J_3|-r_(P_1 union P_2)(J_3),
+    r_P(E) = r_BR(E) = |E|-Phi(E).
+
+The potential proof first forces `V_R` into a maximizer, then applies the exact two-block theorem in `C_col/V_R`. The completion proof quotients by the repeated image `V_R direct_sum V_R`; the two singleton graphs are injective in the quotient and the residual line columns represent the union of `M/(V_R+W_1)` and `M/(V_R+W_2)`.
+
+Formation remains incidence-only. A greedy `(1,2)`-sparse basis `B_R` represents `V_R`; extending it by the anchor basis of `W_b` gives a basis `B_b` of `V_R+W_b`, with
+
+    c_b = dim(W_b)+|B_R|-|B_b|,
+    r_(P_b)(I) = r_Mhat(B_b union I)-|B_b|.
+
+With `e=|E|`, `L=m+n+e`, total distinct-support anchor count `b`, and `q=|J_3|`, the complete cost remains
+
+    O(L log L + (b+q^3)(m^2+b+q))
+
+word operations and polynomial space. The historical smallest actual coordinate-root coupling example is now covered: two exceptional columns share a support, the third is singleton, and the two residual columns are line sections.
+
+For three singleton sections, the paper proves the universal identity
+
+    max_U (-2 dim U + sum_i dim(U intersect A_i))
+      = dim(A_1 intersect A_2 intersect A_3).
+
+Hence three singleton exceptional columns with no support-three residual have an exact triple-intersection rank formula. More generally, if a formed subspace attains this equality and contains every residual line vector, its three graph subspaces fill `U direct_sum U` and absorb all those line columns. This yields common-core and full-axis incidence criteria. The first unresolved singleton frontier therefore requires three singleton types together with line directions outside every available saturation witness.
 
 ## v0.9 — multiplicity-two exceptional-section saturation
 
@@ -42,7 +76,7 @@ The old three-identical-full-support example is now a positive case: `mu=3`, `V_
 
 Their two-dimensional local sections are pairwise disjoint and span `C_col`, but their three graph subspaces have image dimension six rather than the saturated dimension eight. The actual stress map is injective and `Phi=0`, so this is not a potential/completion counterexample; it falsifies only the step that would let one singleton copy fill both coefficient axes. It is minimum for the pairwise-trivial three-singleton pattern.
 
-This extends v0.8 from at most two arbitrary-dimensional sections to arbitrarily many exceptional support types when every type is duplicated. The family is not deletion-closed, so the theorem is stated pointwise rather than as one fixed-ground-set matroid restriction. Mixed families containing singleton exceptional types, global representability of `P_(2,2)`, and unrestricted CSP-0003 remain open.
+This extends v0.8 from at most two arbitrary-dimensional sections to arbitrarily many exceptional support types when every type is duplicated. The family is not deletion-closed, so the theorem is stated pointwise rather than as one fixed-ground-set matroid restriction. Version 0.10 further permits up to two singleton exceptional types after the repeated background is contracted. General three-singleton families with unabsorbed residual lines, global representability of `P_(2,2)`, and unrestricted CSP-0003 remain open.
 
 ## v0.7 — exact repeated-direction characterizations
 
@@ -82,7 +116,7 @@ Each contraction oracle is formed explicitly. Choose two anchor coordinates p_a,
 
 This yields a deterministic polynomial-bit algorithm: form the 3-uniform hypergraph of right-neighbourhood triples; test its one-dimensional affine-circuit matroid by the (1,2)-sparsity hypergraph pebble game; compute the union of two copies by Edmonds' augmenting-path matroid-union algorithm. The min-max obstruction I gives the maximizing subspace U_I=span(v_j:j in I), the exact Phi, and a compact dependence certificate. The computation uses only the incidence list and integer counts; it does not perform symbolic Gaussian elimination, PIT or generic-field specialization. Determinant degrees and coefficient heights remain polynomial (degree at most 2r and height at most r! 2^r), but the algorithm does not expand them.
 
-The line-section determinant argument alone does not extend to an arbitrary singleton support of size four or more: then `dim V_j` can be at least two and all basis directions in that block share one scalar `s_j`. Theorem 1.2 handles at most two such blocks, and v0.9 handles arbitrarily many when each support type occurs at least twice. General mixed singleton families, global representability of `P_(2,2)` and unrestricted CSP-0003 remain open. The max-degree-three completion algorithm was already included in the earlier at-most-two-exception family; v0.8 identifies its exact BCDZ-potential equality mechanism rather than claiming a new unrestricted graph family.
+The line-section determinant argument alone does not extend to an arbitrary singleton support of size four or more: then `dim V_j` can be at least two and all basis directions in that block share one scalar `s_j`. Theorem 1.2 handles at most two such blocks, v0.9 handles arbitrarily many duplicated types, and v0.10 combines both mechanisms. General three-singleton families with unabsorbed residual lines, global representability of `P_(2,2)` and unrestricted CSP-0003 remain open. The max-degree-three completion algorithm was already included in the earlier at-most-two-exception family; v0.8 identifies its exact BCDZ-potential equality mechanism rather than claiming a new unrestricted graph family.
 
 The minimal two-line example has m=5,n=6, with triple supports S1={1,2,3} repeated three times and S2={3,4,5} repeated three times. Its unique potential maximizer is V1+V2, not a coordinate-supported subspace; Phi=2 while the best coordinate-supported value is 1. Adding an unused sixth row gives the same counterexample at m=n=6. This is not an Ingleton violation or a nonrepresentability proof: the line-section theorem gives r_P=r_BR=16 on this example.
 
