@@ -14,6 +14,16 @@ below are mathematical statements. They are not represented as an end-to-end
 Lean verification, an exhaustive priority certification, or an externally
 accepted solution. The canonical problem status remains `OPEN_SUPPORTED`.
 
+This revision corrects two post-publication issues in the source merged by PR
+#29. First, global Poisson solutions for a chain with several terminal classes
+differ by the full harmonic space, rather than only by global constants; the
+proof now fixes one representative gauge per class and proves gauge invariance
+of the boundary term. Second, the displayed upper constants now come from the
+exact C5 literal allocation instead of the looser 20261209 inventory. Neither
+correction changes the theorem statement or any maturity status. The exact
+formal specification is
+[`CSP0028EndToEndSpecification.md`](../../formalizations/Scientific/Inference/CSP0028EndToEndSpecification.md).
+
 The provenance of the ingredients is kept separate:
 
 * the directed-tree stationary and cemetery-tree occupation bridge is the D5
@@ -220,8 +230,9 @@ Two degenerate regimes require no sparse construction.
 
 * If \(n=2\), then \(N=1\) and the right side of (1.5) is strictly less than
   one. Since every machine has at least one state, (1.5) is automatic.
-* If \(\varepsilon\ge\alpha\log_2n\), then the alternative promise is empty
-  or contains only the zero-entropy boundary at equality. Since
+* If \(\varepsilon>\alpha\log_2n\), then the alternative promise is empty. If
+  \(\varepsilon=\alpha\log_2n\), it consists exactly of the zero-entropy point
+  masses. In either case, since
   \(w\log_2N\le\alpha\log_2n\), one has
   \(N2^{-\varepsilon/w}\le1\), and again (1.5) follows from \(S\ge1\).
 
@@ -446,8 +457,16 @@ For every class choose a solution
 \]
 
 The right side has zero \(\sigma_j\)-mean, and uniqueness of invariant signed
-rows up to scale gives finite-dimensional solvability. Define the transient
-coordinates by
+rows up to scale gives finite-dimensional solvability. The class solutions are
+not unique: they differ by constants on their respective classes. Use the
+representatives \(r_j\) already chosen in Section 4 and impose the gauges
+
+\[
+ (h_j)_{r_j}=0\qquad(1\le j\le c).                    \tag{7.5a}
+\]
+
+There is exactly one class solution satisfying (7.5)--(7.5a). Define the
+transient coordinates by
 
 \[
  (I-Q)h_T=g_T-a_T+\sum_jR_jh_j.                       \tag{7.6}
@@ -459,16 +478,46 @@ Then
   (I-P)h=g-a.                                         \tag{7.7}
 \]
 
-The solution is defined up to a global additive constant. Its finite
-shift-invariant size is
+This representative-normalized construction selects one definite global
+solution. The complete solution set of (7.7) is
 
 \[
-  \Omega(P,g)=\operatorname{osc}(h)
+ h+\ker(I-P),                                         \tag{7.7a}
+\]
+
+not merely \(h+\mathbb R\mathbf1\) when there is more than one terminal
+class. Indeed, assigning arbitrary constants \(d_j\) on the terminal classes
+and extending them through
+
+\[
+ (I-Q)q_T=\sum_jR_j(d_j\mathbf1)                      \tag{7.7b}
+\]
+
+produces every harmonic column \(q\) with \(Pq=q\). The harmonic space has
+dimension \(c\); the global constants form only its one-dimensional diagonal
+subspace. For the representative-normalized solution define the finite
+certificate size
+
+\[
+  \Omega_{\mathbf r}(P,g)=\operatorname{osc}(h)
   =\max_{i\in U}h_i-\min_{i\in U}h_i.                 \tag{7.8}
 \]
 
-No uniform bound on \(\Omega(P,g)\) over the whole positive simplex is needed.
-Only its finiteness at the two fixed laws matters.
+No uniform bound on \(\Omega_{\mathbf r}(P,g)\) over the whole positive simplex
+is needed. Only its finiteness at the two fixed laws matters. A different
+choice of class gauges changes \(h\) by a harmonic column and can change its
+oscillation, but it does not change the exact boundary identity below: for
+every harmonic \(q\),
+
+\[
+ (\xi-\mu_H)q=\xi q-\xi P^Hq=0.                       \tag{7.9}
+\]
+
+Thus the identity is gauge invariant, while the displayed numerical constant
+belongs to the stated representative gauge. The protected-segment Doeblin
+construction in the D5 note supplies a separate explicit uniformly bounded
+choice of gauges; the tree route used here needs only the finiteness of the two
+fixed certificates.
 
 ## 8. Exact finite-horizon boundary and contradiction
 
@@ -497,15 +546,15 @@ Both \(\xi h\) and \(\mu_Hh\) are convex combinations of the coordinates of
 
 \[
  \boxed{
- |b_Hg-\Pi_g|\le\frac{\Omega(P,g)}H.}                 \tag{8.4}
+ |b_Hg-\Pi_g|\le\frac{\Omega_{\mathbf r}(P,g)}H.}     \tag{8.4}
 \]
 
 Apply this separately to \(p^0\) and \(p^\lambda\), and put
 
 \[
- \Omega_0=\Omega(P(p^0),g),
+ \Omega_0=\Omega_{\mathbf r}(P(p^0),g),
  \qquad
- \Omega_1=\Omega(P(p^\lambda),g).                    \tag{8.5}
+ \Omega_1=\Omega_{\mathbf r}(P(p^\lambda),g).        \tag{8.5}
 \]
 
 The common scalar packet gives
@@ -565,27 +614,30 @@ Use the C5 literal Shannon reverse-hierarchy machine with estimation accuracy
 \[
  u=\min(1,\varepsilon/3),
  \qquad
+ R=\left\lceil\log_2 n\right\rceil,
+ \qquad
  \ell=\left\lceil\log_2(1/\delta)\right\rceil,         \tag{9.1}
 \]
 
-and choose a positive dyadic \(\alpha_0\) with
+and choose the power of two
 
 \[
-  \frac{u}{256}<\alpha_0\le\frac{u}{128}.             \tag{9.2}
+ d_0=2^{\lceil\log_2(128/u)\rceil},
+ \qquad
+ \frac{u}{256}<\frac1{d_0}\le\frac{u}{128}.           \tag{9.2}
 \]
 
-The explicit inventory in the written source gives the conservative bound
+The exact C5 allocation and its written estimate give
 
 \[
  S_{\rm up}
- \le 2916\cdot16384\,n\alpha_0^{-7}(\ell+3)^2
-      +1+\frac n{\alpha_0},                           \tag{9.3}
+ \le88\cdot16384\,n d_0^6(\ell+3)^2+Rd_0+1,          \tag{9.3}
 \]
 
 and expected completion time
 
 \[
- T_*\le2048\,n\alpha_0^{-3}(\ell+3).                 \tag{9.4}
+ T_*\le640\,n d_0^3(\ell+3).                         \tag{9.4}
 \]
 
 At every deterministic ordinary time
@@ -608,7 +660,9 @@ On the successful-estimation event, the null estimate is at least
 promises. No state or transition is added. At fixed parameters, (9.3)--(9.4)
 are \(O(n)\).
 
-The C5 kernel receipt verifies finite complete-trial normalization, ranked
+The earlier 20261209 manuscript used a different, looser Cartesian inventory;
+its constants are not substituted for (9.3)--(9.4). The C5 kernel receipt
+verifies finite complete-trial normalization, ranked
 concatenation, literal finite-state coding, scaled ordinary-time risk, and the
 BOS-shaped compiler in its exact recorded scope. It does not promote the real
 entropy coin, Hoeffding, Markov, or the complete schedule beyond the written
@@ -644,8 +698,9 @@ row, must be preserved.
  U=\{0,1,\ldots,d\},                                   \tag{10.1}
 \]
 
-where state \(0\) is a hub. The input alphabet consists of one distinguished
-fixed atom, active tail symbols \(1,\ldots,d\), and one slack tail symbol.
+where state \(0\) is a hub and is the predetermined initial state. The input
+alphabet consists of one distinguished fixed atom, active tail symbols
+\(1,\ldots,d\), and one slack tail symbol.
 Fix a tail mass \(0<w<1\), and parameterize the positive fixed-atom slice by
 
 \[
@@ -863,7 +918,8 @@ formal obligations are:
   symbol-mixture matrices;
 * the real affine chart and rank-refined Caratheodory step;
 * the entropy identities and strict dyadic selection;
-* the real harmonic--Poisson existence adapter;
+* the real harmonic--Poisson existence adapter, including the \(c\)-dimensional
+  harmonic gauge space and a representative-normalized Poisson certificate;
 * the limsup cutoff composition; and
 * the affine-feature sharpness theorem, including the star-chain stationary
   formula and strict midpoint identity.

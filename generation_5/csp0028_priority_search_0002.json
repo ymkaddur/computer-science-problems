@@ -1,0 +1,45 @@
+{
+    "receipt_id":  "G5-CSP0028-PRIORITY-SEARCH-0002",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "recorded_utc":  "2026-12-10T09:34:45.6947922Z",
+    "assessment_date":  "2026-12-10",
+    "exact_question":  "Finite-state iid testing of H(p)=alpha log_2 n versus H(p)\u003c=alpha log_2 n-epsilon under the BOS pointwise ordinary-time limsup contract.",
+    "primary_problem_source":  {
+                                   "title":  "Memory Complexity of Estimating Entropy and Mutual Information",
+                                   "doi":  "10.1109/TIT.2025.3547871",
+                                   "arxiv":  "2406.06312v3",
+                                   "section":  "VII"
+                               },
+    "searched_channels":  [
+                              "arXiv exact and subject queries through available 2026 index",
+                              "IEEE primary record and DOI metadata",
+                              "DBLP author and topic records",
+                              "official publication pages for Tomer Berg, Or Ordentlich, and Ofer Shayevitz",
+                              "OpenReview title/subject search",
+                              "closest finite-memory uniformity and bias-estimation primary sources",
+                              "constant-space entropy-estimation primary comparators"
+                          ],
+    "new_comparator":  {
+                           "title":  "Memory Constrained Adversarial Hypothesis Testing",
+                           "authors":  [
+                                           "Malhar A. Managoli",
+                                           "Vinod M. Prabhakaran"
+                                       ],
+                           "arxiv":  "2605.12063",
+                           "relationship":  "Different adaptive adversarial sampling model; not the iid Shannon-entropy promise."
+                       },
+    "matching_later_primary_theorem_found":  false,
+    "result_scope":  "TARGETED_COMPARISON_UPDATED",
+    "exhaustive_priority_status":  "NOT_CLOSABLE_WITH_AVAILABLE_EVIDENCE",
+    "blockers":  [
+                     "No complete subscription citation-graph coverage.",
+                     "No access to all unpublished, submitted, withdrawn, or differently titled contemporaneous manuscripts.",
+                     "No exhaustive multilingual and thesis coverage.",
+                     "No identity-level human contribution/disclosure review.",
+                     "No independent expert equivalence review of all near matches."
+                 ],
+    "novelty_claimed":  false,
+    "dossier":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+    "maturity_effect":  "NONE"
+}

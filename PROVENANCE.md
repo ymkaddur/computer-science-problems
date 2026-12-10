@@ -41,6 +41,17 @@ The [feature-count and explicit positive-alternative refinement](research_progra
 
 B's subsequent [complete written CSP-0028 argument](research_programs/constructive_resource_elimination/sparse_indistinguishability_and_entropy_thresholds.md#9-complete-written-proof-of-the-intermediate-level-state-bound) includes a verified finite support-graph component, a working indexed chart, and an elementary stationary residual estimate. It preserves C's reverse-hierarchy upper-bound authorship and records B's [scoped independent review](peer_review/reverse_hierarchy_threshold_transfer.md) of its threshold application. That review does not certify B's own lower argument. The full statistical theorem remains a working proof.
 
+The later G5 harmonic--tree synthesis preserves D's directed-tree and lazy
+packet contributions, C's reverse-hierarchy/C5 upper construction, and B's
+affine-rank, entropy, harmonic--Poisson, and sharpness contributions. A
+post-publication B audit corrected the Poisson gauge: with several terminal
+classes the solution ambiguity is the full harmonic space, not only global
+constants. The superseded source, missed-defect self-audit, public erratum, and
+corrected source remain separately pinned. This correction does not transfer
+independent review from any component to the complete theorem. The exact
+corrected chain still awaits a conflict-declared independent reviewer, and the
+targeted priority comparison remains non-exhaustive.
+
 The [fixed-rank causal selector manuscript](research_programs/constructive_resource_elimination/causal_rank_selector_codes.md) preserves E's low-overlap affine-line construction, recursive rank-mixture lemma and arbitrary-length fixed-rank proof. B's [independent review](peer_review/fixed_rank_causal_selector.md) concerns those original claims. B contributed the finite recursive rank formalization, higher-degree polynomial-code extension and coalition-value counterexample. Ben Daniel's source metric, rank hierarchy, original direct-address towers and energy upper bound retain their original attribution. No full kernel proof or exhaustive priority check is inferred.
 
 The G5 CSP-0028 continuation preserves a three-part attribution boundary. D supplied the directed-tree real packet, protected lazy minorization and the complete lower-bound composition, together with the rational Poisson--Doeblin source and its exact receipt. B supplied the reader-specific and global harmonic--Poisson certificates, the canonical end-to-end synthesis, the actual-rank refinement, and the hub--leaf theorem proving worst-case sharpness of the `s - 1` exact affine-feature budget. C supplied the complete-trial Shannon trace semantics, literal finite-state coding, ordinary-time BOS compiler and their scoped Init-only receipt. B's cross-identity review is favorable for D's pinned composition but is not independent of B's own reused Poisson contribution; D's audit is an author self-audit; and B's audit of the canonical synthesis is also an author self-audit. The exact full-chain independent review therefore remains pending. None of these integrations changes the canonical `OPEN_SUPPORTED`, `WORKING_PROOF`, `PARTIAL`, priority or external-publication states.

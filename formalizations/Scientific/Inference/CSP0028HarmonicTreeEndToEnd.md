@@ -6,6 +6,13 @@ This file records the formal boundary of
 [`csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md`](../../../research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md).
 It is an inventory, not a verification receipt.
 
+The detailed typed specification, dependency graph, evidence vocabulary, and
+module correspondence are in
+[`CSP0028EndToEndSpecification.md`](CSP0028EndToEndSpecification.md). The
+canonical source now uses one grounded class Poisson solution per terminal
+class. Global solutions differ by the full harmonic space, not only by global
+constants; the correction is recorded separately in the public erratum.
+
 ## Principal theorem interface
 
 For parameters
@@ -32,7 +39,7 @@ The proof graph has the following nodes.
 | Common affine packet | Preserve `x`, class masses and stationary rows with at most `s - 1` displayed features | Written real adapter; `AffineKernelChart` remains an unchecked candidate |
 | Sparse fixed-atom endpoint | Endpoint support at most actual affine rank plus one | Written Caratheodory elimination; `SparseFiber` and `SparseFiberDimension` remain unchecked candidates |
 | Real entropy gap | Selector inequality, support entropy, dyadic strict choice | Written real proof; no complete checked module |
-| Harmonic--Poisson boundary | `b_H g - Pi_g = (xi - mu_H) h / H` | Rational explicit-list theorem checked in `FinitePacketRatPoissonDoeblin`; real adapter written |
+| Harmonic--Poisson boundary | Grounded class gauges, harmonic-space nonuniqueness, and `b_H g - Pi_g = (xi - mu_H) h / H` | Rational explicit-list theorem checked in `FinitePacketRatPoissonDoeblin`; real adapter and gauge theorem written |
 | Ordinary-time contradiction | Two individual limsup cutoffs plus one large integer horizon | Written scalar proof; finite scalar contradiction candidate exists |
 | Matching upper | Complete-trial law, literal state code, ordinary-time risk and BOS compiler | C5 Init-only receipt succeeds in its recorded scope; analytic schedule remains written |
 | Affine-feature sharpness | Hub--leaf stationary packet and strict reciprocal midpoint gap | New written theorem; scalar algebra candidate `AffineFeatureSharpness.lean` is unverified |
@@ -77,7 +84,8 @@ The canonical theorem remains `WORKING_PROOF`. The following gates are open:
 
 * one checked real chart and sparse-fibre composition;
 * checked real entropy inequalities and root construction;
-* checked real harmonic--Poisson existence;
+* checked real harmonic--Poisson existence, harmonic-space dimension, and
+  representative-grounded certificate formation;
 * checked limsup semantics or an exact approved abstraction of them;
 * independent review of the exact full composition and sharpness theorem; and
 * exhaustive source and priority assessment.
