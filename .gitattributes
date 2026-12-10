@@ -13,3 +13,5 @@ formalizations/Scientific/Inference/FinitePacketRatCore.lean text eol=lf
 formalizations/Scientific/Inference/FinitePacketRatAbsCore.lean text eol=lf
 formalizations/Scientific/Inference/FinitePacketOccupationRatCore.lean text eol=lf
 formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean text eol=lf
