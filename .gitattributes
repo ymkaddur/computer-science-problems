@@ -18,6 +18,7 @@ formalizations/Scientific/Inference/FinitePacketRatChart.lean.check.log binary
 formalizations/Scientific/Inference/FinitePacketRatHorizon.lean.check.log binary
 formalizations/Scientific/Inference/FinitePacketRatEntropy.lean.check.log binary
 formalizations/Scientific/Inference/FinitePacketRatReader.lean.check.log binary
+formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.check.log binary
 
 # The adjacent receipts hash LF source bytes. Preserve those exact bytes on
 # Windows checkouts while retaining normal textual diffs.
@@ -38,5 +39,8 @@ formalizations/Scientific/Inference/FinitePacketRatHorizon.lean text eol=lf
 formalizations/Scientific/Inference/FinitePacketRatEntropy.lean text eol=lf
 formalizations/Scientific/Inference/FinitePacketRatReader.lean text eol=lf
 formalizations/Scientific/Inference/FinitePacketRatTemporalCutoff.lean text eol=lf
+formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.lean text eol=lf
+formalizations/Scientific/Inference/CSP0028RealAsymptoticAdapters.lean text eol=lf
+formalizations/Scientific/Inference/CSP0028ThresholdTransferCore.lean text eol=lf
 formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean text eol=lf
 formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean text eol=lf

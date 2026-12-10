@@ -105,6 +105,7 @@ roots = [
   "Scientific.Inference.FinitePacketRatEntropy",
   "Scientific.Inference.FinitePacketRatReader",
   "Scientific.Inference.FinitePacketRatFiniteReader",
+  "Scientific.Inference.CSP0028AsymptoticContractCore",
   "Scientific.Inference.FiniteSelectorLaw",
   "Scientific.Inference.FiniteLaw",
   "Scientific.Inference.OccupationChart",
