@@ -1,6 +1,6 @@
 # Complete minimum-factor theorem for mixed-characteristic finite chain rings
 
-Researcher A, generation 3, 9 December 2026. **MATHEMATICAL THEOREM IN THE SUPPLIED EFFECTIVE-DVR MODEL.** This note composes the decision and constructor manuscripts into one statement. It relies on the cited established finite-chain range theorem and Beli's integral dyadic isometry and representation theorems. The complete proof chain at pinned commit `27e2dbb` received favorable independent scoped written review; this revision incorporates the resulting corrections and adds checked transport/recovery interfaces without changing that chain. Priority assessment, full local-field formalization and canonical certification remain pending; no registry status follows from this manuscript alone.
+Researcher A, generation 3, 9 December 2026; constructive audit integrated 10 December 2026. **MATHEMATICAL THEOREM IN THE SUPPLIED EFFECTIVE-DVR MODEL.** This note composes the decision and constructor manuscripts into one statement. It relies on the cited established finite-chain range theorem and Beli's integral dyadic isometry and representation theorems. The complete proof chain at pinned commit `27e2dbb` received favorable independent scoped written review. The later [certified finite-jet and constructive closure audit](certified_jet_and_constructive_closure_audit.md) corrects the outer precision maximum, supplies an arbitrary-rank certified Smith recursion, and audits the full composition without changing the theorem's input domain. The [integrated four-width theorem](integrated_four_width_theorem.md) records the exact fixed-width equivalence, the four mutually exclusive minimum cases, both quotient directions and the complete-table corollary in one place. Priority assessment, full local-field formalization and canonical certification remain pending; no registry status follows from this manuscript alone.
 
 ## 1. The theorem
 
@@ -17,6 +17,13 @@ For numerical parameters `q,e`, its bit cost has the form
     g(q,e) poly(N,L,H,output size),
 
 where `H` is the encoding length of the supplied effective presentation and input entries. The polynomial exponent is independent of `q,e`. This is a fixed-parameter statement in the numerical residue size and ramification, not a polynomial bound uniform in their binary encodings. Recovering an effective DVR presentation from an arbitrary abstract ring encoding is outside the theorem. The result is unconditional for inputs already supplied in this model; it does not silently assume an algorithm that converts every possible ring encoding into this presentation.
+
+For complete addition and multiplication tables, the separate
+[table-to-jet theorem](effective_table_to_dvr_jet.md) now constructs the
+required presentation, quotient isomorphism and local invariant package without
+an oracle. Consequently the theorem below has an unconditional complete-table
+corollary. A polynomial claim for a different succinct encoding still requires
+that encoding and its output contract to be specified.
 
 ## 2. Exact proof graph
 
@@ -75,20 +82,32 @@ The remaining large unimodular identity-isometry problem is reduced without a di
 
 ### H. Fixed precision and pullback
 
-Let `lambda_0` be the largest elementary-divisor valuation of the selected nonzero lift and let `P=max(L,2e+1)`. Every integral intermediate lattice lies between the initial lattice and its dual; hence every current inverse denominator and every Smith exponent of the inclusion is at most `lambda_0`. Set
+Let `lambda_0` be the largest elementary-divisor valuation of the selected nonzero lift, put `kappa=2e+1`, and let `P=max(L,kappa)`. Every integral intermediate lattice lies between the initial lattice and its dual; hence every current inverse denominator and every Smith exponent of the inclusion is at most `lambda_0`. The reconstruction-only budget was
 
-    M=max(P,lambda_0+2e+1),
-    K=M+2lambda_0.
+    M=max(P,lambda_0+kappa),
+    K_rec=M+2lambda_0.
 
-Store the chosen initial lift and the inclusion matrix at precision `K`. At every step recover the current Gram from the original Gram by modular Smith form. After the unit factors are removed, the diagonal equation is `G0_ij=pi^(h_i+h_j)G_ij`; exact entrywise recovery and its finite-precision version are checked in `DiagonalGramRecovery`. Entrywise division loses at most `2lambda_0` digits, while approximation of the inclusion loses at most one inverse-denominator block. The budget inequalities are checked in `PrecisionBudget`.
+The complete constructor also charges the terminal full-precision correction and the finite invariant tables. Define
 
-Only the first `L` digits of the lift are prescribed by the finite input. The algorithm chooses honest higher digits and computes that chosen lift to `K`; stabilization proves that nonambiguous choices with the same prescribed residue are integrally isometric. No hidden canonical local-field digits are assumed.
+    T(P)=kappa       if P=kappa,
+         P+kappa     if P>kappa,
+
+    B=max(kappa+e,2e+3),
+    J=max(K_rec,T(P),B).
+
+Store the chosen initial lift and the inclusion matrix at precision `J`. At every step form a certified arbitrary-rank modular Smith decomposition and use the first `K_rec` digits to recover the current Gram modulo `pi^M` from the original Gram. After the unit factors are removed, the diagonal equation is `G0_ij=pi^(h_i+h_j)G_ij`; exact entrywise recovery and its finite-precision version are checked in `DiagonalGramRecovery`. Entrywise division loses at most `2lambda_0` digits, while approximation of the inclusion loses at most one inverse-denominator block. Terminal and invariant computations form their additional digits on stable representatives, so they do not pay the Smith loss again. `PrecisionBudget` checks the reconstruction inequalities; the finite-jet audit proves the Smith recursion and the outer maximum above.
+
+Since `lambda_0<=L-1`, the audit proves
+
+    J <= 3L+2e-2.
+
+Thus a certified jet modulo `pi^(3L+2e)` suffices for the entire chain with two digits of slack. Only the first `L` digits of the lift are prescribed by the finite input. The algorithm chooses honest higher digits and computes that chosen lift inside this finite jet; stabilization proves that nonambiguous choices with the same prescribed residue are integrally isometric. No hidden canonical local-field digits are assumed.
 
 At the terminal state multiply the factor by the recorded inclusion, restore zero rows, and undo the original finite congruence. Reduction modulo `pi^L` gives the requested factor of `A`.
 
 ### I. Complexity and minimality
 
-The compatible-lift state count and terminal searches depend only on `q,e` and `delta<=3`. The orbit list has size at most `r F(q,e)`. There are at most `O(rL)` accepted enlargements, each testing that parameter-multiplied linear-size list with one direct Beli representation test per candidate. Arithmetic uses fixed precision `K=O(L+e)` in the finite-chain application. Matrix operations, output formation and verification are polynomial in `N,L,H` and output size. The constructed width is minimum by Part D and the checked `MinimumSaturationConstructor` composition theorem.
+The compatible-lift state count and terminal searches depend only on `q,e` and `delta<=3`. The orbit list has size at most `r F(q,e)`. There are at most `O(rL)` accepted enlargements, each testing that parameter-multiplied linear-size list with one direct Beli representation test per candidate. Arithmetic uses fixed precision `J=O(L+e)` in the finite-chain application. Matrix operations, output formation and verification are polynomial in `N,L,H` and output size. The constructed width is minimum by Part D and the checked `MinimumSaturationConstructor` composition theorem.
 
 ## 3. External theorem hypotheses discharged
 
@@ -123,11 +142,14 @@ is the reason the polynomial exponent below is independent of `q,e`.
 
 With these operations formed, the algorithm has the following charged costs.
 
-1. Finite symmetric Jordan elimination and every modular Smith decomposition use
+1. Finite symmetric Jordan elimination and every certified modular Smith decomposition use
    polynomially many row/column operations in `N` or `r` at precision at most
-   `K=O(L+e)`. The algorithms form and store every basis matrix `Q`, its inverse
+   `J=O(L+e)`. The algorithms form and store every basis matrix `Q`, its inverse
    modulo the required precision, and the unit Smith factors `U,V`. Pivot
-   valuations and exact divisions are verified before use.
+   valuations and exact divisions are verified before use. The arbitrary-rank
+   recursion selects a least-valued entry, clears its row and column with explicit
+   quotient witnesses, and recurses on a residual whose pivot valuations cannot
+   decrease.
 2. Unit squareclasses, relative defects and Hilbert symbols are precomputed from
    sets of size `q^(O(e))`. These are the only exhaustive local-field tables.
    Their size belongs to `g(q,e)`, never to the polynomial exponent in `N,L,H`.
@@ -140,7 +162,7 @@ With these operations formed, the algorithm has the following charged costs.
 5. Saturation performs at most `floor(v(det G_0)/2)<=r(L-1)/2` accepted steps.
    Each round tests at most `rF(q,e)` residue representatives. Every candidate
    uses one integrality check from the pairings modulo `pi^2`, one inclusion
-   update at precision `K`, one Smith recovery, and one direct representation
+   update at precision `J`, one Smith recovery, and one direct representation
    test; it does not rebuild the compatible-lift dynamic program. Rational
    complement tests have dimension at most three initially and one in the
    prefix conditions. Determinants and Hasse invariants may be updated
@@ -150,12 +172,30 @@ With these operations formed, the algorithm has the following charged costs.
    dimension at most `3q^(2e+1)`. All terminal enumerations therefore belong to
    `g(q,e)`. Each successful primitive or square correction doubles its excess
    precision, so lifting to output precision uses `O(log L)` correction rounds
-   with scratch precision `P+O(e+lambda_0)=O(L+e)`.
+   with the explicit reserve `T(P)` included before the Smith-denominator loss in
+   `J=O(L+e)`.
 7. The returned factor has at most `r+3<=N+3` columns. Forming, pulling back and
    directly checking its Gram matrix is polynomial in the encoded output size.
 
 Thus the polynomial exponent is uniform in `N,L,H`; every nonuniform local
 enumeration is isolated in the computable multiplier `g(q,e)`.
+
+### Complete-table corollary
+
+Let `n=|R|` and supply the complete operation tables of `R`. The companion
+construction forms the certified jet and local invariant tables in
+
+    O(n^13 poly(log n))
+
+bit operations under a coarse absolute bound. Substitution into the present
+algorithm gives a total bound
+
+    O(n^13 poly(log n))
+      + g(q,e) poly(N,L,log n,output size).
+
+This removes the presentation oracle in the complete-table model. It does not
+make `g(q,e)` polynomial when the numerical parameters grow, and it does not
+claim polynomial time in an unspecified shorter encoding.
 
 ## 5. Exceptional dyadic and boundary cases
 
@@ -184,6 +224,6 @@ enumeration is isolated in the computable multiplier `g(q,e)`.
 
 ## 6. Formal and review boundary
 
-Kernel-checked interfaces now cover exact Gram correction, finite precision schedules, extended defect-threshold products and cosets, alternating-invariant arithmetic, the concrete integral six-copy matrix identity and its residue action, legal multiplicity compression, conditional one-generator extension transport from supplied decompositions, strict saturation with a two-unit drop, exact diagonal Smith recovery, fixed precision arithmetic, protected reduction composition and minimum-width transfer. They do not formalize local fields, the formation algorithm for Smith form, Beli's theorems, distant-scale graph matrices or the bounded terminal searches.
+Kernel-checked interfaces now cover exact Gram correction, finite precision schedules, extended defect-threshold products and cosets, alternating-invariant arithmetic, the concrete integral six-copy matrix identity and its residue action, legal multiplicity compression, conditional one-generator extension transport from supplied decompositions, strict saturation with a two-unit drop, exact diagonal Smith recovery, fixed precision arithmetic, protected reduction composition and minimum-width transfer. The integrated audit closes arbitrary-rank Smith formation and the global jet accounting at written algorithmic level. It does not turn them into one kernel-checked declaration, and it does not formalize local fields, Beli's theorems, distant-scale graph matrices or the bounded terminal searches.
 
 The earlier decision revision received a favorable scoped B review. E independently reviewed the combined good-BONG, Beli-specialization, finite-table, typed-representative, orbit, terminal and precision chain favorably; the exact scope is recorded in [`peer_review/csp0019_complete_minimum_factor.md`](../../peer_review/csp0019_complete_minimum_factor.md). F independently identified the dyadic obstruction to normalized Hadamard shortcuts, which is incorporated as a theorem boundary. These records establish written-proof scrutiny, not full formal verification, priority or canonical certification.
