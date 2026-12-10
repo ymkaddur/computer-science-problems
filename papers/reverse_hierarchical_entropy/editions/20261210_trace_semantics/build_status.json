@@ -1,0 +1,16 @@
+{
+  "edition": "20261210_trace_semantics",
+  "status": "PDF_PENDING",
+  "pdf_build_attempted": false,
+  "reason": "The authorized mathematical kernel check was the necessary computation in this round. A separate PDF build was not mathematically necessary and was not started merely for cosmetic completion.",
+  "source": "main.tex",
+  "requirements_before_build": [
+    "single shared compute lease acquired atomically",
+    "same 768 MiB whole-job memory ceiling",
+    "one thread, zero swap, at most 28 seconds wall and CPU",
+    "minimum sequential TeX passes only",
+    "exact source/PDF hash and embedded-font/reference receipt"
+  ],
+  "matching_pdf_exists": false,
+  "stale_pdf_reused": false
+}

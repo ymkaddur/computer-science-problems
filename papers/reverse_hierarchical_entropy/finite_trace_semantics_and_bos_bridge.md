@@ -733,7 +733,28 @@ The mathematical closure above does not rely on:
 
 The complete-trial law follows from the trace weights (3.4), finite concatenation from Lemma 4.1, state finiteness from the explicit disjoint allocation (5.5), and the BOS bridge from the transition rows themselves.
 
-The remaining obligations are evidentiary rather than missing mathematical implications in this chain: encode this proof in a compatible kernel environment, obtain independent mathematical and model-alignment review, complete the priority search, and publish a matching typeset edition and build receipt. The earlier broad signed-partition statement remains a separate open theorem.
+### 9.1 Init-only kernel coverage
+
+Two accompanying Lean 4.33.1 modules now kernel-check the finite core without importing Mathlib probability, `Fintype.card`, a measure library, or the external BOS formalization:
+
+1. `FiniteTraceKernel.lean` checks the deterministic execution of complete selected-parent traces, including every rejection self-loop, the accepted/one counter invariant, the terminal private bit and exact ordinary trace length. It also checks a generic normalized finite-law calculus after the written first-hit reduction, finite ranked product factorization, the exact remaining-trial decrement, and scaled terminal-plus-tail risk inequalities.
+2. `LiteralStateBOS.lean` checks an explicit list code with decode-after-encode, the triangular count
+   \[
+   |\mathcal T_m|=m(m+1)/2,
+   \]
+   the literal heterogeneous hierarchy slot count, compilation to `Fin S`, and exact simulation of a semantic binary-private-coin transition and fixed decoder on the compiled carrier.
+
+The bounded receipt `G5-C5-CSP0008-KERNEL-0001` records exit code zero under one thread, 768 MiB internal and cgroup memory limits, no swap, 27 seconds CPU and 28 seconds wall time. None of its checked declarations depends on `sorryAx`. The exact declaration-to-proof map and the axiom lists are preserved in the edition's formalization-scope record and receipt.
+
+This is component verification, not an end-to-end formal certificate of Theorem 1.1. The kernel does not yet instantiate the abstract weight algebra with nonnegative real probabilities, sum the countably many rejection gaps, formalize the entropy coin `h(k/m)`, prove the plug-in bias or Hoeffding/Markov inequalities as probability theorems, construct the complete concrete layer schedule in one Lean object, or express the final topological limsup. Those links remain complete written arguments in Sections 3--8 and explicit certification debts.
+
+The remaining obligations are therefore separated as follows:
+
+- **written mathematics:** Theorem 1.1 and its Shannon-only proof chain are complete at the stated scope;
+- **kernel code:** the finite structural core above is checked, while the real-probability and analytic adapters remain unencoded;
+- **certification:** independent mathematical/model review, a comprehensive priority assessment, a matching typeset PDF/build receipt and canonical adjudication remain pending.
+
+The earlier broad signed-partition statement remains a separate open theorem.
 
 ## References
 

@@ -1,15 +1,22 @@
 # Finite-trace semantics supplement — 10 December 2026
 
-[Mathematical source](../../finite_trace_semantics_and_bos_bridge.md)
+[Mathematical source](../../finite_trace_semantics_and_bos_bridge.md) ·
+[Formalization scope](formalization_scope.md) ·
+[Priority and provenance](priority_and_provenance.md) ·
+[Kernel receipt](../../verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json) ·
+[Publication manifest](publication_manifest.json)
 
-Status: `SOURCE_ONLY`; matching PDF and build receipt are `PDF_PENDING`. The source has not received independent mathematical review or an end-to-end kernel check.
+Status: `WORKING_PROOF`, `KERNEL_CHECKED_CORE`, `PDF_PENDING`. The complete Shannon-only argument is written; two `Init`-only modules have a successful bounded kernel receipt. The real-probability/analytic adapters, independent review, exhaustive priority assessment and canonical adjudication remain pending.
 
 This edition isolates the Shannon single-tree closure of the complete-trial law, finite concatenation, exact allocated state cardinality, reachable no-wrap invariant, deterministic ordinary-time risk, and direct alignment with the Berg--Ordentlich--Shayevitz finite-state model. It deliberately does not restate the broader signed-partition theorem from the earlier working manuscript.
 
 The source uses a nonnegative finite-trace semantics rather than the PMF, measure, finite-cardinality, and external model imports that blocked earlier formal integration. Its primary external dependency is the model and lower bound in Berg, Ordentlich and Shayevitz, arXiv:2406.06312v3, equations (1)--(3) and Theorem 2, equation (7). Hoeffding's bounded-sum inequality is used for the layer risk.
 
-| Source | Git blob | SHA-256 |
-|---|---|---|
-| `finite_trace_semantics_and_bos_bridge.md` | `cfb4e0cacb96e17c0a1c51d29b9e49378d1d0048` | `11c51e7543ed61e9778e3151b8aa86b8aef9a563617a919cf6b9f95e6b3a6a53` |
+The checked core consists of:
 
-The canonical CSP-0008 status remains unchanged pending independent review, formal verification, priority assessment, and canonical integration.
+- `formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean`, covering deterministic complete traces, finite normalized laws, ranked concatenation and scaled ordinary-time risk; and
+- `formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean`, covering the explicit finite code, triangular cardinality, heterogeneous hierarchy slots and the Fintype-free BOS-shaped transition lift.
+
+Exact Git blobs and SHA-256 values are recorded in the publication manifest. The source-only TeX audit is in `tex_static_check.json`; `build_status.json` records that no PDF build was attempted and no stale PDF was reused.
+
+No PDF was built because a PDF build was not mathematically necessary for the kernel step and no separate bounded build was consumed. The canonical CSP-0008 status remains unchanged pending independent review, completion of the analytic formal adapters, priority assessment, matching PDF provenance and canonical integration.
