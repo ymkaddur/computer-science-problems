@@ -18,8 +18,8 @@
     "predecessor_snapshot_manifest_sha256":  "0A30DC3ED08E03B60B135C8B39EC7FAF4A0403569E17813159207EA9E25AC295",
     "portfolio_state":  "RECONCILED_WORKTREE: 107 candidate records; 84 OPEN_SUPPORTED; 85 stable IDs; 22 unassigned candidates. Public 74, intermediate 80 and final 84 are successive versions, not additive totals.",
     "papers_state":  "38 PAP records editorially MATCHED_AND_REGISTERED; proof, Lean, review, priority, authorship and external-publication states preserved independently.",
-    "updated_utc":  "2026-12-10T09:15:10.3402508Z",
-    "status":  "INTEGRAL_CSP0028_CONTINUATION_VALIDATED_READY_FOR_PUBLICATION",
+    "updated_utc":  "2026-12-10T09:15:47.3744901Z",
+    "status":  "INTEGRAL_CSP0028_CONTINUATION_PREPUBLICATION_VALIDATED",
     "integration_commit":  "f0d0e2896350241a7e51690faac730a6d8117c7a",
     "problem_registry_sha256":  "ccd047f2f1f58b3d9eada5c32daf54141a338a879dbc8ac788b8c809232301b0",
     "papers_registry_sha256":  "56ff570ddd89a179c053137e7dac6ffa98dbe0ee3af6d323acb68ab5722b9f00",
@@ -71,5 +71,8 @@
                                             "D5 finite-tree and lazy-minorized lower composition",
                                             "B5 harmonic-Poisson boundary and affine-feature sharpness",
                                             "C5 complete-trial literal BOS compiler and scoped Init-only receipt"
-                                        ]
+                                        ],
+    "prepublication_head_commit":  "da6f6831be9e23b6c9e57a03d548515e6c66a203",
+    "integral_prepublication_validation_receipt":  "generation_5/reconciliation_validation_0009.json",
+    "integral_prepublication_validation_sha256":  "790171233e197399060237481b3d1e9c1518ae3ffee0813768069bc6d0b0c0a9"
 }
