@@ -1,0 +1,68 @@
+{
+    "status":  "KERNEL_VERIFIED_RATIONAL_COMMON_PACKET_CHART",
+    "source":  "formalizations/Scientific/Inference/FinitePacketRatChart.lean",
+    "source_sha256":  "A996E16A2937D9506C47AFEC66C5927F375854738AE99330ECE2198C8C967FF",
+    "toolchain":  "leanprover/lean4:v4.33.1",
+    "imports":  [
+                    "Init",
+                    "Scientific.Inference.FinitePacketRatStationary"
+                ],
+    "dependencies":  {
+                         "FinitePacketRatStationary.lean":  "F5EA318174CF8EAF8999DEF19E6A7F004D471A50760F3D83D96D6D82BF1CE086",
+                         "FiniteReachability.lean":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
+                         "FinitePacketListSumCore.lean":  "F6AA7770233A4258D2D9971C6391EB589373E5CDEB6F8DD09F2AEF85E7605BFB"
+                     },
+    "declarations":  {
+                         "rat_chart_preserves_packet":  [
+                                                            "propext",
+                                                            "Classical.choice",
+                                                            "Quot.sound"
+                                                        ],
+                         "common_packet_chart_preserves":  [
+                                                               "propext",
+                                                               "Classical.choice",
+                                                               "Quot.sound"
+                                                           ],
+                         "packetFeatureValue_affine":  [
+                                                           "propext",
+                                                           "Classical.choice",
+                                                           "Quot.sound"
+                                                       ],
+                         "mixLaw_strictly_positive":  [
+                                                          "propext",
+                                                          "Classical.choice",
+                                                          "Quot.sound"
+                                                      ],
+                         "mixLaw_mass_one":  [
+                                                 "propext",
+                                                 "Classical.choice",
+                                                 "Quot.sound"
+                                             ],
+                         "positive_segment_preserves_packet_features":  [
+                                                                            "propext",
+                                                                            "Classical.choice",
+                                                                            "Quot.sound"
+                                                                        ],
+                         "positive_segment_common_packet_chart":  [
+                                                                      "propext",
+                                                                      "Classical.choice",
+                                                                      "Quot.sound"
+                                                                  ]
+                     },
+    "no_sorryAx":  true,
+    "scope_limit":  "One recurrent class over Rat and explicit finite lists. The common feature-equality packet, base stationary row, transient balance solution, stochastic class-kernel rows, and base chart equations are explicit premises. The theorem proves affine-mixture positivity/mass/features and recovers the omitted representative stationary coordinate from normalization and stochasticity. It is not the Mathlib Real AffineKernelChart theorem, does not construct the sparse endpoint or base stationary row, and does not assemble multiple terminal classes.",
+    "run":  {
+                "started_utc":  "2026-12-09T23:42:39.989757894Z",
+                "finished_utc":  "2026-12-09T23:42:51.279509429Z",
+                "exit_code":  0,
+                "wall_seconds_limit":  28,
+                "memory_bytes":  805306368,
+                "memory_swap_bytes":  0,
+                "threads":  1,
+                "pids_max":  32,
+                "warning_as_error":  true,
+                "lease_released":  true
+            },
+    "log":  "formalizations/Scientific/Inference/FinitePacketRatChart.lean.check.log",
+    "log_sha256":  "8E3F3DD309AE1B0227923013E44430E0D424C806815DC244F0E9F7341BFFE172"
+}

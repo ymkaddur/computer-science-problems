@@ -1,0 +1,38 @@
+{
+  "status": "KERNEL_VERIFIED_RATIONAL_SELECTED_HORIZON_READER_WRAPPER",
+  "source": "formalizations/Scientific/Inference/FinitePacketRatFiniteReader.lean",
+  "source_sha256": "2062148c5caece94831a7395db2c9fd9d56b80181501c10bb79aa49472f0d536",
+  "log": "formalizations/Scientific/Inference/FinitePacketRatFiniteReader.check.log",
+  "log_sha256": "d441a261e38b538c061653739df63c384c20ae205828c3d90c8f087753cd4d46",
+  "raw_log_private": "verification_raw/csp0028_continuation_0003/FinitePacketRatFiniteReader.success.raw.log",
+  "raw_log_sha256": "f7d7deb3cf1aa1cbe1dc3a65e0605bbf70edcd06a17ea28701ef289ee6464603",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_imports": false,
+  "imports": [
+    "Init",
+    "Scientific.Inference.FinitePacketRatHorizon",
+    "Scientific.Inference.FinitePacketRatReader"
+  ],
+  "started_utc": "2026-12-10T09:19:45.434320751Z",
+  "finished_utc": "2026-12-10T09:19:59.904289262Z",
+  "exit_code": 0,
+  "limits": {
+    "wall_seconds": 28,
+    "cpu_seconds": 28,
+    "memory_bytes": 805306368,
+    "memory_swap_bytes": 0,
+    "pids": 32,
+    "threads": 1,
+    "warning_as_error": true,
+    "controller": "systemd-user-cgroup-v2"
+  },
+  "verified_declarations": [
+    "Scientific.Inference.FinitePacketRatFiniteReader.selected_horizon_reader_contradiction"
+  ],
+  "axioms": {
+    "selected_horizon_reader_contradiction": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "sorryAx_absent": true,
+  "lease_acquired_and_released": true,
+  "scope_limit": "Composes the already verified rational integer-horizon selection and scalar reader contradiction. The two mean-decision bounds remain explicit premises; entropy, the affine packet and the limsup-to-cutoff implication are not hidden in this wrapper."
+}

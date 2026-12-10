@@ -1,0 +1,43 @@
+{
+    "status":  "KERNEL_VERIFIED_RATIONAL_QUANTITATIVE_RESIDUAL",
+    "source":  "formalizations/Scientific/Inference/FinitePacketRatResidual.lean",
+    "source_sha256":  "1D0F799389796AD17230BF4D940C208DE70612DE7A51EDCF0BEE912E28796988",
+    "toolchain":  "leanprover/lean4:v4.33.1",
+    "imports":  [
+                    "Init",
+                    "Scientific.Inference.FinitePacketRatStationary"
+                ],
+    "dependencies":  {
+                         "FinitePacketRatStationary.lean":  "F5EA318174CF8EAF8999DEF19E6A7F004D471A50760F3D83D96D6D82BF1CE086",
+                         "FiniteReachability.lean":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
+                         "FinitePacketListSumCore.lean":  "F6AA7770233A4258D2D9971C6391EB589373E5CDEB6F8DD09F2AEF85E7605BFB"
+                     },
+    "declarations":  {
+                         "local_deviation_bound":  [
+                                                       "propext",
+                                                       "Classical.choice",
+                                                       "Quot.sound"
+                                                   ],
+                         "deviation_le_of_paths_to_target":  [
+                                                                 "propext",
+                                                                 "Classical.choice",
+                                                                 "Quot.sound"
+                                                             ]
+                     },
+    "no_sorryAx":  true,
+    "scope_limit":  "Concrete rational scalar residual propagation along finite reverse-edge paths. The local weighted residual inequality is an explicit input; the theorem propagates it to a quantitative finite-horizon bound. It does not derive that local inequality from the full CSP-0028 matrix model and is not a Real instantiation.",
+    "run":  {
+                "started_utc":  "2026-12-09T23:09:07.251938239Z",
+                "finished_utc":  "2026-12-09T23:09:18.704469026Z",
+                "exit_code":  0,
+                "wall_seconds_limit":  28,
+                "memory_bytes":  805306368,
+                "memory_swap_bytes":  0,
+                "threads":  1,
+                "pids_max":  32,
+                "warning_as_error":  true,
+                "lease_released":  true
+            },
+    "log":  "formalizations/Scientific/Inference/FinitePacketRatResidual.lean.check.log",
+    "log_sha256":  "4A217EFD117E69CF455622C3CCC08D7FE8AF79EB34AE8F6F1B708A349F5C985E"
+}

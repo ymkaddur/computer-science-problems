@@ -1,0 +1,15 @@
+'Scientific.Inference.FinitePacketRatEntropy.strict_inner_entropy_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scientific.Inference.FinitePacketRatEntropy.strict_entropy_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+started_utc=2026-12-09T23:41:10.719254600Z
+finished_utc=2026-12-09T23:41:11.030129271Z
+lean_status=0
+source_sha256=23c88b4a3a5b2918d3053ef0a523fe373fdc79c034309a661f222b44dae652b4
+toolchain=leanprover/lean4:v4.33.1
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true
+observed_exit_code=0
+own_lease_released_after_exit=true

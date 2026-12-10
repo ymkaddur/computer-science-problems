@@ -1,0 +1,22 @@
+'Scientific.Inference.FinitePacketRatMachineSemantics.mixedKernel_row_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatMachineSemantics.mixedKernel_support_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatMachineSemantics.mixedKernel_dominance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatMachineSemantics.path_to_lazy_minorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+started_utc=2026-12-10T09:13:30.843622490Z
+finished_utc=2026-12-10T09:13:40.918209073Z
+lean_status=0
+source_sha256=da94d79efd5a59bd759c5ee998fefeca46f55818b37d70ce5424da9ab95000cd
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true

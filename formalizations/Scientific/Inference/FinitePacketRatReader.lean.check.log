@@ -1,0 +1,14 @@
+'Scientific.Inference.FinitePacketRatReader.finite_horizon_reader_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+started_utc=2026-12-09T22:56:25.474292034Z
+finished_utc=2026-12-09T22:56:25.862643203Z
+lean_status=0
+source_sha256=fd8cad5b1cdb183dbe611891303294df4c362f8cd6a20343ce04db44d5a6c3ac
+toolchain=leanprover/lean4:v4.33.1
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true
+observed_exit_code=0
+own_lease_released_after_exit=true

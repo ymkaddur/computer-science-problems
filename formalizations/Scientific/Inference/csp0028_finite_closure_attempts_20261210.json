@@ -1,0 +1,49 @@
+{
+  "status": "DIAGNOSTIC_HISTORY_NOT_VERIFICATION_EVIDENCE",
+  "identity": "QLA_CS_LAB_5_D_20261210",
+  "date": "2026-12-10",
+  "policy": "Each failed attempt used a different source revision or lacked a copied preverified dependency object. No successful command was replayed as recovery; only the changed target source was retried after diagnosis. The single successful path-minorization source was replayed once solely to replace ambiguous orchestration timing with an unambiguous bounded receipt.",
+  "attempts": [
+    {
+      "module": "FinitePacketRatPathMinorization",
+      "outcome": "dependency_object_missing",
+      "diagnostic": "FiniteReachability.olean was not present in the new branch build cache; the exact already verified object was copied from the preserved D4 worktree."
+    },
+    {
+      "module": "FinitePacketRatPathMinorization",
+      "outcome": "dependency_object_missing",
+      "diagnostic": "FinitePacketOccupationRatCore.olean and its transitive rational dependencies were not present; their exact verified objects were copied from B4."
+    },
+    {
+      "module": "FinitePacketRatPathMinorization",
+      "outcome": "changed_source_elaboration_failures",
+      "diagnostic": "Successive source revisions corrected namespace-extension restrictions, explicit zero-sum base cases, exact-length arithmetic and an indicator-list proof. None of those revisions is represented as verified."
+    },
+    {
+      "module": "FinitePacketRatPathMinorization",
+      "outcome": "successful_source_replayed_for_evidence_quality",
+      "source_sha256": "76cfe538dff8d862ba88c7e66030b7d35f9bda0e2f3e978b31228ead8be17118",
+      "diagnostic": "The first successful orchestration timestamps exceeded the requested wall interval although the subprocess was wrapped by timeout. The exact unchanged source was replayed with cached verified dependencies and completed in 14.62 seconds; only that replay is cited by the receipt."
+    },
+    {
+      "module": "FinitePacketRatMachineSemantics",
+      "outcome": "changed_source_elaboration_failures",
+      "diagnostic": "Three source revisions corrected a core-order proof and removed unused arguments required by warning-as-error. The final source alone is verified."
+    },
+    {
+      "module": "FinitePacketRatDoeblinConstruction",
+      "outcome": "changed_source_elaboration_failures",
+      "diagnostic": "Two source revisions corrected the proof that 1-alpha is nonzero and a simplification warning. The final source alone is verified."
+    },
+    {
+      "module": "FinitePacketRatChart",
+      "outcome": "historical_receipt_metadata_repair",
+      "diagnostic": "The historical receipt omitted the final hexadecimal digit in source_sha256. The exact source was checked once under the original limits and a separate recheck receipt was issued; the historical receipt remains untouched."
+    },
+    {
+      "module": "FinitePacketRatTemporalCutoff",
+      "outcome": "changed_source_elaboration_failure",
+      "diagnostic": "The initial source had one finite-prefix decomposition orientation error and a missing namespace opening. The corrected source was checked once and only that source is represented as verified."
+    }
+  ]
+}

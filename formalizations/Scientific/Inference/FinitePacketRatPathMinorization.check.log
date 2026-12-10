@@ -1,0 +1,25 @@
+'Scientific.Inference.FinitePacketRatPathMinorization.uniform_kernelPow_minorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatPathMinorization.kernelPow_row_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatPathMinorization.exit_survival_conservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatPathMinorization.uniform_exit_minorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatPathMinorization.uniform_survival_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+started_utc=2026-12-10T09:21:49.644766081Z
+finished_utc=2026-12-10T09:22:04.265477200Z
+lean_status=0
+source_sha256=76cfe538dff8d862ba88c7e66030b7d35f9bda0e2f3e978b31228ead8be17118
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true
