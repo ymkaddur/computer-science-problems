@@ -86,10 +86,10 @@ def choosePassing {α : Type u} (predicate : α → Prop)
 /-- The four-width selector used after the external `r` through `r+3` range
 theorem has guaranteed that one of the four predicates is true. -/
 def firstAccepted4 (accepted : Nat → Bool) (rank : Nat) : Option Nat :=
-  if accepted rank then some rank
-  else if accepted (rank + 1) then some (rank + 1)
-  else if accepted (rank + 2) then some (rank + 2)
-  else if accepted (rank + 3) then some (rank + 3)
+  if accepted rank = true then some rank
+  else if accepted (rank + 1) = true then some (rank + 1)
+  else if accepted (rank + 2) = true then some (rank + 2)
+  else if accepted (rank + 3) = true then some (rank + 3)
   else none
 
 /-- A successful four-width search records exactly which earlier predicates
