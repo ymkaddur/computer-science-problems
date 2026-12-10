@@ -28,6 +28,8 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Direct finite-state entropy bounds from occupation charts and stopped acquisition](finite_state_entropy_end_to_end.md)
 - [Causal rank separation by low-overlap address codes](causal_rank_selector_codes.md)
 - [Finite algebraic packet formation and horizon separation](finite_horizon_packet_separation.md)
+- [Reader-specific Poisson certificates for finite-horizon separation](finite_reader_poisson_certificate.md)
+- [Harmonic--Poisson boundary certificates for finite-state readers](harmonic_poisson_reader_certificate.md)
 
 The fixed-moment manuscript strengthens the earlier working argument's conditional support bound from 3d to 2d by preserving an optimal scalar second moment, rather than all coordinate second moments. It also gives an aggregate parametric LP cutoff, a midpoint certificate for a proposed minimizer, and an exact max-flow oracle for incidence cones. The two support bounds are stages of the same result, not independent problem resolutions. The manuscript attributes the earlier moment, hinge, and advisory contributions.
 
