@@ -1,0 +1,65 @@
+{
+  "status": "KERNEL_VERIFIED_RATIONAL_POISSON_DOEBLIN_INTERFACE",
+  "source": "formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.lean",
+  "source_sha256": "2bb8bd059a2737869b9b92eaee72a02fc92eb32bcb6212db2527b21ac9724e0c",
+  "log": "formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.check.log",
+  "log_sha256": "54cd6c23761f22a9c62ae9661901643f04220d618ab4d26b5641453bb1b2db3b",
+  "log_kind": "PUBLIC_NORMALIZED_SUCCESS_LOG",
+  "raw_success_log_sha256": "698321bd2173d9ea237c8867fe02a6691456555c32188c3755ce7893321353c7",
+  "log_normalization": "Removed one machine-local dependency_lib path from the public copy and appended a non-private dependency provenance label. Source hash, theorem output, axiom output, timestamps, status, and resource limits are unchanged. The raw log is preserved in the private D5 evidence root.",
+  "attempt_history": "formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.attempts.json",
+  "owner": "QLA_CS_LAB_5_D_20261210",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "mathlib_imports": false,
+  "imports": [
+    "Init",
+    "Scientific.Inference.FinitePacketOccupationRatCore"
+  ],
+  "verified_dependency_sources": {
+    "FinitePacketListSumCore.lean": "f6aa7770233a4258d2d9971c6391eb589373e5cdeb6f8dd09f2aef85e7605bfb",
+    "FinitePacketRatCore.lean": "562a33cb3e8f61b27b3ea33780005a191e4bacdd65ce943a1e1bd8a249323211",
+    "FinitePacketRatAbsCore.lean": "c2cbd9a2881d27d294859f0ab20cc3cda248b752725291981b812e4655ac7590",
+    "FinitePacketOccupationRatCore.lean": "99a2c27cc38eb6012dc328f7ce8c9e510206b846e0be30b46163264ede95d489"
+  },
+  "reused_dependency_oleans": {
+    "FinitePacketListSumCore.olean": "7dac825b3ba4c66a77a345525e8d66422cf0f50ae13da87265c1573221f2f338",
+    "FinitePacketRatCore.olean": "e3a4b9f5982bf1face9339f54d4997ea925ca3ba2df93045423946529696425d",
+    "FinitePacketRatAbsCore.olean": "f1b4a6d5b61aa40f408f56e440f6836a7b39b26fc4b16089b253f01ae5e576f6",
+    "FinitePacketOccupationRatCore.olean": "63aeb7a137233e86c8aea547486961f8f775018189a4de9894e896bcc6b04b59"
+  },
+  "dependency_olean_provenance": "Preserved QLA_CS_LAB_4_B_20261209 publication worktree; each source hash equals the copied public source and its successful receipt.",
+  "started_utc": "2026-12-10T08:49:48.173590389Z",
+  "finished_utc": "2026-12-10T08:49:55.670605387Z",
+  "exit_code": 0,
+  "limits": {
+    "memory_bytes": 805306368,
+    "memory_swap_bytes": 0,
+    "pids": 32,
+    "threads": 1,
+    "cpu_seconds": 28,
+    "wall_seconds": 28,
+    "warning_as_error": true,
+    "controller": "systemd-user-cgroup-v2"
+  },
+  "verified_declarations": [
+    "Scientific.Inference.FinitePacketRatPoissonDoeblin.transition_pairing",
+    "Scientific.Inference.FinitePacketRatPoissonDoeblin.poisson_pairing_identity",
+    "Scientific.Inference.FinitePacketRatPoissonDoeblin.global_harmonic_poisson_boundary_scaled",
+    "Scientific.Inference.FinitePacketRatPoissonDoeblin.rowStep_l1_nonexpansive",
+    "Scientific.Inference.FinitePacketRatPoissonDoeblin.doeblin_zero_mass_factor",
+    "Scientific.Inference.FinitePacketRatPoissonDoeblin.doeblin_l1_contraction"
+  ],
+  "axioms": {
+    "transition_pairing": ["propext", "Classical.choice", "Quot.sound"],
+    "poisson_pairing_identity": ["propext", "Classical.choice", "Quot.sound"],
+    "global_harmonic_poisson_boundary_scaled": ["propext", "Classical.choice", "Quot.sound"],
+    "rowStep_l1_nonexpansive": ["propext", "Classical.choice", "Quot.sound"],
+    "doeblin_zero_mass_factor": ["propext", "Classical.choice", "Quot.sound"],
+    "doeblin_l1_contraction": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "sorryAx_absent": true,
+  "lease_acquired_and_released": true,
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File run_rat_poisson_doeblin_with_lease.ps1 -RelativeSource formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.lean -Purpose CSP0028_global_harmonic_poisson_boundary_revision5 -RelativeLog formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.check.log",
+  "scope_limit": "Finite explicit rational lists only. The receipt verifies row/column transition pairing, the supplied Poisson-certificate identity, the scaled global harmonic--Poisson boundary implication from explicit packet and finite-boundary premises, L1 nonexpansiveness, cancellation of an explicitly supplied Doeblin component on zero-mass rows, and the resulting contraction. It does not construct the path minorization, harmonic or stationary rows, occupation rows, real adapter, sparse fibre, Shannon inequalities, limsup cutoffs, or principal CSP-0028 theorem."
+}

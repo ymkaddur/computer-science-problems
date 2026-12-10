@@ -29,6 +29,7 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Causal rank separation by low-overlap address codes](causal_rank_selector_codes.md)
 - [Finite algebraic packet formation and horizon separation](finite_horizon_packet_separation.md)
 - [Finite tree certificates for real occupation packets in finite-state entropy testing](finite_tree_realization_for_csp0028.md)
+- [Lazy minorization and complete real CSP-0028 lower composition](lazy_minorized_csp0028_completion.md)
 
 The fixed-moment manuscript strengthens the earlier working argument's conditional support bound from 3d to 2d by preserving an optimal scalar second moment, rather than all coordinate second moments. It also gives an aggregate parametric LP cutoff, a midpoint certificate for a proposed minimizer, and an exact max-flow oracle for incidence cones. The two support bounds are stages of the same result, not independent problem resolutions. The manuscript attributes the earlier moment, hinge, and advisory contributions.
 

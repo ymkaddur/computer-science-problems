@@ -4,3 +4,4 @@ formalizations/Scientific/Inference/FinitePacketListSumCore.check.log binary
 formalizations/Scientific/Inference/FinitePacketRatCore.check.log binary
 formalizations/Scientific/Inference/FinitePacketRatAbsCore.check.log binary
 formalizations/Scientific/Inference/FinitePacketOccupationRatCore.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.check.log binary
