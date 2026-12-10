@@ -1,9 +1,61 @@
 # Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure
 
-**Version:** 0.10 working paper, 10 December 2026.
+**Version:** 0.11 working paper, 10 December 2026.
 **Linked problem:** CSP-0003.
 **Byline:** UNKNOWN / BYLINE_PENDING.
 **Proof:** WORKING_PROOF. **Lean:** NONE. **Independent review:** NONE. **Prior art:** PARTIAL. **PDF:** PDF_PENDING. **External status:** NOT_SUBMITTED.
+
+## v0.11 — pair saturation and the coloured coordinate-root core
+
+Let `I_1,...,I_s` be the non-neighbour sets of any number of exceptional columns, repeated supports included, and assume
+
+    |union_i I_i| <= h-2.
+
+Define
+
+    Omega = intersection_(i<j)(I_i union I_j),
+    A_i = Omega\I_i,
+    B = intersection_i I_i.
+
+Then the sum of all pairwise exceptional intersections is exactly the root space `U_Omega`. It can be forced into a BCDZ-potential maximizer, and its graph square is contained in the exceptional image. Evaluation on `Omega` identifies the quotient with `K^Omega`; the surviving image of exceptional column `i` is the coordinate block `K^(A_i)`. The sets `A_i` are pairwise disjoint.
+
+If
+
+    c_i = h-2-|I_i union Omega|,
+    kappa_Omega = sum_i c_i - 2(h-2-|Omega|),
+
+and `x_r` is the restricted affine-circuit vector of a labelled support-three column with independent scalar `u_r`, the exact residual matrix has rows
+
+    a in B:   (x_r(a),u_r x_r(a)),
+    a in A_i: (u_r-s_i)x_r(a).
+
+Thus
+
+    nullity_BR(E)=kappa_Omega+|J_3|-rank(C_chi),
+
+while the BCDZ potential is `kappa_Omega` plus the explicit subspace maximum on the disjoint coordinate blocks. Equality of these two residual quantities is now the exact specific `P_(2,2)=BR_(2,2)` gate on this family.
+
+When at most two owner sets `A_i` are nonempty, a coefficient-plane transformation reduces the coloured matrix to
+
+    [X_(R_1); X_(R_2) D_z].
+
+Its column matroid is the union of two affine-circuit contractions `M_(R_1) union M_(R_2)`. Anchor triples and the `(1,2)`-sparsity pebble game implement both contraction oracles, and Edmonds union computes the rank and a min-max certificate. For `s` exceptional columns, `q=|J_3|`, `e=|E|`, `L=h+n+e`, and total contraction-basis size `b`, the conservative complete cost is
+
+    O(hs + L log L + (b+q^3)(h^2+b+q))
+
+word operations and polynomial space. This theorem allows four or more singleton types; only the number of surviving owner colours matters. If `Omega` is empty, the exceptional columns saturate the whole coefficient plane and every residual line is absorbed.
+
+Three owner colours are a real boundary. At `h=6`, take exceptional supports
+
+    1456, 2456, 3456
+
+and residual triples
+
+    123, 124, 134, 234.
+
+Here `Omega={1,2,3}`, each owner block is one coordinate and `kappa_Omega=1`. The four uncoloured restricted circuits form `U_(2,4)`, whose two-fold union has rank four, while the actual coloured matrix has rank three. The total stress nullity and BCDZ deficiency are both two, so the Jacobian rank is 22. This is a genuine coordinate-root falsifier of colour-forgetting, not an abstract tensor example and not a counterexample to the specific BCDZ potential.
+
+The remaining high-common-neighbour residual is the coloured port matroid with at least three owner colours. Outside the union-size hypothesis, the earlier non-distributive three-subspace core remains relevant. Global representability and unrestricted CSP-0003 remain open.
 
 ## v0.10 — mixed repeated and singleton sections
 
@@ -37,7 +89,7 @@ For three singleton sections, the paper proves the universal identity
     max_U (-2 dim U + sum_i dim(U intersect A_i))
       = dim(A_1 intersect A_2 intersect A_3).
 
-Hence three singleton exceptional columns with no support-three residual have an exact triple-intersection rank formula. More generally, if a formed subspace attains this equality and contains every residual line vector, its three graph subspaces fill `U direct_sum U` and absorb all those line columns. This yields common-core and full-axis incidence criteria. The first unresolved singleton frontier therefore requires three singleton types together with line directions outside every available saturation witness.
+Hence three singleton exceptional columns with no support-three residual have an exact triple-intersection rank formula. More generally, if a formed subspace attains this equality and contains every residual line vector, its three graph subspaces fill `U direct_sum U` and absorb all those line columns. This yields common-core and full-axis incidence criteria. Version 0.11 further resolves the high-common-neighbour portion by pair saturation; the remaining frontier requires at least three owner colours or failure of that incidence hypothesis.
 
 ## v0.9 — multiplicity-two exceptional-section saturation
 
@@ -76,7 +128,7 @@ The old three-identical-full-support example is now a positive case: `mu=3`, `V_
 
 Their two-dimensional local sections are pairwise disjoint and span `C_col`, but their three graph subspaces have image dimension six rather than the saturated dimension eight. The actual stress map is injective and `Phi=0`, so this is not a potential/completion counterexample; it falsifies only the step that would let one singleton copy fill both coefficient axes. It is minimum for the pairwise-trivial three-singleton pattern.
 
-This extends v0.8 from at most two arbitrary-dimensional sections to arbitrarily many exceptional support types when every type is duplicated. The family is not deletion-closed, so the theorem is stated pointwise rather than as one fixed-ground-set matroid restriction. Version 0.10 further permits up to two singleton exceptional types after the repeated background is contracted. General three-singleton families with unabsorbed residual lines, global representability of `P_(2,2)`, and unrestricted CSP-0003 remain open.
+This extends v0.8 from at most two arbitrary-dimensional sections to arbitrarily many exceptional support types when every type is duplicated. The family is not deletion-closed, so the theorem is stated pointwise rather than as one fixed-ground-set matroid restriction. Version 0.10 further permits up to two singleton exceptional types after the repeated background is contracted, and v0.11 adds the pair-saturated high-common-neighbour class. General coloured cores with at least three owners, global representability of `P_(2,2)`, and unrestricted CSP-0003 remain open.
 
 ## v0.7 — exact repeated-direction characterizations
 

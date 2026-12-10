@@ -462,7 +462,80 @@ For three singleton sections `A_1,A_2,A_3`, the exact pure potential identity is
 
 `=dim(A_1 intersect A_2 intersect A_3)`.
 
-The three-direction exceptional graph map has the same kernel. Therefore three singleton exceptional columns with no support-three residual have an exact triple-intersection deficiency. More generally, if a formed subspace `U` attains equality and contains every residual line vector, the restricted graph image is `U direct sum U`, so every such line is absorbed and adds one stress dimension. Common-core and full-axis incidence criteria follow. The first unresolved mixed singleton class requires three singleton types with line directions outside every available saturation witness.
+The three-direction exceptional graph map has the same kernel. Therefore three singleton exceptional columns with no support-three residual have an exact triple-intersection deficiency. More generally, if a formed subspace `U` attains equality and contains every residual line vector, the restricted graph image is `U direct sum U`, so every such line is absorbed and adds one stress dimension. Common-core and full-axis incidence criteria follow. Version 0.11 below resolves the high-common-neighbour portion by pair saturation; the remaining mixed core has at least three owner colours or violates that incidence hypothesis.
+
+## 9.10 v0.11 pair saturation and coloured coordinate-root core
+
+Let `I_1,...,I_s` be the non-neighbour sets of any number of exceptional columns, repeated supports included, and assume
+
+`|union_i I_i|<=h-2`.
+
+Set
+
+`Omega=intersection_(i<j)(I_i union I_j)`,
+
+`A_i=Omega\I_i`,
+
+`B=intersection_i I_i`.
+
+The evaluation functionals on the global union are independent. Therefore
+
+`sum_(i<j) U_(I_i union I_j)=U_Omega`.
+
+Adding a pair intersection to a potential candidate costs twice its new dimension and increases two exceptional intersection terms by at least the same total, so a maximizer may be chosen to contain `U_Omega`. Every pair has two distinct coefficient directions, hence the exceptional graph image contains `U_Omega direct sum U_Omega`.
+
+Evaluation on `Omega` identifies the quotient with `K^Omega`. The image of `U_(I_i)` is the coordinate subspace `K^(A_i)`. The owner sets `A_i` are pairwise disjoint; a coordinate in `B` is owned by none. Put
+
+`c_i=h-2-|I_i union Omega|`,
+
+`kappa_Omega=sum_i c_i-2(h-2-|Omega|)`.
+
+For a residual triple column `r`, let `x_r` be its restricted affine-circuit vector and `u_r` its independent right scalar. The exact quotient column has
+
+- two rows `(x_r(a),u_r x_r(a))` at `a in B`;
+- one row `(u_r-s_i)x_r(a)` at `a in A_i`.
+
+If the resulting matrix is `C_chi`, then
+
+`nullity_BR(E)=kappa_Omega+|J_3|-rank C_chi`.
+
+The residual BCDZ potential is
+
+`max_U[-2dim U+sum_i dim(U intersect K^(A_i))+|{r:x_r in U}|]`.
+
+Thus a strict gap between the coloured matrix nullity and this explicit potential is exactly a generic-code counterexample to the specific BCDZ equality on this family.
+
+The coloured columns have the port form `a_r+u_r b_r`, so their generic rank is linear-matroid intersection with the capacity-one partition on `{a_r,b_r}`. This identifies the exact residual representation; the unresolved part is the port-matroid independence oracle when three or more owner colours survive.
+
+If at most two owner sets are nonempty, use their coefficient directions as a basis. The matrix becomes
+
+`[X_(R_1);X_(R_2)D_z]`,
+
+where both blocks retain the uncovered coordinates `B` and each owner block occurs in one of them. Hence
+
+`Phi(E)=kappa_Omega+|J_3|-r_(M_(R_1) union M_(R_2))(J_3)`
+
+`=|E|-r_BR(E)`.
+
+Each `M_R` is the affine-circuit matroid contracted by the coordinate section supported outside `R`. An anchor-triple basis implements this contraction through the ordinary `(1,2)`-sparsity oracle. With `s` exceptional columns, `q=|J_3|`, `e=|E|`, `L=h+n+e` and total contraction-basis size `b`, the conservative complete cost is
+
+`O(hs+L log L+(b+q^3)(h^2+b+q))`
+
+word operations and polynomial space. This applies to arbitrarily many exceptional columns, including four or more singleton types. If `Omega` is empty, the exceptional columns saturate the whole coefficient plane and every residual line is absorbed.
+
+Three owner colours cannot be forgotten. At `h=6`, take exceptional supports
+
+`1456, 2456, 3456`
+
+and residual triples
+
+`123, 124, 134, 234`.
+
+Then `Omega={1,2,3}`, each owner block is one coordinate and `kappa_Omega=1`. The four uncoloured restricted circuits form `U_(2,4)`, whose two-fold union has rank four. The actual coloured quotient has rank three: the minor on `124,134,234` is the nonzero product recorded in the manuscript. Therefore the total stress nullity is two and the Jacobian rank is 22.
+
+The BCDZ residual potential is also one, attained at the full `K^3`, so the total deficiency is two. This is an actual coordinate-root falsifier of uncoloured matroid union, not one of the inherited abstract tensor counterexamples and not a `P!=BR` certificate.
+
+The high-common-neighbour residual is now exactly the coloured port matroid with at least three owner colours. Outside the union-size hypothesis, evaluation no longer supplies a coordinate basis and the earlier non-distributive three-subspace core remains relevant.
 
 ## 10. Verification and maturity
 
