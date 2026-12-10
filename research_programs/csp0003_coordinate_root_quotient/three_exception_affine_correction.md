@@ -339,7 +339,7 @@ The grouped exceptional rank is polynomial-time equivalent to unrestricted CSP-0
 
 `rank J_G = dim H_*^Gamma + 2|R| - ell - 2q`.
 
-The padding adds at most `4|R|+20` vertices and `4|R|+16` edges; the `4|R|` term is necessary for isolated right vertices. Conversely, every grouped `H_*` incidence graph with `s>=4` and `|J_j|>=4` is itself a rank-two completion Jacobian instance, with `rank J_Gamma=dim H_*+2s`. These transformations are polynomial-bit and contain no rank or identity oracle. Thus rank functions are polynomial-time equivalent. The original CSP independence decision reduces in one query to the grouped-rank threshold `dim H_*^Gamma >= |E(G)|-2|R|+ell+2q`; in the reverse direction, a CSP independence oracle computes the rank on `Gamma` by greedy scanning with at most `e` queries. Hence the decision equivalence is Turing (one direction is many-one), not claimed many-one in both directions. This is not an NP-hardness or impossibility result. The coordinate-class residual rank remains a separate symbolic-rank problem. No Laman shortcut or withdrawn generic tensor sum-rank formula is used. The manuscript remains v0.4 WORKING_PROOF, Lean NONE, independent review NONE, prior art PARTIAL, PDF_PENDING and NOT_SUBMITTED.
+The padding adds at most `4|R|+20` vertices and `4|R|+16` edges; the `4|R|` term is necessary for isolated right vertices. Conversely, every grouped `H_*` incidence graph with `s>=4` and `|J_j|>=4` is itself a rank-two completion Jacobian instance, with `rank J_Gamma=dim H_*+2s`. These transformations are polynomial-bit and contain no rank or identity oracle. Thus rank functions are polynomial-time equivalent. The original CSP independence decision reduces in one query to the grouped-rank threshold `dim H_*^Gamma >= |E(G)|-2|R|+ell+2q`; in the reverse direction, a CSP independence oracle computes the rank on `Gamma` by greedy scanning with at most `e` queries. Hence the decision equivalence is Turing (one direction is many-one), not claimed many-one in both directions. This is not an NP-hardness or impossibility result. The copy-core theorem below extracts an exact dual collapsed-matroid contribution from the repeated-coordinate residual; its nonempty terminal core remains symbolic. No Laman shortcut or withdrawn generic tensor sum-rank formula is used. The manuscript is v0.5 WORKING_PROOF, Lean NONE, independent review NONE, prior art PARTIAL, PDF_PENDING and NOT_SUBMITTED.
 
 For witness recovery, if `x^(j) in E_j`, put `g_j(z)=product_(i in I_j)(z-t_i)` and choose `J_j^0 subset J_j` of size `q_j=|J_j|-2`. Then
 
@@ -358,6 +358,41 @@ Each `rho` is computable deterministically in polynomial bit time: a 3-uniform a
 ## 9.5 Previously established at-most-two-exception class
 
 The E3-0008 theorem remains valid when one bipartition side has at most two vertices of degree greater than three and every other vertex on that side has degree at most three. With no exceptions, the degree-three vertices form the union of two copies of the neighborhood-expansion matroid `|N(S)|>=|S|+2`. With one exception `r_*`, one matroid is strengthened by `|N(r_*) union N(S)|>=|S|+deg(r_*)`. With two exceptions `r_1,r_2`, the two matroids are each strengthened by the corresponding condition `|N(r_j) union N(S)|>=|S|+deg(r_j)`. Private-root GM-MDS gives these exact quotient matroids; their independence tests are polynomially many forced-element SFM calls, and Edmonds' matroid-union algorithm decides full rank in deterministic polynomial bit time. This restricted theorem does not extend to three or more exceptional groups in general.
+
+## 9.6 New 3-core gain theorem for the generic Jacobian
+
+For `G=(L,R,E)`, work over `K=Q(t_i,s_j)` with all vertex coordinates algebraically independent. The stress equations are the two local moments at every vertex. Iteratively delete vertices of current degree at most two. The 2-by-d local Vandermonde matrix at a deleted vertex has full column rank, so every stress coefficient on a deleted edge is zero. Thus stress space is unchanged and
+
+`rank J_G = |E(G) minus E(G^(3))| + rank J_(G^(3))`.
+
+If the 3-core is cubic, order the three incident edges at each vertex and set its local stress generator to `(xi_2-xi_3, xi_3-xi_1, xi_1-xi_2)`, where `xi` is the opposite endpoint coordinate. For an oriented edge `e=uv`, define `g_uv(e)=c_(u,e)/c_(v,e)`. A global stress exists in a connected component iff the product of gains around every cycle is one. If balanced, path propagation from a root constructs a one-dimensional stress space; if unbalanced, the stress space is zero. Therefore
+
+`rank J_G = |E(G)| - b`,
+
+where `b` counts balanced connected components of the cubic 3-core.
+
+The gains are quotients of irreducible differences `t_i-t_j` and `s_k-s_l`. Unique factorization reduces each cycle identity to signed multiset equality of unordered same-side vertex pairs. A spanning forest and all fundamental cycles require `O(|V||E|)` pair operations with `O(log |V|)`-bit labels/counters. Factored stress certificates use `O(|V|)` factors per edge; numerator/denominator degree is `O(|V|)`, expanded coefficient height has `O(|V|)` bits, and dense monomial count can be exponential. The algorithm never expands those polynomials.
+
+This adds a class not covered by the E3-0008 at-most-two-exception input condition. Example: attach two private leaves to every vertex of the cube graph `Q_3`. The original graph has four degree-five vertices on each side, while its 3-core is `Q_3`. The square `000-001-011-010-000` has mismatched right-coordinate pair factors `(s_010-s_100)(s_001-s_111)` and `(s_010-s_111)(s_001-s_100)`, so its gain is unbalanced. The 28-edge graph is independent. For a grouped exceptional incidence graph `Gamma` whose 3-core is cubic, the exact grouped dimension is `|E(Gamma)|-b-2|R(Gamma)|`.
+
+## 9.7 New copy-core decomposition for the repeated-coordinate residual
+
+Let `Cbar` be the collapsed generic affine-circuit matrix with labelled column matroid `M`, and let `R` be the block of rows for non-representative copies. Assume every triple uses three distinct coordinate classes. A non-representative copy of degree one in the current remaining hypergraph has a row with one nonzero entry, so its stress equation is `x_e=0` for its unique edge. Iteratively delete all edges incident to such copy leaves; call the removed set `E_0` and the terminal copy core `E_c`.
+
+At one round, with current edges `F` and newly removed distinct edges `L`, the leaf-row map on `ker Cbar_F` has rank
+
+`dim ker Cbar_F - dim ker Cbar_(F\L)`
+`= |L| + r_M(F\L) - r_M(F)`
+`= r_((M|F)*) (L)`.
+
+These increments telescope to
+
+`rank Z = r_(M*)(E_0) + rank(R_c | ker Cbar_(E_c))`,
+`r_(M*)(E_0)=|E_0|+r_M(E_c)-r_M(E)`.
+
+The collapsed matroid is the generic affine-circuit `(1,2)`-sparsity matroid, with labelled parallel edges allowed. Its rank is deterministically computable in polynomial bit time: each independence test uses at most `|F|` forced-element SFM calls for `|X|-2-i_F(X)`, and greedy rank uses `O(|F|^2)` such calls. Peeling itself is `O(|W|+|E|)`. For any removed-edge prefix `P`, the dual rank is `r_(M*)(P)=|P|-r_M(E)+r_M(E minus P)`; this gives a polynomial-bit basis selection by peeling order. The leaf rows, ordered by peeling round, are a unit lower-triangular transform of coordinate projections on `E_0`. If `E_c` is empty, `rank Z=|E|-r_M(E)` and hence `rank C=|E|`: full column independence is decided in deterministic polynomial bit time. If `E_c` is nonempty, its residual rank is still symbolic. This does not resolve the general repeated-coordinate defect.
+
+The minimum nontrivial example has two triples `e_1={1_a,2,3}`, `e_2={1_b,2,3}` with `1_a,1_b` copies of class 1. The collapsed columns are identical, so `r_M(E)=1`; the copy `1_b` is a leaf, `E_0={e_2}`, `E_c={e_1}`, and `r_(M*)(E_0)=1+1-1=1`. The original two-column circuit matrix is full rank two. One edge cannot exhibit a nonzero collapsed stress, so this is edge-minimal.
 
 ## 10. Verification and maturity
 
