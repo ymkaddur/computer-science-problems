@@ -1,0 +1,30 @@
+{
+    "status":  "KERNEL_VERIFIED_EXACT_SOURCE_COPY",
+    "upstream_source":  "QLA_CS_LAB_4_B_20261209/publication_worktree/formalizations/Scientific/Inference/FinitePacketListSumCore.lean",
+    "audit_copy":  "peer_review/artifacts/FinitePacketListSumCoreAudit.lean",
+    "source_sha256":  "F6AA7770233A4258D2D9971C6391EB589373E5CDEB6F8DD09F2AEF85E7605BFB",
+    "lean_toolchain":  "leanprover/lean4:v4.33.1",
+    "mathlib_imports":  false,
+    "limits":  {
+                   "wall_seconds":  28,
+                   "memory_bytes":  805306368,
+                   "memory_swap_bytes":  0,
+                   "threads":  1,
+                   "pids":  32,
+                   "warning_as_error":  true
+               },
+    "started_utc":  "2026-12-09T22:30:46.967262744Z",
+    "finished_utc":  "2026-12-09T22:30:47.309685984Z",
+    "exit_code":  0,
+    "axioms":  {
+                   "Scientific.Inference.FinitePacketListSumCore.sumList_add":  [
+
+                                                                                ],
+                   "Scientific.Inference.FinitePacketListSumCore.finite_double_sum_commute":  [
+
+                                                                                              ]
+               },
+    "log":  "peer_review/artifacts/FinitePacketListSumCoreAudit.lean.check.log",
+    "log_sha256":  "822322EDD6572361ADE80DECCC06A8157C280EB6414579107889381153D87E0D",
+    "scope_limit":  "This proves only finite-list sum distributivity and double-sum interchange for an explicit additive commutative monoid interface. It does not prove ordered-field structure, matrix positivity, stationary existence, normalization, occupation formation, or the CSP-0028 theorem."
+}

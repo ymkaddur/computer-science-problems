@@ -1,0 +1,13 @@
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+/usr/bin/timeout: the monitored command dumped core
+started_utc=2026-12-09T22:05:25.247389631Z
+finished_utc=2026-12-09T22:05:38.669915510Z
+lean_status=255
+source_sha256=ead1ef7f16ca1c0e35e7210d98f36f69a710175db1af78d62af6246dffec282d
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true
+own_lease_released_after_exit=true

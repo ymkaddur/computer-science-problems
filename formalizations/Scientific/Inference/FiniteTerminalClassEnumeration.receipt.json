@@ -1,0 +1,41 @@
+{
+    "owner":  "QLA_CS_LAB_4_D_20261209",
+    "source":  "formalizations/Scientific/Inference/FiniteTerminalClassEnumeration.lean",
+    "source_sha256":  "1216E940E66E7D4906E185AC6A9D9CBF70ACB95D91472DE7A00C2A4B219846C8",
+    "status":  "KERNEL_VERIFIED",
+    "verified_declarations":  [
+                                  "Scientific.Inference.FiniteTerminalClassEnumeration.terminal_carrier_closed_under_symbol_edges",
+                                  "Scientific.Inference.FiniteTerminalClassEnumeration.finite_terminal_representative_index"
+                              ],
+    "axiom_report":  [
+                         "propext",
+                         "Classical.choice",
+                         "Quot.sound"
+                     ],
+    "sorryAx_present":  false,
+    "build":  {
+                  "toolchain":  "leanprover/lean4:v4.33.1",
+                  "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+                  "started_utc":  "2026-12-09T21:40:23.238342724Z",
+                  "finished_utc":  "2026-12-09T21:40:28.268171945Z",
+                  "exit_code":  0,
+                  "wall_limit_seconds":  28,
+                  "cpu_limit_seconds":  28,
+                  "memory_limit_bytes":  805306368,
+                  "swap_limit_bytes":  0,
+                  "pids_limit":  32,
+                  "threads":  1,
+                  "warning_as_error":  true,
+                  "memory_controller":  "systemd-user-cgroup-v2"
+              },
+    "log_file":  "formalizations/Scientific/Inference/FiniteTerminalClassEnumeration.lean.check.log",
+    "log_sha256":  "333298A7A38D0574EA3DFCF63411FA0B9DD22B79C2123C0886B18BA80A8EE941",
+    "dependencies":  [
+                         {
+                             "source":  "formalizations/Scientific/Inference/FiniteReachability.lean",
+                             "sha256":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11",
+                             "status":  "KERNEL_VERIFIED"
+                         }
+                     ],
+    "note":  "Final exact source hash checked successfully under the unique bounded lease. Both declarations were elaborated and #print axioms emitted. No sorryAx."
+}

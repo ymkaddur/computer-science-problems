@@ -86,6 +86,8 @@ name = "InferenceCertificates"
 srcDir = "formalizations"
 roots = [
   "Scientific.Inference.FiniteReachability",
+  "Scientific.Inference.FiniteTerminalClassEnumeration",
+  "Scientific.Inference.FinitePacketBoundary",
   "Scientific.Inference.FiniteSelectorLaw",
   "Scientific.Inference.FiniteLaw",
   "Scientific.Inference.OccupationChart",
@@ -97,6 +99,7 @@ roots = [
   "Scientific.Inference.CesaroBridge",
   "resource_elimination_certificates.FinitePacketStationaryKernel",
   "resource_elimination_certificates.FinitePacketStationaryPositive",
+  "resource_elimination_certificates.FinitePacketStationaryChart",
 ]
 
 [[lean_lib]]
