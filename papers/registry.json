@@ -1,6 +1,6 @@
 {
     "schema_version":  "1.0",
-    "updated_utc":  "2026-12-10T08:28:02.1835116Z",
+    "updated_utc":  "2026-12-10T09:08:06.0757617Z",
     "canonical_main_commit":  "a593918ee4777800c3ef3b11d7d964cba98f2f20",
     "entries":  [
                     {
@@ -2445,21 +2445,37 @@
                                     },
                         "formalization":  {
                                               "modules":  [
-
+                                                              "formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean",
+                                                              "formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean"
                                                           ],
                                               "declarations":  [
-
+                                                                   "ReverseHierarchicalEntropy.FiniteTraceKernel.trialRunSelectedSegments_complete",
+                                                                   "ReverseHierarchicalEntropy.FiniteTraceKernel.completeTrialLaw_normalized",
+                                                                   "ReverseHierarchicalEntropy.FiniteTraceKernel.pathMass_eq_scheduled",
+                                                                   "ReverseHierarchicalEntropy.FiniteTraceKernel.remainingTrials_same_layer",
+                                                                   "ReverseHierarchicalEntropy.FiniteTraceKernel.remainingTrials_layer_boundary",
+                                                                   "ReverseHierarchicalEntropy.FiniteTraceKernel.ordinaryRisk_scaled",
+                                                                   "ReverseHierarchicalEntropy.FiniteTraceKernel.eventuallyAtMost_of_terminal_and_tail",
+                                                                   "ReverseHierarchicalEntropy.LiteralStateBOS.codeDecode_encode",
+                                                                   "ReverseHierarchicalEntropy.LiteralStateBOS.triangularSize_closed",
+                                                                   "ReverseHierarchicalEntropy.LiteralStateBOS.codeCard_layerCode",
+                                                                   "ReverseHierarchicalEntropy.LiteralStateBOS.codeCard_hierarchyCode",
+                                                                   "ReverseHierarchicalEntropy.LiteralStateBOS.liftBinaryStep_simulation",
+                                                                   "ReverseHierarchicalEntropy.LiteralStateBOS.compileBinaryBOS_initial",
+                                                                   "ReverseHierarchicalEntropy.LiteralStateBOS.compileBinaryBOS_next",
+                                                                   "ReverseHierarchicalEntropy.LiteralStateBOS.compileBinaryBOS_decoder"
                                                                ],
-                                              "toolchain":  "UNKNOWN",
-                                              "mathlib_revision":  "UNKNOWN",
+                                              "toolchain":  "Lean 4.33.1",
+                                              "mathlib_revision":  "none; Init-only dependency closure",
                                               "source_hashes":  [
-
+                                                                    "formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean=0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002",
+                                                                    "formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean=ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce"
                                                                 ],
                                               "receipts":  [
-
+                                                               "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json"
                                                            ],
                                               "axiom_reports":  [
-
+                                                                    "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json#axioms"
                                                                 ]
                                           },
                         "reviews":  [
@@ -2502,7 +2518,8 @@
                         "limitations":  [
                                             "Working preprint; full principal theorem is not end-to-end kernel checked. Priority assessment remains partial. The preserved 20261209 edition README records matching published Git blobs and SHA-256 values; this Windows checkout has CRLF-normalized TeX bytes, while the canonical Git blob matches the published source. G4 build receipt G4-BUILD-0001 verifies the exact pinned TeX source and rendered PDF.. Byline basis is unknown.",
                                             "The G4 reproduction PDF differs from the historical PDF by metadata/object bytes; all eleven A4 rendered pages and normalized text are identical at 120 dpi, with all fonts embedded. The historical PDF remains untouched. One non-fatal underfull hbox warning remains at source lines 102-103.",
-                                            "The reproduced PDF is byte-different from the historical published PDF because of metadata/object bytes; all 11 rendered pages at 120 dpi and normalized text match exactly. Historical edition remains unchanged."
+                                            "The reproduced PDF is byte-different from the historical published PDF because of metadata/object bytes; all 11 rendered pages at 120 dpi and normalized text match exactly. Historical edition remains unchanged.",
+                                            "G5 C5 scoped formal evidence: the exact Init-only receipt verifies complete selected-parent trace execution, normalized finite trial law, ranked finite concatenation, literal heterogeneous state coding, scaled ordinary-time risk and a BOS-shaped compiler. It does not check the countable rejection-gap sum, Real entropy coin, binomial bias, Hoeffding, Markov as probability theorems, the complete Real schedule, arbitrary signed partition families, or the CSP-0028 lower theorem. The registered 2026-12-09 TeX/PDF edition remains unchanged."
                                         ],
                         "related_paper_ids":  [
 
@@ -2512,7 +2529,8 @@
                         "changelog":  [
                                           "2026-12-09: PDF structure, page count, A4 geometry, font embedding and pinned TeX/PDF Git blobs audited; no build receipt found, so maturity remains BUILT_UNCHECKED.",
                                           "G4-2026-12-09: exact pinned TeX source compiled twice with exit code zero; eleven rendered pages and normalized extracted text match; all fonts embedded; see build_receipt_g4_0001.json.",
-                                          "G4-BUILD-0002 2026-12-10: independently reproduced the exact pinned TeX source twice with exit codes 0,0; 11 A4 pages; 17 embedded fonts; all 120 dpi page image hashes match the historical PDF; normalized text matches. Reproduction artifact generation_4/builds/PAP-0030-reproduction-0005/main.pdf SHA-256 058e749bb9726ec65ae00e2e7119b8bf5da0a786802785b0968a53efc9c9e8d1. Historical TeX/PDF and G4-BUILD-0001 receipt remain untouched."
+                                          "G4-BUILD-0002 2026-12-10: independently reproduced the exact pinned TeX source twice with exit codes 0,0; 11 A4 pages; 17 embedded fonts; all 120 dpi page image hashes match the historical PDF; normalized text matches. Reproduction artifact generation_4/builds/PAP-0030-reproduction-0005/main.pdf SHA-256 058e749bb9726ec65ae00e2e7119b8bf5da0a786802785b0968a53efc9c9e8d1. Historical TeX/PDF and G4-BUILD-0001 receipt remain untouched.",
+                                          "G5-C5 2026-12-10: added scoped formalization provenance for FiniteTraceKernel.lean and LiteralStateBOS.lean, receipt G5-C5-CSP0008-KERNEL-0001, exit 0, no sorryAx. lean_state remains PARTIAL and no current PDF edition, proof, review, priority or external status is promoted."
                                       ]
                     },
                     {

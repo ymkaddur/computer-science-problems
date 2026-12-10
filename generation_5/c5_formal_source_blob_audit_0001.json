@@ -1,0 +1,40 @@
+{
+    "audit_id":  "G5-C5-FORMAL-SOURCE-BLOB-AUDIT-0001",
+    "recorded_utc":  "2026-12-10T09:09:11.3743967Z",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "source_receipt":  "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json",
+    "source_receipt_id":  "G5-C5-CSP0008-KERNEL-0001",
+    "head_before_correction_commit":  "84af657188ee3f22939e6280ebf796cf0e3d69c0",
+    "cause":  "Windows CRLF checkout changed working-tree SHA-256 while the Git blobs retained the LF bytes pinned by the successful C5 receipt.",
+    "correction":  ".gitattributes now pins the two receipt-addressed C5 Lean sources to text eol=lf; both files were removed and restored from the index.",
+    "entries":  [
+                    {
+                        "path":  "formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean",
+                        "receipt_source_sha256":  "0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002",
+                        "checkout_before_sha256":  "f7c34c2c7164daa31738ad544d4279cca9e0032688c3441a5a65f1fa8faa159a",
+                        "checkout_before_eol":  "CRLF",
+                        "checkout_after_sha256":  "0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002",
+                        "checkout_after_eol":  "LF",
+                        "git_blob_sha256":  "0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002",
+                        "blob_matches_receipt":  true,
+                        "checkout_after_matches_receipt":  true
+                    },
+                    {
+                        "path":  "formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean",
+                        "receipt_source_sha256":  "ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce",
+                        "checkout_before_sha256":  "375b25ea2569eba3525860bf7ed5baf1a50d8325254da227c4a7e35f11ce2376",
+                        "checkout_before_eol":  "CRLF",
+                        "checkout_after_sha256":  "ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce",
+                        "checkout_after_eol":  "LF",
+                        "git_blob_sha256":  "ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce",
+                        "blob_matches_receipt":  true,
+                        "checkout_after_matches_receipt":  true
+                    }
+                ],
+    "lean_executed":  false,
+    "model_invoked":  false,
+    "errors":  [
+
+               ],
+    "status":  "PASS"
+}

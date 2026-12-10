@@ -1,0 +1,94 @@
+{
+    "edition":  "20261210_trace_semantics",
+    "generated_utc":  "2026-12-10T08:48:07.9662321Z",
+    "status":  [
+                   "WORKING_PROOF",
+                   "KERNEL_CHECKED_CORE",
+                   "PDF_PENDING"
+               ],
+    "scope":  "Shannon entropy on one complete padded binary tree only",
+    "branch":  "research/c5-csp0008-whole-trial-ordinary-time-20261210",
+    "parent_commit":  "71c293ca6a5621494c2a6dbde9afe359edbd3042",
+    "pull_request":  21,
+    "remote_main_observed":  "305ae2c178333aae4d634b8bddfe35df1d3abac9",
+    "kernel_receipt":  "G5-C5-CSP0008-KERNEL-0001",
+    "kernel_exit_code":  0,
+    "sorry_ax":  false,
+    "pdf_build_attempted":  false,
+    "matching_pdf_exists":  false,
+    "canonical_records_modified":  false,
+    "files":  [
+                  {
+                      "path":  "formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean",
+                      "git_blob":  "8c05ab57537a59dd8aaab7a8b30fc4c2795cb300",
+                      "bytes":  24757,
+                      "sha256_git_blob":  "0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002"
+                  },
+                  {
+                      "path":  "formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean",
+                      "git_blob":  "6293310b1b32a559dd769e73e38fe95823f3aaeb",
+                      "bytes":  12871,
+                      "sha256_git_blob":  "ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_trace_semantics/README.md",
+                      "git_blob":  "578e7b584591aa94d6ac44acdce647a213e40744",
+                      "bytes":  2477,
+                      "sha256_git_blob":  "114d68891b28802d15e7391010baab7ddb21113f326c1d8be4f828822a7d42fc"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_trace_semantics/build_status.json",
+                      "git_blob":  "f4f8b1cff4e85484f344e59643d204aeb3b98d27",
+                      "bytes":  701,
+                      "sha256_git_blob":  "dd07ffcfa394216bb4cfbccca7fcebe68ebaaa09daaf9e73634b3f28af444a0f"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_trace_semantics/formalization_scope.md",
+                      "git_blob":  "9331a090f85a10f65101df9cb277ca85e02cf448",
+                      "bytes":  2410,
+                      "sha256_git_blob":  "8d545b4db6d90a8f8e6e76d1c3410fb5182a568aa5fae50f74151b7d54c8d0a6"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_trace_semantics/main.tex",
+                      "git_blob":  "ac389df45abd11e329c8d4d90d443e5a1bb6ffe0",
+                      "bytes":  17748,
+                      "sha256_git_blob":  "ba68d58fc7d1fff63130d3a2314235aee69f57a1dc0962275472bdc0f2a33b7d"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_trace_semantics/priority_and_provenance.md",
+                      "git_blob":  "16630baf52426db9963b7c11ab06d3d10b7f6370",
+                      "bytes":  5284,
+                      "sha256_git_blob":  "4917562d52c25ba9d1d079e208a8f8afa5dfb07793d1788cd207773ae55a0985"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_trace_semantics/tex_static_check.json",
+                      "git_blob":  "14fd282b01c9bb8d46c75da8694305bec4c07ec7",
+                      "bytes":  1175,
+                      "sha256_git_blob":  "707bcb636426f9eff73431b8a1a2f87cb9bb17d240609c18f1e04bb9e5e1041b"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_trace_semantics/validate_tex_static.ps1",
+                      "git_blob":  "1bfd03212a45b7d91d3af80ec8dd3e74267d38c4",
+                      "bytes":  3383,
+                      "sha256_git_blob":  "fe42b9c968526ad96e70a39516568b89a5450cbeada6c1db613fa620cb70f731"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/finite_trace_semantics_and_bos_bridge.md",
+                      "git_blob":  "a98f1552135b08e788692d5aa44d065850c6575b",
+                      "bytes":  28659,
+                      "sha256_git_blob":  "df061a2f9af4958eff63018d22963a98c3cf4c38d2e542dd5462e5da50be0689"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/README.md",
+                      "git_blob":  "382a0bd212d417d4b0a20c2ab6d7170e2b91a89e",
+                      "bytes":  1074,
+                      "sha256_git_blob":  "189238c4fe035ad6bbbeeae4cfa7712cfc9d7180c52a53a88e20b4b615d25a30"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json",
+                      "git_blob":  "7865722034b4fe470abaaad3cb2dd0966ecff846",
+                      "bytes":  4704,
+                      "sha256_git_blob":  "6e184f45c7fe08a0bbc90481458ce3b86b91935cfb679b6a7e8d6070e2e8d12f"
+                  }
+              ]
+}

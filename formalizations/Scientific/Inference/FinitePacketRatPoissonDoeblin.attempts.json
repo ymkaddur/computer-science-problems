@@ -1,0 +1,68 @@
+{
+  "module": "Scientific.Inference.FinitePacketRatPoissonDoeblin",
+  "owner": "QLA_CS_LAB_5_D_20261210",
+  "policy": {
+    "wall_seconds": 28,
+    "cpu_seconds": 28,
+    "memory_bytes": 805306368,
+    "memory_swap_bytes": 0,
+    "pids": 32,
+    "threads": 1,
+    "warning_as_error": true,
+    "controller": "systemd-user-cgroup-v2"
+  },
+  "attempts": [
+    {
+      "source_sha256": "5e9a48864bd27a50fef176408fd302a8307cb8ac060c56a0f9d70261ffb7d7a6",
+      "started_utc": "2026-12-10T08:40:23.906966655Z",
+      "finished_utc": "2026-12-10T08:40:34.126908051Z",
+      "exit_code": 1,
+      "result": "ELABORATION_FAILED",
+      "errors": [
+        "Incorrect argument order at sumList_mul_left in transition_pairing.",
+        "Unknown core names Rat.mul_sub and Rat.sub_mul in poisson_pairing_identity."
+      ],
+      "lease_released_after_confirmed_exit": true
+    },
+    {
+      "source_sha256": "f1be94fbbce8789eb10902af7c1877ac1f1a9aa2f76415c56a6d79979f9d1b2a",
+      "started_utc": "2026-12-10T08:40:53.447533162Z",
+      "finished_utc": "2026-12-10T08:41:00.374324484Z",
+      "exit_code": 1,
+      "result": "ELABORATION_FAILED",
+      "errors": [
+        "A subtraction rewrite was applied before exposing the pointwise function application."
+      ],
+      "lease_released_after_confirmed_exit": true
+    },
+    {
+      "source_sha256": "2fb1d2a501d96b3647add2c1a433c35b88fa8a47699570464836cc2b2aba6fec",
+      "started_utc": "2026-12-10T08:41:12.128888610Z",
+      "finished_utc": "2026-12-10T08:41:18.553038827Z",
+      "exit_code": 1,
+      "result": "ELABORATION_FAILED",
+      "errors": [
+        "The change tactic requested add-neg normal form before rewriting Rat subtraction."
+      ],
+      "lease_released_after_confirmed_exit": true
+    },
+    {
+      "source_sha256": "4b9032d244cf7d2bbea6d7648bcca966342d01818281b62912aea314a247e034",
+      "started_utc": "2026-12-10T08:41:31.120876422Z",
+      "finished_utc": "2026-12-10T08:41:37.381351566Z",
+      "exit_code": 0,
+      "result": "KERNEL_VERIFIED",
+      "lease_released_after_confirmed_exit": true
+    },
+    {
+      "source_sha256": "2bb8bd059a2737869b9b92eaee72a02fc92eb32bcb6212db2527b21ac9724e0c",
+      "started_utc": "2026-12-10T08:49:48.173590389Z",
+      "finished_utc": "2026-12-10T08:49:55.670605387Z",
+      "exit_code": 0,
+      "result": "KERNEL_VERIFIED_EXTENDED_GLOBAL_BOUNDARY_INTERFACE",
+      "change_from_previous_verified_source": "Added the exact scaled global harmonic--Poisson boundary theorem and its finite dot-subtraction helper.",
+      "lease_released_after_confirmed_exit": true
+    }
+  ],
+  "note": "Every repeated run used changed source bytes. The final adjacent log contains the successful exact-source revision-5 run; the earlier failures and prior verified revision are retained here without being represented as evidence for the final source."
+}
