@@ -635,14 +635,41 @@ is sufficient for the entire algorithm.
 
 ### 13.1 Supplied effective DVR presentation
 
-Assume arithmetic modulo `varpi^j`, valuation, unit inversion, residue-field
-operations and promised exact division cost
+Let the supplied presentation consist of the unramified polynomial `F`, the
+Eisenstein polynomial `E`, the uniformizer and the requested precision. The
+[concrete backend completion](concrete_dvr_backend_beli_graph_completion_20261210.md)
+constructs arithmetic rather than assuming it. For
+
+\[
+h=\lceil j/e\rceil,
+\]
+
+form the free algebra
+
+\[
+A_h=(\mathbb Z/2^h\mathbb Z)[X,Y]/(F,E)
+\]
+
+and the matrix `M_j` of multiplication by `Y^j`. Then
+
+\[
+\mathcal O/(\varpi^j)\cong\operatorname{coker}M_j.
+\]
+
+Smith coordinates of `M_j` give canonical labels, multiplication, equality,
+valuation, unit inversion and exact promised division. The earlier claim that
+successive reduction by `F,E,Y^j` alone supplied a canonical normal form was
+incomplete when `j` is not divisible by `e`; the cokernel construction is the
+correct compact backend.
+
+The resulting primitive operations have cost
 
 \[
 h(q,e)(H+j)^c
 \]
 
-for an absolute exponent `c`. Then the complete decision-and-constructor
+for an absolute exponent `c`, after absorbing the fixed-size polynomial and
+Smith arithmetic into `h(q,e)`. Then the complete decision-and-constructor
 algorithm has cost
 
 \[
@@ -668,7 +695,8 @@ tables are supplied, the table-to-jet theorem:
 
 1. verifies the commutative chain-ring promise without enumerating all ideals;
 2. constructs the coefficient Galois ring and an Eisenstein relation;
-3. constructs `O/(varpi^(3L+2e))` and `theta_L`; and
+3. constructs the multiplication matrices, Smith-cokernel backend,
+   `O/(varpi^(3L+2e))` and `theta_L`; and
 4. forms every local invariant table.
 
 The coarse formation cost is
@@ -736,23 +764,27 @@ The existing checked lightweight Lean modules verify:
 
 The following domain-specific declarations remain to be formalized and joined:
 
-1. a finite commutative chain-ring and truncated-DVR interface;
+1. the polynomial/Smith instantiation of the finite chain-ring and truncated-
+   DVR cokernel backend;
 2. finite symmetric Jordan formation with inverse congruence trace;
 3. Theorem 5.1 with the exact Schur precision;
-4. the finite graph-transfer good-BONG construction;
-5. a theorem interface importing Beli's classification and representation
-   results with their exact endpoint conventions;
+4. the finite graph-transfer good-BONG construction, including the block inverse
+   certificate;
+5. a formal import or full formal proof of Beli's classification and
+   representation theorems; the finite identity-target evaluator and endpoint
+   simplifications are now stated separately;
 6. construction and completeness of the residue-line orbit list;
 7. the discriminant exponent bound (9.2);
 8. arbitrary-rank Smith formation, not only diagonal recovery;
 9. the terminal finite search of Section 11; and
-10. one composition theorem connecting the concrete structures to the checked
-    abstract saturation/minimum interfaces.
+10. one kernel-checked composition theorem connecting the concrete structures
+    to the checked saturation/minimum interfaces.
 
 No shared compute-lease file is currently present at the inherited lease path,
-so no Lean compilation was attempted. The accompanying formalization contract
-and candidate source state the next theorem interfaces without importing a
-concrete p-adic implementation.
+so no Lean compilation was attempted. The new candidates give the cokernel
+backend certificate, concrete graph identities, finite Beli evaluator and final
+composition without importing a p-adic implementation. They are source-level
+formalization only and are not counted as checked.
 
 ## 16. Attribution and originality boundary
 

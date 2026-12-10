@@ -57,4 +57,23 @@ retains an actual allowed block-choice trace for every signature; and
 decidable exact representation predicate. They are also uncompiled candidates
 and are not counted as kernel-checked.
 
+The concrete backend completion adds four more uncompiled candidates:
+
+- [`DVRJetCokernelBackend`](candidates/DVRJetCokernelBackend.lean) records the
+  Smith-cokernel labels, image-membership valuation and promised division logic
+  for `O/(pi^J)`.
+- [`GraphTransferMatrices`](candidates/GraphTransferMatrices.lean) records the
+  rectangular cross-block cancellation and Schur inverse certificate used by
+  good-BONG transfers and distant-scale shears.
+- [`BeliIdentityTargetEvaluator`](candidates/BeliIdentityTargetEvaluator.lean)
+  defines the finite doubled-threshold evaluator and proves condition (iv)
+  impossible for the identity target; it does not reprove Beli's theorem.
+- [`ConcreteCSP0019Composition`](candidates/ConcreteCSP0019Composition.lean)
+  connects the concrete backend transcript with the existing listed-saturation
+  and minimum-factor composition.
+
+These files are also source-level candidates only. In particular, the Beli
+equivalence remains a correctly attributed external mathematical theorem until
+it is imported from a formal library or formalized.
+
 The checked modules now cover the concrete six-copy integer matrix identity, its residue action, legal multiplicity compression, conditional one-generator extension transport, exact diagonal Smith recovery and precision arithmetic used by the manuscript. They do not prove compatible integral lift enumeration, DVR valuation statements, good-BONG formation, Beli's integral representation theorem, Smith-form formation, distant-scale graph-matrix formation or the bounded-core searches. See the [complete theorem composition](../../research_programs/symmetric_gram_factorization/complete_minimum_factor_theorem.md), the [global criterion](../../research_programs/symmetric_gram_factorization/finite_chain_gram_representation_criterion.md), and the [constructive saturation companion](../../research_programs/symmetric_gram_factorization/constructive_dyadic_gram_embeddings.md).

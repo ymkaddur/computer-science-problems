@@ -393,29 +393,86 @@ one may compute in
 \]
 
 Indeed, (4.4) gives \(2=u\varpi^e\) for a unit \(u\), so
-\(2^h\in(\varpi^J)\). Polynomial reduction by the two monic polynomials and by
-\(Y^J\) gives deterministic addition, multiplication and equality. Units are
-the elements with nonzero residue; inversion uses the finite table or the usual
-geometric-series correction. Valuation and exact division by a promised power
-of \(\varpi\) are read from the \(\varpi\)-adic digits.
+\(2^h\in(\varpi^J)\). The abstract quotient (5.3) is therefore correct. A
+sequential reduction by the three displayed generators is not, by itself, a
+canonical normal-form algorithm when \(J\) is not divisible by \(e\): after
+reducing by the Eisenstein relation, the residual relation \(Y^J=0\) imposes
+nontrivial congruences on the lower \(Y\)-coefficients. The following cokernel
+construction supplies the required deterministic arithmetic without assuming a
+confluent rewrite system.
 
-More explicitly, let \(\widetilde T\subset\mathcal O_0\) be the Teichmüller
+Put
+
+\[
+  A_h=(\mathbb Z/2^h\mathbb Z)[X,Y]/(F(X),E(Y)).                \tag{5.4}
+\]
+
+Because \(F\) and \(E\) are monic, \(A_h\) is a free
+\(\mathbb Z/2^h\mathbb Z\)-module of rank \(fe\), with basis
+
+\[
+  X^iY^j,\qquad 0\leq i<f,\quad 0\leq j<e.                    \tag{5.5}
+\]
+
+Let \(M_t\) be the matrix, in this basis, of multiplication by \(Y^t\).
+Then
+
+\[
+  S_J\cong\operatorname{coker}M_J.                             \tag{5.6}
+\]
+
+Indeed, \(A_h=\mathcal O/2^h\mathcal O\), and
+\(2^h\mathcal O\subseteq\varpi^J\mathcal O\). Hence
+
+\[
+  A_h/Y^JA_h
+  \cong\mathcal O/(2^h,\varpi^J)
+  =\mathcal O/(\varpi^J).
+\]
+
+The matrices \(M_t\) are formed by ordinary polynomial multiplication followed
+by the two monic reductions \(F,E\); no \(Y^J\)-reduction is used at this
+stage. Smith reduction of \(M_J\) over the principal ideal ring
+\(\mathbb Z/2^h\mathbb Z\) gives invertible matrices \(U,V\) and diagonal
+entries \(2^{c_i}\), with \(0\leq c_i\leq h\). Transforming an ambient
+coordinate vector by \(U\) and reducing its \(i\)-th coordinate modulo
+\(2^{c_i}\) gives a canonical cokernel label. Addition is coordinatewise.
+For multiplication, lift the two labels with \(U^{-1}\), multiply in \(A_h\),
+apply \(U\), and reduce the diagonal coordinates again. Equality is equality of
+these labels.
+
+For \(0\leq t\leq J\), a class has truncated value at least \(t\) exactly when
+an ambient lift lies in \(\operatorname{im}M_t\). This is independent of the
+lift because \(\operatorname{im}M_J\subseteq\operatorname{im}M_t\). Membership
+and a promised quotient by \(Y^t\) are obtained by the same finite Smith solve.
+A class is a unit exactly when its image modulo \(Y\) is nonzero. If \(y_0\)
+lifts the inverse of that residue and \(n=1-xy_0\in(Y)\), then
+
+\[
+  x^{-1}=y_0(1+n+\cdots+n^{J-1}),                              \tag{5.7}
+\]
+
+because \(n^J=0\). Thus the compact backend supplies deterministic addition,
+multiplication, equality, valuation, unit inversion and exact promised division.
+
+Independently, let \(\widetilde T\subset\mathcal O_0\) be the Teichmüller
 section of the residue field. Every class in \(S_J\) has a unique expansion
 
 \[
   z=\tau_0+\tau_1\varpi+\cdots+\tau_{J-1}\varpi^{J-1},
-  \qquad \tau_i\in\widetilde T.                                \tag{5.4}
+  \qquad \tau_i\in\widetilde T.                                \tag{5.8}
 \]
 
-Successively reducing modulo \(\varpi\) and dividing the remainder by
-\(\varpi\) extracts these digits. Hence the \(q^J\) digit strings are canonical
-element labels. Multiplication in the polynomial presentation followed by digit
-extraction constructs the complete table without an isomorphism search.
+Successively reducing modulo \(\varpi\) and applying the promised division
+operation extracts these digits. Hence the \(q^J\) digit strings are a second
+canonical labeling of the same cokernel. They may be used to expand the complete
+operation table, while the Smith-cokernel coordinates give arithmetic polynomial
+in \(J\) for fixed \(q,e\).
 
 The certificate may remain succinct as
 
 \[
-  (\pi,\xi,F,E,L,J,\theta_L),                                  \tag{5.5}
+  (\pi,\xi,F,E,L,J,\theta_L,M_J,U,V,(c_i)),                    \tag{5.9}
 \]
 
 together with the coordinate dictionaries. Alternatively, a verifier may form
@@ -427,10 +484,22 @@ complete-table input size because
 \]
 
 \[
-  |S_J|=q^J<q^{5L}=n^5.                                       \tag{5.6}
+  |S_J|=q^J<q^{5L}=n^5.                                       \tag{5.10}
 \]
 
 Thus all ordered pairs in the jet table number fewer than \(n^{10}\).
+
+The compact arithmetic has a stronger bound. The ambient module dimension is
+\(fe\) and \(h=O(J/e+1)\). Polynomial reduction and Smith solves therefore cost
+
+\[
+  g_0(q,e)\operatorname{poly}(J,H)                              \tag{5.11}
+\]
+
+bit operations for a supplied presentation of length \(H\). This is the
+backend cost used by the fixed-parameter constructor; expanding all \(q^J\)
+labels is needed only for the complete-table variant or for exhaustive local
+tables at parameter-bounded precisions.
 
 ## 6. Forming the local invariant package
 
@@ -441,7 +510,8 @@ Put \(\kappa=2e+1\). The supplied-DVR constructor uses only finite data:
 3. Hilbert symbols;
 4. valuations and exact divisibility quotients.
 
-All four are now formed from (5.3), rather than supplied as oracles.
+All four are now formed from the cokernel backend (5.6), rather than supplied
+as oracles.
 
 ### 6.1 Squareclasses
 
@@ -522,7 +592,7 @@ operation tables of a finite commutative chain ring \(R\) of characteristic
 deterministic algorithm which:
 
 1. decides the diagonal-square existence condition;
-2. constructs the certified package (5.5) and all local invariant tables;
+2. constructs the certified package (5.9) and all local invariant tables;
 3. transports \(A\) through \(\theta_L^{-1}\);
 4. executes the good-BONG decision, least-width search, orbit saturation,
    certified Smith recovery and primitive terminal constructor;
@@ -575,7 +645,7 @@ The construction naturally emits a finite verification package:
 
 \[
 \begin{aligned}
-(&\pi,F,\xi,E,\theta_L;\\
+(&\pi,F,\xi,E,\theta_L,M_J,U,V,(c_i);\\
  &\text{squareclass, defect and Hilbert tables};\\
  &\text{finite Jordan and compatible-lift traces};\\
  &\text{failed-width Beli predicates and the accepted-width trace};\\
@@ -584,8 +654,9 @@ The construction naturally emits a finite verification package:
 \]
 
 The ring part is checked by table evaluation of (2.1), (3.2), (4.1),
-irreducibility of \(\overline F\), the Eisenstein conditions and generation of
-\(R\). The local tables are checked by their exhaustive finite definitions. The
+irreducibility of \(\overline F\), the Eisenstein conditions, the Smith equation
+for \(M_J\), the exponent sum (4.4), and generation of \(R\). The local tables
+are checked by their exhaustive finite definitions. The
 constructor trace is checked by matrix multiplication, valuation comparisons,
 unit tests, exact-division equations and inclusion identities. Finally, the
 verifier checks \(CC^{\mathsf T}=A\) directly over \(R\). The implication from

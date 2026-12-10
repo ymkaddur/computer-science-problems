@@ -100,16 +100,41 @@ certificate. The supplied-DVR backend should instantiate it by reduction.
 
 ### 2.2 Jet interface
 
-```lean
-structure TruncatedDVRBackend extends FiniteChainRingBackend where
-  precision : Nat
-  close : Nat → Scalar → Scalar → Prop
-  close_iff : close j x y ↔ value (x - y) ≥ j
-  henselStep : ...
+The backend is concretely specified by a matrix cokernel. Given `F`, `E` and
+precision `J`, put `h=ceil(J/e)` and form the free `ZMod (2^h)`-module
+
+```text
+A_h = (Z/2^h)[X,Y]/(F,E)
 ```
 
-Only the operations used by the proof should appear. No topological field or
-analytic p-adic object is needed for the finite theorem.
+with basis `X^i Y^j`, `i<f`, `j<e`. Let `M_t` be multiplication by `Y^t`.
+The exact finite jet is
+
+```text
+coker M_J ≃ O/(pi^J).
+```
+
+The formal structure should therefore contain:
+
+```lean
+structure TruncatedDVRBackend extends FiniteChainRingBackend where
+  precision ambientExponent dimension : Nat
+  multiplicationMatrix : Nat → Matrix dimension dimension (ZMod (2^ambientExponent))
+  smith : SmithCertificate (multiplicationMatrix precision)
+  label lift : ...
+  label_lift : ...
+  multiply : ...
+  imageSolve : (t : Nat) → ...
+  close : Nat → Scalar → Scalar → Prop
+  close_iff : close t x y ↔
+    ∃ z, multiplicationMatrix t z = lift (x-y)
+```
+
+Unit inversion is the finite geometric series after residue-field inversion;
+promised division is a Smith solve for `M_t`. No topological field or analytic
+p-adic object is needed for the finite theorem. The candidate
+`DVRJetCokernelBackend.lean` records the resulting quotient logic; the concrete
+polynomial reductions and Smith implementation remain to be kernel checked.
 
 ### 2.3 Matrices and certificates
 
@@ -175,6 +200,10 @@ Output:
 * a finite jet backend through `3L+2e`; and
 * mutually inverse maps at quotient level `L`.
 
+The backend construction must use the multiplication matrix `M_J` and its Smith
+cokernel. It must not claim that reduction by `F,E,Y^J` is a confluent canonical
+normal form without proving the additional relations induced by `Y^J`.
+
 Principal theorem:
 
 ```lean
@@ -234,6 +263,9 @@ The current checked `BongAlternation` module may be reused for the alternating
 invariant inequality. General BONG existence is external prior art; this module
 formalizes the specific finite-precision adapter.
 
+`GraphTransferMatrices.lean` now states the concrete cross-block cancellation,
+the identity `I-ST=B⁻¹B'`, and the inverse-certificate data used by this module.
+
 ### Module F — `CompatibleRepresentativeCompression`
 
 Formalize a generic signature-compression theorem. The candidates
@@ -265,6 +297,12 @@ State Beli's Theorem 2.1 as an imported theorem interface with:
 
 The interface should expose a `Decidable` predicate once squareclass, defect,
 Hilbert and rational-space tables are supplied.
+
+`BeliIdentityTargetEvaluator.lean` now defines that finite predicate with
+doubled thresholds and proves that condition (iv) is impossible for the identity
+target. The implication between this predicate and integral representation is
+exactly Beli's external Theorem 2.1; it must eventually be imported as a proved
+theorem or formalized, not introduced as an unsupported axiom.
 
 ### Module H — `ResidueOrbitCover`
 
@@ -448,10 +486,13 @@ Checked modules already available:
 The files `ConstructivePipelineContract.lean`, `FiniteSearchKernels.lean`,
 `TracedRepresentativeCompression.lean`, `FiniteOrbitSaturation.lean`,
 `OrbitProfileCompression.lean`, `SmithCertificateKernel.lean`,
-`PrimitiveTerminalSearch.lean` and `CSP0019ConstructorComposition.lean` are
+`PrimitiveTerminalSearch.lean`, `CSP0019ConstructorComposition.lean`,
+`DVRJetCokernelBackend.lean`, `GraphTransferMatrices.lean`,
+`BeliIdentityTargetEvaluator.lean` and `ConcreteCSP0019Composition.lean` are
 candidates only. They are designed to remain under `Init` plus existing
-lightweight modules, but they have not been compiled because the inherited
-shared lease path is absent.
+lightweight modules where possible. `GraphTransferMatrices.lean` uses only the
+ordinary Mathlib matrix layer, not a p-adic import. None has been compiled
+because the inherited shared lease path is absent.
 
 No concrete p-adic or `PadicIntegers` import should be attempted until the
 finite backend interfaces above are exhausted. The earlier bounded import
