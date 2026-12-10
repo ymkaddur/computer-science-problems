@@ -18,7 +18,7 @@
     "predecessor_snapshot_manifest_sha256":  "0A30DC3ED08E03B60B135C8B39EC7FAF4A0403569E17813159207EA9E25AC295",
     "portfolio_state":  "RECONCILED_WORKTREE: 107 candidate records; 84 OPEN_SUPPORTED; 85 stable IDs; 22 unassigned candidates. Public 74, intermediate 80 and final 84 are successive versions, not additive totals.",
     "papers_state":  "38 PAP records editorially MATCHED_AND_REGISTERED; proof, Lean, review, priority, authorship and external-publication states preserved independently.",
-    "updated_utc":  "2026-12-10T10:44:51.9469263Z",
+    "updated_utc":  "2026-12-10T10:45:57.2019241Z",
     "status":  "CSP0028_GAUGE_OPTIMAL_POISSON_SUPPLEMENT_VALIDATED_HUMAN_REVIEW_PENDING",
     "integration_commit":  "f0d0e2896350241a7e51690faac730a6d8117c7a",
     "problem_registry_sha256":  "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
@@ -161,8 +161,11 @@
     "poisson_quotient_validation":  "generation_5/csp0028_poisson_quotient_validation_0001.json",
     "poisson_quotient_validation_sha256":  "7ab030b30107d1519476a8d6294a6bb8eb61f6b9184429ce4232bda53dca93ce",
     "poisson_quotient_validation_status":  "PASS",
+    "poisson_quotient_prepublication_validation":  "generation_5/csp0028_poisson_quotient_validation_0002.json",
+    "poisson_quotient_prepublication_validation_sha256":  "2647990f2c295f8a05f6da6fd4f92a619048aa7841c6c788d4edab6f2c366f3c",
+    "poisson_quotient_prepublication_validation_status":  "PASS",
     "poisson_quotient_result":  "The minimum Poisson oscillation over the full harmonic gauge class is attained, equals a finite LP in c-1 relative terminal-class constants, and yields |b_H g-Pi_g| <= d_TV(xi,mu_H) Omega_q/H.",
     "poisson_quotient_review_effect":  "NONE; author self-audit only, exact theorem target unchanged, issue #32 still requires a distinct conflict-declared human verdict",
-    "current_head_commit":  "ffc97bda4577aae937d8b10ddb6c47189e1ea893",
+    "current_head_commit":  "97351a95ff2b04e4f98f07a21163dac9d0a626e0",
     "independent_review_gate_final_state":  "PENDING_DISTINCT_HUMAN_CONFLICT_DECLARATION_AND_SUBSTANTIVE_VERDICT; issue #32 OPEN; no duplicate request made"
 }
