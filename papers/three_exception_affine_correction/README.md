@@ -1,9 +1,39 @@
 # Rank-Two Completion Quotients: Three-Exception Corrections and Stress-Core Structure
 
-**Version:** 0.12 working paper, 10 December 2026.
+**Version:** 0.13 working paper, 10 December 2026.
 **Linked problem:** CSP-0003.
 **Byline:** UNKNOWN / BYLINE_PENDING.
 **Proof:** WORKING_PROOF. **Lean:** NONE. **Independent review:** NONE. **Prior art:** PARTIAL. **PDF:** PDF_PENDING. **External status:** NOT_SUBMITTED.
+
+## v0.13 — capacity forests and iterated pair closure
+
+In the high-common-neighbour coloured quotient, form the bipartite graph between the surviving coordinates and the residual support-three columns. An owner coordinate has capacity one; an uncovered coordinate, which retains both coefficient rows, has capacity two. Let `nu_gamma` be the maximum capacitated matching size. If the support graph is a forest, or more generally if some maximum matching has acyclic selected support, then
+
+    rank C_chi = nu_gamma,
+
+    Phi_chi = |J_3|-nu_gamma
+            = max_F (|F|-gamma(N(F))).
+
+The rank lower bound is certified by a leaf-elimination determinant. A leaf owner row is an ordinary pivot. At an uncovered coordinate carrying two selected rows, a leaf column `r` is eliminated after replacing the second row by `row_2-u_r row_1`; all remaining entries at that coordinate become the nonzero factors `(u_f-u_r)x_f(a)`. The Hall-deficient set supplies the BCDZ maximizer and a complete saturation witness. Thus a strict specific-potential gap requires an essential cycle in every maximum capacitated matching certificate.
+
+The graph has at most `3q` edges. Cloning each uncovered coordinate twice reduces the oracle to ordinary bipartite matching. With `s` exceptional columns, `e=|E|`, `L=h+n+e`, and `q=|J_3|`, the complete bound is
+
+    O(hs + L log L + q sqrt(q+|Omega|))
+
+word operations and linear auxiliary space. A matching, its leaf order and a Hall set are exact certificates. The result permits any number of colours and owner blocks of arbitrary dimension.
+
+An isolated owner cycle is also exact. Its determinant has the two cyclic matching products. A cycle using different owner colours is generically nonsingular because the products contain different factors `u_r-s_i`; a monochromatic cycle factors to the ordinary affine-circuit matrix. Disjoint unions of these cycles and capacity forests therefore have deterministic exact ranks.
+
+Outside the high-common-neighbour regime, define
+
+    S_0=0,
+    S_(t+1)=sum_(i<j) ((E_i+S_t) intersect (E_j+S_t)).
+
+This stabilizes at the least subspace `S_infinity` whose exceptional quotient sections are pairwise disjoint. A BCDZ maximizer may be chosen to contain it, and the exceptional graph image contains `S_infinity direct_sum S_infinity`. A new realizable `h=7` example with
+
+    I_1=56, I_2=347, I_3=123, I_4=124
+
+has only the original pair line `U_1234`, but quotienting by that line creates a new one-dimensional intersection between the first two exceptional sections. Hence one-step pair saturation is not generally closed. Together with the v0.12 `h=6` example, this separates re-emergent pair overlaps from genuine higher-order relations.
 
 ## v0.12 — saturation defect and the non-distributive overlap core
 

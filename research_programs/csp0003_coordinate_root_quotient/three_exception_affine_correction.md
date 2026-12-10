@@ -609,6 +609,38 @@ The minimum non-distributive coordinate-root obstruction has
 
 Only the pair block `123` is nonzero, so its saturation space has dimension one. The v0.11 coordinate set would be `{6}` and would incorrectly predict dimension three. In the quotient by the actual pair line, the exceptional images have dimensions `1,1,2`, every pair intersects trivially, but their sum has dimension three. Thus a genuine one-dimensional three-way relation survives after all original pair intersections are removed. This is a registered coordinate-root incidence, not an abstract tensor arrangement.
 
+## 9.12 v0.13 capacity forests and iterated pair closure
+
+For the high-common-neighbour coloured quotient, form the bipartite support graph between residual columns and coordinates in `Omega`. Owner coordinates have capacity one and uncovered coordinates in `B` have capacity two. Let `nu_gamma` be the maximum capacitated matching size. If the support graph is a forest, or a maximum matching has acyclic selected support, then
+
+`rank C_chi=nu_gamma`,
+
+`Phi_chi=q-nu_gamma=max_F(|F|-gamma(N(F)))`.
+
+The rank upper bound follows because every determinant term assigns each column to one nonzero row and hence gives a capacitated matching. For the lower bound, choose rows from a maximum matching and eliminate forest leaves. At a capacity-two coordinate carrying a leaf column `r`, replace `row_2` by `row_2-u_r row_1`; column `r` becomes a pivot and every remaining incident entry becomes `(u_f-u_r)x_f(a)`, a nonzero polynomial. The Hall-deficient set gives the matching potential value through the coordinate space `K^(N(F))`. Therefore the potential and completion deficiencies coincide.
+
+The graph has at most `3q` edges. Cloning every capacity-two coordinate gives an ordinary matching problem with complete cost
+
+`O(hs+L log L+q sqrt(q+|Omega|))`
+
+word operations and linear auxiliary space. The matching, leaf order and Hall set are exact certificates. In the saturation-defect language of v0.12, the Hall coordinate subspace is a complete saturation witness. A strict specific-potential gap therefore requires an essential cycle in every maximum matching certificate.
+
+An isolated cycle on owner coordinates has exactly two determinant products. If any cycle edge joins different owner colours, the products contain different factors `u_r-s_i` and the determinant is nonzero. If the cycle is monochromatic, the common coefficient factors can be removed and its rank is the ordinary affine-circuit rank. Disjoint unions of capacity forests and isolated owner cycles are therefore deterministic exact classes.
+
+Outside the high-common-neighbour regime, write the exceptional local sections as `E_i` and define
+
+`S_0=0`,
+
+`S_(t+1)=sum_(i<j)((E_i+S_t) intersect (E_j+S_t))`.
+
+This increasing sequence stabilizes at the least subspace `S_infinity` whose quotient exceptional sections are pairwise disjoint. A BCDZ-potential maximizer may be chosen to contain `S_infinity`, and the exceptional graph image contains `S_infinity direct sum S_infinity`. The first step is the piecewise-affine pair sum from v0.12; no incidence-only polynomial-bit construction of all later steps is claimed.
+
+The need for iteration is realizable. At `h=7`, take
+
+`I_1=56, I_2=347, I_3=123, I_4=124`.
+
+The only original pair intersection is the line `S_1=U_1234`. Yet `U_(I_1)` and `U_(I_2)` are complementary subspaces of dimensions three and two, both disjoint from `S_1`. Consequently `(U_(I_1)+S_1) intersect (U_(I_2)+S_1)` has dimension two and contains `S_1`, leaving a new one-dimensional quotient intersection. Thus one-step pair saturation is not closed. Together with the `h=6` three-way example, the remaining non-distributive core separates re-emergent pair overlaps from genuine higher-order relations.
+
 ## 10. Verification and maturity
 
 This is a written algebraic proof only. No Lean source or kernel receipt exists. No scripts, solvers, numerical experiments or local computation were used. Independent mathematical review, formal/model alignment review and comprehensive prior-art assessment remain pending. The result does not resolve CSP-0003.

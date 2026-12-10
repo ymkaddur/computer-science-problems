@@ -2,9 +2,38 @@
 
 This programme studies the deterministic rank-two generic matrix-completion oracle through the exact coordinate-root interpolation model.
 
-The current result advances the full working manuscript in [`../../papers/three_exception_affine_correction/`](../../papers/three_exception_affine_correction/) to v0.12. The inherited arbitrary-overlap three-exception formula remains recorded in [`three_exception_affine_correction.md`](three_exception_affine_correction.md). The newest theorems classify the completion/potential gap of the coloured quotient, give a deterministic oracle for arbitrarily many one-dimensional owner colours, and replace the failed coordinate quotient outside the common-neighbour regime by an exact piecewise-affine overlap system.
+The current result advances the full working manuscript in [`../../papers/three_exception_affine_correction/`](../../papers/three_exception_affine_correction/) to v0.13. The inherited arbitrary-overlap three-exception formula remains recorded in [`three_exception_affine_correction.md`](three_exception_affine_correction.md). The newest theorems give an exact capacitated-matching rank oracle for acyclic coloured support, classify isolated owner cycles, and replace one-step pair saturation outside the common-neighbour regime by its canonical iterated closure.
 
-The programme retains the exact arbitrary-overlap three-exception rank formula, moment correction, repeated-coordinate cycle-space duality, 3-core peeling, cubic gain balance, copy-core reductions, BCDZ line/two-block equality, duplicated-section saturation, the v0.10 repeated-plus-two-singleton theorem and the v0.11 coloured quotient. The new v0.12 result does not replace those layers. It resolves every high-common-neighbour core whose owner blocks are one-dimensional, gives a necessary-and-sufficient saturation witness for the general coloured gap, and identifies the exact non-distributive overlap arrangement when evaluation independence fails. The unrestricted grouped rank, higher-dimensional positive-defect coloured core, copy core and noncubic endpoint-weighted incidence rank remain unresolved; CSP-0003 is not solved.
+The programme retains the exact arbitrary-overlap three-exception rank formula, moment correction, repeated-coordinate cycle-space duality, 3-core peeling, cubic gain balance, copy-core reductions, BCDZ line/two-block equality, duplicated-section saturation, the v0.10 repeated-plus-two-singleton theorem, the v0.11 coloured quotient and the v0.12 saturation-defect criterion. The new v0.13 result does not replace those layers. It resolves arbitrary-dimensional coloured owner blocks whenever a maximum capacitated matching has acyclic support, and proves that outside the common-neighbour regime pair intersections may reappear only after quotienting. The unrestricted grouped rank, essential cyclic positive-defect coloured cores, full formation of the iterated closure, copy cores and noncubic endpoint-weighted incidence rank remain unresolved; CSP-0003 is not solved.
+
+## v0.13 — capacity forests and canonical pair closure
+
+For the coloured quotient, form the support graph between residual columns and coordinates in `Omega`. Coordinates in owner blocks have capacity one; uncovered coordinates in `B` have capacity two. Let `nu_gamma` be the maximum capacitated matching size. If the support graph is a forest, or a maximum matching has acyclic selected support, then
+
+    rank C_chi = nu_gamma,
+
+    Phi_chi = q-nu_gamma
+            = max_F (|F|-gamma(N(F))).
+
+The proof gives a determinant certificate by leaf elimination. At a capacity-two coordinate, eliminating a leaf column `r` replaces the second row by `row_2-u_r row_1`, leaving the nonzero factors `u_f-u_r` on the remaining incident columns. The Hall set gives a potential maximizer and a zero-defect saturation witness. Consequently, a strict `P_(2,2)` versus `BR_(2,2)` separation in the high-common-neighbour family must force an essential cycle in every maximum matching certificate.
+
+The graph has at most `3q` edges. Cloning each capacity-two coordinate reduces the problem to ordinary bipartite matching, with complete cost
+
+    O(hs+L log L+q sqrt(q+|Omega|))
+
+word operations and linear auxiliary space. The result allows arbitrary owner dimensions, colours, repeated supports and residual dependencies. Isolated owner cycles are also exact: a mixed-colour cycle has a nonzero two-term determinant, while a monochromatic cycle reduces to ordinary affine-circuit rank.
+
+For arbitrary exceptional supports, iteratively set
+
+    S_0=0,
+    S_(t+1)=sum_(i<j)((E_i+S_t) intersect (E_j+S_t)).
+
+The fixed point is the least square-saturated subspace whose quotient exceptional sections are pairwise disjoint. It belongs to some BCDZ maximizer and its full coefficient square lies in the exceptional image. The coordinate-root instance
+
+    h=7,
+    I_1=56, I_2=347, I_3=123, I_4=124
+
+has only one original pair line, `U_1234`, but a new quotient pair line appears after removing it. Thus the first piecewise-affine pair sum need not be the final closure. No polynomial-bit incidence construction of all later closure stages is claimed.
 
 ## v0.12 — coloured saturation defect and non-distributive overlap
 
