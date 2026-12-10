@@ -10,9 +10,17 @@ Primary target:
 
 `research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md`
 
-The exact commit and SHA-256 are to be filled by the canonical publication
-receipt after the scientific source is committed. A review must identify both;
-review of an earlier file does not transfer automatically.
+Exact target commit:
+`e71ee1abb5f5ebe6021fc54828e8ce1be3e537f1`
+
+Exact source SHA-256:
+`7bdbd7564e993fba9db5d85d484faa9f3a390a7bb07de4c249f689548a758cd2`
+
+Exact Git blob:
+`b16afb6a0d3b4ddc5209b2315fccf622b949abc5`
+
+A review must identify this exact triple. Review of an earlier or later file
+does not transfer automatically.
 
 ## Required reviewer independence
 
