@@ -1,0 +1,30 @@
+{
+    "paper_id":  "PAP-0039",
+    "title":  "Sparse one-sided reader domination in finite-state inference",
+    "version":  "1",
+    "date":  "2026-12-10",
+    "byline":  "UNKNOWN / BYLINE_PENDING",
+    "byline_basis":  "UNKNOWN",
+    "contribution":  "Human-directed AI-assisted mathematical research; see repository provenance.",
+    "manuscript_type":  "WORKING_PAPER",
+    "proof_state":  "WORKING_PROOF",
+    "lean_state":  "NONE",
+    "mathematical_review_state":  "NONE",
+    "formal_review_state":  "NONE",
+    "prior_art_state":  "PARTIAL",
+    "pdf_state":  "PDF_PENDING",
+    "pdf_blocker":  "No verified bounded build runner established; no compute job started.",
+    "external_status":  "NOT_SUBMITTED",
+    "linked_problem_ids":  [
+                               "CSP-0028"
+                           ],
+    "related_paper_ids":  [
+                              "PAP-0030"
+                          ],
+    "source_sha256":  {
+                          "papers/PAP-0039-sparse-reader-domination/main.tex":  "08dda6f207b69e13947a719ee83cbf4509ec4b232edd9b88f8dddfd3a261b1e0",
+                          "papers/PAP-0039-sparse-reader-domination/references.bib":  "e43f4b6843847f9999d3fa1091ecdcaeacb269b82d656a6cced05376be4dc365",
+                          "papers/PAP-0039-sparse-reader-domination/README.md":  "dd0570a9ae4cd0bd84c502caee3d9699bd6d87616af4056aceda7ea9a94e7daf",
+                          "research_programs/constructive_resource_elimination/csp0028_sparse_reader_optimization.md":  "1706001069886929bf46be1b156e0e6a97fc52110d60577ac10bdd914af53066"
+                      }
+}

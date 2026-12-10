@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\im}{im}
+\newcommand{\one}{\mathbf{1}}
+\title{Sparse one-sided reader domination in finite-state inference}
+\author{}
+\date{10 December 2026 --- Version 1, working proof}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a sparse maximization principle for an ordinary-time finite-state
+Markov reader, even for reducible or periodic chains. On a regularized
+fixed-atom input simplex, a maximizer has a tail precursor supported on at
+most \(s-1\) symbols for \(s\ge2\) reachable states. Optimality removes
+one dimension before an exact discounted occupation-preserving pivot.
+A constant-rank joint Abel limit transfers the result to ordinary time.
+For the intermediate-entropy testing promise of Berg, Ordentlich and
+Shayevitz, the resulting finite lower bound improves the preceding
+affine-fibre bound by one state. We prove sharpness of the general
+support bound and show why the positivity floor cannot be discarded.
+This is a working mathematical proof; independent review, formal
+verification, and priority clearance remain pending.
+\end{abstract}
+\noindent\textbf{Keywords:} finite-state inference, entropy testing, Markov
+chains, sparse optimization, Abel and Ces\`aro limits.
+\section{Model and contribution}
+The homogeneous finite-memory model and intermediate-entropy testing
+question are posed in \cite[Sections I and VII]{bos}. Fix an initial
+probability row \(\xi\), a reader column \(g\in[0,1]^s\), and row-stochastic
+real matrices \(K_0,\dots,K_N\) on the \(s\) states reachable from the
+initial support in their union graph. For an input law \(p\), write
+\(P(p)=\sum_a p_aK_a\) and define
+\[
+ R(p)=\lim_{H\to\infty}H^{-1}\sum_{t=0}^{H-1}\xi P(p)^t g .
+\]
+Existence is proved below. Let \(0<w<1\), let \(\rho\) be a strictly
+positive law on \(N\ge1\) tail symbols, and fix \(0<\lambda<1\). Put
+\(p_\lambda(q)=(1-w,w[(1-\lambda)q+\lambda\rho])\) for \(q\in\Delta_N\).
+The preceding exact affine-fibre argument preserves an occupation
+packet, using at most \(s-1\) affine features and hence a precursor of
+support at most \(s\) \cite{previous}. A hub-leaf example there rules
+out a universal improvement in the number of exact affine features.
+We instead optimize the scalar reader in the direction required for a
+decision contradiction. The support saving does not imply a smaller
+exact affine level fibre.
+\begin{theorem}\label{thm:sparse}
+There exists a maximizer of \(R(p_\lambda(q))\) over \(q\in\Delta_N\)
+with \(\lvert\supp q\rvert\le\min(N,\max(1,s-1))\).
+In particular its reader dominates the reference \(p^0=(1-w,w\rho)\).
+\end{theorem}
+\section{Discounted optimization}
+For \(0<\gamma<1\) and a stochastic \(P\), set
+\[
+ d(P)=(1-\gamma)\xi(I-\gamma P)^{-1},\qquad
+ v(P)=(1-\gamma)(I-\gamma P)^{-1}g,\qquad
+ F(P)=d(P)g=\xi v(P).
+\]
+The Neumann series makes \(d\) a probability row and \(0\le v\le1\).
+The Bellman equation \(v=(1-\gamma)g+\gamma Pv\) implies that \(v\)
+is nonconstant whenever \(g\) is nonconstant.
+
+For fixed \(\gamma,\lambda\), select a maximizer of
+\(F(P(p_\lambda(q)))\) on the compact simplex with minimum support
+size \(m\). Let \(J=\supp q\) and write \(P=P(p_\lambda(q))\).
+For a tangent \(u\) supported on \(J\) with \(\sum_a u_a=0\), put
+\(D=w(1-\lambda)\sum_a u_a K_a\). The perturbation is feasible
+for all sufficiently small \(t\) of either sign. Subtracting the exact
+occupation equations gives
+\[
+ (d(P+tD)-d(P))(I-\gamma P)=\gamma t\,d(P+tD)D,
+\]
+hence
+\[
+ F(P+tD)-F(P)=\frac{\gamma t}{1-\gamma}d(P+tD)D v(P).
+\]
+Two-sided optimality and continuity of \(d\) imply \(d(P)Dv(P)=0\).
+Row stochasticity also gives \(d(P)D\one=0\). For nonconstant \(g\),
+these two independent column constraints bound the image dimension of
+the tangent map \(u\mapsto d(P)D\) by \(s-2\). If \(m>s-1\), the
+domain has dimension \(m-1>s-2\), so there exists a nonzero tangent
+with \(d(P)D=0\).
+
+Choose \(t_*=\min_{u_a<0}q_a/(-u_a)>0\). The law \(q+t_*u\) is feasible
+with smaller support; the exact equality \(d(P)D=0\) implies
+\[
+ d(P)(I-\gamma(P+t_*D))=(1-\gamma)\xi.
+\]
+Uniqueness for the new stochastic matrix preserves \(d\), hence \(F\).
+This contradicts minimal support, proving \(m\le s-1\). For constant
+\(g\), a vertex suffices, including \(s=1\). The derivative is used only
+to obtain a dimension reduction; it is the full vector equality along
+the resulting null direction that preserves the objective.
+\section{The joint Abel limit and ordinary time}
+For \(L=I-P\), if \(x=Lh\) and \(Px=x\), then
+\(Hx=h-P^Hh\) for every positive integer \(H\), whose right side is
+bounded. Thus \(\ker L\cap\im L=\{0\}\); rank-nullity supplies the direct
+sum. Decompose \(g=a+Lh\) with unique \(a\in\ker L\). Then
+\[
+ H^{-1}\sum_{t=0}^{H-1}P^t g=a+(h-P^Hh)/H\longrightarrow a,
+\]
+so \(R(p)=\xi a\).
+
+On a common support graph the harmonic dimension equals the number
+of terminal strongly connected components. Harmonic columns are constant
+on each terminal component by propagation of maxima along positive
+edges. If a harmonic column vanishes on all terminal components, any
+positive maximum or negative minimum propagates along a path to such
+a component, an impossibility. Conversely arbitrary terminal constants
+extend uniquely by the transient equation
+\((I-Q)a_T=P_{TC}a_C\), since the same zero-boundary maximum principle
+makes \(I-Q\) injective. This also covers an empty transient set and
+periodic components.
+
+Suppose \(P_k\to P\) on the same support graph and \(\gamma_k\uparrow1\).
+For \(v_k=(1-\gamma_k)(I-\gamma_k P_k)^{-1}g\), every cluster point
+\(v\) is harmonic for \(P\), by the Bellman equation. Also
+\[
+ g-v_k=\frac{\gamma_k}{1-\gamma_k}(I-P_k)v_k\in\im(I-P_k).
+\]
+The rank \(r=\operatorname{rank}(I-P_k)\) is constant and equals the
+limiting rank. For \(r>0\), choose \(r\) independent columns and a
+nonzero \(r\times r\) minor in \(I-P\). The corresponding columns
+are bases for the images of \(I-P_k\) for all large \(k\); the
+coordinates of \(g-v_k\) obtained from the minor converge along the
+subsequence, giving \(g-v\in\im(I-P)\). For \(r=0\) this is immediate.
+The direct sum now gives \(v=a\). Hence \(v_k\to a\).
+
+For fixed \(\lambda>0\), the regularized simplex has a positive
+coordinate floor and therefore constant union support graph including
+limits. Take minimum-support discounted maximizers \(q_k\) along
+\(\gamma_k\uparrow1\) and a convergent subsequence to \(q_*\).
+A finite union of coordinate faces is closed, so the support bound
+survives. For each fixed \(q\), discounted maximality and the joint
+limit give \(R(p_\lambda(q_*))\ge R(p_\lambda(q))\).
+This proves Theorem~\ref{thm:sparse}. No mixing rate, irreducibility,
+aperiodicity, or moving-input risk guarantee is required.
+\section{Intermediate-entropy testing}
+Fix \(n\ge2\), \(N=n-1\), \(0<\alpha<1\), \(\epsilon>0\),
+\(0<\delta<1/2\), and \(H_0=\alpha\log_2 n\).
+The original contract \cite{bos} uses a fixed initial state, one iid
+sample per homogeneous randomized update, and a binary reader, with
+supremum of pointwise ordinary-time limsup error at most \(\delta\)
+for \(H(p)=H_0\) and for \(H(p)\le H_0-\epsilon\).
+Write \(S\) for the allocated state count and \(h_2\) for binary entropy.
+There is a unique \(w\in(0,N/(N+1))\) satisfying
+\(h_2(w)+w\log_2 N=H_0\): the left side increases strictly from zero
+to \(\log_2 n\), with derivative \(\log_2[N(1-w)/w]\).
+\begin{corollary}\label{cor:entropy}
+If the alternative is nonempty, namely \(\epsilon\le H_0\), then
+\[
+ S\ge 1+\left\lceil (n-1)2^{-\epsilon/w}\right\rceil.
+\]
+\end{corollary}
+\begin{proof}
+Nonempty promises require a nonconstant decision on reachable states,
+so \(s\ge2\). Suppose \(s-1<N2^{-\epsilon/w}\). Choose a fixed
+\(\lambda>0\) sufficiently small that
+\[
+ w[(1-\lambda)\log_2(N/(s-1))-h_2(\lambda)]>\epsilon.
+\]
+With the uniform reference tail \(u_N\), Theorem~\ref{thm:sparse}
+supplies a maximizing precursor \(q_*\) supported on at most \(s-1\)
+symbols. The entropy of a mixture is at most the selector entropy plus
+conditional entropy:
+\[
+ H((1-\lambda)q_*+\lambda u_N)
+ \le h_2(\lambda)+(1-\lambda)\log_2(s-1)+\lambda\log_2 N .
+\]
+Thus the positive input \(p_\lambda(q_*)\) has entropy below
+\(H_0-\epsilon\), while \(p^0=(1-w,wu_N)\) has entropy \(H_0\).
+Choose the reader to indicate the null. The limsup ordinary-time
+error contract for these two fixed laws implies
+\(R(p^0)\ge1-\delta\) and \(R(p_\lambda(q_*))\le\delta\), by averaging
+bounded sequences. This contradicts domination and \(\delta<1/2\).
+Consequently \(S\ge s\ge1+\lceil N2^{-\epsilon/w}\rceil\).
+\end{proof}
+If \(\epsilon>H_0\), the alternative is empty and no strengthened
+bound is asserted. For \(n=2\) or \(\epsilon=H_0\) when the exponential
+term is at most one, the nonconstant-reader condition suffices.
+At fixed \(\alpha,\epsilon,\delta\), \(w\to\alpha\) as \(n\to\infty\).
+The gain over \cite{previous} is one state in the finite lower bound;
+the order remains linear. The preceding separately attributed upper
+construction is unchanged.
+\section{Sharpness and necessary conditions}
+\paragraph{Support sharpness.}
+Let \(d=s-1\ge1\). From a hub, each symbol moves to leaf \(i\) with
+probability \(c>0\), with \(dc<1\), and otherwise stays at the hub.
+Leaf \(i\) returns only on active symbol \(i\). Include a distinguished
+fixed atom and one slack tail symbol. The hub reader for positive input
+has value \([1+\sum_{i=1}^{d}c/p_i]^{-1}\), by the balance equations.
+On the regularized uniform-tail simplex, allocating precursor mass
+to slack cannot maximize this value, since moving it to an active
+symbol strictly lowers the reciprocal sum. With total active mass
+fixed, strict convexity of \(1/x\) makes the maximizing active
+probabilities equal. All \(d\) active precursor coordinates are
+positive. Thus the general support bound is sharp, without a claim
+of optimality for entropy testers.
+
+\paragraph{Boundary failure.}
+From a transient state \(t\), move to absorbing \(A\) only on a symbol
+of probability \(x\), otherwise stay. Start at \(t\) and read \(1_A\).
+The ordinary reader is 1 for \(x>0\) and 0 for \(x=0\). Its discounted
+value is \(\gamma x/(1-\gamma+\gamma x)\). The path \(x=1-\gamma\)
+has limit \(1/2\), not the boundary ordinary value. The path
+\(x=(1-\gamma)^2\) has limit zero despite ordinary value one at every
+positive input. The fixed positivity floor is therefore substantive.
+
+\paragraph{Multiple terminal classes.}
+Start at \(t\) with states \(t,A,B,D\), read \(1_A\). Symbol 1 sends
+\(t,A,B\) to \(A\); symbol 2 sends \(t\) to \(D\) and \(A,B\) to \(B\).
+All symbols fix \(D\), and the fixed atom and slack act as identity.
+Writing \(r=p_1/(p_1+p_2)\), the probability to enter \(\{A,B\}\)
+is \(r\) and its invariant reader is \(r\), so the total reader is
+\(r^2\). A uniform tail on symbols 1, 2 and slack gives \(1/4\).
+The regularized precursor concentrated on symbol 1 gives
+\(r=(3-2\lambda)/(3-\lambda)>1/2\). Both the absorption and stationary
+class probabilities change, but domination holds.
+\paragraph{Earlier grouped obstruction.}
+The cross-identity written review \cite{grouped}, Proposition G,
+already shows that a grouped hub--leaf machine can have its uniform
+reference at the maximum: partition the tail into \(d=s-1\) nonempty
+groups with reference masses \(y_i^0\) and choose \(c_i\) proportional
+to \((y_i^0)^2\). Cauchy--Schwarz makes \(y=y^0\) the unique maximizing
+group-mass vector. At this reference, domination also forces these
+masses, hence conditional entropy at least \(H(y^0)\), equal to
+\(\log_2(s-1)\) for equal groups. Regularization with the reference
+forces each precursor group to have positive mass as well.
+The obstruction transfers to the new one-sided single-reference
+method; it is not an obstruction to the true testing complexity.
+\section{Comparison with independently selectable rows}
+Sangalli, Quaeghebeur and Krak \cite{imprecise} study extrema of
+stationary readers and their Ces\`aro limits for compact irreducible
+transition sets (Definition 3.7 and Theorem 4.1), in a framework with
+separately specified rows (Section 2.5). The latter hypothesis cannot
+be imported as equality of models. Consider
+\[
+ P(x)=\begin{pmatrix}1-x&x\\x&1-x\end{pmatrix},
+ \qquad 0<a\le x\le b<1,\quad a<b .
+\]
+This is a common-input mixture segment, with reader \(1/2\) for state 0
+throughout. Independent row selection admits
+\(\widetilde P=\left(\begin{smallmatrix}1-a&a\\b&1-b\end{smallmatrix}\right)\),
+with reader \(b/(a+b)>1/2\). All matrices have positive support.
+Thus rowwise optimization need not yield an admissible shared input.
+Their irreducible Ces\`aro limit proof uses uniqueness of stationary
+rows; our constant-rank Abel argument also covers several terminal
+classes. This comparison does not establish priority for our support
+theorem.
+\section{Costs, review, and limitations}
+This is an existence theorem: finding a global discounted maximizer
+is not asserted efficient. Dense input has \(O(ns^2)\) scalar entries.
+At a supplied optimizer the discounted row and column require finite
+linear solves; the null direction requires linear algebra in at most
+\(N\) tail coordinates and one boundary pivot. No polynomial bit
+complexity is asserted for arbitrary real entries. The accompanying
+repository proof note contains a separate constructive one-sided
+harmonic--Poisson certificate with at most \(s\) scalar inequalities
+and an explicit finite support-reduction procedure. This weaker
+certificate does not require the global optimization argument.
+
+The proof is written, not kernel-checked. Independent mathematical
+review, exact formal/model-alignment review, and exhaustive priority
+assessment remain pending. The conventional byline remains pending;
+the manuscript is produced with AI assistance under human direction.
+No external submission or acceptance is claimed. The mathematical
+ingredients of rank-nullity, stochastic resolvents, the maximum
+principle, entropy's selector inequality, and compactness are
+classical. The proposed contribution is their particular one-sided
+optimization and exact support-elimination combination.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
