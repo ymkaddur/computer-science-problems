@@ -91,7 +91,16 @@ Four additional dossiers received bounded four-pass treatment at pinned source c
 | D170 | agnostic VC CMI | complete proof body read by bounded line ranges | entropy-regularized learner, projection inverse, delete-one Hellinger, JS tensorization | CMI-versus-size separation | population measurability and formation remain separate; no compression theorem follows |
 | D171 | proper threshold CMI | complete proof body read by bounded line ranges | folded cycle, active-node likelihood ratios, private tags, rank-code properization | exact data-processing and adaptive rank-code interface | threshold class only; low CMI does not bound output support or finite-state memory |
 
-The bounded-four-pass total is now `16/189`; `173` dossiers remain without that F5/inherited marker. This is a documentary review count, not 16 independently certified resolutions.
+Four further dossiers received complete bounded four-pass treatment:
+
+| Davis ID | Dossier | Pass-I statement/body | Pass-II critical dependency | Pass-III transfer | Pass-IV falsifier/status |
+|---|---|---|---|---|---|
+| D107 | HKM Ehrhart | exact two-clause counterexample body and priority correction read | Hall membership, exact counting/interpolation, rational root and Wronskian certificates | independent root-line/interlacing obstructions | Ziegler has priority for the root-line disproof; later derivation is reproducibility evidence, not first resolution |
+| D122 | lower oriented general position | complete NP-completeness proof read | two extreme vertices force one spanning geodesic; converse Hamilton orientation | exact bijection between ordered Hamilton paths and GP2 orientations on graphs with at least two leaves | leaf hypothesis is essential; no transfer to arbitrary orientations |
+| D138 | Oravcova--Sotak distance graphs | complete relative theorem and verification scope read | four external spectrum hypotheses R5--R8, loops, semigroups, base change and finite certificates | explicit proof-DAG/assumption-frontier audit | Lean closure proves the conditional implication, not the four hypotheses; finite scans are not an unconditional proof |
+| D143 | permanental-compound Perron root | complete FPRAS candidate body read | stable transfer, Gurvits trace sandwich, log-concavity, cyclic permanent, cycle packing and rational grid | general log-concave spectral-isolation theorem | randomized approximation only; unrefereed, priority audit open, finite script does not implement JSV |
+
+The bounded-four-pass total is now `20/189`; `169` dossiers remain without that F5/inherited marker. This is a documentary review count, not 20 independently certified resolutions.
 
 ## 6. Remaining historical debt
 
@@ -100,6 +109,6 @@ The bounded-four-pass total is now `16/189`; `173` dossiers remain without that 
 - scientific interpretation of binary arrays where a documented schema exists;
 - deduplicated theorem-part mapping across all 4Y-M revisions;
 - task-level AutoformBench source reconstruction, impossible from the source-free public release alone;
-- four-pass review of the remaining 173 Davis dossiers.
+- four-pass review of the remaining 169 Davis dossiers.
 
 These debts remain parallel workstreams. None blocks mathematical transfer from the bodies already reconstructed.
