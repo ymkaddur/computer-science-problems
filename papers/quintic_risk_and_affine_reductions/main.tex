@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\title{A Quintic Risk Certificate and Structural Restrictions on Finite Affine Realizations}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a static risk bound for arbitrary nonnegative polynomial probability
+coordinates of degree at most five, with an unbiased decoder in the unit
+interval. The rational certificate yields $V_8\ge 31287/10^6$ in the
+continuous exact affine realization model, improving the previous
+tree-exponent bound $1/34$. The certificate also excludes ranks at most six
+from strict improvements on the binomial benchmark for nine states.
+We give further restrictions on candidate improvements using endpoint
+orders, positive Bernstein degree elevation, and exact reduced dynamics.
+The certificate for factored probabilities and the stochastic reduction
+theorem are kernel-checked; the general dynamic theorem and its analytical
+bridges remain mathematical working proofs.
+\end{abstract}
+
+\section{Setting and a static certificate}
+
+For a finite family $p_i:[0,1]\to[0,1]$ summing to one, let
+$h_i\in[0,1]$ satisfy $\sum_i h_i p_i(x)=x$ for every $x$.
+Write
+\[
+ R(x)=\sum_i p_i(x)(h_i-x)^2.
+\]
+An exact affine realization additionally admits a row-stochastic
+$P_{z,t}$ with $p((1-t)x+tz)=p(x)P_{z,t}$ for each $z,t\in[0,1]$.
+As in the companion papers, $V_N$ is the infimum of $\sup_xR(x)$ over
+such continuous realizations on at most $N$ labels.
+
+\begin{lemma}[Cubic interval positivity]
+Every real polynomial $q$ of degree at most three that is nonnegative on
+$[0,1]$ has the form
+\[
+ q(x)=x((1-x)u+xv)^2+(1-x)((1-x)w+xz)^2
+ \quad(u,v,w,z\in\R).
+\]
+\end{lemma}
+\begin{proof}
+This is the degree-three case of the classical interval sum-of-squares
+representation (see Powers and Reznick \cite{powers}). For completeness,
+set $Q(y)=(1+y)^3q(y/(1+y))$. This polynomial has degree at most three
+and is nonnegative on $[0,\infty)$. If it is identically zero the
+conclusion is immediate. Otherwise its leading coefficient is positive.
+Factor over the reals. Positive real roots have even multiplicity,
+negative roots give factors $y+a$, $a>0$, and the root zero gives
+factors $y$. Each such factor or squared positive-root factor is of the
+form $A^2+yB^2$. A monic irreducible quadratic $y^2+by+c$ has $c>0$
+and $b+2\sqrt c>0$; write it as
+$(y-\sqrt c)^2+y(b+2\sqrt c)$. The product identity
+\[
+ (A^2+yB^2)(C^2+yD^2)=(AC-yBD)^2+y(AD+BC)^2
+\]
+and the positive leading scalar give $Q=A^2+yB^2$.
+The parity of the two squared terms precludes cancellation of their
+leading degrees, so $A,B$ both have degree at most one.
+Substitution back gives the assertion on $[0,1)$, hence also at one
+by polynomial equality.
+\end{proof}
+
+Define the following rational linear functionals on a polynomial $q$,
+with parameter $h$:
+\begin{align*}
+ s(h,q,x)&=(1-x)\bigl(hq(x)+(1-h)q(1-x)\bigr),\\
+ L(h,q)&=\frac{351}{3200}h(1-h)
+       \left(q(13/40)+q(27/40)\right).
+\end{align*}
+Put
+\[
+ (x_j)=(1/20,3/40,3/8,2/5),\qquad
+ (\alpha_j)=10^{-6}(4605,9125,70728,9586).
+\]
+
+\begin{lemma}[Exact dual inequality]
+For any real $h$ and any cubic $q$ nonnegative on $[0,1]$,
+\[
+ L(h,q)\le \sum_{j=1}^4\alpha_js(h,q,x_j).
+ \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+By the preceding decomposition and reflection $x\mapsto1-x$,
+$h\mapsto1-h$, it suffices to treat the ray
+$q(x)=x((1-x)u+xv)^2$.
+Multiplication of the difference between the right and left sides
+by $2560000000000$ gives
+$A(h)u^2+2B(h)uv+C(h)v^2$, where
+\[
+\begin{aligned}
+A(h)&=61600500000h^2-52510024002h+11498665821,\\
+B(h)&=61600500000h^2-70690975998h+20589141819,\\
+C(h)&=95998500000h^2-146590267202h+57512300141 .
+\end{aligned}
+\]
+All coefficient identities are exact rational identities.
+The identity
+\begin{align*}
+246402000000 A(h)&=(123201000000h-52510024002)^2\\
+ &\quad+75991634935425903996
+\end{align*}
+shows that $A(h)>0$. For the determinant, put
+\begin{align*}
+ a&=\frac{68579679671264470400}{1911},\\
+ b&=-27028566747504000,\quad c=20377062719361849 .
+\end{align*}
+Then $a>0$, $4ac-b^2>0$, and direct multiplication gives
+\[
+\begin{aligned}
+ A(h)C(h)-B(h)^2={}&2118933999000000000000\\
+ &\ \cdot\left(h^2-\frac{1591203217}{1257676875}h+
+ \frac{334707}{10^6}\right)^2\\
+ &+ah^2+bh+c.
+\end{aligned}
+\]
+The remaining quadratic is positive since
+$4a(ah^2+bh+c)=(2ah+b)^2+4ac-b^2$.
+Thus the matrix is positive definite for every real $h$;
+completion of the square proves the ray inequality. Linearity and
+reflection give (1).
+\end{proof}
+
+\begin{theorem}[Static quintic risk]
+If every $p_i$ is a polynomial of degree at most five, then
+\[
+ \sup_{0\le x\le1} R(x)\ \ge\
+ \frac{R(13/40)+R(27/40)}{2}\ \ge\ \frac{31287}{10^6}.
+ \tag{2}
+\]
+There is no assumption of Markov realizability, reversibility, rank,
+or a fixed number of coordinates in this theorem.
+\end{theorem}
+\begin{proof}
+Unbiasedness at zero and one and nonnegativity force each intermediate
+coordinate ($0<h_i<1$) to vanish at both endpoints. Write it as
+$x(1-x)q_i(x)$, with $q_i$ a nonnegative cubic on $[0,1]$
+(nonnegativity at the endpoints follows by continuity). For endpoint
+decoder values set $q_i=0$. From normalization and unbiasedness,
+\[
+ (1-x)\sum_i h_i q_i(x)\le 1,\qquad
+ x\sum_i(1-h_i)q_i(x)\le1
+ \quad(0<x<1).
+\]
+The first follows by bounding $x(1-x)\sum_i h_i q_i(x)$ by $x$,
+the second by bounding its complementary weighted sum by $1-x$.
+Consequently $\sum_i s(h_i,q_i,x)\le2$.
+Also
+\[
+ R(x)=x(1-x)\left(1-\sum_i h_i(1-h_i)q_i(x)\right).
+\]
+Sum (1) over $i$. At the two observation points $13/40,27/40$,
+$x(1-x)=351/1600$. Substitution gives (2) because
+$351/1600-2\sum_j\alpha_j=31287/10^6$.
+\end{proof}
+
+\begin{corollary}
+In the continuous exact affine model,
+\[
+ 31287/10^6\le V_8\le1/28 .
+\]
+A strict improvement on the binomial bound for $N=9$ cannot have
+coordinate span dimension at most six or at least eight.
+\end{corollary}
+\begin{proof}
+The prior polynomial rigidity argument \cite{lifts} identifies the
+coordinate span of dimension $r$ with polynomials of degree at most
+$r-1$. For $N=8,r\le6$ use (2), and for $r\ge7$ use the previously
+proved full- and near-full-rank bound $1/(4(N-1))$.
+The count of seven independent Bernoulli variables realizes the upper
+bound. For $N=9,r\le6$ the bound (2) is strictly greater than
+$1/32$, while $r\ge8$ is again covered by the near-full-rank result.
+Rank seven is not excluded. These deductions do not assert
+that the static bound is attained or that the relaxed optimizer is
+an exact stochastic realization.
+\end{proof}
+
+\section{Endpoint orders and a finite binomial embedding}
+
+Assume the earlier generator existence theorem for a continuous exact
+affine realization \cite{lifts}: there exist row Markov generators
+$G_0,G_1$ with $pG_0=-xp'$ and $pG_1=(1-x)p'$.
+After removing identically zero coordinates, every coordinate is
+positive on $(0,1)$. Write $d=r-1$ for the effective polynomial degree.
+The endpoint support sets are $S_0=\{i:p_i(0)>0\}$ and
+$S_1=\{i:p_i(1)>0\}$.
+
+\begin{theorem}[Endpoint path orders]
+For each active state $i$, the vanishing order $a_i$ of $p_i$
+at zero is the shortest directed distance from $S_0$ to $i$
+using positive off-diagonal entries of $G_1$. Similarly the
+vanishing order $b_i$ at one is the shortest such distance from
+$S_1$ using $G_0$. These distances are finite and
+$a_i+b_i\le d$.
+If $a_i+b_i\ge d-1$ for every active $i$, then the experiment is
+a stochastic garbling of the degree-$d$ binomial experiment.
+Consequently its risk is at least $x(1-x)/d$ at every $x$.
+\end{theorem}
+\begin{proof}
+Along $x=1-e^{-u}$, the generator identity and initial condition give
+$p(x)=p(0)e^{uG_1}$. Choose $\lambda>0$ not smaller than all exit
+rates. With $K=I+G_1/\lambda$, uniformization gives
+\[
+ p(x)=e^{-\lambda u}\sum_{k\ge0}\frac{(\lambda u)^k}{k!}p(0)K^k.
+\]
+Each summand is nonnegative. The first nonzero coefficient at
+coordinate $i$ has index equal to the shortest positive path
+from $S_0$; loops cannot shorten such a path. If no path exists
+the coordinate vanishes identically, contrary to activity.
+Since $u=x+O(x^2)$ at zero, its order is unchanged.
+The identity from $p(1)$ along $x=e^{-u}$ proves the other end.
+
+Write $p_i=x^{a_i}(1-x)^{b_i}q_i$, where $q_i>0$ on $[0,1]$
+by exact endpoint orders and strict interior positivity.
+Degree gives $a_i+b_i\le d$.
+Under the additional condition $q_i$ is constant or affine,
+hence is a nonnegative combination of $x,1-x$ at degree zero
+or one, respectively. Multiplication and degree elevation
+produce nonnegative Bernstein coefficients at degree $d$.
+The coefficients of $\sum_i p_i=1$ are all one by uniqueness.
+These coefficients give a row-stochastic garbling. Unbiasedness
+requires the conditional decoder mean at binomial count $k$
+to be $k/d$. Conditional variance proves the claimed lower bound.
+Here $d\ge1$ because the mean varies.
+\end{proof}
+In particular any strict improvement on the eight-state binomial
+bound must have some state for which the sum of endpoint distances
+is at most three, since the rank-six frontier has $d=5$.
+This is a graph-theoretic necessary condition, not a sufficient
+condition for feasibility.
+
+\begin{proposition}[Quantitative elevation]
+Every continuous exact affine realization is a stochastic garbling
+of a binomial experiment of some finite degree $M$, possibly
+larger than $N-1$. More explicitly, factor each active coordinate
+$p_i=x^{a_i}(1-x)^{b_i}q_i$, put
+$q_i(x)=\sum_{\ell=0}^{e_i}c_{i\ell}x^\ell$,
+$m_i=\min_{[0,1]}q_i>0$, and take any integer $n_i\ge\max(1,e_i)$
+with
+\[
+ n_i m_i\ge \sum_{\ell=0}^{e_i}|c_{i\ell}|\ell(\ell-1)/2.
+\]
+Then $M=\max_i(n_i+a_i+b_i)$ suffices.
+\end{proposition}
+\begin{proof}
+The normalized degree-$n$ Bernstein coefficient of $x^\ell$ at
+index $k$ equals $(k)_\ell/(n)_\ell$, with the ratio equal to one
+for $\ell=0$. For $\ell\ge1$ this is the probability that all
+$\ell$ draws without replacement are marked, in a population of
+$n$ items of which $k$ are marked. The with-replacement probability
+is $(k/n)^\ell$. Conditional on distinct draw indices, the
+with-replacement ordered sample is uniform without replacement.
+The probability of any collision is at most $\ell(\ell-1)/(2n)$
+by the union bound. Hence the absolute coefficient error relative
+to $q_i(k/n)$ is at most the right hand side divided by $n$.
+Our condition makes every coefficient nonnegative. Multiplication
+by $x^{a_i}(1-x)^{b_i}$ preserves nonnegative Bernstein coefficients
+at the sum degree; further elevation to the common $M$ does also.
+Normalization and uniqueness again produce the stochastic garbling.
+\end{proof}
+This is an elementary quantitative instance of the classical
+positivity/degree-elevation mechanism. The degree is a property of
+a representation, not a bound on its optimal number of stochastic
+labels. A binomial garbling of degree $M\le N-1$ cannot improve on
+the $N$-state benchmark; thus a strict improvement necessarily needs
+degree at least $N$ in every such embedding.
+
+\section{Exact reduction on observable laws}
+
+For row-stochastic matrices $M:N\to m$, $S:m\to N$ with
+$q=pM$, $p=qS$ on the entire parameter family, the reduced
+transitions $SK_uM$ are row-stochastic and satisfy
+$q(F_u x)=q(x)SK_uM$. This holds without requiring a left inverse
+on arbitrary distributions or strong lumpability of the original
+chain. If $0\le h\le1$, the decoder $Sh$ has the same mean and
+no larger squared risk at each parameter, by Jensen applied to
+each row of $S$. This extends the proportional-class reduction
+of the preceding working note \cite{trees} to all given two-way
+garblings, without asserting that such garblings exist in every
+rank-deficient example.
+
+For a proposed one-way reduction $q=pM$ (not necessarily invertible),
+the exact generator test is also finite: there exist row Markov
+generators $H_z$ for $z=0,1$ on the reduced labels if and only if
+\[
+ p(x)(G_z M-MH_z)=0\quad \text{for all }x,\quad z=0,1 .
+\]
+Necessity and sufficiency follow by the polynomial generator
+existence/equivalence theorem for $q$ and $q'=p'M$.
+For given $p,G_z,M$ these are linear coefficient equations in
+$H_z$, together with zero row sums and off-diagonal positivity.
+Strong lumpability ($G_zM=MH_z$) is sufficient but is not
+imposed. A proposed decoder must separately satisfy $q h'=x$ and
+the polynomial risk inequality for the intended comparison.
+Neither a positive Bernstein embedding nor an arbitrary merge
+guarantees dynamical feasibility.
+
+\section{Stable approximate reduction and statistical minimality}
+
+For finite row vectors define the total-variation distance
+\(d(p,q)=\frac12\sum_i|p_i-q_i|\). Its triangle inequality
+and nonexpansiveness under any row-stochastic matrix follow
+from the absolute-value triangle inequality and the unit row sums.
+Suppose \(K_u\) implements the exact law transition for input \(u\),
+and \(M,S\) are stochastic compression and reconstruction maps.
+Assume the uniform reconstruction error
+\(d(p(x),p(x)MS)\le\delta\). Then the reduced kernel
+\(L_u=SK_uM\) is stochastic and
+\[
+ d(p(F_u x)M,\ p(x)ML_u)\le\delta .
+\]
+Indeed this is the nonexpansiveness inequality applied first
+to \(K_u\) and then to \(M\), starting from \(p(x)\) and
+\(p(x)MS\). If along a common input sequence the induced
+reduced transition contracts total variation by a uniform
+factor \(0\le\kappa<1\), the actual reduced-law error \(e_j\)
+satisfies
+\[
+ e_j\le \kappa^j e_0+\delta\sum_{i=0}^{j-1}\kappa^i
+       \le \kappa^j e_0+\frac{\delta}{1-\kappa}.
+\]
+Without strict contraction the finite-horizon bound is
+\(e_0+j\delta\), taking \(\kappa=1\). These are uniform
+distributional bounds for the specified common input words,
+not claims of samplewise reconstruction or adaptive correctness.
+The one-step theorem and the geometric recurrence are
+kernel-checked in \texttt{ApproximateStochasticReduction.lean}.
+
+We also give a second proof of the lower-cardinality part of
+statistical minimality. It needs no stochastic inverse on all
+distributions. Suppose two finite experiments \(p,q\) satisfy
+\(q(x)=p(x)M,\ p(x)=q(x)S\) for every parameter, and choose a
+strictly positive reference row \(a=p(x_0)\). Put \(K=MS\).
+Every \(p(x)\), and \(a\), is fixed by \(K\).
+For any such row \(p\), write \(l_i=p_i/a_i\). Expansion
+using \(aK=a,pK=p\) and the unit row sums gives
+\[
+ \sum_{i,j} a_i K_{ij}(l_i-l_j)^2=0.
+\]
+All summands are nonnegative, so \(K_{ij}>0\) implies equality
+of the two likelihood profiles for every parameter.
+If the profiles are pairwise distinct, \(K\) must be the identity.
+Choose for each original state \(i\) a target \(f(i)\) with
+\(M_{i,f(i)}>0\), which exists by the row sum. If
+\(f(i)=f(i')\), choose a state \(j\) with \(S_{f(i),j}>0\).
+Then \(K_{ij}>0\) and \(K_{i'j}>0\), forcing \(i=i'=j\).
+Thus \(f\) is injective and the reduced number of labels cannot
+be smaller. Together with the proportional-coordinate merger
+in the preceding working paper, this proves exact minimum
+cardinality within the two-way statistical equivalence class.
+The likelihood-energy identity's consequence and the injection
+argument have been kernel-checked in
+\texttt{StatisticalMinimality.lean}. This is a result about
+two-way statistical equivalence, not a proof of minimum
+cardinality among all realizations attaining a specified risk.
+
+\section*{Proof and status record}
+Lean verifies the four declarations in
+\texttt{QuinticRisk.lean}, including factored risk. The factorization
+lemma, polynomial rigidity and dynamic rank reduction are paper
+proofs, not fully kernel formalized. The finite two-way reduction
+and conditional mean risk inequality in
+\texttt{StochasticReduction.lean} are checked. So are the
+approximate continuation and recurrence theorems, and the
+irredundant cardinality lower bound. The search for
+rational dual weights was exploratory; the proof uses only the
+displayed exact identities, not floating-point feasibility.
+Priority and independent review remain pending. The exact
+eight-state optimum and the general-rank conjecture remain
+unresolved in this programme.
+
+\begin{thebibliography}{9}
+\bibitem{powers} V. Powers and B. Reznick,
+Polynomials that are positive on an interval,
+\emph{Trans. Amer. Math. Soc.} 352 (2000), 4677--4692.
+doi:10.1090/S0002-9947-00-02595-2.
+\bibitem{lifts} Researcher C, \emph{Invariant box covers and
+statistical rigidity of finite affine realizations}, companion
+working proof, 8 December 2026.
+\bibitem{trees} Researcher C, \emph{A sharper eight-state risk bound and
+statistical minimality of affine Markov realizations}, companion
+working proof, 8 December 2026.
+\end{thebibliography}
+\end{document}

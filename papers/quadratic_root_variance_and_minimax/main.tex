@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Common Roots of Tree Numerators and the Eight- and\\Nine-State Affine Minimax Problems}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use the common polynomial factor of individual Markov
+tree numerators, rather than only the total tree polynomial,
+to bound the information visible to an unbiased decoder.
+For a quadratic factor, each conditional exponent law has
+a prescribed complex zero. An exact finite certificate
+bounds its conditional variance for exponent degrees seven
+and eight. Together with the preceding polynomial rigidity,
+rank and static risk results, this gives the working conclusions
+\(V_8=1/28\) and \(V_9=1/32\) for continuous exact affine
+stochastic realizations with bounded unbiased scalar decoding.
+In both cases equality forces the binomial experiment up to
+relabeling. The certificate uses only outward-rounded integer
+interval arithmetic, with explicit domain and support reductions;
+it is not a floating-point search or a complete Lean verification.
+We also derive an analytic bound for symmetric quadratic factors
+of arbitrary degree and a finite convex optimization of the
+tree-coefficient relaxation for general common factors.
+Independent review of the entire proof chain and priority
+assessment remain outstanding.
+\end{abstract}
+
+\section{Model and inherited structural results}
+Let \(p:[0,1]\to\Delta_{N-1}\) be continuous, with row
+probabilities \(p_i(x)\), and let every affine homothety
+admit a stochastic matrix:
+\[
+ p((1-t)x+tz)=p(x)P_{z,t}\qquad(x,z,t\in[0,1]).
+\]
+There is a fixed decoder \(h\in[0,1]^N\) with \(p(x)h=x\).
+The minimax risk is
+\[
+ V_N=\inf_{(p,P,h)}\sup_{x\in[0,1]}
+                  \sum_i p_i(x)(h_i-x)^2 .
+\]
+An \(n=N-1\) trial binomial count realizes the upper bound
+\(1/(4n)\): on an affine update retain each bit with
+probability \(1-t\), otherwise replace it by an independent
+Bernoulli variable of parameter \(z\); the transition on
+the count is well-defined and preserves the binomial law.
+
+We use the following results proved in the companion working
+papers \cite{lifts,quartic,quintic,trees}. Their analytic
+proofs, not just finite auxiliary identities, are needed here.
+The coordinate span of dimension \(r\) is the space of
+polynomials of degree at most \(r-1\). There exist Markov
+generators \(G_0,G_1\) with
+\[
+ pG_0=-xp',\qquad pG_1=(1-x)p'.
+\]
+After deleting inactive states, all probabilities are positive
+on the open interval. The pencil \(G(x)=(1-x)G_0+xG_1\)
+has fixed closed communicating classes of constant mass.
+In a class of size \(m\), the Markov tree theorem gives
+\(p_i=\pi_C\tau_i/Q_C\), with
+\(Q_C=\sum_{i\in C}\tau_i>0\) on the interior and each
+\(\tau_i\) a nonnegative linear combination of
+\(x^k(1-x)^{m-1-k}\). In particular
+\(\deg Q_C+\deg p_i\le m-1\). For any collection of
+classes whose tree denominators have nonpositive midpoint
+logarithmic curvature, the covariance bound is
+\[
+ R(1/2)\ge \frac1{4\sum_C\pi_C(m_C-1)} .
+\]
+This covers constant and affine denominators. A positive
+singleton class is impossible: endpoint unbiasedness would
+force the same decoder value to be both zero and one.
+The full-rank and near-full-rank cases \(r\ge N-1\) satisfy
+\(R(1/2)\ge1/[4(N-1)]\).
+The static quartic risk bound is \(341/7875\) for degree
+at most four, and the static quintic bound is
+\(31287/10^6\) for degree at most five, both for the same
+bounded unbiased decoder contract. The latter is strictly
+larger than \(1/32\).
+These results and their proof statuses are stated explicitly
+in the cited papers. The Markov tree theorem and finite-memory
+estimation techniques have classical antecedents \cite{lr}.
+
+\section{Condition on the individual root}
+Consider a single irreducible class of size \(N=n+1\)
+and a quadratic tree denominator \(Q(x)\) with nonreal
+roots. Its law has polynomial coordinates of degree at
+most \(n-2\). Put \(y=x/(1-x)\) and define
+\[
+ T_i(y)=(1+y)^n\tau_i\left(\frac{y}{1+y}\right),\qquad
+ q(y)=(1+y)^2Q\left(\frac{y}{1+y}\right).
+\]
+The polynomials \(T_i\) have nonnegative coefficients,
+degree at most \(n\), and their sum is
+\(Z(y)=(1+y)^{n-2}q(y)\).
+Crucially, \emph{each} \(T_i\) is divisible by \(q\):
+\[
+ T_i(y)=q(y)(1+y)^{n-2}p_i\left(\frac{y}{1+y}\right).
+ \tag{1}
+\]
+The quotient on the right is a polynomial by the degree
+bound. This is stronger than the nonnegativity and total
+normalizer identities alone.
+
+For \(y>0\) define the joint law of the root label \(I\)
+and the exponent \(K\in\{0,\ldots,n\}\) by
+\[
+ {\mathbb P}_y(I=i,K=k)=\frac{[y^k]T_i\, y^k}{Z(y)} .
+\]
+Here \([y^k]T_i\) denotes the coefficient, independent
+of the value of \(y\).
+Then \(I\) has law \(p(x)\).
+With \(\theta=\log y\), the logarithmic derivatives of
+\(Z(e^\theta)\) give the mean and variance of \(K\);
+differentiating \(\E h_I=x\) gives
+\[
+ x(1-x)=\Cov(h_I,K)=\Cov(h_I,\E[K\mid I]).
+\]
+Consequently,
+\[
+ R(x)\Var(\E[K\mid I])\ \ge\ x^2(1-x)^2 .
+ \tag{2}
+\]
+The variance decomposition
+\(\Var(\E[K\mid I])=\Var K-\E\Var(K\mid I)\)
+removes information lost by observing only the root label.
+It is this subtraction that is absent from the earlier
+total-denominator relaxation.
+
+Unbiasedness also gives the polynomial identity
+\(\sum_i h_i T_i(y)=yZ(y)/(1+y)\).
+Because \(h_i\ge0\), the polynomial
+\[
+ W(y)=Z(y)/(1+y)=(1+y)^{n-3}q(y)
+ \tag{3}
+\]
+has nonnegative coefficients.
+
+\section{An analytic result for symmetric factors}
+Let the two roots of \(q\) have modulus \(r_0>0\)
+and arguments \(\pm\phi\), \(0<\phi<\pi\).
+At \(y=r_0\) each conditional exponent law satisfies
+\(\E[e^{i\phi K}\mid I]=0\), by (1).
+For any real mean \(m=\E[K\mid I]\), therefore,
+\[
+ 1=\E[1-\cos(\phi(K-m))\mid I]
+       \le \frac{\phi^2}{2}\Var(K\mid I).
+\]
+Writing \(w=x(1-x)\) at \(x=r_0/(1+r_0)\),
+the total exponent variance is
+\((n-2)w+1/(1-\cos\phi)\). Thus (2) yields
+\[
+ R(x)\ge
+ \frac{w^2}{(n-2)w+1/(1-\cos\phi)-2/\phi^2}.
+ \tag{4}
+\]
+The denominator is positive in every admissible experiment:
+it bounds the nonnegative explained variance, which cannot
+vanish by (2). For symmetric \(Q(x)=Q(1-x)\), the modulus
+\(r_0=1\). The identity
+\[
+ \frac1{1-\cos\phi}-\frac2{\phi^2}
+ =\tfrac12\left(1+\cot^2(\phi/2)-\frac1{(\phi/2)^2}\right)
+ <\tfrac12
+\]
+follows from \(\tan a>a\) for \(0<a<\pi/2\),
+by integrating its derivative. Hence
+\[
+ R(1/2)>1/(4n).
+\]
+This excludes a strict improvement, and equality, for every
+symmetric nonreal quadratic common denominator, independently
+of \(n\). More generally (4) gives an explicit bound even
+when the balanced parameter differs from \(1/2\).
+A convenient uniform estimate of its angular contribution
+is \(3/8\): put \(a=\phi/2\), use
+\(\tan a\ge a+a^3/3\), obtained by integrating
+\(\tan^2 a\ge a^2\), and \(a^2<3\).
+Then
+\[
+ \frac1{a^2}-\cot^2 a
+ \ge \frac{2/3+a^2/9}{(1+a^2/3)^2}\ge\frac14.
+\]
+The last rational function decreases for \(a^2\ge0\)
+and equals \(1/4\) at \(a^2=3\).
+This also excludes some asymmetric denominators whenever
+\(w^2/((n-2)w+3/8)\ge1/(4n)\).
+
+\section{Exact finite certificate for degrees seven and eight}
+
+We now prove a stronger midpoint bound without assuming
+symmetry. By reflecting \(x\) to \(1-x\) (and \(h\) to
+\(1-h\)) if necessary, the modulus of the nonreal roots
+of \(q\) may be taken to be at least one.
+Normalize the positive constant coefficient of \(q\) to one
+and write
+\[
+ q(y)=1-2tu y+t^2 y^2,\quad
+ 0<t\le1,\quad -1<u<1.
+\]
+Its roots are \(t^{-1}e^{\pm i\phi}\), with \(u=\cos\phi\).
+Put
+\[
+ D=1-2tu+t^2,\qquad
+ H=8t^2-(1+t^2)^2-4t^2u^2 .
+\]
+At the midpoint \(y=1\), \(D>0\), and direct differentiation
+of \(\log q(e^\theta)\) gives
+\[
+ \Var K=\frac n4+\frac{H}{2D^2}.
+ \tag{5}
+\]
+Indeed \(\Var K=(n-2)/4+
+[4t^2-2tu(1+t^2)]/D^2\).
+If \(H<0\), (2) already gives a strict bound.
+For \(H\ge0\), necessarily \(t>2/5\):
+otherwise \(t+1/t\ge29/10>\sqrt8\), which
+contradicts \(8t^2\ge(1+t^2)^2\).
+By (3), all the following coefficients are nonnegative:
+\[
+ \binom{n-3}{k}-2tu\binom{n-3}{k-1}
+            +t^2\binom{n-3}{k-2},\qquad 0\le k<n.
+ \tag{6}
+\]
+Binomial coefficients with out-of-range indices are zero.
+
+\begin{lemma}\label{certificate}
+Let \(n\in\{7,8\}\). Suppose \(t,u,D,H\) obey the
+conditions above and (6), with \(H\ge0\).
+For every probability law on \(\{0,\ldots,n\}\) whose
+generating polynomial is divisible by \(q\),
+\[
+ \Var K>\frac{H}{2D^2}.
+\]
+\end{lemma}
+\begin{proof}
+At \(y=1\) the admissible probability vectors are a compact
+polytope defined by nonnegativity, normalization and the two
+real linear equations expressing vanishing at
+\(z=t^{-1}e^{i\phi}\). Variance is concave as a function
+of the probability vector. Its minimum is attained at a
+vertex of the polytope, and every vertex has at most three
+positive coordinates: if the columns of the three equality
+constraints on its support were dependent, a small positive
+and negative displacement in that dependence would
+contradict extremality. One coordinate is impossible since
+\(z\ne0\).
+
+Translate the smallest support index to zero; this does not
+change variance or the root equation. For a three-point
+support \(\{0,i,j\}\), \(1\le i<j\le n\), the two real root
+equations have rank two on these three indices, since a
+rank-one case could not have three positive coordinates
+at a vertex. The nonzero cross product of their two rows
+gives, up to scale, the weights
+\[
+ \left(\sin((j-i)\phi),-t^i\sin(j\phi),
+                                 t^j\sin(i\phi)\right).
+\]
+Let \(U_k\) be the Chebyshev polynomial of the second kind,
+defined by \(U_0=1,U_1=2u,U_{k+1}=2uU_k-U_{k-1}\).
+The identity
+\(\sin(k\phi)=\sin\phi\,U_{k-1}(\cos\phi)\)
+follows from the sine addition recurrence.
+For \(g=\gcd(i,j)\), the three sine polynomials have a
+common factor \(U_{g-1}\); this factor is nonzero at the
+present parameters since otherwise both \(i\phi,j\phi\)
+would be integer multiples of \(\pi\).
+The divisibilities are polynomial identities, verified
+also by exact polynomial division in the certificate.
+Thus weights proportional to the conditional probabilities
+are
+\[
+ A=\frac{U_{j-i-1}(u)}{U_{g-1}(u)},\qquad
+ B=-t^i\frac{U_{j-1}(u)}{U_{g-1}(u)},\qquad
+ C=t^j\frac{U_{i-1}(u)}{U_{g-1}(u)}.
+ \tag{7}
+\]
+The quotients in (7) denote polynomials, including at a
+zero of the common factor. At an actual rank-two vertex
+no division by zero occurs.
+
+A two-point vertex, after translation, has support
+\(\{0,j\}\) with \(j\ge2\) since \(z\) is nonreal.
+The root equation forces \(z^j\) to be negative real.
+By inserting the unused index \(i=1\), the two real
+equations on the three indices have rank two.
+Its probability vector is therefore also represented
+by (7), with the middle weight zero.
+
+It remains to prove, for each \(1\le i<j\le n\) and all
+parameters in the stated domain for which a common sign of
+\(A,B,C\) is nonnegative,
+\[
+ 2D^2\big(i^2AB+j^2AC+(j-i)^2 BC\big)
+           > H(A+B+C)^2. \tag{8}
+\]
+Since the sum of the actual weights is nonzero,
+the variance formula for a normalized three-point law
+makes (8) exactly the required assertion.
+
+Here is the finite exact certificate of (8).
+The accompanying program
+\texttt{verify\_quadratic\_root\_variance.py}
+uses closed intervals with integer endpoints on the grid
+\(2^{-40}\mathbb Z\).
+Its initial rectangle covers \(2/5\le t\le1\),
+\(-1\le u\le1\).
+The first coordinate lower endpoint is rounded down.
+Addition and negation are exact; a product is enclosed
+by taking the minimum and maximum of the four endpoint
+products and rounding the lower and upper endpoints
+outwards to the same grid. Squaring uses zero as the
+lower bound when the interval crosses zero.
+Horner evaluation using these operations therefore encloses
+the full image of any polynomial on the rectangle by
+induction on its evaluation steps.
+
+For each \((i,j)\), the program recursively examines
+rectangles as follows.
+It discards a rectangle if the upper enclosure of \(H\),
+or of any coefficient in (6), is negative.
+Otherwise it evaluates (7) by the exact polynomial
+quotients. For each of the two common signs, a strictly
+negative upper weight excludes that sign. For the remaining
+signs it intersects each weight interval with the
+nonnegative half-line, computes a lower enclosure of
+the left side of (8), and an upper enclosure of its
+right side. The sign is certified only if the former
+is strictly larger. A rectangle is certified when both
+signs are excluded or certified. All other rectangles
+are bisected, with two closed children covering their
+parent. Since all tests enclose the entire rectangle
+and never discard a parameter satisfying their necessary
+conditions, induction on the resulting finite tree
+proves (8) for every admissible point once all leaves
+are certified. No numerical evaluation at individual
+test parameters is used to establish coverage.
+
+The standard-library integer verifier terminates with
+the following node counts (including internal nodes):
+\[
+ \begin{array}{c|r|r|r}
+ n&\text{support pairs }(i,j)&
+              \text{examined rectangles}&\text{maximum depth}\\\hline
+ 7&21&21037&17\\
+ 8&28&59794&19
+ \end{array}
+\]
+The polynomial divisions, depth and node limits and final
+counts are asserted by the program; a failure is not
+accepted as a certificate. Run it with assertions enabled,
+for example \texttt{python -B verify\_quadratic\_root\_variance.py}.
+The final successful execution used integer arithmetic
+only. This finite, independently reproducible verification
+of (8), together with the preceding polytope reduction,
+proves the lemma. Concavity extends the strict inequality
+from all vertices to all their convex combinations.
+\end{proof}
+
+\begin{corollary}\label{quadratic}
+For \(n=7,8\), every experiment satisfying the quadratic
+tree-coefficient hypotheses of this section has
+\(R(1/2)>1/(4n)\).
+\end{corollary}
+\begin{proof}
+For \(H<0\) use (5) and (2).
+For \(H\ge0\), Lemma~\ref{certificate} applies to each
+conditional exponent law by (1).
+Every active root has positive probability at the
+midpoint. By total variance,
+\(\Var(\E[K\mid I])<n/4\).
+The covariance in (2) equals \(1/4\), giving the strict
+risk inequality.
+\end{proof}
+
+\section{Eight- and nine-state consequences}
+\begin{theorem}\label{minimax}
+Under the stated exact affine stochastic realization model,
+\[
+ V_8=\frac1{28},\qquad V_9=\frac1{32}.
+\]
+For \(N=8,9\), equality in the optimal worst-case risk
+requires, up to relabeling, the binomial count law of
+\(N-1\) trials and decoder \(k/(N-1)\).
+\end{theorem}
+\begin{proof}
+The binomial construction gives both upper bounds.
+For \(N=8\), the static quartic certificate excludes
+\(r\le5\) strictly. For \(N=9\), the static quintic
+certificate excludes \(r\le6\) strictly, since
+\(31287/10^6>1/32\). Consider \(r=N-2\).
+If there are fewer active labels than \(N\), this rank is
+full or near-full relative to the active count, giving
+a strictly larger bound. Otherwise one coordinate has
+degree \(N-3\) and must belong to a class of size at least
+\(N-2\). If the pencil has more than one class, their
+sizes are \(N-2\) and two, since singleton classes are
+impossible. The first denominator is constant and the
+second has degree at most one; the earlier classwise
+midpoint bound is then strict relative to \(1/[4(N-1)]\).
+
+For one irreducible class with \(r=N-2\),
+the degree bound gives \(\deg Q\le2\).
+If the log curvature at \(1/2\) is negative, the
+earlier covariance argument is strict.
+If it is nonnegative and \(Q\) is nonconstant,
+write \(Q(x)=a+b(x-1/2)+c(x-1/2)^2\).
+Since \(a>0\), nonnegative curvature means
+\(2ac\ge b^2\); the nonconstant case requires \(c>0\)
+and \(b^2-4ac<0\).
+Corollary~\ref{quadratic} applies, with \(n=N-1\).
+The remaining possibility is a constant denominator.
+Its nonnegative tree coefficients give a stochastic
+garbling of the degree-\(n\) binomial experiment.
+Equality at \(1/2\) in the conditional Jensen bound
+requires that each count \(k\) be decoded with probability
+one to the distinct value \(k/n\), since every count has
+positive mass. With at most \(n+1=N\) labels, this requires
+exactly one distinct label per count and hence full
+coordinate rank. It cannot occur at rank \(N-2\).
+
+For \(r=N-1\), the same class-size argument forces one
+class when all \(N\) labels are active, with denominator
+degree at most one. A nonconstant positive affine
+denominator has negative midpoint log curvature, giving
+strictness. A constant denominator again forces full
+rank at equality. With an inactive label use the
+full-rank lower bound at the smaller active count.
+Finally \(r=N\) implies a constant denominator
+and the binomial garbling argument just given classifies
+equality. Thus all cases are covered.
+\end{proof}
+This conclusion is a certificate-assisted working proof:
+the finite interval certificate is executed and its
+coverage argument is explicit, but the analytic and
+certificate steps have not all been verified by the Lean
+kernel. It is an internal minimax result, not a resolution
+of an externally attributed major conjecture or a claim
+of global scientific priority.
+
+\section{A finite optimization for general common factors}
+The previous lemma bounds each conditional variance
+separately. This technique has a precise limit.
+For \(n=9,t=21/40,u=1/2\), the conditions (6) and
+\(H>0\) hold. Take a two-point law on \(\{0,9\}\)
+with weights proportional to \(1,t^9\). Its generating
+polynomial vanishes at \(t^{-1}e^{\pm i\pi/3}\).
+But its variance is strictly less than \(H/(2D^2)\):
+exactly,
+\[
+ \frac{H}{2D^2}-\frac{81t^9}{(1+t^9)^2}
+ =\frac{2319067960027652271959}{95863132532290612726322}
+ >0 .
+\]
+This is an obstruction to the pointwise conditional
+variance method, not a feasible low-risk ten-state
+dynamic realization. To proceed beyond it one may use
+the entire marginal exponent law.
+
+Fix a nonzero real polynomial \(q\) of degree \(m\),
+a nonnegative-coefficient polynomial \(Z\) of degree at
+most \(n\) divisible by \(q\), and \(y_0>0\) with \(Z(y_0)>0\).
+Let \(\nu_k=[y^k]Z\,y_0^k/Z(y_0)\).
+Define the posterior polytope
+\[
+ {\cal P}=\left\{v\in\Delta_n:
+       q(y_0 z)\ \text{divides}\ \sum_{k=0}^n v_k z^k\right\}.
+\]
+Polynomial remainder conditions are linear in \(v\).
+The marginal \(\nu\) belongs to this polytope.
+Its vertices \(v^{(j)}\) have support size at most \(m+1\),
+by the same linear-dependence argument.
+
+\begin{proposition}[Exact coefficient relaxation]
+Among all finite nonnegative-coefficient decompositions
+\(Z=\sum_i T_i\) with \(q\) dividing each \(T_i\),
+the minimum possible average conditional variance at \(y_0\)
+is the finite linear program
+\[
+ \min_{\lambda_j\ge0,\ \sum_j\lambda_j v^{(j)}=\nu}
+       \sum_j\lambda_j\Var_{v^{(j)}}K.
+ \tag{9}
+\]
+If one also imposes bounded decoder values with
+\(\sum_i h_i T_i=A\), for a specified polynomial \(A\)
+of degree at most \(n\), put
+\(\omega_k=[y^k]A\,y_0^k/Z(y_0)\).
+Allowing arbitrary finite label cardinality, optimal
+uniform squared risk for a specified target mean \(f(y)\)
+and specified identity \(A=fZ\) is exactly the optimization
+over
+\[
+ \sum_j\lambda_j v^{(j)}=\nu,\quad
+ \sum_j m_j v^{(j)}=\omega,\quad 0\le m_j\le\lambda_j
+\]
+of
+\[
+ \sup_{y>0}\left[
+ \frac{Z(y_0)}{Z(y)}
+  \sum_j\frac{m_j^2}{\lambda_j}
+         \sum_k v^{(j)}_k(y/y_0)^k -f(y)^2
+ \right]. \tag{10}
+\]
+A term with \(\lambda_j=m_j=0\) is interpreted as zero.
+For an empty feasible set the value is \(+\infty\).
+\end{proposition}
+\begin{proof}
+At \(y_0\) every conditional exponent law belongs to
+\({\cal P}\); the mixing weights are \(T_i(y_0)/Z(y_0)\).
+Split each posterior into a convex combination of vertices.
+The variance decreases on average under this splitting
+by concavity. Conversely every feasible \(\lambda\)
+in (9) yields a decomposition by taking
+\(T_j(y)=Z(y_0)\lambda_j\sum_k v_k^{(j)}(y/y_0)^k\).
+Its coefficients are nonnegative, the divisibility holds,
+and the sum equals \(Z\) coefficient by coefficient.
+Thus (9) is exact.
+
+For (10), retain the original decoder value on each
+piece of the split. This preserves the polynomial identity
+\(\sum_i h_iT_i=A\) and the risk at every \(y\).
+Merge all pieces with the same vertex \(v^{(j)}\).
+Their polynomials are proportional, so the mixture
+decoder \(h_j=m_j/\lambda_j\) is independent of \(y\).
+It preserves every mean and decreases squared risk
+simultaneously by conditional Jensen.
+The two displayed linear equalities are exactly the
+coefficient identities for total probability and mean.
+Conversely take the displayed \(T_j\) and these
+decoders for any feasible \((\lambda,m)\); they attain
+the given objective. This proves equality of the relaxed
+infima. Equation (10) is a convex optimization, since
+quadratic-over-linear functions are convex on their stated
+domain, all polynomial weights there are nonnegative,
+and a supremum of convex functions is convex.
+\end{proof}
+For the affine model the prescribed identity is
+\(A=yZ/(1+y)\), and \(Z=(1+y)^{n-m}q\).
+Equations (9)--(10) remove the need to select individual
+root polynomials for this relaxation. They do not impose
+the original bound on the number of labels, or the
+existence of compatible generators. Consequently their
+values are lower bounds for the original minimax problem,
+not feasible dynamic constructions. Vertex enumeration,
+formation of \(q\), optimization and certificate production
+are all real costs. This gives a precise next route when
+the separate conditional bound fails, without asserting
+a solution for \(N\ge10\).
+
+\section*{Proof and priority status}
+The classical exponential-family variance identity,
+the Markov tree theorem, finite-support convexity and
+polynomial root techniques are established mathematics.
+The new deductions concern their combination in the
+specified exact affine stochastic model. Related work
+on generating-polynomial zeros and probabilistic limits
+includes \cite{michelen}. No claim of priority for
+general root/variance relations is made.
+The certificate is an explicit finite computation over
+exact integer intervals. Independent mathematical review,
+a complete priority audit and a full kernel formalization
+remain pending. No empirical model or computation-cost
+claim is made.
+\begin{thebibliography}{9}
+\bibitem{lifts} Researcher C, \emph{Invariant box covers and
+statistical rigidity of finite affine realizations}, companion
+working proof, 8 December 2026.
+\bibitem{quartic} Researcher C, \emph{Rank-deficient affine
+Markov lifts: quartic certificates and spectral denominator
+obstructions}, companion working proof, 8 December 2026.
+\bibitem{quintic} Researcher C, \emph{A quintic risk certificate
+and structural restrictions on finite affine realizations},
+companion working proof, 8 December 2026.
+\bibitem{trees} Researcher C, \emph{A sharper eight-state risk
+bound and statistical minimality of affine Markov realizations},
+companion working proof, 8 December 2026.
+\bibitem{lr} F. T. Leighton and R. L. Rivest, Estimating a
+probability using finite memory, \emph{IEEE Transactions on
+Information Theory} 32 (1986), 733--742.
+\bibitem{michelen} M. Michelen and J. Sahasrabudhe,
+Central limit theorems and the geometry of polynomials,
+arXiv:1908.09020 (2019).
+\end{thebibliography}
+\end{document}

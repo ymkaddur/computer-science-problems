@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\title{Endpoint Probes and Exact Determining Horizons for Full-Rank Rectangular Deep Factorizations}
+\author{Researcher C (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For chains of arbitrary depth and uniform internal width $r$, with
+both external dimensions exceeding $r$ and product of rank $r$,
+we recover the two endpoint Gram matrices from $r$ common-target
+probes. After aligning the endpoints, behavioral equivalence through
+any positive horizon reduces exactly to the corresponding equivalence
+of the square internal chain. This gives sharp uniform determining
+horizons one and two at depths three and four, respectively, in the
+stated full-rank rectangular stratum. Quantitative bounds distinguish
+product observation, Gram recovery, and reconstruction of factors.
+\end{abstract}
+
+\section{Model and input convention}
+Let $L\ge3$, $W_1=A\in\R^{r\times n}$,
+$W_L=C\in\R^{m\times r}$, with intermediate
+$W_i\in\R^{r\times r}$, $m,n>r\ge1$.
+Let $B=W_{L-1}\cdots W_2$ and $P=CBA$ have rank $r$.
+Hence $A,C$ have full row/column rank and every intermediate
+matrix is invertible. Use simultaneous Euclidean gradient descent
+with a fixed step $\eta>0$ on
+$\|P-T\|_F^2/2$, with arbitrary common real targets $T$.
+Two chains agree through horizon $h$ if their products agree
+after every common target word of length at most $h$ including
+the empty word. This is equivalent to agreement for all common
+\emph{error} words of length at most $h$, where the input is
+$E$ and each factor is updated by the Euclidean gradient of
+$\langle E,P\rangle_F$ evaluated at the current chain.
+Indeed, along a pair of trajectories whose products agree,
+$E=P-T$ is common if and only if $T=P-E$ is common.
+Induction on word length gives both implications. Error-input
+updates and outputs are polynomials in the finite error words.
+
+\section{Endpoint identification}
+Write $S=\operatorname{col}P=\operatorname{col}C$ and
+$R=\operatorname{row}P=\operatorname{row}A$.
+These spaces have dimension $r$. Put
+\[
+ U=CBB^TC^T,\quad V=A^TB^TBA,\quad X=CC^T,\quad Y=A^TA .
+\]
+All four Gram matrices are positive definite on their supports
+($S$ or $R$) and zero on the orthogonal complements.
+\begin{theorem}[Endpoint Gram probes]
+Fix orthonormal bases $u_1,\ldots,u_r$ of $S$ and
+$v_1,\ldots,v_r$ of $R$, and unit vectors
+$u_\perp\in S^\perp,\ v_\perp\in R^\perp$.
+For $j=1,\ldots,r$ use error input
+\[
+ E_j=u_jv_\perp^T+u_\perp v_j^T.
+\]
+The initial product and the resulting one-step products determine
+$U,V$ exactly, and hence determine
+\[
+ X=PV^+P^T,\qquad Y=P^TU^+P,
+\]
+where $+$ denotes Moore--Penrose inversion.
+The probes may be evaluated independently from the same initial
+chain. They are $r$ common targets $T_j=P-E_j$, not a single
+trajectory of $r$ sequential updates.
+\end{theorem}
+\begin{proof}
+For every such $E$, $C^TEA^T=0$, so every intermediate factor
+gradient is zero (its external prefix and suffix factor through
+$A,C$). The endpoint updates are
+$A'=A-\eta B^TC^TE,\ C'=C-\eta EA^TB^T$, while $B'=B$.
+Expansion gives
+\[
+ P'=P-\eta(UE+EV)+\eta^2 EA^TB^TBB^TC^TE .
+\]
+The last term has its columns in $S^\perp$ and its rows in
+$R^\perp$. The first two linear terms for $E=E_j$ are
+$Uu_jv_\perp^T$ and $u_\perp v_j^TV$, respectively.
+Projection of $P'-P$ to the two mutually orthogonal blocks
+$S\times R^\perp$ and $S^\perp\times R$ identifies
+$Uu_j$ and $Vv_j$. Since their supports are known this
+identifies the matrices. Full rank gives
+$U=PY^+P^T$ and $V=P^TX^+P$ by the endpoint pseudoinverse
+identities; inversion on the support spaces gives the displayed
+recovery.
+\end{proof}
+
+\begin{theorem}[Reduction of the positive horizon]
+Consider two such chains with the same initial product. For any
+integer $h\ge1$, agreement through $h$ is equivalent to:
+\begin{enumerate}
+\item the same endpoint Gram matrices $X,Y$;
+\item after aligning their endpoint factors by internal orthogonal
+changes of bases, the two square intermediate chains agree through
+$h$ for arbitrary common error words.
+\end{enumerate}
+The alignment is fixed at the initial time. It need not preserve
+the individual intermediate factors.
+\end{theorem}
+\begin{proof}
+Agreement through one step implies the Gram equalities by the
+preceding probes. Two full row-rank matrices with the same right
+Gram differ by an orthogonal change of their row coordinates,
+and two full column-rank matrices with the same left Gram differ
+by an orthogonal change of column coordinates. Apply the two
+changes at the adjacent internal interfaces and the inverse
+changes to their neighboring intermediate factors. Such a gauge
+change is an orthogonal map on the Euclidean product of factor
+spaces, preserves the product, and intertwines every gradient
+update. We may therefore assume both endpoints are exactly equal.
+Since $C,A$ admit left and right inverses, equal products imply
+equal intermediate products $B$.
+
+Given external error $E$, the intermediate chain undergoes exactly
+its error-input update with
+\[
+ D=C^TEA^T .
+\]
+The endpoint updates depend only on $A,B,C,E$.
+For sufficiency, induction on external input words now gives
+equal endpoints and equal intermediate products at each stage:
+common intermediate errors follow from equal endpoints, and the
+assumed intermediate agreement applies to their word.
+No full-rank condition at future times is needed for sufficiency.
+
+For necessity, fix a word length $k\le h$. Near the zero
+intermediate-error word, recursively choose
+\[
+ E=C(C^TC)^{-1}D(AA^T)^{-1}A
+\]
+using the current common endpoints, so that $C^TEA^T=D$.
+The first trajectory depends continuously on the word near zero,
+and all its endpoints remain full rank on an open neighborhood
+of zero, since the zero word leaves the factors unchanged.
+Induction for words in that neighborhood works as follows:
+before a step the endpoints and intermediate products coincide,
+hence the chosen external input is common. Their updated
+endpoints are equal and full rank; external product equality
+forces equality of the updated intermediate products.
+The intermediate dynamics as functions of their independently
+specified errors are polynomial. The resulting product equality
+on an open neighborhood of zero therefore holds identically
+for all real intermediate-error words of length $k$.
+Do this for every $k\le h$. This proves necessity, without
+assuming that arbitrary large desired errors keep the
+external endpoints full rank.
+\end{proof}
+
+\begin{corollary}[Sharp depths three and four]
+On the stated full-rank stratum at depth three, the uniform least
+positive determining horizon is one. At depth four with $r\ge2$
+it is two.
+\end{corollary}
+\begin{proof}
+At depth three the middle chain is a single matrix, determined by
+$B=C^+PA^+$ after alignment. Hence one-step agreement suffices.
+The empty word is insufficient, e.g.\ replacing $A$ by $\gamma A$,
+$B$ by $B/\gamma$ for $\gamma>0,\gamma\ne1$, changes $U$
+while preserving $P$.
+
+At depth four the middle chain has two square factors.
+For a two-factor product $M=DE$, set $U_m=DD^T,V_m=E^TE$.
+At error $F$ its one-step product is
+\[
+ M'=M-\eta(U_m F+F V_m)+\eta^2 FM^TF.
+\]
+Equality of all one-step products implies opposite scalar shifts
+$\Delta U_m=\lambda I,\Delta V_m=-\lambda I$: the identity
+$\Delta U_m F+F\Delta V_m=0$ tested on all matrix units gives
+this directly. After common error $F$ the shifts become
+$\lambda(I-\eta^2FF^T)$ and $-\lambda(I-\eta^2F^TF)$.
+A second common error $J$ therefore yields product difference
+$\eta^3\lambda(FF^T J-JF^TF)$.
+Choosing $F$ the $(1,1)$ matrix unit and $J$ the $(1,2)$ unit
+shows that two-step agreement forces $\lambda=0$ when $r\ge2$.
+The product and the two Gram matrices constitute a closed
+update state, as follows by expanding the updated factors.
+Thus middle two-step agreement implies all future agreement,
+and the reduction theorem transfers this to the outer chain.
+
+For sharpness take middle factors $(a I,a^{-1}I)$ in one
+chain and $(a^{-1}I,a I)$ in the other, with $a>0,a\ne1$.
+They have the same product and equal all one-step products,
+but their opposite nonzero Gram shifts are distinguished by a
+second input. Choose identical full-rank rectangular endpoints
+for both outer chains. The positive-horizon reduction gives
+one-step but not two-step agreement of the outer chains.
+\end{proof}
+For larger depths this reduces the necessary and sufficient
+comparison to a square internal chain of depth $L-2$.
+It does not by itself determine the sharp horizon there, or
+cover nonuniform internal widths or initially rank-deficient products.
+
+\section{Quantitative endpoint stability}
+For two initial chains with exactly the same rank-$r$ product,
+use the same bases and probes. Let $D_j$ be the difference
+of their observed one-step products and
+$\xi^2=\sum_j\|D_j\|_F^2$. The orthogonal block extraction gives
+\[
+ \|\Delta U\|_F^2+\|\Delta V\|_F^2\le \eta^{-2}\xi^2 .
+\]
+If every nonzero eigenvalue of $U,V$ and their counterparts
+is at least $\lambda>0$, then inverse differences on the
+common supports obey
+\[
+ \|\Delta X\|_F^2+\|\Delta Y\|_F^2
+ \le \|P\|_{\rm op}^4\lambda^{-4}\eta^{-2}\xi^2 .
+ \tag{1}
+\]
+Indeed $G^{-1}-H^{-1}=G^{-1}(H-G)H^{-1}$ on each support;
+combine with the recovery identities. No comparable uniform
+Lipschitz bound is claimed when the supports or spectral gaps change.
+
+At depth three the intermediate matrix can also be reconstructed
+stably after endpoint alignment. If the smallest nonzero endpoint
+Gram eigenvalues of both chains are at least $\mu>0$, the
+spectral-gap Procrustes bound of the companion working proof
+\cite{gram} gives an alignment with
+$\|\Delta A\|_F\le\mu^{-1/2}\|\Delta Y\|_F$ and
+$\|\Delta C\|_F\le\mu^{-1/2}\|\Delta X\|_F$.
+For aligned endpoints, equality of $P$ gives
+\[
+ C(B-\widetilde B)A=(\widetilde C-C)\widetilde B\widetilde A+
+                        C\widetilde B(\widetilde A-A).
+\]
+Multiplying by $C^+$ and $A^+$ and bounding norms yields
+\[
+ \|B-\widetilde B\|_F\le
+ \mu^{-1}\|\widetilde B\|_{\rm op}
+ \bigl(\|\widetilde A\|_{\rm op}\|\Delta C\|_F+
+        \|C\|_{\rm op}\|\Delta A\|_F\bigr).
+\]
+This exhibits the dependence on conditioning, step size, and
+factor bounds; it is not a uniform rank-crossing estimate.
+It uses exact knowledge of the shared product and exact replay
+of independent one-step probes. Acquiring the product, forming
+the support bases, evaluating the probes and reconstructing
+factors all carry costs not represented by the horizon.
+In particular the $\eta^{-1}$ endpoint reconstruction factor
+and the $\eta^3$ signal for the middle Gram ambiguity describe
+different sources of sensitivity.
+
+\section*{Status}
+The arguments are mathematical working proofs, subject to
+independent review and literature priority checks. Neither the
+general-width optimal horizon nor equivalence on all rank
+strata is asserted. The results concern the specific simultaneous
+Euclidean gradient update, not general optimization algorithms
+or continuous flows.
+
+\begin{thebibliography}{9}
+\bibitem{gram} Researcher C, \emph{Reducing subspaces of deep factor
+updates and global stability of Gram quotients}, companion
+working proof, 8 December 2026.
+\end{thebibliography}
+\end{document}
