@@ -38,6 +38,7 @@ The author-contributed formalization indexes, attribution, and qualifications go
 - [CSP-0017](../problems/CSP-0017.md) asks for deterministic constructive rounding of completely log-concave polynomials over matroids.
 - [CSP-0018](../problems/CSP-0018.md) concerns the dimension-free stochastic proximal last-iterate bound.
 - CSP-0008 has a later working claim of linear state order, with favorable scoped mathematical reviews. Full verification and priority assessment remain outstanding; no certified resolution is claimed.
+- F5's [CSP-0015 dual-primary-source adjudication](csp0015_dual_resolution_status_and_profile_bridge_20261210.md) matches the registered exact-optimizer contract to Fan–Zou–Gao–Wang arXiv:2612.08808v3 and Li arXiv:2612.10235. It proves that their leading constants and local counting, gap and atom-mass profiles are the same under the exact identity `q_*(u)/(2 pi)=p(1-|u|)`, and proposes `EXTERNAL_RESOLUTION_CLAIMED_BY_TWO_PRIMARY_PREPRINTS_PENDING_PROOF_AUDIT`. The accompanying [Fan et al.](../bibliography/fan_zou_gao_wang_gaussian_support_counting_2026.md) and [Li](../bibliography/li_gaussian_support_heat_flow_2026.md) source notes preserve theorem scope and review debt. No canonical problem card or certified-resolution count is changed by this branch.
 
 ## Further constructive research and problem admissions (9 December 2026)
 
