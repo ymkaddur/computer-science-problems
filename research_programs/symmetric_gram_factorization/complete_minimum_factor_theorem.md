@@ -18,6 +18,13 @@ For numerical parameters `q,e`, its bit cost has the form
 
 where `H` is the encoding length of the supplied effective presentation and input entries. The polynomial exponent is independent of `q,e`. This is a fixed-parameter statement in the numerical residue size and ramification, not a polynomial bound uniform in their binary encodings. Recovering an effective DVR presentation from an arbitrary abstract ring encoding is outside the theorem. The result is unconditional for inputs already supplied in this model; it does not silently assume an algorithm that converts every possible ring encoding into this presentation.
 
+For complete addition and multiplication tables, the separate
+[table-to-jet theorem](effective_table_to_dvr_jet.md) now constructs the
+required presentation, quotient isomorphism and local invariant package without
+an oracle. Consequently the theorem below has an unconditional complete-table
+corollary. A polynomial claim for a different succinct encoding still requires
+that encoding and its output contract to be specified.
+
 ## 2. Exact proof graph
 
 ### A. Finite factors and compatible integral lifts
@@ -172,6 +179,23 @@ With these operations formed, the algorithm has the following charged costs.
 
 Thus the polynomial exponent is uniform in `N,L,H`; every nonuniform local
 enumeration is isolated in the computable multiplier `g(q,e)`.
+
+### Complete-table corollary
+
+Let `n=|R|` and supply the complete operation tables of `R`. The companion
+construction forms the certified jet and local invariant tables in
+
+    O(n^13 poly(log n))
+
+bit operations under a coarse absolute bound. Substitution into the present
+algorithm gives a total bound
+
+    O(n^13 poly(log n))
+      + g(q,e) poly(N,L,log n,output size).
+
+This removes the presentation oracle in the complete-table model. It does not
+make `g(q,e)` polynomial when the numerical parameters grow, and it does not
+claim polynomial time in an unspecified shorter encoding.
 
 ## 5. Exceptional dyadic and boundary cases
 

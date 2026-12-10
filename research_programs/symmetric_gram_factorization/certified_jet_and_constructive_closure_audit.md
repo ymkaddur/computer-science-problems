@@ -39,12 +39,11 @@ modulus exponents below are shifted down by one.
 Three input contracts remain distinct.
 
 1. **Complete operation tables.** Exact minimum factorization is computable by
-   finite enumeration, with no efficiency claim in \(\log|R|\). In the explicit
-   table length, units, the maximal ideal, a uniformizer, the ideal powers,
-   residue field, characteristic and a noncanonical digit section are obtained
-   by polynomially many table scans. The remaining structural formation problem
-   is the DVR jet and its local invariants, or a direct replacement for them in
-   \(R\).
+   finite enumeration, with no efficiency claim in \(\log|R|\). More strongly,
+   the companion [table-to-jet theorem](effective_table_to_dvr_jet.md) directly
+   recovers a Galois coefficient ring, an Eisenstein polynomial, the quotient
+   isomorphism, the complete jet needed below and all local invariant tables in
+   time polynomial in the explicit table length.
 2. **Certified finite jet.** The finite arithmetic and structural certificates
    through a stated modulus exponent are supplied. This note proves that no
    higher coefficient is required by the structural constructor.
@@ -694,9 +693,15 @@ g(q,e)\operatorname{poly}(N,L,H,\text{output size}).            \tag{9.1}
 \]
 
 This is fixed-parameter in the numerical values \(q,e\). It is not a uniform
-polynomial bound in their binary encodings. If the jet is supplied as a complete
-operation table, the procedure is polynomial in that explicit table, whose own
-size may already be exponential in \(J\log q\).
+polynomial bound in their binary encodings. Supplying the jet as a complete
+operation table makes each primitive ring operation polynomial in that explicit
+table, but it does not make the parameter enumerations hidden in \(g(q,e)\)
+uniformly polynomial when \(q,e\) grow.
+
+Combining this theorem with the table-to-jet construction removes every
+presentation oracle in the complete-table model. The total cost is the
+polynomial table-to-jet and invariant-formation term plus the displayed
+fixed-parameter constructor cost.
 
 ## 10. Adjudication and exact residual obligations
 
@@ -716,10 +721,11 @@ The audit closes the following internal written dependencies:
 
 The remaining obligations are sharply separated.
 
-1. **Efficient jet acquisition from another input encoding.** This is the exact
-   residual formation lemma. Fix a declared class of finite-ring encodings, its
-   access operations and its encoded length \(H_R\). Construct, for
-   \(J=3L+2e\), a finite certificate containing:
+1. **Jet acquisition from a different succinct encoding.** Complete operation
+   tables are no longer an open case. For any potentially shorter declared
+   encoding, fix its access operations, promise-verification contract, output
+   representation and encoded length \(H_R\). Construct, for \(J=3L+2e\), a
+   finite certificate containing:
 
    - a DVR jet \(\mathcal O/(\pi^J)\), its residue-field model, \(q,e,L\), and
      a certified quotient isomorphism at level \(L\) to the input ring;
@@ -730,11 +736,11 @@ The remaining obligations are sharply separated.
    - a verifier for all displayed data and a bit bound stated in
      \(H_R,J,\log q\) or in an explicitly declared fixed-parameter form.
 
-   Prove termination, correctness and the claimed formation cost. No such
-   general theorem is proved here. For full tables the elementary chain
-   structure is already polynomially recoverable in the explicit table length;
-   the unresolved structural object is the lift/invariant package itself. No
-   particular lift is canonical, and the constructor accepts any certified one.
+   Prove termination, correctness and the claimed formation cost in that model.
+   No encoding-independent polynomial theorem is meaningful: the same ring may
+   have a full table, a compact Eisenstein presentation or an arbitrary circuit
+   description of exponentially different sizes. No particular lift is
+   canonical, and the constructor accepts any certified one.
 2. **End-to-end formal verification.** Existing checked modules certify several
    algebraic interfaces, but there is no single kernel-checked theorem containing
    the local-field structures, Beli theorems, recursive Smith certificate,

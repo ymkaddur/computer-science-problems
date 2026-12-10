@@ -352,24 +352,34 @@ ideal to the maximal ideal and hence maps its \(L\)-th power to the \(L\)-th
 power. Composing the induced quotient isomorphism with Theorem 3.1 gives the
 required \(\theta\). ∎
 
-### Corollary 7.3 — terminating recovery from tables
+### Corollary 7.3 — direct recovery from complete tables
 
 From complete operation tables for \(R\), a tower certificate can be recovered
-by a deterministic exhaustive search:
+without enumerating ring bijections. The direct construction is proved in
+[Effective recovery of certified dyadic DVR jets from finite-chain-ring
+tables](effective_table_to_dvr_jet.md):
 
-1. compute \(f,e,L\) from the residue field and the intrinsic chain value;
-2. enumerate integer-coordinate polynomials \(F,E\) satisfying the finite
-   irreducibility and Eisenstein tests;
-3. form the finite quotient table
-   \(S(F,E,L)=\mathcal O_0[Y]/(E,Y^L)\);
-4. whenever \(|S(F,E,L)|=|R|\), enumerate bijections
-   \(S(F,E,L)\to R\) and test preservation of \(0,1,+,\cdot\).
+1. recover a uniformizer, the residue field, \(s,e,L\), and an irreducible
+   residue polynomial \(\overline F\);
+2. lift a simple root of \(F\) inside \(R\), thereby constructing an embedded
+   coefficient ring \(C\cong\operatorname{GR}(2^s,f)\);
+3. search fewer than \(|R|^2\) coefficient tuples for an Eisenstein relation
 
-Theorem 7.2 guarantees that a successful candidate eventually appears. Hence
-presentation recovery from complete tables is recursively solvable and yields
-an independently checkable finite certificate. This search is not claimed to
-be polynomial time; even the naive isomorphism stage may enumerate factorially
-many bijections.
+   \[
+   \pi^e=2(a_0+a_1\pi+\cdots+a_{e-1}\pi^{e-1}),
+   \qquad a_0\in C^\times;
+   \]
+
+4. lift those coordinates to an Eisenstein polynomial \(E\) over
+   \(\mathbb Z_2[X]/(F)\);
+5. use the generator map \(X\mapsto\xi\), \(Y\mapsto\pi\) and the
+   \(\pi\)-adic digit expansion to obtain the quotient isomorphism.
+
+The resulting certificate and the jet through exponent \(3L+2e\), including
+the squareclass, relative-defect and Hilbert-symbol tables, are formed in a
+number of bit operations polynomial in the length of the explicit operation
+tables. The earlier factorial bijection search remains a logically valid
+termination argument, but it is superseded by this direct construction.
 
 ## 8. Adjudication of the complete theorem and the real remaining debt
 
@@ -387,21 +397,23 @@ The results above support the following exact separation.
   the quotient isomorphism.
 - In the complete-table input model, the exact minimum factor is uniformly
   computable without recovering a DVR presentation.
-- A finite DVR tower certificate exists and can itself be recovered by a
-  terminating exhaustive search.
+- A finite DVR tower certificate exists. From complete operation tables it can
+  be recovered directly in polynomial time in the explicit table length, and
+  the certified jet and local invariant package required by the structural
+  constructor can be formed at the same input-model scale.
 
 ### 8.2 What remains open or uncertified
 
-1. **Efficient presentation recovery.** No polynomial or fixed-parameter bit
-   bound is proved for finding the tower certificate from an arbitrary table or
-   a succinct ring encoding. The input encoding must be fixed before such a
-   claim is meaningful.
-2. **End-to-end supplied-DVR constructor verification.** The existing working
-   theorem still depends on the complete good-BONG formation, the exact Beli
-   representation/isometry specializations, represented-successor orbit
-   completeness, arbitrary-rank Smith formation, bounded terminal extraction
-   and their connected correctness proof. Favorable scoped reviews and checked
-   helper interfaces do not replace that end-to-end audit.
+1. **Succinct-encoding formation.** Complete tables are now covered. For a
+   different, potentially exponentially shorter ring encoding, the access
+   operations, promise verification and output format must be fixed before a
+   bit bound is meaningful. The table algorithm need not be polynomial in that
+   shorter encoding.
+2. **Independent and formal certification.** The companion finite-jet audit now
+   supplies the connected written proof through good-BONG formation, Beli
+   specialization, orbit completeness, arbitrary-rank Smith formation, bounded
+   terminal extraction and pullback. That composition still requires independent
+   integrated review and is not one kernel-checked local-field theorem.
 3. **Complexity preservation across the bridge.** The existential isomorphism
    \(\theta\) preserves the answer exactly, but an efficient algorithm over a
    succinct input must charge the cost of constructing and applying a certified
@@ -414,9 +426,11 @@ The results above support the following exact separation.
 Accordingly, the strongest defensible maturity statement is:
 
 > The commutative mathematical domain and the DVR-quotient transfer are exact;
-> presentation-free exact construction is decidable from complete tables; the
-> efficient structural constructor remains a working theorem pending an
-> end-to-end audit and an explicit presentation-recovery complexity contract.
+> complete operation tables determine a certified DVR jet and all local
+> invariant tables effectively, without an oracle; the resulting structural
+> constructor is a complete written theorem under the cited local quadratic-form
+> results. Complexity for an arbitrary succinct encoding remains a separate,
+> model-dependent question.
 
 No noncommutative, canonical-status, priority, full-Lean or uniform-polynomial
 claim follows from this note.
