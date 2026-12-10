@@ -9,6 +9,10 @@ programme's reductions and constructors. It is a written mathematical theorem,
 not a canonical status change, a priority decision or an end-to-end formal
 verification.
 
+The subsequent [adversarial integrated audit](adversarial_integrated_audit_20261210.md)
+checks the domain boundary, both factor/lift directions, Schur precision,
+intrinsic rank, graph-transfer invertibility and the integral Beli conditions.
+
 ## 1. Exact domain and three input contracts
 
 Let \(R\) be a finite **commutative unital chain ring** of characteristic
