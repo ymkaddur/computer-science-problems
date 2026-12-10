@@ -29,6 +29,24 @@ composition over the already checked saturation/minimum interfaces. It was not
 compiled because the inherited shared compute-lease path is absent, and it is
 not counted as checked.
 
+The latest constructor closure adds four further uncompiled candidates:
+
+- [`OrbitProfileCompression`](candidates/OrbitProfileCompression.lean) gives a
+  legal sequential six-copy trace for every same-type multiplicity profile and
+  proves the residual bound and total preservation.
+- [`SmithCertificateKernel`](candidates/SmithCertificateKernel.lean) records
+  unit changes, ordered Smith exponents, inverse laws and the exact diagonal
+  Gram-recovery certificate.
+- [`PrimitiveTerminalSearch`](candidates/PrimitiveTerminalSearch.lean) scans
+  the exhaustive bounded terminal list and lifts the first accepted residue
+  pair to a directly verified factor.
+- [`CSP0019ConstructorComposition`](candidates/CSP0019ConstructorComposition.lean)
+  composes listed saturation, terminal witness pullback, direct factor
+  verification and least-width transfer.
+
+These files are source-level formalization progress only. None was compiled or
+axiom-inspected because the inherited shared compute-lease path remains absent.
+
 Three further dependency-light candidates make the remaining finite logical
 adapters explicit: [`FiniteSearchKernels`](candidates/FiniteSearchKernels.lean)
 constructively selects a passing entry from a finite list and records the four

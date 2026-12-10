@@ -284,6 +284,11 @@ generator decompositions from
 phi v = unit • w + pi • z.
 ```
 
+`OrbitProfileCompression.lean` now formalizes the same-type multiplicity
+normal form as an actual legal sequence of six-copy reflections. The remaining
+domain work is to formalize the distant-scale graph shear, construct the global
+band/profile list and prove that every residue vector reaches that list.
+
 ### Module I — `DyadicSaturationSystem`
 
 Instantiate `FiniteSaturation.SaturationSystem`:
@@ -320,6 +325,12 @@ theorem inclusionExponent_le_initialMax
 
 This theorem is what makes precision independent of the saturation length.
 
+`SmithCertificateKernel.lean` now specifies the formed certificate, the
+position-ordered exponent data, both unit inverse laws and the exact unit
+conjugations required before `DiagonalGramRecovery`. The missing concrete
+module is the minimum-valuation pivot recursion over the finite-DVR backend and
+the proof that its emitted certificate satisfies this schema.
+
 ### Module K — `PrimitiveTerminalSearch`
 
 Formalize the terminal dimensions
@@ -342,6 +353,12 @@ Prove that the actual primitive complement gives a member of this list and
 that the split correction lifts it. The residual identity isometry may be
 constructed by finite search at dimension at most `3q^kappa`.
 
+`PrimitiveTerminalSearch.lean` now discharges the finite-list selection and
+verified-lift logic. The remaining concrete module must enumerate the bounded
+`(T,X)` residue pairs, prove the actual complement supplies a member, construct
+the left inverse of `T Xᵀ`, run the transpose-paired correction and form the
+residual identity isometry.
+
 ### Module L — `CSP0019EndToEnd`
 
 Instantiate `MinimumSaturationConstructor.SaturatedWidthSystem` and prove:
@@ -356,8 +373,11 @@ theorem minimum_factor
 ```
 
 The candidate modules now prove the purely logical compression, finite-list
-selection, saturation instantiation and verified-factor composition expected
-by this module. The concrete algebraic records remain to be supplied.
+selection, saturation instantiation, terminal finite selection and verified
+factor composition expected by this module. In particular,
+`CSP0019ConstructorComposition.lean` connects the listed saturation witness to
+direct factor verification and least-width transfer. The concrete algebraic
+records remain to be supplied.
 
 ## 4. Precision obligations
 
@@ -426,7 +446,9 @@ Checked modules already available:
 * `DiagonalGramRecovery`
 
 The files `ConstructivePipelineContract.lean`, `FiniteSearchKernels.lean`,
-`TracedRepresentativeCompression.lean` and `FiniteOrbitSaturation.lean` are
+`TracedRepresentativeCompression.lean`, `FiniteOrbitSaturation.lean`,
+`OrbitProfileCompression.lean`, `SmithCertificateKernel.lean`,
+`PrimitiveTerminalSearch.lean` and `CSP0019ConstructorComposition.lean` are
 candidates only. They are designed to remain under `Init` plus existing
 lightweight modules, but they have not been compiled because the inherited
 shared lease path is absent.

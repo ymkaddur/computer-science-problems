@@ -7,6 +7,11 @@ external theorems, the constructive adapters proved in this programme, and the
 remaining formal/review/priority obligations. It is an author-side synthesis
 and proof, not an independent review or canonical status decision.
 
+The companion [explicit orbit, Smith and terminal closure](explicit_orbit_smith_terminal_closure_20261210.md)
+expands the remaining constructor interfaces into finite algorithms, including
+the global orbit-list enumeration, the minimum-pivot Smith recursion and the
+terminal residue-pair search with split Gram lifting.
+
 ## 1. Exact domain and excluded variants
 
 Let `R` be a finite **commutative unital chain ring**. Thus `R` is a finite
@@ -537,11 +542,15 @@ enumerates, modulo `varpi^kappa`:
 3. only candidates for which `U perp T_0` passes Beli's exact isometry test
    against `I_m`.
 
-The actual primitive complement supplies a successful residue pair. Replacing
-its residue by any integral lift changes neither the complement isometry class
-nor the primitive embedding class: unimodular stability handles `T`, while a
-unit minor of `T X^T` supplies the split correction that lifts (11.3). Thus the
-search produces an exact primitive embedding `S -> T`.
+The actual primitive complement supplies a successful residue pair. An
+arbitrary integral lift of the accepted `T_0` remains in the complement's
+integral isometry class by unimodular stability. An arbitrary entrywise lift of
+`X_0`, however, need not already be an exact embedding; only its primitive
+residue and its Gram congruence are guaranteed. A unit minor of `T X^T`
+supplies a split correction, and the transpose-paired Gram iteration lifts
+(11.3) to an exact primitive embedding `S -> T`. Thus the search is
+constructive without asserting the false stronger statement that every lift of
+`X_0` already represents the same embedding class.
 
 It remains to construct an isometry `U perp T -> I_m`. Use a unit donor to
 split alternating unimodular planes into unit lines. Group equal unit residues
