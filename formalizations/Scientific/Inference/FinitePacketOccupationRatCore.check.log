@@ -1,0 +1,16 @@
+﻿source_sha256 formalizations/Scientific/Inference/FinitePacketOccupationRatCore.lean 99a2c27cc38eb6012dc328f7ce8c9e510206b846e0be30b46163264ede95d489
+mathlib=0df444a360eaa60ab8c11dca51a86af692955474
+started_utc=2026-12-10T01:06:22.688169665Z
+'Scientific.Inference.FinitePacketOccupationRatCore.subinvariant_is_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketOccupationRatCore.no_nonzero_subinvariant_with_positive_leak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+finished_utc=2026-12-10T01:06:31.626924256Z
+lean_status=0
+memory_max_bytes=805306368
+memory_controller=systemd-user-cgroup-v2
+threads=1
+observed_exit_code=0
+own_lease_released_after_exit=true

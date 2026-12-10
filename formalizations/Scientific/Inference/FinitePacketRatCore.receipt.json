@@ -1,0 +1,49 @@
+{
+    "status":  "KERNEL_VERIFIED_RATIONAL_LIST_SUM_INSTANCE",
+    "source":  "formalizations/Scientific/Inference/FinitePacketRatCore.lean",
+    "source_sha256":  "562a33cb3e8f61b27b3ea33780005a191e4bacdd65ce943a1e1bd8a249323211",
+    "execution_worktree":  "QLA_CS_LAB_4_B_20261209/publication_worktree",
+    "lean_toolchain":  "leanprover/lean4:v4.33.1",
+    "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+    "mathlib_imports":  false,
+    "imports":  [
+                    "Init",
+                    "Scientific.Inference.FinitePacketListSumCore"
+                ],
+    "manifest_sha256":  "4acdfb7da4ecabd8443bf159719e9e75a394329baa95a5a082cc7d5315619178",
+    "started_utc":  "2026-12-10T00:13:07.067576406Z",
+    "finished_utc":  "2026-12-10T00:13:14.269858486Z",
+    "exit_code":  0,
+    "limits":  {
+                   "memory_bytes":  805306368,
+                   "threads":  1,
+                   "warning_as_error":  true,
+                   "cpu_seconds":  28,
+                   "pids":  32,
+                   "wall_seconds":  28,
+                   "memory_swap_bytes":  0,
+                   "controller":  "systemd-user-cgroup-v2"
+               },
+    "verified_declarations":  [
+                                  "rat_sumList_add",
+                                  "rat_finite_double_sum_commute"
+                              ],
+    "axioms":  {
+                   "rat_finite_double_sum_commute":  [
+                                                         "propext",
+                                                         "Classical.choice",
+                                                         "Quot.sound"
+                                                     ],
+                   "rat_sumList_add":  [
+                                           "propext",
+                                           "Classical.choice",
+                                           "Quot.sound"
+                                       ]
+               },
+    "sorryAx_absent":  true,
+    "log":  "formalizations/Scientific/Inference/FinitePacketRatCore.check.log",
+    "log_sha256":  "d20462608f76f0c50c243325195a58eed7aa69db4bd8d1b41ac60ababb26ef33",
+    "scope_limit":  "Instantiates the generic finite-list distributivity and double-sum interchange theorems over Lean Rat. This is rational finite algebra only; it does not formalize real-valued Markov kernels or the CSP-0028 theorem.",
+    "lease_acquired_and_released":  true,
+    "command":  "powershell.exe -NoProfile -ExecutionPolicy Bypass -File run_one_module_bounded.ps1 -Module FinitePacketRatCore -ManifestName manifest_csp0028_rat_core.txt"
+}

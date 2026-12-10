@@ -1,0 +1,34 @@
+{
+    "status":  "KERNEL_VERIFIED_EXACT_SOURCE_COPY",
+    "source":  "formalizations/Scientific/Inference/FinitePacketListSumCore.lean",
+    "source_sha256":  "f6aa7770233a4258d2d9971c6391eb589373e5cdeb6f8dd09f2aef85e7605bfb",
+    "independent_audit":  "QLA_CS_LAB_4_D_20261209",
+    "audit_copy_source_sha256":  "f6aa7770233a4258d2d9971c6391eb589373e5cdeb6f8dd09f2aef85e7605bfb",
+    "lean_toolchain":  "leanprover/lean4:v4.33.1",
+    "limits":  {
+                   "memory_swap_bytes":  0,
+                   "pids":  32,
+                   "warning_as_error":  true,
+                   "threads":  1,
+                   "wall_seconds":  28,
+                   "memory_bytes":  805306368
+               },
+    "started_utc":  "2026-12-09T22:30:46.967262744Z",
+    "finished_utc":  "2026-12-09T22:30:47.309685984Z",
+    "exit_code":  0,
+    "axioms":  {
+                   "sumList_add":  [
+
+                                   ],
+                   "finite_double_sum_commute":  [
+
+                                                 ]
+               },
+    "log":  "formalizations/Scientific/Inference/FinitePacketListSumCore.check.log",
+    "log_sha256":  "822322edd6572361ade80deccc06a8157c280eb6414579107889381153d87e0d",
+    "scope_limit":  "Only finite-list sum distributivity and double-sum interchange for an explicit additive commutative monoid interface. This does not prove ordered-field structure, matrix positivity, stationary existence, normalization, occupation formation, or the CSP-0028 theorem.",
+    "lease_acquired_and_released":  true,
+    "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+    "mathlib_imports":  false,
+    "execution_provenance":  "Exact source copied from the independently kernel-checked QLA_CS_LAB_4_D_20261209 audit; audit source SHA-256 matches this source."
+}
