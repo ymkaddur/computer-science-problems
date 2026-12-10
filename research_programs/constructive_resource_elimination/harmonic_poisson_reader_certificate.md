@@ -131,6 +131,13 @@ stochastic matrix, the invariant signed rows form the one-dimensional span of
 so (3.1) is solvable. Its solutions differ by an additive constant on the
 class.
 
+Fix one representative \(r_j\in C_j\) in each terminal class and choose the
+unique grounded solution with
+
+\[
+ (h_j)_{r_j}=0.                                         \tag{3.1a}
+\]
+
 Define the transient part of \(h\) by
 
 \[
@@ -147,13 +154,36 @@ Poisson equation:
 \]
 
 Adding a common constant to every coordinate of \(h\) preserves (3.4). The
-quantity
+full nonuniqueness is larger when there is more than one terminal class. If
+\(q\) is harmonic, \(Pq=q\), then \(h+q\) is another solution; conversely the
+difference of any two solutions is harmonic. Arbitrary constants on the
+terminal classes extend uniquely through the transient block and parameterize
+this \(c\)-dimensional harmonic space. Thus the solution set is
 
 \[
- \operatorname{osc}(h)=\max_{i\in U}h_i-\min_{i\in U}h_i \tag{3.5}
+ h+\ker(I-P),                                           \tag{3.4a}
 \]
 
-is therefore the natural shift-invariant size of the certificate.
+and only its diagonal one-dimensional subspace consists of global constants.
+The grounded class conditions (3.1a), followed by (3.3), select one definite
+certificate. For that certificate put
+
+\[
+ \Omega_{\mathbf r}(P,g)
+ =\operatorname{osc}(h)
+ =\max_{i\in U}h_i-\min_{i\in U}h_i.                    \tag{3.5}
+\]
+
+It is invariant under a common additive constant but may change under a
+nonconstant harmonic gauge. The exact boundary term is nevertheless gauge
+invariant: if \(Pq=q\), then
+
+\[
+ (\xi-\mu_H)q=\xi q-\xi P^Hq=0.                        \tag{3.6}
+\]
+
+Hence any supplied solution proves the same identity; the numerical
+oscillation bound is attached to the explicitly stated grounded solution.
 
 ## 4. Exact finite-horizon identity
 
@@ -179,7 +209,7 @@ In particular,
 
 \[
  \boxed{
- |b_Hg-\Pi_g|\le\frac{\operatorname{osc}(h)}H.}        \tag{4.3}
+ |b_Hg-\Pi_g|\le\frac{\Omega_{\mathbf r}(P,g)}H.}      \tag{4.3}
 \]
 
 **Proof.** From \(Pa=a\), every ordinary-time state law has the same
@@ -226,8 +256,8 @@ common:
  \xi a^{(0)}=\xi a^{(1)}=\Pi_g.                         \tag{5.1}
 \]
 
-Let \(h^{(0)},h^{(1)}\) solve their respective global Poisson equations and
-put
+Choose representatives in each support decomposition and let
+\(h^{(0)},h^{(1)}\) be the corresponding grounded global Poisson columns. Put
 
 \[
  \Omega_i=\operatorname{osc}(h^{(i)}).                  \tag{5.2}

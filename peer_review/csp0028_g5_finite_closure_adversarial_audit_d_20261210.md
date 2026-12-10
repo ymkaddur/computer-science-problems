@@ -17,22 +17,25 @@ standard.
 ## 1. Exact targets
 
 Canonical commit:
-`a4430a989f8fb80eb48c3b3b38c67eecfaace224`.
+`ee57d31db2176f1d00edccf394a9e57039d1b3c1`.
+
+Corrected mathematical source commit:
+`e5b510b5c81a54a4a7652828d7edc840e6e11c49`.
 
 Canonical theorem source:
 `research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md`.
 
 Canonical source SHA-256:
-`e56aaf72e34bcee57f730cbeff1836c471a72032da4587139df550ed55eef8a5`.
+`d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16`.
 
 Canonical Git blob:
-`b16afb6a0d3b4ddc5209b2315fccf622b949abc5`.
+`73ccffeec8fed738df8ee47a75980062c038e312`.
 
 New finite-closure source:
 `research_programs/constructive_resource_elimination/csp0028_finite_minorization_semantics_closure.md`.
 
 New finite-closure SHA-256:
-`91f32fd4f260a3cdfad04e26bc68201fa77eabde4d9e5ecf40de04a396812edc`.
+`52cbfbe9d37a702219a4e8a743249df3b3dca0825093247ee322da6cc14825d2`.
 
 Upper-port exposition SHA-256:
 `ec4a1b66fee3f71c88fd5c2adeb61c61613812faf23316831fadce2916dfdce2`.
@@ -43,7 +46,8 @@ Priority dossier SHA-256:
 The audit also inspected the exact receipts and source of the new rational
 machine-semantics, path-minorization, Doeblin-construction and selected-horizon
 modules, the inherited rational packet modules, the C5 finite trace/compiler
-receipt, and the canonical review packet.
+receipt, the Poisson-gauge erratum, the corrected typed specification, and the
+canonical review packet.
 
 ## 2. Disposition
 
@@ -69,6 +73,14 @@ The new checked interfaces materially reduce the unverified boundary:
 This does not make the complete real Shannon theorem kernel verified. The
 problem status must remain `OPEN_SUPPORTED` and the proof status
 `WORKING_PROOF`.
+
+The prior canonical revision incorrectly described global Poisson solutions as
+unique modulo one global constant. The counterexample `P = I_2`, `g = a`
+shows that error immediately. The corrected source instead uses the full
+`c`-dimensional harmonic gauge, grounds one representative coordinate in each
+terminal class, and proves the endpoint identity invariant under harmonic
+addition. This audit concerns only that corrected source. It does not extend a
+favorable disposition to the superseded gauge statement.
 
 ## 3. Original model and quantifiers
 
@@ -287,16 +299,21 @@ entropy and the root remain outside its receipt.
 
 The common packet determines the class reader means and absorption masses.
 The harmonic extension through the transient block has expectation `Pi_g` from
-the prescribed initial law. Solving one global Poisson equation gives
+the prescribed initial law. Grounding one representative coordinate in each
+terminal class and then solving the transient equation gives one definite
+global Poisson column satisfying
 
 \[
  b_Hg-\Pi_g=\frac{(\xi-\mu_H)h}{H}.
 \]
 
 The finite telescoping identity is checked over rational lists from explicit
-premises. Real existence of the harmonic and Poisson columns remains a finite
-solve or lazy-resolvent argument. Since the state set is finite, every formed
-column has finite oscillation.
+premises. Differences between Poisson solutions are harmonic columns, not
+necessarily global constants. The exact endpoint term is gauge invariant
+because `(xi-mu_H)q=0` for every harmonic `q`; the oscillation constant belongs
+to the representative-normalized gauge. Real existence of the harmonic and
+Poisson columns remains a finite solve or lazy-resolvent argument. Since the
+state set is finite, every grounded column has finite oscillation.
 
 The two `limsup` cutoffs give the opposite finite-average inequality after
 paying the two prefix lengths. The temporal-cutoff module verifies the lower
@@ -350,8 +367,8 @@ After the new finite checks, the remaining substantive obligations are:
    representatives;
 3. kernel verification of real rank-controlled sparsification;
 4. kernel verification of the real entropy/root/dyadic layer;
-5. real harmonic--Poisson existence and the exact topological `limsup`
-   adapter;
+5. real harmonic--Poisson existence with the full classwise harmonic gauge and
+   the exact topological `limsup` adapter;
 6. analytic instantiation of the C5 upper compiler; and
 7. independent mathematical/formal review and exhaustive-enough priority
    adjudication.

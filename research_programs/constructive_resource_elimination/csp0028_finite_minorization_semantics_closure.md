@@ -474,7 +474,24 @@ The rational explicit-list theorem
 `global_harmonic_poisson_boundary_scaled` checks the algebraic implication from
 the supplied harmonic/Poisson and finite-boundary premises. The real existence
 of `a,h` follows from Sections 5--6 or from the complementary tree/invertibility
-route. Its oscillation is finite because the state set is finite.
+route.
+
+When there are `c` terminal classes, Poisson solutions are not unique merely
+up to one global constant. Their differences form the `c`-dimensional harmonic
+kernel of `I-P`: arbitrary constants on the terminal classes extend uniquely
+through the transient block. Ground one representative coordinate in each
+terminal class to select a definite column `h^r`; its oscillation is finite
+because the state set is finite. A different gauge adds a harmonic column `q`,
+and
+
+\[
+ (\xi-\mu_H)q=\xi q-\xi P^Hq=0.                       \tag{8.3}
+\]
+
+Thus the exact boundary identity is gauge invariant, while any displayed
+oscillation constant belongs to the stated representative-normalized gauge.
+This is the corrected canonical interface; no global-constant uniqueness is
+used by the finite contradiction.
 
 The original `limsup` contract is used only as follows. After fixing the null
 and alternative laws, choose `zeta=(1-2 delta)/4`. The two pointwise limsups

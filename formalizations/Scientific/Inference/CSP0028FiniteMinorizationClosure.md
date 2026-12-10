@@ -156,16 +156,23 @@ complementary finite ordered-field certificate.
 
 ## 6. Canonical end-to-end and upper sources
 
-At canonical commit `a4430a989f8fb80eb48c3b3b38c67eecfaace224`, the exact
-end-to-end manuscript has SHA-256
-`e56aaf72e34bcee57f730cbeff1836c471a72032da4587139df550ed55eef8a5`
-and Git blob `b16afb6a0d3b4ddc5209b2315fccf622b949abc5`.
+At canonical merge commit `ee57d31db2176f1d00edccf394a9e57039d1b3c1`,
+the corrected mathematical source is commit
+`e5b510b5c81a54a4a7652828d7edc840e6e11c49`, SHA-256
+`d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16`,
+and Git blob `73ccffeec8fed738df8ee47a75980062c038e312`.
 
 It composes the packet, effective-rank sparse fibre, real entropy separation,
 global harmonic--Poisson identity, pointwise ordinary-time `limsup`
 contradiction and the matching upper construction. This record supplies new
 kernel evidence for its finite minorization premises; it does not recertify the
 whole manuscript.
+
+The corrected source uses the full harmonic gauge: with `c` terminal classes,
+Poisson solutions differ by the `c`-dimensional kernel of `I-P`. One
+representative coordinate per class selects the displayed certificate, and the
+exact boundary identity is invariant under every harmonic addition. The
+earlier global-constant simplification is not used by this coverage record.
 
 The C5 upper-port exposition has SHA-256
 `ec4a1b66fee3f71c88fd5c2adeb61c61613812faf23316831fadce2916dfdce2`.
@@ -184,8 +191,8 @@ kernel theorem:
 * concrete multiple-class chart assembly from terminal representatives;
 * real rank-controlled sparse-fibre formation;
 * real Shannon support and mixture inequalities and the reference root;
-* real harmonic/Poisson existence, although the finite boundary identity is
-  checked;
+* real harmonic/Poisson existence with the `c`-dimensional harmonic gauge,
+  although the finite boundary identity is checked;
 * the topological `limsup`-to-eventual-bound lemma at the exact BOS quantifier
   order; and
 * analytic instantiation of the C5 upper compiler.

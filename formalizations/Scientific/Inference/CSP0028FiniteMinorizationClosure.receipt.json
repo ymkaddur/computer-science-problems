@@ -2,7 +2,14 @@
   "status": "PUBLISHED_WORKING_PROOF_WITH_KERNEL_VERIFIED_FINITE_CLOSURE",
   "identity": "QLA_CS_LAB_5_D_20261210",
   "date": "2026-12-10",
-  "canonical_base_commit": "a4430a989f8fb80eb48c3b3b38c67eecfaace224",
+  "canonical_base_commit": "ee57d31db2176f1d00edccf394a9e57039d1b3c1",
+  "canonical_target": {
+    "source_commit": "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+    "source_path": "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+    "source_sha256": "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16",
+    "git_blob": "73ccffeec8fed738df8ee47a75980062c038e312",
+    "poisson_gauge": "Corrected c-dimensional harmonic kernel; one representative coordinate per terminal class selects the displayed certificate and the endpoint identity is gauge invariant."
+  },
   "canonical_writer": "QLA_CS_LAB_5_B_20261210",
   "problem": "CSP-0028",
   "problem_status_preserved": "OPEN_SUPPORTED",
@@ -10,12 +17,12 @@
   "artifacts": [
     {
       "path": "research_programs/constructive_resource_elimination/csp0028_finite_minorization_semantics_closure.md",
-      "sha256": "91f32fd4f260a3cdfad04e26bc68201fa77eabde4d9e5ecf40de04a396812edc",
+      "sha256": "52cbfbe9d37a702219a4e8a743249df3b3dca0825093247ee322da6cc14825d2",
       "status": "WRITTEN_MATHEMATICAL_CLOSURE"
     },
     {
       "path": "formalizations/Scientific/Inference/CSP0028FiniteMinorizationClosure.md",
-      "sha256": "8198b7da3484a4dfc29c65c261a41bf2063236a3e4740347951f979cf6889af7",
+      "sha256": "4a9493b18e3af59b669285521a13876f049d0c75ea55d69bd8a12d37e618788f",
       "status": "FORMAL_COVERAGE_RECORD"
     },
     {
@@ -25,7 +32,7 @@
     },
     {
       "path": "peer_review/csp0028_g5_finite_closure_adversarial_audit_d_20261210.md",
-      "sha256": "5bf64ea07f259432b8b17e88429cc59349f7af3926acab7f4e1d663f9b101e85",
+      "sha256": "12b30beb92331882349b4185d692810e588f5bc198331da8acd0e074326f1868",
       "status": "AUTHOR_SIDE_ADVERSARIAL_AUDIT_NOT_INDEPENDENT"
     }
   ],
@@ -104,7 +111,7 @@
     "concrete multiple-class Real chart assembly",
     "kernel verification of Real rank-controlled sparsification",
     "Real Shannon root, support and mixture inequalities and dyadic strict gap",
-    "Real harmonic-Poisson existence",
+    "Real harmonic-Poisson existence with the classwise harmonic gauge",
     "topological pointwise limsup to eventual-cutoff implication",
     "analytic instantiation of the attributed C5 upper compiler",
     "independent end-to-end mathematical/formal review and broader priority adjudication"

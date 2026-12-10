@@ -136,7 +136,8 @@ status among those components.
 
 ## 6. Targeted current-status search
 
-The 10 December 2026 search covered:
+The 10 December 2026 search was rerun after publication of PRs #29--#30. It
+covered:
 
 1. the current arXiv and IEEE records for arXiv:2406.06312;
 2. exact-phrase and subject searches for finite-state entropy testing at an
@@ -144,7 +145,10 @@ The 10 December 2026 search covered:
 3. searches for later finite-memory entropy state bounds and affine stationary
    fibre lower bounds;
 4. the COLT finite-memory uniformity and bias-estimation sources; and
-5. the two constant-word entropy-estimation comparators above.
+5. the two constant-word entropy-estimation comparators above;
+6. DBLP and the current publication pages of Tomer Berg, Or Ordentlich and
+   Ofer Shayevitz through the available 2026 records; and
+7. 2025--2026 finite-state hypothesis-testing records using nearby terminology.
 
 No later primary item was found in those channels that states the same
 intermediate-level `Theta(n)` result under the exact BOS finite-state contract,
@@ -157,9 +161,47 @@ S\ge(n-1)2^{-\varepsilon/w},
 
 or the hub--leaf worst-case sharpness theorem for exact affine packet fibres.
 
+One relevant 2026 comparator is M. A. Managoli and V. M. Prabhakaran,
+*Memory Constrained Adversarial Hypothesis Testing*, arXiv:2605.12063. It also
+uses a time-invariant randomized finite-state test, but its samples are selected
+adaptively by an adversary from hypothesis-dependent distribution sets. It does
+not state the iid Shannon-entropy promise, the fixed-atom affine packet, or the
+finite bound studied here. It is therefore a nearby model comparator, not a
+resolution of CSP-0028.
+
+The available 2026 author/index records surfaced other topics, including
+maximal correlation under cardinality constraints, quantized parameter
+side-information, coding under fully homomorphic encryption, lattice
+quantization and matrix multiplication. None of the surfaced records states a
+later finite-state intermediate-entropy theorem. This observation is limited
+to the records actually indexed at the assessment time.
+
 This is a targeted negative result only. It does not exhaust citation indices,
 unpublished manuscripts, differently named equivalent constructions,
 non-English sources, theses, or results appearing after the assessment cut.
+
+### 6.1 Why exhaustive priority cannot be closed locally
+
+The remaining obstacle is evidentiary rather than a missing keyword query.
+An exhaustive priority certificate would require all of the following, none of
+which is available from the repository or open indexes alone:
+
+1. complete citation-graph coverage across subscription indexes and
+   conference proceedings, including records that cite the journal DOI rather
+   than the arXiv identifier;
+2. access to unpublished, submitted, withdrawn, and contemporaneous manuscripts
+   whose titles may not mention entropy, finite states, or memory complexity;
+3. multilingual and thesis coverage sufficient to rule out equivalent results
+   under different terminology;
+4. an identity-level contribution and disclosure review by the relevant human
+   participants; and
+5. an independent expert comparison of mathematical equivalence, not merely a
+   bibliographic string search.
+
+Because universal absence from those channels cannot be proved from the
+available evidence, the scientifically correct disposition is
+`TARGETED_COMPARISON_UPDATED; EXHAUSTIVE_PRIORITY_NOT_CLOSABLE_WITH_AVAILABLE_EVIDENCE`.
+This is a precise unresolved gate, not a positive novelty claim.
 
 ## 7. Candidate contribution boundary
 
@@ -184,7 +226,8 @@ machines for which fewer suffice.
 Before a certified novelty or resolution claim, the programme still requires:
 
 * independent review of the exact full composition and sharpness theorem;
-* broader citation-index and author-publication searches;
+* broader citation-index and author-publication searches beyond the channels
+  listed above;
 * comparison with finite-statistics and finite-memory hypothesis-testing
   literature under equivalent but differently parameterized models;
 * review of unpublished and contemporaneous 2026 work; and
@@ -192,4 +235,6 @@ Before a certified novelty or resolution claim, the programme still requires:
   human and institutional standards.
 
 Accordingly, CSP-0028 remains `OPEN_SUPPORTED`, the proof remains
-`WORKING_PROOF`, and priority remains `PARTIAL/PENDING`.
+`WORKING_PROOF`, and priority remains `PARTIAL/PENDING`. The local programme
+has closed the reproducible targeted-search task but cannot honestly convert
+that result into exhaustive priority clearance.
