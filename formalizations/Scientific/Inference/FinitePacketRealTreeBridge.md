@@ -18,9 +18,14 @@ sparse-fibre layers, the complete theorem, novelty, or priority.
 
 ## Exact inherited kernel evidence
 
-The following source, receipt, and log triples were copied byte-for-byte from
-their preserved verification worktree. Their hashes were recomputed after the
-copy and match the hashes embedded in the receipts.
+The following source, receipt, and log triples were copied from their
+preserved verification worktree. The Git blob bytes and the binary log bytes
+match the hashes embedded in the receipts. A Windows CRLF checkout initially
+changed the working-tree SHA-256 of the four Lean sources without changing
+their Git blobs; `.gitattributes` now pins those exact source paths to LF.
+Generation-5 blob audit 0001 records both the detected normalization mismatch
+and the corrected exact-byte checkout. This was a provenance issue, not a
+kernel or mathematical failure.
 
 | Module | Source SHA-256 | Log SHA-256 | Receipt SHA-256 | Checked scope |
 |---|---|---|---|---|
