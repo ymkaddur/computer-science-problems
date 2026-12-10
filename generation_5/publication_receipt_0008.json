@@ -1,0 +1,67 @@
+{
+  "generation": "QLA-CS-LAB-5",
+  "writer": "QLA_CS_LAB_5_B_20261210",
+  "publication_id": "G5-PUBLICATION-0008",
+  "recorded_utc": "2026-12-10T10:59:13.5277280Z",
+  "repository": "ymkaddur/computer-science-problems",
+  "canonical_branch": "main",
+  "pull_request": {
+    "number": 44,
+    "title": "Add dual gauge-optimal CSP-0028 Poisson certificate",
+    "state": "MERGED",
+    "merged_utc": "2026-12-10T10:58:52Z",
+    "merge_commit": "8bfdc7cb003bdbae452258797ed9cfeba49c71da",
+    "base_commit": "3afc03e25dd744bf5af0728a962a39eaf8777078",
+    "head_commit": "3b3964370d8b3b3a8f104310108450eb88490a09",
+    "merge_method": "MERGE_COMMIT",
+    "remote_status_checks": "NONE_CONFIGURED"
+  },
+  "scientific_scope": {
+    "source": "research_programs/constructive_resource_elimination/harmonic_poisson_dual_certificate.md",
+    "source_commit": "b5539501e4a271c02b8289abaf644c7bfeaae64b",
+    "source_git_blob": "5e0db6b2eca2857d96110225f5696b1b5981df05",
+    "source_sha256": "8daff626ea30b9604c3fd3ef5da50a04eb0e56d5f90dc9993025fad6f0c195ab",
+    "result": "Exact dual characterizations of the gauge-optimal Poisson span via the harmonic annihilator, the row space of I-P, and equal terminal-absorption fibres; finite primal-dual witnesses; Omega_q=0 iff g=a.",
+    "state_bound_changed": false,
+    "canonical_theorem_review_target_changed": false
+  },
+  "formalization": {
+    "specification": "formalizations/Scientific/Inference/CSP0028EndToEndSpecification.md",
+    "status": "STRUCTURED_WRITTEN_FORMALIZATION; NO_NEW_KERNEL_RECEIPT"
+  },
+  "review": {
+    "author_audit": "peer_review/csp0028_g5_poisson_dual_self_audit_b_20261210.md",
+    "author_audit_independent": false,
+    "human_review_issue": 32,
+    "qualifying_independent_verdict_present": false
+  },
+  "validation": {
+    "premerge_receipt": "generation_5/csp0028_poisson_dual_validation_0001.json",
+    "premerge_sha256": "2937f189a92f16a485e453a7da610699cc29c8173f258691dd9885cb1990a2cc",
+    "postmerge_receipt": "generation_5/csp0028_poisson_dual_validation_0002.json",
+    "postmerge_sha256": "23d43a31716aa5fc9745ca4aef9a9a31847919b32b93ad8b930a8e64625aa6be",
+    "status": "PASS",
+    "errors": 0
+  },
+  "registries": {
+    "candidate_records": 107,
+    "open_supported": 84,
+    "paper_records": 38,
+    "CSP0028_status": "OPEN_SUPPORTED",
+    "PAP0030_proof_state": "WORKING_PROOF",
+    "PAP0030_lean_state": "PARTIAL",
+    "PAP0030_prior_art_state": "PARTIAL",
+    "PAP0030_external_status": "UNKNOWN",
+    "problem_registry_sha256": "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
+    "papers_registry_sha256": "3f13513b001a1b91e08c2907548309d96de0221c978463db59b305923a85a23f"
+  },
+  "maturity_promotions": 0,
+  "prohibitions_observed": {
+    "external_models_invoked": false,
+    "local_models_invoked": false,
+    "lean_invoked": false,
+    "broad_recursive_search": false,
+    "system_configuration_changed": false,
+    "compute_limits_changed": false
+  }
+}
