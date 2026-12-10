@@ -28,6 +28,8 @@ All manuscripts in this collection are WORKING_PROOF. Their publication is for i
 - [Direct finite-state entropy bounds from occupation charts and stopped acquisition](finite_state_entropy_end_to_end.md)
 - [Causal rank separation by low-overlap address codes](causal_rank_selector_codes.md)
 - [Finite algebraic packet formation and horizon separation](finite_horizon_packet_separation.md)
+- [Reader-specific Poisson certificates for finite-horizon separation](finite_reader_poisson_certificate.md)
+- [Harmonic--Poisson boundary certificates for finite-state readers](harmonic_poisson_reader_certificate.md)
 - [Finite tree certificates for real occupation packets in finite-state entropy testing](finite_tree_realization_for_csp0028.md)
 - [Lazy minorization and complete real CSP-0028 lower composition](lazy_minorized_csp0028_completion.md)
 

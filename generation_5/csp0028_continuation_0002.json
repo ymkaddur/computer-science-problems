@@ -1,0 +1,83 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "receipt_id":  "G5-CSP0028-CONTINUATION-0002",
+    "recorded_utc":  "2026-12-10T08:50:43.3096283Z",
+    "branch":  "research/b-g5-canonical-20261210",
+    "head_commit":  "f88d4a871dce5009a13f0ad9c4d7b0fa4aa74850",
+    "canonical_main_before_batch":  "305ae2c178333aae4d634b8bddfe35df1d3abac9",
+    "commits":  {
+                    "global_harmonic_poisson":  "9988d0c",
+                    "integrated_D_finite_tree":  "a148a752c7ba778e2267fa9a57c09544627a647d",
+                    "integration_merge":  "77602cc43e3573e4783a37fd7fa143f4c9e8fb2d",
+                    "source_provenance_audit":  "f88d4a8"
+                },
+    "mathematics":  {
+                        "global_identity":  "For Pa=a, xi a=Pi_g, and (I-P)h=g-a, b_H g-Pi_g=(xi-mu_H)h/H.",
+                        "global_bound":  "|b_H g-Pi_g| \u003c= osc(h)/H.",
+                        "two_law_bound":  "|b_H^0 g-b_H^1 g| \u003c= (osc(h^0)+osc(h^1))/H.",
+                        "affine_boundary":  "The temporal proof needs only common Pi_g, but no universal affine fibre with fewer than s-1 features is proved.",
+                        "finite_tree_bridge":  "Directed tree weights and a positive cemetery cofactor construct the real stationary and transient packet in writing.",
+                        "claim_state":  "WORKING_PROOF; no certified resolution or priority claim"
+                    },
+    "files":  [
+                  {
+                      "path":  "research_programs/constructive_resource_elimination/harmonic_poisson_reader_certificate.md",
+                      "git_blob_sha256":  "0d93aaffbbaa52fd96c80eb05bf5d3f6809d3921d4f7911e6eb915a5c5799730"
+                  },
+                  {
+                      "path":  "research_programs/constructive_resource_elimination/finite_reader_poisson_certificate.md",
+                      "git_blob_sha256":  "5e86992c88d7bbcdf4c8c0cf5256ed1d6ca6e0f4105fabfe0a29e39a076b57b6"
+                  },
+                  {
+                      "path":  "research_programs/constructive_resource_elimination/finite_tree_realization_for_csp0028.md",
+                      "git_blob_sha256":  "6c771c9db0f39d36611b0609e25fada43478585e9abf7d04898e1c3ac76ab907"
+                  },
+                  {
+                      "path":  "peer_review/csp0028_g5_finite_tree_bridge_review_b_20261210.md",
+                      "git_blob_sha256":  "ef424e9f18937e7f8284adc7fbf2bb3c40178194847f21ea288dcd7afacac72c",
+                      "disposition":  "FAVORABLE_WITHIN_FINITE_PACKET_SCOPE"
+                  },
+                  {
+                      "path":  "formalizations/Scientific/Inference/FinitePacketRealTreeBridge.md",
+                      "git_blob_sha256":  "6684284faaf3286d7540c3a989bdd6bec4ce52e5af9327cf71c4f4b3d7f3f408"
+                  },
+                  {
+                      "path":  "problems/CSP-0028.md",
+                      "git_blob_sha256":  "a62f920b0cb62eb34b88d9abad63791139bd918e89044df787b3ec28af584ba0"
+                  }
+              ],
+    "registry":  {
+                     "candidate_records":  107,
+                     "open_supported":  84,
+                     "stable_ids":  85,
+                     "problem_registry_working_sha256":  "ccd047f2f1f58b3d9eada5c32daf54141a338a879dbc8ac788b8c809232301b0",
+                     "problem_registry_git_blob_sha256":  "711752d3a62c19971c91d24ef5165e859200acb8c70ecd1a01c156219bed696a",
+                     "papers_registry_sha256":  "56ff570ddd89a179c053137e7dac6ffa98dbe0ee3af6d323acb68ab5722b9f00",
+                     "paper_records":  38,
+                     "maturity_unchanged":  true
+                 },
+    "evidence":  {
+                     "validation_receipt":  "generation_5/reconciliation_validation_0005.json",
+                     "validation_sha256":  "804085e433aac94baabf0704b8a828c18cfe377dace233a1724306c325774ab6",
+                     "validation_status":  "PASS",
+                     "validation_errors":  0,
+                     "formal_source_blob_audit":  "generation_5/formal_source_blob_audit_0001.json",
+                     "formal_source_blob_audit_sha256":  "d7c1b1685eea25d4506c86b32f4fa76ca00da159de84dd64f443467fc924bf9b",
+                     "formal_source_blob_audit_status":  "PASS"
+                 },
+    "remaining_obligations":  [
+                                  "Compose the finite-tree real packet, sparse fixed-atom fibre, real Shannon gap, and exact BOS semantics in one checked theorem.",
+                                  "Obtain independent review of the complete lower proof and a source/priority dossier.",
+                                  "Formalize the directed cofactor or an equivalent bounded real adapter and the global harmonic--Poisson identity.",
+                                  "Preserve OPEN_SUPPORTED until all resolution gates are satisfied."
+                              ],
+    "prohibitions":  {
+                         "lean_executed":  false,
+                         "external_models_invoked":  false,
+                         "local_models_invoked":  false,
+                         "system_configuration_changed":  false,
+                         "compute_limits_changed":  false
+                     },
+    "status":  "VALIDATED_CONTINUATION_READY_FOR_PUBLICATION"
+}

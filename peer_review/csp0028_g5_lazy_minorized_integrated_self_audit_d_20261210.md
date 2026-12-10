@@ -16,9 +16,10 @@ Target SHA-256:
 
 Protected public problem cut:
 
-* `origin/main` commit `305ae2c178333aae4d634b8bddfe35df1d3abac9`;
+* `origin/main` commit `9e3a2ecfe06d1a41e7ed2add353bafd29f535db5`;
 * `problems/CSP-0028.md` Git blob
-  `3270331c69df0e50357713c271cde5e790d3943f`.
+  `dab9901bf282a59d020d9ef9bf58ab2a97dc6885`, SHA-256
+  `a62f920b0cb62eb34b88d9abad63791139bd918e89044df787b3ec28af584ba0`.
 
 Mathematical dependencies inspected at exact versions:
 

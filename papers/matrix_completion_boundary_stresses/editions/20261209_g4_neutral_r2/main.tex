@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Boundary Stress Spaces for Matrix-Completion Independence}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a boundary-elimination formula for the dimension of
+a determinantal Jacobian stress space under bipartite graph
+separations. When the separator contains at most \(k\) vertices
+on each side and their generic factor rows are independent, every
+interior-balanced branch has a unique virtual stress on the
+complete bipartite boundary. The global stress dimension is
+expressed by the rank of the resulting small interface spaces.
+For a complete boundary this gives an exact independence gluing
+criterion without requiring general rank additivity.
+It yields a deterministic polynomial-time generic independence
+test on graphs supplied with a bounded-leaf decomposition of
+the prescribed kind. For incomplete boundaries we exhibit a
+rank-two sparse dependent graph and explain its obstruction
+as a shared one-dimensional interface response.
+The constituent determinantal stress criterion and the classical
+sparsity counterexample are known; the boundary formulation,
+its scope, and priority are under review.
+\end{abstract}
+
+\section{Stress model}
+Let \(G=(P,Q,E)\) be a finite simple bipartite graph,
+\(k\ge1\), and let \(X\in F^{P\times k},Y\in F^{Q\times k}\)
+over a field \(F\). A stress is a matrix \(M\in F^{P\times Q}\)
+supported on \(E\) satisfying
+\[
+                       MY=0,\qquad X^\top M=0.
+\]
+This is the kernel of the transpose of the Jacobian of
+the coordinate functions \(f_{ij}=X_iY_j^\top\),
+\((i,j)\in E\), because the first variation of
+\(XY^\top\) is \(\Delta X Y^\top+X\Delta Y^\top\).
+In characteristic zero the dimension of this kernel
+over the rational function field in the entries of \(X,Y\)
+equals the deficiency of the generic rank-\(k\)
+matrix-completion matroid. We use this established
+Jacobian formulation \cite{kt,brak}.
+The pointwise stress calculation below works over any
+field with the stated row-independence assumptions;
+we do not use a positive-characteristic algebraic
+independence claim.
+
+Partition the vertex set into a boundary \(P_0,Q_0\) and
+pairwise disjoint interior sets \(P_i,Q_i\), \(i=1,\ldots,b\).
+Assume there are no edges between interiors of different
+branches. Write \(E_0\subseteq P_0\times Q_0\) for the
+boundary edges, and \(E_i\) for the edges of branch \(i\)
+with at least one endpoint in its interior. Thus
+\(E_i\subseteq(P_0\cup P_i)\times(Q_0\cup Q_i)\)
+and the edge sets \(E_0,E_1,\ldots,E_b\) are disjoint.
+Put \(p=|P_0|,q=|Q_0|\) and assume \(p,q\le k\),
+with \(X_0,Y_0\) full row rank (empty boundary is allowed).
+
+\section{Unique virtual boundary stress}
+Let \(U_i\) be the vector space of matrices supported on
+\(E_i\) which satisfy the two stress equations at all
+interior vertices of branch \(i\), without imposing
+them at the boundary. Zero-extend these matrices.
+For \(M_i\in U_i\), define the boundary residuals
+\(R_i=(M_iY)|_{P_0}\in F^{p\times k}\) and
+\(C_i=(X^\top M_i)|_{Q_0}\in F^{k\times q}\).
+The associativity identity gives
+\[
+                            X_0^\top R_i=C_iY_0 .
+\]
+
+\begin{lemma}[Exact interface]\label{lem:interface}
+There is a unique \(Z_i\in F^{p\times q}\) such that
+\[
+                    R_i=Z_iY_0,\qquad C_i=X_0^\top Z_i .
+\]
+The map \(\partial_i:M_i\mapsto Z_i\) is linear.
+\end{lemma}
+\begin{proof}
+As \(X_0^\top\) has independent columns, choose a left
+inverse \(L\) with \(LX_0^\top=I_p\).
+Multiplying the residual identity gives
+\(R_i=LC_iY_0\), so set \(Z_i=LC_i\).
+Substituting and using a right inverse of \(Y_0\) gives
+\(X_0^\top Z_i=C_i\).
+Uniqueness follows from either full-rank condition.
+For empty sides the same maps on zero-dimensional
+spaces are valid: for instance if \(q=0\), then
+\(X_0^\top R_i=0\) implies \(R_i=0\).
+\end{proof}
+
+Let \(V_i=\operatorname{im}\partial_i\), and let
+\(W_0\le F^{p\times q}\) be the coordinate space
+supported on \(E_0\).
+Let \(G_i^+\) denote branch \(i\) augmented with
+all \(p q\) possible boundary edges. Let \(\sigma(H)\)
+be the stress dimension for an indicated graph \(H\)
+using the corresponding restrictions of the same factors.
+
+\begin{theorem}[Stress dimension formula]\label{thm:dim}
+Under the preceding hypotheses,
+\[
+ \boxed{\sigma(G)=
+  \sum_{i=1}^{b}\sigma(G_i^+)+|E_0|
+     -\dim(W_0+V_1+\cdots+V_b).}
+\]
+Moreover \(\ker\partial_i\) is the stress space of the
+unaugmented branch, and \(\dim U_i=\sigma(G_i^+)\).
+\end{theorem}
+\begin{proof}
+A global stress has unique restrictions \(M_0,M_1,\ldots,M_b\)
+to the disjoint edge sets. Its interior equations are
+equivalent to \(M_i\in U_i\). Its boundary equations are,
+by Lemma~\ref{lem:interface}, equivalent to
+\[
+                     M_0+\sum_i\partial_i(M_i)=0.
+\]
+Thus the global stress space is the kernel of a linear
+map from \(W_0\oplus U_1\oplus\cdots\oplus U_b\)
+whose image is \(W_0+\sum_i V_i\). Rank--nullity gives
+the stated formula with \(\dim U_i\).
+Each \(M_i\in U_i\) extends uniquely to a stress of
+\(G_i^+\) by assigning the boundary block \(-Z_i\).
+Conversely restriction of any such stress to \(E_i\)
+lies in \(U_i\); there is no nonzero stress supported
+solely on the boundary because \(Y_0\) has full row
+rank. The extension and restriction are linear inverse
+maps. Finally a zero residual is precisely the full
+stress condition of the unaugmented branch.
+\end{proof}
+Thus even when every individual branch is independent,
+a dependence can arise from cancellation of its nonzero
+boundary responses with those of other branches.
+One cannot replace the sum-of-interface-spaces dimension
+by the sum of their individual dimensions without
+checking intersections.
+
+\begin{corollary}[Complete separator]
+If \(E_0=P_0\times Q_0\), then
+\[
+                   \sigma(G)=\sum_i\sigma(G_i^+).
+\]
+In characteristic zero, a generic graph of this form is independent
+if and only if every augmented branch is independent.
+If the boundary lies on just one side, then
+\(pq=0\) and the same result holds for the unaugmented
+branches.
+\end{corollary}
+\begin{proof}
+In the complete case \(W_0=F^{p\times q}\), so
+the last dimension in Theorem~\ref{thm:dim} is
+\(|E_0|=pq\). For a one-sided boundary both terms
+are zero. The generic statement follows over the
+common rational function field, where all stipulated
+factor rows are independent and extending the field
+from any branch does not change rank.
+\end{proof}
+
+\section{A rank-two obstruction explained at the interface}
+Király, Theran and Tomioka \cite[Section 6.1.3]{kt}
+give the well-known example of a rank-two sparse but
+dependent \(5\times5\) observation pattern. We recover
+its stress mechanism without relying on counting
+sparsity as a sufficient condition.
+
+Take two copies of \(K_{3,3}\) sharing exactly one row
+and one column. Delete their common boundary edge;
+all remaining sixteen edges are present. For \(k=2\),
+generic factors on each \(3\times3\) branch have
+rank two. The complete \(K_{3,3}\) has stress
+dimension one: the nullspaces of \(X^\top\) and
+\(Y^\top\) are each one-dimensional, so
+\(M=a b^\top\) with \(a,b\) spanning them.
+For generic factors all coordinates of \(a,b\)
+are nonzero (each is a nonzero signed \(2\times2\)
+minor). The branch with its boundary edge deleted
+therefore has no nonzero stress, but its augmented
+branch has a one-dimensional stress space and its
+interface image is the full one-dimensional boundary.
+The global graph has no boundary edge, two augmented
+stress dimensions equal to one, and their interface
+sum has dimension one. Theorem~\ref{thm:dim} gives
+\(\sigma(G)=1\). Thus the shared boundary coordinate
+causes the dependence, although neither branch
+alone has one. This is an explanatory reconstruction
+of an established counterexample, not a new
+counterexample to sparsity.
+
+\section{Deterministic certification in a decomposable class}
+Consider graphs supplied with a finite rooted
+decomposition tree. Every internal node is split by
+a separator with at most \(k\) vertices on each side,
+all boundary edges present, and branches as above.
+The children contain the augmented branch graphs.
+Suppose each leaf has at most \(B\) vertices, where
+\(B,k\) are fixed constants, or admits a peeling order
+of vertices of degree at most \(k\).
+Then generic independence over characteristic zero
+is decidable deterministically in polynomial bit
+time in the graph and decomposition description size.
+
+Indeed the complete-separator criterion reduces the
+test to the leaves. On a bounded leaf use exact
+symbolic elimination of a constant-sized Jacobian
+over the rational function field, or enumerate an
+integer grid of size larger than its constant degree
+bound. A nonzero minor of size \(s\) has total degree
+at most \(s\), so evaluating on a Cartesian integer
+grid of \(s+1\) distinct values per indeterminate
+detects it by the elementary polynomial identity
+lemma. The number of indeterminates is bounded
+in terms of \(B,k\), hence so is the grid size.
+A peeled vertex of degree at most \(k\) has independent
+generic neighbor rows; its stress equation forces
+all incident edge coefficients to vanish. Induction
+certifies independence of a fully peeled graph.
+All claims refer to a supplied decomposition with
+explicit verification of its conditions.
+Finding a useful decomposition for an arbitrary graph,
+or handling interfaces with \(p>k\) or \(q>k\),
+is not solved here.
+
+This gives a restricted deterministic algorithm
+for a structurally specified class of instances
+of the rank-two generic independence question.
+The general deterministic polynomial-time problem
+remains open in the cited formulation \cite[Section 5]{bcdz}.
+Even a small interface in the incomplete case does not
+by itself certify which generic response subspaces occur;
+computing their intersections may require symbolic
+formation. The distinction between an exact dimension
+law and effective acquisition of its parameters is
+essential. Full priority comparison with rigidity
+gluing and matroid decomposition remains pending.
+
+\begin{thebibliography}{9}
+\bibitem{kt} F. J. Király, L. Theran and R. Tomioka,
+\emph{The algebraic combinatorial approach for low-rank matrix completion},
+Journal of Machine Learning Research 16 (2015), 1391--1436.
+\bibitem{brak} J. Brakensiek, M. Dhar, J. Gao, S. Gopi and M. Larson,
+\emph{Rigidity matroids and linear algebraic matroids with applications to matrix completion and tensor codes},
+Combinatorica 46 (2026), article 15.
+\bibitem{bcdz} J. Brakensiek, Y. Chen, M. Dhar and Z. Zhang,
+\emph{From random to explicit via subspace designs with applications to local properties and matroids},
+arXiv:2510.13777, 2025.
+\end{thebibliography}
+\end{document}

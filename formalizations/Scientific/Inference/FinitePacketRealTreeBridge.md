@@ -1,6 +1,6 @@
 # CSP-0028 finite-tree bridge: formal coverage record
 
-Status: **WRITTEN MATHEMATICS WITH VERIFIED FINITE AUXILIARIES**.
+Status: **WRITTEN MATHEMATICS WITH VERIFIED FINITE AUXILIARIES AND FAVORABLE SCOPED INDEPENDENT REVIEW**.
 
 This record accompanies
 [`finite_tree_realization_for_csp0028.md`](../../../research_programs/constructive_resource_elimination/finite_tree_realization_for_csp0028.md).
@@ -17,11 +17,24 @@ tree bridge as the finite ordered-field certificate and uses the new
 Mathlib-free rational Poisson/Doeblin interface
 [`FinitePacketRatPoissonDoeblin.lean`](FinitePacketRatPoissonDoeblin.lean).
 
+The exact finite-tree manuscript at commit
+`a148a752c7ba778e2267fa9a57c09544627a647d`, SHA-256
+`6c771c9db0f39d36611b0609e25fada43478585e9abf7d04898e1c3ac76ab907`,
+received a favorable independent B review within its finite-packet scope:
+[`csp0028_g5_finite_tree_bridge_review_b_20261210.md`](../../../peer_review/csp0028_g5_finite_tree_bridge_review_b_20261210.md).
+That review does not certify the directed cofactor formally, the entropy and
+sparse-fibre layers, the complete theorem, novelty, or priority.
+
 ## Exact inherited kernel evidence
 
-The following source, receipt, and log triples were copied byte-for-byte from
-their preserved verification worktree. Their hashes were recomputed after the
-copy and match the hashes embedded in the receipts.
+The following source, receipt, and log triples were copied from their
+preserved verification worktree. The Git blob bytes and the binary log bytes
+match the hashes embedded in the receipts. A Windows CRLF checkout initially
+changed the working-tree SHA-256 of the four Lean sources without changing
+their Git blobs; `.gitattributes` now pins those exact source paths to LF.
+Generation-5 blob audit 0001 records both the detected normalization mismatch
+and the corrected exact-byte checkout. This was a provenance issue, not a
+kernel or mathematical failure.
 
 | Module | Source SHA-256 | Log SHA-256 | Receipt SHA-256 | Checked scope |
 |---|---|---|---|---|
@@ -116,6 +129,8 @@ The following remain outside the checked scope:
 * the real entropy mixture inequality and dyadic strict-gap selection;
 * the final theorem joining the lower packet argument to the separately
   attributed upper construction;
-* independent mathematical review and priority assessment.
+* independent review of the complete lower composition and priority
+  assessment. The finite-tree packet layer alone has a favorable scoped
+  independent review.
 
 Accordingly, the original problem statement and status remain unchanged.

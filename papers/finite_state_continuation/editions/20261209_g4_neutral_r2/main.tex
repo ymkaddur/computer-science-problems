@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\diam}{\operatorname{diam}}
+\title{Exact Finite-State Complexity of Convex Continuations\\and Polynomial Markov Lifts}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exact worst-case error of deterministic finite-state
+tracking of scalar convex updates with unrestricted targets and mixing weights
+bounded below by $\alpha$. With $N$ states the minimax error is
+$[2(1+\alpha(N-1))]^{-1}$. The lower bound uses the intervals of all true
+values reachable at each machine state, rather than a restriction to
+quantization algorithms. For arbitrarily small updates we strengthen
+the diameter obstruction to an exact radius criterion for continuous
+observations, using closed reachable sets. In contrast, a randomized
+count-valued lift of the same scalar dynamics preserves a binomial law
+exactly and has mean-square error at most $1/(4n)$ with $n+1$ states,
+uniformly in time for deterministic inputs. More generally, a continuous
+finite Markov lift intertwining all scalar convex updates must have
+polynomial probability coordinates, with degree at most one less than
+the number of states. We distinguish these claims from guarantees on
+entire realized trajectories and from computation-time bounds. Priority
+assessment and independent review remain open.
+\end{abstract}
+
+\section{Setting and prior work}
+Write $I=[0,1]$ and $F_{z,t}(x)=(1-t)x+tz$ for $z\in I$ and
+$t\in[\alpha,1]$. A deterministic realization with $N$ states is a finite
+set $Q$ of cardinality $N$, an encoder $S:I\to Q$, a decoder $h:Q\to\R$,
+and a map $U:Q\times I\times[\alpha,1]\to Q$. There is no additional
+persistent memory, clock, or access to the true $x$. Inputs $(z,t)$ are
+exact side information. We charge states, not the bit complexity of
+arithmetic or an arbitrary description of a transition map. The
+guarantee is
+\[
+ |h(q_j)-x_j|\le\varepsilon \quad (j\ge0)
+\]
+for every starting point and every finite input sequence, where $q_0=S(x_0)$,
+$q_{j+1}=U(q_j,z_j,t_j)$ and $x_{j+1}=F_{z_j,t_j}(x_j)$.
+The quantification includes time zero. We take $\alpha\in[0,1]$.
+
+Symbolic abstraction of incrementally stable control systems is an
+established field \cite{pola2008}. Finite-memory prediction of individual
+sequences has also been studied under a regret criterion
+\cite{dar2014}; finite-memory estimation of an unknown Bernoulli bias
+uses yet another loss and input model \cite{leighton1986,berg2021}.
+The state count below concerns an all-horizons, same-input, deterministic
+tracking requirement. The existence of finite abstractions and the usual
+rounding construction do not by themselves establish its exact minimum.
+He and Yu \cite{heyu2026a,heyu2026b} develop continuation
+observability and streaming bounds for normalized attention states,
+including clock-assisted tracking on specified dictionaries. These are
+important antecedents to the continuation metric of our companion note.
+Their physical suffix and streaming input models are distinct from
+the unrestricted real convex-update model treated here.
+The comparator literature has not yet been exhaustively audited.
+
+\section{The exact scalar state count}
+For a reachable state $q$ let $X_q$ be the set of all $x_j$ realized at
+that state over all finite histories, including $j=0$. Define
+$I_q=[\inf X_q,\sup X_q]$. Empty states may be discarded, since a
+transition from a reachable state remains reachable. The decoder bound
+implies $I_q\subset I$ and $|I_q|\le 2\varepsilon$.
+
+\begin{lemma}[Invariant interval reduction]\label{lem:interval}
+There is a deterministic realization with at most $N$ states and error
+$\varepsilon$ if and only if there are at most $N$ nonempty closed
+intervals covering $I$, each of length at most $2\varepsilon$, such that
+for every interval $J$ in the family and every allowed $(z,t)$ some
+interval in the family contains $F_{z,t}(J)$.
+\end{lemma}
+\begin{proof}
+For necessity use $I_q$. Since appending the same input to every history
+reaching $q$ sends it to the same successor $r=U(q,z,t)$,
+$F_{z,t}(X_q)\subset X_r$. Monotonicity and continuity of the affine map
+give $F_{z,t}(I_q)\subset I_r$. This holds even when endpoints are not
+attained in $X_q$, and also at $t=1$. The encoder covers $I$ at time zero.
+
+For sufficiency index the intervals, encode a point by any containing
+interval (choose the least index), decode at its midpoint, and take as
+successor the least-index interval containing the image of the whole
+current interval. Induction proves the invariant. The interval model is
+an equivalent existence problem, not an assumption that the original
+machine's reachable sets are intervals.
+\end{proof}
+
+\begin{theorem}[Exact minimax error]\label{thm:exact}
+For each integer $N\ge1$ and $\alpha\in[0,1]$, the least possible
+uniform error is attained and is
+\[
+ E_N(\alpha)=\frac{1}{2(1+\alpha(N-1))}.
+\]
+Equivalently, for $0<\alpha\le1$ and $0<\varepsilon<1/2$ the least
+state count is
+\[
+ N_*(\varepsilon,\alpha)
+ =1+\left\lceil\frac{1-2\varepsilon}{2\alpha\varepsilon}\right\rceil.
+\]
+At $\varepsilon\ge1/2$ one state suffices. At $\varepsilon=0$
+no finite machine suffices, even if $\alpha=1$.
+\end{theorem}
+\begin{proof}
+For the lower bound assume $w=2\varepsilon<1$, since errors at least
+$1/2$ already satisfy the asserted inequality. Start with the family
+of Lemma~\ref{lem:interval} and remove duplicates and intervals properly
+contained in others. The covering and image-containment properties
+persist: an image of a remaining interval was contained in an original
+interval, itself contained in some maximal one.
+
+Write the maximal family as $[l_i,u_i]$, $1\le i\le m\le N$,
+with increasing left endpoints. Distinct maximal intervals have
+strictly increasing left and right endpoints. Covering gives
+$l_1=0$ and $u_m=1$. Suppose first $\alpha>0$.
+For $i\ge2$ choose $h>0$ smaller than both
+$l_i-l_{i-1}$ and $\alpha l_i$; set $z=l_i-h/\alpha\in I$.
+The image of interval $i$ under $(z,\alpha)$ begins at $l_i-h$
+and ends at
+\[
+ (1-\alpha)u_i+\alpha l_i-h
+ =u_i-\alpha(u_i-l_i)-h.
+\]
+Any containing maximal interval has index strictly less than $i$,
+because its left endpoint cannot exceed $l_i-h$. Its right endpoint is
+at most $u_{i-1}$. Letting $h\downarrow0$ yields
+\[
+ u_i-u_{i-1}\le\alpha(u_i-l_i)\le\alpha w .
+\]
+Summing and using $u_1\le w$ gives
+$1=u_m\le w+(m-1)\alpha w\le w(1+\alpha(N-1))$.
+No regularity of $S,U,h$ was required.
+
+For $\alpha=0$, apply the preceding argument with every lower bound
+$\beta\in(0,1]$, since the original machine must also work on that
+restricted input family. Let $\beta\downarrow0$ to obtain $w\ge1$.
+
+For achievability at $\alpha>0$ and $N\ge2$, put
+$w=[1+\alpha(N-1)]^{-1}$ and take $N$ intervals of length $w$
+whose left endpoints are $0,d,2d,\ldots,(N-1)d$, where $d=\alpha w$.
+The last right endpoint is 1. They cover $I$ since $d\le w$.
+Every image interval has length $(1-t)w\le w-d$ and is contained
+in $I$. If its left endpoint $s$ is at least $1-w$, the last interval
+contains it. Otherwise choose the largest grid left endpoint not
+exceeding $s$. Its distance to $s$ is less than $d$, so the image fits.
+Lemma~\ref{lem:interval} supplies a realization with error $w/2$.
+For $N=1$ or $\alpha=0$, the constant estimate $1/2$ is optimal.
+The state-count formula follows by solving the inequality for $N$.
+At zero error a finite decoder cannot cover all starting points.
+\end{proof}
+
+\begin{corollary}
+In the joint limit $\varepsilon,\alpha\downarrow0$,
+\[
+ \lim \alpha\varepsilon N_*(\varepsilon,\alpha)=\frac12.
+\]
+For an arbitrary interval of length $L>0$, the minimax error is
+$L/[2(1+\alpha(N-1))]$.
+\end{corollary}
+\begin{proof}
+The ceiling in Theorem~\ref{thm:exact} differs from its argument by
+less than one. Thus $\alpha\varepsilon N_*$ differs from
+$(1-2\varepsilon)/2$ by at most $2\alpha\varepsilon$.
+The interval case is conjugate by an affine rescaling.
+\end{proof}
+
+The exact upper bound can use overlapping intervals with decoded
+midpoints, including the endpoints of the true interval in those
+uncertainty sets. In particular it improves the finite-parameter grid
+construction that insists on decoding both endpoints exactly.
+
+\section{A general obstruction from near-identity transformations}
+Let $K$ be a nonempty topological space, $\mathcal T$ an admissible family of
+continuous self-maps, and suppose that for each $z\in K$ there are maps
+$T_{z,k}\in\mathcal T$ for $k\ge1$ such that
+$T_{z,k}(x)\to x$ as $k\to\infty$ for every $x\in K$ and
+$T_{z,k}^{\,n}(x)\to z$ as $n\to\infty$ for every $k$ and $x$.
+This permits arbitrarily weak transformations that can eventually
+move the state to any target. A finite deterministic machine reads the
+current map label, not the true state.
+
+\begin{theorem}[Dense reachable state]\label{thm:dense}
+For any deterministic finite-state machine with an encoder defined
+on all of $K$, some reachable machine state has a reachable set dense
+in $K$. Consequently, for any continuous observation $R:K\to Y$
+into a metric space $(Y,d)$, a finite deterministic realization of
+uniform error at most $\varepsilon$ exists if and only if there is
+$y\in Y$ such that $d(y,R(x))\le\varepsilon$ for all $x\in K$.
+\end{theorem}
+\begin{proof}
+As before let $X_q$ be all reachable true states and
+$C_q=\overline{X_q}$ the relative closure in $K$. Discard empty
+states. Continuity and determinism give
+$T(C_q)\subset C_{U(q,T)}$ for every $T\in\mathcal T$.
+Choose $C=C_q$ maximal by inclusion among this finite family.
+Fix $z$. For each $C_r$ not containing $C$ choose one
+$x_r\in C\setminus C_r$. Since $C_r$ is closed and $T_{z,k}(x_r)\to x_r$,
+for all sufficiently large $k$ this witness remains outside $C_r$.
+There are finitely many $r$, so one common sufficiently large $k$
+excludes every such successor. Thus $T_{z,k}(C)$ is contained in a
+member $C_r$ containing $C$; maximality gives $C_r=C$.
+Iterating from any point of the nonempty $C$ and using closedness
+gives $z\in C$. This holds for every $z$, so $C=K$.
+
+If the machine has a uniform error guarantee, continuity of $R$ and
+closedness of the metric ball centered at $h(q)$ extend the guarantee
+to all of $C_q=K$. Conversely any such center is a one-state decoder.
+\end{proof}
+
+For a convex subset of a normed vector space and the maps $F_{z,t}$
+with $t>0$ arbitrarily small, the hypotheses hold by choosing
+$t_k\downarrow0$. For normalized affine observations on an abstract
+convex domain one can apply the theorem to the convex image
+$\{(f(x),g(x)):x\in K\}\subset Y\times(0,\infty)$ with its norm topology.
+The machine may still receive full original input labels: fix a lift
+of each target pair and use the same label for every history in the
+argument. The observation $(u,a)\mapsto u/a$ is continuous there.
+The criterion is the existence of a closed ball of radius
+$\varepsilon$ containing the observed image, which need not follow
+merely from its diameter.
+
+For example, let the true domain be the convex hull of an equilateral
+triangle of side 1 in the Euclidean plane and let $R$ be the identity.
+The radius criterion is $\varepsilon\ge1/\sqrt3$, attained by the
+centroid, whereas the diameter bound alone only gives $1/2$. Indeed,
+if the vertices are $v_i$ and centroid $c$, the identity
+$\frac13\sum_i\|y-v_i\|^2=\|y-c\|^2+1/3$
+gives the lower bound for every center.
+
+\section{Randomized count realizations}
+The deterministic pathwise criterion differs from fixed-time
+expected loss. For a finite-state randomized realization let the
+initial state be sampled from a distribution determined by $x_0$ and
+let transitions depend only on the present state and current input,
+using fresh randomness. For the next result the entire input sequence
+is deterministic (or independent of all random choices). It may contain
+arbitrarily small weights.
+
+\begin{theorem}[Exact binomial transport]\label{thm:binomial}
+For every integer $n\ge1$ there is an $(n+1)$-state randomized machine
+with $Q=\{0,\ldots,n\}$ and decoder $h(k)=k/n$ such that at every time $j$,
+\[
+ Q_j\sim\operatorname{Bin}(n,x_j),\qquad
+ \E h(Q_j)=x_j,\qquad
+ \E (h(Q_j)-x_j)^2=\frac{x_j(1-x_j)}{n}\le\frac1{4n}.
+\]
+Only the count is retained. The transition at input $(z,t)$ from
+count $k$ samples the sum of independent variables
+\[
+ \operatorname{Bin}(k,1-t+tz)+\operatorname{Bin}(n-k,tz).
+\]
+\end{theorem}
+\begin{proof}
+One may couple the count to $n$ independent Bernoulli variables.
+Initialize with success probability $x_0$. Independently for each
+variable, retain its old value with probability $1-t$ and otherwise
+replace it by an independent Bernoulli variable of parameter $z$.
+Each new variable is Bernoulli with parameter $(1-t)x+tz$, and the
+variables remain independent for deterministic inputs. Conditional
+on any old configuration with $k$ ones, the new count has the stated
+law; that law does not depend on the configuration beyond $k$.
+Thus it defines a genuine Markov transition on counts, without storing
+the auxiliary variables. Induction gives the exact binomial marginal
+and its standard moments.
+\end{proof}
+The count needs $\lceil\log_2(n+1)\rceil$ persistent bits, but sampling
+the transition may take work and exact real probabilities are part of
+the mathematical model. Chebyshev gives a fixed-time error probability
+at most $1/(4n\eta^2)$ for threshold $\eta>0$. No simultaneous
+all-time accuracy follows. If $z_j,t_j$ are chosen adaptively using
+previous realized random states, conditional independence in the proof
+can fail; the result does not claim that adversarial guarantee.
+
+\begin{proposition}[Zero-failure randomization]
+Suppose a finite-state randomized machine uses transition kernels
+depending only on its current state and the input label. If for
+every fixed finite input sequence and initial true point the
+uniform error condition holds with probability one at every time,
+then a deterministic machine with the same states and error exists.
+\end{proposition}
+\begin{proof}
+For each initial true point choose a state of positive initial
+probability, and for each state and each input choose a successor of
+positive transition probability (use a fixed ordering to make the
+choices). For any finite fixed input sequence, the selected deterministic
+path has strictly positive probability under the randomized machine,
+as a finite product of positive probabilities. It therefore cannot
+violate an almost-sure bound. This argument does not require
+intersecting probability-one events across uncountably many inputs.
+\end{proof}
+
+\section{Polynomial rigidity of continuous finite Markov lifts}
+Consider a continuous map $p:I\to\Delta_{N-1}$ into the probability
+simplex, and suppose that for each convex update $F_{z,t}$ with
+$z,t\in I$ there is a row-stochastic $N$-by-$N$ matrix $P_{z,t}$
+such that
+\[
+ p(F_{z,t}(x))=p(x)P_{z,t}\quad(x\in I),
+\]
+where $p(x)$ is a row vector. This is an exact distributional
+intertwining, stronger than preservation of the first moment.
+No semigroup coherence of the selected matrices is assumed.
+The binomial example in Theorem~\ref{thm:binomial} has this property.
+The following rigidity argument uses only finite-dimensionality
+and affine invariance, so stochastic positivity is not needed for its
+necessary conclusion. Finite-dimensional translation-invariant
+function spaces are classical \cite{anselone1964}; here we give a
+self-contained compact-interval proof with affine contractions.
+
+\begin{theorem}[Polynomial rigidity]\label{thm:polynomial}
+Let $V$ be a nonzero finite-dimensional real linear subspace of $C(I)$
+invariant under all composition operators
+$f(x)\mapsto f(sx+b)$ for $0<s<1$, $0\le b\le1-s$.
+If $r=\dim V$, then $V$ is exactly the space of polynomials of degree
+at most $r-1$ restricted to $I$. In particular the span of the
+coordinate functions of any continuous finite Markov lift as above
+has this form with $r\le N$.
+\end{theorem}
+\begin{proof}
+Equip $V$ with the uniform norm. For $0<s<1$ define the averaging map
+\[
+ (A_sf)(x)=\frac{1}{1-s}\int_0^{1-s} f(sx+b)\,db .
+\]
+Riemann sums lie in $V$ by the hypothesis, and convergence is uniform
+by uniform continuity of $f$. Since finite-dimensional subspaces of
+a normed space are closed, $A_s(V)\subset V$. Also $A_sf\to f$
+uniformly as $s\uparrow1$. Applying this to a fixed basis and using
+equivalence of norms in finite dimensions shows $A_s\to I_V$ in
+operator norm. Hence one fixed $A_s$ with $s<1$ sufficiently close
+to one is an invertible linear map on $V$.
+
+For continuous $f$, a change of variable gives
+\[
+ A_sf(x)=\frac{1}{1-s}\int_{sx}^{sx+1-s} f(u)\,du .
+\]
+Thus $A_sf$ is continuously differentiable (one-sided derivatives
+at the endpoints), and if $f\in C^k(I)$ then $A_sf\in C^{k+1}(I)$.
+Surjectivity of the same $A_s$ implies first $V\subset C^1(I)$
+and by induction $V\subset C^\infty(I)$.
+
+Fix $s<1$. For $h\in(0,1-s)$ the quotient
+$[f(sx+h)-f(sx)]/h$ lies in $V$ and converges uniformly to $f'(sx)$
+as $h\downarrow0$, so $f'(s\,\cdot)\in V$. Taking $s\uparrow1$,
+closedness yields $f'\in V$. Let $D:V\to V$ be differentiation
+and let $L_sf=f(s\,\cdot)$. Again $L_s\to I_V$ in operator norm,
+hence some $L_s$ with $0<s<1$ is invertible. The chain rule gives
+$DL_s=sL_sD$. Therefore $D$ and $sD$ are similar.
+Over the complexification of $V$ their finite eigenvalue multisets
+agree. A nonzero eigenvalue would generate infinitely many distinct
+scaled eigenvalues; hence every eigenvalue is zero. Cayley--Hamilton
+gives $D^r=0$. Each $f\in V$ has identically zero $r$-th derivative,
+so is a polynomial of degree at most $r-1$ by repeated integration.
+That polynomial space has dimension $r$; inclusion is equality.
+
+For a Markov lift, each $p_i(sx+b)$ is a linear combination of the
+$p_j(x)$ by choosing $t=1-s$ and $z=b/(1-s)$, proving invariance.
+Their span is nonzero because the probabilities sum to one.
+\end{proof}
+
+\begin{corollary}[Interior support and small-state risk]
+In an exact continuous finite Markov lift, any probability coordinate
+that is not identically zero is positive throughout $(0,1)$.
+For unbiased decoders with values in $[0,1]$, the optimal worst-case
+mean-square errors with two and three states are respectively
+$1/4$ and $1/8$.
+\end{corollary}
+\begin{proof}
+The coordinates are polynomials. Choose an interior point $a$ at
+which all nonzero coordinates are positive; this is possible because
+each nonzero polynomial has finitely many roots. If $p_i(b)=0$ at an
+interior point $b$, choose a nonconstant affine contraction $F$ of
+$I$ into $I$ with $F(a)=b$. Nonnegativity of its stochastic transition
+matrix implies $P_{ji}=0$ for every active coordinate $j$. Therefore
+$p_i(F(x))=0$ for every $x$, so $p_i$ vanishes on an interval and is
+identically zero.
+
+Unbiasedness at the endpoints requires decoder values $0$ and $1$.
+With only these two values, squared risk at $x$ is $x(1-x)$, so
+the worst-case risk is $1/4$. For three distinct decoder values
+write them as $0,c,1$ with $0<c<1$. The middle probability vanishes
+at both endpoints and has degree at most two, hence is $a x(1-x)$
+for some $a\ge0$. The other probabilities, by normalization and
+unbiasedness, are $x-ca x(1-x)$ and
+$1-x-(1-c)a x(1-x)$. Nonnegativity as $x\downarrow0$ and
+$x\uparrow1$ implies $ca\le1$ and $(1-c)a\le1$. Thus
+\[
+\E(h(Q)-x)^2=x(1-x)(1-ac(1-c))
+\ge \tfrac12x(1-x).
+\]
+The binomial count lift with two particles attains this bound.
+The Bernoulli lift attains the two-state bound.
+\end{proof}
+
+\section{Scope, remaining questions, and verification}
+The exact scalar deterministic minimum is a complete proof in its
+stated mathematical model. It does not settle finite alphabets,
+state-dependent control restrictions, computation of the transition,
+or broader worst-case stochastic criteria. The polynomial theorem
+requires continuity, all affine contractions, and exact
+distributional intertwining. It cannot be inferred merely from
+matching means or a small expected prediction error.
+
+Two directions warrant further study: (i) the least number of states
+for coordinatewise-uniform approximation of vector convex updates
+on $[0,1]^d$, where the scalar interval characterization becomes a
+cover by invariant boxes; (ii) sharp mean-square error for continuous
+finite Markov lifts with an unbiased decoder, including classification
+of stochastic-compatible polynomial bases. The count lift gives
+variance $O(1/N)$ independent of the smallest update weight; no
+matching lower bound for the full class is claimed here.
+
+The proofs and statements are submitted for independent review. The
+associated Lean development verifies the interval endpoint inequality,
+telescoping estimate, and reciprocal lower bound in Lean 4.33.1 with
+Mathlib revision \texttt{0df444a360eaa60ab8c11dca51a86af692955474}.
+These algebraic lemmas were kernel-checked with warnings treated as
+errors and depend only on the standard Lean axioms. The invariant-cover
+extraction and full theorems are not yet formalized. The comparison with prior control, automata,
+probabilistic realization and function-space literature is preliminary,
+and no claim of publication or new global priority is made.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

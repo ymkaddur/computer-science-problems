@@ -1,0 +1,424 @@
+{
+    "generation":  "QLA-CS-LAB-4",
+    "writer":  "QLA_CS_LAB_4_B_20261209",
+    "refresh_id":  "0008",
+    "as_of_utc":  "2026-12-10T00:20:46.1367624Z",
+    "canonical_repository":  "ymkaddur/computer-science-problems",
+    "canonical_main_commit":  "933b35da6758218a1d555b3834029b023c7fa87c",
+    "baseline":  {
+                     "candidate_records":  89,
+                     "stable_ids":  67,
+                     "open_supported":  66,
+                     "unassigned_candidates":  22
+                 },
+    "current":  {
+                    "registry_sha256":  "0379907f2488ea342589c9b7c8414161d4a305ee743f010ce0a1a3bd6d18733f",
+                    "candidate_records":  107,
+                    "stable_ids":  85,
+                    "open_supported":  84,
+                    "unassigned_candidates":  22
+                },
+    "admissions":  {
+                       "batch_0002":  7,
+                       "batch_0003":  1,
+                       "batch_0004":  2,
+                       "batch_0007":  4,
+                       "batch_0008":  4,
+                       "total":  18
+                   },
+    "actual_open_increase":  18,
+    "papers":  {
+                   "registry_sha256":  "361d6b96bbe3ef02ae4c275f74b3a4b630b94de33c282745460aa46a9eebdbf4",
+                   "records":  38,
+                   "unique_ids":  38,
+                   "matched_and_registered":  38,
+                   "r2_editions":  37,
+                   "pap0030_working_preprint":  "PRESERVED; proof WORKING_PROOF; Lean PARTIAL; external status UNKNOWN",
+                   "historical_r1_tex":  37,
+                   "historical_r1_pdf":  37,
+                   "historical_r1_receipts":  37,
+                   "verified_current_editions":  38,
+                   "schema":  "PAPER_REGISTRY_SCHEMA.md",
+                   "schema_sha256":  "2043488ea4270a8183d18f97fd09c3c01ac64cd4a7df2ad1ea7f0ebdb50e91a9",
+                   "audit_receipt_sha256":  "01d329aacfbe88ce000cdf1d689a9b59b6f95ca2d43ba60c33834d300582791c"
+               },
+    "maintenance":  [
+                        "Erdos #432 remains deferred: the objective is underspecified; the all-scales subpolynomial lower-bound claim is unrefereed and does not settle optimal growth.",
+                        "Erdos #892 remains deferred: both current open parts and the historical incomparable-input gcd convention are recorded; no stable ID allocated.",
+                        "CSP-0078 distinguishes the exact bounded-cost covering conjecture from the complementary Erdos-Ruzsa survivor question; the triple-log upper bound remains divergent and unrefereed.",
+                        "CSP-0079 records the three-parameter f(k,r,2) statement, flags the 1997 square-bracket ceiling/floor transcription, and records the unrefereed structured-family partial results.",
+                        "CSP-0080 records the tower upper bound and the finite computational F(2), F(3), F(4), F(5) results without treating them as asymptotic bounds.",
+                        "CSP-0081 is the Erdos-Tuza Problem 2 graph-classification question; the universal Problem 1 statement is known false.",
+                        "CSP-0082 through CSP-0085 add general-circuit PIT, one-way-function existence, total colouring, and list edge colouring; P versus NP and graph isomorphism were screened as duplicates."
+                    ],
+    "deferred":  [
+                     {
+                         "id":  "Erdos-432",
+                         "reason":  "Density objective remains underspecified; latest all-scales subpolynomial lower-bound claim is unrefereed."
+                     },
+                     {
+                         "id":  "Erdos-892",
+                         "reason":  "Two open classification parts; historical gcd-free convention and scope require resolution."
+                     },
+                     {
+                         "id":  "P versus NP",
+                         "reason":  "Duplicate of CSP-0001."
+                     },
+                     {
+                         "id":  "Graph Isomorphism in P",
+                         "reason":  "Duplicate of CSP-0064."
+                     },
+                     {
+                         "id":  "Strongly polynomial linear programming",
+                         "reason":  "Public claimed resolution remains under independent review; not admitted or marked solved."
+                     }
+                 ],
+    "batch_0007_receipt_sha256":  "1d11be4e7b85189c53485bc9dfd51e630110405df343f771f5d874f3f80c7426",
+    "batch_0008_receipt_sha256":  "16e69c73bc10077b0469d391f110225b6314308395e3c963cda4471b6b2caf66",
+    "pap_checks":  [
+                       {
+                           "paper_id":  "PAP-0001",
+                           "edition":  "papers/affine_state_complexity/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "6acff817e889ebd228fc640d95a16b38c47d7f44f3a3efc21ae25b5183e8e44a",
+                           "pdf_sha256":  "ed287d2b6ddf6d0043fb04a5b9bcf9b84a9bf353e34bc4ba9f06e14c5a018544",
+                           "build_receipt":  "papers/affine_state_complexity/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0002",
+                           "edition":  "papers/bounded_query_acquisition/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "ab396fd65c8ee2d7c24f258689edccadda7408f462487373874502a88d45d42b",
+                           "pdf_sha256":  "993b5ed3237063159569429c64b176d8fcff140a8293b9d6568b90f18fbcf248",
+                           "build_receipt":  "papers/bounded_query_acquisition/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0003",
+                           "edition":  "papers/categorical_minimax_geometry/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "8b65e53674cfbdda9bbfadba45b2049f884cb6744b59683b4a861c3ff1582e1e",
+                           "pdf_sha256":  "b0af2929631b886c0acae118919c841054979250691c7908fa614db1ad78a980",
+                           "build_receipt":  "papers/categorical_minimax_geometry/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0004",
+                           "edition":  "papers/circuit_jung_geometry/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "9dcda1c2178f52d110691f38cd99cc03d7ce7dee4bc07dee9225c019a2e8966b",
+                           "pdf_sha256":  "ebe34b68b6f0c732532f6ce5b40106ce64a050e6aa7a256061244b5fd57e44ad",
+                           "build_receipt":  "papers/circuit_jung_geometry/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0005",
+                           "edition":  "papers/composite_carry_spectral_formation/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "5f23f442a61460c84f9c4c997d9d2dcc0d1d4500add0d810524eff890fde7919",
+                           "pdf_sha256":  "0a931a00a273c39773b16d79049297ecb2801a425ddf96ad84529b2310429ab7",
+                           "build_receipt":  "papers/composite_carry_spectral_formation/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0006",
+                           "edition":  "papers/continuation_quotients/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "4a61a74f5ade99da20aad798655329ebc9126af81f2ae9475a632ee53377f860",
+                           "pdf_sha256":  "28239c11160d0dba3876ac2d04873ec8bc61ecdcd8f221baea89d383bd51d056",
+                           "build_receipt":  "papers/continuation_quotients/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0007",
+                           "edition":  "papers/contrast_mass_information/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "f81026ce70db6e0ae38a8d1dde284f67101c03f73d2f2641318f9f2090b5c6ad",
+                           "pdf_sha256":  "b6ed9c0e3c2d2586f1c5ab129d240829ccdeb659fa847021e460325ee5d13d55",
+                           "build_receipt":  "papers/contrast_mass_information/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0008",
+                           "edition":  "papers/coupled_graph_diagonal_rank/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "8384929c7c0b6e3900720b65a32660b160725de03aa430ec40790d40f449d5e8",
+                           "pdf_sha256":  "51650b5eca0cdb019b3b597105a2e9e39d4afc9b3183193239f8a46fae0cf329",
+                           "build_receipt":  "papers/coupled_graph_diagonal_rank/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0009",
+                           "edition":  "papers/deterministic_expander_uniformity/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "75052519c1f1cdcebd0a45780cee33c22fa0a2daea0fbd5eafe1ce30091bcde4",
+                           "pdf_sha256":  "79ab9094687bafb9032dae27ea8ed8c1587e5adbeec58398ffc75538c3e1d784",
+                           "build_receipt":  "papers/deterministic_expander_uniformity/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0010",
+                           "edition":  "papers/exact_categorical_decoding/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "3591412bd1d82643bb7f15cbeedcd85a842611a2db836791388421076e3f45a1",
+                           "pdf_sha256":  "20f97f6aaf00478081ab37d9f3def8ea5edbfcb0c6e992538435220dbbcab912",
+                           "build_receipt":  "papers/exact_categorical_decoding/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0011",
+                           "edition":  "papers/exact_cubic_sdp_relaxation/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "edd6d3adc6e44da7b6bbd7e16d89f4c92a3a6a4fec9f3ffd0d7e47c654ef9a6d",
+                           "pdf_sha256":  "e6a506b7a69eff94bfe95f4e32934b72836c10c293cec762755dc7769810503c",
+                           "build_receipt":  "papers/exact_cubic_sdp_relaxation/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0012",
+                           "edition":  "papers/finite_carry_quotients/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "110288c3ef4b8a78080fce0b246eaa9c571696dcc452d235c8d604f59930c7ba",
+                           "pdf_sha256":  "7cd7ca9855286344ab568bdb221c524b9bf97d46956cb034ba92458cf2053b2e",
+                           "build_receipt":  "papers/finite_carry_quotients/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0013",
+                           "edition":  "papers/finite_state_continuation/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "8e625a9b8981d8b83b9a1b2f38689d47ded777631419feefe34d96e2f15c5b7e",
+                           "pdf_sha256":  "8a0f723ce12db74fbfa1b093435fc74e8179870109d164339479b28ed0e31276",
+                           "build_receipt":  "papers/finite_state_continuation/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0014",
+                           "edition":  "papers/graph_supported_quadratic_rank/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "62b8db7fc67d43d385d94785fbc23d2cdc76b9a02221feb2595f64479ff09667",
+                           "pdf_sha256":  "0d62573eb7f68317ea69628da2d1dc7161af6e20ecb4de090046f080c16215ac",
+                           "build_receipt":  "papers/graph_supported_quadratic_rank/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0015",
+                           "edition":  "papers/hamming_side_information/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "72b97ac8c3a6655f82e65001ba702f8678dc7915f6e4af3fca449aad8099d71c",
+                           "pdf_sha256":  "18dd3fbd23736869de1f55676bc7d22a80efcc527195316746aede65607ec904",
+                           "build_receipt":  "papers/hamming_side_information/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0016",
+                           "edition":  "papers/hidden_spectra_and_positive_decoding/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "943d8b21c5a01ec19b7b93238dde80ac3a75c009c7082321dcc559ebd332bc79",
+                           "pdf_sha256":  "9824b99f3b491c6721124f3e4f80f5d783f9b3156ae7a75ca4876cfbf3400ca3",
+                           "build_receipt":  "papers/hidden_spectra_and_positive_decoding/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0017",
+                           "edition":  "papers/interval_width_decoder_formulations/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "6ff982f000422e8f2c79fbdd3fa3a3728bf282984109ffc530c09e0a14e7603f",
+                           "pdf_sha256":  "30546cbfb879ef75c346c754915fbfc9288260ac00df4dd6b792fe69854456ec",
+                           "build_receipt":  "papers/interval_width_decoder_formulations/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0018",
+                           "edition":  "papers/invariant_boxes_and_markov_lifts/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "1e05b0fd2fa5a4ec4ea1784db2f10a9551a8a2feb811de73d57a6bfc995a076c",
+                           "pdf_sha256":  "1ffb46800665e324e0bdcc8f35ea8215a832f3814861f0958f7aaeae2c30c4eb",
+                           "build_receipt":  "papers/invariant_boxes_and_markov_lifts/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0019",
+                           "edition":  "papers/inverse_hulls_of_pattern_spaces/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "c56faf4596c7cee86cbb1d3593268777ed4128c695be02f07d3b1e9ee8ec578d",
+                           "pdf_sha256":  "379e77d7fabb22ce46f184b9597cd11a67085f607e5cd531421a76ec638aab69",
+                           "build_receipt":  "papers/inverse_hulls_of_pattern_spaces/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0020",
+                           "edition":  "papers/joint_reader_perception_tradeoff/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "3c4f8c12be33c6b63f122e2aac6556fd8a9226e22a780d9dae5e19e93edc26ce",
+                           "pdf_sha256":  "9e60a7dc201326273c253b9c17ba53132207f7fe569f0b082f9b9c7988f3bc50",
+                           "build_receipt":  "papers/joint_reader_perception_tradeoff/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0021",
+                           "edition":  "papers/matrix_completion_boundary_stresses/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "3050a0491753c33229277018fde986449808dafe35aa0a1261fef83289f71ee1",
+                           "pdf_sha256":  "88d946ca3fbf933663d990bc7c27b788f5748c8b1ae1714607f16f6504a43243",
+                           "build_receipt":  "papers/matrix_completion_boundary_stresses/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0022",
+                           "edition":  "papers/multi_element_acquisition/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "785531130bb4c18695165bdaa815f3449249c75097cbda444d2e688c121e6ffa",
+                           "pdf_sha256":  "fd80ee80f417e1496f56e0b195913c35f888f6d4166825dcbf4c93b4ecd0025f",
+                           "build_receipt":  "papers/multi_element_acquisition/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0023",
+                           "edition":  "papers/optimization_quotients_and_access/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "04cc5c04f673b282bc20c03deaba9d4e72da2076aafa6b661aef50eadaf2859f",
+                           "pdf_sha256":  "f97ffeb50857adb91535b75787c1977babe9868ec81bdeb6abc75d44e892a0f4",
+                           "build_receipt":  "papers/optimization_quotients_and_access/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0024",
+                           "edition":  "papers/positive_affine_realizations/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "91237a5b32a5915ff745e5f204a46469c787f7afd34baaedf99dc5e054b27e75",
+                           "pdf_sha256":  "862e517cebd8c504a50e6ccc2a2ca15a0829342dfcd9fe74a09b6602ab75eab3",
+                           "build_receipt":  "papers/positive_affine_realizations/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0025",
+                           "edition":  "papers/product_kernel_continuation/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "0a4c9c612ec205e8fd86d95dd188118e1aacebb216751efe4004bc3292c17a21",
+                           "pdf_sha256":  "c6133d58bf3dc306992d4399dddd30c0ce79e95f9ea5ca04b45569e5f4fddcaf",
+                           "build_receipt":  "papers/product_kernel_continuation/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0026",
+                           "edition":  "papers/quantitative_query_transport/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "0051d5a8fa06de8febd314542553f2c8646d6f6fdab6e003e7f38aa319c99d61",
+                           "pdf_sha256":  "b2b743543525c9100ae23fc4692669976da89e722e26d4b2fba1b35bf8fab0f5",
+                           "build_receipt":  "papers/quantitative_query_transport/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0027",
+                           "edition":  "papers/rank_deficient_markov_lifts/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "1564979ae1f946b4f18576adac53803888f7f0b0faefe7daa4cafc0c6bc2a161",
+                           "pdf_sha256":  "f4ec980a70c3c5f9f353358352bf32e4dd8ce23bc7e5a53dcfc1caf6779ee5be",
+                           "build_receipt":  "papers/rank_deficient_markov_lifts/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0028",
+                           "edition":  "papers/reducing_subspaces_and_gram_stability/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "2bfe7768cb46e1b1b86599dbbe98002ba1232e9dd726fd56ed8089defad3393e",
+                           "pdf_sha256":  "bf1b18966df22f8f169bdbdca10f2b993f0170c3427ad063da159d8868b7f013",
+                           "build_receipt":  "papers/reducing_subspaces_and_gram_stability/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0029",
+                           "edition":  "papers/relative_rank_and_aggregate_sketches/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "6a50d24937fb091af6ef77c919d7a6c849642e9c87804518987e67783fef2a9d",
+                           "pdf_sha256":  "260e362e54c46763eb7dcc736489e20710a6e4aaa93b8a80209959555869a091",
+                           "build_receipt":  "papers/relative_rank_and_aggregate_sketches/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0030",
+                           "edition":  "papers/reverse_hierarchical_entropy/editions/20261209",
+                           "status":  "VERIFIED",
+                           "method":  "exact-source build receipt plus pixel-identical 11-page reproduction",
+                           "tex_sha256":  "be84e0a2252b3808211ec058ab9bb8ec73b897e3af599688ba54674beddd6d1c",
+                           "pdf_sha256":  "fdd739b56bee75a9b5980717440bffd89398ef92088f83ffa8b6205ef21fe00d",
+                           "reproduction_pdf_sha256":  "058e749bb9726ec65ae00e2e7119b8bf5da0a786802785b0968a53efc9c9e8d1",
+                           "reproduction_log_sha256":  "698960143d08f637acc4897dc56308ebba60e1b94652bcbcfc0c4856bd9b3c55"
+                       },
+                       {
+                           "paper_id":  "PAP-0031",
+                           "edition":  "papers/reversible_covers_and_polynomial_horizons/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "1f4835a2c0862ae6357cb7bf17b9e70f18b7e166812568c0a0e358797346ca1f",
+                           "pdf_sha256":  "060d111efbfcc1acf95897ac987926ce18be27941a9f46656fba457bd86a7c58",
+                           "build_receipt":  "papers/reversible_covers_and_polynomial_horizons/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0032",
+                           "edition":  "papers/robust_rank_one_acquisition/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "359eede697fe416276a0afb76a4da71f521f66934b4c1e86be90df77fb0323f5",
+                           "pdf_sha256":  "f870a8466786bc72d580286bd0c631fb4618bd3583a767d3676c8c322de7ceb3",
+                           "build_receipt":  "papers/robust_rank_one_acquisition/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0033",
+                           "edition":  "papers/rotation_tracking_and_deep_rank_one/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "f65ffab6302b1b0b4612f77d19f0065bad8cf34d404f80000d5c65593a53c52e",
+                           "pdf_sha256":  "1a5d1f352ae34c9b303104961c62fc4520d4e71f615b8ca76128523dbb314459",
+                           "build_receipt":  "papers/rotation_tracking_and_deep_rank_one/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0034",
+                           "edition":  "papers/stable_gram_quotients_and_jet_ranks/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "e7f4f4d1d51eee94e151a28bf12c20fb1a9b60fcee427a9ccf333ac896b20ff2",
+                           "pdf_sha256":  "5fb035a24ed69718461238216f31001f72b306e02f8008e57df1d8b93f59d124",
+                           "build_receipt":  "papers/stable_gram_quotients_and_jet_ranks/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0035",
+                           "edition":  "papers/structured_partitions_beyond_perfect_codes/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "6759450ded94b195c9c3d0f44fdbd46e159aa81da144e517e887ef5586e4ae52",
+                           "pdf_sha256":  "5b406d67ba6c3f7aca98583a73c8e514e578c4dc1673b13bd34dd07c33e80f46",
+                           "build_receipt":  "papers/structured_partitions_beyond_perfect_codes/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0036",
+                           "edition":  "papers/torus_tracking_and_ball_risk/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "7d08b5c3d31fb47e896d194b96fc171c88a43c20374b5e2ac387763619ada7b0",
+                           "pdf_sha256":  "8219b03a63b2b8b5c520b6c211fc111bb8e0c79d7878fdbb5b03be0ae25b70ed",
+                           "build_receipt":  "papers/torus_tracking_and_ball_risk/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0037",
+                           "edition":  "papers/tree_exponent_and_statistical_minimality/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "a0168e8ec6e73e45e72f0adfc7e15cd5540d6c2b293804c36a74d200a8916999",
+                           "pdf_sha256":  "d7d11343894df87cb07edea9bbcefc06f9e65c420d1569d264cef80d99d58960",
+                           "build_receipt":  "papers/tree_exponent_and_statistical_minimality/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       },
+                       {
+                           "paper_id":  "PAP-0038",
+                           "edition":  "papers/tree_joint_reader_observability/editions/20261209_g4_neutral_r2",
+                           "status":  "VERIFIED",
+                           "method":  "exact TeX/PDF hashes, git blobs and bounded professional PDF build receipt",
+                           "tex_sha256":  "c453574a43517bc0fae7f7ff5591889d336e1f43041eca69d41e86d81aa1aa48",
+                           "pdf_sha256":  "8b52155f0b0816e83ce0a92ea625868d708f5199e971c0850e803b2f607945c3",
+                           "build_receipt":  "papers/tree_joint_reader_observability/editions/20261209_g4_neutral_r2/build_receipt.json"
+                       }
+                   ],
+    "note":  "All counts and hashes are recomputed from the effective registry and edition files. Fourteen batch-0002/0003/0004/0007 admissions and four batch-0008 admissions yield eighteen total net admissions from the original 66 to 84. Editorial matching does not upgrade mathematical or formal maturity."
+}

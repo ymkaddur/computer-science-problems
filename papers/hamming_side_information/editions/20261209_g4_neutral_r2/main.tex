@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\F}{\mathbb F}
+\newcommand{\wt}{\operatorname{wt}}
+\title{Perfect-Code Partitions for Late Linear Side Information}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study zero-error recovery of a finite-field vector when a
+one-dimensional uncertainty direction is revealed only after encoding.
+For the family of directions of Hamming weight at least three, a common
+linear encoder requires \(n-2\) symbols. At the \(q\)-ary Hamming-code
+length \(n=(q^m-1)/(q-1)\), \(m\ge3\), an optimal nonlinear encoder needs
+only \(n-m\) symbols. Moreover all optimal partitions are perfect
+one-error-correcting-code ball partitions. This is a concrete separation
+within the same side-information model, not an unrestricted compression
+claim. We also give explicit decoding using three coordinates, a
+reduction for general binary diameter bounds and even-parity spaces,
+and a quantitative comparison for arbitrary lengths. The constituent
+coding and anticode facts are classical; the precise application and
+its priority in coded-side-information problems remain subject to
+further literature review.
+\end{abstract}
+
+\section{Exact resource model}
+Let \(q\) be a prime power, \(n\ge3\), and \(W=\F_q^n\).
+The encoder knows \(x\in W\) and a family of permitted one-dimensional
+subspaces \(L\le W\), but not the selected member. It sends a
+single message \(E(x)\) from a finite alphabet. Subsequently the
+decoder receives the selected \(L\) and the affine coset \(x+L\)
+(as a representative and a direction). It must recover \(x\)
+without error for every \(x,L\). No other information about \(x\)
+is supplied. We count messages; representation of the family,
+access to \(x\), and computation are separate resources.
+If the context were known before encoding, one field symbol
+would suffice and be necessary for every single line.
+
+The classical zero-error graph principle \cite{witsenhausen}
+gives an elementary equivalence: each message fiber must be an
+independent set of the graph with distinct \(x,y\) adjacent
+if \(x-y\) belongs to one of the permitted lines.
+Conversely a proper coloring determines a unique candidate
+on each coset, defining a decoder. For a common linear
+encoder with kernel \(T\), the condition is
+\(T\cap L=\{0\}\) for all permitted lines.
+A quotient-only code from a preceding observation problem
+is included by setting the observable quotient to \(W\).
+This is a special exact recovery problem within the
+coded-side-information framework, not the general index-coding
+problem with arbitrary receiver demands.
+
+\section{Diameter-two fibers}
+Choose as the family every line whose nonzero vectors have
+Hamming weight at least three. Multiplication by a nonzero
+field scalar does not change support, so this is well-defined.
+The graph now has edges precisely at Hamming distance at least
+three. Valid message fibers are anticodes of diameter at most
+two. The maximum anticode size is a special case of the
+classical diametric theorem \cite{ak}; the following direct
+classification is included to establish the equality case
+used below.
+
+\begin{lemma}[Classification and cardinality]
+Every anticode of diameter at most two in \(\F_q^n\) lies
+in a radius-one Hamming ball, a two-coordinate affine plane,
+or a set of at most four points. In particular its size is
+at most
+\[
+              M_q(n)=\max\{q^2,1+n(q-1)\}.
+\]
+Both displayed candidate sizes are attained by the corresponding
+coordinate plane and Hamming ball.
+\end{lemma}
+\begin{proof}
+Translate a nonempty anticode to contain zero. Every member
+then has support of size at most two. If there are no
+two-element supports, the set lies in the ball about zero.
+If there is just one distinct two-element support, all
+singleton supports belong to it (otherwise their distance
+from that word is three), so the set lies in the indicated
+coordinate plane.
+
+Suppose there are at least two distinct two-element supports.
+Every pair of them intersects, since disjoint supports would
+give distance four. A pairwise-intersecting family of
+two-element subsets is either a star with a common coordinate
+or the three edges of a triangle: choose two meeting at a
+coordinate; a third missing that coordinate must join their
+other endpoints, after which no fourth edge outside the
+triangle can meet all three.
+
+In the star case, words on different supports must agree in
+the common coordinate (otherwise they differ in three
+positions). Comparison with a different support fixes the
+same nonzero value \(a\) there for every weight-two word.
+Any singleton support must be the common coordinate.
+The entire set therefore lies in the ball of radius one
+about the vector with value \(a\) on that coordinate and zero
+elsewhere. In the triangle case no singleton is permitted,
+and comparison with each other edge fixes both values on
+each support. There is at most one word for each edge,
+plus zero, for a total of at most four.
+Undoing the translation proves the classification.
+\end{proof}
+In particular whenever \(1+n(q-1)>q^2\), every maximum
+anticode is a full radius-one ball. This proof includes the
+case \(q=2\) and does not infer a partition from a cardinality
+bound alone.
+
+\section{Optimal common encoding}
+\begin{theorem}[Linear optimum]
+For the above direction family the minimum common linear
+output dimension is \(n-2\). Equivalently a common linear
+encoder needs at least \(q^{n-2}\) messages.
+\end{theorem}
+\begin{proof}
+Every nonzero vector in the kernel of a valid linear code
+must have weight at most two. A \(k\)-dimensional subspace
+has a set of \(k\) coordinates on which projection is
+surjective, by choosing a nonsingular minor of a basis
+matrix. It therefore contains a vector with all those
+coordinates nonzero, of weight at least \(k\).
+Thus the kernel dimension is at most two.
+The span of any two coordinate vectors is an admissible
+kernel, giving equality. An affine-linear encoder has
+the same restriction.
+\end{proof}
+
+\begin{theorem}[Nonlinear optimum at Hamming lengths]\label{thm:perfect}
+Let \(m\ge3\) and \(n=(q^m-1)/(q-1)\).
+The minimum number of messages among all deterministic
+zero-error common encoders is exactly \(q^{n-m}\).
+Every optimal encoder partitions \(W\) into radius-one balls;
+the set of their centers is a perfect one-error-correcting
+code. Conversely every such perfect code gives an optimal
+encoder. Thus the ratio between the linear and unrestricted
+optimal message counts is \(q^{m-2}\).
+\end{theorem}
+\begin{proof}
+Every fiber has size at most
+\(1+n(q-1)=q^m>q^2\), by the preceding lemma.
+Covering \(q^n\) points requires \(q^{n-m}\) messages.
+For equality construct a parity-check matrix \(H\) with
+one nonzero representative of each projective line in
+\(\F_q^m\) as its columns. These include representatives
+of the coordinate lines and hence have rank \(m\).
+For every \(x\) there is a unique \(e\) of weight at most
+one with syndrome \(He=Hx\): a zero syndrome gives \(e=0\),
+whereas a nonzero syndrome is a unique nonzero multiple
+of exactly one column. Consequently \(c=x-e\) belongs
+to the linear Hamming code \(\ker H\). The balls of radius
+one centered at this kernel partition the whole space.
+Send the index of the center; all fibers have diameter
+two, so this is a valid zero-error encoder. There are
+\(q^{n-m}\) centers.
+
+For any encoder attaining the lower bound, all its
+nonempty fibers must have the maximum size \(q^m\),
+otherwise their sizes could not sum to \(q^n\).
+The strict inequality \(q^m>q^2\) and the classification
+force every fiber to be a full radius-one ball.
+Such a ball has a unique center for \(n\ge2\): if two
+distinct centers defined the same ball, their distance
+would be one, and changing a different coordinate of
+one center would give a point outside the other's ball.
+The fibers thus form a partition by balls, precisely the
+perfect-code condition. Any perfect code gives the converse
+construction, without needing linearity of the center set.
+\end{proof}
+For instance over \(\F_2\) at \(n=7\), a known context
+needs one bit, an optimal common nonlinear code needs
+four bits, and any common linear code needs five.
+For \(n=2^m-1\) the gap is \(m-2\) bits, unbounded as
+the length grows, even though each permitted context has
+uncertainty dimension one. In field-symbol units the
+message count ratio grows as \(q^{m-2}\).
+The construction and the classical Hamming code
+\cite{hamming} are not new error-correcting codes.
+
+\section{Encoding and decoding costs}
+For the explicit linear center set of Theorem~\ref{thm:perfect},
+one can send systematic coordinates of \(c\), which use
+exactly \(n-m\) field symbols. With a fixed parity-check
+matrix, syndrome formation costs \(O(nm)\) field operations.
+An implementation must identify its projective column
+(e.g.\ via a table of \(O(nm)\) field symbols or an explicit
+enumeration), compute the nonzero multiplier if needed,
+and subtract the error. The matrix and its lookup structure
+are shared side information; their description and
+formation are not charged to the message count.
+Reconstructing a systematic codeword at the decoder can
+be done in \(O(nm)\) field operations after choosing a
+systematic parity-check form.
+
+There is also a simple recovery of the affine-line parameter
+without enumerating the \(q\) candidates. Suppose the side
+information is \(a+\F_q v\) with \(\wt(v)\ge3\), and the
+message specifies a center \(c\) with \(d_H(x,c)\le1\).
+Choose three distinct nonzero coordinates of \(v\).
+At least two of these agree between \(x\) and \(c\).
+For each selected coordinate \(i\) compute
+\((c_i-a_i)/v_i\); the majority value is the true scalar
+\(\theta\) in \(x=a+\theta v\).
+Once the center and three support coordinates are accessible,
+this needs a constant number of field operations; locating
+the support, obtaining the center, reading side information,
+and reconstructing all \(n\) output coordinates are separate
+costs. This does not claim constant-time whole-vector decoding.
+
+More generally if a center is within Hamming radius \(t\)
+and a supplied representative has at most \(e\) coordinate
+errors from its true representative, the same parameter
+is recovered by majority on \(2(t+e)+1\) nonzero direction
+coordinates, provided that many exist: at most \(t+e\)
+of the ratios can be wrong. Replacing the true
+representative by the noisy one in the final reconstruction
+then yields at most \(e\) coordinate errors. It does not
+give exact full-vector recovery with arbitrary corrupted
+side information.
+
+\section{Other lengths and parity constraints}
+For general \(n\ge3\) the same anticode bound gives
+\[
+ \left\lceil\frac{q^n}{\max(q^2,1+n(q-1))}\right\rceil
+ \le M_{\rm opt}(n,q)\le q^{n-2}.
+\]
+If \(n_0=(q^m-1)/(q-1)\le n\) for \(m\ge3\), apply the
+perfect-code encoder to the first \(n_0\) coordinates
+and include the remaining coordinates unchanged.
+The resulting fibers still have diameter two,
+so \(M_{\rm opt}(n,q)\le q^{n-m}\).
+This gives an unbounded separation from linear codes for
+fixed \(q\) as \(n\) increases, not a proof of the exact
+chromatic number at every length.
+
+The construction extends to binary diameter bounds using
+classical Kleitman and Frankl results, as restated with a
+parity-projection proof by Zhu and Tian \cite{zhu}.
+For \(n\ge2t+2,\ t\ge1\), permit every binary line of
+weight exceeding \(2t\).
+The maximum independent-set size is
+\(V(n,t)=\sum_{j=0}^t\binom{n}{j}\) by the binary
+diametric theorem, with equality only for radius-\(t\)
+balls in this range. A linear kernel has dimension at
+most \(2t\) by the same nonsingular-minor argument,
+and a \(2t\)-coordinate kernel attains it.
+Thus \(2^{n-2t}\) is the linear optimum and
+\(2^n/V(n,t)\) is a lower bound for all codes.
+If a perfect radius-\(t\) code exists, its ball partition
+attains that bound. Conversely attaining this exact
+ratio (as an integer number of messages) requires a
+partition into maximum anticodes and hence such a perfect
+code. No existence of perfect codes for arbitrary
+parameters is asserted.
+
+There is a direct parity-subspace variant. Write
+\(\varphi(x)=(x,\sum_i x_i)\), with the sum in \(\F_2\).
+This linear isomorphism maps \(\F_2^n\) onto the
+even-parity subspace of \(\F_2^{n+1}\) and transforms
+Hamming distance \(h\) into \(h+(h\bmod2)\).
+The condition \(h\le2t\) is equivalent to
+\(h+(h\bmod2)\le2t\).
+Consequently both the nonlinear and linear message
+counts transfer exactly to that even-parity
+side-information family. The parity transformation
+is classical; its relevance here is the precise
+preservation of the entire confusability relation.
+
+\section{Scope, limitations, and research questions}
+The coloring and diametric theorems are established
+mathematics. We have used them to isolate an explicit
+gap in a one-shot problem with known linear
+side-information families and late selection.
+This does not separate linear and nonlinear codes for
+all conventional index-coding formulations, nor does
+it yield lower bounds for encoders with access to
+additional information outside \(W\).
+The exact characterization of arrangements for which
+the linear optimum agrees with the graph chromatic
+number remains a separate question.
+
+At lengths without a perfect ball partition,
+the optimal diameter-two coloring is connected to
+covering and partition problems in Hamming graphs.
+The elementary fiber classification reduces it to
+coverings by radius-one balls, two-coordinate affine
+planes and the indicated small triangle sets: any such
+cover can be disjointified to give valid fibers, and
+any valid partition is of this form up to containment.
+The exact complexity of selecting an optimal cover,
+and the quantitative relation to ordinary covering codes,
+require additional research and precedent checks.
+The results are independent of any learned parameter
+representation. Partial formal verification is reported
+separately; the graph-coloring optimum and anticode
+classification have not been fully formalized.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

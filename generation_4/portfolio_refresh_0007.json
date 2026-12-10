@@ -1,0 +1,58 @@
+{
+    "generation":  "QLA-CS-LAB-4",
+    "writer":  "QLA_CS_LAB_4_B_20261209",
+    "refresh_id":  "0007",
+    "as_of_utc":  "2026-12-09T23:31:52.2659728Z",
+    "target_distinct_problems":  1000,
+    "baseline":  {
+                     "candidate_records":  89,
+                     "stable_ids":  67,
+                     "open_supported":  66,
+                     "unassigned_candidates":  22
+                 },
+    "current":  {
+                    "registry_sha256":  "37c6b36310d672d01f23baa83ec664b8cdccb0c45462db48fd35ff8abe0c02ba",
+                    "candidate_records":  107,
+                    "stable_ids":  85,
+                    "open_supported":  84,
+                    "unassigned_candidates":  22
+                },
+    "admissions":  {
+                       "batch_0004":  2,
+                       "batch_0003":  1,
+                       "total":  18,
+                       "batch_0008":  4,
+                       "batch_0007":  4,
+                       "batch_0002":  7
+                   },
+    "actual_open_increase":  18,
+    "maintenance":  [
+                        "CSP-0078 exact interval convention and latest December 2026 triple-log upper-bound claim recorded as unrefereed and still divergent.",
+                        "CSP-0079 latest structured-family research note recorded as unrefereed; arbitrary-hypergraph asymptotic remains open.",
+                        "CSP-0081 clarified as Erdos-Tuza Problem 2 classification; Problem 1 universal positive assertion is known false.",
+                        "Erdos #892 dossier corrected to include both currently listed open parts and historical incomparable-input gcd convention."
+                    ],
+    "deferred":  [
+                     {
+                         "id":  "Erdos-432",
+                         "reason":  "Density objective remains underspecified; latest all-scales subpolynomial lower-bound claim is unrefereed and does not settle optimal growth."
+                     },
+                     {
+                         "id":  "Erdos-892",
+                         "reason":  "Two open classification parts; the gcd-free special case requires the historical incomparable-input convention; structured subfamilies have partial results."
+                     },
+                     {
+                         "id":  "P versus NP",
+                         "reason":  "Duplicate of CSP-0001."
+                     },
+                     {
+                         "id":  "Graph Isomorphism in P",
+                         "reason":  "Duplicate of CSP-0064."
+                     },
+                     {
+                         "id":  "Strongly polynomial linear programming",
+                         "reason":  "Public November 2026 claimed resolution with Lean formalization is awaiting independent review; retained as a claim-review watchlist item, not counted as an open admission."
+                     }
+                 ],
+    "note":  "The 22 unassigned candidates remain outside OPEN_SUPPORTED; no quota-driven or speculative admissions were made. Fourteen batch-0002/0003/0004/0007 admissions and four batch-0008 admissions yield eighteen total net admissions from the original 66 to 84."
+}

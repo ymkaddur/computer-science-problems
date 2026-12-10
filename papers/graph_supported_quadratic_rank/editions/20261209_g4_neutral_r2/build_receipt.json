@@ -1,0 +1,64 @@
+{
+    "paper_id":  "PAP-0014",
+    "edition":  "20261209_g4_neutral_r2",
+    "status":  "MATCHED_AND_REGISTERED",
+    "built_utc":  "2026-12-09T22:26:52.2419239Z",
+    "source":  {
+                   "git_blob":  "8dfdb036f7a6e3b44acd138269b831acbc4b467b",
+                   "path":  "papers/graph_supported_quadratic_rank/editions/20261209_g4_neutral_r2/main.tex",
+                   "sha256":  "62b8db7fc67d43d385d94785fbc23d2cdc76b9a02221feb2595f64479ff09667",
+                   "previous_neutral_source_sha256":  "62b8db7fc67d43d385d94785fbc23d2cdc76b9a02221feb2595f64479ff09667"
+               },
+    "build":  {
+                  "exit_codes":  [
+                                     0,
+                                     0,
+                                     0
+                                 ],
+                  "lean_or_math_state":  "unchanged",
+                  "log_sha256":  "353bb14091c1af4bd211a3e4ad624a9dfc71b925fcbeed656f1978121b73d3cb",
+                  "package_installation":  "DISABLED",
+                  "engine":  "MiKTeX-pdfTeX 4.23 (MiKTeX 25.12)",
+                  "source_date_epoch":  1796853600,
+                  "biber_exit":  null,
+                  "bibtex_exit":  0,
+                  "command":  "pdflatex --disable-installer -interaction=nonstopmode -halt-on-error -file-line-error main.tex x3; optional Biber/BibTeX; package installation disabled"
+              },
+    "pdf":  {
+                "rendered_dpi":  100,
+                "path":  "papers/graph_supported_quadratic_rank/editions/20261209_g4_neutral_r2/main.pdf",
+                "extracted_text_sha256":  "117e800368dfce91a058533def3027b7c2c6289103a39dfc7a39c338b4baeee6",
+                "page_count":  11,
+                "font_count":  16,
+                "rendered_page_sha256":  [
+                                             "aed488b7449efd66450bd51cdf549f2b11513c8e61a2b7498cb7dd8926159245",
+                                             "c7275f119465549133988a5ea414e6963ea4d43f0cf68a66526d77f266562763",
+                                             "5dc0b7e8d2d479a5146f67e381a9e400943494c42f68782408873aebc4b1ae93",
+                                             "31115040276481bbef0875b12217552064c91e59a12feab51556557afc558171",
+                                             "fe1bcb9d0054091624eb0326cf70d3329f43b9e906e574db821927d815c60190",
+                                             "e7d054672a11a8c4f627fdad32f05910171400ca74a17637a245d730ffd22801",
+                                             "7dd6a2ee90c206cddd9c104f634ce5dd064d4334b417845e8dd4204bd42b2db1",
+                                             "97f5c3a8495652e741a76b6c338fd06de3f3c1ab43352c08336c176dc79e5521",
+                                             "b408d2c916fddf0457c139377fd0db028d4316f57652c8f7fc967194820a9d4c",
+                                             "6493ad76c1de3dc268823592f4938460addce4f363597114c81adb54d9e60500",
+                                             "85af1b6f1e004bc844e43dd38be9835ea38743fb3a507a25aec6900958855883"
+                                         ],
+                "sha256":  "0d62573eb7f68317ea69628da2d1dc7161af6e20ecb4de090046f080c16215ac",
+                "bytes":  251601,
+                "unembedded_font_count":  0,
+                "git_blob":  "d77fca7e9d26fd3852ff0754cac9e33d8715a11d",
+                "page_size":  "A4"
+            },
+    "checks":  {
+                   "pdffonts":  true,
+                   "role_labels_absent_from_all_pdf_text":  true,
+                   "page_count_matches":  true,
+                   "first_page_author_neutral":  true,
+                   "overfull_hbox_count":  0,
+                   "pdfinfo":  true,
+                   "all_fonts_embedded":  true,
+                   "unresolved_references":  0,
+                   "all_pages_rasterized":  true
+               },
+    "note":  "Rebuilt r2 from the current neutral TeX source because the earlier neutral-edition receipt SHA-256 did not match its source snapshot. Earlier neutral PDF/receipt preserved at the prior edition path; original historical edition also preserved."
+}

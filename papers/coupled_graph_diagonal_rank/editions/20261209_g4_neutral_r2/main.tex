@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\title{Common-Kernel Obstructions for\\Coupled Diagonal Augmentation of Graph Tensors}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a lower bound for ordinary tensor rank of a
+bipartite graph edge space with diagonals whose restrictions
+across components may be coupled. The argument cancels the
+edge coefficients simultaneously in every diagonal slice,
+then bounds the shared right kernel using balanced squared
+coordinates and matching structure. It gives exact ordinary
+and simultaneous symmetric rank for star forests with the
+identity and a scalar diagonal having distinct entries, with
+no assumption of general direct-sum additivity or separately
+available component diagonals. We also obtain exact formulas
+for disjoint edges with arbitrary coupled diagonals including
+the identity. The real/complex distinction is explicit.
+The remaining touching-hull cases and general coupled graphs
+are not declared solved. These are working proofs related to
+classical tensor substitution and matrix-space rank methods.
+\end{abstract}
+
+\section{Setup}
+Let \(F\) have characteristic different from two and
+let \(G\) be a finite simple bipartite graph with vertex
+set \(P\sqcup Q\), without isolated vertices.
+Write \(n=|P|+|Q|\), \(e=|E(G)|\), \(c\) for the number
+of connected components, and
+\[
+ W_G=\spn_F\{E_{ij}+E_{ji}:ij\in E(G)\}.
+\]
+Let \(H\) be a subspace of diagonal matrices containing
+\(I\), and put \(S=W_G+H\). There is no assumption that
+the restriction to any component of a member of \(H\)
+belongs separately to \(H\).
+For a matrix space \(S\), write \(R_F(S)\) for the
+smallest number of arbitrary rank-one matrices whose
+span contains \(S\), equivalently its ordinary
+three-factor tensor rank. Write \(s_F(S)\) for the
+corresponding minimum when all generators are squares
+\(aa^\top\). Then \(R_F(S)\le s_F(S)\).
+Both ranks refer to exact representations, not border
+rank or unrestricted arithmetic circuit complexity.
+
+We use the earlier exact bipartite pure-edge formula
+\(R_F(W_G)=s_F(W_G)=e+n-c\), derived by a companion working manuscript
+via alternating contraction and a spanning forest,
+and the connected diagonal classification developed
+independently by A and B. These are earlier working
+proofs; the present results do not depend on assuming
+an ordinary-rank direct-sum theorem.
+
+\section{A simultaneous cancellation lower bound}
+\begin{lemma}[Common right kernel after cancellation]\label{lem:cancel}
+If \(R_F(S)=r\), there exists a linear map
+\(B:H\to W_G\) such that
+\[
+ \dim \bigcap_{D\in H}\ker(D+B(D))\ge n-r+e.
+\]
+\end{lemma}
+\begin{proof}
+Choose a rank-one spanning family \(a_i b_i^\top\)
+of length \(r\). The coefficient map
+\(F^r\to{\rm Mat}_n(F)\) is surjective onto its span.
+Choose a linear lift \(\phi:S\to F^r\) of the
+inclusion, for example by lifting a basis of \(S\).
+It is injective.
+The image \(\phi(W_G)\) has dimension \(e\).
+Choose \(e\) coordinate positions on which this
+subspace projects isomorphically to \(F^e\).
+For each \(D\in H\), a unique \(B(D)\in W_G\)
+cancels the coordinates of \(\phi(D)\) on these
+positions. This depends linearly on \(D\).
+All adjusted diagonal slices are therefore linear
+combinations of the same \(r-e\) remaining rank-one
+generators. The common annihilator of their right
+factors has dimension at least \(n-r+e\) and lies in
+the asserted intersection.
+\end{proof}
+This is an affine version of tensor substitution,
+used on all diagonal slices simultaneously.
+It does not assume that canceling coordinates
+on each slice separately yields common factors.
+
+Take a basis \(I,D_1,\ldots,D_k\) of \(H\), and write
+\(d_i=(D_1(i,i),\ldots,D_k(i,i))\in F^k\).
+For a component \(C\), write \(P_C,Q_C\) for its
+parts. Over the reals define \(U_C\) to be the set
+of all vertices which have positive weight in at
+least one nonnegative vector \(w=(w_i)_{i\in C}\)
+satisfying
+\[
+ \sum_{i\in P_C}w_i=\sum_{j\in Q_C}w_j,\qquad
+ \sum_{i\in P_C}w_i d_i=\sum_{j\in Q_C}w_jd_j .
+\]
+Equivalently the feasible nonnegative weights
+have some strictly positive coordinate at that
+vertex. Since summing feasible witnesses preserves
+feasibility, a single feasible vector is positive
+on all of \(U_C\) and zero elsewhere.
+If the two convex hulls of the diagonal-point
+families are disjoint, \(U_C\) is empty.
+If their relative interiors intersect,
+\(U_C=C\), by the strict convex combination
+criterion. The converse also holds. Touching
+hulls may give a nonempty proper support.
+
+\begin{theorem}[Balanced-support lower bound]\label{thm:balance}
+Over the reals,
+\[
+ R_\R(S)\ \ge\ e+n-\sum_C\nu(G[U_C]),
+\]
+where \(\nu\) is maximum matching size and the sum
+runs over connected components. The same bound
+applies to \(s_\R(S)\).
+It may be combined with the pure-edge lower
+bound \(e+n-c\).
+\end{theorem}
+\begin{proof}
+Take the common kernel in Lemma~\ref{lem:cancel}.
+The adjusted matrices are all block diagonal across
+the components of \(G\). In one component write
+a common right kernel vector as \((x,y)\) on its
+two parts. For each adjusted slice, its block
+form is
+\(\left(\begin{smallmatrix}D_P&A\\ A^\top&D_Q\end{smallmatrix}\right)\).
+The two block equations, multiplied respectively
+by \(x^\top\) and \(y^\top\), give
+\(x^\top D_P x=-x^\top A y=y^\top D_Qy\).
+For the identity this gives \(\|x\|^2=\|y\|^2\);
+for all the other diagonal slices it gives the
+vector-valued balance equation. Thus the squared
+coordinates of any common kernel vector are a
+feasible nonnegative weight vector. Its support
+lies in \(U_C\).
+
+The adjusted identity slice restricted to those
+coordinates has block form
+\(\left(\begin{smallmatrix}I&A_0\\ A_0^\top&I\end{smallmatrix}\right)\)
+where \(A_0\) is supported on the induced bipartite
+graph \(G[U_C]\). Every common kernel vector
+projects into its kernel, which has dimension
+at most \(\rk A_0\): the equations \(x=-A_0 y\),
+\(y=-A_0^\top x\) make projection onto \(x\)
+injective with image in \(\operatorname{im}A_0\).
+Every nonzero minor of \(A_0\) has at least one
+nonzero determinant monomial. Its positions give
+a matching in the supporting graph.
+Therefore \(\rk A_0\le\nu(G[U_C])\).
+All component projections together are injective
+on the common kernel; its dimension is at most
+the sum of these bounds. Combine with
+Lemma~\ref{lem:cancel}.
+\end{proof}
+
+This bound is computable for rational diagonal data:
+whether a vertex belongs to \(U_C\) is a linear
+feasibility problem, normalizing the equal part
+masses to one and maximizing that coordinate.
+Maximum matching on the remaining bipartite graph
+is then a polynomial-time problem. This is a
+computable lower bound, not a rank algorithm in
+general.
+
+\section{Exact coupled augmentation of star forests}
+Suppose every component is a nontrivial star;
+a single edge is included. Let \(b\) be the
+number of components whose two diagonal-point
+convex hulls are disjoint. Assume that in every
+other component the two relative interiors meet.
+Thus no case with merely touching relative
+boundaries is included.
+
+\begin{theorem}[Real star forests]\label{thm:stars}
+Under these hypotheses,
+\[
+                  R_\R(S)=s_\R(S)=2e+b.
+\]
+In particular this holds when \(H\) is spanned by
+\(I\) and a scalar diagonal with pairwise distinct
+entries, even when those two diagonals are the only
+available diagonal slices across all components.
+\end{theorem}
+\begin{proof}
+A star with a nonempty edge set has maximum matching
+size one. The support \(U_C\) is empty on disjoint-hull
+components, and is the full component on the others.
+Theorem~\ref{thm:balance} gives
+\(R_\R(S)\ge e+n-(c-b)=2e+b\), because \(n=e+c\).
+For the upper bound, on each good component choose
+positive weights \(w_i\) balanced on the two parts
+for every prescribed diagonal. Put
+\(\theta_i=w_i^{-1/2}\). For every star edge \(ij\)
+use both vectors \(\theta_i e_i+\theta_j e_j\) and
+\(\theta_i e_i-\theta_j e_j\).
+Their two squares span that edge matrix and the
+diagonal pair \(\theta_i^2 E_{ii}+\theta_j^2 E_{jj}\).
+The diagonal pairs on a star are linearly independent
+(by their distinct leaf positions) and span the
+hyperplane of balanced diagonals. Hence they
+span every restricted diagonal of \(H\).
+There are twice as many generators as edges on
+that component.
+For each bad component use its coordinate squares
+and one plus square per edge, requiring \(2e_C+1\)
+generators since it is a tree.
+Embedding the component generators in the full
+space spans all edge matrices and all coupled
+diagonals. This matches the lower bound.
+For a scalar diagonal with distinct values, the
+center's singleton hull is either strictly inside
+the leaf interval or disjoint from it. The same
+holds for a one-leaf component (then the two
+singletons are disjoint).
+\end{proof}
+
+\begin{theorem}[Complex star forests with distinct scalar data]
+If \(H=\spn_\C\{I,D\}\) and the entries of \(D\)
+are pairwise distinct within every component, then
+\[
+                  R_\C(S)=s_\C(S)=2e+b_1,
+\]
+where \(b_1\) counts the one-edge components.
+\end{theorem}
+\begin{proof}
+For the common kernel in Lemma~\ref{lem:cancel},
+the adjusted identity on each star has nullity
+at most one: the leaf block is an identity,
+so the leaf coordinates are determined by the
+center coordinate. On a one-edge component a
+nonzero kernel vector would have equal nonzero
+squares at the two endpoints by the identity
+equations, and equal squares weighted by their
+distinct diagonal values by the \(D\) equations.
+This is impossible over \(\C\).
+Therefore the common kernel dimension is at most
+\(c-b_1\), giving the asserted lower bound.
+For a component with at least two leaves,
+the two linear balance equations on weights
+have a solution with every coordinate nonzero:
+the columns of the two-equation matrix are
+distinct projective vectors up to sign, so any
+three columns have a dependence in which all
+three coefficients are nonzero. Its kernel is
+not contained in any coordinate hyperplane.
+A finite union of proper subspaces cannot cover
+this kernel over an infinite field, so it
+contains a full-support vector \(w\).
+Choose \(\theta_i^2=w_i^{-1}\), possible over
+\(\C\). The same two-square construction
+represents all its required diagonal slices
+without positivity. On each one-edge component
+three coordinate/edge squares suffice.
+Sum the explicit component families.
+\end{proof}
+Consequently these coupled real star-forest tensors
+have a real/complex rank gap of \(b-b_1\) under
+the distinct-real-scalar hypothesis. Neither
+rank is asserted to be semicontinuous under limits;
+the gap is for the exact models.
+
+\section{Matching forests and arbitrary coupled diagonals}
+The next argument handles repeated diagonal
+values without a relative-interior case distinction
+when every component is a single edge.
+
+\begin{theorem}
+For a disjoint union of \(e\) edges over \(\R\)
+or \(\C\), and any diagonal subspace \(H\)
+containing \(I\), let \(b\) count the edges on
+which some member of \(H\) has unequal endpoint
+entries. Then
+\[
+                         R_F(S)=s_F(S)=2e+b .
+\]
+\end{theorem}
+\begin{proof}
+After cancellation, the identity on every
+two-vertex component has nullity at most one.
+On a component counted by \(b\), a nonzero
+common kernel vector would have equal nonzero
+squared coordinates by the identity equations;
+choosing a diagonal with unequal endpoint
+entries makes the weighted balance equation
+impossible. Thus the common kernel has
+dimension at most \(e-b\).
+Lemma~\ref{lem:cancel} gives
+\(R_F(S)\ge e+2e-(e-b)=2e+b\).
+On an uncounted component the two squares
+\((e_i+e_j)^2,(e_i-e_j)^2\) represent the
+edge and every equal-entry diagonal.
+On a counted component three coordinate/edge
+squares suffice. Their combined span includes
+all coupled diagonals, giving equality.
+\end{proof}
+One can alternatively obtain the lower bound
+from Strassen's commutator inequality:
+choose a generic \(D\in H\) unequal across all
+\(b\) counted edges, take the sum of those edge
+slices, and use the identity as invertible slice.
+Their commutator has rank \(2b\).
+The common-kernel proof above avoids a
+generic choice and makes explicit the
+simultaneous cancellation mechanism.
+
+\section{Relation to other rank bounds}
+For a single connected graph the earlier common-zero
+argument is stronger at the baseline equality case:
+if the two convex hulls have no common relative
+interior, even when they touch, the rank rises from
+\(e+n-1\) to \(e+n\).
+The common-kernel obstruction here instead counts
+independent bad components with disjoint hulls
+without requiring their diagonal restrictions
+separately in \(H\). For general components
+it may lose information through the matching
+bound, and for a star whose center lies at a
+leaf extreme it can fail to prove the extra
+generator. In particular the full coupled
+diagonal classification remains a research
+question. No border-rank bound follows merely
+by passing this exact coefficient cancellation
+argument to limits.
+
+The results exemplify the distinction between
+ordinary rank, symmetric dictionary rank and
+cost of constructing such a dictionary.
+Substitution and commutator inequalities have
+a classical history; see e.g.\ Koiran's work
+on tensor rank and commuting extensions
+\cite{koiran}, and Landsberg--Ottaviani on
+secant varieties \cite{lo}.
+The present balanced-support lower bound
+and coupled-component exact formulas are
+working mathematical deductions; literature
+priority and independent review remain pending.
+They do not resolve any general conjecture
+about direct-sum additivity.
+
+\begin{thebibliography}{9}
+\bibitem{koiran} P. Koiran,
+\emph{On the uniqueness and computation of commuting extensions},
+Linear Algebra and its Applications (2024),
+doi:10.1016/j.laa.2024.10.004.
+\bibitem{lo} J. M. Landsberg and G. Ottaviani,
+\emph{Equations for secant varieties of Veronese and other varieties},
+Annali di Matematica Pura ed Applicata (2013),
+arXiv:1111.4567.
+\end{thebibliography}
+\end{document}

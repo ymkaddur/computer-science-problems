@@ -1,0 +1,168 @@
+{
+    "generation":  "QLA-CS-LAB-4",
+    "writer":  "QLA_CS_LAB_4_B_20261209",
+    "recorded_utc":  "2026-12-10T01:16:06.2072978Z",
+    "environment":  {
+                        "mathlib":  "0df444a360eaa60ab8c11dca51a86af692955474",
+                        "lean":  "leanprover/lean4:v4.33.1",
+                        "limits":  {
+                                       "warning_as_error":  true,
+                                       "memory_mib":  768,
+                                       "cpu_seconds":  27,
+                                       "threads":  1,
+                                       "wall_seconds":  28,
+                                       "swap_mib":  0
+                                   }
+                    },
+    "verified_auxiliary_modules":  [
+                                       {
+                                           "module":  "FinitePacketListSumCore",
+                                           "status":  "KERNEL_VERIFIED_EXACT_SOURCE_COPY",
+                                           "source":  "formalizations/Scientific/Inference/FinitePacketListSumCore.lean",
+                                           "source_sha256":  "f6aa7770233a4258d2d9971c6391eb589373e5cdeb6f8dd09f2aef85e7605bfb",
+                                           "receipt":  "formalizations/Scientific/Inference/FinitePacketListSumCore.receipt.json",
+                                           "receipt_sha256":  "573a4651d7b45cd959a099c5b59a81fbc99c5be99e9233eb5a6eda0ea064691f",
+                                           "log":  "formalizations/Scientific/Inference/FinitePacketListSumCore.check.log",
+                                           "log_sha256":  "822322edd6572361ade80deccc06a8157c280eb6414579107889381153d87e0d",
+                                           "lean_toolchain":  "leanprover/lean4:v4.33.1",
+                                           "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+                                           "mathlib_imports":  false,
+                                           "exit_code":  0,
+                                           "axioms":  {
+                                                          "sumList_add":  [
+
+                                                                          ],
+                                                          "finite_double_sum_commute":  [
+
+                                                                                        ]
+                                                      },
+                                           "sorryAx_absent":  false
+                                       },
+                                       {
+                                           "module":  "FinitePacketRatCore",
+                                           "status":  "KERNEL_VERIFIED_RATIONAL_LIST_SUM_INSTANCE",
+                                           "source":  "formalizations/Scientific/Inference/FinitePacketRatCore.lean",
+                                           "source_sha256":  "562a33cb3e8f61b27b3ea33780005a191e4bacdd65ce943a1e1bd8a249323211",
+                                           "receipt":  "formalizations/Scientific/Inference/FinitePacketRatCore.receipt.json",
+                                           "receipt_sha256":  "65788124350c0b093a39c5d03b20f2d838d9ccd621cb70461ed04d61b3bcc90f",
+                                           "log":  "formalizations/Scientific/Inference/FinitePacketRatCore.check.log",
+                                           "log_sha256":  "d20462608f76f0c50c243325195a58eed7aa69db4bd8d1b41ac60ababb26ef33",
+                                           "lean_toolchain":  "leanprover/lean4:v4.33.1",
+                                           "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+                                           "mathlib_imports":  false,
+                                           "exit_code":  0,
+                                           "axioms":  {
+                                                          "rat_finite_double_sum_commute":  [
+                                                                                                "propext",
+                                                                                                "Classical.choice",
+                                                                                                "Quot.sound"
+                                                                                            ],
+                                                          "rat_sumList_add":  [
+                                                                                  "propext",
+                                                                                  "Classical.choice",
+                                                                                  "Quot.sound"
+                                                                              ]
+                                                      },
+                                           "sorryAx_absent":  true
+                                       },
+                                       {
+                                           "module":  "FinitePacketRatAbsCore",
+                                           "status":  "KERNEL_VERIFIED_RATIONAL_ABSOLUTE_VALUE_AUXILIARY",
+                                           "source":  "formalizations/Scientific/Inference/FinitePacketRatAbsCore.lean",
+                                           "source_sha256":  "c2cbd9a2881d27d294859f0ab20cc3cda248b752725291981b812e4655ac7590",
+                                           "receipt":  "formalizations/Scientific/Inference/FinitePacketRatAbsCore.receipt.json",
+                                           "receipt_sha256":  "a2ae1b3bd8257e04acf3d55caa094fd9e20923d380b2a2ef4d01c1a48716d5c1",
+                                           "log":  "formalizations/Scientific/Inference/FinitePacketRatAbsCore.check.log",
+                                           "log_sha256":  "c4d0b72f354614f702932e18f84fc936f65bbdabec54b526b6d0bde04bca0ebd",
+                                           "lean_toolchain":  "leanprover/lean4:v4.33.1",
+                                           "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+                                           "mathlib_imports":  false,
+                                           "exit_code":  0,
+                                           "axioms":  {
+                                                          "sumList_nonneg":  [
+                                                                                 "propext",
+                                                                                 "Classical.choice",
+                                                                                 "Quot.sound"
+                                                                             ],
+                                                          "ratAbs_nonneg":  [
+                                                                                "propext",
+                                                                                "Quot.sound"
+                                                                            ],
+                                                          "ratAbs_pos":  [
+                                                                             "propext",
+                                                                             "Classical.choice",
+                                                                             "Quot.sound"
+                                                                         ],
+                                                          "ratAbs_add_le":  [
+                                                                                "propext",
+                                                                                "Classical.choice",
+                                                                                "Quot.sound"
+                                                                            ],
+                                                          "ratAbs_mul_of_nonneg":  [
+                                                                                       "propext",
+                                                                                       "Classical.choice",
+                                                                                       "Quot.sound"
+                                                                                   ],
+                                                          "sumList_abs_le":  [
+                                                                                 "propext",
+                                                                                 "Classical.choice",
+                                                                                 "Quot.sound"
+                                                                             ],
+                                                          "sumList_single_le":  [
+                                                                                    "propext",
+                                                                                    "Classical.choice",
+                                                                                    "Quot.sound"
+                                                                                ],
+                                                          "sumList_mul_left":  [
+                                                                                   "propext",
+                                                                                   "Classical.choice",
+                                                                                   "Quot.sound"
+                                                                               ],
+                                                          "ratAbs_bounds":  [
+                                                                                "propext",
+                                                                                "Classical.choice",
+                                                                                "Quot.sound"
+                                                                            ]
+                                                      },
+                                           "sorryAx_absent":  true
+                                       },
+                                       {
+                                           "module":  "FinitePacketOccupationRatCore",
+                                           "status":  "KERNEL_VERIFIED_RATIONAL_FINITE_OCCUPATION_RESIDUAL_LEMMA",
+                                           "source":  "formalizations/Scientific/Inference/FinitePacketOccupationRatCore.lean",
+                                           "source_sha256":  "99a2c27cc38eb6012dc328f7ce8c9e510206b846e0be30b46163264ede95d489",
+                                           "receipt":  "formalizations/Scientific/Inference/FinitePacketOccupationRatCore.receipt.json",
+                                           "receipt_sha256":  "bc860fe0e6bef1876f5d64b5387bf6b95cb24581f9dd023ce40bd5d9110778b7",
+                                           "log":  "formalizations/Scientific/Inference/FinitePacketOccupationRatCore.check.log",
+                                           "log_sha256":  "c413e183d80335ad5911740b09dcd0c1eb369f072729c936ea36a8cd2af7e49c",
+                                           "lean_toolchain":  "leanprover/lean4:v4.33.1",
+                                           "mathlib_revision":  "0df444a360eaa60ab8c11dca51a86af692955474",
+                                           "mathlib_imports":  false,
+                                           "exit_code":  0,
+                                           "axioms":  {
+                                                          "subinvariant_is_invariant":  [
+                                                                                            "propext",
+                                                                                            "Classical.choice",
+                                                                                            "Quot.sound"
+                                                                                        ],
+                                                          "no_nonzero_subinvariant_with_positive_leak":  [
+                                                                                                             "propext",
+                                                                                                             "Classical.choice",
+                                                                                                             "Quot.sound"
+                                                                                                         ]
+                                                      },
+                                           "sorryAx_absent":  true
+                                       }
+                                   ],
+    "principal_theorem":  {
+                              "status":  "NOT_CLOSED",
+                              "pending":  [
+                                              "instantiate the rational finite-state lemma for the real-valued kernel in the manuscript",
+                                              "construct and verify a stationary row for each terminal recurrent class",
+                                              "prove positivity and normalization of the stationary row",
+                                              "identify the occupation row with the manuscript chart",
+                                              "compose the finite occupation identity with the entropy bridge and verify the principal theorem"
+                                          ]
+                          },
+    "scope_note":  "Auxiliary kernel proofs only. No claim that these modules verify the principal CSP-0028 theorem."
+}

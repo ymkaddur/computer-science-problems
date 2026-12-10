@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{Dynamical Sufficiency of Bilinear Factorizations\\and the Cost of Selected Information}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Functional equivalence need not be preserved by subsequent optimization.
+For bilinear matrix factorizations under simultaneous Euclidean gradient
+steps with arbitrary target matrices, we identify the exact behavioral
+quotient for all future observations. One step determines the two
+factor Gram matrices up to an opposing scalar shift; a second step
+removes this ambiguity except in scalar output dimension. A separate
+scalar-product result characterizes the corresponding quotient in
+arbitrary depth, including zero factors. Finally we quantify the
+distinction between sparse normalized aggregation and finding the
+selected information: in an entry-oracle model a single unknown
+dominant weight forces a quadratic probe count for uniform approximation
+even though the aggregate output is only one scalar per row.
+The statements concern abstract mathematics, not implementation or
+empirical learning claims. Prior-art and independent review are pending.
+\end{abstract}
+\section{Equivalence relative to future transformations}
+For a state space $X$, observation $R:X\to Y$ and transformations
+$F_a:X\to X$, define $x\sim y$ when $R(F_v(x))=R(F_v(y))$
+for every finite common input word $v$, including the empty word.
+This is the coarsest equivalence respecting the observation and
+preserved by all transformations. A sufficient state for exact
+recursive observation is any map whose equality relation refines
+$\sim$ and whose equality is preserved by the allowed updates.
+This is the deterministic behavioral-equivalence principle; it is
+not a claim of novelty. We calculate it explicitly for two
+optimization families.
+
+Parameter symmetries and weight-space learning are surveyed in
+\cite{zhao2025,han2026}; deep factorization dynamics are a mature
+area. The following finite-step observability problem differs from
+asymptotic convergence, approximate loss reconstruction, and gradient
+flow invariants. Our novelty search is incomplete.
+
+\section{Two-factor matrix product}
+Let $m,n,r\ge1$, $A\in\R^{m\times r}$, $B\in\R^{n\times r}$,
+and observe $P=AB^\top$. With target $T\in\R^{m\times n}$
+and a positive step $\eta$ in any fixed nonempty allowed set,
+take a simultaneous Euclidean gradient step for loss
+$\|AB^\top-T\|_F^2/2$:
+\[
+ A'=A-\eta E B,\qquad B'=B-\eta E^\top A,\qquad E=P-T .
+\]
+Define $U=AA^\top$, $V=BB^\top$. Direct multiplication yields
+\begin{align*}
+ P'&=P-\eta(EV+UE)+\eta^2 EP^\top E,\\
+ U'&=U-\eta(EP^\top+PE^\top)+\eta^2 EVE^\top,\\
+ V'&=V-\eta(E^\top P+P^\top E)+\eta^2 E^\top UE.
+\end{align*}
+Thus $(P,U,V)$ is closed under the specified steps. Note that
+the equations are for a simultaneous update, not alternating
+optimization or continuous-time flow.
+
+\begin{theorem}[Two-step observability]\label{thm:gram}
+Suppose two factorizations have the same current product.
+They have the same product after every single common update
+if and only if their Gram differences satisfy
+$\Delta U=\lambda I_m$, $\Delta V=-\lambda I_n$
+for some $\lambda\in\R$.
+If $\max(m,n)>1$, equality after every word of length at most
+two is equivalent to equality of $(P,U,V)$, and hence to equality
+of every future product. If $m=n=1$, equality of $P$ and
+$U+V$ suffices and is necessary.
+\end{theorem}
+\begin{proof}
+As $T$ ranges over every real target, $E$ ranges over every
+$m$-by-$n$ matrix. For equal initial products the difference
+of the updated products is
+$-\eta(\Delta U E+E\Delta V)$. Vanishing for all $E$
+is equivalent to $\Delta U E+E\Delta V=0$ for all $E$.
+Taking elementary matrix units first forces all off-diagonal
+entries of the two matrices to vanish, then forces each
+diagonal entry of $\Delta U$ to be the negative of every
+diagonal entry of $\Delta V$. This proves the first assertion.
+
+If these differences are opposite scalar shifts, after the first
+update the products still agree and the Gram differences are
+\[
+ \Delta U'=\lambda(I_m-\eta^2 EE^\top),\qquad
+ \Delta V'=-\lambda(I_n-\eta^2 E^\top E).
+\]
+When at least one of $m,n$ exceeds one, choose a nonzero rank-one
+$E$. In the corresponding dimension the rank-one Gram is not a
+scalar identity. If $\lambda\ne0$, the updated differences are
+not an opposing scalar shift, and the first assertion supplies a
+second common target distinguishing the products. Thus equality
+through length two forces $\lambda=0$. Conversely the displayed
+closed recursion proves sufficiency.
+
+In dimension $m=n=1$ put $s=U+V$. The equations reduce to
+\[
+ p'=p-\eta e s+\eta^2e^2p,\qquad
+ s'=(1+\eta^2e^2)s-4\eta ep.
+\]
+Equality of $p,s$ is closed, and the single-step condition
+forces equality of $s$.
+\end{proof}
+
+For $\max(m,n)>1$ the sufficient triple is precisely the block Gram
+of the stacked factors:
+\[
+ \begin{pmatrix}U&P\\P^\top&V\end{pmatrix}
+ =\begin{pmatrix}A\\B\end{pmatrix}
+  \begin{pmatrix}A\\B\end{pmatrix}^{\!\top}.
+\]
+Equality of such Gram matrices at fixed inner dimension $r$
+is equivalent to a common right orthogonal transformation.
+Indeed the linear map matching the corresponding rows preserves
+all inner products and all linear relations, hence is an isometry
+of row spans, extendible to an orthogonal map on $\R^r$.
+This includes rank-deficient factors.
+
+The quotient determines future optimization behavior without requiring
+a particular representative of the orthogonal class. Its storage
+size, precision, and update cost must still be compared with the
+original factors. It can be larger than the original representation
+when $r$ is small. A parameterization change can also alter the
+optimization rule itself; that is a different transformation family.
+
+\section{Scalar products at arbitrary depth}
+Let $d\ge2$, $w=(w_1,\ldots,w_d)\in\R^d$ and
+$p(w)=\prod_i w_i$. Use the simultaneous gradient update for
+$(p-y)^2/2$, with arbitrary real $y$ and step $\eta>0$ in a
+fixed nonempty allowed set. The observation is $p$ alone.
+\begin{theorem}\label{thm:depth}
+All states with at least two zero coordinates form one absorbing
+observation-equivalence class. Outside that class two states are
+equivalent for all future observations if and only if their products
+and the unordered multisets $\{w_i^2:1\le i\le d\}$ coincide.
+For nonzero products, one update with variable target suffices to
+identify this multiset; for exactly one zero, at most two updates
+are needed.
+\end{theorem}
+\begin{proof}
+If at least two coordinates vanish, every partial derivative of
+the product vanishes, so all future observations remain zero.
+For nonzero product let $c=\eta(p-y)p$. Each coordinate updates
+as $w_i'=w_i-c/w_i$ and
+\[
+ p'=p\prod_i(1-c/w_i^2).
+\]
+For fixed nonzero $\eta$, varying $y$ makes $c$ range over $\R$.
+Equality of the resulting polynomial in $c$ identifies the
+multiset of positive roots $w_i^2$, with multiplicity.
+If exactly one coordinate vanishes, choose $y\ne0$: the other
+coordinates are unchanged and the zero coordinate becomes
+$\eta y\prod_{j\ne i}w_j$. The new product is
+$p'=\eta y\prod_{j\ne i}w_j^2\ne0$, distinguishing it from
+the absorbing class. Apply the nonzero case after that step.
+The new squared coordinate equals $\eta y p'$, so deleting
+one copy of this known value from the successor multiset
+recovers the original nonzero squares.
+
+For sufficiency, states with the same product and squared
+multiset are related by a signed permutation with sign product
+one. For nonzero product this follows from equality of signs
+of the products; for a zero coordinate its sign can be chosen
+to enforce sign product one. Such a transformation is orthogonal
+and preserves the product, hence the Euclidean gradient update
+is equivariant under it for every target. Induction proves
+future equivalence.
+\end{proof}
+On the open ordered chamber $0<w_1<\cdots<w_d$, this behavioral
+equivalence is equality. Therefore a continuous exact sufficient
+encoding into $\R^k$ requires $k\ge d$, by invariance of domain
+(apply it to the encoding padded with zeros if $k<d$).
+Although the present observation is a single scalar, the
+family of future gradient observations can require full dimension.
+This is a topological dimension statement, not a bit lower bound
+without regularity assumptions. In particular it does not exclude
+discontinuous encodings or different admissible optimizers.
+
+\begin{proposition}[Finite polynomial horizon]
+Fix the dimensions of a real polynomial state space, a polynomial
+observation map and a polynomial update with finitely many real
+input coordinates ranging over a nonempty open subset of their
+Euclidean space. There exists a finite $H$ such that two states
+agree on every common input word if and only if they agree on all
+words of length at most $H$.
+\end{proposition}
+\begin{proof}
+Use two independent sets of state coordinates $x,y$. For each length
+$j$ and output coordinate, the observation difference after a common
+word is a polynomial in $x,y$ and the $j$ input tuples. Equality for
+every such tuple is equivalent to vanishing of every coefficient
+in the input variables, because a polynomial vanishing on a
+nonempty open set is zero. Let $I_H$ be the ideal of the real
+polynomial ring in $x,y$ generated by all these coefficients for
+lengths at most $H$. This is an ascending chain of ideals.
+The Hilbert basis theorem makes it eventually constant. At a
+stabilizing horizon, every later coefficient belongs to the ideal
+and hence vanishes whenever its generators vanish. The converse
+is immediate.
+\end{proof}
+This qualitative existence result applies to fixed-depth matrix
+products and simultaneous polynomial gradient updates, including
+singular factors. It gives no useful quantitative horizon bound.
+Finding that bound and describing the resulting quotient for
+matrix depth at least three are separate research questions.
+
+\section{Normalized aggregation and access}
+Let $p$ be any probability vector on a finite set and
+$S$ a nonempty selected subset of positive mass. Denote by $q$
+the conditional distribution $p(\cdot\mid S)$. For any scalar
+reader $f$ with values in $[0,1]$,
+\[
+ |\E_p f-\E_q f|\le p(S^c).
+\]
+The supremum over such readers equals $p(S^c)$, by the
+indicator of the omitted set. For vector readers of image diameter
+$D$ the triangle inequality after writing $p$ as a mixture of
+$q$ and the omitted conditional distribution gives the upper
+bound $D p(S^c)$. These are standard total-variation facts.
+They explain the need to identify the protected reader family
+before interpreting a selected aggregate as sufficient.
+
+We next isolate acquisition from aggregation in a simple
+entry-oracle model. Let $M$ rows and even $n=2m$ columns have
+unknown positive weights $W_{ij}$. The algorithm may query
+any entry at unit cost and receives its exact value. The
+column values $v_j$ are known, equal to zero on the first half
+and one on the second half. The desired output is
+$R_i(W)=\sum_j W_{ij}v_j/\sum_j W_{ij}$ for every row.
+Consider only the all-one matrix and matrices differing from it
+in one entry in the second half, with that entry equal to
+$1+\lambda$ for some specified $\lambda>0$.
+
+\begin{theorem}[Oracle acquisition bound]\label{thm:access}
+For $0\le\varepsilon<\lambda/[4(n+\lambda)]$, every deterministic
+algorithm guaranteeing error at most $\varepsilon$ on every row
+for every matrix in this promise class must make at least $Mm$
+distinct entry queries on the all-one matrix. Every randomized
+algorithm satisfying the simultaneous row guarantee with probability
+at least $1-\delta$ on each input, $0\le\delta<1/2$, must make
+at least $(1-2\delta)Mm$ expected distinct queries on that matrix.
+\end{theorem}
+\begin{proof}
+Baseline row readouts are $1/2$. A changed entry in a row
+makes its readout $(m+\lambda)/(n+\lambda)$, whose difference is
+$\lambda/[2(n+\lambda)]>2\varepsilon$. A deterministic baseline
+transcript that omits an eligible entry is identical on the
+corresponding changed matrix, so cannot be accurate on both.
+For randomization couple the two runs by the same random tape.
+For each eligible position $a$, on the baseline event of success
+and failure to probe $a$, the changed-input run has the same
+transcript and must fail. Thus
+$\Pr_0(\text{probe }a)\ge\Pr_0(\text{success})-\delta
+\ge1-2\delta$. Summing these probabilities over $Mm$ distinct
+positions gives the expected distinct-query bound.
+\end{proof}
+If $M=n$ and $\lambda$ is proportional to $n$, the necessary
+query count is quadratic even for a fixed sufficiently small
+constant error. This is an unconditional statement only in the
+unstructured entry-oracle model with all preprocessing queries
+charged. It does not imply a lower bound for explicit factored
+kernels, metric indexes, data-dependent input promises, or
+arithmetic operations on given low-dimensional vectors. Such
+models permit structural access not present here. Conversely,
+given a sparse selection the arithmetic needed to aggregate it
+does not count the cost of finding that selection.
+
+\section{Further work and verification}
+The exact quotient laws give a concrete test for proposed
+representations of learned functions: identify which subsequent
+transformations are required and whether the representation's
+fibers are congruences. A lower reconstruction loss or a small
+coordinate dimension alone does not establish this property.
+The oracle bound independently distinguishes information acquisition
+from storage and readout. Neither result asserts a speedup or
+a lower bound on the total cost of training a particular system.
+
+Priority remains unverified. Scalar algebraic components of
+Theorem~\ref{thm:gram} have accompanying Lean declarations;
+the general matrix, topological, and query arguments remain
+mathematical prose proofs pending full formalization and review.
+\begin{thebibliography}{9}
+\bibitem{zhao2025} B. Zhao, R. Walters, and R. Yu,
+Symmetry in neural network parameter spaces,
+\emph{Transactions on Machine Learning Research}, 2025.
+\bibitem{han2026} X. Han et al.,
+A survey of weight space learning: understanding, representation,
+and generation, arXiv:2603.10090, 2026.
+\end{thebibliography}
+\end{document}

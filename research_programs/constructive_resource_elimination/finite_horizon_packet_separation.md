@@ -169,3 +169,40 @@ the end-to-end lower proof. Finite Markov-chain decomposition, stationary
 probability rows and the finite linear algebra used here are standard;
 the claimed contribution is their assembly into the earlier sparse
 chart and a finite-horizon decision certificate.
+
+## 5. Generation-5 reader-specific refinement
+
+The later [reader-specific Poisson certificate](finite_reader_poisson_certificate.md)
+strengthens the proof-economy conclusion for a fixed decision event. Instead
+of bounding the complete class row in \(L^1\), it solves
+\((I-M_j)h_j=g_j-(\sigma_jg_j)\mathbf1\) and pairs the finite class residual
+directly with \(h_j\). The resulting bound
+\[
+ \left|b_Hg-\sum_j\beta_j\sigma_jg_j\right|
+ \le \frac{2X+\kappa(X+2)}H
+\]
+uses only the oscillations of the finite Poisson solutions. The final
+limsup-to-horizon contradiction therefore does not require the reverse-chain
+minimum edge, minimum stationary coordinate, or full total-variation packet
+estimate. The common stationary rows and class masses, sparse entropy
+alternative, source-model alignment and formal composition remain necessary.
+
+## 6. Global harmonic--Poisson compression
+
+The subsequent [global harmonic certificate](harmonic_poisson_reader_certificate.md)
+compresses the entire finite-horizon reader estimate further. Extend the
+stationary class reader means harmonically through the transient block to a
+column \(a\), and solve one global equation
+\((I-P)h=g-a\). Then
+
+\[
+ b_Hg-\Pi_g=\frac{(\xi-\mu_H)h}{H},
+ \qquad
+ |b_Hg-\Pi_g|\le\frac{\operatorname{osc}(h)}H.
+\]
+
+This eliminates the occupation-mass constant \(X\), aggregate class residuals,
+and class-mass deficit bounds from the final temporal contradiction. It does
+not reduce the current \(s-1\) affine feature budget: the chart still supplies
+the common scalar packet \(\Pi_g\), while each input law may use its own
+harmonic and Poisson columns.

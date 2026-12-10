@@ -1,0 +1,195 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "reconciliation_id":  "G5-REGISTRY-RECONCILIATION-0001",
+    "recorded_utc":  "2026-12-10T08:30:19.7792609Z",
+    "safe_base":  "a593918ee4777800c3ef3b11d7d964cba98f2f20",
+    "branch":  "research/b-g5-canonical-20261210",
+    "integration_scope":  "One isolated G5 worktree based on origin/main; pre-existing root main and all predecessor worktrees left untouched.",
+    "predecessor_preservation":  {
+                                     "snapshot_id":  "B5-PREDECESSOR-SNAPSHOT-0001",
+                                     "manifest_sha256":  "0a30dc3ed08e03b60b135c8b39ec7faf4a0403569e17813159207ea9e25ac295",
+                                     "source_head":  "7e4a89c36686be3a18d321a602ba2b2791c2c730",
+                                     "substantive_commit_replayed":  "98de454c6e7469c729654ae3690bf4daded28dda",
+                                     "dirty_files_preserved":  6,
+                                     "original_worktree_modified":  false
+                                 },
+    "problem_registry":  {
+                             "interpretation":  "The values 74, 80 and 84 are successive portfolio versions. They are not additive counts.",
+                             "versions":  [
+                                              {
+                                                  "label":  "public_origin_main_cut",
+                                                  "source":  "origin/main at safe base",
+                                                  "candidate_records":  97,
+                                                  "open_supported":  74,
+                                                  "stable_ids":  75,
+                                                  "sha256":  "e8078c15e306d86ec1b275d966b921a6315942f0e4c96bde3ff64e13d5b4adbc"
+                                              },
+                                              {
+                                                  "label":  "historical_batch_0004_baseline",
+                                                  "source":  "generation_4/admission_batch_0004.json and immutable backup",
+                                                  "candidate_records":  97,
+                                                  "open_supported":  74,
+                                                  "stable_ids":  75,
+                                                  "sha256":  "5148b6f04b30a99b85b7060c99bed58949cb2ced32246019e3541bb711bd429c",
+                                                  "note":  "Byte hash differs from the later public cut; the 97 candidate records in the final predecessor snapshot preserve the public candidate array exactly."
+                                              },
+                                              {
+                                                  "label":  "after_batch_0004",
+                                                  "candidate_records":  99,
+                                                  "open_supported":  76,
+                                                  "stable_ids":  77,
+                                                  "sha256":  "486402ab6ba8521523802225c4fc64136726ca798ed56ed1ed7f0494c1529558",
+                                                  "added_problem_ids":  [
+                                                                            "CSP-0076",
+                                                                            "CSP-0077"
+                                                                        ]
+                                              },
+                                              {
+                                                  "label":  "intermediate_80_cut_after_batch_0007",
+                                                  "candidate_records":  103,
+                                                  "open_supported":  80,
+                                                  "stable_ids":  81,
+                                                  "sha256":  "a494f278cf4597899af7c688b94175f1546962357b574c733b218adffb93811d",
+                                                  "added_problem_ids":  [
+                                                                            "CSP-0078",
+                                                                            "CSP-0079",
+                                                                            "CSP-0080",
+                                                                            "CSP-0081"
+                                                                        ]
+                                              },
+                                              {
+                                                  "label":  "immediate_84_cut_after_batch_0008",
+                                                  "candidate_records":  107,
+                                                  "open_supported":  84,
+                                                  "stable_ids":  85,
+                                                  "sha256":  "7d58af5961b866639caa7084f38602edebe3861f2283cf5c398ad18b20b4b5a5",
+                                                  "added_problem_ids":  [
+                                                                            "CSP-0082",
+                                                                            "CSP-0083",
+                                                                            "CSP-0084",
+                                                                            "CSP-0085"
+                                                                        ]
+                                              },
+                                              {
+                                                  "label":  "preserved_late_B4_snapshot",
+                                                  "candidate_records":  107,
+                                                  "open_supported":  84,
+                                                  "stable_ids":  85,
+                                                  "sha256":  "0379907f2488ea342589c9b7c8414161d4a305ee743f010ce0a1a3bd6d18733f",
+                                                  "note":  "Exact transferred dirty bytes after later metadata/provenance updates."
+                                              },
+                                              {
+                                                  "label":  "G5_canonical_worktree",
+                                                  "candidate_records":  107,
+                                                  "open_supported":  84,
+                                                  "stable_ids":  85,
+                                                  "sha256":  "4f0d7791a2d4f68f5d7f24e68ac36287cd72cc2b2f56cfd7bba6a15485c23118",
+                                                  "note":  "G5 writer/as-of metadata and CSP-0028 reader-Poisson evidence appended; no ID, source, result, debt or failure removed."
+                                              }
+                                          ],
+                             "semantic_preservation":  {
+                                                           "origin_main_candidate_records_preserved":  97,
+                                                           "origin_main_common_record_differences_before_G5_CSP0028_update":  0,
+                                                           "new_candidate_records":  10,
+                                                           "new_candidate_ids":  [
+                                                                                     "B4-PORT-009",
+                                                                                     "B4-PORT-010",
+                                                                                     "B4-PORT-011",
+                                                                                     "B4-PORT-012",
+                                                                                     "B4-PORT-013",
+                                                                                     "B4-PORT-014",
+                                                                                     "B4-PORT-015",
+                                                                                     "B4-PORT-016",
+                                                                                     "B4-PORT-017",
+                                                                                     "B4-PORT-018"
+                                                                                 ],
+                                                           "new_problem_ids":  [
+                                                                                   "CSP-0076",
+                                                                                   "CSP-0077",
+                                                                                   "CSP-0078",
+                                                                                   "CSP-0079",
+                                                                                   "CSP-0080",
+                                                                                   "CSP-0081",
+                                                                                   "CSP-0082",
+                                                                                   "CSP-0083",
+                                                                                   "CSP-0084",
+                                                                                   "CSP-0085"
+                                                                               ],
+                                                           "duplicate_candidate_ids":  0,
+                                                           "duplicate_problem_ids":  0,
+                                                           "unassigned_candidates":  22
+                                                       }
+                         },
+    "papers_registry":  {
+                            "origin_main_sha256":  "22f157d8c4360bd3b4be49c4a7368e297b38c1874bd22d5f70fdb5d7e64978c0",
+                            "historical_G4_audit_named_registry_sha256":  "150421c4eb54fc9e14d8ae1ed0d4510a253f8c405e1db7327e7f7eada8e7e294",
+                            "preserved_late_B4_snapshot_sha256":  "0a6b55395918135832e0a88ede2eb715a929049dfd70dc60580a48dc6db69a1b",
+                            "G5_canonical_worktree_sha256":  "56ff570ddd89a179c053137e7dac6ffa98dbe0ee3af6d323acb68ab5722b9f00",
+                            "records":  38,
+                            "unique_ids":  38,
+                            "matched_and_registered":  38,
+                            "edition_assets_checked":  83,
+                            "direct_validation_errors":  0,
+                            "maturity_preserved":  {
+                                                       "proof_state":  {
+                                                                           "UNKNOWN":  36,
+                                                                           "WORKING_PROOF":  2
+                                                                       },
+                                                       "lean_state":  {
+                                                                          "UNKNOWN":  37,
+                                                                          "PARTIAL":  1
+                                                                      },
+                                                       "mathematical_review_state":  {
+                                                                                         "UNKNOWN":  37,
+                                                                                         "PASSED_WITH_SCOPE":  1
+                                                                                     },
+                                                       "formal_review_state":  {
+                                                                                   "UNKNOWN":  38
+                                                                               },
+                                                       "prior_art_state":  {
+                                                                               "UNKNOWN":  37,
+                                                                               "PARTIAL":  1
+                                                                           },
+                                                       "external_status":  {
+                                                                               "UNKNOWN":  38
+                                                                           }
+                                                   },
+                            "provenance_debt":  "The exact registry bytes with SHA-256 150421... named by G4 audit 0004 were not among the six transferred dirty files. The later exact B4 snapshot 0a6b... is preserved, and G5 directly revalidated its 38 entries before changing only updated_utc.",
+                            "interpretation":  "MATCHED_AND_REGISTERED is an editorial/build state only and does not promote proof, Lean, review, priority, authorship, acceptance or external-publication status."
+                        },
+    "CSP_0028_contribution":  {
+                                  "path":  "research_programs/constructive_resource_elimination/finite_reader_poisson_certificate.md",
+                                  "status":  "WORKING_PROOF",
+                                  "theorem":  "|b_H g - Pi_g| \u003c= [2X + kappa(X+2)]/H for a fixed [0,1]-valued state reader, using class Poisson certificates.",
+                                  "gain":  "Removes full classwise L1 convergence, reverse-chain minimum-edge constants and minimum-stationary-mass factors from the final finite-horizon decision contradiction.",
+                                  "unchanged_claim":  "Same finite-n lower threshold S \u003e= (n-1)2^(-epsilon/w) and fixed-parameter Omega(n) route; no stronger asymptotic claim.",
+                                  "remaining_debts":  [
+                                                          "real-kernel reachable decomposition and stationary rows",
+                                                          "affine chart preservation",
+                                                          "sparse endpoint and entropy mixture",
+                                                          "exact BOS source-model composition",
+                                                          "independent mathematical review",
+                                                          "end-to-end formal verification",
+                                                          "priority clearance"
+                                                      ],
+                                  "lean_execution":  "NONE",
+                                  "source_sha256":  "2aa79dddc2e542671b18e1855d3c900edf353081bc30f3b0613c667de7e4375a"
+                              },
+    "validation":  {
+                       "receipt":  "generation_5/reconciliation_validation_0001.json",
+                       "receipt_sha256":  "dce195f83dd404aef25ee11fe970ab916e366c58ef3bc6d82bb651f0db686317",
+                       "status":  "PASS",
+                       "errors":  0,
+                       "script":  "generation_5/validate_reconciliation_0001.ps1",
+                       "script_sha256":  "68937519e97c1a1b406878c8eb5b4ba189dc001a07d3a04f75258f94ee3e58f0"
+                   },
+    "prohibitions_observed":  {
+                                  "external_models_invoked":  false,
+                                  "local_models_invoked":  false,
+                                  "lean_invoked":  false,
+                                  "system_configuration_changed":  false,
+                                  "compute_limits_changed":  false
+                              },
+    "conclusion":  "The canonical G5 worktree contains one reconciled 84/85/107 problem registry, all ten later stable IDs and their receipts, the 38-paper editorial inventory with scientific maturity unchanged, and a new scoped CSP-0028 mathematical refinement. Historical receipts, mismatches and provenance debts remain visible."
+}

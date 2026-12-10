@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Worst-Input Recovery by Bounded Quantitative Queries}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the finite transport formulation of randomized
+membership-query recovery to disjoint quantitative group tests.
+For arbitrary admissible cardinality layers the exact minimax
+success of a prescribed pool-size profile is a Hall-type ratio
+over the coefficient distribution of a product of short geometric
+polynomials. A stochastic-order argument gives equality in the
+universal adaptive transcript bound for unrestricted target sets
+when the domain size is at least \(q(2b-1)\), where \(q\) is
+the query cap and \(b\) the pool cap. The construction is
+nonadaptive and accounts for the different target layers.
+We also identify a high-sparsity regime where genuine OR queries
+give no advantage over individual tests. These are finite,
+specified-oracle laws, not bounds on general computation.
+\end{abstract}
+
+\section{Model and transport}
+The unknown set \(S\subseteq[N]\) has cardinality in a
+nonempty set \(A\subseteq\{0,\ldots,N\}\).
+A quantitative query on \(T\subseteq[N]\) returns
+\(|T\cap S|\). We consider exact recovery with a worst-case
+cap of \(q\) queries and a bound \(b\) on each pool size.
+Randomness and computation between queries are unrestricted;
+the objective is the minimum over allowed targets of the
+probability of correct output.
+Quantitative or additive group testing is an established
+search model; see Gebhard et al.~\cite{gebhard} for pooled-data
+reconstruction and asymptotic thresholds. We focus on this finite worst-input success
+criterion and do not claim novelty for the query type.
+
+Fix a disjoint-pool size profile \((b_1,\ldots,b_q)\)
+of nonnegative integers of total \(s=\sum_i b_i\le N\).
+Choose an ordered disjoint collection of pools uniformly
+from all such collections, leaving \(r=N-s\) unqueried
+positions. Let
+\[
+ a_\ell=[z^\ell]\prod_{i=1}^{q}(1+z+\cdots+z^{b_i})
+\]
+be the number of answer vectors with total count \(\ell\).
+A vector of total \(\ell\) is feasible on a target of
+size \(h\) exactly when \(0\le h-\ell\le r\).
+For a set \(B\subseteq A\) write
+\(J_B=\{\ell:\exists h\in B,\ 0\le\ell\le s,\
+0\le h-\ell\le r\}\).
+
+\begin{theorem}[Exact disjoint quantitative transport]\label{thm:transport}
+For this fixed uniform randomized disjoint-pool design,
+the optimal worst-input success is
+\[
+ p^*=\min_{\varnothing\ne B\subseteq A}
+       \frac{\sum_{\ell\in J_B}a_\ell}
+            {\sum_{h\in B}\binom Nh}.
+\]
+\end{theorem}
+\begin{proof}
+For any fixed collection of pools and deterministic
+decoder, it identifies at most one target per answer
+vector. For targets with sizes in \(B\), only vectors
+with total in \(J_B\) can occur. Averaging over the
+uniform distribution on these targets and then over
+the random pool collection and decoder gives the upper bound.
+
+For equality, after observing the counts \(j_i\) of
+total \(\ell\), sample a candidate cardinality \(h\)
+with probability \(w_{\ell h}\), supported on
+\(h\in A,0\le h-\ell\le r\). Within each pool guess a
+uniform subset of size \(j_i\), and within the
+unqueried positions guess a uniform subset of size
+\(h-\ell\), independently. For a true target of size
+\(h\), a specified count vector occurs with probability
+\[
+ \frac{\binom r{h-\ell}\prod_i\binom{b_i}{j_i}}{\binom Nh}.
+\]
+Given the counts and guessed correct size, the chance
+of guessing the exact target cancels every numerator
+factor. Thus the success probability is
+\(\sum_\ell a_\ell w_{\ell h}/\binom Nh\).
+The finite transport problem with left capacities
+\(a_\ell\), right demands \(p^*\binom Nh\), and the
+stated incidence relation is feasible by max-flow/min-cut:
+the necessary and sufficient cut inequalities are exactly
+the displayed ratios. Ignore answer totals with no
+allowed target, and distribute leftover left mass to
+any permitted neighbor so all other rows sum to one.
+This gives a randomized decoder attaining the bound.
+\end{proof}
+The same formula applies to a known size \(h\) by taking
+\(A=\{h\}\); then the numerator simply counts feasible
+answer vectors. The coefficient array and the transport
+can be computed by integer convolution and rational
+linear programming on at most \(N+1\) totals and
+\(N+1\) cardinalities. Their bit lengths are bounded
+in terms of \(N\) and \(q\log(b+1)\).
+This is a finite decoder construction, not a claim
+that arbitrary adaptive query optimization is efficient.
+
+\section{A regime with no adaptive advantage}
+\begin{theorem}
+Suppose every subset \(S\subseteq[N]\) is allowed, and
+\(b\ge1,q\ge1,N\ge q(2b-1)\). Among all adaptive
+randomized quantitative strategies with at most
+\(q\) pools of size at most \(b\), the exact worst-input
+minimax recovery probability is
+\[
+                             \boxed{(b+1)^q/2^N}.
+\]
+It is attained by \(q\) disjoint pools of size \(b\)
+and a nonadaptive design.
+\end{theorem}
+\begin{proof}
+Every deterministic adaptive tree has at most
+\((b+1)^q\) leaves because a query has at most
+\(b+1\) answers. Fixing a random seed and averaging
+over uniform targets proves the upper bound.
+
+For achievability let \(L\) be the sum of \(q\)
+independent random variables uniformly distributed
+on \(\{0,\ldots,b\}\). Let \(H\sim\operatorname{Bin}(N,1/2)\).
+The coefficient distribution of the prescribed
+disjoint pools is precisely
+\(\Pr(L=\ell)=a_\ell/(b+1)^q\).
+We claim \(L\le_{\rm st}H\le_{\rm st}L+(N-qb)\).
+
+To prove the first inequality, let
+\(V\sim\operatorname{Bin}(2b-1,1/2)\).
+Its probability masses on \(0,\ldots,b\)
+are nondecreasing (the two central masses coincide).
+For \(0\le j\le b\), the average of its first
+\(j+1\) probabilities is no greater than the average
+of its first \(b+1\) probabilities. Hence
+\[
+     \Pr(V\le j)\le (j+1)/(b+1).
+\]
+The right-hand side is the CDF of a uniform variable
+on \(\{0,\ldots,b\}\) there; outside this range the
+stochastic comparison is immediate. Therefore
+a uniform variable is stochastically no larger than \(V\).
+Couple \(q\) independent copies by independent quantiles,
+then add \(N-q(2b-1)\) independent fair Bernoulli variables.
+This proves \(L\le_{\rm st}H\).
+Both distributions are symmetric about half their
+respective maximum possible totals. Reflecting the
+first inequality under \(x\mapsto N-x\) proves
+\(H\le_{\rm st}L+N-qb\).
+
+Use one shared uniform quantile to couple \(L,H\).
+The stochastic inequalities ensure
+\(0\le H-L\le N-qb\) almost surely. Therefore the
+conditional probabilities \(w_{\ell h}=\Pr(H=h\mid L=\ell)\)
+are allowed transport weights. They satisfy
+\[
+ \sum_\ell a_\ell w_{\ell h}
+  =(b+1)^q\Pr(H=h)
+  =\frac{(b+1)^q}{2^N}\binom Nh.
+\]
+The explicit decoder in Theorem~\ref{thm:transport}
+gives precisely this success on every target.
+\end{proof}
+The numerical condition is sufficient, not claimed
+necessary. For other parameters the transport law
+still determines the nonadaptive disjoint optimum
+for each profile; overlap and adaptive choice can
+change the answer-vector geometry. In particular
+a count query with no unqueried positions may fail
+to equalize the success of different cardinality layers,
+so a transcript count alone is not an achievability proof.
+
+\section{An exact OR-query regime}
+For ordinary noiseless OR queries, retain the
+promise \(|S|\le k\), \(0\le k\le N\), with at most
+\(q\le N\) queries and any pool cap \(b\ge1\).
+If \(k\ge q\), the optimum over even adaptive
+randomized pooled strategies is
+\[
+                            2^q/\sum_{j=0}^k\binom Nj .
+\]
+The binary transcript bound gives the converse.
+Our earlier exact membership-query result gives
+\(\sum_{j=0}^{\min(k,q)}\binom qj/\sum_{j=0}^k\binom Nj\),
+which is exactly this value when \(k\ge q\).
+Thus in this regime pooling cannot improve the
+worst-input success probability under the stated
+fixed query cap. This conclusion does not apply
+to the sparse regimes \(k<q\), where the earlier
+first-positive bounds can be nontrivial.
+
+\section{Resource and novelty scope}
+The quantitative oracle returns more than one bit
+per query and can itself require reading every
+queried position. Counting queries is therefore
+not a lower bound on, or an exact measure of,
+implementation work. In the disjoint design exactly
+\(qb\) positions belong to the pools, and the
+transport decoder needs access to their addresses,
+random choices and integer counts. The theorem
+does not remove these resources. It distinguishes
+an attainable information bound from the separate
+problem of realizing the oracle efficiently on a
+structured object.
+Classical counting, stochastic order and transport
+duality are not claimed new. The formulas and
+parameter regime above are working proofs;
+full search-theoretic precedence comparison and
+independent priority review remain pending. A scoped independent
+mathematical review of the transport, stochastic coupling and OR
+arguments found no counterexample; this is not a precedence audit.
+\begin{thebibliography}{9}
+\bibitem{gebhard} O. Gebhard, M. Hahn-Klimroth, D. Kaaser, P. Loick.
+Information-theoretic and algorithmic aspects of parallel and
+distributed reconstruction from pooled data. Journal of Parallel
+and Distributed Computing 180 (2023), 104718.
+\end{thebibliography}
+\end{document}
