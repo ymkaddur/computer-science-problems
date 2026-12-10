@@ -48,26 +48,26 @@ theorem represented_representative
   system.represented_congr (system.representative_equivalent candidate)
 
 /-- Add a direct factor verifier to the checked saturation/minimum interface. -/
-structure VerifiedSaturatedWidthSystem extends SaturatedWidthSystem where
-  validFactor : {width : Nat} → Factor width → Prop
-  constructed_valid : {width : Nat} → (lift : Lift width) →
-    validFactor
-      (constructedFactor toSaturatedWidthSystem lift)
+structure VerifiedSaturatedWidthSystem where
+  base : SaturatedWidthSystem
+  validFactor : {width : Nat} → base.Factor width → Prop
+  constructed_valid : {width : Nat} → (lift : base.Lift width) →
+    validFactor (constructedFactor base lift)
 
 /-- A least represented compatible lift yields an explicitly verified
 least-width factor. -/
 theorem minimumVerifiedConstructedFactor
     (system : VerifiedSaturatedWidthSystem)
-    (width : Nat) (selected : system.Lift width)
-    (minimalLift : ∀ other, system.Lift other → width ≤ other) :
-    ∃ factor : system.Factor width,
+    (width : Nat) (selected : system.base.Lift width)
+    (minimalLift : ∀ other, system.base.Lift other → width ≤ other) :
+    ∃ factor : system.base.Factor width,
       system.validFactor factor ∧
-      ∀ other, system.Factor other → width ≤ other := by
-  let factor := constructedFactor system.toSaturatedWidthSystem selected
+      ∀ other, system.base.Factor other → width ≤ other := by
+  let factor := constructedFactor system.base selected
   refine ⟨factor, system.constructed_valid selected, ?_⟩
   intro other otherFactor
   exact minimalLift other
-    (system.toSaturatedWidthSystem.factorToLift otherFactor)
+    (system.base.factorToLift otherFactor)
 
 end Scientific.Algebra.ConstructivePipelineContract
 
