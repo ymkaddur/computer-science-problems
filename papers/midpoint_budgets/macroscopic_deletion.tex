@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The Macroscopic Deletion Regime and the Zero-Budget Threshold for Midpoint Potentials}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the deletion--potential law for the planar
+unthinned blocks of Elsholtz--Roth beyond
+the small absolute deletion fraction in the earlier proof.
+For every fixed positive retained density, the normalized
+potential budget is comparable to \(Q^2/(Q+D)\) throughout
+the feasible deletion range, with a lower constant depending
+on retained density. In particular a positive-density
+subgrid cannot have vanishing normalized budget. A zero-budget
+threshold requires deleting a fraction tending to one.
+The latter statements use the classical three-term
+progression density theorem, and do not improve the
+unrestricted extremal asymptotic.
+\end{abstract}
+\section{Definitions and earlier theorem}
+Let \(E(\gamma)\), \(1/4\le\gamma\le1/2\), be the
+unthinned block in the unit square with vertical level
+\(s<3/4\). For \(s<1/4\) its horizontal restriction is
+\(\bar u<\min(1/4,s+1/2-\gamma)\), where
+\(\bar u=u\bmod (1/2)\) in \([0,1/2)\).
+For \(s\ge1/4\) the restriction is
+\(\max(0,s-\gamma)\le u<1/2\).
+Use the grid \(G_Q=E(\gamma)\cap Q^{-1}\mathbb Z^2\)
+and the same modular midpoint and ordinary representative
+Euclidean distance conventions as the earlier notes.
+Write \(M_\eta(Q,D,\gamma)\) for the least oscillation
+of a real potential after at most \(D\) arbitrary deletions,
+with midpoint inequality
+\(f(x)+f(z)-2f(y)\ge\|x-z\|^2-\eta\).
+The packing theorem in the accompanying discrete deletion note gives, for \(Q\ge1920\),
+\(D\le c_0 Q^2,\ c_0=1/230400\), and \(0\le\eta<1/16\),
+\[
+ M_\eta\ge \frac{(1/16-\eta)Q^2}{230400(D+Q)},
+ \qquad M_0\le29\,\frac{Q^2}{D+Q}.
+ \tag{1}
+\]
+Here we retain the same definitions and extend the lower
+bound using a different mechanism, rather than extrapolating
+the packing beyond its parameter range.
+
+\section{A density-to-budget bound on arbitrary grids}
+Let \(r_3(L)\) denote the maximum size of a subset of
+\([L]\) with no ordinary nontrivial three-term progression.
+\begin{theorem}\label{density}
+Suppose \(S\subseteq Q^{-1}\mathbb Z^2\cap[0,1)^2\),
+\(|S|\ge\alpha Q^2\), where \(0<\alpha\le1\).
+Let \(L\ge3\) satisfy \(r_3(L)<\alpha L\) and \(Q\ge4L\).
+Then any modular midpoint potential on \(S\) with slack
+\(\eta\) has oscillation at least
+\[
+ \max\left(0,\frac1{8L^2}-\frac{\eta}{2}\right).
+\]
+\end{theorem}
+\begin{proof}
+There is a horizontal grid row with at least \(\alpha Q\)
+occupied sites. In that row work with horizontal integer
+coordinates modulo \(Q\), and set \(d=\lfloor Q/(2L)\rfloor\).
+For a uniformly translated length-\(L\) modular progression
+\(a,a+d,\ldots,a+(L-1)d\), the expected number of occupied
+sites is at least \(\alpha L\). Its sites are distinct
+since \(d>0\) and \((L-1)d<Q\).
+Some translate therefore contains more than \(r_3(L)\)
+occupied sites, so their indices contain an ordinary
+three-term progression of positive step \(k\).
+The resulting three sites in the row form a modular midpoint
+triple. The cyclic separation of its endpoints is \(2kd\)
+because \(2kd\le(L-1)d<Q/2\).
+Their ordinary representative distance in normalized
+coordinates is at least \(2d/Q\ge1/(2L)\).
+The midpoint inequality bounds this squared distance minus
+\(\eta\) by twice the oscillation. This proves the claim.
+\end{proof}
+Roth's theorem \cite{Roth} guarantees a finite such \(L\)
+for every fixed \(\alpha>0\); no particular current
+quantitative form of Roth's theorem is required.
+
+\begin{corollary}[Full positive-density regime]\label{global}
+Fix \(\alpha>0\). Uniformly in \(\gamma\in[1/4,1/2]\)
+and integers \(D\) with \(|G_Q|-D\ge\alpha Q^2\),
+as \(Q\) tends to infinity,
+\[
+ M_0(Q,D,\gamma)\asymp_\alpha\frac{Q^2}{D+Q}.
+\]
+The same holds for slack \(1/Q^2\). In integer coordinates,
+the minimum range of an integer potential is
+\(\asymp_\alpha Q^4/(D+Q)\) with either exact or unit slack.
+\end{corollary}
+\begin{proof}
+For \(D\le c_0Q^2\), use (1). For \(D>c_0Q^2\),
+Theorem~\ref{density} supplies a lower bound \(1/(16L^2)\)
+for all sufficiently large \(Q\) and both stated slacks.
+Since \(Q^2/(D+Q)\le1/c_0\), this is at least
+\(c_0/(16L^2)\) times that ratio.
+
+The upper-bound row deletion from the discrete deletion note does not rely
+on the small-deletion assumption: put
+\(t=\lfloor D/(2Q)\rfloor\), \(r=\lceil Q/4\rceil\),
+delete rows \(r-t,\ldots,r+t-1\), and put
+\(\sigma=(r-1/2)/Q,\ d=(t+1/2)/Q\).
+Only existing rows are deleted, so the cost is at most
+\(2tQ\le D\). The earlier exact gap-potential inequality
+on surviving points holds whenever the low and high
+levels lie respectively at most \(\sigma-d\) and at least
+\(\sigma+d\), including when one zone is absent.
+Its explicit potential has range at most
+\(6Q\sigma/(t+1/2)+2\le27 Q^2/(D+Q)+2\).
+As \(D\le Q^2\), this is at most \(31Q^2/(D+Q)\).
+No nonempty-set issue arises under the retained density
+hypothesis. Integer-coordinate lower bounds follow by
+normalization. For the upper bound multiply the exact real
+potential by \(2Q^2\) and round down, as in the discrete deletion note:
+for distinct integer endpoints the gap before rounding
+is at least twice their squared integer distance, while
+rounding loses strictly less than two units; equal endpoints
+are handled by monotonicity of rounding.
+\end{proof}
+
+\section{Zero budget}
+Let \(A_{\rm mod}(G_Q)\) denote the maximum size of a subset
+with no modular midpoint triple with distinct endpoints.
+The exact minimum number of deletions required for zero
+normalized potential range is
+\[
+ D_{\rm zero}(Q,\gamma)=|G_Q|-A_{\rm mod}(G_Q).
+\]
+Indeed a constant potential is feasible exactly when no
+positive squared-distance constraint remains. Moreover
+\[
+ A_{\rm mod}(G_Q)\le Q\,r_3(Q).
+\]
+On each horizontal row, ordinary three-term progressions
+are among the modular midpoint triples, so at most
+\(r_3(Q)\) sites can be kept there. The same row bound applies
+to a zero-range integer potential with unit slack:
+a nontrivial ordinary triple has squared integer endpoint
+distance at least four, exceeding the slack.
+
+Uniformly in \(\gamma\), the block contains the rectangle
+\([1/8,1/4]\times[1/4,3/8]\).
+For \(Q\ge16\) its grid count is at least
+\((Q/8-1)^2\ge Q^2/256\). Roth's theorem now gives
+\[
+ \frac{D_{\rm zero}(Q,\gamma)}{|G_Q|}\longrightarrow1.
+\]
+The analogous limit holds for the integer unit-slack
+zero-budget threshold. This does not identify the exact
+near-zero-density transition or the maximum modular
+progression-free subset of the block. The all-density
+statement in Corollary~\ref{global} deliberately fixes
+a positive retained density; allowing it to tend to zero
+would require quantitative control of \(r_3(L)\) and may
+change the optimal rate.
+
+
+\section{No-carry equivalence at zero budget}
+The row bound in the preceding section is not the only
+connection with the ordinary interval extremal function.
+Here we compare two-dimensional modular avoidance with
+one-dimensional avoidance at the full grid cardinality.
+
+\begin{theorem}\label{zeroequiv}
+Uniformly for \(1/4\le\gamma\le1/2\) and sufficiently large \(Q\),
+\[
+ A_{\rm mod}(G_Q)\asymp r_3(Q^2).
+\]
+The same order holds for the maximum retained cardinality
+of a zero-range integer potential with unit slack.
+More generally, on the full \(d\)-dimensional denominator-\(Q\)
+grid the corresponding maximum is \(\asymp_d r_3(Q^d)\);
+the lower bound remains valid, with a constant depending on
+the box, in any domain containing an axis-aligned box of
+positive side length independent of \(Q\).
+\end{theorem}
+\begin{proof}
+For the upper bound partition each integer coordinate
+\([0,Q-1]\) into two consecutive intervals of lengths at most
+\(\lceil Q/2\rceil\). In each of the \(2^d\) boxes, translate
+the lower corner to zero and encode its points by
+\[
+ \Phi(x_0,\ldots,x_{d-1})=\sum_{i=0}^{d-1}Q^i x_i.
+\]
+This is an injection into \([0,Q^d-1]\).
+If three encoded points satisfy an ordinary midpoint equality,
+the lowest-coordinate second difference is divisible by \(Q\)
+and has absolute value at most
+\(2(\lceil Q/2\rceil-1)<Q\). It vanishes. Divide by \(Q\)
+and repeat to see that every coordinate second difference
+vanishes. Thus an ordinary nontrivial progression in the image
+would give a modular triple with distinct endpoints.
+It would also have integer squared endpoint distance at least
+four, so cannot occur under a constant unit-slack integer
+potential. Each box therefore contains at most \(r_3(Q^d)\)
+retained points. Summing proves the upper bound.
+
+For the lower bound choose a grid cube of side length
+\(L=\lfloor cQ\rfloor\) in the given domain for sufficiently
+small fixed \(c>0\) (in the displayed rectangle of \(E(\gamma)\)
+one may take \(L=\lfloor Q/8\rfloor\)).
+For a free subset of \([0,L^d-1]\), take its base-\(L\)
+digit vectors and translate them into the cube. Any modular
+midpoint equality there is ordinary coordinatewise because
+each second difference has absolute value below \(Q\).
+Applying the base-\(L\) map would give an ordinary nontrivial
+three-term progression of the encoded numbers, impossible.
+Hence at least \(r_3(L^d)\) points can be retained with zero
+budget even without slack. Partitioning \([Q^d]\) into
+intervals of length at most \(L^d\) gives
+\(r_3(Q^d)\le\lceil Q^d/L^d\rceil r_3(L^d)\).
+The ceiling is uniformly bounded for fixed \(d,c\).
+This proves all order comparisons.
+\end{proof}
+
+A quantitative extension is available at small positive budgets.
+Let a set of grid points in dimension \(d\) admit a real
+potential of oscillation at most \(M\), with slack \(\eta\).
+For any positive integer \(q\le Q\) such that
+\(4q^2/Q^2>2M+\eta\), partition each coordinate into its
+residue classes modulo \(q\). In each product class write
+the coordinates as \(a_i+q x_i\) and put
+\(L=\lceil Q/q\rceil\). The rescaled coordinates lie in
+\([0,L-1]^d\). Use the no-carry integer encoding with base
+\(2L\), which is injective and lies in \([0,(2L)^d-1]\).
+An ordinary nontrivial progression of encoded points would
+give an ordinary coordinatewise progression, with endpoint
+squared distance in normalized coordinates at least
+\(4q^2/Q^2\). The potential inequality forbids it.
+Consequently
+\[
+ |S|\le q^d r_3((2\lceil Q/q\rceil)^d).
+\]
+At \(M=\eta=0\) take \(q=1\), giving the same order as
+Theorem~\ref{zeroequiv}. For vanishing \(M,\eta\) choose a
+stride just above \(Q\sqrt{2M+\eta}/2\), with a minimum
+of one. As \(Q\) grows, the resulting bound implies vanishing
+retained density by Roth's theorem. This makes the dependence
+on the extremal function explicit rather than invoking a
+fixed-density constant. It is an upper bound on retention,
+not a matching law throughout the small positive-budget regime.
+
+These comparisons are order equivalences with unspecified
+dimension-dependent constants, not asymptotic equivalents
+of \(r_3\) or new estimates of that extremal function itself.
+They clarify that the near-zero regime involves the full
+two-dimensional cardinality \(Q^2\), not merely a row of
+length \(Q\).
+
+\section{Limits and relation to Erd\H{o}s 142}
+The new lower bound works for any grid subset of positive
+density, independently of the block geometry. The upper
+bound retains the special geometry of \(E(\gamma)\).
+The conjunction of this density argument and the small-loss
+packing result is the extension here. The exact zero
+threshold is a finite extremal quantity in a modular
+two-dimensional domain; it is not the ordinary interval
+quantity in Erd\H{o}s Problem 142. In particular the
+proof invokes an existing density theorem about \(r_3\)
+and cannot be presented as a stronger independent upper
+bound on \(r_3\). Higher-dimensional lifts, vanishing
+retained density, and exact leading constants remain open
+within this programme.
+\begin{thebibliography}{9}
+\bibitem{Roth} K. F. Roth, On certain sets of integers,
+J. London Math. Soc. 28 (1953), 104--109.
+\bibitem{ER} C. Elsholtz and A. Roth,
+\emph{A tower of reducible sets and new lower bounds for
+three-term progression-free sets}, arXiv:2611.40206v1, 2026.
+\end{thebibliography}
+\end{document}

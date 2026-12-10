@@ -1,0 +1,1391 @@
+[
+  {
+    "m": 14,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          20
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 15,
+    "pairs": 2,
+    "zero_rows": 0,
+    "nonzero_rows": 2,
+    "unit_pivots": 2,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        1,
+        [
+          "suffix",
+          20
+        ]
+      ],
+      [
+        0,
+        [
+          "suffix",
+          22
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 16,
+    "pairs": 2,
+    "zero_rows": 1,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [
+      [
+        [
+          1,
+          2,
+          4,
+          5,
+          12,
+          13,
+          15,
+          16
+        ],
+        [
+          1,
+          2,
+          5,
+          6,
+          12,
+          13,
+          15,
+          16
+        ]
+      ]
+    ],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          20
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 17,
+    "pairs": 2,
+    "zero_rows": 1,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [
+      [
+        [
+          1,
+          2,
+          4,
+          5,
+          13,
+          14,
+          16,
+          17
+        ],
+        [
+          1,
+          2,
+          5,
+          6,
+          13,
+          14,
+          16,
+          17
+        ]
+      ]
+    ],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          22
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 18,
+    "pairs": 1,
+    "zero_rows": 1,
+    "nonzero_rows": 0,
+    "unit_pivots": 0,
+    "complete_smith": true,
+    "zero_pairs": [
+      [
+        [
+          1,
+          2,
+          4,
+          5,
+          14,
+          15,
+          17,
+          18
+        ],
+        [
+          1,
+          2,
+          5,
+          6,
+          14,
+          15,
+          17,
+          18
+        ]
+      ]
+    ],
+    "pivots": []
+  },
+  {
+    "m": 19,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          24
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 20,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          26
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 21,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          28
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 22,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          30
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 23,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          32
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 24,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          34
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 25,
+    "pairs": 2,
+    "zero_rows": 0,
+    "nonzero_rows": 2,
+    "unit_pivots": 2,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          36
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          30,
+          54
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 26,
+    "pairs": 2,
+    "zero_rows": 0,
+    "nonzero_rows": 2,
+    "unit_pivots": 2,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          38
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          32,
+          58
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 27,
+    "pairs": 4,
+    "zero_rows": 0,
+    "nonzero_rows": 4,
+    "unit_pivots": 4,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        1,
+        [
+          "suffix",
+          32
+        ]
+      ],
+      [
+        0,
+        [
+          "suffix",
+          40
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          32,
+          58
+        ]
+      ],
+      [
+        3,
+        [
+          "suffix",
+          34,
+          40
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 28,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          33,
+          60
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 29,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          34,
+          62
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 30,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          35,
+          64
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 31,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          36,
+          66
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 32,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          37,
+          68
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 33,
+    "pairs": 1,
+    "zero_rows": 0,
+    "nonzero_rows": 1,
+    "unit_pivots": 1,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          38,
+          70
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 34,
+    "pairs": 3,
+    "zero_rows": 0,
+    "nonzero_rows": 3,
+    "unit_pivots": 3,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          39,
+          72
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          42,
+          78
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          50,
+          94
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 35,
+    "pairs": 4,
+    "zero_rows": 0,
+    "nonzero_rows": 4,
+    "unit_pivots": 4,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          40,
+          74
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          42,
+          78
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          52,
+          98
+        ]
+      ],
+      [
+        3,
+        [
+          "suffix",
+          40,
+          43,
+          74
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 36,
+    "pairs": 3,
+    "zero_rows": 0,
+    "nonzero_rows": 3,
+    "unit_pivots": 3,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          41,
+          76
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          48,
+          90
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          53,
+          100
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 37,
+    "pairs": 3,
+    "zero_rows": 0,
+    "nonzero_rows": 3,
+    "unit_pivots": 3,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          42,
+          78
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          50,
+          94
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          55,
+          104
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 38,
+    "pairs": 4,
+    "zero_rows": 0,
+    "nonzero_rows": 4,
+    "unit_pivots": 4,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        0,
+        [
+          "suffix",
+          43,
+          80
+        ]
+      ],
+      [
+        3,
+        [
+          "suffix",
+          51,
+          96
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          52,
+          98
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          43,
+          46,
+          80
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 39,
+    "pairs": 5,
+    "zero_rows": 0,
+    "nonzero_rows": 5,
+    "unit_pivots": 5,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        1,
+        [
+          "suffix",
+          54
+        ]
+      ],
+      [
+        0,
+        [
+          "suffix",
+          44,
+          82
+        ]
+      ],
+      [
+        4,
+        [
+          "suffix",
+          53,
+          100
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          54,
+          102
+        ]
+      ],
+      [
+        3,
+        [
+          "suffix",
+          44,
+          47,
+          82
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 40,
+    "pairs": 9,
+    "zero_rows": 0,
+    "nonzero_rows": 9,
+    "unit_pivots": 9,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        4,
+        [
+          "suffix",
+          54
+        ]
+      ],
+      [
+        3,
+        [
+          "suffix",
+          56
+        ]
+      ],
+      [
+        6,
+        [
+          "suffix",
+          45,
+          56
+        ]
+      ],
+      [
+        0,
+        [
+          "suffix",
+          45,
+          84
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          54,
+          102
+        ]
+      ],
+      [
+        8,
+        [
+          "suffix",
+          55,
+          104
+        ]
+      ],
+      [
+        5,
+        [
+          "suffix",
+          56,
+          106
+        ]
+      ],
+      [
+        7,
+        [
+          "suffix",
+          45,
+          48,
+          84
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          45,
+          84,
+          153
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 41,
+    "pairs": 12,
+    "zero_rows": 0,
+    "nonzero_rows": 12,
+    "unit_pivots": 12,
+    "complete_smith": true,
+    "zero_pairs": [],
+    "pivots": [
+      [
+        6,
+        [
+          "suffix",
+          54
+        ]
+      ],
+      [
+        5,
+        [
+          "suffix",
+          56
+        ]
+      ],
+      [
+        4,
+        [
+          "suffix",
+          58
+        ]
+      ],
+      [
+        0,
+        [
+          "suffix",
+          46,
+          86
+        ]
+      ],
+      [
+        8,
+        [
+          "suffix",
+          47,
+          58
+        ]
+      ],
+      [
+        3,
+        [
+          "suffix",
+          48,
+          90
+        ]
+      ],
+      [
+        11,
+        [
+          "suffix",
+          51,
+          96
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          56,
+          106
+        ]
+      ],
+      [
+        10,
+        [
+          "suffix",
+          57,
+          108
+        ]
+      ],
+      [
+        7,
+        [
+          "suffix",
+          58,
+          110
+        ]
+      ],
+      [
+        9,
+        [
+          "suffix",
+          46,
+          49,
+          86
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          46,
+          86,
+          157
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 42,
+    "pairs": 20,
+    "zero_rows": 1,
+    "nonzero_rows": 19,
+    "unit_pivots": 19,
+    "complete_smith": true,
+    "zero_pairs": [
+      [
+        [
+          1,
+          2,
+          4,
+          5,
+          12,
+          14,
+          15,
+          30,
+          31,
+          33,
+          38,
+          39,
+          41,
+          42
+        ],
+        [
+          1,
+          2,
+          5,
+          6,
+          12,
+          14,
+          15,
+          30,
+          31,
+          33,
+          38,
+          39,
+          41,
+          42
+        ]
+      ]
+    ],
+    "pivots": [
+      [
+        9,
+        [
+          "suffix",
+          56
+        ]
+      ],
+      [
+        6,
+        [
+          "suffix",
+          58
+        ]
+      ],
+      [
+        7,
+        [
+          "suffix",
+          60
+        ]
+      ],
+      [
+        10,
+        [
+          "suffix",
+          47,
+          58
+        ]
+      ],
+      [
+        0,
+        [
+          "suffix",
+          47,
+          88
+        ]
+      ],
+      [
+        11,
+        [
+          "suffix",
+          48,
+          60
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          48,
+          90
+        ]
+      ],
+      [
+        13,
+        [
+          "suffix",
+          49,
+          58
+        ]
+      ],
+      [
+        5,
+        [
+          "suffix",
+          49,
+          92
+        ]
+      ],
+      [
+        8,
+        [
+          "suffix",
+          50,
+          94
+        ]
+      ],
+      [
+        18,
+        [
+          "suffix",
+          53,
+          58
+        ]
+      ],
+      [
+        16,
+        [
+          "suffix",
+          53,
+          100
+        ]
+      ],
+      [
+        17,
+        [
+          "suffix",
+          54,
+          58
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          57,
+          108
+        ]
+      ],
+      [
+        4,
+        [
+          "suffix",
+          58,
+          110
+        ]
+      ],
+      [
+        15,
+        [
+          "suffix",
+          59,
+          112
+        ]
+      ],
+      [
+        12,
+        [
+          "suffix",
+          60,
+          114
+        ]
+      ],
+      [
+        14,
+        [
+          "suffix",
+          47,
+          50,
+          88
+        ]
+      ],
+      [
+        3,
+        [
+          "suffix",
+          47,
+          88,
+          161
+        ]
+      ]
+    ]
+  },
+  {
+    "m": 43,
+    "pairs": 31,
+    "zero_rows": 1,
+    "nonzero_rows": 30,
+    "unit_pivots": 30,
+    "complete_smith": true,
+    "zero_pairs": [
+      [
+        [
+          1,
+          2,
+          4,
+          5,
+          12,
+          14,
+          15,
+          30,
+          31,
+          33,
+          34,
+          39,
+          40,
+          42,
+          43
+        ],
+        [
+          1,
+          2,
+          5,
+          6,
+          12,
+          14,
+          15,
+          30,
+          31,
+          33,
+          34,
+          39,
+          40,
+          42,
+          43
+        ]
+      ]
+    ],
+    "pivots": [
+      [
+        19,
+        [
+          "suffix",
+          56
+        ]
+      ],
+      [
+        7,
+        [
+          "suffix",
+          58
+        ]
+      ],
+      [
+        6,
+        [
+          "suffix",
+          60
+        ]
+      ],
+      [
+        8,
+        [
+          "suffix",
+          62
+        ]
+      ],
+      [
+        11,
+        [
+          "suffix",
+          48,
+          60
+        ]
+      ],
+      [
+        0,
+        [
+          "suffix",
+          48,
+          90
+        ]
+      ],
+      [
+        15,
+        [
+          "suffix",
+          49,
+          60
+        ]
+      ],
+      [
+        12,
+        [
+          "suffix",
+          49,
+          62
+        ]
+      ],
+      [
+        14,
+        [
+          "suffix",
+          49,
+          92
+        ]
+      ],
+      [
+        4,
+        [
+          "suffix",
+          50,
+          94
+        ]
+      ],
+      [
+        16,
+        [
+          "suffix",
+          51,
+          58
+        ]
+      ],
+      [
+        5,
+        [
+          "suffix",
+          51,
+          96
+        ]
+      ],
+      [
+        25,
+        [
+          "suffix",
+          52,
+          60
+        ]
+      ],
+      [
+        27,
+        [
+          "suffix",
+          52,
+          98
+        ]
+      ],
+      [
+        13,
+        [
+          "suffix",
+          53,
+          100
+        ]
+      ],
+      [
+        22,
+        [
+          "suffix",
+          54,
+          102
+        ]
+      ],
+      [
+        28,
+        [
+          "suffix",
+          55,
+          58
+        ]
+      ],
+      [
+        26,
+        [
+          "suffix",
+          55,
+          60
+        ]
+      ],
+      [
+        24,
+        [
+          "suffix",
+          55,
+          104
+        ]
+      ],
+      [
+        29,
+        [
+          "suffix",
+          56,
+          58
+        ]
+      ],
+      [
+        20,
+        [
+          "suffix",
+          58,
+          99
+        ]
+      ],
+      [
+        10,
+        [
+          "suffix",
+          58,
+          100
+        ]
+      ],
+      [
+        1,
+        [
+          "suffix",
+          59,
+          112
+        ]
+      ],
+      [
+        9,
+        [
+          "suffix",
+          60,
+          104
+        ]
+      ],
+      [
+        3,
+        [
+          "suffix",
+          60,
+          114
+        ]
+      ],
+      [
+        18,
+        [
+          "suffix",
+          61,
+          62
+        ]
+      ],
+      [
+        23,
+        [
+          "suffix",
+          61,
+          116
+        ]
+      ],
+      [
+        17,
+        [
+          "suffix",
+          62,
+          118
+        ]
+      ],
+      [
+        21,
+        [
+          "suffix",
+          48,
+          51,
+          90
+        ]
+      ],
+      [
+        2,
+        [
+          "suffix",
+          48,
+          90,
+          165
+        ]
+      ]
+    ]
+  }
+]

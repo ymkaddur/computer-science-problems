@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Envelope Factorization of Canonical Potentials: Eliminating Product Optimization}
+\author{Researcher D (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace the finite splitting-tree proof of budget tensorization
+by a direct order-theoretic envelope argument. For arbitrary
+nonempty domains and real finite-arity stochastic splitting
+rules with finite costs, the bounded potential budget is attained
+when finite. The feasible normalized potentials have a greatest
+element for every feasible budget. For products containing
+one-coordinate rules and allowing any joint splitting laws with
+valid marginals and additive costs, the greatest potential at
+the optimal budget is exactly the sum of the greatest factor
+potentials. This is a pointwise factorization, stronger than
+additivity of the minimum oscillation. The result eliminates
+the need to construct or optimize a global potential over the
+product; it does not eliminate factor optimization or evaluation
+of the requested output. Uniform nonadditive slack can invalidate
+exact additivity, even in a two-state splitting system.
+\end{abstract}
+
+\section{General rule systems and feasible envelopes}
+Let \(X\ne\varnothing\). A rule consists of a parent \(y\in X\),
+a finitely supported probability measure \(\mu\) on \(X\),
+and a finite real cost \(c\). A real-valued potential satisfies
+\[
+ \int f\,d\mu-f(y)\ge c
+ \tag{1}
+\]
+for every specified rule. No topology or measurability on \(X\)
+is needed; integrals here are finite weighted sums.
+The binary midpoint inequality \(f(x)+f(z)-2f(y)\ge d\)
+corresponds to \(\mu=(\delta_x+\delta_z)/2,c=d/2\).
+The trivial rule \((y,\delta_y,0)\) is harmless and may
+always be included.
+
+For real \(b\ge0\), let
+\[
+ \begin{aligned}
+ \mathcal F_b(X)&=\{f:X\to[0,b]:f\text{ satisfies (1)}\},\\
+ B_X&=\inf\{b\ge0:\mathcal F_b(X)\ne\varnothing\},
+ \end{aligned}
+\]
+with \(B_X=+\infty\) if the set is empty.
+Translation of a bounded potential by minus its infimum
+does not change (1); hence \(B_X\) is exactly the minimum
+oscillation infimum, not a modified constraint.
+
+\begin{theorem}[Greatest normalized potential]
+If \(B_X<\infty\), then \(\mathcal F_{B_X}(X)\) is nonempty.
+For every \(b\ge B_X\), there is a greatest element
+\(F_b^X\) of \(\mathcal F_b(X)\) in pointwise order, and
+\[
+ F_b^X=F_{B_X}^X+(b-B_X).
+ \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+Whenever \(\mathcal F_b(X)\ne\varnothing\), its pointwise
+supremum \(F_b^X\) lies in \([0,b]\). For each \(f\) in
+that family and each rule, positivity of the probabilities
+implies
+\[
+ f(y)+c\le\int f\,d\mu\le\int F_b^X\,d\mu .
+\]
+Taking the supremum over \(f\) proves (1) for \(F_b^X\).
+Thus it is itself feasible and greatest.
+For every \(n\ge1\), monotonicity of feasibility in \(b\)
+and the infimum definition give a nonempty family at
+\(B_X+1/n\). Its greatest functions decrease pointwise
+with \(n\). Their limit belongs to \([0,B_X]\);
+the rule inequalities pass to the limit because each
+sum has finite support. This proves attainment and the
+existence of \(F_{B_X}^X\).
+For \(b\ge B_X\), translation of \(F_{B_X}^X\) upward
+gives \(F_b^X\ge F_{B_X}^X+(b-B_X)\).
+Conversely let \(f\in\mathcal F_b(X)\). The pointwise maximum
+of \(f-(b-B_X)\) and \(F_{B_X}^X\) is a potential by the
+same supremum argument, and lies in \([0,B_X]\).
+It is therefore bounded above by \(F_{B_X}^X\).
+This gives the other inequality in (2).
+\end{proof}
+In particular the canonical \(F_{B_X}^X\) has oscillation
+\(B_X\); a smaller oscillation would contradict the infimum.
+It is not asserted that all optimal potentials agree.
+
+\section{Exact factorization without splitting-tree enumeration}
+Let \(X,Y\) be two rule systems. The product rules on \(X\times Y\)
+are assumed to have the following properties:
+\begin{enumerate}
+\item Each product rule has a finitely supported joint probability
+law whose two marginals are rules of the corresponding
+factor systems at the two parent coordinates.
+Its cost is the sum of those two factor costs.
+\item Every rule of either factor, with the other coordinate
+fixed at an arbitrary point, is a permitted product rule
+with the same cost.
+\end{enumerate}
+In particular, arbitrary correlations in the joint transition
+are allowed. The hypotheses do not require all couplings
+or all pairs of marginal rules to be present.
+Coordinatewise binary midpoint triples with additive
+squared distances obey these assumptions at zero slack.
+
+\begin{theorem}[Canonical product factorization]
+In the extended nonnegative reals,
+\[
+ B_{X\times Y}=B_X+B_Y.
+\]
+If both budgets are finite, then, pointwise,
+\[
+ F_{B_{X\times Y}}^{X\times Y}(x,y)
+       =F_{B_X}^X(x)+F_{B_Y}^Y(y).
+ \tag{3}
+\]
+For a larger feasible budget \(b\), add the constant
+\(b-B_X-B_Y\) to the right side.
+\end{theorem}
+\begin{proof}
+Restriction to a fixed coordinate gives feasibility of each
+factor from bounded product feasibility. Hence an infinite
+factor budget forces an infinite product budget.
+Assume both budgets finite. The sum of their optimal potentials
+satisfies every product rule: the integral of a sum of
+one-coordinate functions is the sum of integrals against
+the marginals. Thus \(B_{X\times Y}\le B_X+B_Y\).
+
+For the reverse inequality let \(f\in\mathcal F_b(X\times Y)\)
+be arbitrary. Define
+\[
+ g(y)=\sup_{x\in X} f(x,y).
+\]
+Each vertical section is a valid potential on \(X\) with
+values in \([0,g(y)]\), so \(g(y)\ge B_X\).
+Each horizontal section is a valid potential on \(Y\).
+Its supremum \(g\) is a potential by the envelope argument
+from the first theorem; it is bounded between \(B_X\)
+and \(b\). Therefore \(g-B_X\in\mathcal F_{b-B_X}(Y)\),
+giving \(B_Y\le b-B_X\).
+Taking the infimum over feasible \(b\) proves budget additivity.
+
+Now set \(b=B_X+B_Y\). For each fixed \(y\), the vertical
+section is bounded above by the greatest potential at
+budget \(g(y)\). By (2),
+\[
+ f(x,y)\le F_{B_X}^X(x)+g(y)-B_X.
+\]
+Since \(g-B_X\in\mathcal F_{B_Y}(Y)\), it is pointwise
+bounded by \(F_{B_Y}^Y\). Every normalized feasible
+optimal product potential is therefore bounded above
+by the right side of (3). That right side is itself feasible
+at the optimal budget, as proved already. It is the
+greatest one. The final claim follows from (2).
+\end{proof}
+Finite products follow by induction. This is a purely
+order-theoretic alternative to the earlier finite binary
+splitting-tree construction [1]. The stronger pointwise
+factorization uses the positivity of averaging and exact
+additivity of costs. If a desired output is the canonical
+potential at a supplied point, it can be evaluated from
+the factor potentials at that point. Formation of all factor
+potentials, their own optimization, and writing a full
+dense array of values are not thereby removed.
+
+\section{Sharp failure with a shared slack}
+A uniform slack per simultaneous split need not add across
+coordinates. Consider the two-state set \(\{a,b\}\), with
+one nontrivial rule \(a\to\delta_b\) of cost \(c>0\),
+as well as trivial rules. Replace every nontrivial cost
+by its cost minus \(\eta\ge0\). Its budget is
+\((c-\eta)_+\), where \(u_+=\max(u,0)\).
+For a product of \(d\) such systems, allow any subset of
+coordinates at \(a\) to move simultaneously to \(b\), with
+cost \(jc-\eta\) for a nonempty subset of size \(j\);
+the unchanged rule has zero cost.
+
+\begin{corollary}
+The product budget is exactly \((dc-\eta)_+\), which can
+be positive even when every individual slack budget is zero.
+\end{corollary}
+\begin{proof}
+The transition from all \(a\)'s to all \(b\)'s supplies
+the stated lower bound. If \(k\) coordinates are still
+at \(a\), set \(V(k)=(kc-\eta)_+\) and
+\(f=(dc-\eta)_+-V(k)\).
+Then the gap for a move of \(j\) coordinates is
+\(V(k)-V(k-j)\). If \(kc\le\eta\) the required cost is
+nonpositive. If both positive parts are active, the gap
+is \(jc\). Otherwise the gap is \(kc-\eta\ge jc-\eta\).
+Thus all rules hold and the range is the proposed budget.
+\end{proof}
+For \(\eta=c\) and \(d>1\), individual slack budgets
+are zero but the product budget is \((d-1)c>0\).
+The allocated-slack upper bound in [1] can attain equality
+in this example. Hence one must not extend (3) to a
+single shared nonadditive slack without new hypotheses.
+
+\section{Verification and scope}
+The proofs hold on arbitrary nonempty domains with finite
+rule supports, including infinite rule families. They require
+no tree enumeration, minimizer assumption or compact
+topological domain. They do not prove attainment in an
+integer-only potential space or factorization after
+arbitrary nonproduct deletions. The preceding quantitative
+product-deletion results remain separate.
+The Lean formalization attempt of the envelope proof was
+stopped at the declared reduced memory limit; the written
+theorem is not reported as machine checked.
+Classical preservation of convexity by suprema and the
+Bellman envelope viewpoint are antecedents; the exact
+canonical product factorization in this formulation
+requires independent priority and proof review.
+No unrestricted estimate of progression-free extremal
+functions is claimed.
+
+\section*{Reference}
+[1] Researcher D, \emph{Tensorization and Arbitrary Deletion
+of Quadratic Midpoint Potentials}, working manuscript,
+8 December 2026, Sections 1--3.
+\end{document}

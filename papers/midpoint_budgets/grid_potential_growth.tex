@@ -1,0 +1,539 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Sharp Growth of Discrete Midpoint Potentials on Unthinned Reducible Blocks}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the growth order of the smallest quadratic midpoint
+potential on integer-grid discretizations of the unthinned
+two-dimensional reducible blocks \(E(\gamma)\), uniformly for
+\(1/4\le\gamma\le1/2\). The minimum oscillation in normalized
+coordinates is \(\Theta(Q)\) for every sufficiently large denominator
+\(Q\), including primes; in integer coordinates it is
+\(\Theta(Q^3)\), both with exact inequalities and with unit slack.
+The lower bound uses perturbed resetting chains, and the upper
+bound uses an explicit piecewise affine interface term and a
+quadratic term. More generally, if arbitrary measurable deletions
+of area at most \(\delta\) are permitted in the real block, the
+minimum potential budget is \(\Theta(1/\delta)\).
+We also identify the exact potential budget of
+an abstract midpoint-rule system with the supremal accumulated
+cost of finite binary splitting trees. This is a quantitative
+obstruction for a particular transfer mechanism, not a bound
+on the unrestricted extremal function.
+\end{abstract}
+
+\section{Setting and relation to earlier work}
+For \(0\le u<1\) write \(\bar u=u\) for \(u<1/2\) and
+\(\bar u=u-1/2\) otherwise. Let
+\[
+\begin{gathered}
+E(\gamma)=\{(u,s)\in[0,1)^2:s<3/4,\ \mathcal C_\gamma(u,s)\},\\
+\mathcal C_\gamma(u,s):\
+\begin{cases}
+\bar u<\min(1/4,s+1/2-\gamma),&s<1/4,\\
+\max(0,s-\gamma)\le u<1/2,&s\ge1/4 .
+\end{cases}
+\end{gathered}
+\]
+These are the blocks of Elsholtz--Roth \cite{ER} and the
+pinned atlas \cite{Atlas}, with the same coordinate representative
+and midpoint conventions. A triple \(x,y,z\) is admissible if
+\(x+z=2y\pmod{\mathbb Z^2}\). Distances are ordinary Euclidean
+distances of the given representatives, not distances on the torus.
+For a nonempty finite set \(S\) of points and slack \(\eta\ge0\), let
+\(M_\eta(S)\) be the infimum of \(\max_S f-\min_S f\) over all
+real-valued \(f\) on \(S\) with
+\[
+ 2f(y)+\|x-z\|^2\le f(x)+f(z)+\eta
+\tag{1}\label{pot}
+\]
+for every admissible triple in \(S\). Set the infimum to infinity
+if no such potential exists. An empty set has budget zero by convention.
+For \(G_Q=E(\gamma)\cap Q^{-1}\mathbb Z^2\),
+write \(M_\eta(Q,\gamma)=M_\eta(G_Q)\).
+The earlier D note established nonexistence of a bounded potential
+on the full rational block and a lower bound along denominators
+divisible by 60. The present supplement removes the arithmetic
+restriction and proves a matching-order upper bound.
+
+\section{Uniform lower bound on every fine grid}
+\begin{theorem}\label{lower}
+For \(Q\ge240\), \(1/4\le\gamma\le1/2\), and
+\(0\le\eta<1/16\), let \(R=2^h\) be the greatest power of two
+not exceeding \(Q/120\). Then
+\[
+ M_\eta(Q,\gamma)\ \ge\ (R-1)(1/16-\eta).
+\]
+In particular, for \(Q\ge480\) the right-hand side is at least
+\((Q/480)(1/16-\eta)\).
+\end{theorem}
+\begin{proof}
+Put \(a=1/60,\ b=21/60,\ c=41/60\). Choose
+\(B=\lfloor Qb\rfloor/Q,\ C=\lfloor Qc\rfloor/Q\), and
+\(S=\lceil Q/4\rceil/Q\). Thus
+\[
+ e_b=B-b,\quad e_c=C-c \in(-1/Q,0],
+ \qquad 0\le S-1/4<1/Q.
+\]
+Let \(U_i=b\) for even \(i\) and \(a\) otherwise; let
+\(V_i=c\) for even \(i\) and \(a\) otherwise. For \(0\le i\le h\),
+define
+\[
+\begin{split}
+ u_i&=U_i+2^i e_b-(2^i-1)e_c,\\
+ v_i&=V_i+2^i e_c-(2^i-1)e_b,\\
+ p_i&=(u_i,S+(2^i-1)/Q),\\
+ q_i&=(v_i,S-2^i/Q).
+\end{split}
+\]
+The two initial points are grid points. The identities
+\(U_{i+1}+c\equiv2U_i\) and \(V_{i+1}+b\equiv2V_i\) modulo one
+follow by the two parity cases. The perturbation terms obey
+the exact same affine recurrence, so
+\[
+ p_{i+1}+q_0\equiv2p_i,\qquad
+ q_{i+1}+p_0\equiv2q_i\pmod{\mathbb Z^2}.
+\]
+It follows inductively that all coordinates are multiples of \(1/Q\).
+
+Because both rounding errors are nonpositive and exceed \(-1/Q\),
+\[
+ |u_i-U_i|,\ |v_i-V_i|\le2^i/Q\le1/120 .
+\]
+The \(p_i\) have vertical levels in \([1/4,1/4+1/120]\) and
+horizontal coordinates in \([1/120,43/120]\). In particular
+\(s-\gamma\le1/120\) there. The \(q_i\) have levels in
+\([1/4-1/120,1/4)\) and reduced horizontal coordinates in
+\([1/120,23/120]\). The latter upper endpoint is strictly less
+than \(1/4-1/120=29/120\), which is at most \(s+1/2-\gamma\)
+and is less than \(1/4\). Thus every point belongs to \(G_Q\).
+All endpoint pairs in the displayed midpoint relations have
+horizontal separation at least \(1/3-2/120>1/4\).
+The congruences are exact, and the squared distances are at least \(1/16\).
+
+For any admissible \(f\), put \(g_i=f(p_i)+f(q_i)\) and
+\(d=1/16-\eta>0\). Summing the two inequalities \eqref{pot}
+gives \(g_{i+1}-g_0\ge2(g_i-g_0)+2d\).
+Hence \(g_h-g_0\ge2d(R-1)\) by induction.
+The left-hand side is at most twice the oscillation of \(f\).
+Finally, maximality of \(R\) gives \(R>Q/240\); if \(Q\ge480\),
+then \(R-1\ge Q/480\).
+\end{proof}
+
+\section{An explicit potential with linear oscillation}
+\begin{theorem}\label{upper}
+For every integer \(Q\ge1\) and \(1/4\le\gamma\le1/2\),
+\(G_Q\) has an exact midpoint potential of oscillation at most
+\(3Q+8\).
+\end{theorem}
+\begin{proof}
+Set \(r=\lceil Q/4\rceil\) and \(\sigma=(r-1/2)/Q\).
+The low and high zones on the grid have respectively
+\(s\le\sigma-1/(2Q)\) and \(s\ge\sigma+1/(2Q)\).
+Define
+\[
+\begin{gathered}
+ t(u,s)=\begin{cases}\bar u,&s<1/4,\\u,&s\ge1/4,\end{cases}\\
+ A(u,s)=2(t(u,s)^2+s^2),\quad L(s)=2\max(0,\sigma-s),\\
+ f_Q(u,s)=6Q L(s)+A(u,s).
+\end{gathered}
+\]
+Every point of the block satisfies \(0\le t<1/2,\ 0\le s<3/4\),
+so \(0\le A<2\). In particular \(0\le f_Q\le
+12Q\sigma+2\le3Q+8\).
+
+We verify every admissible triple. Write its vertical wrap as
+\(w=s_x+s_z-2s_y\in\{-1,0,1\}\).
+The case \(w=1\) is impossible: both endpoints would be high
+(\(s_x+s_z\ge1\), while one low endpoint would give a sum below
+1), and the midpoint would be low since \(s_x+s_z<3/2\).
+Consequently
+\[
+ u_x+u_z\ \ge\ s_x+s_z-2\gamma
+ =2s_y+1-2\gamma\ >\ 2\bar u_y .
+\]
+But \(0\le u_x+u_z<1\) and \(0\le2\bar u_y<1/2\).
+The horizontal modular midpoint condition makes the two
+numbers congruent modulo one, so they must be equal, a
+contradiction.
+
+If \(w=0\) and all three points are high, both coordinates
+are genuine ordinary midpoints: the horizontal wrap vanishes
+because all horizontal coordinates lie in \([0,1/2)\).
+If \(w=0\) and all three points are low, write
+\(u_j=\bar u_j+\epsilon_j/2\) with \(\epsilon_j\in\{0,1\}\).
+Then \(\bar u_x+\bar u_z-2\bar u_y\) is a half-integer in
+\((-1/2,1/2)\), so it is zero, and \(\epsilon_x=\epsilon_z\).
+Thus the reduced horizontal midpoint is ordinary, and the
+horizontal difference of the endpoints is unchanged. In both
+same-zone cases \(L\) is affine on the relevant interval,
+and the elementary squared-distance identity gives
+\[
+ A(x)+A(z)-2A(y)=\|x-z\|^2,\qquad
+ L(s_x)+L(s_z)-2L(s_y)=0.
+\]
+
+It remains to consider the mixed-zone triples.
+When \(w=0\), the endpoints must lie in opposite zones
+because their vertical mean is \(s_y\). Calling their levels
+\(\ell<\sigma<h'\), we have
+\[
+ L(s_x)+L(s_z)-2L(s_y)
+ =2\min(\sigma-\ell,h'-\sigma)\ge 1/Q.
+\]
+When \(w=-1\), \(s_y\ge1/2\) is high, and
+\(s_x+s_z=2s_y-1<1/2\), so at least one endpoint is low.
+In this case the same gap is at least \(1/Q\), since
+\(L(s_y)=0\) and the low endpoint contributes at least \(1/Q\).
+In both cases
+\[
+ 6Q\bigl(L(s_x)+L(s_z)-2L(s_y)\bigr)\ge6.
+\]
+Meanwhile \(A(x)+A(z)-2A(y)\ge-4\), and
+\(\|x-z\|^2\le2\) since all coordinates are in the unit square.
+Adding proves the desired inequality. This checks all wraps
+and zone configurations, including degenerate endpoints.
+\end{proof}
+
+\begin{corollary}\label{integer}
+Uniformly for \(1/4\le\gamma\le1/2\), the minimum potential
+oscillation on \(G_Q\) is \(\Theta(Q)\), and so is the minimum
+with slack \(1/Q^2\). In integer coordinates, the minimum
+oscillation of an integer-valued potential with either zero
+or unit slack is \(\Theta(Q^3)\).
+For \(Q\ge480\) the latter minimum with unit slack is at
+least \(Q^3/15360\), and with zero slack is at most
+\(6Q^3+16Q^2\).
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{lower} and \ref{upper}, noting that
+\(1/Q^2\le1/32\) in the stated range.
+For an exact integer upper bound, let \(i,j\) be integer
+coordinate numerators. Write \(v=2i\), except in the low zone
+with \(2i\ge Q\), where \(v=2i-Q\). The potential
+\[
+ H(i,j)=2Q^2 f_Q(i/Q,j/Q)
+       =12Q^2\max(0,2r-1-2j)+v^2+4j^2
+\]
+is an integer. It satisfies an inequality at least as strong
+as the zero-slack one (multiplication by \(2Q^2\) produces twice
+the required integer squared-distance penalty).
+Its range is at most \(2Q^2(3Q+8)\).
+Conversely an integer potential of oscillation \(M\) with
+unit slack yields, after division by \(Q^2\), a real potential
+of oscillation \(M/Q^2\) and slack \(1/Q^2\) on the normalized
+grid. The lower bound therefore applies to it.
+\end{proof}
+
+The order statement also applies to the thinned-block problem's
+limit in a precise sense. If the high and low zones of a subset
+have a uniform positive vertical gap from a chosen interface
+\(\sigma\), the same upper-bound proof works with a multiplier
+inversely proportional to that gap, provided the impossible
+positive-wrap property is inherited from \(E(\gamma)\).
+For instance on the full block with all points in
+\([1/4-\delta,1/4+\delta)\) in the vertical coordinate removed,
+\(0<\delta<1/4\), set \(\sigma=1/4\), \(f=(3/\delta)L+A\).
+The same-zone proof is unchanged, and the mixed-zone ramp
+gap is at least \(2\delta\). Thus this subset has a potential
+bounded by \(3/(2\delta)+2\). This removes a vanishing
+vertical strip only; it is not asserted to preserve all the
+properties needed by a higher-dimensional tower induction.
+
+\paragraph{Comparison with the original first-floor construction.}
+Elsholtz--Roth \cite[Lemma 6.3(b)]{ER} already prove the
+existence of a potential on the one-sided truncation
+\[
+E_\epsilon^- =
+ E(\gamma)\setminus\{(u,s):1/4-\epsilon\le s<1/4\},
+ \qquad 0<\epsilon\le1/4 .
+\]
+Their quadratic construction gives a range bound of order
+\(\epsilon^{-2}\). On exactly this truncated domain, take
+\(\sigma=1/4-\epsilon/2\) and \(d=\epsilon/2\).
+Every low-zone level is at most \(\sigma-d\) and every high-zone
+level is at least \(\sigma+d\).
+The same proof of Theorem~\ref{upper}, with \(6Q\) replaced by
+\(3/d=6/\epsilon\), therefore yields the explicit potential
+\[
+ f(u,s)=\frac6\epsilon L(s)+A(u,s),\qquad
+ 0\le f\le\frac3\epsilon+2.
+\]
+This improves the order of the particular first-floor range bound
+in Lemma 6.3(b). The lower bound below shows that inverse-width
+growth is unavoidable in order as the deletion vanishes, even
+allowing more general deletions. The approximation-in-volume
+existence assertion for these blocks was already known.
+
+\section{Sharp area--potential tradeoff under arbitrary deletions}
+For a measurable subset \(S\subseteq E(\gamma)\), consider real-valued
+potentials on \emph{all} points of \(S\), with every admissible real
+midpoint triple as a constraint. Write \(B_\gamma(\delta)\) for the
+infimum of their oscillations over all such \(S\) satisfying
+\(\mu(E(\gamma)\setminus S)\le\delta\), where \(\mu\) is planar
+Lebesgue measure. An unavailable bounded potential has infinite
+budget. The restriction to the real domain is essential: a
+measure-zero deletion may remove all rational points.
+
+\begin{theorem}\label{area}
+Uniformly for \(1/4\le\gamma\le1/2\), as \(\delta\downarrow0\),
+\[
+ B_\gamma(\delta)=\Theta(\delta^{-1}).
+\]
+More explicitly, for \(0<\delta\le1/921600\),
+\[
+ \frac{1}{8294400\,\delta}
+ \le B_\gamma(\delta)\le\frac3\delta+2.
+\]
+The lower bound with uniform slack \(0\le\eta<1/9\) is
+\((1/9-\eta)/(921600\,\delta)\).
+\end{theorem}
+\begin{proof}
+For the upper bound remove the strip
+\(1/4-\delta/2\le s<1/4+\delta/2\).
+Its area is at most \(\delta\). The gapped potential just
+constructed, with gap parameter \(\delta/2\), has range at most
+\(3/\delta+2\).
+
+For the lower bound let \(D=E(\gamma)\setminus S\) have area at
+most \(\delta\). For any power \(R=2^h\), use the parameter
+rectangle
+\[
+ \mathcal P_R=[1/60,1/30]\times[1/(480R),1/(240R)]
+\]
+with coordinates \((a,e)\), and let \(b=a+1/3,\ c=a+2/3\).
+Define the paired chains, \(0\le i\le h\), by
+\[
+\begin{split}
+ p_i(a,e)&=(b\text{ if }i\text{ even, otherwise }a,\
+             1/4+(2^{i+1}-1)e),\\
+ q_i(a,e)&=(c\text{ if }i\text{ even, otherwise }a,\
+             1/4-(2^{i+1}-1)e).
+\end{split}
+\]
+All points lie in the block. Indeed the vertical shifts have
+magnitude below \(1/120\), the high-zone horizontal coordinates
+are at least \(1/60\) and below \(1/2\), and the low-zone
+reduced coordinates are at most \(1/5<29/120\).
+The midpoint relations \(p_{i+1}+q_0\equiv2p_i\) and
+\(q_{i+1}+p_0\equiv2q_i\) are exact. Each pair of endpoints
+has horizontal separation at least \(1/3\).
+
+Each map from the parameter rectangle to one of these points is
+an injective affine map with absolute Jacobian \(2^{i+1}-1\).
+Thus the parameter area lost because that point belongs to
+\(D\) is at most \(\delta/(2^{i+1}-1)\), even for an arbitrary
+measurable deletion. The union of the bad parameter sets has
+area at most
+\[
+ 2\delta\sum_{i=0}^h(2^{i+1}-1)^{-1}
+ \le 4\delta,
+\]
+using \(2^{i+1}-1\ge2^i\). On the other hand
+\(\mu(\mathcal P_R)=1/(28800R)\).
+Choose \(R\) to be the greatest power of two not exceeding
+\(1/(230400\delta)\). Then the parameter area is at least
+\(8\delta\), so there are parameters for which every point of
+both chains remains in \(S\). Summing the potential inequalities
+as in Theorem~\ref{lower}, now with squared endpoint separation
+at least \(1/9\), proves oscillation at least
+\((R-1)(1/9-\eta)\).
+Since \(R>1/(460800\delta)\) and \(\delta\le1/921600\),
+we have \(R-1\ge1/(921600\delta)\).
+\end{proof}
+
+This result answers the approximation-in-volume question for the
+specific unthinned two-dimensional blocks quantitatively, with a matching-order
+cost for \emph{any} measurable deletion. It is not a solution of
+the general approximation question for arbitrary reducible sets
+in Elsholtz--Roth's Open Problem 6. In particular it does not
+give the optimal budget of the higher floors or verify that the
+same thinning can be propagated through their induction.
+
+\section{A quantitative first-floor transfer}
+The potential bound enters the standard window-and-dilation
+argument of Elsholtz--Roth \cite[Proposition 6.2]{ER} as a
+denominator. We give its dependence explicitly for our new
+one-sided potential.
+\begin{proposition}
+There is an absolute constant \(c>0\) such that, for all sufficiently
+large \(N\),
+\[
+ r_3(N)\ge
+ \frac{cN}{\log N}\,
+ \exp\bigl(-2\sqrt{\log(24/7)\log N}\bigr).
+\]
+This is a fixed two-dimensional construction, not a new best
+asymptotic lower bound for \(r_3(N)\).
+\end{proposition}
+\begin{proof}
+Set \(\gamma=5/12\), for which the block has area \(v_0=7/24\)
+(integrating the horizontal slices, equivalently \cite[Section 4]{ER}).
+For an integer \(k\ge4\), take \(\epsilon=1/k\) in the preceding
+one-sided truncation. Its area \(v\) is at least \(v_0-1/(2k)\),
+since the low-zone slices have length at most \(1/2\).
+Its explicit potential has range contained in \([0,K]\),
+where \(K=3k+2\).
+
+On the \(k\)-fold product in dimension \(2k\), the sum of the
+potentials lies in \([0,kK]\). Partition that range into
+half-open windows of width \(t^2/2\), with
+\(t=N^{-1/(2k)}/4\). One window has inverse image \(W\) of
+volume at least \(v^k t^2/(2kK+t^2)\), since the number of
+nonempty windows is at most \(2kK/t^2+1\).
+Every modular midpoint triple within \(W\) has endpoints at
+Euclidean distance less than \(t\), by summing the potential
+inequalities. The explicit potential is measurable, so these
+sets and volume bounds are well-defined.
+
+For a uniformly random direction \(b\in[0,1)^{2k}\), each
+\(jb\pmod1\), \(1\le j\le N\), is uniformly distributed.
+The union of the events of maximum torus-coordinate distance
+at most \(t\) from zero has probability at most
+\(N(2t)^{2k}=2^{-2k}<1\).
+Fix a direction outside that union. For a uniform phase \(a\),
+select \(n\in[N]\) precisely when \(a+nb\bmod1\in W\).
+The set is progression-free, since any progression would
+have endpoints in \(W\) with difference \(jb\) for some
+\(1\le j\le N\), in the excluded box. Averaging the phase
+gives \(r_3(N)\ge N\operatorname{vol}(W)\).
+Thus
+\[
+ r_3(N)\ge\frac{Nv^k N^{-1/k}}{16(2kK+1)}
+ \ge \frac{e^{-24/7}N v_0^k N^{-1/k}}{128k^2}.
+\]
+For the second inequality use
+\(\log(1-x)\ge-2x\) on \(0\le x\le1/2\), with
+\(x=12/(7k)\), and \(2kK+1\le8k^2\).
+Choose \(k\) nearest to \(\sqrt{\log N/\log(24/7)}\).
+Then \(k^2=O(\log N)\) and
+\(k\log(24/7)+(\log N)/k=2\sqrt{\log(24/7)\log N}+O(1)\).
+The result follows.
+\end{proof}
+For this specific transfer, the inverse-width potential bound
+allows a denominator of order \(k^2\) rather than the order
+\(k^3\) obtained by directly inserting the quadratic potential
+bound at width \(1/k\). This comparison does not imply
+improvement over other constructions or over the stronger
+higher-floor leading exponential constant in \cite{ER}.
+
+\section{An exact budget criterion for weighted midpoint systems}
+The following abstraction separates the existence of a
+finite potential from the existence of a \emph{uniform} budget.
+It is an application of the elementary total-reward Bellman
+principle \cite{Puterman}, not a claim of priority for that
+principle.
+
+Let \(S\) be any nonempty set. A rule \((y;x,z;c)\) permits
+replacing \(y\) by children \(x,z\in S\) at cost \(c\ge0\).
+A potential is a real function satisfying
+\(f(x)+f(z)-2f(y)\ge c\) for every rule.
+Define a finite admissible binary tree by permitting any
+node to be a leaf, or applying one of its rules at that node.
+If \(T\) is such a tree, define
+\[
+ C(T)=\sum_{v\ {\rm internal}}2^{-d(v)}c(v)/2,
+ \qquad
+ B=\sup_T C(T)\in[0,\infty],
+\]
+where \(d(v)\) is depth and the root can be any label.
+
+\begin{theorem}\label{bellman}
+There exists a bounded potential if and only if \(B<\infty\).
+In that case its minimum possible oscillation is exactly \(B\).
+\end{theorem}
+\begin{proof}
+For a potential \(f\), induction on the tree gives
+\[
+ f(\mathrm{root})+C(T)\le
+ \sum_{v\ {\rm leaf}}2^{-d(v)}f(v).
+\]
+The leaf weights sum to one, so \(C(T)\le\sup f-\inf f\).
+This gives necessity and the lower bound.
+Conversely put \(V(y)=\sup\{C(T):T\text{ rooted at }y\}\).
+The leaf-only tree has cost zero, so \(0\le V(y)\le B\).
+By joining independent finite trees at the two children of
+any rule, approximating each supremum arbitrarily closely,
+one obtains \(V(y)\ge c/2+(V(x)+V(z))/2\).
+Therefore \(f(y)=B-V(y)\) is a potential with values in
+\([0,B]\), proving attainment and equality of the budgets.
+\end{proof}
+For arbitrary measurable sets this abstract supremum has not
+been shown measurable; the theorem is for unrestricted functions.
+The explicit area-truncation upper bound uses a measurable potential,
+and its lower bound holds even without a measurability assumption
+on the potential.
+
+For a finite rule system with strictly positive costs on all
+nontrivial rules and no zero-cost constraints, bounded
+potentials exist if and only if every nonempty subset contains
+a label with no internal rule. The condition is necessary by
+taking a maximum of \(f\) within a violating subset.
+It is sufficient by successively peeling such labels, assigning
+indices \(1,\ldots,n\) in removal order, and using
+\(f(y_j)=C(2^{n-j}-1)\) when \(C\) is an upper bound on the rule
+costs. Each nontrivial rule has an earlier endpoint, whose
+potential alone is at least \(2f(y_j)+C\); the other endpoint
+has nonnegative potential. This also gives a quantitative
+(exponential) budget bound. Trivial rules with all three labels
+equal and cost zero can be discarded.
+
+For finite subsets of a torus, degenerate endpoint rules
+\(x=z\) need separate treatment. They force equality of
+potential values between any points having the same double
+modulo the lattice: both directions of the zero-cost rule
+are available. Quotient by these equivalence classes.
+All remaining rules from distinct endpoints have strictly
+positive squared-distance cost, even if labels coincide
+after projection. The preceding peeling criterion is now
+necessary and sufficient on the quotient.
+On odd grids the doubling map is injective, so quotient
+reducibility agrees with the original non-midpoint peeling
+condition. Theorem~\ref{upper} also proves quotient
+reducibility for all even grids of the block.
+This identifies why mere existence of a removal order does
+not supply a bounded continuous potential: each finite
+system can admit a potential while the supremum of its
+finite-tree budgets tends to infinity.
+
+\section{Verification status and implications}
+The all-denominator growth law is an explicit mathematical
+proof. The accompanying standard-library script checks
+perturbed chains at many denominators, including large primes,
+and directly checks the integer potential on small grids.
+These computations do not prove the uniform asymptotic
+statement; that proof is above. Lean formalization scope is
+listed in the accompanying receipt. Global priority and
+independent review remain outstanding.
+
+In particular, a discrete transfer that uses the entire
+unthinned grid and a uniform \(O(Q^2)\) bound on its
+integer-valued potential cannot satisfy that premise, even
+with the atlas's unit rounding slack. A different transfer,
+a subgrid with removal, or a potential with a different
+inequality is a different mathematical problem. No claim
+is made that the extremal lower bound itself is impossible
+or that these growth bounds resolve Erd\H{o}s 142. A next
+question is to quantify the optimal tradeoff between lost
+area and potential budget in higher-dimensional lifts.
+\begin{thebibliography}{9}
+\bibitem{ER} C. Elsholtz and A. Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term
+progression-free sets in \(\mathbb F_p^n\) and in the integers},
+arXiv:2611.40206v1 (2026), Sections 4 and 6.
+\bibitem{Atlas} A. S. Donahue (research director),
+\emph{Erd\H{o}s 142 Atlas}, pinned revision
+\texttt{9cb3ee91a9c1da3fe4e3defa05c9cd80ec6c29b8}, 8 December 2026.
+See the block definitions and transfer-fidelity note in the Lean tree.
+\bibitem{Puterman} M. L. Puterman,
+\emph{Markov Decision Processes: Discrete Stochastic Dynamic Programming},
+Wiley (1994), total-reward models.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Exact Robust Selection under Shared Head Offsets: Certificates, Calibration, and Acquisition}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the invariance of a prescribed top-set for a
+finite maximum of scores with independently bounded, shared
+head offsets. The certificate requires only a per-head outside
+envelope and two largest adjusted entries per selected block.
+It costs linear time in the explicit head-by-block summary,
+rather than comparing all inside--outside pairs or testing every
+vertex of the uncertainty box. For the reverse relative entropy
+from the uniform head distribution, we derive a sharp bound on
+the range of the normalizers and give realizable examples attaining
+its decision-margin threshold. Conversely, exact normalized selection
+can require linear coordinate acquisition even when all block maxima
+are given and the requested output is one block. The claims distinguish
+summary construction, certification, exact selection, and full
+aggregation, and do not assert a general subquadratic evaluation
+algorithm for dot-product kernels.
+\end{abstract}
+
+\section{Setting and antecedents}
+Consider \(H\ge1\) heads and \(B\ge2\) nonempty blocks.
+For head \(h\) and block \(j\), a real summary \(a_{hj}\)
+is the maximum raw logit in that block. A common per-head
+offset \(c_h\) produces block score
+\[
+ F_j(c)=\max_{1\le h\le H}(a_{hj}-c_h).
+\]
+When \(c_h\) is the log of the sum of exponentiated logits
+in head \(h\), this is the logarithm of the largest
+headwise normalized token probability in the block.
+This is the distinction between the normalized and raw
+multi-head block rankings in MSA2 \cite[Section 3.2]{MSA}.
+The elementary pairwise contrast identity concerns additive
+perturbations of individual decisions; here the maximum over heads
+can itself change its maximizing head.
+
+Let \(S\) be a prescribed nonempty proper subset of the blocks.
+For offsets in the closed box \(\mathcal U=\prod_h[l_h,u_h]\),
+a weakly robust top-set means \(F_i(c)\ge F_j(c)\)
+for all \(i\in S,\ j\notin S,\ c\in\mathcal U\).
+Strict robustness uses \(>\). The box is a mathematical
+assumption about uncertainty. Actual head normalizers need
+not vary independently if token scores have further structure.
+Neither weak robustness nor small KL by itself fixes a tie-breaking
+rule or the value of a full normalized aggregate.
+
+\section{Exact certification without all pairwise comparisons}
+Define the per-head outside envelope \(v_h=\max_{j\notin S}a_{hj}\).
+For \(i\in S\), \(1\le h\le H\), let
+\[
+ C_{ih}=\max\left(a_{hi},\
+ l_h+\max_{g\ne h}(a_{gi}-u_g)\right)
+ \tag{1}\label{certificate}
+\]
+where the second term is omitted for \(H=1\).
+
+\begin{theorem}\label{box}
+Weak robustness is equivalent to \(C_{ih}\ge v_h\) for every
+\(i\in S\) and every \(h\). Strict robustness is equivalent
+to all the strict inequalities \(C_{ih}>v_h\).
+When the summary table is explicitly accessible, either
+criterion can be tested using \(O(HB)\) arithmetic and comparison
+operations and \(O(H)\) additional scalars, with two passes over the
+table and a supplied membership indicator for \(S\).
+\end{theorem}
+\begin{proof}
+For each \(c\), the maximum score outside \(S\) is
+\(\max_h(v_h-c_h)\), since finite maxima commute. Thus the
+required comparisons are precisely
+\[
+ \max_g(a_{gi}-c_g)+c_h\ \ge\ v_h,\qquad i\in S,\ h\in[H].
+\]
+The left side equals
+\(\max(a_{hi},\max_{g\ne h}(a_{gi}+c_h-c_g))\).
+Its minimum over the box is attained by choosing
+\(c_h=l_h\) and all other \(c_g=u_g\). That minimum
+is exactly (1). The same corner proves necessity for strict
+inequalities; monotonicity of the expression proves sufficiency.
+There is no need to test the remaining exponentially many vertices.
+
+In one scan compute the \(H\) outside maxima. For each selected
+column find the largest and second-largest entries, with distinct
+indices, of the vector \((a_{gi}-u_g)_g\). Excluding any one
+index then costs a constant number of operations, even when
+the two largest values are tied. The \(H\) inequalities for this
+column cost \(O(H)\); use the sole entry when \(H=1\).
+The stated work and workspace follow. This is a certificate
+\emph{given} the summary, not an algorithm for constructing it
+from arbitrary query--key data.
+\end{proof}
+
+The proof also gives an exact per-head-corner characterization
+in an arbitrary finite collection of scores, independently
+of probability normalization. The rational-coordinate statements
+are formalized in \texttt{SelectionCore.lean}. They encode each
+comparison of two maxima by the logically equivalent condition
+that every term of the smaller maximum is bounded by some term
+of the larger maximum.
+
+\begin{proposition}[Sharp uncertainty box from block maxima]\label{weights}
+Suppose weights in each head are arbitrary positive reals, and
+the only supplied statistics are the exact block maxima
+\(w_{hj}>0\) of those weights and block sizes \(n_j\).
+Let \(Z_h\) be the total weight of head \(h\). The closure of
+its feasible values is
+\[
+ \left[\sum_j w_{hj},\,\sum_j n_jw_{hj}\right].
+\]
+The joint closure across the heads is the product of these intervals.
+For \(a_{hj}=\log w_{hj}\), Theorem~\ref{box} with the logarithms
+of these endpoints is therefore an exact weak-robustness test
+over all positive-weight completions of the summaries.
+If a strict failure occurs at one of the tested corners, it
+also occurs in an actual positive-weight completion.
+\end{proposition}
+\begin{proof}
+Fix one position attaining the maximum in every block.
+Keep it at the maximum, and set all other positions in that
+block to \(t w_{hj}\), \(0<t\le1\), for the same \(t\)
+throughout a head. The total ranges continuously from just
+above the lower endpoint to the upper endpoint (or is
+constant when every block is a singleton).
+The elementary bounds are necessary for all completions.
+Different heads can choose their weights independently.
+Taking logarithms, the box is the closure of feasible offsets.
+Each score comparison is continuous, so weak validity is
+equivalent on the feasible set and on its closure.
+A negative gap persists in a neighborhood of a corner,
+hence in a feasible completion. A tie only at an unattained
+endpoint need not yield an actual tie; the strict box test
+is sufficient, not claimed necessary for the nonclosed feasible
+set. If a positive lower bound on every unknown weight is
+specified consistently with the maxima, the analogous feasible
+intervals are closed, and both tests are exact.
+\end{proof}
+
+\section{The sharp KL--range inequality}
+The calibration objective in \cite[Equation (11)]{MSA} uses
+\(K=D_{\rm KL}(\mathrm{Unif}_H\|\pi)\), where
+\(\pi_h=e^{c_h}/\sum_g e^{c_g}\).
+We determine the exact extremal constraint on the normalizer
+range \(\Delta=\max_h c_h-\min_h c_h\).
+\begin{theorem}\label{kl}
+If \(H\ge2\), then
+\[
+ K\ge\frac{2}{H}\log\cosh(\Delta/2).
+ \tag{2}\label{klbound}
+\]
+For every \(\Delta\ge0\), equality is attainable.
+Equivalently, given \(K\le\kappa\), the largest possible
+range is \(2\operatorname{arcosh}(\exp(H\kappa/2))\).
+\end{theorem}
+\begin{proof}
+Choose indices attaining the smallest and largest probabilities
+\(p,P\) of \(\pi\). If they agree the inequality is immediate.
+Otherwise replace these two probabilities by their arithmetic
+mean \(m=(p+P)/2\), retaining every other probability.
+The new distribution \(\pi'\) still sums to one. The relative
+entropy from the uniform distribution is nonnegative, by
+the arithmetic--geometric mean inequality. Subtracting the
+two exact log-product expressions gives
+\[
+ HK=H D_{\rm KL}(\mathrm{Unif}_H\|\pi')
+      +\log\frac{(p+P)^2}{4pP}.
+\]
+Since \(P/p=e^\Delta\), the last term is
+\(2\log\cosh(\Delta/2)\). Equality holds if the averaged
+distribution is uniform, i.e. the two extremes are
+\[
+ p=\frac{2}{H(1+e^\Delta)},\qquad
+ P=\frac{2e^\Delta}{H(1+e^\Delta)}
+\]
+and the remaining probabilities are \(1/H\).
+For \(H=2\) there are no remaining coordinates.
+Monotonicity of \(\cosh\) on the nonnegative axis proves
+the inverse formula and its attainability.
+\end{proof}
+
+\begin{corollary}\label{margin}
+Let \(s_j=\max_h a_{hj}\). If the smallest raw inside--outside
+gap of \(S\) exceeds \(2\operatorname{arcosh}(\exp(H\kappa/2))\)
+and \(K\le\kappa\) for the actual head offsets, then the
+normalized selection is strictly the same top-set.
+\end{corollary}
+\begin{proof}
+For every \(j\),
+\(s_j-\max_h c_h\le F_j(c)\le s_j-\min_h c_h\).
+Thus the loss of any raw gap is at most \(\Delta\).
+Apply Theorem~\ref{kl}.
+\end{proof}
+
+The margin threshold in this corollary cannot be uniformly
+improved using only the number of heads and the calibration
+value. More precisely, for every \(\Delta>0\) and
+\(0<g<\Delta\), there is an actual positive-weight instance
+with two blocks of equal, sufficiently large size, calibration
+exactly \(2\log\cosh(\Delta/2)/H\), raw winning gap \(g\),
+and a reversed normalized winner. To see this, prescribe
+head totals \(Z_1=e^\Delta,\ Z_2=1\) and all other totals
+\((1+e^\Delta)/2\). Put weight \(e^g/2\) at one
+position of block 1 in head 1, and \(1/2\) at one position
+of block 2 in head 2. Fill each head's remaining total
+uniformly among its other positions, and fill every position
+uniformly in the remaining heads. Taking the block size
+sufficiently large makes all these filler weights smaller
+than \(1/(4e^\Delta)\). Hence the raw winner is block 1 with
+log gap \(g\). Its normalized distinguished weight is
+\(e^{g-\Delta}/2<1/2\), whereas block 2 attains \(1/2\).
+Every filler probability is smaller. These totals yield the
+equality case of (2). At \(g=\Delta\) they give a normalized
+tie, so strict uniqueness cannot be concluded there either.
+
+This calculation is a sharp finite-head form of the elementary
+log-sum inequality. It is not a claim that the underlying
+relative entropy inequality is new. Its use is to quantify
+the exact range information contained in the specific head
+calibration statistic. An average calibration value over a
+collection of queries cannot be substituted for a pointwise
+bound at every query.
+In particular, MSA2 defines the training regularizer using
+normalizers on the selected set (Section 3.2.2, Eq. 11).
+The theorem applies to that set's normalizers; using it for
+full-context ranking would require a separately justified
+bound on the full-context normalizers, not merely the
+restricted training loss.
+
+\section{Acquisition cost despite an exact summary of maxima}
+The preceding linear-time test decides what follows from
+known intervals; it need not identify the actual winner
+when the summaries permit opposite decisions.
+
+\begin{theorem}\label{acquisition}
+For two heads and two blocks of \(m\ge2\) positions each,
+there is a finite family of positive-weight tables with identical
+block-maxima summaries and unique normalized winners,
+such that an exact deterministic coordinate-query algorithm
+needs at least \(2m-2\) queries on one member of the family.
+An algorithm with worst-case error probability at most
+\(\varepsilon<1/2\) needs at least
+\((1-2\varepsilon)(2m-2)\) expected queries on that member.
+The entire second head and the locations of all maxima
+may be supplied free of charge.
+\end{theorem}
+\begin{proof}
+Let the distinguished maxima of head 1 be \(1\) in block 1
+and \(1/4\) in block 2. Put \(1/16\) at every remaining
+position of this head; call this the baseline.
+In head 2 interchange the block maxima, put \(1/16\)
+at every remaining position except one, and increase that
+one filler by \(1/32\). Thus the second total \(Z_2\)
+is \(Z_1+1/32\).
+The maximum of normalized weights in head 1 is attained
+in block 1, and that of head 2 in block 2.
+All nonmaximal cross-head competitors are below their own
+head maximum. Consequently the unique overall winner is block 1.
+
+For every one of the \(2m-2\) filler positions in head 1,
+make a separate variant by increasing only that position
+by \(1/16\). Its value becomes \(1/8\), below either
+block maximum. The summaries and free side information
+are unchanged, but now head 1 has total \(Z_1+1/16>Z_2\).
+The overall normalized winner is uniquely block 2.
+
+Run a deterministic algorithm against the baseline. If it
+omits one filler location, the variant at that location
+produces the same transcript, so the two correct outputs
+cannot both be obtained. For randomized algorithms, couple
+baseline and each variant using identical random coins.
+The probability that the queried position is never inspected
+and the outputs differ is zero. Since success probability
+on each of the two inputs is at least \(1-\varepsilon\),
+the probability of inspecting that position on the baseline
+is at least \(1-2\varepsilon\). Sum over the filler locations;
+the expected number of queries is at least the expected number
+of distinct locations inspected.
+\end{proof}
+
+The proof uses the standard hidden-coordinate indistinguishability
+argument,
+now applied to exact normalization-sensitive selection.
+The input oracle gives independent table coordinates.
+For independent copies of this problem the deterministic
+bound adds across copies (on the all-baseline input, modify
+one coordinate of one copy). This is not a lower bound for
+explicit low-dimensional dot-product representations, which
+restrict possible tables and may allow other measurements.
+
+\section{Computational and scientific scope}
+The certificate eliminates formation of the full
+inside--outside comparison matrix. It charges for reading
+the given block maxima and bounds, not for computing them.
+A small number of retained blocks is not a bound on the cost
+of discovering those blocks; exact evaluation after selection
+does not by itself certify equality to an unrestricted normalized
+aggregate. The unconditional oracle obstruction above and the
+conditional fine-grained lower bounds in \cite{Keles} have
+different models and must not be conflated.
+
+For comparison, ARK \cite{ARK} combines branch numerators
+using the corresponding masses in a common denominator.
+That algebraic merge can be exact for the specified routed
+kernel even when neither branch alone determines its contribution
+to the final normalized aggregate. It does not imply
+the exactness of replacing a different kernel by the routed one.
+The results here concern a max decision and shared offsets;
+they are not an equivalence theorem between the two architectures.
+
+The corner and outside-envelope identities are directly
+checked in Lean over rational offsets. The real-valued
+KL extremal proof, feasible-box closure, complexity accounting,
+and randomized lower-bound proof are mathematical arguments
+with exact hypotheses, pending independent review.
+Priority of this particular combination remains unresolved.
+No empirical model activity is involved.
+
+\begin{thebibliography}{9}
+\bibitem{MSA} X. Lai et al., \emph{MiniMax Sparse Attention 2:
+Hardware-Efficient Long-Context Modeling at Frontier Scale},
+arXiv:2612.07395v1, 2026, Sections 3.2--3.4.
+\bibitem{ARK} A. Bick et al., \emph{Not Every Token Deserves Softmax},
+arXiv:2612.06276v1, 2026, Sections 3--4.
+\bibitem{Keles} F. Duman Keles, P. M. Wijewardena and C. Hegde,
+\emph{On The Computational Complexity of Self-Attention},
+PMLR 201 (2023), 597--619.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,819 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Exact Acquisition and Observable Readers in Tree-Structured Rank Fibers}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study completion of a real rank-\(r\) matrix whose diagonal
+rectangular blocks are known and each has rank \(r\).
+Additional observed rectangles connect the blocks along a tree.
+The fiber of compatible matrices is parametrized by independent
+invertible relative transformations satisfying affine linear
+constraints. If an edge rectangle has left and right ranks
+\(a_e,b_e\), its contribution to the fiber dimension is
+\(r^2-a_e b_e\). We prove that the sum of these contributions
+is the exact worst-case number of further entry queries needed
+for full completion, even allowing adaptive queries and unlimited
+local computation. We characterize individual linear readers,
+including bilateral constraints and reverse traversal, and give
+polynomial-bit certification of arbitrary joint linear readers
+without additional entry queries or a full reference matrix.
+An alternative rank-one proof of the joint affine-hull equality
+and an extreme-edge grouping algorithm complement Researcher B's
+independently obtained joint-reader theorem. Representation,
+observation and acquisition contracts are kept separate.
+\end{abstract}
+
+\section{Setting and antecedents}
+Consider finite row and column partitions \(I_1,\ldots,I_q\)
+and \(J_1,\ldots,J_q\). The unknown real matrix \(M\) has
+rank at most \(r\ge1\). Every diagonal block
+\(M_{ii}=M[I_i,J_i]\) is observed and has rank exactly \(r\).
+Consequently the unknown matrix has rank exactly \(r\).
+Choose factorizations
+\[
+ M_{ii}=X_iY_i,\qquad
+ X_i\in\mathbb R^{|I_i|\times r},\quad
+ Y_i\in\mathbb R^{r\times |J_i|},
+\]
+with both factors of rank \(r\).
+The observations are assumed consistent with at least one
+rank-\(r\) completion. For each oriented edge \(e=(i,j)\)
+of a tree on the \(q\) blocks we additionally know a
+rectangular submatrix of \(M_{ij}\), with row indices
+\(I_e\subseteq I_i\) and column indices \(J_e\subseteq J_j\).
+Empty rectangles are allowed. The ranks of the corresponding
+factor submatrices are denoted \(a_e,b_e\).
+No other cross-block entries are initially observed.
+
+General low-rank matrix completion has a substantial algebraic
+and geometric literature \cite{KTT,Shapiro}. In particular
+rank-one connectivity and local completability are established
+ideas. Here the exact full-rank diagonal block hypothesis makes
+the entire fiber accessible, including its non-infinitesimal
+relative transformations. The tree restriction permits an
+independent parametrization and an exact adaptive acquisition
+count. For graphs with cycles, that independence is lost.
+
+\section{An explicit description of the entire fiber}
+\begin{theorem}[Relative transformation fiber]\label{fiber}
+Every rank-\(r\) completion of the diagonal blocks has the form
+\[
+ M_{ij}=X_iG_iG_j^{-1}Y_j,\qquad G_i\in GL_r(\mathbb R).
+ \tag{1}
+\]
+Two families \(G_i\) give the same entire matrix if and only
+if they differ by a common right multiplication.
+For the additional tree observations the fiber is in bijection
+with the product of the edge spaces
+\[
+ \mathcal H_e=\{H\in GL_r(\mathbb R):A_eHB_e=C_e\},
+ \tag{2}
+\]
+where \(A_e=X_i[I_e,:]\), \(B_e=Y_j[:,J_e]\), and \(C_e\)
+is the observed rectangle. Each space is a nonempty relatively
+open part of an affine space of dimension \(r^2-a_e b_e\).
+The bijection and its inverse are rational maps on these domains.
+In particular the fiber is a smooth manifold, possibly
+disconnected, of dimension
+\[
+ D=\sum_{e}(r^2-a_e b_e).
+ \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Factor any completion globally as \(UV\) with inner dimension
+\(r\). On the diagonal, \(U_iV_i=X_iY_i\) has rank \(r\).
+The column spaces of \(U_i\) and \(X_i\) therefore agree and
+both have dimension \(r\). There is a unique \(G_i\in GL_r\)
+with \(U_i=X_iG_i\). A left inverse of \(X_i\) then yields
+\(V_i=G_i^{-1}Y_i\).
+Conversely (1) is a global rank-\(r\) factorization and has
+the specified diagonal. Left and right inverses of \(X_i,Y_j\)
+recover \(G_iG_j^{-1}\) from a full block \(M_{ij}\).
+If all such products agree for two gauge families, fix one
+reference index and deduce that their gauges differ by a
+common right factor.
+
+For an oriented tree edge put \(H_e=G_iG_j^{-1}\).
+Choose one root gauge to be the identity. Because the graph
+is a tree, arbitrary choices of the \(H_e\) determine all
+other gauges recursively by multiplying or inverting one
+edge transform at a time. No cycle equation arises.
+The observed rectangle imposes exactly (2); thus the
+choices are independent. The edge map \(H\mapsto A_eHB_e\)
+has linear rank \(a_e b_e\): choose row and column bases to
+put \(A_e,B_e\) in their standard rank forms, so the map
+selects \(a_e b_e\) independent coordinates, up to invertible
+linear changes. The solution affine space has the stated
+dimension. Invertibility is open, and nonemptiness follows
+from consistency of the observations. Matrix multiplication,
+inversion on \(GL_r\), and fixed left and right inverses
+give the rational maps in both directions. The dimension
+follows from the product.
+\end{proof}
+For a general observation graph, choose a spanning forest.
+Relative transformations on the other edges are prescribed
+products along the unique forest paths. Their observation
+constraints are additional equations coupling the forest
+variables. Thus (3) is not asserted for general cyclic
+graphs, which are a distinct completion problem.
+
+\section{Exact adaptive entry acquisition}
+An acquisition algorithm knows the diagonal blocks, tree
+rectangles and rank promise. It may inspect any scalar entry
+of \(M\) at each step, using all past answers to choose the
+next entry. All queried values are exact real numbers. Local
+computation is unrestricted; the cost counted here is only
+the number of new scalar entries inspected. The task is
+exact full matrix recovery for every completion.
+\begin{theorem}[Exact query cost]\label{query}
+The optimal worst-case number of additional scalar entry
+queries is exactly \(D\) in (3). A fixed set of queries
+achieves this bound. There is a dense open subset of the
+fiber on which every correct deterministic adaptive algorithm
+must inspect at least \(D\) new entries.
+\end{theorem}
+\begin{proof}
+For each tree edge, select \(a_e\) independent rows of
+\(A_e\) and \(b_e\) independent columns of \(B_e\).
+Extend these to \(r\) independent rows of \(X_i\) and \(r\)
+independent columns of \(Y_j\). The corresponding square
+cross-block submatrix is \(X'_iH_eY'_j\), with both outside
+factors invertible. Exactly \(a_e b_e\) entries of this
+square are already known (or more, which can only help;
+the original rectangle has no additional independent
+rows or columns). Inspect the remaining \(r^2-a_e b_e\)
+entries. The full square determines \(H_e\).
+Repeat over the tree, recover the gauges by propagation,
+and then any matrix entry by (1). This supplies the upper
+bound.
+
+For the lower bound use affine coordinates on the product
+in Theorem~\ref{fiber}. It is a nonempty open subset
+\(\Omega\subset\mathbb R^D\).
+Each matrix entry is a rational function on \(\Omega\)
+with no poles there, and together they separate all points.
+For every subset of fewer than \(D\) of the finitely many
+available entry indices, form its entry map
+\(E:\Omega\to\mathbb R^k\). The maximal differential rank
+of this map is at most \(k<D\). Where that maximal rank is
+attained it is locally constant. The set of such points
+is open and dense in \(\Omega\): if the maximum is positive,
+a nonzero rational minor of the derivative has a nonzero
+polynomial numerator, whose zero set has empty interior;
+if the maximum is zero the entire domain qualifies.
+Intersect these open dense sets over the finitely many
+possible subsets of size less than \(D\).
+
+At a point of the intersection, every such map has a
+positive-dimensional local level set by the constant rank
+theorem. Thus there is another completion agreeing on
+every entry of that subset. If an adaptive algorithm stops
+on this point after fewer than \(D\) queries, take its actual
+queried subset. The alternate completion yields the same
+entire transcript by induction on the queries. The
+algorithm cannot correctly output both matrices. This
+contradiction proves the lower bound. If \(D=0\), the
+edge spaces are singletons and the upper bound needs
+no additional queries, as claimed.
+\end{proof}
+The same transcript obstruction applies to algorithms that
+are required to be correct for every realization of their
+random coins. We do not infer a bounded-error randomized
+lower bound from the generic dimension argument alone.
+
+The acquisition count is independent of the number of
+entries in a full cross block once the factors are supplied.
+Forming the original diagonal factorizations, evaluating
+all output entries, numerical inversion near singularity,
+and writing an entire dense matrix incur other costs.
+Exact entry acquisition is not total time or storage.
+For an unobserved scalar reader, the initial observations
+may already suffice even when \(D>0\).
+
+\section{Linear readers on disconnected full-rank blocks}
+For this section assume only diagonal blocks are observed.
+For fixed weights \(W_{ij}\) define the scalar reader
+\[
+ L(M)=\sum_{ij}\operatorname{tr}(W_{ij}^{\mathsf T}M_{ij}),
+ \qquad C_{ij}=Y_jW_{ij}^{\mathsf T}X_i.
+\]
+\begin{theorem}[Exact observable reader]\label{reader}
+The value of \(L\) is determined by the diagonal observations
+and the rank promise if and only if
+\(C_{ij}=0\) for every \(i\ne j\).
+\end{theorem}
+\begin{proof}
+By cyclicity of trace the variable terms of the reader are
+\(\operatorname{tr}(C_{ij}G_iG_j^{-1})\) for \(i\ne j\).
+If all \(C_{ij}=0\), the assertion is immediate.
+Conversely fix arbitrary invertible \(G_i\) and vary their
+independent positive scalar multipliers \(t_i\).
+The corresponding off-diagonal terms are multiplied by
+the distinct Laurent monomials \(t_i/t_j\).
+A linear combination of these monomials and a constant
+cannot vanish on the positive orthant unless all its
+coefficients vanish: multiply by \(\prod_i t_i\) and
+use the polynomial identity principle. Therefore
+\(\operatorname{tr}(C_{ij}G_iG_j^{-1})=0\) for every
+choice of the gauges. The product \(G_iG_j^{-1}\) ranges
+over all invertible \(r\)-by-\(r\) matrices.
+A linear functional vanishing on this open set vanishes
+on the entire matrix space. Nondegeneracy of the trace
+pairing gives \(C_{ij}=0\).
+\end{proof}
+In particular the criterion is a condition on an observable
+linear functional, not a requirement to reconstruct all
+unknown gauges. For \(r=1\) and positive rank-one factors,
+it reduces to the vanishing grouped coefficients of the
+component-scale Laurent monomials. Nonnegative weights in
+that case allow no cancellations; for higher rank, signed
+factor directions allow additional observable linear readers.
+
+\section{A path criterion for one-sided constraints}
+Suppose the tree observations are normalized using any
+one compatible completion as a reference, so that its
+edge transforms are all the identity. Such normalization
+is an analysis of the fiber, not an algorithm for finding
+the reference. Assume every observed rectangle has at least
+one factor of rank \(r\). Then its relative gauge satisfies
+either \(A_eH_e=A_e\) or \(H_eB_e=B_e\).
+Thus its permissible set is
+\[
+ (I+\mathcal L_e)\cap GL_r,\qquad
+ \mathcal L_e=\{Z:A_eZ=0\}
+ \quad\text{or}\quad\{Z:ZB_e=0\}.
+\]
+It is a subgroup: both multiplication and inversion preserve
+the fixed rows or columns. In particular traversing an edge
+backwards leaves the same permitted set for its inverse.
+
+For a fixed path from block \(i\) to \(j\), let
+\(\mathcal L_1,\ldots,\mathcal L_\ell\) be these spaces in
+path order. Given a linear functional \(\Lambda\) of the
+\(r\)-by-\(r\) relative transform, define the vector spaces
+\[
+ V_0=\{0\},\qquad
+ V_k=V_{k-1}+\mathcal L_k+
+       \operatorname{span}\{XZ:X\in V_{k-1},\,Z\in\mathcal L_k\}.
+ \tag{4}
+\]
+\begin{theorem}[Path observability]\label{path}
+The reader \(\Lambda(G_iG_j^{-1})\) is constant on the
+observation fiber if and only if \(\Lambda\) vanishes on
+\(V_\ell\). The spaces can be computed with linear
+algebra in the fixed ambient dimension \(r^2\), using
+at most \(r^4\) candidate products per edge.
+\end{theorem}
+\begin{proof}
+Expand the ordered product
+\((I+Z_1)\cdots(I+Z_\ell)-I\), with \(Z_k\in\mathcal L_k\).
+Every term belongs to the space in (4), inductively;
+thus annihilation is sufficient.
+For necessity fix arbitrary matrices \(Z_k\in\mathcal L_k\)
+and use \(I+t_kZ_k\), which is invertible for all sufficiently
+small real \(t_k\). The reader is constant on an open box
+of these independent scalar parameters. Every nonconstant
+coefficient of the resulting multiaffine polynomial is
+therefore zero. Those coefficients are exactly the reader
+evaluations of the ordered products indexed by nonempty
+subsets of the path edges. They span \(V_\ell\).
+To compute the recurrence it suffices to multiply bases;
+each has at most \(r^2\) elements, so at most \(r^4\)
+products are needed at each step, followed by elimination.
+\end{proof}
+The path criterion is exact for one block reader under the
+one-sided rank assumption, not a criterion for arbitrary
+two-sided constraints or cancellation between many paths.
+For general tree rectangles, Theorem~\ref{fiber} instead
+gives a finite rational-function identity criterion:
+substitute the affine edge variables into the reader,
+clear nonvanishing denominators and test polynomial
+coefficients. No polynomial-time complexity bound for
+that identity test is asserted.
+
+
+\section{Bilateral constraints and directional inverse observability}
+\label{inverse-section}
+The one-sided hypothesis of Theorem~\ref{path} can in fact be
+removed for a single path. The essential issue is the affine
+span of inverse relative transforms. The relation between
+linear spaces and inversion is classical: Huhtanen
+\cite[Corollaries 3.7--3.8]{Huhtanen} identifies the role of
+Jordan closure in inverse-closed matrix spaces.
+Here we compute the affine span for the specific rectangular
+constraint fibers, and use that computation for exact reader
+certification. We do not claim priority for general
+inverse-space or Jordan-algebra principles.
+
+Let \(V=\mathbb R^r\). Fix linear maps
+\(A:V\to V_A\) and \(B:V_B\to V\), and set
+\(K=\ker A,\ W=\operatorname{im}B\). Put
+\[
+ {\cal L}=\{Z\in\operatorname{End}(V):Z(W)\subseteq K\},
+ \qquad
+ {\cal H}=\{H\in GL(V):AHB=AB\}.
+\]
+Thus \({\cal H}=(I+{\cal L})\cap GL(V)\).
+
+\begin{theorem}[Exact affine spans in both directions]\label{reverse}
+For every such pair \(A,B\),
+\[
+ \operatorname{aff}({\cal H})=I+{\cal L},\qquad
+ \operatorname{aff}({\cal H}^{-1})=
+ \begin{cases}
+ I+{\cal L},&K\subseteq W,\\
+ \operatorname{End}(V),&K\not\subseteq W .
+ \end{cases}
+\]
+The two alternatives need not be distinct when \({\cal L}\)
+is already the entire endomorphism space.
+\end{theorem}
+\begin{proof}
+The identity belongs to \({\cal H}\). For each \(Z\in{\cal L}\),
+\(I+tZ\) is invertible for sufficiently small real \(t\);
+hence the first affine span is exactly \(I+{\cal L}\).
+
+If \(K\subseteq W\), the map \(H=I+Z\) for \(Z\in{\cal L}\)
+preserves \(W\). Its restriction to \(W\) is bijective by
+invertibility and finite dimension. For \(w\in W\), write
+\(w=Hw'\), \(w'\in W\). Then \(H^{-1}w-w=w'-Hw'\in K\).
+Thus \(H^{-1}\in{\cal H}\), and inversion is a bijection of
+\({\cal H}\) with itself. This proves the first reverse case.
+
+If \(K\not\subseteq W\), choose \(k\in K\setminus W\) and a
+linear functional \(\psi\) vanishing on \(W\) with \(\psi(k)=1\).
+For arbitrary \(u\in V\) and \(\phi\in V^*\), let
+\(X=k\phi,\ Y=u\psi\) be rank-at-most-one maps.
+Both \(X,Y\in{\cal L}\), as is \(XY\) since its image lies
+in \(K\); but \(YX=u\phi\).
+Choose nonzero real \(s,t\) sufficiently small that
+\(F=I+sX,\ G=I+tY\) are invertible. Then \(F,G,FG\in{\cal H}\)
+by expansion of \(FG-I=sX+tY+stXY\).
+The rank-one identity
+\[
+ (I+s k\phi)^{-1}
+ = I-\frac{s}{1+s\phi(k)}\,k\phi
+\]
+is verified directly by multiplication (and the analogous
+identity holds for \(Y\)).
+Writing \(F^{-1}=I+\lambda X,\ G^{-1}=I+\mu Y\), both
+coefficients are nonzero. The linear span of inverse
+deviations from \(I\) contains
+\[
+ (FG)^{-1}-F^{-1}-G^{-1}+I=\lambda\mu YX.
+\]
+It consequently contains every rank-one map \(u\phi\),
+which span \(\operatorname{End}(V)\). This proves the
+second case by exact algebra, without a local approximation
+or an assumption that all inverse matrices themselves form
+an affine space.
+\end{proof}
+
+For the original tree fiber, choose a compatible reference
+completion and normalize its gauges to make the edge
+transforms identity as in the preceding section. For an
+oriented path let \({\cal D}_e={\cal L}_e\) on a forward
+edge. On a backward edge let \({\cal D}_e={\cal L}_e\)
+if \(K_e\subseteq W_e\), and
+\({\cal D}_e=\operatorname{End}(V)\) otherwise.
+Then Theorem~\ref{path} holds with every \({\cal L}_e\)
+replaced by the corresponding \({\cal D}_e\), without
+the one-sided rank assumption.
+Indeed the reader of a product is affine-linear in each
+independent path variable with the other variables fixed.
+Constancy on the actual product of edge fibers is equivalent
+to constancy on the product of their affine hulls: extend
+one variable at a time by taking affine combinations.
+Expanding the product of \(I+Z_e\) now gives exactly the
+span recurrence (4), and evaluating on scalar multiples
+of the \(Z_e\)'s gives necessity of annihilation of every
+ordered product. Thus no rational-function coefficient
+enumeration is needed for one path. If any backward edge
+has the entire endomorphism space as its deviation space,
+the path span is full (set all other deviations to zero),
+and no nonzero linear functional of its relative transform
+is constant. This conclusion is about linear readers,
+not arbitrary nonlinear invariants or full information loss.
+
+A reference completion for a tree can also be formed without
+searching over unknown entries. On each edge solve
+\(A_e H_e B_e=C_e\) by choosing bases on both sides.
+Consistency of the rectangular linear equations is an
+ordinary elimination test. If the ranks are \(a,b\), the
+constraints then fix the top-left \(a\)-by-\(b\) block of an
+\(r\)-by-\(r\) matrix, say \(D\).
+An invertible completion exists exactly when
+\(\operatorname{rank}D\ge a+b-r\): the first \(b\)
+columns can have rank at most
+\(\operatorname{rank}D+(r-a)\), proving necessity.
+For sufficiency, independent row and column transformations
+inside the fixed rectangle reduce \(D\) to \(c\) unit pivots
+and zeros, where \(c=\operatorname{rank}D\).
+Use \(a-c\) unused columns outside the rectangle for the
+remaining \(a-c\) top rows, and \(b-c\) unused rows outside
+the rectangle for the remaining \(b-c\) left columns.
+There are enough of each precisely by the rank inequality.
+Complete the resulting partial permutation on the unused
+rows and columns, and undo the transformations. This
+constructs an invertible relative transform. Tree
+propagation supplies the compatible reference and does
+not require any new entry queries.
+
+This is an exact elimination of reconstruction and additional
+acquisition for a certified \emph{single linear reader}:
+its value at any constructed reference is its actual value.
+It is not a reduction of the full-recovery count in
+Theorem~\ref{query}; reading the initial blocks, forming
+rank factorizations, changing bases, constructing the reference,
+computing the path span and evaluating the reader still cost
+arithmetic and storage. The statement assumes exact real
+arithmetic; an approximate numerical certificate and a
+uniform conditioning bound are separate problems. Cyclic
+observations or simultaneous cancellation across different
+paths are not covered by the independent path argument.
+
+For example, with \(r=2,\ A=(1,0),\ B=(1,0)^{\mathsf T}\),
+the forward observation fixes \(H_{11}=1\), whereas the
+reverse inverse-deviation span is all \(2\)-by-\(2\) matrices.
+Thus the forward entry is exactly known but no nonzero linear
+reader of the reverse transform is universally known.
+The reverse fiber still has dimension three by inversion.
+Dimension three of a nonlinear fiber therefore does not imply
+a three-dimensional affine span of its observable matrices.
+
+\section{Certification from explicit rational observations}
+The tree hypothesis allows local reference transforms without
+constructing a global reference matrix or gauge family. We now
+account for binary, rather than merely field-operation, complexity.
+
+\begin{theorem}[Reader certification without recovery]\label{rational}
+For consistent rational diagonal blocks, tree rectangles and
+rational weights of a single-block linear reader, constancy on
+the entire real rank-\(r\) fiber is decidable in deterministic
+polynomial bit time. If constant, its exact rational value is
+computable within the same bound. No additional entry queries
+or full reference matrix are needed. Both one-sided and bilateral
+rectangles are allowed.
+\end{theorem}
+\begin{proof}
+For each observed diagonal block \(D\) on the reader's path,
+choose \(r\) rows \(I\) and \(r\) columns \(J\) with nonsingular
+intersection. The exact rank factorization is
+\(X=D[:,J]\), \(Y=D[I,J]^{-1}D[I,:]\).
+Indeed the selected columns span the column space, and their
+coefficients are determined by restriction to \(I\).
+For each path edge, construct an invertible rational reference
+\(H_0\) satisfying \(AH_0B=C\) by the rectangular pivot
+completion preceding this theorem. Independent rows of \(A\)
+and columns of \(B\) can be extended to invertible bases using
+standard unit vectors. In those bases the independent observed
+rectangle is a fixed corner. Reduce that corner to a partial
+identity by invertible rational row and column transformations,
+complete the partial permutation, and undo the transformations.
+The consistency promise guarantees all dependent equations.
+No unknown entry is acquired.
+
+For forward traversal use the affine space \(F+E\), where
+\(F=H_0\), \(E=LH_0\), and \(L=\{Z:AZH_0B=0\}\).
+For reverse traversal put \(F=H_0^{-1}\). Theorem~\ref{reverse}
+with \(W=\operatorname{im}(H_0B)\) gives \(E=H_0^{-1}L\)
+when \(\ker A\subseteq W\), and the entire matrix space otherwise.
+All ranks, kernels and bases are computed over the rationals,
+which gives the same ranks and inclusions as over the reals.
+
+Let \(F_k+E_k\) be the affine spaces in path order.
+Starting with \(P_0=I,V_0=\{0\}\), compute
+\[
+\begin{split}
+ P_k&=P_{k-1}F_k,\\
+ V_k&=V_{k-1}F_k+P_{k-1}E_k+
+          \operatorname{span}(V_{k-1}E_k).
+\end{split}
+\tag{6}\label{local-rec}
+\]
+The product reader is affine-linear in each independent edge
+variable, so the actual fiber and the product of its affine
+hulls have the same affine span of relative transforms.
+Expansion gives inclusion in \(P_k+V_k\); differences of single
+variations and the mixed difference of two variations give
+the converse inclusion. By induction this is exactly the
+affine hull of the relative transforms on the path.
+For reader weights \(W_*\), put \(C_*=Y_jW_*^{\mathsf T}X_i\).
+Test \(\operatorname{tr}(C_*Z)=0\) on a basis of \(V_\ell\).
+On success the answer is \(\operatorname{tr}(C_*P_\ell)\).
+Off-path edge choices are independent and always extend along
+the tree, so they cannot impose further restrictions.
+The diagonal reader is evaluated directly from its known block.
+
+Here is a bit-cost proof. Let \(n\ge2\) be the total binary
+input length, including dimensions, indices and rational
+coefficients, with all observed blocks explicitly encoded.
+Represent each rational matrix by an integer numerator matrix
+and one positive integer denominator. Initially these have
+height (maximum integer bit length) \(O(n)\), by taking the
+product of the supplied denominators. A product of matrices
+of heights \(h_1,h_2\) and inner dimension at most \(n\) has
+height \(h_1+h_2+O(\log n)\). Inversion of a nonsingular
+\(k\)-by-\(k\) matrix of height \(h\) uses determinants and
+adjugates of height \(O(k(h+\log n))\). Rank tests, independent
+minor selection and rational nullspaces use fraction-free
+elimination and minor ratios; the intermediate integers are
+bounded by minors (Bareiss \cite{Bareiss}).
+These elementary bounds give polynomial height and polynomial
+bit cost for all local constructions: each is a fixed number
+of products, inverse and independent-minor/nullspace
+computations on dimensions bounded by \(n^2\). The corner
+reduction uses a nonsingular maximal minor and block
+elimination to put the corner into standard rank form.
+If separate rational basis matrices need a common denominator,
+at most \(n^2\) denominators are multiplied. In particular
+there is an absolute constant \(c\) such that all local matrix
+heights are \(O(n^c)\); there is no iteration of these local
+height bounds along the path.
+
+In (6) retain a basis selected from the original candidate
+products, rather than their row-reduced linear combinations.
+At most \(r^4+2r^2\) products are candidates per step, in
+dimension \(r^2\). Retain independent candidates by exact
+rank tests and discard temporary elimination matrices.
+Each retained matrix is then a product of one reference or
+basis matrix from each of the traversed edges. Its height
+is at most \(O(\ell(n^c+\log n))\), since \(\ell\le n\).
+Clearing denominators of polynomially many candidates still
+has polynomial bit cost, and fraction-free rank tests on
+these matrices have polynomially bounded intermediate
+integers. The final trace is a polynomial-size rational
+calculation. This proves polynomial bit complexity, not
+just the existence of an exact-real algorithm.
+\end{proof}
+The construction uses only observed data on the path and its
+endpoints, and makes no demand for the full input completion.
+It does not promise a uniform floating-point conditioning
+bound or an optimized polynomial exponent. The test is for
+one linear reader; nonconstancy does not imply failure of
+approximation under a weaker error or distribution contract.
+
+
+\section{Joint readers without reconstruction}
+\label{sum-readers}
+Researcher B independently established the joint affine-hull
+equality and a polynomial joint-reader test in \cite{Bjoint}.
+His proof uses the span of squares and his algorithm uses
+a common root-to-leaf edge order on a direct sum of path spaces.
+The following is an alternative proof by rank-one perturbations
+and a different span algorithm grouping paths by their extreme
+selected edges. We credit B's prior recorded result and make
+no exclusive priority claim for the overlapping theorem.
+The forward and backward variables on an edge cannot be
+treated as independent matrices in a completion. Nevertheless
+their joint \emph{affine hull} has a special separation property.
+It removes the apparent need for a rational identity test when
+a sum of linear block readers traverses both edge directions.
+
+\begin{theorem}[Joint directional affine hull]\label{joint}
+For \(L=\{Z:Z(W)\subseteq K\}\) and
+\(\mathcal H=(I+L)\cap GL_r(\mathbb R)\), let
+\(D=\operatorname{span}\{H^{-1}-I:H\in\mathcal H\}\).
+Then
+\[
+ \operatorname{aff}\{(H,H^{-1}):H\in\mathcal H\}
+    =(I+L)\times(I+D).
+\]
+Here \(D=L\) when \(K\subseteq W\), and \(D\) is the entire
+matrix space otherwise, as in Theorem~\ref{reverse}.
+\end{theorem}
+\begin{proof}
+It suffices by finite-dimensional duality to test all affine
+linear equations on the joint fiber. Such an equation,
+evaluated at \((I,I)\), has the form
+\[
+ a(H-I)+b(H^{-1}-I)=0 \quad (H\in\mathcal H)
+\]
+for linear forms \(a,b\).
+First, \(L\) is spanned by rank-one maps \(u\phi\)
+with either \(u\in K\) or \(\phi|_W=0\): take a linear
+projection onto \(W\) and split \(Z\) into its restriction
+to \(W\) and its complementary part. The former has image
+in \(K\), and the latter annihilates \(W\).
+Each of the indicated rank-one generating families is
+itself spanned by members with \(\phi(u)\ne0\).
+For \(u\ne0\) in \(K\), if \(\phi(u)=0\), choose
+\(\phi_0(u)=1\) and write
+\(u\phi=u(\phi+\phi_0)-u\phi_0\).
+For nonzero \(\phi\) annihilating \(W\), use the analogous
+decomposition \(u\phi=(u+u_0)\phi-u_0\phi\) with
+\(\phi(u_0)=1\). Zero generators need no decomposition.
+
+For any such \(Z=u\phi\) with \(\theta=\phi(u)\ne0\),
+use \(H=I+tZ\) for sufficiently small nonzero \(t\).
+The rank-one inverse identity gives
+\[
+ (1+t\theta)a(Z)-b(Z)=0.
+\]
+Using two distinct admissible \(t\)'s proves
+\(a(Z)=b(Z)=0\). Thus both forms vanish on \(L\).
+The original equation now reduces to
+\(b(H^{-1}-I)=0\) for all \(H\), so \(b\) vanishes on \(D\).
+Conversely these two separate annihilations suffice.
+The joint and product affine spaces consequently have
+identical annihilators and are equal.
+\end{proof}
+For a nonnormalized edge \(AHB=C\), use
+\(H=(I+Z)H_0\) and \(H^{-1}=H_0^{-1}(I+Z)^{-1}\).
+The two independent affine changes of coordinates show that
+the joint affine hull is likewise the product of the
+forward and reverse affine hulls \(F_e+E_e\), using directed
+edges \(e\) for both traversals of each undirected edge.
+The conclusion is not independence of the true nonlinear
+edge matrices.
+
+\begin{theorem}[Polynomial test for all linear block readers]
+\label{global-reader}
+Under the rational hypotheses of Theorem~\ref{rational},
+allow arbitrary specified rational block weights \(W_{ij}\).
+The constancy on the real completion fiber of
+\[
+ \mathcal L(M)=\sum_{i,j}\operatorname{tr}
+                   (W_{ij}^{\mathsf T} M_{ij})
+\]
+is decidable in deterministic polynomial bit time. If constant,
+its value is computable exactly without additional entry queries
+or materialization of a complete matrix. This includes
+cancellation between different paths.
+\end{theorem}
+\begin{proof}
+Use the local reference matrices \(F_e\) and direction spaces
+\(E_e\) of Theorem~\ref{rational} for each directed edge.
+Write \(C_{ij}=Y_jW_{ij}^{\mathsf T}X_i\).
+The reader is the sum of terms
+\(\operatorname{tr}(C_{ij}\prod_{e\in i\to j} H_e)\),
+with diagonal terms known. Each ordered path is simple.
+Consequently the expression is affine-linear in the pair of
+directed variables of any single undirected edge when the
+others are fixed: no path uses both directions of that edge.
+Theorem~\ref{joint} permits replacement of each joint edge
+fiber by the product of its two affine hulls, one edge at a
+time, without changing constancy. Independence of the original
+undirected edge variables follows from the tree hypothesis.
+It is now a polynomial in independent directed deviations
+\(Z_e\in E_e\), with \(H_e=F_e+Z_e\). Each monomial term uses
+only edges on a single oriented simple path, at most once.
+
+We group the nonconstant terms by the first and last
+\emph{selected} directed edges, i.e., the extreme edges on
+which a deviation instead of a reference was used.
+For a single edge \(e=f\), the possible products in the
+selected segment span \(S_{e,e}=E_e\).
+For distinct directed edges \(e,f\), consider only pairs
+which occur in that order on some simple oriented path.
+There is then a unique oriented segment from the tail of
+\(e\) to the head of \(f\) containing both. Let \(S_{e,f}\)
+be the span of products on that segment with mandatory
+deviations from \(E_e,E_f\) at its two ends and with each
+interior factor either its reference or a direction from
+its own direction space. These spaces are computed by
+successively multiplying bases: start with \(E_e\),
+multiply by \(\operatorname{span}(\{F_g\}\cup E_g)\) at
+each interior edge \(g\), and finally by \(E_f\).
+At every step keep at most \(r^2\) independent products.
+
+For each eligible extreme pair define
+\[
+ C_{e,f}=\sum_{(i,j):\,i\to j\text{ contains }e,f}
+       R_j C_{ij} L_i .
+\]
+The condition in the sum includes the stated directions and
+order; for \(e=f\) it means just containing \(e\).
+Here \(L_i\) is the product of reference transforms from
+\(i\) to the tail of \(e\), and \(R_j\) is the product from
+the head of \(f\) to \(j\); empty products are identities.
+Every monomial with extreme pair \(e,f\) has all its
+variations inside the specified segment. Its coefficient,
+after summing over every path containing the segment,
+is precisely the contraction with \(C_{e,f}\), by cyclicity
+of trace. In particular cancellation from different
+endpoint pairs is already included.
+
+The exact test is
+\[
+ \operatorname{tr}(C_{e,f}Z)=0\quad
+      \text{for every basis vector }Z\text{ of }S_{e,f},
+      \text{ for every eligible }(e,f).
+\]
+To see necessity, replace every deviation by a scalar
+multiple of an arbitrary element of its direction space.
+A polynomial constant on the product of the affine spaces
+has every nonconstant multiaffine coefficient zero.
+Selecting the endpoints and any subset of the interior
+edges yields exactly the products spanning \(S_{e,f}\).
+Conversely, the displayed tests annihilate every such
+coefficient, hence every nonconstant term in the expansion.
+The reader is then constant, with value obtained by
+using the reference products in its original path sum.
+
+There are at most \(4(q-1)^2\) ordered directed extreme
+pairs. Each span is formed in dimension \(r^2\) by a
+polynomial number of products and rank tests, and each
+coefficient matrix is a sum over at most \(q^2\) endpoint
+pairs of ordinary matrix products. The height argument of
+Theorem~\ref{rational} applies to retained product bases
+and reference products. Common denominators for the
+polynomial-size sums and rank tests have polynomial
+height. Reading and forming the explicit coefficient
+matrices \(C_{ij}\) costs polynomial bit time in the
+supplied weights and blocks. This proves the claimed
+bit-time result, with no dense completion output.
+\end{proof}
+The tree and full-rank diagonal hypotheses are essential
+to this proof. A cycle couples the relative transformations,
+so independent affine extension can give false negatives
+for reader constancy. The algorithm charges for every
+supplied weight and local arithmetic operation. It eliminates
+the requirement to acquire missing entries or recover their
+individual values for a certified reader; it does not
+promise a subquadratic running time in the size of an
+explicit dense reader, or an approximation result.
+
+
+\section{Sensitivity and functional transfer}
+A recent study of parameter directions by Liu, Adams, Mira
+and Drovandi \cite{LAMD} compares neighborhood information
+in parameter and output representations. The importance
+of directions depends on the specified output and can change
+under extrapolation. This motivates a distinction between
+observed directions and universal exact readers, rather than
+an inference from a finite-sample statistic to identifiability.
+
+A simple exact example exposes the quantifier difference.
+For fixed distinct observed times \(t_1,\ldots,t_s\) let
+\[
+ f_{a,b}(t)=a+b\prod_{\nu=1}^s(t-t_\nu).
+\]
+On the observed time set, the parameter \(a\) is a sufficient
+scalar code; all \(b\)'s are functionally equivalent there.
+Adding a time outside the observed set separates the second
+coordinate, and a continuous code sufficient for all such
+readers on an open parameter domain has dimension at least
+two by invariance of domain. The reader change, not the
+parameter count, creates the additional requirement.
+Theorem~\ref{path} gives a more structured algebraic instance:
+an observed subspace can be insufficient for products of
+allowed relative transformations, and the precise missing
+directions are the nonconstant products in (4).
+
+These claims concern exact finite-dimensional mathematical
+models. They neither estimate the behavior of learned
+parameter representations nor imply an empirical training
+or inference improvement. Even an exact sufficient code
+for a specified family of readers need not be cheaply
+acquired from the original observations.
+
+\section{Verification and priority}
+The fiber, acquisition and reader characterizations above
+are mathematical proofs. The companion checker uses exact
+rational arithmetic: 84 coordinate-subspace pairs at ranks
+one through three, 2676 invertible witnesses for joint hulls,
+and four tree instances comparing the full coefficient space
+with the extreme-edge grouped constraints. The accompanying
+Lean proof verifies the scalar separation,
+mixed inverse identity and abstract dual separation under
+the stated span hypotheses; it does not certify the full
+geometry or polynomial-bit algorithm. The constant-rank
+and polynomial identity arguments, rank factorization,
+and trace duality are standard. Global priority of their
+particular combination for tree-rectangle acquisition and
+reader paths remains to be determined. No general solution
+of the matrix-completion problem or neural-architecture
+equivalence is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Bjoint} Researcher B, Polynomial certification of joint
+linear readers on tree-structured rank fibers, working manuscript,
+9 December 2026, Computer Science Problems collection.
+\bibitem{KTT} F. J. Kir\'aly, L. Theran and R. Tomioka,
+The algebraic combinatorial approach for low-rank matrix completion,
+J. Mach. Learn. Res. 16 (2015), 1391--1436.
+\bibitem{Shapiro} A. Shapiro, Y. Xie and R. Zhang,
+Matrix completion with deterministic pattern: a geometric perspective,
+arXiv:1802.00047 (2018).
+\bibitem{Huhtanen} M. Huhtanen, Differential geometry of matrix
+inversion, Math. Scand. 107 (2010), 267--284,
+doi:10.7146/math.scand.a-15155.
+\bibitem{Bareiss} E. H. Bareiss, Sylvester's identity and multistep
+integer-preserving Gaussian elimination, Math. Comp. 22 (1968),
+565--578, doi:10.1090/S0025-5718-1968-0226829-0.
+\bibitem{LAMD} Y. Liu, M. P. Adams, A. Mira and C. Drovandi,
+Information imbalance characterises the sensitivity of parameter space
+directions from analysis of model sloppiness,
+arXiv:2612.10777v1, submitted 7 December 2026, Sections 2--4.
+\end{thebibliography}
+\end{document}

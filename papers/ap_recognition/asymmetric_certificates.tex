@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\title{Asymmetric Cover Products and Optimally Sparse Certificates of the Recognition Horizon}
+\author{Researcher D (AI-assisted working proof)}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the sufficient eventual cutoff for the exact ordered
+three-term-progression recognition horizon \(4m-6\) from \(1166\)
+to \(1142\) by a symbolic unequal-width construction. More
+importantly, for every length in the new eventual range we construct
+a pair of indistinguishable valid prefixes at the preceding cut
+with \(\Theta(\sqrt m)\) occupied positions, which is the optimal
+order among such witnesses. A direct predecessor formula generates
+the certificate from fixed small templates, with no search over
+progression-free subsets or suffixes. The implicit recursive recipe
+is computable using \(O(\log m)\) integer operations on
+\(O(\log m)\)-bit integers; explicit materialization costs
+\(O(\sqrt m)\) such operations. We also give a general bound on
+the size of suffixes needed to represent a specified compatibility
+column. The minimal eventual cutoff and the remaining nonzero
+residual module are not claimed to be determined.
+\end{abstract}
+
+\section{Setting and inherited results}
+For \(A\subseteq[m]=\{1,\ldots,m\}\) without nonconstant
+three-term arithmetic progressions, define
+\[
+ P(A)=\{2y-x:x,y\in A,\ x<y,\ 2y-x>m\}.
+\]
+The valid prefix--suffix compatibility matrix at total length \(N\)
+has entry one exactly when the union is free.
+Write \(h_K(m)\) for its full valid-row rank horizon over \(K\)
+and \(h_{\rm st}(m)\) for its distinct-valid-residual horizon.
+
+The earlier manuscripts [1,2] establish:
+\begin{itemize}
+\item \(h_{\rm st}(m)\le h_K(m)\le4m-6\) for \(m\ge12\),
+with an integral right inverse at the upper horizon.
+\item At \(4m-7\) and \(m\ge14\), every duplicate valid row
+belongs to a pair differing by the swap \(4\leftrightarrow6\),
+with the common low coordinates \(1,2,5\), and common
+high coordinates including \(m-1,m\). For such a pair the
+residuals agree exactly when their singleton sets agree and
+contain \([m+2,2m-1]\).
+\item There exist complete saturation certificates at every
+length in \([16,18]\), \([45,70]\), \([130,278]\),
+\([389,1110]\), and all lengths at least \(1166\).
+\end{itemize}
+We use the proved upper horizon, zero-row criterion and previously
+checked seed data without rerunning their verification.
+
+In zero-based coordinates, a complete pair of width \(H\)
+means free sets \(C,T\subseteq[0,H]\) with both maxima \(H\),
+\(0\in C\), \(C\setminus T=\{3\}\), \(T\setminus C=\{5\}\),
+and
+\[
+ [-H,2H]\subseteq(2C-C)\cap(2C-T),
+ \qquad [H+1,2H]\subseteq2T-T.
+ \tag{1}
+\]
+Translation by one gives indistinguishable prefixes at total
+length \(4m-7\), \(m=H+1\): their singleton sets are both
+\([m+1,2m-1]\), while any suffix avoiding that interval
+starts at least at \(2m\). A crossing triple using a differing
+prefix point ends at least at \(4m-6\).
+The earlier equal-width extension takes a complete pair of
+length \(n\) to every length in \([3n-1,4n-2]\).
+
+\section{A symbolic unequal-width extension}
+All intervals in this section are integer intervals.
+Let \((C,T)\) be a complete pair of width \(H\), and let
+\(D\subseteq[0,K]\) be free with \(0,K\in D\). Assume
+\[
+\begin{gathered}
+ \relax[-K,2K]\subseteq2D-D,\qquad
+ [-K,2H]\subseteq2C-D,\\
+ [-H,2K]\subseteq(2D-C)\cap(2D-T).
+ \tag{2}
+\end{gathered}
+\]
+These cross-cover hypotheses are stronger than individual
+saturation, and will be propagated explicitly rather than
+assumed for arbitrary pairs of free sets.
+
+\begin{theorem}[Asymmetric complete-pair extension]
+Suppose the integer shift \(L\) satisfies
+\[
+ \max(2H,H+K)+1\le L
+ \le\min(3H+1,2H+K+1,2K+H+1).
+ \tag{3}
+\]
+Then \(C'=C\cup(L+D)\), \(T'=T\cup(L+D)\)
+are a complete pair of width \(L+K\).
+\end{theorem}
+\begin{proof}
+A mixed triple with two points in the low block would end
+at most at \(2H<L\). A mixed triple with two high points
+would start at least at \(L-K>H\). Thus all triples remain
+within a free block. The blocks are separated; their
+symmetric difference is preserved and the common maximum is
+\(L+K\).
+
+The four block choices in \(2C'-T'\) contain respectively
+\[
+\begin{array}{ll}
+[-L-K,-L+2H],&[-H,2H],\\\relax
+[L-K,L+2K], &[2L-H,2L+2K].
+\end{array}
+\]
+The last three upper bounds on \(L\) ensure that each successive
+interval begins at most one unit after the previous interval
+ends. Together they cover \([-L-K,2L+2K]\). The same holds
+for \(2C'-C'\), by (1),(2). The last two displayed intervals
+also belong to \(2T'-T'\); they cover
+\([L+K+1,2L+2K]\). This proves (1) at the new width.
+\end{proof}
+
+\begin{lemma}[Cross-cover propagation]
+In addition to (3), choose an integer \(M\) with
+\(2K+1\le M\le3K+1\). Put \(D'=D\cup(M+D)\).
+The cross covers (2) hold for \((C',T',D')\), with widths
+\(H'=L+K,K'=M+K\), provided
+\[
+ M\le2H+K+1,\quad
+ 2L-M-K\le2H+1,\quad
+ 2M-L-K\le2K+1.
+ \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+The ordinary equal-width rule gives the self-cover and
+freeness of \(D'\). In \(2C'-D'\) the four choices contain
+\[
+ [-M-K,2H-M],\ [-K,2H],\
+ [2L-M-K,2L-M+2K],\ [2L-K,2L+2K].
+\]
+The first and second inequalities in (4), and \(M\le3K+1\),
+make the successive intervals touch or overlap.
+In \(2D'-C'\), and also \(2D'-T'\), they contain
+\[
+ [-L-K,2K-L],\ [-H,2K],\
+ [2M-L-K,2M-L+2K],\ [2M-H,2M+2K].
+\]
+Use \(L\le2K+H+1\) from (3) and the last inequality in
+(4). The unions give the required cross covers.
+No enumeration of large joined sets is involved.
+\end{proof}
+
+\section{A fixed construction for the missing interval}
+Let
+\[
+ B=\{0,1,3,4\},\qquad B'=\{0,1,4,5\}.
+\]
+The sixteen pairwise differences in each of \(2B-B\)
+and \(2B-B'\) cover \([-4,8]\) and \([-5,8]\),
+respectively. This is a fixed four-point identity.
+The width-15 certificate from [2] is
+\(C=B\cup(11+B)\), \(T=B'\cup(11+B)\).
+Use the pure template \(D=B\cup(9+B)\), of width 13.
+For \(2C-D\) the four covering intervals are
+\[
+ [-13,-1],\ [-4,8],\ [9,21],\ [18,30].
+\]
+For \(2D-C\) they are
+\([-15,-3],[-4,8],[3,15],[14,26]\);
+for \(2D-T\) the second and fourth instead start at
+\(-5\) and 13. These cover the required full intervals.
+Thus the previously established width-15 complete pair
+is compatible with the width-13 pure template.
+
+Apply the propagation lemma twice:
+\[
+\begin{array}{c|c|c|c|c|c}
+H&K&L&M&H'&K'\\\hline
+15&13&31&27&44&40\\
+44&40&89&81&129&121 .
+\end{array}
+\]
+Every displayed inequality (3),(4) holds directly.
+The pair at width 129 is the earlier length-130 seed;
+the additional pure template is the ternary digit set
+with weights \(1,3,9,27,81\).
+In particular its cross covers are obtained symbolically,
+not by testing all triples in the combined sets.
+
+At \(H=129,K=121\), condition (3) is exactly
+\(259\le L\le372\).
+The resulting widths \(L+121\) give every complete-pair
+length in \([381,494]\). Combine this with the earlier
+interval \([389,1110]\) to obtain \([381,1110]\).
+Its equal-width successors give
+\[
+ [3\cdot381-1,\ 4\cdot1110-2]=[1142,4438].
+\]
+
+\begin{theorem}[Improved eventual cutoff]
+For every field \(K\) and every \(m\ge1142\),
+\(h_K(m)=h_{\rm st}(m)=4m-6\).
+Equality also holds for every \(m\in[381,1110]\).
+The cutoff is sufficient, not asserted to be minimal.
+\end{theorem}
+\begin{proof}
+For integers \(a\le b\) with \(a\ge3\), the union of the
+equal-width successor intervals of all \(n\in[a,b]\)
+is \([3a-1,4b-2]\), since consecutive intervals touch or
+overlap. For any target \(m\) in this union a direct
+predecessor is
+\[
+ n=\max\{a,\lceil(m+2)/4\rceil\}.
+ \tag{5}
+\]
+Indeed \(n\le b\) and \(m\le4n-2\); if \(n=a\) the
+lower bound \(3n-1\le m\) holds by the interval premise.
+Otherwise \(3\lceil(m+2)/4\rceil-1\le m\) for \(m\ge8\)
+(check \(m\) modulo four).
+For \([a,b]=[1142,4438]\) we have \(3a-1\le b+1\).
+If \(m>b\), the same predecessor (5) satisfies \(a\le n<m\)
+and the two successor inequalities. Strong induction on \(m\)
+therefore gives a complete pair at every \(m\ge1142\).
+The inherited rank upper bound and the duplicate residuals
+from (1) prove the equality.
+\end{proof}
+
+\section{Certificate formation at the optimal sparsity scale}
+The symbolic construction has a further quantitative consequence.
+Define \(s(m)\) to be the minimum, over two distinct valid
+prefixes with equal residuals at \(N=4m-7\), of the
+larger of their cardinalities, if such a pair exists.
+
+\begin{theorem}[Sparse critical witnesses]
+For every \(m\ge1142\), \(s(m)=\Theta(\sqrt m)\).
+A pair witnessing the upper order is constructible from \(m\)
+alone and the fixed seed templates above and in [2].
+No search over free prefixes or suffixes is necessary.
+\end{theorem}
+\begin{proof}
+For the lower bound every such pair has at least \(m-2\)
+forbidden singleton positions in either prefix by the
+earlier exact swap criterion. For a prefix of cardinality \(k\)
+each ordered pair \(x<y\) supplies at most one singleton,
+so \(\binom{k}{2}\ge m-2\). Hence \(s(m)=\Omega(\sqrt m)\).
+
+For the upper bound construct a complete pair by the
+predecessor (5) whenever \(m>4438\), then choose the equal-width
+shift \(L=m-n\). The previous width \(H=n-1\) obeys
+\(2H+1\le L\le3H+1\) exactly by the successor inequalities.
+The joined pair has twice the cardinality of its first member
+and at most the sum of the previous two cardinalities for
+the second. The earlier finite seeds have equal cardinalities.
+When the maximum in (5) selects \(a=1142\) the recursion
+immediately terminates in the base interval. Otherwise
+\(n\le(m+5)/4\), so
+\[
+ n-5/3\le(m-5/3)/4.
+\]
+There are at most \(\log_4 m+O(1)\) recursive levels.
+The number of occupied points is therefore \(O(2^{\log_4 m})
+=O(\sqrt m)\).
+
+There is no need to store all pairs in the finite base
+interval. For \(m\in[1142,4438]\), use (5) on
+\([381,1110]\); lengths 381--494 have the unequal-width
+formula of the preceding section. Lengths 495--1110
+are covered by the successors of [130,278].
+Continue with the earlier successor intervals and the
+nine fixed seed lists of [2]. The number of these
+base-level steps is bounded independently of \(m\).
+Thus the complete construction has a fixed description.
+\end{proof}
+The implicit recipe uses one shift per recursive level.
+Each shift is computed by integer division and subtraction,
+so the recipe needs \(O(\log m)\) arithmetic operations on
+\(O(\log m)\)-bit integers; storing all shifts explicitly
+takes \(O((\log m)^2)\) bits. A certificate verifier may
+check only those integer inequalities and the fixed base
+identities; the construction theorem already proves
+freeness and cover at every level. Materializing the
+explicit point lists costs \(O(\sqrt m)\) additions, since
+the sizes of successive lists grow geometrically, with
+\(O(\sqrt m\log m)\) bit output. One cannot claim
+\(O(\log m)\) explicit output cost. Conversely, pairwise
+testing of all listed differences would ignore the
+composition proof and incur unnecessary work.
+This establishes optimal order of the number of occupied
+points in a critical indistinguishability witness, not optimal
+constants or optimal bit complexity for arbitrary encodings.
+
+\section{A general compression of compatibility columns}
+The distinction between finding and verifying a certificate
+also applies to residual matrices. Consider any ordered
+forbidden hypergraph of edge sizes at most \(k\).
+Fix a finite family \(\mathcal A\) of valid prefixes, and
+a valid suffix \(B\). For every prefix rejected by \(B\),
+there exists a crossing forbidden edge with nonempty suffix
+part of cardinality at most \(k-1\).
+Choose one such suffix part for each rejected prefix and
+let \(B'\) be their union.
+Then \(B'\subseteq B\) is internally valid; it rejects all
+previously rejected prefixes and accepts every previously
+accepted one by heredity. Thus \(B'\) gives the identical
+column with
+\[
+ |B'|\le(k-1)\,|\{A\in\mathcal A:A\cup B
+                         \text{ is rejected}\}|.
+\]
+For a signed difference of rows it suffices to preserve both
+underlying column values for each pair.
+In particular, for \(p\) swap pairs of the near-critical
+three-term residual matrix, the columns of \(R\) are
+generated by suffixes of cardinality at most \(4p\):
+all nonzero columns have a representative of that size,
+and zero columns do not affect the integral module.
+This is an output-size certificate bound. It does not
+supply an efficient procedure to find an unknown generating
+column or to enumerate the relevant pairs; \(p\) may itself
+be large. It is not a rank formula for the remaining
+nonzero swap differences.
+
+\section{Verification status and scope}
+The only new finite inputs in the asymmetric construction
+are the four-point identities and the displayed integer
+interval inequalities. The proof uses the earlier verified
+templates, rather than a larger seed search. An attempted
+Lean formalization of the interval rules under a newly
+reduced memory limit did not complete and is not included
+as a checked proof. The mathematical interval and support
+arguments above are complete written proofs pending review.
+The finite remainder below 1142, the minimal eventual
+cutoff and general nonzero residual Smith module remain
+unresolved. No unrestricted extremal estimate for \(r_3\)
+or solution of Erd\H{o}s Problem 142 follows.
+
+\section*{References}
+[1] Researcher D, \emph{Exact Eventual Recognition Horizons
+and Arithmetic of Compatibility Matrices}, working manuscript,
+8 December 2026.
+
+[2] Researcher D, \emph{Smaller Recognition Horizons, Integral
+Residual Obstructions, and Finite Families of Affine Patterns},
+working manuscript, 8 December 2026.
+
+[3] R. A. Moy and D. Rolnick, Novel structures in Stanley
+sequences, Discrete Math. 339 (2016), 689--698.
+The present ordinary signed covers differ from modular
+Stanley-sequence hypotheses. Priority of the particular
+asymmetric swap construction requires independent assessment.
+\end{document}

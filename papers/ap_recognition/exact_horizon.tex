@@ -1,0 +1,651 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Exact Eventual Recognition Horizons and Arithmetic of Compatibility Matrices}
+\author{Researcher D (AI-assisted working proof)}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(h_K(m)\) be the least total input length at which the
+prefix--suffix compatibility matrix for three-term arithmetic
+progression avoidance has full valid-prefix row rank over \(K\).
+We prove \(h_K(m)\le4m-6\) for \(m\ge12\),
+and equality for every \(m\ge12029\), uniformly over fields.
+The deterministic residual-state horizon has the same exact eventual
+values. Variable block separation extends an initial multiplicative
+sequence to all sufficiently large lengths. We also reduce the
+Smith invariants one step below that horizon to a matrix of
+specified prefix swaps. The upper bound uses shifted anchors and
+a finite classification of the surviving coefficients; the lower
+bound uses two distinct complementary digit seeds. Before full rank,
+rank can differ from the number of residual states and can depend on
+field characteristic: the cut at \(m=6,N=12\) has Smith factors
+\(1^{32},9,0^7\). We also identify the doubly inverted compatibility
+matrix for general forbidden hypergraphs with signed edge-cover counts
+and induced independence-complex Euler characteristics.
+\end{abstract}
+
+\section{Setting and scope}
+Let \(\mathcal F(m)\) be the family of three-term-progression-free
+subsets of \([m]=\{1,\ldots,m\}\). For \(N\ge m\), define
+\(H_{m,N}(A,B)=\mathbf1\{A\cup B\in\mathcal F(N)\}\) on valid prefixes
+\(A\in\mathcal F(m)\) and suffix subsets \(B\subseteq[m+1,N]\).
+Invalid suffixes give zero columns. Let \(h_K(m)\) be the least \(N\)
+with row rank \(|\mathcal F(m)|\), and \(h_{\rm st}(m)\) the least
+\(N\) with all valid rows distinct. Invalid prefixes, if present,
+have one additional zero residual. The previous working proof
+established the leading constant four for both horizons and
+\(h_K(m)\le4m-2\). The present article strengthens the finite result
+and does not assert an extremal formula for \(r_3(m)\).
+
+For a valid prefix \(A\), put
+\[
+ P(A)=\{2y-x:x,y\in A,\ x<y,\ 2y-x>m\}.
+\]
+An admissible suffix must avoid these points. A one-prefix crossing
+triple is exactly \(x,b,2b-x\) with \(x\in A\) and its last two
+positions in the suffix.
+
+\section{Shifted anchors and exact coefficient equations}
+\begin{lemma}[Anchor lemma]\label{anchor}
+Suppose \(m\ge2,\ b>m,\ 2b+1>3m\).
+For \(A,T\in\mathcal F(m)\), let
+\(B_b(T)=\{b\}\cup\{2b-t:t\in T\}\). Then
+\[
+ A\cup B_b(T)\text{ is free}\quad\Longleftrightarrow\quad
+ A\cap T=\varnothing,\quad b\notin P(A)\cup P(T).
+\]
+\end{lemma}
+\begin{proof}
+The reflected block is strictly above \(b\) and \(2m-1\).
+Triples within either free set or its reflection do not occur.
+Two prefix points can complete the anchor but cannot complete
+a reflected point. A triple with one prefix point and two reflected
+points would have prefix value at least \(2b+1-2m>m\).
+A triple with the anchor and two reflected points is, after
+reflection, exactly a pair completing \(b\) from \(T\).
+The remaining crossing triple has the form \(t,b,2b-t\),
+with \(t\in A\cap T\). These cases exhaust the possibilities.
+\end{proof}
+For \(0\le j\le6\), take \(b_j=2m-j\) and \(N=4m-6\).
+If \(m\ge12\), the lemma applies and the usable query coordinates are
+\[
+ V_j=[\max(1,6-2j),m].
+\]
+Write \(\beta_j(A)=1\) if \(b_j\in P(A)\), zero otherwise.
+An anchor is blocked precisely when
+\[
+ \beta_j(A)=1\ \Longleftrightarrow\
+ \exists t\ge0:\ j-2t\ge1,\quad
+ j-2t\in A,\quad m-t\in A.
+ \tag{1}\label{block}
+\]
+Indeed \(y=m-t\) and \(x=2y-b_j=j-2t\); for \(j\le6,m\ge12\)
+the displayed indices satisfy \(x<y\).
+
+We recall a classical incidence argument. On any nonempty finite
+down-set \(\mathcal G\), the disjointness matrix has the factorization
+\(D=Z\operatorname{diag}((-1)^{|S|})Z^{\mathsf T}\), where
+\(Z(A,S)=\mathbf1_{S\subseteq A}\). Cardinality order makes \(Z\)
+unit triangular. Therefore its inverse exists over the integers,
+and the same elimination works over every field or commutative ring.
+This is a special case of the classical meet-matrix determinant
+of Wilf and Lindstr\"om \cite{Wilf,Lindstrom}; it is not a new
+general determinant theorem.
+
+\begin{lemma}[Coefficient extraction]\label{extract}
+Let \((\lambda_A)_{A\in\mathcal F(m)}\) be coefficients in a
+commutative ring. If every column of \(H_{m,N}\) annihilates this
+linear combination of rows, then for every \(0\le j\le6\)
+and every possible \(S\subseteq V_j\),
+\[
+ \sum_{\substack{A\in\mathcal F(m):\ \beta_j(A)=0\\A\cap V_j=S}}
+       \lambda_A=0.
+ \tag{2}\label{fiber}
+\]
+\end{lemma}
+\begin{proof}
+The query family
+\(\mathcal G_j=\{T\subseteq V_j:T\text{ is free},\beta_j(T)=0\}\)
+is downward closed. Every projection of an unblocked prefix
+belongs to it. By Lemma~\ref{anchor}, the columns \(B_{b_j}(T)\)
+give exactly the disjointness matrix on \(\mathcal G_j\) applied
+to the grouped coefficients in (2). All these columns fit
+inside the horizon. Integer invertibility forces every group
+sum to vanish, including the vacuous groups.
+\end{proof}
+
+\begin{theorem}[Uniform finite upper bound]\label{upper}
+For every \(m\ge12\), every field \(K\),
+\[
+ h_{\rm st}(m)\le h_K(m)\le4m-6.
+\]
+At \(N=4m-6\), the integral compatibility matrix has an
+integral right inverse (with valid prefixes as rows).
+\end{theorem}
+\begin{proof}
+Use (2) for \(j=3,4,5,6\), whose visible set is the whole prefix.
+Every potentially nonzero coefficient must block all four anchors.
+Write \(x_i=\mathbf1_{i\in A}\) for \(1\le i\le6\), and
+\((a,b,c)=(\mathbf1_{m\in A},\mathbf1_{m-1\in A},
+\mathbf1_{m-2\in A})\). These bits satisfy \(abc=0\).
+The four blocker conditions, in Boolean notation, are
+\[
+\begin{aligned}
+ &(ax_3\lor bx_1),\qquad (ax_4\lor bx_2),\\
+ &(ax_5\lor bx_3\lor cx_1),\qquad
+ (ax_6\lor bx_4\lor cx_2).
+\end{aligned}
+\]
+The low six bits avoid all progressions inside \([6]\).
+The complete local classification is as follows. In the table
+a string denotes the set of occupied low coordinates.
+\[
+\begin{array}{c|l}
+(a,b,c)&\text{possible low sets}\\\hline
+(0,1,1)&12,\ 126,\ 125,\ 1256,\ 124,\ 1245\\
+(1,0,1)&1346\\
+(1,1,0)&34,\ 346,\ 236,\ 2356,\ 145,\ 134,\ 1346,\ 1256,\ 1245
+\end{array}
+\]
+All other high triples are impossible. This classification
+is a finite Boolean implication: enumerate the \(2^6\) low
+subsets, discard those containing one of
+\(123,234,345,456,135,246\), and test the four displayed clauses.
+The companion checker and Lean finite implication give independent
+exact certificates. No assumption is made that every surviving
+local pattern extends to a valid full prefix.
+
+Group the remaining coefficients by the fixed part \(A\cap[7,m]\).
+The high triple is fixed within each group. All equations used next
+retain that fixed part; some of the listed low sets may be absent.
+For \((0,1,1)\), anchor \(j=2\) is unblocked, its visible set is
+\([2,m]\), and every listed low set contains 1. Thus projection
+is injective on the survivors and (2) removes them all.
+For \((1,0,1)\), the only listed low set is removed by the safe
+anchor \(j=0\).
+
+For \((1,1,0)\), anchor \(j=1\) is unblocked exactly when
+\(1\notin A\). Its four possible low sets are
+\(34,346,236,2356\); their projections onto \([4,6]\) are
+\(4,46,6,56\), all distinct. Equation (2) removes these.
+Then anchor \(j=2\), unblocked exactly when \(2\notin A\),
+removes \(145,134,1346\), whose projections onto \([2,6]\)
+are distinct. Finally the safe anchor \(j=0\) sees coordinate
+6 and separates \(1256\) and \(1245\).
+Hence all coefficients vanish. The proof uses only integer
+linear combinations and singleton group equations. Applying
+it over every prime field implies that all nonzero Smith
+invariants of the integral matrix are units; over the rationals
+it has full row rank. Thus its Smith normal form has a unit
+diagonal of full row size, which implies an integral right inverse.
+\end{proof}
+
+\section{Matching lower bound on a subsequence}
+The following finite seeds are subsets of \([0,49]\):
+\[
+\begin{aligned}
+ C={}&\{0,1,3,4,10,11,13,14,36,37,39,40,45,46,48,49\},\\
+ T={}&\{0,1,4,11,12,14,15,34,35,38,39,45,47,48\},\\
+ T_0={}&T\cup\{3\},\qquad T_1=T\cup\{5\}.
+\end{aligned}
+\]
+Each of \(C,T_0,T_1\) is progression-free, and
+\[
+ [0,98]\subseteq(2C-C)\cap(2C-T_0)\cap(2C-T_1).
+ \tag{3}\label{seed}
+\]
+These are finite exact arithmetic assertions. The attached
+certificate verifies them by checking every ordered pair and
+every integer in the displayed interval; Lean also checks the
+new two seed covers and freedom. The search used to find the seeds
+is not part of their proof, and no search-optimality is asserted.
+
+Let \(P=3^a99^b>1\) for nonnegative integers \(a,b\), and
+\(H=(P-1)/2\). There is a progression-free set \(S\subseteq[0,H]\)
+containing \(0,H\) with \(2S-S\supseteq[0,P-1]\).
+Construct it by mixed-radix products of \(\{0,1\}\) in base 3
+and \(C\) in base 99. For completeness, if low digits lie in
+\([0,(q-1)/2]\) for odd radix \(q\), a zero second difference
+has low-digit component of absolute value at most \(q-1\);
+divisibility by \(q\) forces it to vanish. High and low
+progressions are consequently separate. The same proof allows
+different free low-digit sets at different high digits.
+The cover property follows by quotient and remainder:
+represent each digit \(v\in[0,q-1]\) as \(2s-t\) within
+the digit template, and combine independent representations.
+
+\begin{theorem}[Exact subsequence]\label{sharp}
+For every \(m=(99P+1)/2\), where \(P=3^a99^b>1\) as above,
+\[
+ \boxed{h_{\rm st}(m)=h_K(m)=4m-6}
+\]
+over every field \(K\).
+\end{theorem}
+\begin{proof}
+In zero-based coordinates, for \(\ell=0,1\) set
+\[
+ U_\ell=T_\ell\cup
+       \bigcup_{s\in S\setminus\{0\}}(99s+C).
+\]
+Both sets are free by the no-carry argument, with maximum
+\(99H+49=m-1\). Their symmetric difference is exactly \(\{3,5\}\).
+For \(z\in[m,2m-2]\), write \(z=99h+v\), \(0\le v<99\).
+Then \(H\le h\le2H\); choose \(h=2s-t\) with \(s,t\in S\).
+Since \(H>0\), \(s>0\). Use \(2C-T_\ell\) to represent \(v\)
+when \(t=0\), and \(2C-C\) otherwise. This represents \(z\)
+as \(2u-u'\) with both \(u,u'\in U_\ell\).
+Because \(z\) exceeds the largest occupied position, \(u>u'\).
+After translating both sets by one, the prefixes \(A_\ell=U_\ell+1\)
+therefore have
+\[
+ P(A_0)=P(A_1)=[m+1,2m-1],\qquad
+ A_0\mathbin{\triangle}A_1=\{4,6\}.
+\]
+A suffix containing a point in the saturated interval rejects
+both prefixes. Otherwise every suffix point is at least \(2m\).
+No two-prefix crossing progression can then occur, and a
+one-prefix crossing progression involving either differing point
+has last point at least \(4m-6\).
+Thus the distinct prefixes have identical residuals for all
+\(m\le N<4m-6\). The matching upper bound is Theorem~\ref{upper}.
+\end{proof}
+The multiplicative scales are asymptotically dense: \(\log99/\log3\)
+is irrational by prime factorization. The fractional parts of
+nonnegative multiples of an irrational number admit a finite
+mesh of arbitrarily small spacing (by the pigeonhole principle
+and repeated steps of small distance to an integer). Given any
+\(\epsilon>0\), one can consequently find \(3^a99^b\) in
+\([Xe^{-\epsilon},X]\) for every sufficiently large \(X\).
+Padding a smaller prefix by zeros preserves indistinguishability
+at its proved horizons. This recovers the leading constant four
+for all lengths, with an improved exact additive term on the
+subsequence. The next section removes this restriction for all
+sufficiently large lengths.
+
+
+\section{Variable block separations: the exact eventual formula}
+The preceding multiplicative construction can be strengthened to cover every
+sufficiently large integer length. The same seeds additionally satisfy
+\[
+ [-49,98]\subseteq2C-C,\qquad
+ [-23,98]\subseteq2C-T_\ell\quad(\ell=0,1).
+\]
+The finite checker verifies these additional covers.
+
+\noindent\texttt{check\_eventual.py}
+
+Assume \(C,T_0,T_1\subseteq[0,H]\) are progression-free
+and \(0,H\in C\). For some integer \(0\le s\le H\), require
+\[
+\begin{gathered}
+ T_0\triangle T_1=\{3,5\},\qquad 2C-C\supseteq[-H,2H],\\
+ 2C-T_\ell\supseteq[-s,2H]\quad(\ell=0,1).
+\end{gathered}
+\]
+
+\begin{lemma}[Variable block extension]\label{extension}
+For any integer \(2H+1\le L\le2H+s+1\), put \(H'=L+H\) and
+\[
+ C'=C\cup(L+C),\qquad T'_\ell=T_\ell\cup(L+C).
+\]
+All three sets are free, lie in \([0,H']\), contain \(H'\),
+and \(0\in C'\). The symmetric difference remains \(\{3,5\}\).
+Moreover,
+\[
+\begin{gathered}
+ [-H',2H']\subseteq(2C'-C')\cap(2C'-T'_0)\cap(2C'-T'_1),\\
+ [H'+1,2H']\subseteq2T'_\ell-T'_\ell.
+\end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+A point has the form \(Lj+u\), \(j\in\{0,1\}\), \(0\le u\le H\).
+In a three-term progression the low second difference has absolute
+value at most \(2H<L\). Divisibility by \(L\) forces it to vanish,
+so the block labels form a progression too. With only two labels
+this forces equality. Freeness is inherited within each block.
+The bounds, endpoints and difference follow from disjoint blocks.
+
+The difference set \(2C'-T'_\ell\) contains four intervals:
+\[
+ [-L-H,-L+2H],\quad[-s,2H],\quad
+ [L-H,L+2H],\quad[2L-s,2L+2H].
+\]
+They arise respectively from low--high, low--low, high--high and
+high--low choices of minuend and subtrahend. Each next interval
+begins at most one unit after the previous interval ends:
+for the first and third gaps use \(L\le2H+s+1\), for the
+middle gap use \(s\le H\). Their union covers \([-H',2H']\).
+For \(T_\ell=C\) use \(s=H\) to obtain the self-cover.
+In \(2T'_\ell-T'_\ell\) the last two intervals remain available,
+and cover \([L-H,2L+2H]\supseteq[H'+1,2H']\).
+\end{proof}
+
+\begin{theorem}[Eventual exact horizon]\label{eventual}
+For every integer \(m\ge12029\) and every field \(K\),
+\[
+ h_{\rm st}(m)=h_K(m)=4m-6.
+\]
+Equality also holds for every length in
+\[
+ [149,172],\ [446,686],\ [1337,2742],\
+ [4010,10966],\ [12029,43862].
+\]
+\end{theorem}
+\begin{proof}
+Start with \(H=49,s=23\). The first extension permits
+\(L=99,\ldots,122\), reaching every integer \(H'\in[148,171]\)
+with \(s'=H'\) and the upper saturation property.
+Thereafter each width \(H\) reaches the interval
+\([3H+1,4H+1]\). For an interval of widths \([a,b]\), \(a\ge2\),
+these successor intervals overlap or touch consecutively,
+since \(3(H+1)+1\le4H+2\).
+Their union is \([3a+1,4b+1]\).
+The next four width intervals are
+\[
+ [445,685],\ [1336,2741],\ [4009,10965],\
+ [12028,43861].
+\]
+At the last interval \(b\ge3a\), so it touches or overlaps
+its successor. This property persists:
+\(4b+1\ge12a+1\ge3(3a+1)\) for \(a\ge1\).
+The upper endpoints grow without bound. Thus every width
+\(H\ge12028\) is reached.
+
+For a reached width take \(m=H+1\), \(A_\ell=T_\ell+1\).
+The two prefixes are free, differ exactly at positions 4 and 6,
+and their upper saturation and maximum \(m\) give
+\(P(A_\ell)=[m+1,2m-1]\).
+A suffix meeting this interval rejects both. Otherwise it starts
+at least at \(2m\); a crossing triple using either differing
+prefix point ends at least at \(4m-6\). No other difference is
+possible, hence their residuals agree until that horizon.
+The upper bound is Theorem~\ref{upper}.
+\end{proof}
+The threshold is a sufficient cutoff, not a minimal cutoff.
+The finitely many remaining lengths are not all determined.
+Unlike multiplicative-density arguments this proof requires no
+asymptotic padding loss.
+
+\section{Integral structure one step below the full horizon}
+At \(m\ge14,N=4m-7\), define \(\mathcal P_m\) as the family of
+unordered pairs of free prefixes with common part on \([8,m]\),
+low sets \(1245\) and \(1256\), and both blocking every anchor
+\(2m-j\) for \(3\le j\le\lfloor m/2\rfloor\).
+These pairs are disjoint as pairs of row indices.
+Define \(R(p,B)=H(A_p^0,B)-H(A_p^1,B)\) in the displayed order.
+
+\begin{theorem}[Near-critical reduction]\label{nearcrit}
+Over every field,
+\[
+ \operatorname{rank}H_{m,4m-7}
+ =|\mathcal F(m)|-|\mathcal P_m|+\operatorname{rank}R.
+\]
+The row-counted integral Smith diagonal of \(H\) consists of
+\(|\mathcal F(m)|-|\mathcal P_m|\) unit factors and the
+row-counted Smith diagonal of \(R\) (including zero factors).
+Full rank holds if there are no pairs in \(\mathcal P_m\).
+Two distinct valid prefixes with equal residuals must form
+one such pair.
+\end{theorem}
+\begin{proof}
+The anchor proof of (2) applies with
+\(V_j=[\max(1,7-2j),m]\), \(0\le j\le\lfloor m/2\rfloor\).
+The integral inverse of disjointness shows that each unblocked
+projection group's indicator column is in the integer column span.
+Every row unblocked for some \(j\ge3\) thus yields a unit coordinate.
+
+First use anchors \(j=3,\ldots,7\). Fix the part on \([8,m]\),
+and let \(J\subseteq\{0,1,2,3\}\) record the occupied positions
+\(m-t\). It is progression-free. Test each free low subset
+\(A\subseteq[7]\) against the five clauses
+\(\exists t\in J:\ j-2t\in A\) for \(3\le j\le7\).
+For \(j=0,1,2\), group unblocked candidates by intersection
+with \([\max(1,7-2j),7]\).
+A singleton group gives its unit coordinate after subtracting
+previously eliminated coordinates. Repeatedly peel singletons.
+The complete finite classification, omitting empty initial lists, is
+\[
+\begin{array}{c|c|c|c}
+J&\text{initial}&\text{numbers peeled}&\text{remaining low sets}\\\hline
+01&7&4,1&1245,\ 1256\\
+02&1&1&\varnothing\\
+12&4&4&\varnothing\\
+013&9&6,1&1245,\ 1256\\
+023&1&1&\varnothing
+\end{array}
+\]
+Here the final empty set means no surviving row.
+The finite checker implements these exact clauses.
+If a candidate does not extend to an actual free prefix,
+its coordinate is absent. The same eliminations hold after
+restriction; a remaining pair with only one actual row gives
+a singleton. Each two-row group yields its sum coordinate
+from \(j=0\). Further full-visibility anchors remove any pair
+for which at least one row is unblocked, using that unit and
+the pair sum.
+
+Let \(U\subseteq\mathbb Z^{\mathcal F(m)}\) consist of vectors
+constant on each pair in \(\mathcal P_m\), with unrestricted
+nonpair coordinates. The preceding elimination proves
+\(U\subseteq\operatorname{im}_{\mathbb Z}H\).
+The coordinate-difference map onto \(\mathbb Z^{\mathcal P_m}\)
+has kernel \(U\); its product with \(H\) is \(R\). Consequently
+\[
+ \mathbb Z^{\mathcal F(m)}/\operatorname{im}_{\mathbb Z}H
+ \cong\mathbb Z^{\mathcal P_m}/\operatorname{im}_{\mathbb Z}R.
+\]
+The direct summand \(U\) supplies the indicated unit factors.
+Over a field, the same argument gives the rank identity.
+Every row-equality relation annihilates \(U\), so its two
+coordinates must form one of the pairs.
+\end{proof}
+The difference rows need not vanish or be independent.
+The theorem reduces the remaining arithmetic to a specified
+family of swaps without assuming rank deficiency is equivalent
+to duplicate residuals.
+
+\section{The subcritical matrix and its integral invariants}
+Let \(\mathcal E\) be any finite forbidden hypergraph on a
+disjoint union \(X\sqcup Y\), with nonempty hyperedges.
+Let \(\mathcal I_X,\mathcal I_Y\) denote the independent-set
+down-sets in the two induced hypergraphs. Define the valid-row,
+valid-column compatibility matrix by \(H(A,B)=1\) if \(A\cup B\)
+contains no hyperedge, and zero otherwise. Let \(Z_X,Z_Y\)
+be the two integral subset-incidence matrices.
+\begin{theorem}[Signed edge-cover form]\label{mobius}
+Define the integer matrix \(C=Z_X^{-1}H Z_Y^{-\mathsf T}\).
+Its entries are
+\[
+ C(S,T)=\sum_{\substack{\mathcal D\subseteq\mathcal E[S\cup T]\\
+                           \bigcup\mathcal D=S\cup T}}(-1)^{|\mathcal D|}.
+ \tag{4}\label{cover}
+\]
+Here \(\mathcal E[W]\) consists of edges contained in \(W\).
+Write the independence polynomial as
+\[
+ I_W(z)=\sum_{\substack{A\subseteq W\\ A\text{ independent}}}z^{|A|}.
+\]
+Equivalently, \(C(S,T)=(-1)^{|S|+|T|}I_{S\cup T}(-1)\).
+The two matrices have identical Smith invariants and rank over
+every field. In particular a row or column of \(C\) is zero if
+its indexed set contains a point which lies in no crossing edge
+within that set together with the whole opposite side.
+\end{theorem}
+\begin{proof}
+Boolean intervals give \(Z_X^{-1}(S,A)=(-1)^{|S|-|A|}\)
+for \(A\subseteq S\), zero otherwise, and analogously for \(Y\).
+Hence \(C(S,T)\) is the alternating sum of compatibility over
+all subsets of \(S\) and \(T\). This is the displayed independence
+polynomial evaluation. Alternatively, expand each entry of \(H\)
+by inclusion-exclusion over hyperedges contained in \(S\cup T\).
+For a fixed edge family \(\mathcal D\), summing over vertex
+subsets containing its union gives zero unless the union is
+all of \(S\cup T\), when it gives one. This yields (4).
+The incidence matrices are integral unit triangular,
+so multiplication by their inverses preserves Smith invariants.
+The last assertion follows directly from (4).
+\end{proof}
+The polynomial evaluation is, up to sign, the reduced Euler
+characteristic of an induced independence complex. This provides
+a combinatorial source of cancellation at a cut. It does not
+imply that ranks are determined by the ordinary face vector
+alone. The recent work of Qiao--Liu \cite{Qiao} gives exact
+minor criteria for different matrices constructed from nonnegative
+polynomial coefficients by translation. Their Pascal-diagonal-
+Vandermonde factorization has no sign cancellation in its
+Cauchy--Binet expansion over the reals; (4), by contrast,
+has signed cover counts and arithmetic cancellation. In particular
+one cannot transfer their total nonnegativity theorem to
+our compatibility matrices.
+
+\begin{proposition}[Arithmetic counterexamples]
+At \(m=4,N=7\) there are eight distinct valid residuals
+but rank seven over every field.
+At \(m=6,N=12\), restricting both sides to valid sets,
+the \(40\)-by-\(40\) matrix has Smith diagonal
+\[
+ \underbrace{1,\ldots,1}_{32},9,
+ \underbrace{0,\ldots,0}_{7}.
+\]
+Its rank is 33 except in characteristic three, when it is 32,
+although the number of distinct valid rows is 35.
+\end{proposition}
+\begin{proof}
+For the first example, the seven columns are the valid subsets
+of the three suffix positions in increasing binary-mask order.
+The eight distinct rows, represented by masks on \([4]\), are
+\[
+\begin{array}{c|rrrrrrr}
+3&1&1&1&1&1&1&1\\
+6&1&1&1&1&1&0&1\\
+12&1&0&1&0&1&0&1\\
+8&1&1&1&0&1&1&1\\
+9&1&1&1&0&0&0&0\\
+10&1&1&0&0&1&1&0\\
+11&1&1&0&0&0&0&0\\
+13&1&0&1&0&0&0&0
+\end{array}
+\]
+There is the integer relation
+\(-r_3+r_6-r_{12}+r_8-r_9+r_{13}=0\).
+Unit-pivot row and column elimination gives seven unit pivots
+(the attached verifier executes these operations).
+
+For the second example, enumerate valid masks on six positions
+in increasing integer order on each side. Repeatedly choose
+the lexicographically first remaining entry with absolute value
+one, permute it into pivot position, normalize its sign, and
+clear its column and row by integer elementary operations.
+The exact procedure in the attached checker gives 31 unit
+pivots. The remaining \(9\)-by-\(9\) block has only three nonzero
+rows and two nonzero columns. Its nonzero submatrix is
+\[
+ \begin{pmatrix}3&-3\\-2&5\\3&-3\end{pmatrix}.
+\]
+Subtract the first row from the third. The remaining square
+block has determinant 9 and its entries have greatest common
+divisor one. Its Smith factors are thus 1 and 9.
+All the claimed ranks follow. This is a finite integer
+certificate, not a floating-point rank computation.
+\end{proof}
+
+\section{Consequence for deterministic and linear realizations}
+On a prescribed cut the exact deterministic state requirement
+is the number of distinct residual functions, whereas the
+linear dimension is the rank over the chosen field. The
+subcritical examples establish that neither equality nor field
+independence can be assumed throughout the horizon. Theorem
+\ref{upper} yields full linear dimension and a unit-integral
+certificate once its horizon is reached; Theorem~\ref{eventual}
+shows that it cannot be decreased below \(4m-6\) for any
+\(m\ge12029\). The usual one-way
+communication interpretation follows by retaining a residual
+state and evaluating its chosen continuation. This does not
+give lower bounds for arbitrary variable orders or approximate
+computations.
+
+The signed cover form also applies to every finite hypergraph,
+including mixed forbidden affine patterns, irrespective of
+whether the geometric anchor construction exists. It supplies
+a precise algebraic comparison problem for such configurations.
+General positive-homothet full-rank constructions from the
+earlier note remain valid; no sharp multi-pattern horizon is
+claimed here. Global novelty of the new finite horizon and
+examples requires independent assessment.
+
+\section{A multiplicative contrast: component factorization}
+Recent work of Li, Li and Yang \cite{LLY} gives an explicit
+minimum corner-cover formula for the multiplicative triple
+\(\{n,2n,3n\}\). Its underlying coprime-core decomposition is
+classical. It yields the following distinct recognition
+consequence, without assuming the new extremal formula.
+
+\begin{proposition}[Independent components]
+Suppose a forbidden hypergraph on \(X\sqcup Y\) is a disjoint
+union of hypergraphs on vertex parts \(W_i\).
+Let \(H_i\) be the valid-row, valid-column compatibility matrix
+for the induced cut on \(W_i\). Up to ordering rows and columns,
+the compatibility matrix is \(\bigotimes_i H_i\).
+Its rank over any field is the product of the local ranks.
+The number of distinct valid residuals is the product of the
+local numbers of distinct valid residuals.
+An integer diagonal form for the matrix is obtained by taking
+the Kronecker product of the local Smith forms (and then
+normalizing its diagonal to divisibility order).
+\end{proposition}
+\begin{proof}
+Valid sets are exactly unions of independent choices on the
+parts; compatibility is the product of their local compatibility
+indicators. This proves the tensor identity. Tensoring local
+invertible row and column transformations over a field gives
+the product-rank rule. Over the integers the same argument
+uses the local unimodular transformations and gives the
+asserted integral diagonalization. Each local residual is
+one on the empty suffix. Thus two tuples of local residuals
+give the same global function only if their local functions
+agree: set every other suffix to empty to recover the
+function on the specified part. The converse follows by
+multiplication.
+\end{proof}
+
+In the multiplicative-triple hypergraph the parts are
+\(r\,2^{\mathbb N}3^{\mathbb N}\cap[1,N]\), with \(r\)
+coprime to six. A triple lies in a single such part, and the
+local hypergraph is a finite staircase of unit lattice corners.
+The proposition therefore determines both the ordered rank and
+the valid residual count from local cut matrices. For any
+prefix length \(m\ge3\), however, there is no finite horizon at
+which all valid rows are independent or distinct: the prefixes
+\(\varnothing\) and \(\{1\}\) agree on every suffix. Indeed the
+only multiplicative triple incident with 1 is wholly inside
+the prefix, and is not completed by either prefix.
+More generally this obstruction holds for a finite collection
+of positive integer dilation patterns with bounded multipliers,
+once all edges incident with 1 are wholly within the prefix.
+Thus full recognition of the actual prefix, as opposed to
+recognition of its residual equivalence class, depends on the
+allowed pattern geometry. The tensor identity is an elementary
+consequence of the classical decomposition, not a new
+solution of the multiplicative extremal problem.
+
+\begin{thebibliography}{9}
+\bibitem{Wilf} H. S. Wilf, Hadamard determinants, M\"obius functions,
+and the chromatic number of a graph, Bull. Amer. Math. Soc.
+74 (1968), 960--964.
+\bibitem{Lindstrom} B. Lindstr\"om, Determinants on semilattices,
+Proc. Amer. Math. Soc. 20 (1969), 207--208.
+\bibitem{Qiao} X. Qiao and G. Liu, Finite Differences and Total
+Nonnegativity of Polynomial Translation,
+arXiv:2612.11561v1, submitted 7 December 2026.
+\bibitem{LLY} J. Li, S. Li and X. Yang, An exact formula for
+the density of sets without \(\{n,2n,3n\}\),
+arXiv:2612.11149v1, submitted 7 December 2026, Section 2.
+\end{thebibliography}
+\end{document}
