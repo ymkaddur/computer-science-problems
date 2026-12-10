@@ -352,6 +352,39 @@ theorem value_doubledCross {R : Type} (V : ValuedCommRing R) (b : R) :
       addE (V.value (V.add V.one V.one)) (V.value b) :=
   V.value_mul (V.add V.one V.one) b
 
+/-- A lower bound on the valuation of `2b` transfers to the valuation of `b`
+after subtracting the ramification index. This is the precise dyadic loss in
+the polarization estimate used to construct the graph row integrally. -/
+theorem value_cross_ge_sub_ramification {R : Type}
+    (V : ValuedCommRing R) (b : R) (e n : Nat)
+    (htwo : V.value (V.add V.one V.one) = some e)
+    (hcross : leE (some n) (V.value (doubledCross V b)))
+    (hen : e ≤ n) :
+    leE (some (n - e)) (V.value b) := by
+  rw [value_doubledCross, htwo] at hcross
+  cases hb : V.value b with
+  | none => simp [leE]
+  | some m =>
+      have hnm : n ≤ e + m := by simpa [addE, hb, leE] using hcross
+      have hsub : n - e ≤ m := by omega
+      simpa [leE, hb] using hsub
+
+/-- Addition preserves any common lower valuation bound. -/
+theorem value_add_ge_of_lower_bounds {R : Type}
+    (V : ValuedCommRing R) (x y : R) (n : Nat)
+    (hx : leE (some n) (V.value x))
+    (hy : leE (some n) (V.value y)) :
+    leE (some n) (V.value (V.add x y)) := by
+  exact leE_trans (leE_min hx hy) (V.value_add_ge_min x y)
+
+/-- Multiplication by any integral coordinate cannot lower a valuation bound. -/
+theorem value_mul_ge_of_lower_bound {R : Type}
+    (V : ValuedCommRing R) (x y : R) (n : Nat)
+    (hx : leE (some n) (V.value x)) :
+    leE (some n) (V.value (V.mul x y)) := by
+  rw [V.value_mul]
+  exact leE_trans hx (leE_addE_left _ _)
+
 theorem value_mul_ge_left {R : Type} (V : ValuedCommRing R) (x y : R) :
     leE (V.value x) (V.value (V.mul x y)) := by
   rw [V.value_mul]
@@ -490,6 +523,98 @@ theorem binaryQuadraticForm_minimum_attained {R : Type}
     · exact ⟨V.one, V.zero, by simpa [binaryForm_first_basis] using ha⟩
     · exact ⟨V.zero, V.one, by simpa [binaryForm_second_basis] using hc⟩
     · exact ⟨V.one, V.one, by simpa [binaryForm_sum_basis] using hs⟩
+
+/-- The minimum of the three binary norm coefficients is a lower bound for
+each coefficient. -/
+theorem binaryCoefficient_values_ge_min {R : Type}
+    (V : ValuedCommRing R) (a b c : R) (n : Nat)
+    (hmin : minE (V.value a)
+      (minE (V.value (doubledCross V b)) (V.value c)) = some n) :
+    leE (some n) (V.value a) ∧
+    leE (some n) (V.value (doubledCross V b)) ∧
+    leE (some n) (V.value c) := by
+  have ha := minE_le_left (V.value a)
+    (minE (V.value (doubledCross V b)) (V.value c))
+  have hm := leE_trans
+    (minE_le_right (V.value a)
+      (minE (V.value (doubledCross V b)) (V.value c)))
+    (minE_le_left (V.value (doubledCross V b)) (V.value c))
+  have hc := leE_trans
+    (minE_le_right (V.value a)
+      (minE (V.value (doubledCross V b)) (V.value c)))
+    (minE_le_right (V.value (doubledCross V b)) (V.value c))
+  simpa [hmin] using And.intro ha (And.intro hm hc)
+
+/-- A selected binary norm-minimizing vector has every bilinear pairing in
+the ideal of valuation at least `n-e`. This derives the divisibility needed
+for the graph row from the actual three-way minimum witness: no cross-pairing
+divisibility is assumed. -/
+theorem binaryMinimumWitness_pairing_ge {R : Type}
+    (V : ValuedCommRing R) (a b c two : R) (e n : Nat)
+    (htwo : V.value two = some e)
+    (htwo_eq : two = V.add V.one V.one)
+    (hmin : minE (V.value a)
+      (minE (V.value (doubledCross V b)) (V.value c)) = some n)
+    (hen : e ≤ n) :
+    ∃ x y, V.value (binaryQuadraticForm V a b c x y) = some n ∧
+      ∀ u v, leE (some (n-e))
+        (V.value (binaryBilinearForm V a b c x y u v)) := by
+  obtain ⟨ha, hm, hc⟩ := binaryCoefficient_values_ge_min V a b c n hmin
+  have hb : leE (some (n-e)) (V.value b) := by
+    apply value_cross_ge_sub_ramification V b e n
+    · simpa [htwo_eq] using htwo
+    · exact hm
+    · exact hen
+  have ha' : leE (some (n-e)) (V.value a) := by
+    exact leE_trans (by
+      have hsub : n - e ≤ n := Nat.sub_le n e
+      simp [leE, hsub]) ha
+  have hc' : leE (some (n-e)) (V.value c) := by
+    exact leE_trans (by
+      have hsub : n - e ≤ n := Nat.sub_le n e
+      simp [leE, hsub]) hc
+  have hfirst (u v : R) :
+      leE (some (n-e))
+        (V.value (binaryBilinearForm V a b c V.one V.zero u v)) := by
+    have h₁ := value_mul_ge_of_lower_bound V a u (n-e) ha'
+    have h₂ := value_mul_ge_of_lower_bound V b v (n-e) hb
+    simpa [binaryBilinearForm, V.one_mul, V.mul_one, V.zero_mul,
+      V.mul_zero, V.add_zero, V.zero_add] using
+      value_add_ge_of_lower_bounds V (V.mul a u) (V.mul b v)
+        (n-e) h₁ h₂
+  have hsecond (u v : R) :
+      leE (some (n-e))
+        (V.value (binaryBilinearForm V a b c V.zero V.one u v)) := by
+    have h₁ := value_mul_ge_of_lower_bound V b u (n-e) hb
+    have h₂ := value_mul_ge_of_lower_bound V c v (n-e) hc'
+    simpa [binaryBilinearForm, V.one_mul, V.mul_one, V.zero_mul,
+      V.mul_zero, V.add_zero, V.zero_add] using
+      value_add_ge_of_lower_bounds V (V.mul b u) (V.mul c v)
+        (n-e) h₁ h₂
+  have hsum (u v : R) :
+      leE (some (n-e))
+        (V.value (binaryBilinearForm V a b c V.one V.one u v)) := by
+    have h₁ := value_mul_ge_of_lower_bound V a u (n-e) ha'
+    have h₂ := value_mul_ge_of_lower_bound V b v (n-e) hb
+    have h₃ := value_mul_ge_of_lower_bound V b u (n-e) hb
+    have h₄ := value_mul_ge_of_lower_bound V c v (n-e) hc'
+    have hleft := value_add_ge_of_lower_bounds V
+      (V.mul a u) (V.mul b v) (n-e) h₁ h₂
+    have hright := value_add_ge_of_lower_bounds V
+      (V.mul b u) (V.mul c v) (n-e) h₃ h₄
+    have hall := value_add_ge_of_lower_bounds V
+      (V.add (V.mul a u) (V.mul b v))
+      (V.add (V.mul b u) (V.mul c v)) (n-e) hleft hright
+    simpa [binaryBilinearForm, V.one_mul, V.mul_one, V.zero_mul,
+      V.mul_zero, V.add_zero, V.zero_add] using hall
+  rcases binaryQuadraticForm_minimum_has_norm_witness V a b c with
+    hfirstNorm | hsecondNorm | hsumNorm
+  · refine ⟨V.one, V.zero, ?_, hfirst⟩
+    simpa [binaryForm_first_basis] using hfirstNorm.trans hmin
+  · refine ⟨V.zero, V.one, ?_, hsecond⟩
+    simpa [binaryForm_second_basis] using hsecondNorm.trans hmin
+  · refine ⟨V.one, V.one, ?_, hsum⟩
+    simpa [binaryForm_sum_basis] using hsumNorm.trans hmin
 
 /-! The norm ideal of a binary lattice is generated by its two diagonal
 coefficients and its doubled cross coefficient. This is an algebraic identity;

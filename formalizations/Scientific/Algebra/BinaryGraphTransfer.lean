@@ -177,6 +177,119 @@ def graphMap3Inv {R : Type} (V : ValuedCommRing R)
 structure BinaryDonorPairing {R : Type} (V : ValuedCommRing R) where
   pair : Vec2 R → Vec2 R → R
 
+/-- The symmetric binary Gram pairing, written in coordinates so that its two
+row coefficients are explicit. -/
+def binaryDonorPairing {R : Type} (V : ValuedCommRing R)
+    (a b c : R) : BinaryDonorPairing V :=
+  ⟨fun x z =>
+    V.add
+      (V.mul (V.add (V.mul a x.1) (V.mul b x.2)) z.1)
+      (V.mul (V.add (V.mul b x.1) (V.mul c x.2)) z.2)⟩
+
+theorem binaryDonorPairing_first_coordinate {R : Type}
+    (V : ValuedCommRing R) (a b c : R) (x : Vec2 R) :
+    (binaryDonorPairing V a b c).pair x (V.one, V.zero) =
+      V.add (V.mul a x.1) (V.mul b x.2) := by
+  simp [binaryDonorPairing, V.mul_one, V.mul_zero, V.add_zero]
+
+theorem binaryDonorPairing_second_coordinate {R : Type}
+    (V : ValuedCommRing R) (a b c : R) (x : Vec2 R) :
+    (binaryDonorPairing V a b c).pair x (V.zero, V.one) =
+      V.add (V.mul b x.1) (V.mul c x.2) := by
+  simp [binaryDonorPairing, V.mul_one, V.mul_zero, V.zero_add]
+
+theorem binaryDonorPairing_coordinates {R : Type}
+    (V : ValuedCommRing R) (a b c : R) (x z : Vec2 R) :
+    (binaryDonorPairing V a b c).pair x z =
+      V.add
+        (V.mul ((binaryDonorPairing V a b c).pair x (V.one, V.zero)) z.1)
+        (V.mul ((binaryDonorPairing V a b c).pair x (V.zero, V.one)) z.2) := by
+  simp [binaryDonorPairing, V.mul_one, V.mul_zero, V.add_zero, V.zero_add]
+
+theorem binaryDonorPairing_self_eq_norm {R : Type}
+    (V : ValuedCommRing R) (a b c : R) (x : Vec2 R) :
+    (binaryDonorPairing V a b c).pair x x =
+      binaryQuadraticForm V a b c x.1 x.2 := by
+  cases x with
+  | mk x₁ x₂ =>
+    have hdouble : doubledCross V b = V.add b b := by
+      unfold doubledCross
+      rw [V.right_distrib, V.one_mul]
+    have hcross : V.mul (V.mul (V.add b b) x₁) x₂ =
+        V.add (V.mul (V.mul b x₁) x₂) (V.mul (V.mul b x₁) x₂) := by
+      rw [V.right_distrib, V.right_distrib]
+    have hswap : V.mul (V.mul b x₂) x₁ =
+        V.mul (V.mul b x₁) x₂ := by
+      calc
+        V.mul (V.mul b x₂) x₁ = V.mul b (V.mul x₂ x₁) :=
+          V.mul_assoc _ _ _
+        _ = V.mul b (V.mul x₁ x₂) := by rw [V.mul_comm x₂ x₁]
+        _ = V.mul (V.mul b x₁) x₂ := (V.mul_assoc _ _ _).symm
+    unfold binaryDonorPairing binaryQuadraticForm
+    calc
+      V.add
+          (V.mul (V.add (V.mul a x₁) (V.mul b x₂)) x₁)
+          (V.mul (V.add (V.mul b x₁) (V.mul c x₂)) x₂) =
+        V.add
+          (V.add (V.mul (V.mul a x₁) x₁) (V.mul (V.mul b x₂) x₁))
+          (V.add (V.mul (V.mul b x₁) x₂) (V.mul (V.mul c x₂) x₂)) := by
+            rw [V.right_distrib, V.right_distrib]
+      _ = V.add (V.mul (V.mul a x₁) x₁)
+          (V.add (V.add (V.mul (V.mul b x₁) x₂)
+            (V.mul (V.mul b x₁) x₂)) (V.mul (V.mul c x₂) x₂)) := by
+              rw [hswap]
+              simp [V.add_assoc]
+      _ = V.add (V.mul (V.mul a x₁) x₁)
+          (V.add (V.mul (V.mul (V.add b b) x₁) x₂)
+            (V.mul (V.mul c x₂) x₂)) := by rw [← hcross]
+      _ = V.add (V.mul (V.mul a x₁) x₁)
+          (V.add (V.mul (V.mul (doubledCross V b) x₁) x₂)
+            (V.mul (V.mul c x₂) x₂)) := by rw [← hdouble]
+      _ = V.add (V.add (V.mul (V.mul a x₁) x₁)
+          (V.mul (V.mul (doubledCross V b) x₁) x₂))
+          (V.mul (V.mul c x₂) x₂) := (V.add_assoc _ _ _).symm
+
+/-- If the two basis pairings are divisible by the recipient coefficient,
+the selected vector's entire cross row is cancelled by an integral graph row. -/
+theorem binaryDonorPairing_cross_of_quotients {R : Type}
+    (V : ValuedCommRing R) (a g c recipient : R)
+    (x : Vec2 R) (q₁ q₂ : R)
+    (h₁ : V.mul recipient q₁ = V.neg
+      ((binaryDonorPairing V a g c).pair x (V.one, V.zero)))
+    (h₂ : V.mul recipient q₂ = V.neg
+      ((binaryDonorPairing V a g c).pair x (V.zero, V.one))) :
+    ∀ z, (binaryDonorPairing V a g c).pair x z =
+      V.neg (V.mul recipient (rowPair V (q₁, q₂) z)) := by
+  intro z
+  rw [binaryDonorPairing_coordinates]
+  have hp₁ : (binaryDonorPairing V a g c).pair x (V.one, V.zero) =
+      V.neg (V.mul recipient q₁) := by
+    calc
+      (binaryDonorPairing V a g c).pair x (V.one, V.zero) =
+          V.neg (V.neg
+            ((binaryDonorPairing V a g c).pair x (V.one, V.zero))) :=
+              (neg_neg V _).symm
+      _ = V.neg (V.mul recipient q₁) := by rw [← h₁]
+  have hp₂ : (binaryDonorPairing V a g c).pair x (V.zero, V.one) =
+      V.neg (V.mul recipient q₂) := by
+    calc
+      (binaryDonorPairing V a g c).pair x (V.zero, V.one) =
+          V.neg (V.neg
+            ((binaryDonorPairing V a g c).pair x (V.zero, V.one))) :=
+              (neg_neg V _).symm
+      _ = V.neg (V.mul recipient q₂) := by rw [← h₂]
+  rw [hp₁, hp₂, mul_neg_left, mul_neg_left, ← neg_add]
+  apply congrArg V.neg
+  unfold rowPair
+  calc
+    V.add (V.mul (V.mul recipient q₁) z.1)
+        (V.mul (V.mul recipient q₂) z.2) =
+        V.add (V.mul recipient (V.mul q₁ z.1))
+          (V.mul recipient (V.mul q₂ z.2)) := by
+            rw [← V.mul_assoc, ← V.mul_assoc]
+    _ = V.mul recipient (V.add (V.mul q₁ z.1) (V.mul q₂ z.2)) :=
+          (V.left_distrib _ _ _).symm
+
 /-- The cross-block equation identifies the updated recipient coefficient with
 `b*(1-cᵀx)`. If the recipient's norm valuation is preserved and `b` is
 nonzero, the supplied DVR unit criterion therefore proves that the Schur
@@ -346,6 +459,93 @@ theorem binary_graph_map3_inverse_of_preserved_recipient {D : SuppliedBackend}
   · exact graphMap3_graphMap3Inv D.ring x c kUnit.inverse
       kUnit.mul_right_inv z
 
+/-- Effective binary-minimum transfer. The three-way norm minimum supplies a
+primitive witness; polarization at the two donor basis vectors and
+`v(2)=e` show that both cross-row coefficients have valuation at least
+`n-e`. If the recipient valuation `m` satisfies `m+e≤n`, the DVR divisibility
+criterion produces actual integral quotients, hence an integral graph row
+`c`. The cross block is then cancelled, the recipient valuation is preserved
+because its correction has strictly larger value, and the Schur-unit theorem
+gives both inverse identities. Thus neither cross cancellation nor recipient
+preservation is an extra hypothesis. -/
+theorem binaryMinimum_transfer_graph_inverse {D : SuppliedBackend}
+    (a d c b : D.O) (n m : Nat)
+    (hmin : minE (D.ring.value a)
+      (minE (D.ring.value (doubledCross D.ring d))
+        (D.ring.value c)) = some n)
+    (hb : D.ring.value b = some m)
+    (hme : m + D.ramification ≤ n)
+    (hepos : 0 < D.ramification) :
+    ∃ x row,
+      ∃ hcross : ∀ z, (binaryDonorPairing D.ring a d c).pair x z =
+        D.ring.neg (D.ring.mul b (rowPair D.ring row z)),
+      ∃ hrecipient : D.ring.value
+        (D.ring.add b ((binaryDonorPairing D.ring a d c).pair x x)) = some m,
+      D.ring.value (binaryQuadraticForm D.ring a d c x.1 x.2) = some n ∧
+      (∀ z : Vec2 D.O × D.O,
+        graphMap3Inv D.ring x row
+          (binary_schur_unit_of_preserved_recipient
+            (binaryDonorPairing D.ring a d c) b x row m hcross hb
+            hrecipient).inverse (graphMap3 D.ring x row z) = z ∧
+        graphMap3 D.ring x row
+          (graphMap3Inv D.ring x row
+            (binary_schur_unit_of_preserved_recipient
+              (binaryDonorPairing D.ring a d c) b x row m hcross hb
+              hrecipient).inverse z) = z) := by
+  obtain ⟨x₁, y₁, hnormN, hpairMin⟩ :=
+    binaryMinimumWitness_pairing_ge D.ring a d c D.two D.ramification n
+      D.two_value D.two_eq_one_add_one hmin (by omega)
+  let x : Vec2 D.O := (x₁, y₁)
+  have hrow₁ : leE (some (n-D.ramification))
+      (D.ring.value ((binaryDonorPairing D.ring a d c).pair x
+        (D.ring.one, D.ring.zero))) := by
+    rw [binaryDonorPairing_first_coordinate]
+    simpa [binaryBilinearForm, D.ring.one_mul, D.ring.mul_one,
+      D.ring.zero_mul, D.ring.mul_zero, D.ring.add_zero,
+      D.ring.zero_add] using hpairMin D.ring.one D.ring.zero
+  have hrow₂ : leE (some (n-D.ramification))
+      (D.ring.value ((binaryDonorPairing D.ring a d c).pair x
+        (D.ring.zero, D.ring.one))) := by
+    rw [binaryDonorPairing_second_coordinate]
+    simpa [binaryBilinearForm, D.ring.one_mul, D.ring.mul_one,
+      D.ring.zero_mul, D.ring.mul_zero, D.ring.add_zero,
+      D.ring.zero_add] using hpairMin D.ring.zero D.ring.one
+  have hm_bound : leE (some m) (some (n-D.ramification)) := by
+    simp [leE]
+    omega
+  have hdiv₁ : Scientific.Algebra.EffectiveDyadicDVR.Divides D.ring b
+      (D.ring.neg ((binaryDonorPairing D.ring a d c).pair x
+        (D.ring.one, D.ring.zero))) := by
+    apply (D.dvd_iff_value b _).2
+    rw [D.ring.value_neg, hb]
+    exact leE_trans hm_bound hrow₁
+  have hdiv₂ : Scientific.Algebra.EffectiveDyadicDVR.Divides D.ring b
+      (D.ring.neg ((binaryDonorPairing D.ring a d c).pair x
+        (D.ring.zero, D.ring.one))) := by
+    apply (D.dvd_iff_value b _).2
+    rw [D.ring.value_neg, hb]
+    exact leE_trans hm_bound hrow₂
+  obtain ⟨q₁, hq₁⟩ := hdiv₁
+  obtain ⟨q₂, hq₂⟩ := hdiv₂
+  let row : Vec2 D.O := (q₁, q₂)
+  have hcross : ∀ z, (binaryDonorPairing D.ring a d c).pair x z =
+      D.ring.neg (D.ring.mul b (rowPair D.ring row z)) := by
+    intro z
+    simpa [row] using binaryDonorPairing_cross_of_quotients
+      D.ring a d c b x q₁ q₂ hq₁ hq₂ z
+  have hm_lt_n : m < n := by omega
+  have hrecipientQ : D.ring.value
+      (D.ring.add b (binaryQuadraticForm D.ring a d c x.1 x.2)) = some m :=
+    value_add_of_strict D.ring hb hnormN hm_lt_n
+  have hrecipient : D.ring.value
+      (D.ring.add b ((binaryDonorPairing D.ring a d c).pair x x)) = some m := by
+    rw [binaryDonorPairing_self_eq_norm]
+    exact hrecipientQ
+  refine ⟨x, row, hcross, hrecipient, hnormN, ?_⟩
+  intro z
+  exact binary_graph_map3_inverse_of_preserved_recipient
+    (binaryDonorPairing D.ring a d c) b x row m hcross hb hrecipient z
+
 end Scientific.Algebra.BinaryGraphTransfer
 
 #print axioms Scientific.Algebra.BinaryGraphTransfer.rowPair_vecScale
@@ -355,3 +555,6 @@ end Scientific.Algebra.BinaryGraphTransfer
 #print axioms Scientific.Algebra.BinaryGraphTransfer.graphMap3_graphMap3Inv
 #print axioms Scientific.Algebra.BinaryGraphTransfer.binary_schur_unit_of_preserved_recipient
 #print axioms Scientific.Algebra.BinaryGraphTransfer.binary_graph_map3_inverse_of_preserved_recipient
+#print axioms Scientific.Algebra.BinaryGraphTransfer.binaryDonorPairing_self_eq_norm
+#print axioms Scientific.Algebra.BinaryGraphTransfer.binaryDonorPairing_cross_of_quotients
+#print axioms Scientific.Algebra.BinaryGraphTransfer.binaryMinimum_transfer_graph_inverse

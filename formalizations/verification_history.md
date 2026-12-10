@@ -833,7 +833,9 @@ Its exact-source bounded Lean 4.33.1 build succeeded at
 same one-thread/768 MiB/28-second lease. It prints only `propext` for the two
 inverse theorems, and no axioms for `rowPair_vecScale`. The checked module
 continues to prove the explicit graph inverse conditional on a two-sided
-Schur inverse; the full Gram congruence remains open in the candidate.
+Schur inverse. The full Gram congruence was subsequently closed and moved into
+the checked `Scientific/Algebra/BinaryGraphGramTransfer.lean` module; see the
+next section for its minimum-derived hypotheses and axiom audit.
 
 ## Generation-4 A: Schur-unit derivation for the rank-two donor
 
@@ -896,3 +898,48 @@ produced by the norm-minimum selection, the full bilinear identity
 `Pᵀ diag(A,b) P = diag(A',b')`, or preservation of the donor and recipient
 determinant/norm ideals. Those are still the decisive open part of the binary
 transfer and the candidate proof is kept outside the checked library.
+
+## Generation-4 A: minimum-derived full binary Gram transfer
+
+The new checked module `Scientific/Algebra/BinaryGraphGramTransfer.lean`
+connects the actual three-way binary norm minimum to the graph matrix. It
+reuses `binaryMinimumWitness_pairing_ge` rather than reproving the minimum
+estimate. For a recipient coefficient `b` with `v(b)=m`, the scale condition
+`m+e≤n` makes both basis-pairing coefficients divisible by `b`; the module
+uses the supplied DVR's divisibility/value equivalence to extract actual
+quotients `q₁,q₂` and the integral graph row `c=(q₁,q₂)`. Thus the cross-block
+equation is constructed, not assumed. The strict inequality gives
+`v(b+Q(x))=v(b)`, and `binary_schur_unit_of_preserved_recipient` derives the
+Schur unit. The theorem composes the two inverse actions with the full
+bilinear identity
+
+`Pᵀ diag(A,b) P = diag(A + b c cᵀ, b + Q(x))`.
+
+The donor pairing is instantiated by the concrete binary Gram coefficients;
+its symmetry and bilinearity are proved in the module. The exact-source
+bounded Lean 4.33.1 check completed under the shared one-thread/768 MiB lease.
+The `#print axioms` audit for the bilinear congruence reports only `propext`;
+the minimum-driven certificate reports only the standard `propext`,
+`Classical.choice` and `Quot.sound` dependencies. No project-specific axiom,
+`sorryAx` or unverified declaration is used in the checked module.
+
+The module also adds `binaryImproperTransfer_with_minimum_graph`, which
+packages the already checked `binaryImproperTransferCore` determinant/projection
+outputs at scale `t` together with the minimum-derived graph certificate for
+the correspondingly scaled donor and recipient blocks. The required scale
+gap is `m+e≤n-t`; the recipient coefficient is scaled by `π^t`, so its value
+is exactly `t+m`. This is a compositional certificate bundle; it does not yet
+prove the scale-level donor determinant/minimum preservation theorem for the
+updated donor block.
+
+## Generation-4 A: second lightweight Mathlib p-adic import probe (blocked)
+
+`formalizations/candidates/PadicNumbersOnlyProbe.lean` imports only
+`Mathlib.NumberTheory.Padics.PadicNumbers` and
+`Mathlib.RingTheory.DiscreteValuationRing.Basic`, avoiding the heavier
+`PadicIntegers` import. The bounded attempt still terminated with the
+interpreter memory exception under the same 768 MiB/one-thread lease before
+any target declaration was elaborated. No theorem is counted and the import
+is not retried under the same resource ceiling. This leaves the concrete
+`O_K` instance unclosed; the supplied-DVR model is not relabelled as that
+construction.

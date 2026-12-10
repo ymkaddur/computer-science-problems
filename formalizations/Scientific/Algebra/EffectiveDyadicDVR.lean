@@ -69,6 +69,9 @@ structure FractionFieldModel (O : Type) (V : ValuedCommRing O) where
 a finite extension of Q_2.  Arithmetic and finite-precision representative
 algorithms are supplied by the presentation; this structure captures the
 algebraic/valuation facts consumed by the proof. -/
+def Divides {O : Type} (V : ValuedCommRing O) (a b : O) : Prop :=
+  ∃ q, V.mul a q = b
+
 structure SuppliedBackend where
   O : Type
   ring : ValuedCommRing O
@@ -81,8 +84,8 @@ structure SuppliedBackend where
   unit_of_value_zero : ∀ a, ring.value a = some 0 → UnitInverse ring a
   mul_cancel_right : ∀ a b c, b ≠ ring.zero →
     ring.mul a b = ring.mul c b → a = c
-  dvd : O → O → Prop
-  dvd_iff_value : ∀ a b, dvd a b ↔ leE (ring.value a) (ring.value b)
+  dvd_iff_value : ∀ a b, Divides ring a b ↔
+    leE (ring.value a) (ring.value b)
   fraction : FractionFieldModel O ring
 
 /-- The fraction-field valuation of the embedded rational integer 2 is e. -/
