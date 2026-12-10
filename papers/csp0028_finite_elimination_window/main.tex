@@ -11,7 +11,7 @@
 \newcommand{\osc}{\operatorname{osc}}
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\HH}{\mathsf H}
-\title{Finite elimination and bounded drift for intermediate-entropy testing, with a variance-based upper construction}
+\title{Finite elimination, reader-sensitive lower bounds and moment-based entropy estimation}
 \author{Byline pending}
 \date{10 December 2026}
 \begin{document}
@@ -30,8 +30,13 @@ strict accuracy gap is sharp for interval-only guarantees. We also give
 a variance-based schedule for the attributed reverse-hierarchical
 architecture: one global second-moment bound replaces the layerwise
 exponential concentration, preserving the linear state order at fixed
-tolerances. This is a written proof candidate, not an independently
-reviewed or kernel-certified resolution; no priority claim is made.
+tolerances. A reader-sensitive harmonic fibre removes the transient
+occupation chart and strengthens the finite lower bound for reducible
+machines; a finite even-moment schedule recovers logarithmic confidence
+dependence. The ordered-field eliminator and grounded reader formation
+have bounded kernel receipts. The complete entropy theorem remains a
+written proof, not an independently reviewed or kernel-certified
+resolution; no priority claim is made.
 \end{abstract}
 
 \section{Contract and result}
@@ -449,14 +454,20 @@ Theorem~\ref{thm:upper}. All operation
 counts refer to proof/certificate construction and not to the
 persistent state count of the tester.
 
+\input{harmonic_fibre}
+\input{moment_upper}
+
 \paragraph{Verification status.}
-The above is a manual mathematical proof of both bounds and
-hand-checked exact regression. A separate Init-only Lean candidate states the finite
-drift and threshold composition over rationals; it is not a
-verification of the real packet construction or of this complete
-theorem. The candidate was not run in this edition. The full
-entropy theorem still needs independent adversarial review,
-real-model formalization and source/priority adjudication.
+The ordered-field finite solver, support invariance and grounded
+harmonic--Poisson formation were checked in Lean 4.33.1 under the
+original resource limits, as recorded in the accompanying formal
+receipt. The proof uses a field and elementary scalar-order laws,
+and does not presume stationary or Poisson solutions. The exact
+real instantiation, graph and affine-support composition, entropy
+root, moment estimate and full original machine theorem are not
+thereby kernel verified. The rational drift/threshold candidate
+in the first revision remains separate. Independent adversarial
+review and source/priority adjudication are pending.
 The source is deposited without a matching newly built PDF.
 
 \bibliographystyle{plain}

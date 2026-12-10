@@ -1,0 +1,146 @@
+\section{Even-moment confidence schedule without exponential concentration}
+\label{sec:moments}
+
+The variance schedule in Theorem~\ref{thm:upper} already suffices
+for fixed tolerances, but its $\delta^{-2}$ state coefficient
+is worse than the earlier exponential-concentration construction.
+We recover logarithmic confidence dependence through a finite
+symmetrization and pairing argument, without an exponential
+moment or an imported concentration theorem.
+
+\begin{lemma}[Finite weighted even-moment bound]\label{lem:moment}
+Let $B_1,\ldots,B_M$ be independent Bernoulli variables with
+possibly different parameters $\theta_i$, defined by their
+finite product law. For real weights $w_i$ and an integer
+$k\ge1$, put $Z=\sum_i w_i(B_i-\theta_i)$.
+Then
+\[
+ \mathbb{E}Z^{2k}\le (2k-1)!!\left(\sum_i w_i^2\right)^k
+ \le (2k)^k\left(\sum_i w_i^2\right)^k.
+\]
+\end{lemma}
+\begin{proof}
+Take an independent copy $B_i'$ of each $B_i$.
+For fixed $B_i$, the conditional mean of
+$W=\sum_i w_i(B_i-B_i')$ is $Z$. Since $x\mapsto x^{2k}$
+is convex on $\mathbb R$, finite Jensen gives
+$\mathbb{E}Z^{2k}\le\mathbb{E}W^{2k}$.
+For clarity, this particular use of Jensen needs only finite
+algebra. For an even integer $m=2k$, the tangent inequality
+$y^m\ge x^m+mx^{m-1}(y-x)$ follows for $x,y\ge0$ from
+\[
+ y^m-x^m-mx^{m-1}(y-x)
+   =(y-x)^2\sum_{j=0}^{m-2}(j+1)y^{m-2-j}x^j .
+\]
+When both are nonpositive apply the same inequality to $-x,-y$.
+When their signs are opposite, the tangent expression
+$m x^{m-1}y-(m-1)x^m$ is nonpositive, and $y^m\ge0$.
+This also covers $x=0$. Apply the tangent inequality to the
+finite weighted average with $x=\mathbb{E}[W\mid B]$;
+the linear term averages to zero.
+
+The independent summands $Y_i=w_i(B_i-B_i')$ are symmetric
+about zero and satisfy $|Y_i|\le |w_i|$. Expand the finite
+sum $W^{2k}$ over ordered $2k$-tuples of indices. Independence
+makes any tuple with an odd index multiplicity have expectation
+zero. Every remaining term is nonnegative and at most
+the product of the corresponding $|w_i|$ factors. Every tuple
+with all multiplicities even admits at least one partition of
+its positions into pairs carrying equal indices. Sum over
+all pairings, allowing overcounting of the nonnegative terms.
+For each fixed pairing the sum over labels is exactly
+$(\sum_iw_i^2)^k$. There are $(2k-1)!!$ pairings, by choosing
+the partner of the first remaining position recursively.
+The bound follows, including zero and deterministic Bernoulli
+parameters. This proof uses finite products and integer powers.
+\end{proof}
+
+\begin{theorem}[Logarithmic confidence with finite moment arithmetic]
+\label{thm:moment-upper}
+For the same machine and accuracy $\eta>0$, set
+\[
+ k=\left\lceil\log_2(2/\delta)\right\rceil,\qquad
+ \kappa=128k,\qquad d_0=\lceil\max(1,128/\eta)\rceil .
+\]
+The literal state bound and ordinary-time guarantee are
+\[
+ S\le n(1408\kappa^2d_0^6+d_0),\qquad
+ \Pr_p(|\widehat H_t-\HH(p)|>\eta)
+ \le 3^{-k}+\frac{20n\kappa d_0^3}{t}.
+\]
+In particular the first term is at most $\delta/2$, and the
+state and ordinary-time orders are linear in $n$ at fixed
+tolerances, with a quadratic logarithmic confidence coefficient
+in the state count.
+\end{theorem}
+\begin{proof}
+Use exactly the schedule, register invariant, bit-generation
+kernel and finite ordinary-clock potentials of
+Theorem~\ref{thm:upper}, changing only $\kappa$.
+In the ideal finite product, give each of the $N_r=\kappa d_r^2$
+bits at layer $r$ weight $1/N_r$. Thus
+\[
+ \sum_i w_i^2=\sum_{r<R}1/N_r
+  \le\frac{64}{3\kappa d_0^2}.
+\]
+Apply Lemma~\ref{lem:moment} and the pointwise inequality
+$\mathbf1_{\{|Z|>1/d_0\}}\le(d_0Z)^{2k}$. This gives
+\[
+ \Pr(|Z|>1/d_0)\le
+   \left(\frac{128k}{3\kappa}\right)^k=3^{-k}.
+\]
+Since $k\ge\log_2(2/\delta)$, this is at most $2^{-k}\le\delta/2$.
+The unchanged bias and rounding terms total at most $49/d_0$,
+so the same good-event accuracy bound $50/d_0<\eta$ holds.
+The law comparison and work-potential estimates are exact
+for any positive integer $\kappa$, not just the former
+variance choice. The same allocated state count and tail
+bound therefore apply. No new state records the moment order
+or the ideal random copies; these are proof objects only.
+At every $t\ge40n\kappa d_0^3/\delta$, the total risk is at
+most $\delta$. No optimal dependence on $\eta,\delta$ is
+claimed.
+\end{proof}
+
+The upper proof still uses the real entropy coin. This is
+legitimate under the original randomized transition model,
+but a separate rational-program variant follows without
+adding states. Replace each fixed coin $h_2(j/m_r)$ by a
+dyadic number within $1/(4d_r)$, clipped to $[0,1]$.
+Such a table exists by density of dyadic rationals, and
+its formation is a separate preprocessing operation; no
+uniform bit-time bound for computing exact logarithms is
+asserted. The absolute layer bias bound becomes $3/(4d_r)$ instead
+of $1/(2d_r)$; across layers this adds at most $8/d_0$.
+The total good-event error is then at most $58/d_0<\eta$.
+All finite product, harmonic continuation, work balance
+and even-moment proofs hold for the modified table, since
+they require only its fixed coin values in $[0,1]$. Thus
+rational transition probabilities suffice for the upper
+construction, even though arbitrary real input laws are
+retained. This does not imply a deterministic implementation
+or a real-to-rational transfer of the lower proof.
+
+For the intermediate-entropy binary decoder, the rational
+output grid also permits a rational fixed threshold: with
+$\eta=\varepsilon/3$ choose any rational $b$ strictly between
+$\alpha\log_2 n-2\eta$ and $\alpha\log_2 n-\eta$.
+Accept exactly when the output estimate is at least $b$.
+On both accuracy events this is correct. The threshold
+and fixed coins may be precomputed without knowledge of $p$;
+the unknown law still enters only as the iid input distribution.
+The real choice of $b$ is not counted as an extra persistent state.
+
+\paragraph{Exact moment regressions.}
+For two independent fair bits with weight one, $Z=B_1+B_2-1$
+has probability $1/4,1/2,1/4$ at $-1,0,1$; hence its second
+and fourth moments are $1/2$. In contrast, if both bits are
+identical, $Z=2B_1-1$ has second and fourth moments one:
+the proof cannot infer independence from the individual laws.
+For one symmetric difference of two fair bits, the fourth
+moment is $1/2$, whereas the pairing bound is $3$, so the
+overcount is in the safe direction. For $k=1$ the even-moment
+bound is weaker than the direct variance calculation by a
+constant, but for $k$ increasing it recovers logarithmic
+confidence. The earlier variance theorem is retained as a
+distinct simpler route.
