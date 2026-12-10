@@ -6,6 +6,8 @@
 - **Non-equivalence:** total positivity of refined-Eulerian transformation matrices or the ordinary Eulerian triangle does not automatically transfer to this square.
 - **F5 contribution:** the exact recurrence \(M_{n,k}=kM_{n-1,k}+(n+1)M_{n,k-1}\) and Desnanot--Jacobi reduce each next solid-minor sign to strict adjacent ratio monotonicity of the preceding order.
 - **Further F5 deduction:** any positive matrix with every ordered cross ratio at least \(9\) has every square determinant positive, by positive scaling, geometric off-diagonal decay and strict diagonal dominance. The external sparse-Eulerian proof uses the stronger gap \(16\).
+- **Latest F5 refinement:** the constant-gap theorem is subsumed by a variable path-product criterion and a Perron spectral envelope. With `q_i=rho_i^{-1/2}`, determinant positivity follows from `lambda_max(C(q))<2`; strict diagonal dominance of the explicit tridiagonal inverse is guaranteed by `q_(i-1)+q_i+3q_(i-1)q_i<1`.
+- **Fixed-axis partial frontier:** the current working source also proves that every fixed finite row set has a sufficiently far strictly totally positive column tail, reducing that fixed-axis problem to finitely many initial contiguous minors. This remains nonuniform in the row set and does not settle the unrestricted square.
 
 Primary preprint: <https://arxiv.org/abs/1702.07822>.
 

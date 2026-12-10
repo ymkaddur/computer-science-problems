@@ -130,6 +130,40 @@ Preserving only `(S',B,C)` proves the trial distribution, not the deterministic-
 \le \beta+\mathbb ET/t.
 \]
 
+### Proposition 3.1 — weakest certificate for the published deterministic-time bound
+
+Suppose an absorbing implementation has completion time `T` and terminal bad event `E`, and for every deterministic time `t`
+
+\[
+\{\text{bad decoder at time }t\}
+\subseteq
+E\cup\{T>t\}.
+\tag{4}
+\]
+
+Then the bound
+
+\[
+\Pr\{\text{bad at time }t\}
+\le
+\Pr(E)+\frac{\mathbb ET}{t}
+\tag{5}
+\]
+
+depends only on the terminal bad probability and the first moment of `T`.
+
+#### Proof
+
+Take probabilities in (4), use the union bound, and then Markov's inequality
+
+\[
+\Pr\{T>t\}\le\frac{\mathbb ET}{t}.
+\]
+
+No higher moment or full duration law enters. \(\square\)
+
+Thus a quotient or alternate realization need not preserve the complete duration distribution merely to inherit this particular sufficient finite-time guarantee. It is enough to preserve the terminal success law and an upper bound on the same expected completion time. Full duration-law equality is required only for a stronger claim such as exact finite-time risk, tail-optimality, or downstream control that observes realized duration.
+
 ### Owner-level falsifier
 
 Two trial implementations can emit the same iid bit sequence and the same next macrostate while having different heavy-tailed completion times. They are equivalent for the embedded estimator and inequivalent for the stated ordinary-time finite-threshold bound.
@@ -166,7 +200,7 @@ In finite dimension,
 F_{j+1}(U_j)\subseteq U_{j+1}
 \quad\Longleftrightarrow\quad
 F_{j+1}^*(U_{j+1}^\circ)\subseteq U_j^\circ.
-\tag{4}
+\tag{6}
 
 #### Proof
 
@@ -182,13 +216,13 @@ Conversely, if every annihilating reader pulls back to an annihilating reader, t
 
 Thus a forward-closed error subspace and a backward-closed invisible-reader family are two descriptions of the same quotient.
 
-For logits, the pairwise contrast readers span the annihilator of the common-shift direction `\mathbb R\mathbf1`. Hence common-mode cancellation is the one-step instance of (4). A common shift may be discarded through time exactly when that direction is forward invariant, equivalently when the contrast reader space is backward invariant.
+For logits, the pairwise contrast readers span the annihilator of the common-shift direction `\mathbb R\mathbf1`. Hence common-mode cancellation is the one-step instance of (6). A common shift may be discarded through time exactly when that direction is forward invariant, equivalently when the contrast reader space is backward invariant.
 
 ## 6. Transfer table
 
 | Programme | Minimal protected object | What may be forgotten | What must remain explicit |
 |---|---|---|---|
-| CSP-0008 upper | next macrostate, trial bit/completion, freshness, time bound | rejected samples and internal wait path | duration law or the exact expected-time/tail estimate used by ordinary-time decoding |
+| CSP-0008 upper | next macrostate, trial bit/completion, freshness, terminal bad probability and expected-time certificate | rejected samples, internal wait path, and higher duration moments for the current Markov bound | full duration law only for stronger finite-time or duration-aware claims |
 | CSP-0028 lower | affine/harmonic Cesàro packet and reader boundary | transient trace details and adaptive marks | feature rank, entropy separation, finite Poisson boundary |
 | CSP-0033 serial upper | checkpoint kernel, endpoint holding factor, ordinary reward | extractor microstates and unused bits | unequal interior holding factors and boundary inputs |
 

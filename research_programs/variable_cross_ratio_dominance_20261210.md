@@ -219,3 +219,174 @@ A complete Eulerian-square proof would need a uniform mechanism showing that one
 ## 7. Exact boundary
 
 The theorem is sufficient, not necessary. Positive determinants can occur without diagonal dominance, and strict total positivity of the Eulerian square remains open. The contribution is the variable product criterion and the explicit proof that the uniform-nine route cannot extend to all axes.
+
+## 8. Perron-weighted envelope criterion
+
+The row-sum test (9) is itself only one way to certify the product envelope. Define the symmetric path-product matrix
+
+\[
+C(q)_{ii}=1,
+\qquad
+C(q)_{ij}=\prod_{h=\min(i,j)}^{\max(i,j)-1}q_h
+\quad(i\ne j),
+\tag{12}
+\]
+
+and put `H(q)=C(q)-I`. Lemma 3.1 gives
+
+\[
+0\le K-I\le H(q)
+\tag{13}
+\]
+
+entrywise.
+
+### Theorem 8.1 — spectral envelope
+
+If
+
+\[
+\rho(H(q))<1,
+\tag{14}
+\]
+
+then `det M>0`.
+
+#### Proof
+
+For nonnegative matrices, entrywise domination implies spectral-radius domination, hence
+
+\[
+\rho(K-I)\le\rho(H(q))<1.
+\]
+
+Every eigenvalue `\lambda` of `K-I` therefore has `|\lambda|<1`. For `0\le t\le1`, no eigenvalue `1+t\lambda` of `I+t(K-I)` can vanish. The determinant stays nonzero along the homotopy from the identity to `K`, so it remains positive. Positive scaling transfers the sign to `M`. \(\square\)
+
+Because `H(q)` is symmetric and nonnegative, (14) is equivalent to
+
+\[
+\lambda_{\max}(C(q))<2.
+\tag{15}
+\]
+
+The earlier rowwise criterion follows from the maximum-row-sum bound on `\rho(H)`, but the spectral criterion can succeed even when a row sum exceeds one.
+
+For order two,
+
+\[
+H=\begin{pmatrix}0&q_1\\q_1&0\end{pmatrix},
+\]
+
+so every strict `TP_2` inequality `q_1<1` passes Theorem 8.1. Thus the criterion reduces exactly to the expected two-by-two condition at the first nontrivial order instead of imposing an artificial constant gap.
+
+Equivalently, a positive vector `w` satisfying
+
+\[
+\sum_{j\ne i}H(q)_{ij}w_j<w_i
+\qquad\text{for every }i
+\tag{16}
+\]
+
+is a weighted diagonal-dominance certificate. Perron--Frobenius gives such a vector whenever `\rho(H(q))<1`.
+
+## 9. A finite-axis reduction from current Eulerian work
+
+A current external working proof on the Eulerian square establishes a complementary partial theorem: for every fixed finite row set with maximum row index `A`, all sufficiently far columns form a strictly totally positive tail. One explicit coarse threshold is
+
+\[
+T(A)=\left\lceil16(A+2)^3\log(2A+4)\right\rceil.
+\tag{17}
+\]
+
+The proof uses the Eulerian inclusion--exclusion formula to compare the tail with a Vandermonde matrix and then invokes Fekete's contiguous-minor criterion. Consequently, for a fixed row set, strict positivity against all column choices reduces to finitely many contiguous minors whose first column is below `T(A)`. The same source proves that for every fixed order `r`, sufficiently far row or column tails are strictly totally positive through order `r`, allowing arbitrary gaps on the other axis.
+
+This is not an unrestricted solution: `A` and the minor order vary in CSP-0076. Combined with Theorem 8.1, it separates two remaining routes:
+
+1. **finite-axis route:** fix one axis, use the tail theorem, and attack the finite initial family by condensation or exact inequalities;
+2. **uniform spectral-envelope route:** prove `\rho(H(q))<1` directly for arbitrary selected axes, avoiding a constant local cross-ratio threshold.
+
+The first route is nonuniform in the row set; the second would be genuinely all-axis. Nearby total-positivity theorems for refined Eulerian matrices concern different arrays and do not discharge either obligation.
+
+## 10. Tridiagonal inverse and a local variable-gap certificate
+
+The path-product matrix C(q) has an explicit inverse whenever every q_i<1. Put q_0=q_r=0 for notation. Then C(q)^{-1} is tridiagonal, with
+
+\[
+(C^{-1})_{i,i+1}=(C^{-1})_{i+1,i}
+=-\frac{q_i}{1-q_i^2},
+\tag{18}
+\]
+
+endpoints
+
+\[
+(C^{-1})_{11}=\frac1{1-q_1^2},
+\qquad
+(C^{-1})_{rr}=\frac1{1-q_{r-1}^2},
+\tag{19}
+\]
+
+and, for 1<i<r,
+
+\[
+(C^{-1})_{ii}
+=
+\frac1{1-q_{i-1}^2}
++\frac{q_i^2}{1-q_i^2}
+=
+\frac{q_{i-1}^2}{1-q_{i-1}^2}
++\frac1{1-q_i^2}.
+\tag{20}
+\]
+
+This follows directly by multiplying the claimed tridiagonal matrix by C(q): the product-tail relation C_{i,j+1}=q_j C_{ij} cancels every off-diagonal column, while the diagonal terms telescope to one.
+
+Since C is positive definite, the spectral-envelope condition
+
+\[
+\lambda_{\max}(C)<2
+\]
+
+is equivalent to
+
+\[
+C^{-1}-\frac12I\succ0.
+\tag{21}
+\]
+
+Strict diagonal dominance of the symmetric matrix in (21) gives a fully local sufficient condition. At the two endpoints the dominance gap is
+
+\[
+\frac1{1-q^2}-\frac12-\frac q{1-q^2}
+=
+\frac{1-q}{2(1+q)}>0
+\]
+
+for every q<1. At an interior index i, after subtracting the two off-diagonal magnitudes, the gap is
+
+\[
+\frac1{1+q_{i-1}}
++\frac1{1+q_i}
+-\frac32.
+\tag{22}
+\]
+
+Therefore:
+
+### Corollary 10.1 — two-neighbour variable certificate
+
+If every q_i<1 and
+
+\[
+\boxed{
+q_{i-1}+q_i+3q_{i-1}q_i<1
+}
+\qquad(1<i<r),
+\tag{23}
+\]
+
+then det M>0.
+
+The equivalence of (22)>0 and (23) is obtained by clearing the positive denominators. Uniform q_i<1/3 recovers the rho_i>9 regime, but (23) is genuinely nonuniform. For example, a local q_i close to 1/sqrt(2), as occurs asymptotically between the first two Eulerian columns, is compatible with the certificate if each adjacent q is sufficiently small.
+
+This identifies a concrete arbitrary-axis research question for CSP-0076: can the Eulerian recurrence or asymptotics force (23), perhaps after choosing the diagonal matching of a selected minor adaptively, except for a finite set handled by condensation? A negative answer to (23) would not refute positivity; it would only close this particular spectral-envelope route.

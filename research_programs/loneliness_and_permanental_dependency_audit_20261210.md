@@ -114,6 +114,60 @@ A useful review need not repeat every search. It must certify the interfaces by 
 
 Until those gates are independently reviewed, R5–R8 remain strong candidate classifications with reproducible finite certificates, not F5-certified theorems.
 
+### 3.1 Multiplicity-aware prime-product lifting
+
+The arithmetic lifting step used repeatedly in R5–R8 can be separated completely from the enumerators.
+
+Let `f_1,\ldots,f_m` be nonzero integers with `|f_i|\le B_i`, and let `\mathcal P` be a finite set of distinct primes. Suppose every `p\in\mathcal P` divides at least `r` of the factors `f_i`, with the asserted multiplicity justified by distinct factors or by an explicit valuation. Then
+
+\[
+\left(\prod_{p\in\mathcal P}p\right)^r
+\mid
+\prod_i f_i
+\]
+
+and therefore
+
+\[
+\left(\prod_{p\in\mathcal P}p\right)^r
+\le
+\prod_i B_i.
+\tag{3a}
+\]
+
+A strict reverse inequality proves that at least one supposedly nonzero integer form must actually vanish. This validates the *lifting logic* once a modular computation has really proved the stated prime-by-prime alternative. It does not validate orbit coverage, the modular alternative itself, or the numerical prime-product comparison.
+
+This distinction is especially important in R6, where the source uses multiplicity-two modular alternatives and squared speed factors. The exponent on the prime product is justified only after the modular case split has certified the corresponding valuation or two distinct vanishing forms.
+
+### 3.2 Orbit normalization in the finite-field enumerators
+
+One large-search interface can also be proved independently. Let p be an odd prime and let S be a set of distinct nonzero folded residues, considered up to multiplication by a unit, individual sign changes and permutation. Among ordered pairs of distinct members choose one whose folded quotient
+
+\[
+[x/y]_p=\min(xy^{-1}\bmod p,-xy^{-1}\bmod p)
+\]
+
+is minimal, and scale y to one. If the selected quotient is b, then after folding and sorting the representative has
+
+\[
+1<b<c_3<\cdots<c_k\le(p-1)/2,
+\]
+
+and every folded quotient between two represented entries is at least b. Otherwise a smaller quotient would contradict the choice of the ordered pair.
+
+Thus the smallest-quotient normalization used by R5 and its descendants meets every orbit of distinct nonzero folded supports. This does not certify the subsequent pruning masks or the treatment of repeated residues; those remain separate obligations.
+
+For the binary-lift trees in R7/R8 there is a second exact symmetry. If a residue vector x modulo m is lifted to x+m epsilon modulo 2m and m is even, multiplication by the unit 1+m changes
+
+\[
+x_i+m\varepsilon_i
+\quad\text{to}\quad
+x_i+m(\varepsilon_i+x_i)
+\pmod{2m}.
+\]
+
+Hence it toggles precisely the lift bits whose base coordinates x_i are odd. Whenever at least one coordinate is odd, one chosen odd-coordinate lift bit may therefore be fixed to zero without losing an orbit. The all-even class is nonprimitive. The source separately excludes the exactly-one-odd class using the lower-dimensional lonely-runner theorem. This verifies the symmetry reduction but not the source's remaining recursive pruning.
+
 ## 4. The permanental-compound FPRAS proof graph
 
 For a nonnegative rational matrix `A`, let `P_k(A)` be its `k`th permanental compound and `\rho_k` its Perron root. The candidate proof has six load-bearing gates.
@@ -176,6 +230,57 @@ k\le m,
 where `m` is the maximum number of vertices covered by supported directed cycles, must hold. The rational tilt grid, permanent-oracle confidence allocation and final root approximation must all have polynomial bit length.
 
 F5 found no internal contradiction in these gates. The Birkhoff argument behind (7), the cyclic matching identity and the logarithmic grid accounting are mutually compatible. This is a scoped mathematical audit, not an external review or priority certification.
+
+### 4.1 Independent reconstruction of the zero-support criterion
+
+The support digraph of `A` gives a direct proof of (7).
+
+If `P_k(A)` has positive spectral radius, its support contains a directed cycle of `k`-subsets. Choose one positive perfect matching for every transition in that cycle and average the corresponding matching matrices. The result is a nonnegative circulation `F` with equal row and column sums, each at most one, and total mass `k`.
+
+Add only diagonal slack to make `F` doubly stochastic. Every positive off-diagonal entry still comes from the support of `A`; an added unsupported entry can only be a diagonal self-loop. In a Birkhoff decomposition, the average number of permutation positions supported by `A` is at least `k`, so one permutation uses at least `k` supported positions. Every nontrivial cycle of that permutation uses only supported off-diagonal edges, while every supported fixed point is a supported loop. These cycles cover at least `k` vertices and give a supported base cycle packing.
+
+Conversely, a supported permutation on `m` vertices supplied by a vertex-disjoint directed-cycle packing carries every `k`-subset of those vertices around a finite orbit. The matching between successive subsets is supported by `A`, producing a directed support cycle in `P_k(A)` for every `k\le m`.
+
+Thus the positive-degree support is exactly the initial interval
+
+\[
+\{k:\rho(P_k(A))>0\}=\{0,1,\ldots,m\}.
+\tag{7a}
+\]
+
+One maximum-weight assignment on the support of `A`, with unsupported diagonal slack allowed at weight zero and all other unsupported positions forbidden, determines `m` for all degrees simultaneously. This is stronger operationally than running a separate zero test for each `k`, although it remains only the support gate inside the candidate FPRAS.
+
+### 4.2 The t=1 cyclic-permanent identity
+
+The overlapping identity/transition case in Gate E has a direct expansion that does not require the layered matching argument. When t=1,
+
+\[
+M_1(s)=I+sA.
+\]
+
+Expanding its permanent by the set I of positions at which the sA term is chosen gives
+
+\[
+\operatorname{per}(I+sA)
+=
+\sum_{I\subseteq[n]}s^{|I|}\operatorname{per}A[I,I].
+\]
+
+Grouping by |I|=j,
+
+\[
+\operatorname{per}(I+sA)
+=
+\sum_{j=0}^n s^j
+\sum_{|I|=j}\operatorname{per}A[I,I]
+=
+\sum_{j=0}^n s^j\operatorname{tr}P_j(A).
+\tag{7b}
+\]
+
+This is exactly Gate E at t=1. The proof uses fixed points supplied by the identity matrix and an arbitrary permutation of the selected principal submatrix; no double counting occurs because the selected index set is uniquely the set of nonidentity choices.
+
+The remaining t>=2 identity is the cyclic-layer matching argument already recorded in the source audit.
 
 ## 5. Falsifiers and non-transfers
 

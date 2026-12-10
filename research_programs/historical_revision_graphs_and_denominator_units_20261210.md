@@ -100,7 +100,7 @@ Four further dossiers received complete bounded four-pass treatment:
 | D138 | Oravcova--Sotak distance graphs | complete relative theorem and verification scope read | four external spectrum hypotheses R5--R8, loops, semigroups, base change and finite certificates | explicit proof-DAG/assumption-frontier audit | Lean closure proves the conditional implication, not the four hypotheses; finite scans are not an unconditional proof |
 | D143 | permanental-compound Perron root | complete FPRAS candidate body read | stable transfer, Gurvits trace sandwich, log-concavity, cyclic permanent, cycle packing and rational grid | general log-concave spectral-isolation theorem | randomized approximation only; unrefereed, priority audit open, finite script does not implement JSV |
 
-The bounded-four-pass total is now `20/189`; `169` dossiers remain without that F5/inherited marker. This is a documentary review count, not 20 independently certified resolutions.
+Four later F5 blocks added D40, D57, D82, D125 and then D54, D79, D15, D32. The bounded-four-pass total is now `28/189`; `161` dossiers remain without that F5/inherited marker. This is a documentary review count, not 28 independently certified resolutions.
 
 ## 6. Remaining historical debt
 
@@ -109,6 +109,6 @@ The bounded-four-pass total is now `20/189`; `169` dossiers remain without that 
 - scientific interpretation of binary arrays where a documented schema exists;
 - deduplicated theorem-part mapping across all 4Y-M revisions;
 - task-level AutoformBench source reconstruction, impossible from the source-free public release alone;
-- four-pass review of the remaining 169 Davis dossiers.
+- four-pass review of the remaining 161 Davis dossiers.
 
 These debts remain parallel workstreams. None blocks mathematical transfer from the bodies already reconstructed.
