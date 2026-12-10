@@ -1,0 +1,63 @@
+{
+  "receipt_id": "G5-C5-CSP0008-KERNEL-0001",
+  "owner_role": "C5",
+  "checked_utc": "2026-12-10T08:42:43.0809083Z",
+  "purpose": "Init-only kernel check of deterministic complete-trial traces, finite normalized-law composition, ranked concatenation, literal finite-state coding, scaled ordinary-time risk, and a Fintype-free BOS-shaped compiler",
+  "lean": "4.33.1",
+  "mathlib_revision": "none; Init-only dependency closure",
+  "threads": 1,
+  "cpu_limit_seconds": 27,
+  "wall_timeout_seconds": 28,
+  "memory_max_bytes": 805306368,
+  "memory_swap_max_bytes": 0,
+  "pids_max": 32,
+  "lean_internal_memory_limit_mb": 768,
+  "warning_as_error": true,
+  "memory_controller": "systemd-user-cgroup-v2",
+  "lease_released_after_observed_exit": true,
+  "observed_exit_code": 0,
+  "kernel_check": "COMPLETED",
+  "source_hashes": {
+    "formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean": "0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002",
+    "formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean": "ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce"
+  },
+  "runner_hashes_private": {
+    "powershell": "8aa139fd5cd434c1fb50d45b68b160035095a32915f5ccf5adc1c77d057b4c8b",
+    "shell": "5664269d726353e9f23c11436aedfadc6aec88cb578a2df4a79a3a96d270fe34"
+  },
+  "output_sha256": "fbaacdc57660abf53ff9d855d02aa98b7c6785aee3319e2e699c3cfa069e966a",
+  "checked_declarations": [
+    "ReverseHierarchicalEntropy.FiniteTraceKernel.trialRunSelectedSegments_complete",
+    "ReverseHierarchicalEntropy.FiniteTraceKernel.completeTrialLaw_normalized",
+    "ReverseHierarchicalEntropy.FiniteTraceKernel.pathMass_eq_scheduled",
+    "ReverseHierarchicalEntropy.FiniteTraceKernel.remainingTrials_same_layer",
+    "ReverseHierarchicalEntropy.FiniteTraceKernel.remainingTrials_layer_boundary",
+    "ReverseHierarchicalEntropy.FiniteTraceKernel.ordinaryRisk_scaled",
+    "ReverseHierarchicalEntropy.FiniteTraceKernel.eventuallyAtMost_of_terminal_and_tail",
+    "ReverseHierarchicalEntropy.LiteralStateBOS.codeDecode_encode",
+    "ReverseHierarchicalEntropy.LiteralStateBOS.triangularSize_closed",
+    "ReverseHierarchicalEntropy.LiteralStateBOS.codeCard_layerCode",
+    "ReverseHierarchicalEntropy.LiteralStateBOS.codeCard_hierarchyCode",
+    "ReverseHierarchicalEntropy.LiteralStateBOS.liftBinaryStep_simulation",
+    "ReverseHierarchicalEntropy.LiteralStateBOS.compileBinaryBOS_initial",
+    "ReverseHierarchicalEntropy.LiteralStateBOS.compileBinaryBOS_next",
+    "ReverseHierarchicalEntropy.LiteralStateBOS.compileBinaryBOS_decoder"
+  ],
+  "axioms": {
+    "trialRunSelectedSegments_complete": ["propext", "Classical.choice", "Quot.sound"],
+    "completeTrialLaw_normalized": ["propext"],
+    "pathMass_eq_scheduled": [],
+    "remainingTrials_same_layer": ["propext", "Quot.sound"],
+    "ordinaryRisk_scaled": [],
+    "eventuallyAtMost_of_terminal_and_tail": [],
+    "codeDecode_encode": ["propext", "Classical.choice", "Quot.sound"],
+    "triangularSize_closed": ["propext", "Quot.sound"],
+    "codeCard_hierarchyCode": ["propext", "Quot.sound"],
+    "liftBinaryStep_simulation": ["propext", "Classical.choice", "Quot.sound"],
+    "compileBinaryBOS_next": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "sorry_ax": false,
+  "verified_scope": "The kernel verifies the exact deterministic execution and ordinary-clock accounting of a complete selected-parent trace; normalization of a generic finite parent/accepted-word/terminal-bit law after first-hit reduction; product factorization under a finite remaining-rank schedule; exact triangular-cardinality arithmetic; an explicit list code whose compiled carrier is Fin S with the literal heterogeneous hierarchy slot count; simulation of binary-private-coin transitions through that code; and scaled terminal-plus-tail risk inequalities giving an eventual deterministic-time bound.",
+  "not_verified": "The receipt does not kernel-check the countable geometric rejection-gap summation, a Real-valued entropy coin or the identity h+(1-h)=1, the binomial plug-in bias, Hoeffding, Markov as probability theorems, the concrete full reverse-hierarchy schedule/transition instantiation, or a Real/topological limsup theorem. Those implications remain proved in the written supplement but are not promoted to kernel certification by this receipt. It also does not cover arbitrary signed partition families.",
+  "failed_attempt_history": "Three earlier bounded attempts reached only local proof-shape errors and were materially corrected before retry. No earlier attempt failed through memory, timeout, imports or toolchain mismatch. Their source hashes and diagnostics are retained in the private C5 research record."
+}

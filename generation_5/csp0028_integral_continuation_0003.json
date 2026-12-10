@@ -1,0 +1,186 @@
+{
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "receipt_id":  "G5-CSP0028-INTEGRAL-CONTINUATION-0003",
+    "recorded_utc":  "2026-12-10T09:12:49.0512828Z",
+    "branch":  "research/b-g5-canonical-20261210",
+    "head_commit":  "05a1556881a9bd7c9c395c91ba32d137c58f4147",
+    "canonical_main_before_batch":  "9e3a2ecfe06d1a41e7ed2add353bafd29f535db5",
+    "commits":  {
+                    "D5_finite_tree":  "a148a752c7ba778e2267fa9a57c09544627a647d",
+                    "D5_lazy_completion":  "93c60fd",
+                    "D5_rebased_integration":  "cc15212d68691435c548c9c45cab67f985ada2e9",
+                    "C5_written_BOS_bridge":  "71c293c",
+                    "C5_verified_BOS_interfaces":  "f0fd8ed",
+                    "C5_integration_merge":  "84af657188ee3f22939e6280ebf796cf0e3d69c0",
+                    "canonical_scientific_theorem":  "e71ee1abb5f5ebe6021fc54828e8ce1be3e537f1",
+                    "canonical_pin_and_audit":  "05a1556881a9bd7c9c395c91ba32d137c58f4147"
+                },
+    "theorem":  {
+                    "parameters":  "n \u003e= 2; 0 \u003c alpha \u003c 1; epsilon \u003e 0; 0 \u003c delta \u003c 1/2",
+                    "reference_root":  "unique w in (0,(n-1)/n) with h2(w)+w log2(n-1)=alpha log2 n",
+                    "lower_bound":  "S \u003e= (n-1) 2^(-epsilon/w)",
+                    "effective_rank_bound":  "r+1 \u003e= (n-1) 2^(-epsilon/w), where r is the actual affine rank of protected tail packet columns",
+                    "fixed_parameter_order":  "working Theta(n), lower composition plus separately attributed C5 upper",
+                    "global_boundary":  "b_H g - Pi_g = (xi - mu_H) h / H; absolute value \u003c= osc(h)/H",
+                    "quantified_risk":  "pointwise ordinary-time limsup on each promise class; two fixed-law cutoffs, no uniform cutoff assumed",
+                    "degenerate_cases":  [
+                                             "n=2 gives a subunit numerical lower bound and is automatic",
+                                             "epsilon \u003e= alpha log2 n gives an empty/degenerate lower promise and a lower bound at most one",
+                                             "empty transient set and singleton/periodic terminal classes are explicit"
+                                         ]
+                },
+    "affine_feature_question":  {
+                                    "disposition":  "UNIVERSAL_STRENGTHENING_FALSE",
+                                    "theorem":  "For every s \u003e= 2 an irreducible aperiodic s-state hub-leaf machine with one binary reader has packet Pi(p)=1/(1+sum_i c_i/p_i) on an (s-1)-dimensional positive fixed-atom slice; no exact packet-preserving affine fibre through an interior point can be defined by fewer than s-1 scalar affine features.",
+                                    "obstruction":  "strict midpoint convexity of sum_i c_i/p_i plus rank-nullity and a symmetric interior kernel segment",
+                                    "boundary":  "Applies to exact affine fibres. It does not exclude nonlinear packet level sets, tangent first-order constraints, or machine-specific lower-rank charts.",
+                                    "partial_results":  [
+                                                            "actual chart rank r controls support r+1",
+                                                            "decision-homogeneous terminal classes need at most |T| features",
+                                                            "fixed harmonic-Poisson certificate rank r_HP supplies support r_HP+1",
+                                                            "usable machine-specific support is 1+min(r,r_HP)"
+                                                        ]
+                                },
+    "files":  [
+                  {
+                      "path":  "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+                      "git_blob":  "b16afb6a0d3b4ddc5209b2315fccf622b949abc5",
+                      "sha256":  "7bdbd7564e993fba9db5d85d484faa9f3a390a7bb07de4c249f689548a758cd2",
+                      "role":  "canonical end-to-end written theorem and affine sharpness"
+                  },
+                  {
+                      "path":  "research_programs/constructive_resource_elimination/lazy_minorized_csp0028_completion.md",
+                      "git_blob":  "4a1178c3f823efa355576f25d28516d0be36e1a7",
+                      "sha256":  "cfabd171ba0d92ba9213d181639eeb40732afe49d682e4c168b118b12e4a6f3d",
+                      "role":  "D5 complete lower composition"
+                  },
+                  {
+                      "path":  "research_programs/constructive_resource_elimination/finite_tree_realization_for_csp0028.md",
+                      "git_blob":  "dd18651be69cee112f6646ae56057444aeedb4e5",
+                      "sha256":  "6c771c9db0f39d36611b0609e25fada43478585e9abf7d04898e1c3ac76ab907",
+                      "role":  "D5 finite-tree real packet"
+                  },
+                  {
+                      "path":  "research_programs/constructive_resource_elimination/harmonic_poisson_reader_certificate.md",
+                      "git_blob":  "567c80632073945440fa39e47ff31db1ef401e14",
+                      "sha256":  "0d93aaffbbaa52fd96c80eb05bf5d3f6809d3921d4f7911e6eb915a5c5799730",
+                      "role":  "B5 global harmonic-Poisson boundary"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/finite_trace_semantics_and_bos_bridge.md",
+                      "git_blob":  "a98f1552135b08e788692d5aa44d065850c6575b",
+                      "sha256":  "df061a2f9af4958eff63018d22963a98c3cf4c38d2e542dd5462e5da50be0689",
+                      "role":  "C5 literal Shannon upper and BOS bridge"
+                  },
+                  {
+                      "path":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+                      "git_blob":  "8a0acca147f12fc88af8d4f88ad4014b9e990e35",
+                      "sha256":  "4ea81b373d6827b04374145b22c90bc29088a57b52cced44cf010bf5f3238b33",
+                      "role":  "targeted source and priority dossier"
+                  },
+                  {
+                      "path":  "peer_review/csp0028_g5_lazy_minorized_integrated_review_b_20261210.md",
+                      "git_blob":  "7dbf59f5db8057d0caa44ce42cbe0f3175ff14f9",
+                      "sha256":  "4bdad4e127b4f6df7b197e1817c07b07f6ad6f700e8137c9e56a858aaa2b4c69",
+                      "role":  "cross-identity scoped review of D5 composition"
+                  },
+                  {
+                      "path":  "peer_review/csp0028_g5_end_to_end_and_sharpness_self_audit_b_20261210.md",
+                      "git_blob":  "1685f99becd0528a10f73cc96595236db76438f7",
+                      "sha256":  "cd35af37dda25fbd37fba8e50bcdc62152f9b9673a1f9fc9583fc65fb265061a",
+                      "role":  "author self-audit, not independent review"
+                  },
+                  {
+                      "path":  "peer_review/csp0028_g5_end_to_end_and_sharpness_review_packet_20261210.md",
+                      "git_blob":  "185a9ded9895f9b331a3223a3902c29e4363768a",
+                      "sha256":  "907d0a15a3e4163dafe8afe223466a0acac0bf499507b59b0d1be165286e8fa8",
+                      "role":  "pinned request for fully independent review"
+                  },
+                  {
+                      "path":  "formalizations/Scientific/Inference/AffineFeatureSharpness.lean",
+                      "git_blob":  "36598a20c5ebdbad336c3a25add925a0b4cf41d2",
+                      "sha256":  "83cce6a4e822e374e3c182704d80d585c244161dc7ef22c62568cf2c75bba7e4",
+                      "role":  "unverified formal candidate"
+                  },
+                  {
+                      "path":  "formalizations/Scientific/Inference/CSP0028HarmonicTreeEndToEnd.md",
+                      "git_blob":  "83be8c4c8a39e3a68b0ae7b2088b1118a1b2cc5a",
+                      "sha256":  "caba0be8d2aa281d6977744425ce987c25378d38287518ba9edf0d1e55a4783f",
+                      "role":  "formal coverage map, not a receipt"
+                  }
+              ],
+    "formal_evidence":  {
+                            "rational_poisson_doeblin":  {
+                                                             "receipt":  "formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.receipt.json",
+                                                             "receipt_sha256":  "e41ba6d345f5dec7e33a528b87f9e6b38a124ef3b0237f72dc6c7d9c1c188a69",
+                                                             "status":  "KERNEL_VERIFIED_RATIONAL_POISSON_DOEBLIN_INTERFACE",
+                                                             "source_sha256":  "2bb8bd059a2737869b9b92eaee72a02fc92eb32bcb6212db2527b21ac9724e0c",
+                                                             "scope":  "finite explicit rational-list pairing, scaled boundary, nonexpansiveness and supplied Doeblin contraction only"
+                                                         },
+                            "C5_literal_BOS":  {
+                                                   "receipt":  "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json",
+                                                   "receipt_sha256":  "6e184f45c7fe08a0bbc90481458ce3b86b91935cfb679b6a7e8d6070e2e8d12f",
+                                                   "status":  "COMPLETED; exit 0; no sorryAx",
+                                                   "source_hashes":  {
+                                                                         "FiniteTraceKernel":  "0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002",
+                                                                         "LiteralStateBOS":  "ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce"
+                                                                     },
+                                                   "scope":  "finite complete-trial traces, ranked concatenation, literal state coding, scaled ordinary-time risk and BOS-shaped compiler; real analytic schedule excluded"
+                                               },
+                            "C5_source_blob_audit":  {
+                                                         "path":  "generation_5/c5_formal_source_blob_audit_0001.json",
+                                                         "sha256":  "2d0334058017209031d8ce5ed2989a97ce8de4947df7d00e805a357e19c8a39e",
+                                                         "status":  "PASS"
+                                                     },
+                            "new_candidate":  {
+                                                  "path":  "formalizations/Scientific/Inference/AffineFeatureSharpness.lean",
+                                                  "status":  "UNVERIFIED_CANDIDATE_NOT_EXECUTED"
+                                              }
+                        },
+    "review":  {
+                   "D5_author_self_audit":  "preserved; favorable author self-audit, not independent",
+                   "B5_cross_identity_D5_review":  "favorable for pinned D5 composition; reviewer authored reused Poisson component, so not independent of every ingredient",
+                   "B5_canonical_self_audit":  "favorable author self-audit of exact e71ee1a theorem; not independent",
+                   "fully_independent_review":  "PENDING; exact pinned review packet published"
+               },
+    "source_priority":  {
+                            "dossier":  "bibliography/csp0028_g5_source_and_priority_dossier_20261210.md",
+                            "dossier_sha256":  "4ea81b373d6827b04374145b22c90bc29088a57b52cced44cf010bf5f3238b33",
+                            "status":  "TARGETED_COMPARISON_COMPLETE; EXHAUSTIVE_PRIORITY_PENDING"
+                        },
+    "registries":  {
+                       "candidate_records":  107,
+                       "open_supported":  84,
+                       "stable_ids":  85,
+                       "CSP0028_status":  "OPEN_SUPPORTED",
+                       "problem_registry_sha256":  "5eb9379feaa7d760a698b33f5e041ba11ec54896be4d1fc15b73304772a6acb8",
+                       "paper_records":  38,
+                       "PAP0030_proof_state":  "WORKING_PROOF",
+                       "PAP0030_lean_state":  "PARTIAL",
+                       "PAP0030_external_status":  "UNKNOWN",
+                       "papers_registry_sha256":  "e1a54b8b7851c1e98f1db3b3987e4b943724d3329c4c05903a2acc613538fee6",
+                       "maturity_promotions":  0
+                   },
+    "validation":  {
+                       "receipt":  "generation_5/reconciliation_validation_0008.json",
+                       "sha256":  "395fec5a589fe84c771ea116ae40bd97712d22268443f8d768238a9a51461fb9",
+                       "status":  "PASS",
+                       "errors":  0,
+                       "validated_commit":  "05a1556881a9bd7c9c395c91ba32d137c58f4147"
+                   },
+    "remaining_obligations":  [
+                                  "Fully independent mathematical review of the exact canonical theorem and affine sharpness result.",
+                                  "End-to-end checked real chart, Caratheodory/entropy, harmonic-Poisson and limsup composition.",
+                                  "Exhaustive priority and contemporaneous-source assessment.",
+                                  "Public authorship and external publication decisions under the publication standard."
+                              ],
+    "prohibitions":  {
+                         "external_models_invoked":  false,
+                         "local_models_invoked":  false,
+                         "lean_invoked":  false,
+                         "system_configuration_changed":  false,
+                         "compute_limits_changed":  false
+                     },
+    "status":  "VALIDATED_INTEGRAL_CONTINUATION_READY_FOR_PUBLICATION"
+}

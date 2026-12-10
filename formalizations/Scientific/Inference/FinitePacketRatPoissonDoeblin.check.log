@@ -1,0 +1,29 @@
+'Scientific.Inference.FinitePacketRatPoissonDoeblin.transition_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatPoissonDoeblin.poisson_pairing_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatPoissonDoeblin.global_harmonic_poisson_boundary_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatPoissonDoeblin.rowStep_l1_nonexpansive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatPoissonDoeblin.doeblin_zero_mass_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatPoissonDoeblin.doeblin_l1_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+started_utc=2026-12-10T08:49:48.173590389Z
+finished_utc=2026-12-10T08:49:55.670605387Z
+lean_status=0
+source_sha256=2bb8bd059a2737869b9b92eaee72a02fc92eb32bcb6212db2527b21ac9724e0c
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true
+dependency_provenance=exact_verified_B_finite_packet_oleans

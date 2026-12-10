@@ -1,0 +1,38 @@
+{
+    "checked_utc":  "2026-12-10T08:46:12.9407182Z",
+    "source":  "main.tex",
+    "source_sha256":  "ba68d58fc7d1fff63130d3a2314235aee69f57a1dc0962275472bdc0f2a33b7d",
+    "source_bytes":  17748,
+    "source_lines":  495,
+    "passed":  true,
+    "checks":  {
+                   "document_class_present":  true,
+                   "document_environment_present":  true,
+                   "braces_balanced":  true,
+                   "environments_balanced":  true,
+                   "labels_unique":  true,
+                   "references_resolve":  true,
+                   "citations_resolve":  true
+               },
+    "counts":  {
+                   "open_braces":  276,
+                   "close_braces":  276,
+                   "environments":  31,
+                   "labels":  24,
+                   "references":  23,
+                   "citations":  4,
+                   "bibliography_items":  6
+               },
+    "duplicate_labels":  [
+
+                         ],
+    "missing_references":  [
+
+                           ],
+    "missing_citations":  [
+
+                          ],
+    "environment_mismatches":  [
+
+                               ]
+}

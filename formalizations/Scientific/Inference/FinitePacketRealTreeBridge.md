@@ -5,8 +5,17 @@ Status: **WRITTEN MATHEMATICS WITH VERIFIED FINITE AUXILIARIES AND FAVORABLE SCO
 This record accompanies
 [`finite_tree_realization_for_csp0028.md`](../../../research_programs/constructive_resource_elimination/finite_tree_realization_for_csp0028.md).
 It separates the exact kernel-checked inputs from the newly written
-ordered-field and real-matrix argument. No new Lean execution is represented
-by this record.
+ordered-field and real-matrix argument. The directed tree and real adapter
+remain written mathematics. The later rational Poisson/Doeblin interface has
+its own exact successful receipt and is described separately below.
+
+The subsequent integrated proof
+[`lazy_minorized_csp0028_completion.md`](../../../research_programs/constructive_resource_elimination/lazy_minorized_csp0028_completion.md)
+uses lazification and a protected-segment Doeblin minorization to make the
+directed cofactor optional for the principal real theorem. It retains this
+tree bridge as the finite ordered-field certificate and uses the new
+Mathlib-free rational Poisson/Doeblin interface
+[`FinitePacketRatPoissonDoeblin.lean`](FinitePacketRatPoissonDoeblin.lean).
 
 The exact finite-tree manuscript at commit
 `a148a752c7ba778e2267fa9a57c09544627a647d`, SHA-256
@@ -33,6 +42,7 @@ kernel or mathematical failure.
 | `FinitePacketRatCore` | `562a33cb3e8f61b27b3ea33780005a191e4bacdd65ce943a1e1bd8a249323211` | `d20462608f76f0c50c243325195a58eed7aa69db4bd8d1b41ac60ababb26ef33` | `65788124350c0b093a39c5d03b20f2d838d9ccd621cb70461ed04d61b3bcc90f` | Rational instance of the finite-list sum interface. |
 | `FinitePacketRatAbsCore` | `c2cbd9a2881d27d294859f0ab20cc3cda248b752725291981b812e4655ac7590` | `c4d0b72f354614f702932e18f84fc936f65bbdabec54b526b6d0bde04bca0ebd` | `a2ae1b3bd8257e04acf3d55caa094fd9e20923d380b2a2ef4d01c1a48716d5c1` | Rational order, absolute-value, and finite-list bounds. |
 | `FinitePacketOccupationRatCore` | `99a2c27cc38eb6012dc328f7ce8c9e510206b846e0be30b46163264ede95d489` | `c413e183d80335ad5911740b09dcd0c1eb369f072729c936ea36a8cd2af7e49c` | `bc860fe0e6bef1876f5d64b5387bf6b95cb24581f9dd023ce40bd5d9110778b7` | Rational subinvariance, positive-path propagation, and positive-leak obstruction. |
+| `FinitePacketRatPoissonDoeblin` | `2bb8bd059a2737869b9b92eaee72a02fc92eb32bcb6212db2527b21ac9724e0c` | `54cd6c23761f22a9c62ae9661901643f04220d618ab4d26b5641453bb1b2db3b` (public normalized; raw `698321bd2173d9ea237c8867fe02a6691456555c32188c3755ce7893321353c7`) | `e41ba6d345f5dec7e33a528b87f9e6b38a124ef3b0237f72dc6c7d9c1c188a69` | Exact Poisson pairing, scaled global harmonic boundary, rational stochastic `L¹` nonexpansiveness, zero-mass Doeblin cancellation, and contraction. |
 
 The receipts pin Lean `4.33.1`, Mathlib revision
 `0df444a360eaa60ab8c11dca51a86af692955474`, the bounded resource policy,
@@ -49,6 +59,14 @@ of the checked rational occupation module. It is not a logical dependency of
 the new ordered-field existence or uniqueness proof: those steps use positive
 parts and one-sided subinvariance instead of vector absolute values. A future
 generic implementation can therefore bypass that import.
+
+The new Poisson/Doeblin module was checked against the exact preserved B
+dependency oleans rather than rebuilding or rechecking those four sources. Its
+six printed declarations have no `sorryAx`; their listed dependencies are
+only `propext`, `Classical.choice`, and `Quot.sound`. Three preceding
+changed-source elaboration failures and the preceding verified five-declaration
+revision are retained in the adjacent attempts record and are not receipts for
+the final source.
 
 ## New mathematical layer
 
@@ -73,21 +91,33 @@ density or approximation.
 
 The intended bounded formalization can be split into three narrow modules.
 
-1. `FiniteDirectedTreeCofactor`: explicit finite directed trees and the
+The principal real proof can now be split into two routes.
+
+1. `FinitePacketLazyMinorization`: construct the finite path minorization and
+   transient escape bound for the actual symbol-mixture matrices, then use
+   real completeness for the stationary, occupation, and Poisson series. The
+   exact finite Poisson/Doeblin algebra is already checked rationally.
+2. `FinitePacketRealChart`: adapt those rows to the concrete affine feature
+   list, sparse fixed-atom fibre, real entropy separation, and temporal reader
+   contradiction.
+
+The complementary algebraic route remains:
+
+3. `FiniteDirectedTreeCofactor`: explicit finite directed trees and the
    cofactor identity over a supplied commutative semiring law.
-2. `FinitePacketOrderedTree`: positivity of tree weights, cemetery determinant,
+4. `FinitePacketOrderedTree`: positivity of tree weights, cemetery determinant,
    positive-part nonnegativity, and uniqueness over a supplied ordered-field
    law. This layer can reuse the explicit-list sum interface and does not need
    Mathlib matrices, `Finset`, compactness, topology, or an absolute-value
    import.
-3. `FinitePacketRealChart`: the small adapter from the generic finite theorem
-   to real stochastic matrices and the affine feature list.
 
-This route removes the logical need for the earlier Mathlib-dependent
-rank--nullity stationary-kernel candidate, the ordered absolute-value import
-probe, a convergent geometric series, and a general Markov-chain limit theorem.
-It does not turn the existing import failures into successful checks, and it
-does not certify the complete CSP-0028 lower bound.
+The lazy route removes the cofactor and rank--nullity layers from the principal
+real theorem. The tree route removes the need for real completeness when an
+ordered-field certificate is preferred. Together they remove the logical need
+for the earlier Mathlib-dependent stationary-kernel candidate, the ordered
+absolute-value import probe, and a general Markov-chain limit theorem. They do
+not turn the existing import failures into successful checks, and they do not
+kernel-certify the complete CSP-0028 lower bound.
 
 ## Unchecked obligations retained
 
