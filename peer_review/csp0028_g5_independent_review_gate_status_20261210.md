@@ -24,6 +24,14 @@ SHA-256:
 The review packet is
 `peer_review/csp0028_g5_end_to_end_and_sharpness_review_packet_20261210.md`.
 
+The post-target supplement
+`research_programs/constructive_resource_elimination/harmonic_poisson_quotient_certificate.md`
+is an optional reviewer aid.  It gives a gauge-independent minimum-oscillation
+constant, proves attainment and an LP characterization, and sharpens the finite
+endpoint estimate.  It does not alter the exact target commit, blob or SHA-256
+above, and a verdict on a different theorem revision still does not satisfy this
+gate.
+
 ## Human channel inspected
 
 GitHub issue `#32`, titled
@@ -75,6 +83,8 @@ The following nonblocking work is complete:
 * registry and publication states remain unpromoted;
 * the public-primary-source priority comparison has been expanded and closed at
   the dated cut; and
+* the corrected Poisson gauge now has a canonical quotient-space certificate,
+  without changing the source version under review; and
 * the evidence required for a human reviewer is public in one issue and one
   pinned packet.
 
