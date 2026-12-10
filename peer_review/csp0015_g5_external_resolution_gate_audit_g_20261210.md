@@ -15,6 +15,8 @@ Status: **SCOPED GATE AUDIT.**
 | [F] | L. Fan, J. Zou, J. Gao, J. Wang, *Support Transitions and the High-Amplitude Counting Law for the Peak-Constrained Scalar Gaussian Channel* | arXiv:2612.08808v3, HTML. Submission history: v1 5 Dec 2026 11:47 UTC; v2 8 Dec 04:31 UTC; v3 9 Dec 14:03 UTC | §1 and the statements of Theorems 1.1–1.2; §2 in full; §4.4; §5.1 up to the start of the proof of Lemma 5.1; §5.3 and §5.4 in full |
 | [L] | L. Li, *Support Asymptotics of the Capacity-Achieving Input Distribution for the Amplitude-Constrained Gaussian Channel via Heat Flow* | arXiv:2612.10235v2, HTML. Submission history: v1 7 Dec 2026 02:56 UTC; v2 9 Dec 07:34 UTC. The v1 and v2 abstracts are identical | §II in full; §IV-A (statements of Propositions 7–9); Appendix F-A; the opening and cross-references of Appendix G; §V-C in full (Propositions 11–13 and the proof of Theorem 1) |
 | [D] | Laboratory dossier `research_programs/csp0015_two_proof_dependency_audit_20261210.md` | branch `research/f-g5-portfolio-status-intelligence-20261210`, blob `12d8bb43` | in full |
+| [BD] | L. Barletta, A. Dytso, *On the Evolution of the Capacity-Achieving Input Support for the Amplitude-Constrained AWGN Channel* ([L, ref. 10]) | arXiv:2609.10039v1, 9 Sep 2026, HTML | abstract; statements of Lemmas 1–8, Theorems 1–3, Propositions 1–4, Corollaries 1–2 (no proofs) |
+| [LXX] | G. Liu, G. Xu, G. Xu, *Support Transitions of the Amplitude-Constrained Gaussian Channel: Location, Splitting Law, and Second-Order Capacity Behavior* | arXiv:2611.41093v1, 30 Nov 2026 | abstract only |
 
 The registered card `problems/CSP-0015.md` (main `35661fb`):
 - still cites 2612.08808**v2**;
@@ -90,7 +92,7 @@ Gate 3, the two checked steps:
 
 | Gate | Verdict | What was checked |
 |---|---|---|
-| 1. Hypotheses imported from the local transition theorem | CONDITIONAL PASS | Prop. 12 imports four facts from Barletta–Dytso, [L, ref. 10], which I did not read: continuation of the nonzero atoms; \(n(A_0)\le n(A)\le n(A_0)+1\) (148); localisation of new atoms at the origin; local uniform convergence of \(h_A\) and \(h_A''\). Internally it uses [L, Props. 1 and 3] and the variation-diminishing bound (40), which I did not check. Given these, the two cases are correct: a birth at an empty centre, and the split of a centre atom into \(\pm b_j\). |
+| 1. Hypotheses imported from the local transition theorem | **PASS (statements)** | Prop. 12 imports four facts, and each is a stated result of [BD]: continuation of the nonzero atoms, with \(\pm A\) continuing as \(\pm A\) ([BD, Thm 3, (130)–(131)]); \(n(A_0)\le n(A)\le n(A_0)+1\) ([BD, (128)], matching (148)); localisation of changes at the origin ([BD, Cor. 2]); local uniform convergence of the output density and of the KKT function's second derivative, plus holomorphic continuity ([BD, Prop. 2, (92)–(93) and item 4]). I read [BD]'s statements, not its proofs. The contact orders Prop. 12 uses (order 2 at an empty centre, order 4 at a degenerate centre atom) also match [BD, Cor. 1]. Internally Prop. 12 uses [L, Props. 1 and 3] and the variation-diminishing bound (40), which I did not check. Given these, the two cases are correct: a birth at an empty centre, and the split of a centre atom into \(\pm b_j\). |
 | 2. Saturation equals the simple-zero/sign-change count | **PASS** | In both cases (150) gives at least \(2n_0\) zeros of the contact function. In the chain (151), equality forces \(\rho'_{A_0}\) to have \(2n_0-1\) zeros counted with multiplicity and the same number of sign changes, so every zero is simple. |
 | 3. Compactness, nonvanishing, logarithm selection | NOT CHECKED | §IV-B onward, Theorems 2–4, appendices H–Q. |
 | 4. Uniform integrability at the origin and endpoints | **PASS given Prop. 9** | By (163), \(\int_J\tilde q_A\le2\pi A^{-4/3}(N_A(AJ)+1)\). Prop. 9's bound (58), \(N_A(I)\le C(|I|+1)(1+A)^{1/3}+C(1+A)^{2/3}\), turns this into \(C|J|+CA^{-2/3}\). That controls the three excluded intervals of total length \(4\varepsilon\). Then (170)–(172) give (18) and the constant \(3c_\star^{1/3}/(4\pi)\) along saturated amplitudes. |
@@ -119,8 +121,10 @@ The card asks for the growth order, not the constant. For that question, [L] nee
 Hence \(cA^{4/3}\le K(A)\le CA^{4/3}\) for all large \(A\). The answer \(\Theta(A^{4/3})\) to the registered question therefore depends only on part of [L]:
 - §III, with Props. 1–3, the gap ordering (44), the half-cell bound (53) and the variation-diminishing bound (40);
 - Props. 7–9, with Appendices E–G and Lemma 1;
-- Prop. 12, with the imported local transition theorem;
+- Prop. 12, with [BD, Thm 3, Cor. 2, Prop. 2];
 - the bracket construction of Prop. 13.
+
+[BD, Thm 3] alone is local: \(K\) near \(A_0\) takes only the values \(K(A_0)\) and \(K(A_0)+1\). It does not give global monotonicity, because a bump to \(K(A_0)+1\) on both sides of \(A_0\) is locally allowed. Global monotonicity is the extra content of [F, Thm 1.1], through the crossing direction. The bracket of [L, Prop. 13] avoids needing it.
 
 By their cross-references, Appendices A, B and D–G cite no equation numbered (60)–(176). That range contains every equation of §§IV-B–V. Theorems 2–4 and the phase law (129) are needed only for the exact constant.
 
@@ -142,6 +146,12 @@ By their cross-references, Appendices A, B and D–G cite no equation numbered (
   - Li reaches it through (137)–(140).
   - Fan reaches it through \(S'=QB'=\pi\), with \(Q=q/A^{1/3}\), \(B=Q^2\) and \(d=s/A\).
   - In [F] the right side is a priori any odd multiple of \(\pi\). I did not check whether [L]'s phase law (129) excludes higher modes through saturation (simple zeros). That is the natural first question for an audit of [L]'s core.
+- **Small-amplitude consistency.** [LXX] reports, with interval-verified certificates, the first three scalar transitions: \(A_1\approx1.666\), \(A_2\approx2.9074640719\) and \(A_3\approx4.02127532\).
+  - Each is a one-atom step.
+  - Births at the empty centre (\(A_1\), \(A_3\)) alternate with a split of the centre atom (\(A_2\)).
+  - Capacity is \(C^1\) but not \(C^2\) at each transition.
+
+  This is the dichotomy of [F, Thm 1.1] and [L, Prop. 12], and the second-derivative jump of [F], at small amplitude. In Fan's indexing, \(a_2=A_1\), \(a_3=A_2\) and \(a_4=A_3\). I read only the abstract of [LXX] and did not check its certificates.
 - **Independence of the two cores.** The analytic cores use disjoint methods:
   - [F]: Gaussian quadrature and phase-space slope quantisation;
   - [L]: two heat flows and a phase law.
