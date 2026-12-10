@@ -588,6 +588,40 @@ The first inequality uses the finite zero-mass dual estimate
 No Lean source or receipt is claimed for this supplementary quotient
 optimization.
 
+### Supplementary interface 8.7 — dual quotient certificate
+
+`WRITTEN_PROVED` in
+`research_programs/constructive_resource_elimination/harmonic_poisson_dual_certificate.md`.
+For any Poisson solution \(h_0\),
+
+\[
+\Omega_{\rm q}
+=\max\left\{|\nu h_0|:
+\nu q=0\ \forall q\in\ker(I-P),\ \|\nu\|_1\le2\right\}.
+\]
+
+Equivalently, using finite-dimensional row-space duality,
+
+\[
+\Omega_{\rm q}
+=\max\left\{|z(g-a)|:\|z(I-P)\|_1\le2\right\}.
+\]
+
+If \(q^{(j)}\) is the terminal-class absorption basis and
+\(A(\rho)=(\rho q^{(1)},\ldots,\rho q^{(c)})\), then
+
+\[
+\Omega_{\rm q}
+=\max\left\{|\rho h_0-\sigma h_0|:
+\rho,\sigma\text{ probability rows},\ A(\rho)=A(\sigma)\right\}.
+\]
+
+Thus \(\Omega_{\rm q}\) is the exact Poisson-potential diameter of a common
+terminal-absorption fibre.  A primal Poisson column and a feasible dual row give
+finite upper and lower certificates; matching values certify the exact constant.
+No kernel receipt is claimed for the finite-dimensional norm-duality or
+row-space adapters.
+
 ## 9. Finite boundary and ordinary-time contradiction
 
 ### Definition 9.1 — Cesàro row
@@ -817,6 +851,7 @@ HubLeafPacket + StrictMidpoint + RankNullity -> AffineSharpness
 | Poisson/Doeblin finite algebra | `FinitePacketRatPoissonDoeblin.lean` | `KERNEL_VERIFIED` exact rational scope |
 | Global real harmonic boundary | `harmonic_poisson_reader_certificate.md` | `WRITTEN_PROVED`, corrected gauge statement |
 | Gauge-optimal quotient span and LP | `harmonic_poisson_quotient_certificate.md` | `WRITTEN_PROVED` supplement; no receipt |
+| Dual quotient / absorption-fibre certificate | `harmonic_poisson_dual_certificate.md` | `WRITTEN_PROVED` supplement; no receipt |
 | Scalar decision gap | `FiniteLaw.lean`, `FinitePacketAlgebra.lean` | `CANDIDATE_UNCHECKED` |
 | Affine sharpness algebra | `AffineFeatureSharpness.lean` | `CANDIDATE_UNCHECKED` |
 | C5 finite traces | `FiniteTraceKernel.lean` | `KERNEL_VERIFIED` exact receipt |

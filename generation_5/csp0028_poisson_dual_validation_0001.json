@@ -1,0 +1,49 @@
+{
+    "validation_id":  "G5-CSP0028-POISSON-DUAL-VALIDATION-0001",
+    "executed_utc":  "2026-12-10T10:57:44.9373662Z",
+    "generation":  "QLA-CS-LAB-5",
+    "writer":  "QLA_CS_LAB_5_B_20261210",
+    "head_before_commit":  "b5539501e4a271c02b8289abaf644c7bfeaae64b",
+    "origin_main":  "3afc03e25dd744bf5af0728a962a39eaf8777078",
+    "source":  {
+                   "path":  "research_programs/constructive_resource_elimination/harmonic_poisson_dual_certificate.md",
+                   "sha256":  "8daff626ea30b9604c3fd3ef5da50a04eb0e56d5f90dc9993025fad6f0c195ab"
+               },
+    "receipt":  {
+                    "path":  "generation_5/csp0028_poisson_dual_0001.json",
+                    "sha256":  "7d461c06129f87c651b6ea84fa8ea80d30664904472870b073c89238fb5968b1"
+                },
+    "review_gate":  {
+                        "issue":  32,
+                        "issue_state":  "OPEN",
+                        "issue_comments":  1,
+                        "qualifying_independent_verdict_present":  false
+                    },
+    "registries":  {
+                       "candidate_records":  107,
+                       "open_supported":  84,
+                       "paper_records":  38,
+                       "CSP0028_status":  "OPEN_SUPPORTED",
+                       "PAP0030_proof_state":  "WORKING_PROOF",
+                       "PAP0030_lean_state":  "PARTIAL",
+                       "PAP0030_prior_art_state":  "PARTIAL",
+                       "PAP0030_external_status":  "UNKNOWN",
+                       "problem_registry_sha256":  "36cb005e5a174b37299c9b42ddebe5c3d83216437eab4761fbac7fc99b414358",
+                       "papers_registry_sha256":  "3f13513b001a1b91e08c2907548309d96de0221c978463db59b305923a85a23f"
+                   },
+    "checks":  {
+                   "explicit_paths_only":  true,
+                   "written_proof_markers":  true,
+                   "formal_map":  true,
+                   "author_audit_not_independent":  true,
+                   "live_human_channel_checked":  true,
+                   "status_nonpromotion":  true,
+                   "no_lean_execution":  true,
+                   "no_model_invocation":  true,
+                   "no_recursive_broad_search":  true
+               },
+    "errors":  [
+
+               ],
+    "status":  "PASS"
+}

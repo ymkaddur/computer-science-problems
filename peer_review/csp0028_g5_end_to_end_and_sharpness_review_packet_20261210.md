@@ -93,6 +93,12 @@ but it must not be labelled independent for the complete chain.
    \(d_{\rm TV}(\xi,\mu_H)\).  This supplement strengthens the temporal
    certificate but does not change the pinned theorem target or need to be
    assumed for its validity.
+10. The optional dual supplement
+    `research_programs/constructive_resource_elimination/harmonic_poisson_dual_certificate.md`
+    proves the exact annihilator formula, the equivalent residual row-space
+    formula, and the equal-absorption-fibre diameter characterization.  It
+    supplies finite primal--dual witnesses for the optimal temporal constant and
+    likewise does not change the pinned theorem target.
 
 ### F. Risk contradiction
 
