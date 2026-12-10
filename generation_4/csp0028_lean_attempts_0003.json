@@ -1,0 +1,130 @@
+{
+  "generation": "QLA-CS-LAB-4",
+  "writer": "QLA_CS_LAB_4_B_20261209",
+  "task": "CSP-0028 finite occupation/entropy bridge and bounded Lean verification",
+  "recorded_utc": "2026-12-10",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "resource_policy": {
+    "wall_seconds": 28,
+    "cpu_seconds": 28,
+    "memory_bytes": 805306368,
+    "memory_swap_bytes": 0,
+    "threads": 1,
+    "pids": 32,
+    "controller": "systemd-user-cgroup-v2"
+  },
+  "verified_auxiliaries": [
+    {
+      "module": "Scientific.Inference.FinitePacketListSumCore",
+      "source_sha256": "f6aa7770233a4258d2d9971c6391eb589373e5cdeb6f8dd09f2aef85e7605bfb",
+      "receipt": "formalizations/Scientific/Inference/FinitePacketListSumCore.receipt.json",
+      "log": "formalizations/Scientific/Inference/FinitePacketListSumCore.check.log",
+      "exit_code": 0,
+      "declarations": [
+        "sumList_add",
+        "finite_double_sum_commute"
+      ],
+      "axioms": [],
+      "provenance": "Exact source copied from the independently checked D audit; the audit copy SHA-256 is identical."
+    },
+    {
+      "module": "Scientific.Inference.FinitePacketRatCore",
+      "source_sha256": "562a33cb3e8f61b27b3ea33780005a191e4bacdd65ce943a1e1bd8a249323211",
+      "receipt": "formalizations/Scientific/Inference/FinitePacketRatCore.receipt.json",
+      "log": "formalizations/Scientific/Inference/FinitePacketRatCore.check.log",
+      "exit_code": 0,
+      "declarations": [
+        "rat_sumList_add",
+        "rat_finite_double_sum_commute"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorryAx": false,
+      "mathlib_imports": false,
+      "started_utc": "2026-12-10T00:13:07.067576406Z",
+      "finished_utc": "2026-12-10T00:13:14.269858486Z",
+      "lease_acquired_and_released": true
+    },
+    {
+      "module": "Scientific.Inference.FinitePacketRatAbsCore",
+      "source_sha256": "c2cbd9a2881d27d294859f0ab20cc3cda248b752725291981b812e4655ac7590",
+      "receipt": "formalizations/Scientific/Inference/FinitePacketRatAbsCore.receipt.json",
+      "log": "formalizations/Scientific/Inference/FinitePacketRatAbsCore.check.log",
+      "exit_code": 0,
+      "declarations": [
+        "ratAbs_add_le",
+        "ratAbs_nonneg",
+        "ratAbs_pos",
+        "ratAbs_bounds",
+        "ratAbs_mul_of_nonneg",
+        "sumList_nonneg",
+        "sumList_single_le",
+        "sumList_mul_left",
+        "sumList_abs_le"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorryAx": false,
+      "mathlib_imports": false,
+      "started_utc": "2026-12-10T00:13:25.588480693Z",
+      "finished_utc": "2026-12-10T00:13:31.300562274Z",
+      "lease_acquired_and_released": true
+    }
+  ],
+  "resource_failures": [
+    {
+      "module": "Scientific.Inference.FinitePacketStationaryPositiveCore",
+      "source_sha256": "e80db56257553abc3b4eeebd5f5571def018cf749c964f7d71a135e3a73dc868",
+      "toolchain": "Lean 4.33.1",
+      "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "attempt_id": "run-0004",
+      "exit_code": 255,
+      "status": "LEAN_MEMORY_EXCEPTION",
+      "started_utc": "2026-12-09T21:10:02.342791610Z",
+      "finished_utc": "2026-12-09T21:10:17.413044446Z",
+      "limits": {
+        "wall_seconds": 28,
+        "memory_bytes": 805306368,
+        "threads": 1,
+        "swap_bytes": 0,
+        "pids": 32
+      },
+      "checked_declarations": [],
+      "olean_created": false,
+      "verification_credit": false,
+      "detail": "The reduced ordered-field absolute-value/positive-path/normalization import graph exceeded the shared 768 MiB budget before declaration checking. The exact source/import-set retry is not authorized."
+    }
+  ],
+  "working_candidates_not_verified": [
+    "Scientific.Inference.FinitePacketOccupation",
+    "Scientific.Inference.FinitePacketStationaryPositiveCore",
+    "Scientific.Inference.FinitePacketStationaryPositive",
+    "Scientific.Inference.FinitePacketStationaryChart",
+    "Scientific.Inference.FinitePacketIntegration",
+    "Scientific.Inference.StationaryResidual",
+    "The sparse affine chart and entropy-mixture/threshold assembly in the CSP-0028 research programme."
+  ],
+  "principal_theorem": {
+    "status": "NOT_KERNEL_VERIFIED",
+    "statement_file": "problems/CSP-0028.md",
+    "written_proof": "research_programs/constructive_resource_elimination/sparse_indistinguishability_and_entropy_thresholds.md",
+    "exact_lower_bound": "S*(n;alpha,epsilon,delta) >= (n-1)*2^(-epsilon/w), where h_2(w)+w*log_2(n-1)=alpha*log_2(n) and w is the specified interior root.",
+    "remaining_obligations": [
+      "Instantiate finite occupation and terminal stationary rows for the actual real-valued machine transition matrices.",
+      "Derive the finite-block residual inequality and positive reversed-edge lower bound from the stochastic matrix identity and support graph.",
+      "Prove the geometric amplification envelope used in the D(P)/H finite-horizon estimate.",
+      "Prove and integrate the exact affine chart preserving transient occupation, class fluxes, and normalized stationary rows for all strictly positive input laws.",
+      "Kernel-check the entropy mixture inequality, dyadic lambda selection, and strict Real-valued entropy separation.",
+      "Derive the finite-horizon cutoffs T0,T1 from the original pointwise limsup error contract; do not assume the stronger all-horizons premise used by a D candidate lemma.",
+      "Compose the actual input-law/transition semantics, common packet, threshold event, and entropy-separated pair into the unweakened principal theorem."
+    ],
+    "scope_note": "The verified modules prove rational finite algebra only. They do not prove the real-valued occupation/stationary bridge, the entropy mixture, the limsup-to-finite-horizon step, or the principal theorem."
+  }
+}

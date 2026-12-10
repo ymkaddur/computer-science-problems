@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\emergencystretch=3em
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\title{Invariant Covers for Reversible Actions and Effective Horizons\\for Polynomial Continuations}
+\author{Anonymous working manuscript\\Attribution and priority assessment pending}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize finite deterministic tracking of transitive continuous
+group actions, even when only a dense subsemigroup is available as
+inputs. Finite invariant covers reduce to finite-index open subgroups
+and their coset orbits. A connected acting group consequently
+precludes a nontrivial improvement over a constant decoder. For
+nonreversible actions we give a complementary rounding construction
+under summable products of Lipschitz constants. For polynomial
+controlled systems, we make the determining-horizon argument
+effective using degree-controlled sequences of monomials, and exhibit
+a quadratic autonomous family with an exponential first distinction
+time. These statements concern all common words and do not price
+replaying an experiment or computing an encoding. Priority and
+independent review remain open.
+\end{abstract}
+\section{Finite invariant covers}
+Let \(X\ne\varnothing\) be a true state space, \(A\) an input
+alphabet, \(F_a:X\to X\) transformations, and \(R:X\to Y\) an
+observation into a metric space. A deterministic machine has a
+finite nonempty state set \(Q\), encoder \(e:X\to Q\), transitions
+\(T_a:Q\to Q\), and decoder \(h:Q\to Y\). We require
+\[
+ d_Y\big(R(F_w x),h(T_w e(x))\big)\le\varepsilon
+\]
+for every initial state and finite common input word \(w\), including
+the empty word. There is no uncounted clock or history. As in the
+companion invariant-cover work, the sets of all true states reached
+while the machine is in a particular state form a finite cover
+satisfying \(F_a C_q\subseteq C_{T_aq}\). Conversely such a cover,
+with a decoder ball of radius \(\varepsilon\) on each member,
+gives a machine. In a topological state space with continuous
+\(F_a,R\), taking closures preserves containment and the decoder
+ball condition. This elementary reachability reduction, already
+proved in the companion work, will be used explicitly.
+
+\section{Reversible actions}
+Suppose a topological group \(G\) acts continuously and transitively
+on \(X\), and the admissible input transformations are the action
+of a dense subsemigroup \(S\) of \(G\). An input alphabet whose
+generated semigroup is \(S\) gives the same result. The observation
+\(R:X\to Y\) is continuous; neither an isometric action nor an
+equivariant observation is assumed.
+
+\begin{theorem}[Finite-index criterion]
+A machine with at most \(N\) states and uniform error
+\(\varepsilon\) exists if and only if there are an open subgroup
+\(L\le G\) of index at most \(N\) and a point \(x_0\in X\) such that,
+for every left coset \(gL\), the set \(R(gLx_0)\) lies in a
+closed ball in \(Y\) of radius \(\varepsilon\).
+\end{theorem}
+\begin{proof}
+Take the finite closed invariant cover induced by a machine.
+Retain its distinct inclusion-maximal members, a finite
+nonempty family \(\mathcal C\) of nonempty closed sets covering
+\(X\). For every \(s\in S\) and \(C\in\mathcal C\) there is
+\(D\in\mathcal C\) such that \(sC\subseteq D\). For fixed \(C,D\)
+the set \(\{g\in G:gC\subseteq D\}\) is closed: it is the
+intersection over \(x\in C\) of the inverse images of \(D\) under
+the continuous maps \(g\mapsto gx\). A finite union of these
+closed sets contains the dense semigroup. Hence every \(g\in G\)
+sends \(C\) into some member \(D\) of \(\mathcal C\).
+
+Applying the same argument to \(g^{-1}\) and \(D\) yields
+\(g^{-1}D\subseteq E\) for some \(E\in\mathcal C\). Thus
+\(C\subseteq E\), and maximality gives \(C=E\). It follows
+that \(gC=D\). Consequently \(G\) permutes \(\mathcal C\).
+Fix a member \(C\) and \(x_0\in C\), and let \(L\) be its
+stabilizer. For each distinct \(D\in\mathcal C\) choose a witness
+\(x_D\in C\setminus D\), which exists by maximality.
+Continuity and closedness give a neighborhood of the identity
+on which \(gx_D\notin D\). The intersection of these finitely
+many neighborhoods is contained in \(L\), since \(gC\) must
+be a member and cannot be any distinct \(D\). Thus \(L\)
+is an open subgroup. By the orbit--stabilizer bijection its
+index is the size of the orbit of \(C\), at most \(N\).
+Finally \(Lx_0\subseteq C\), and \(gLx_0\subseteq gC\).
+Each \(gC\) has the original cover's decoder ball.
+
+Conversely, take left cosets as the finite states. Transitivity
+ensures each \(x\in X\) lies in some \(gLx_0\); choose one as
+the initial encoding. On input \(s\) send \(gL\) to \(sgL\).
+This is well-defined regardless of overlaps among the orbit sets.
+Decode a coset by one of the assumed ball centers. Induction
+on words proves the error bound.
+\end{proof}
+The criterion asks for the existence of actual ball centers, not
+attainment of an infimum in an arbitrary metric space. It also
+applies to noncompact groups when the stated topology and density
+hold.
+
+\begin{corollary}
+If \(G\) is connected, a finite-state machine exists at
+tolerance \(\varepsilon\) precisely when a single constant
+decoder suffices. For example, on the unit circle with its
+usual embedded Euclidean observation, one irrational rotation
+as input forces error at least \(1\), even with arbitrarily
+many finite states.
+\end{corollary}
+\begin{proof}
+An open subgroup has open cosets, and its complement is
+open. Connectedness implies \(L=G\); the only orbit in the
+criterion is \(X\). For an irrational rotation the nonnegative
+powers are dense in the circle group. Opposite points in
+the observed unit circle force any enclosing ball to have
+radius at least \(1\), attained at the origin.
+\end{proof}
+This obstruction concerns a fixed machine, uniform accuracy over
+all initial points and arbitrarily long words. Finite-horizon
+tracking, external time, discontinuous observations and access
+to additional state are different models. In particular compact
+metric entropy of the observation alone does not ensure finite
+recursive memory at a prescribed tolerance.
+
+\section{A sufficient condition from summable contraction}
+Write the extended continuation pseudometric as
+\[
+ d_*(x,y)=\sup_w d_Y(R(F_wx),R(F_wy)).
+\]
+Assume that it is finite on \(X\times X\) and that each
+\(F_a\) is Lipschitz in \(d_*\) with constant \(\ell(a)\).
+Suppose there is a uniform finite bound \(\Gamma\ge1\) on
+\[
+ 1+\sum_{k=1}^j\prod_{i=j-k+1}^j\ell(a_i)
+\]
+for every word \(a_1,\ldots,a_j\). If \(X\) has a finite
+\(d_*\)-net of radius \(\varepsilon/\Gamma\), then its net
+size is an upper bound on the number of tracking states.
+Indeed store a nearest available net representative (or choose
+any within the stated radius), update the representative by
+the true map and round back to the net. If the true and
+stored representatives have discrepancy \(b_j\), then
+\(b_{j+1}\le\ell(a_{j+1})b_j+\varepsilon/\Gamma\).
+Iterating gives \(b_j\le\varepsilon\); the empty word in
+the definition of \(d_*\) implies the desired observation
+bound. No compactness or triangle-inequality assumption
+beyond that of the pseudometric is needed for this proof.
+For example, if all \(\ell(a)\le1\) and every consecutive
+block of \(k\) inputs has product at most \(\rho<1\), then
+\(\Gamma\le k/(1-\rho)\). The reversible group criterion
+shows why a noncontractive hypothesis cannot simply be
+discarded from a general net-based argument.
+
+\section{Polynomial observation horizons}
+Consider a polynomial controlled update
+\(F:\R^n\times\R^k\to\R^n\), of degree at most \(D\ge1\)
+in the state variables, and a polynomial reader
+\(R:\R^n\to\R^p\) of degree at most \(d\ge1\).
+Every input is chosen independently from a fixed nonempty
+open subset of \(\R^k\) (the singleton in dimension zero is
+allowed). All initial states in \(\R^n\) are admitted.
+A horizon \(H\) is determining if agreement on observations
+through all common words of lengths \(0,\ldots,H\) implies
+agreement on all finite common words.
+
+Finite polynomial observability conditions via commutative
+algebra are established antecedents, including Kawano and
+Ohtsuka \cite{kawano2010,kawano2017}. The length of controlled
+bad sequences is a classical tool in quantitative termination
+analysis \cite{figueira2011}. We use these mechanisms for a
+coefficient-independent bound in this stated common-input model;
+we do not claim priority for Noetherian observability or
+Dickson's lemma.
+
+For each \(j\ge0\), let \(I_j\subset\R[x,y]\) be the ideal
+generated by all input coefficients of the polynomial differences
+\(R(F_w(x))-R(F_w(y))\) for words of length at most \(j\).
+There are finitely many generators: each word length corresponds
+to a single polynomial in independent input vectors.
+Its state degree is at most \(dD^j\). A pair of states agrees
+on all such words if and only if it annihilates these generators,
+because a polynomial vanishing on a nonempty open set is zero.
+The ideals form an ascending chain.
+
+\begin{proposition}[A plateau is permanent]
+If \(I_j=I_{j+1}\), then \(I_j=I_l\) for every \(l\ge j\).
+\end{proposition}
+\begin{proof}
+Define the substitution \(\sigma_u\) on pair polynomials by
+\(x\mapsto F(x,u),\,y\mapsto F(y,u)\), with a new independent
+input \(u\). Substitution into each generator of \(I_j\)
+gives coefficients in \(I_{j+1}\), by placing \(u\) first
+in the word. Under the assumed equality, substitution into
+any element of \(I_j\) has coefficients in \(I_j\):
+express it as a finite polynomial linear combination of
+generators and expand the products of coefficients.
+Consequently \(I_j\) is closed under coefficient extraction
+after substitution. Induction on word length now places every
+future observation coefficient in \(I_j\).
+\end{proof}
+The analogous plateau for equality of observable relations,
+without any polynomial assumption, is valid by prepending an
+input and induction on word length. This latter statement
+is formalized separately in Lean.
+
+Define \(L(m,d,D)\) as the maximum length of sequences
+\(\alpha_0,\ldots,\alpha_{r-1}\in\N^m\) satisfying
+\[
+ |\alpha_i|_1\le dD^i,\qquad
+ \alpha_i\not\le\alpha_j\ \text{componentwise whenever }i<j.
+\]
+It is a finite computable integer. Indeed the tree of finite
+such sequences is finitely branching; an infinite branch
+is impossible by Dickson's lemma. By the finitely branching
+tree lemma its depth is finite. Enumeration by increasing
+length until the next level is empty computes its maximum.
+This is not a recommendation to perform that enumeration
+at large dimensions.
+
+\begin{theorem}[Uniform effective bound]
+Every system in this model has a determining horizon
+\(H\le L(2n,d,D)\), independent of the polynomial coefficients
+and the dimension of the control input.
+\end{theorem}
+\begin{proof}
+Start with \(I_{-1}=0\). At each strict increase to \(I_j\)
+choose a generator of degree at most \(dD^j\) outside
+\(I_{j-1}\). Reduce it by a Gr\"obner basis of \(I_{j-1}\)
+with a degree-compatible monomial order. Its nonzero remainder
+has degree at most \(dD^j\) and leading monomial outside the
+initial ideal of \(I_{j-1}\). The degree assertion holds because
+each reduction replaces a leading monomial by terms of no
+higher degree. Every earlier chosen remainder belongs to
+\(I_{j-1}\). Thus no earlier chosen leading monomial divides
+the current one. Until the first equality, the leading
+exponents form precisely a sequence of the kind defining
+\(L(2n,d,D)\). There are at most that many strict increases.
+If \(I_0=0\) the reader is constant and the horizon is zero.
+Otherwise there must be a plateau by the claimed bound,
+and the preceding proposition proves determination.
+\end{proof}
+For state-affine updates (\(D=1\)), a much simpler bound follows
+from the invariant space of polynomials of degree at most \(d\).
+Modulo constants it has dimension \(\binom{n+d}{d}-1\).
+Starting from the span of the reader components modulo constants,
+adjoin all coefficient pullbacks of this span at each step.
+Once equal, the space remains equal. This gives
+\(H\le\binom{n+d}{d}-1\), with a sharper bound obtained by
+subtracting the initial nonconstant dimension. This is a linear
+span bound, not a count of the words needed to acquire the
+observations.
+
+\section{An exponential lower bound}
+\begin{theorem}
+For each \(b\ge1\), there is an autonomous polynomial map
+in \(2b+1\) real variables, of degree two, with a linear reader,
+whose determining horizon is at least \(2^{b+1}-2\).
+\end{theorem}
+\begin{proof}
+Use coordinates \(s_1,\ldots,s_b\) (bits, least significant
+first), \(c_1,\ldots,c_b\) (carry position), and \(o\) (pulse).
+Define the simultaneous polynomial update
+\[
+\begin{aligned}
+ s_i'&=s_i+c_i(1-2s_i),\\
+ c_1'&=\sum_{i=1}^b c_i(1-s_i),\\
+ c_i'&=c_{i-1}s_{i-1}\quad(2\le i\le b),\\
+ o'&=c_b s_b .
+\end{aligned}
+\]
+Read \(o\). The zero state is fixed. Start another state
+with all bits zero, \(c_1=1\), other carries zero and pulse
+zero. Whenever the carry meets a zero bit, that bit becomes
+one and the carry returns to position one for the next
+increment. When it meets a one bit, that bit becomes zero
+and the carry advances. If the last bit was one, the carry
+disappears and the pulse is one. Induction gives exactly the
+ordinary binary ripple increment sequence, with one active
+carry before overflow. During the \(2^b\) increments from
+zero through overflow, carry position \(i\) is used exactly
+\(2^{b-i+1}\) times (the lower \(i-1\) bits must all have
+been one at the start of the increment). Hence the first
+pulse is at time \(\sum_i2^{b-i+1}=2^{b+1}-2\).
+Until that time both initial states give the same output,
+and at that time they differ.
+\end{proof}
+The lower example is not claimed to be a gradient update or
+a lower bound on a particular optimizer. The upper bound
+does apply to any fixed polynomial gradient-step family
+with its full state and independent open target set included;
+the gap between this general bound and the least horizon of
+deep matrix-product gradients remains unresolved.
+
+\section{Status}
+The group criterion and polynomial degree bound are complete
+mathematical arguments in this note, not complete Lean
+formalizations. The finite-word plateau is independently
+formalized as an abstract deterministic observation theorem;
+the algebraic ideal and topological steps remain prose.
+The classical tools and antecedents above must be distinguished
+from the proposed synthesis. No publication or global novelty
+claim is made.
+\begin{thebibliography}{9}
+\bibitem{kawano2010} Y. Kawano and T. Ohtsuka,
+Global observability of discrete-time polynomial systems,
+IFAC Proceedings Volumes 43(14), 203--207 (2010).
+doi:10.3182/20100901-3-IT-2016.00096.
+\bibitem{kawano2017} Y. Kawano and T. Ohtsuka,
+Observability conditions by polynomial ideals,
+Asian Journal of Control 19(3), 821--831 (2017).
+doi:10.1002/asjc.1436.
+\bibitem{figueira2011} D. Figueira, S. Figueira, S. Schmitz
+and P. Schnoebelen, Ackermannian and primitive-recursive bounds
+with Dickson's lemma, LICS (2011), arXiv:1007.2989.
+\end{thebibliography}
+\end{document}

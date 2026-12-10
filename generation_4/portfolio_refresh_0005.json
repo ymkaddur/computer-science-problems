@@ -1,0 +1,57 @@
+{
+    "generation":  "QLA-CS-LAB-4",
+    "writer":  "QLA_CS_LAB_4_B_20261209",
+    "refresh_id":  "0005",
+    "as_of_utc":  "2026-12-09T23:10:13.0050086Z",
+    "target_distinct_problems":  1000,
+    "baseline":  {
+                     "registry_sha256":  "45fec7c427febd708d78e91e428eda23b10a581b418a35d087bfa4821d7d6ec5",
+                     "candidate_records":  89,
+                     "stable_ids":  67,
+                     "open_supported":  66,
+                     "unassigned_candidates":  22
+                 },
+    "current":  {
+                    "registry_sha256":  "a494f278cf4597899af7c688b94175f1546962357b574c733b218adffb93811d",
+                    "candidate_records":  103,
+                    "stable_ids":  81,
+                    "open_supported":  80,
+                    "unassigned_candidates":  22
+                },
+    "admissions":  {
+                       "batch_0004":  2,
+                       "batch_0002":  7,
+                       "batch_0007":  4,
+                       "total":  14,
+                       "batch_0003":  1
+                   },
+    "actual_open_increase":  14,
+    "correction":  "The earlier report said nine admissions; the actual current-main baseline and receipts show 7+1+2+4=14 admissions from 66 to 80. The discrepancy was a reporting error, not an extra admission.",
+    "admitted_problem_ids":  [
+                                 "CSP-0068",
+                                 "CSP-0069",
+                                 "CSP-0070",
+                                 "CSP-0071",
+                                 "CSP-0072",
+                                 "CSP-0073",
+                                 "CSP-0074",
+                                 "CSP-0075",
+                                 "CSP-0076",
+                                 "CSP-0077",
+                                 "CSP-0078",
+                                 "CSP-0079",
+                                 "CSP-0080",
+                                 "CSP-0081"
+                             ],
+    "deferred":  [
+                     {
+                         "id":  "Erdos-432",
+                         "reason":  "Density objective remains underspecified; the latest all-scales subpolynomial lower-bound claim is unrefereed and does not settle optimal growth."
+                     },
+                     {
+                         "id":  "Erdos-892",
+                         "reason":  "Two open classification parts; the gcd-free special case requires the historical incomparable-input convention; structured subfamilies have partial results."
+                     }
+                 ],
+    "note":  "The 22 unassigned candidates remain outside OPEN_SUPPORTED; no quota-driven or speculative admissions were made."
+}
