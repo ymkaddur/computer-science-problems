@@ -1,0 +1,16 @@
+'Scientific.Inference.FinitePacketRatTemporalCutoff.cutoff_prefix_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.FinitePacketRatTemporalCutoff.cutoff_prefix_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+started_utc=2026-12-10T09:30:44.173010592Z
+finished_utc=2026-12-10T09:30:58.442224955Z
+lean_status=0
+source_sha256=096be9a60b14a29282cafffc0bb5d21319c9dac679d2f87f02af3bd3afc75599
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true

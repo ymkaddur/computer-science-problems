@@ -1,0 +1,48 @@
+{
+  "status": "KERNEL_VERIFIED_RATIONAL_PATH_MINORISATION_AND_ESCAPE",
+  "source": "formalizations/Scientific/Inference/FinitePacketRatPathMinorization.lean",
+  "source_sha256": "76cfe538dff8d862ba88c7e66030b7d35f9bda0e2f3e978b31228ead8be17118",
+  "log": "formalizations/Scientific/Inference/FinitePacketRatPathMinorization.check.log",
+  "log_sha256": "2493d72098c9cef2ac7665a6f0a9e5a5252c055f21a497d3af9af779b5af3c8f",
+  "raw_log_private": "verification_raw/csp0028_continuation_0003/FinitePacketRatPathMinorization.success.replay.raw.log",
+  "raw_log_sha256": "6abe4a50cd05ea15bd63fd613e46fe30d2e0f5cfa9e0405f2cc82df0ffb4ea39",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_imports": false,
+  "imports": [
+    "Init",
+    "Scientific.Inference.FiniteReachability",
+    "Scientific.Inference.FinitePacketRatPoissonDoeblin"
+  ],
+  "started_utc": "2026-12-10T09:21:49.644766081Z",
+  "finished_utc": "2026-12-10T09:22:04.265477200Z",
+  "exit_code": 0,
+  "limits": {
+    "wall_seconds": 28,
+    "cpu_seconds": 28,
+    "memory_bytes": 805306368,
+    "memory_swap_bytes": 0,
+    "pids": 32,
+    "threads": 1,
+    "warning_as_error": true,
+    "controller": "systemd-user-cgroup-v2"
+  },
+  "verified_declarations": [
+    "Scientific.Inference.FinitePacketRatPathMinorization.uniform_kernelPow_minorization",
+    "Scientific.Inference.FinitePacketRatPathMinorization.kernelPow_row_sum",
+    "Scientific.Inference.FinitePacketRatPathMinorization.exit_survival_conservation",
+    "Scientific.Inference.FinitePacketRatPathMinorization.uniform_exit_minorization",
+    "Scientific.Inference.FinitePacketRatPathMinorization.uniform_survival_boundary"
+  ],
+  "axioms": {
+    "uniform_kernelPow_minorization": ["propext", "Classical.choice", "Quot.sound"],
+    "kernelPow_row_sum": ["propext", "Classical.choice", "Quot.sound"],
+    "exit_survival_conservation": ["propext", "Classical.choice", "Quot.sound"],
+    "uniform_exit_minorization": ["propext", "Classical.choice", "Quot.sound"],
+    "uniform_survival_boundary": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "sorryAx_absent": true,
+  "lease_acquired_and_released": true,
+  "dependency_reuse": "Exact previously verified olean objects for FiniteReachability and the rational finite-list/Poisson cores were copied byte-for-byte into the private build cache; no inherited source was recompiled or recounted.",
+  "scope_limit": "Finite explicit-list Rat theorem. It constructs fixed-length path lower bounds, stochastic matrix-power row sums, finite exit/survival conservation and a uniform positive exit bound. It does not invoke Real completeness, construct a stationary distribution, define entropy or prove CSP-0028 end to end.",
+  "evidence_note": "An earlier successful orchestration record had ambiguous wall-clock bookkeeping despite an internal 28-second timeout. The exact unchanged source was replayed after dependency reuse; this receipt points only to the 14.62-second replay."
+}

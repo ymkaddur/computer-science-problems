@@ -1,0 +1,39 @@
+{
+  "status": "KERNEL_VERIFIED_RATIONAL_EVENTUAL_CUTOFF_PREFIX_BOUNDS",
+  "source": "formalizations/Scientific/Inference/FinitePacketRatTemporalCutoff.lean",
+  "source_sha256": "096be9a60b14a29282cafffc0bb5d21319c9dac679d2f87f02af3bd3afc75599",
+  "log": "formalizations/Scientific/Inference/FinitePacketRatTemporalCutoff.check.log",
+  "log_sha256": "2f59967135f3c20d97a2c937791a0378753e97c39e816c576a7a6b832b91f66d",
+  "raw_log_private": "verification_raw/csp0028_continuation_0003/FinitePacketRatTemporalCutoff.success.raw.log",
+  "raw_log_sha256": "b330bb5e0876a446d87eb8929044fd03141e1de32a5db47171f84097a91121a6",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_imports": false,
+  "imports": [
+    "Init",
+    "Scientific.Inference.FinitePacketRatPoissonDoeblin"
+  ],
+  "started_utc": "2026-12-10T09:30:44.173010592Z",
+  "finished_utc": "2026-12-10T09:30:58.442224955Z",
+  "exit_code": 0,
+  "limits": {
+    "wall_seconds": 28,
+    "cpu_seconds": 28,
+    "memory_bytes": 805306368,
+    "memory_swap_bytes": 0,
+    "pids": 32,
+    "threads": 1,
+    "warning_as_error": true,
+    "controller": "systemd-user-cgroup-v2"
+  },
+  "verified_declarations": [
+    "Scientific.Inference.FinitePacketRatTemporalCutoff.cutoff_prefix_lower",
+    "Scientific.Inference.FinitePacketRatTemporalCutoff.cutoff_prefix_upper"
+  ],
+  "axioms": {
+    "cutoff_prefix_lower": ["propext", "Classical.choice", "Quot.sound"],
+    "cutoff_prefix_upper": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "sorryAx_absent": true,
+  "lease_acquired_and_released": true,
+  "scope_limit": "Finite rational prefix arithmetic after an eventual cutoff is supplied. The theorem proves the exact lower and upper prefix costs for readers in [0,1]. It does not formalize topological limsup or probability-measure semantics."
+}

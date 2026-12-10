@@ -1,0 +1,39 @@
+{
+  "status": "KERNEL_VERIFIED_EXACT_SOURCE_RECHECK_RATIONAL_COMMON_PACKET_CHART",
+  "source": "formalizations/Scientific/Inference/FinitePacketRatChart.lean",
+  "source_sha256": "a996e16a2937d9506c47afec66c5927f375854738ae99330ece2198c8c967ff6",
+  "historical_receipt": "formalizations/Scientific/Inference/FinitePacketRatChart.receipt.json",
+  "historical_receipt_issue": "The preserved historical source_sha256 field omits the final hexadecimal digit. Its source bytes and successful log were preserved; this recheck supplies an exact unambiguous receipt without rewriting the historical record.",
+  "log": "formalizations/Scientific/Inference/FinitePacketRatChart.recheck.log",
+  "log_sha256": "c0e5f2d71c4c4a30ca21883cfc244294330f06efcdc7b600dd8538d6e3152b7e",
+  "raw_log_private": "verification_raw/csp0028_continuation_0003/FinitePacketRatChart.recheck.raw.log",
+  "raw_log_sha256": "40e3ab743656c9339e34448e1aff87d15790e0e739c4a6a4e3aa9f448f19db70",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_imports": false,
+  "started_utc": "2026-12-10T09:24:15.095878789Z",
+  "finished_utc": "2026-12-10T09:24:26.261324288Z",
+  "exit_code": 0,
+  "limits": {
+    "wall_seconds": 28,
+    "cpu_seconds": 28,
+    "memory_bytes": 805306368,
+    "memory_swap_bytes": 0,
+    "pids": 32,
+    "threads": 1,
+    "warning_as_error": true,
+    "controller": "systemd-user-cgroup-v2"
+  },
+  "verified_declarations": [
+    "Scientific.Inference.FinitePacketRatChart.rat_chart_preserves_packet",
+    "Scientific.Inference.FinitePacketRatChart.common_packet_chart_preserves",
+    "Scientific.Inference.FinitePacketRatChart.packetFeatureValue_affine",
+    "Scientific.Inference.FinitePacketRatChart.mixLaw_strictly_positive",
+    "Scientific.Inference.FinitePacketRatChart.mixLaw_mass_one",
+    "Scientific.Inference.FinitePacketRatChart.positive_segment_preserves_packet_features",
+    "Scientific.Inference.FinitePacketRatChart.positive_segment_common_packet_chart"
+  ],
+  "axiom_set": ["propext", "Classical.choice", "Quot.sound"],
+  "sorryAx_absent": true,
+  "lease_acquired_and_released": true,
+  "scope_limit": "One recurrent class over Rat and explicit finite lists, with chart data and base packet supplied. It does not construct the sparse endpoint, multiple-class decomposition or a Real chart."
+}

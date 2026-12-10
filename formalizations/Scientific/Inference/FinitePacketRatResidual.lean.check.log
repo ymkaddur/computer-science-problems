@@ -1,0 +1,18 @@
+'Scientific.Inference.FinitePacketRatResidual.local_deviation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scientific.Inference.FinitePacketRatResidual.deviation_le_of_paths_to_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+started_utc=2026-12-09T23:09:07.251938239Z
+finished_utc=2026-12-09T23:09:18.704469026Z
+lean_status=0
+source_sha256=1d0f799389796ad17230bf4d940c208de70612de7a51edcf0bee912e28796988
+dependency_rat_stationary_sha256=f5ea318174cf8eaf8999def19e6a7f004d471a50760f3d83d96d6d82bf1ce086
+dependency_finite_reachability_sha256=760bf3fcf3c0ef86827491e8663b858623461da96f058fddb66e9e0961296a11
+dependency_list_sum_sha256=f6aa7770233a4258d2d9971c6391eb589373e5cdeb6f8dd09f2aef85e7605bfb
+toolchain=leanprover/lean4:v4.33.1
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true
+observed_exit_code=0
+own_lease_released_after_exit=true

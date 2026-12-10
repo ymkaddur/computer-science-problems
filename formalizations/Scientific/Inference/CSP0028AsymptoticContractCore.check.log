@@ -1,0 +1,22 @@
+'Scientific.Inference.CSP0028AsymptoticContractCore.cutoff_of_upper_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.CSP0028AsymptoticContractCore.success_cutoff_of_failure_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.CSP0028AsymptoticContractCore.opposite_fixed_law_cutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Scientific.Inference.CSP0028AsymptoticContractCore.family_contract_of_uniform_eventual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+started_utc=2026-12-10T09:54:29.365566172Z
+finished_utc=2026-12-10T09:54:39.889709807Z
+lean_status=0
+source_sha256=bd4aa0a7c73ce0cf9afe745d6893bc860e34afe8da2775fb9f0df49429ce3cf4
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true

@@ -1,0 +1,43 @@
+{
+  "status": "KERNEL_VERIFIED_RATIONAL_IID_MACHINE_MIXTURE_SEMANTICS",
+  "source": "formalizations/Scientific/Inference/FinitePacketRatMachineSemantics.lean",
+  "source_sha256": "da94d79efd5a59bd759c5ee998fefeca46f55818b37d70ce5424da9ab95000cd",
+  "log": "formalizations/Scientific/Inference/FinitePacketRatMachineSemantics.check.log",
+  "log_sha256": "58eef3d6ced2aab6c41bd9d480881c4edd6f824490bd41a79eb317bd5a266cf8",
+  "raw_log_private": "verification_raw/csp0028_continuation_0003/FinitePacketRatMachineSemantics.success.raw.log",
+  "raw_log_sha256": "b83d2639cf5be3e2324ed1be10cafa4de88229d144b5649b086296b2ce840b27",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_imports": false,
+  "imports": [
+    "Init",
+    "Scientific.Inference.FinitePacketRatPathMinorization"
+  ],
+  "started_utc": "2026-12-10T09:13:30.843622490Z",
+  "finished_utc": "2026-12-10T09:13:40.918209073Z",
+  "exit_code": 0,
+  "limits": {
+    "wall_seconds": 28,
+    "cpu_seconds": 28,
+    "memory_bytes": 805306368,
+    "memory_swap_bytes": 0,
+    "pids": 32,
+    "threads": 1,
+    "warning_as_error": true,
+    "controller": "systemd-user-cgroup-v2"
+  },
+  "verified_declarations": [
+    "Scientific.Inference.FinitePacketRatMachineSemantics.mixedKernel_row_sum",
+    "Scientific.Inference.FinitePacketRatMachineSemantics.mixedKernel_support_iff",
+    "Scientific.Inference.FinitePacketRatMachineSemantics.mixedKernel_dominance",
+    "Scientific.Inference.FinitePacketRatMachineSemantics.path_to_lazy_minorization"
+  ],
+  "axioms": {
+    "mixedKernel_row_sum": ["propext", "Classical.choice", "Quot.sound"],
+    "mixedKernel_support_iff": ["propext", "Classical.choice", "Quot.sound"],
+    "mixedKernel_dominance": ["propext", "Classical.choice", "Quot.sound"],
+    "path_to_lazy_minorization": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "sorryAx_absent": true,
+  "lease_acquired_and_released": true,
+  "scope_limit": "Finite explicit-list Rat theorem. It verifies iid averaging, row stochasticity, positive-support equivalence, protected-segment domination and lazy path transfer. It is the finite algebraic audit of the machine semantics, not a Real probability-space or entropy theorem."
+}

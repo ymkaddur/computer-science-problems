@@ -1,0 +1,90 @@
+{
+  "identity": "QLA_CS_LAB_5_D_20261210",
+  "problem": "CSP-0028",
+  "date": "2026-12-10",
+  "policy": "Every attempt used the original single compute lease, Lean 4.33.1, one thread, no swap, 805306368 bytes of cgroup memory, 32 process slots, warning-as-error, and a 28-second process limit. The lease was released only after observed process termination.",
+  "attempts": [
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028RealAsymptoticAdapters.lean",
+      "source_sha256": "f8a99480d140df88d7e2624ac7914ee50deebd42246a86bef2a92fe43245b973",
+      "exit_code": 124,
+      "disposition": "RESOURCE_TIMEOUT_BEFORE_SUCCESSFUL_ELABORATION",
+      "raw_log_sha256_private": "ebd5dcb967f17d1398d1e37fb1bb4e72ce60c1ef5e5a4bc8dbd947439c650462",
+      "diagnostic": "The bounded Mathlib real/topology import path reached the 28-second timeout. No theorem diagnostic or proof counterexample was produced. The source remains an unchecked candidate and is not represented as kernel evidence."
+    },
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.lean",
+      "source_sha256": "f86c843449fea13c528f23e18c7a3dba6760b959d5cbe03663fe13bdde733c49",
+      "exit_code": 1,
+      "disposition": "LOCAL_RATIONAL_NORMAL_FORM_ERROR",
+      "raw_log_sha256_private": "c8b91e732cfa012a4f7d53d1dc00de3d3a6640057cce88df78b477ef99bf2328",
+      "diagnostic": "The success-probability inequality was expressed through a subtraction-normal-form simplification that did not match Lean core Rat's canonical additive form."
+    },
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.lean",
+      "source_sha256": "91acf7e6d376d148b16b1bd8d6460dce5c384f8c2716611962586cb6bf7f6443",
+      "exit_code": 1,
+      "disposition": "LOCAL_RATIONAL_CANCELLATION_NORMAL_FORM_ERROR",
+      "raw_log_sha256_private": "b1e38168b833be46a330972798cbb98c9a839c78c6e1ead806a88e8b243710a3",
+      "diagnostic": "Negation and addition produced an explicit 1 + (-1) term; the exact Rat.add_neg_cancel lemma had not yet been included in the simplifier set."
+    },
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.lean",
+      "source_sha256": "6de50b2bd3dea702226c28095924dc0e73f521bf27e30a6e6f41a032a51b84e6",
+      "exit_code": 1,
+      "disposition": "LOCAL_RATIONAL_ZERO_NORMAL_FORM_ERROR",
+      "raw_log_sha256_private": "2df3eec6294a2c61e97272ae3c6f9dfd8eb7a03bc4fe8afcf86e6dd9dbbc999f",
+      "diagnostic": "After exact additive cancellation, the right side remained success t + 0; adding Rat.add_zero resolved the final normal-form mismatch."
+    },
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.lean",
+      "source_sha256": "bd4aa0a7c73ce0cf9afe745d6893bc860e34afe8da2775fb9f0df49429ce3cf4",
+      "exit_code": 0,
+      "disposition": "KERNEL_VERIFIED",
+      "raw_log_sha256_private": "f21b8c2eae2ba5cb4bd3c508e08b9a767a6f25f0ec12093c6b58f21e4cb3b6a6",
+      "public_log_sha256": "ded05f3237267f527af08596cf828267816ad3b32deb64bf925151edb5e39fa9",
+      "verified_declarations": 4,
+      "sorryAx_absent": true
+    },
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028ThresholdTransferCore.lean",
+      "source_sha256": "d2acbeda9a748ba51e12048b1658fd1dbffca3619212e9d509b1f6de43700260",
+      "exit_code": 1,
+      "disposition": "CORE_RAT_LITERAL_DECISION_AND_TRANSITIVITY_API_ERRORS",
+      "raw_log_sha256_private": "e9a591c510c928c1e3da5c9cccfccc6b3e959d5ee4a04cfd77c68fc53ad1fc8b",
+      "diagnostic": "Direct decide did not normalize rational divisions; two transitivity constants were also referenced under unavailable names."
+    },
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028ThresholdTransferCore.lean",
+      "source_sha256": "d81fd1dd1dc92f75d62ff7d6f9f18f20370a7ef7b9f4c236062355202ae81467",
+      "exit_code": 1,
+      "disposition": "CORE_RAT_NUMERAL_NORMALIZATION_ERRORS",
+      "raw_log_sha256_private": "ba56a14a1101c084a2b2d33da20361719432983b0d044f1393570761daa5ce21",
+      "diagnostic": "The division lemmas reduced the goals to concrete products, but kernel decide still did not normalize those products; an unavailable Rat.mul_left_comm name was also removed."
+    },
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028ThresholdTransferCore.lean",
+      "source_sha256": "f4c8e0437af4e6dada27bf79a49e9a0d6677f73f8e0bf76cc9b6afa40191b249",
+      "exit_code": 1,
+      "disposition": "NON_DEFINITIONAL_NUMERAL_PRODUCTS",
+      "raw_log_sha256_private": "63e86fee490c5ed5b6cd8a9085855f7e634043db7190381cf5878bf6405cdca1",
+      "diagnostic": "The change tactic confirmed that core Rat numeral products were not definitionally equal to their normalized numeral forms."
+    },
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028ThresholdTransferCore.lean",
+      "source_sha256": "bee7472541e76c28f17822906b3dc112152aafd94ba665fe7cfa006e5a65c30e",
+      "exit_code": 1,
+      "disposition": "UNAVAILABLE_STD_NATIVE_DECIDE_MODULE",
+      "raw_log_sha256_private": "6d9f676ae5e5b65f2e3c8cfc5381dde52cfb4707d52f839545100a8010cc4e01",
+      "diagnostic": "Std.Tactic.NativeDecide was not present in the pinned toolchain. No installation or dependency change was attempted."
+    },
+    {
+      "source": "formalizations/Scientific/Inference/CSP0028ThresholdTransferCore.lean",
+      "source_sha256": "d6897ab83ac74f3354f7909d753835e2042733f6fcb10e7c2240d22b52a5ef4f",
+      "exit_code": 1,
+      "disposition": "CORE_RAT_NUM_DEN_REDUCTION_BLOCKED",
+      "raw_log_sha256_private": "cb1690f7bb8bde07777b10a9032c5b086690fe2b4abe6f8348779c5ad908a676",
+      "diagnostic": "Rat.lt_iff exposed numerator/denominator products, but those concrete division values still did not reduce under the bounded core elaborator. Per the resource mandate, no further retry was made. The source remains CANDIDATE_UNCHECKED."
+    }
+  ]
+}

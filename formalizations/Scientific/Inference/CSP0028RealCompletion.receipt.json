@@ -1,0 +1,131 @@
+{
+  "status": "PUBLISHED_WORKING_PROOF_REAL_COMPLETION_WITH_VERIFIED_ASYMPTOTIC_CORE",
+  "identity": "QLA_CS_LAB_5_D_20261210",
+  "date": "2026-12-10",
+  "problem": "CSP-0028",
+  "problem_status_preserved": "OPEN_SUPPORTED",
+  "theorem_status": "WORKING_PROOF",
+  "canonical_writer": "QLA_CS_LAB_5_B_20261210",
+  "branch": "research/d-g5-csp0028-real-forest-bridge-20261210",
+  "written_theorem": "For arbitrary real nonnegative symbol-conditioned stochastic transitions under the original predetermined-initial, homogeneous, one-iid-symbol-per-update, fixed-reader, pointwise ordinary-time limsup contract, S*(n;alpha,epsilon,delta) >= (n-1) * 2^(-epsilon/w_n), where h_2(w_n)+w_n log_2(n-1)=alpha log_2 n. The separately attributed C5 compiler gives O(n) states at fixed parameters after the written real analytic adapter and threshold transfer.",
+  "artifacts": [
+    {
+      "path": "research_programs/constructive_resource_elimination/csp0028_real_completion_and_upper_adapter.md",
+      "sha256": "7376d44798db76ac22ad4d921a610108f1cd677304dcc7dfa5ed7155ea8a2796",
+      "status": "COMPLETE_WRITTEN_REAL_LOWER_AND_UPPER_ANALYTIC_COMPOSITION"
+    },
+    {
+      "path": "formalizations/Scientific/Inference/CSP0028RealCompletion.md",
+      "sha256": "7b6d86078caddad1037c1bb7af9143878b428288611dee5cdaa0f5dcf3dd99fe",
+      "status": "FORMAL_COVERAGE_RECORD"
+    },
+    {
+      "path": "peer_review/csp0028_g5_real_completion_adversarial_audit_d_20261210.md",
+      "sha256": "a1d461787a1a38c1d5cfd615370edc65450c438099d3b041a072b7b53b846238",
+      "status": "AUTHOR_SIDE_ADVERSARIAL_AUDIT_NOT_INDEPENDENT"
+    },
+    {
+      "path": "formalizations/Scientific/Inference/CSP0028RealCompletion.attempts.json",
+      "sha256": "7731d1c56be31b623ef03d42ab418b3ed3a2aecf1dafc843defee4dd70b1601f",
+      "status": "PRESERVED_BOUNDED_ATTEMPT_HISTORY"
+    }
+  ],
+  "new_kernel_verification": {
+    "source": "formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.lean",
+    "source_sha256": "bd4aa0a7c73ce0cf9afe745d6893bc860e34afe8da2775fb9f0df49429ce3cf4",
+    "receipt": "formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.receipt.json",
+    "receipt_sha256": "8999f82dab03cff3ac900b7a453b6c8f6836e45478bbbbe4f0299d8a6232038c",
+    "public_log": "formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.check.log",
+    "public_log_sha256": "ded05f3237267f527af08596cf828267816ad3b32deb64bf925151edb5e39fa9",
+    "raw_success_log_sha256_private": "f21b8c2eae2ba5cb4bd3c508e08b9a767a6f25f0ec12093c6b58f21e4cb3b6a6",
+    "verified_declarations": [
+      "cutoff_of_upper_contract",
+      "success_cutoff_of_failure_contract",
+      "opposite_fixed_law_cutoffs",
+      "family_contract_of_uniform_eventual"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_absent": true,
+    "limits": {
+      "lean": "4.33.1",
+      "wall_seconds": 28,
+      "cpu_seconds": 28,
+      "memory_bytes": 805306368,
+      "memory_swap_bytes": 0,
+      "threads": 1,
+      "pids_max": 32,
+      "warning_as_error": true,
+      "lease_released_after_observed_exit": true
+    },
+    "scope": "Mathlib-free rational quantifier core. It verifies law-specific cutoff extraction and packaging and the implication from a genuinely uniform eventual theorem to the pointwise family contract. It does not by itself prove a real Filter.limsup theorem."
+  },
+  "unchecked_formal_candidates": [
+    {
+      "path": "formalizations/Scientific/Inference/CSP0028RealAsymptoticAdapters.lean",
+      "sha256": "f8a99480d140df88d7e2624ac7914ee50deebd42246a86bef2a92fe43245b973",
+      "status": "CANDIDATE_UNCHECKED_RESOURCE_TIMEOUT",
+      "failure_raw_log_sha256_private": "ebd5dcb967f17d1398d1e37fb1bb4e72ce60c1ef5e5a4bc8dbd947439c650462"
+    },
+    {
+      "path": "formalizations/Scientific/Inference/CSP0028ThresholdTransferCore.lean",
+      "sha256": "3b2e7b4c8f5299b9a2068239a7d5a100e5061ea94d4970446b812ffc428f6cb6",
+      "status": "CANDIDATE_UNCHECKED_CORE_RAT_LITERAL_NORMALIZATION_BLOCKED",
+      "attempt_history": "formalizations/Scientific/Inference/CSP0028RealCompletion.attempts.json"
+    }
+  ],
+  "written_real_completion": [
+    "finite-coordinate geometric Cauchy limits and block-geometric vector series",
+    "real stationary existence, strict positivity and uniqueness on every terminal communicating class",
+    "real transient occupation existence, nonnegativity, uniqueness and row/column resolvents",
+    "multiple-terminal-class packet and exact s-1 affine chart actuality",
+    "finite transient and class residual identities",
+    "harmonic extension and class/global Poisson solutions",
+    "c-dimensional harmonic gauge theorem with one grounded coordinate per class",
+    "gauge-invariant harmonic-Poisson endpoint identity",
+    "rank-refined real support reduction with support at most r+1",
+    "reference entropy root and real Shannon support, selector and dyadic strict-gap inequalities",
+    "pointwise limsup to two law-specific cutoffs and one finite contradictory horizon",
+    "real geometric first-hit tail, Bernoulli plug-in bias, concentration/Markov interface and binary threshold transfer for the attributed C5 compiler"
+  ],
+  "c5_attribution": {
+    "owner": "QLA_CS_LAB_5_C_20261210",
+    "branch": "research/c5-csp0008-schedule-risk-closure-20261210",
+    "commit": "0ebf227ae8cbe6c1bbc3162f1dd887c39345800f",
+    "source": "formalizations/reverse_hierarchical_entropy/ConcreteScheduleRisk.lean",
+    "source_sha256": "17eb4a572e38f657c0f65dd18b6d7d8651b51d8b27dd31f526308a8b44868b86",
+    "source_git_blob": "1156d8c467474bdb9ec9a05696b3e0856f7d3808",
+    "receipt_id": "G5-C5-CSP0008-KERNEL-0002",
+    "receipt_git_blob": "449abeac6969390ee4b5961a692fdd352f601a40",
+    "not_reassigned": true
+  },
+  "claims_not_made": [
+    "No canonical registry or main-branch write by D5.",
+    "No certified resolution or status promotion for CSP-0028.",
+    "No claim that rational component checks kernel-verify the arbitrary-real theorem.",
+    "No claim that the author-side D5 audit is independent.",
+    "No reassignment of B5 harmonic-Poisson integration or C5 compiler work.",
+    "No exhaustive novelty or priority certification."
+  ],
+  "remaining_obligations": [
+    "kernel encoding of finite-dimensional real limits and resolvents",
+    "kernel encoding of the real multiple-class chart and rank-refined support reduction",
+    "kernel encoding of the real logarithmic entropy inequalities",
+    "one concrete end-to-end real probability-space composition of the C5 compiler",
+    "one end-to-end kernel theorem",
+    "independent mathematical and model-alignment review of the exact revision",
+    "broader source, priority and identity-level contribution adjudication"
+  ],
+  "resource_and_safety_record": {
+    "broad_recursive_search_after_urgent_mandate": false,
+    "model_inference_executed": false,
+    "external_or_local_model_invoked": false,
+    "package_install_or_upgrade_executed": false,
+    "machine_configuration_changed": false,
+    "resource_limits_increased": false,
+    "residual_search_processes_left_running": false
+  }
+}

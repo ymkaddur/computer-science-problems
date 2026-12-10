@@ -1,0 +1,65 @@
+{
+    "status":  "KERNEL_VERIFIED_RATIONAL_MATRIX_INSTANTIATION",
+    "source":  "formalizations/Scientific/Inference/FinitePacketRatOccupation.lean",
+    "source_sha256":  "C0DA92D0AA09F8C3C313BFA8FA767DE1F705AF3972C3750497892C6407368384",
+    "toolchain":  "leanprover/lean4:v4.33.1",
+    "imports":  [
+                    "Init",
+                    "Scientific.Inference.FinitePacketBoundary",
+                    "Scientific.Inference.FinitePacketRatStationary"
+                ],
+    "dependencies":  {
+                         "FinitePacketBoundary.lean":  "3A738E2D95E6E641DAE7FB0C74032D7870D99C217A522535E421C0F7326E8CD5",
+                         "FinitePacketRatStationary.lean":  "F5EA318174CF8EAF8999DEF19E6A7F004D471A50760F3D83D96D6D82BF1CE086",
+                         "FinitePacketListSumCore.lean":  "F6AA7770233A4258D2D9971C6391EB589373E5CDEB6F8DD09F2AEF85E7605BFB",
+                         "FiniteReachability.lean":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11"
+                     },
+    "declarations":  {
+                         "matrix_mass_step_leak":  [
+                                                       "propext",
+                                                       "Classical.choice",
+                                                       "Quot.sound"
+                                                   ],
+                         "finite_horizon_matrix_occupation_equals_leak":  [
+                                                                              "propext",
+                                                                              "Classical.choice",
+                                                                              "Quot.sound"
+                                                                          ],
+                         "rational_occupation_prefix_nonnegative":  [
+                                                                        "propext",
+                                                                        "Classical.choice",
+                                                                        "Quot.sound"
+                                                                    ],
+                         "rational_subinvariant_zero_of_paths_to_exit":  [
+                                                                             "propext",
+                                                                             "Classical.choice",
+                                                                             "Quot.sound"
+                                                                         ],
+                         "rational_occupation_solution_nonnegative":  [
+                                                                          "propext",
+                                                                          "Classical.choice",
+                                                                          "Quot.sound"
+                                                                      ],
+                         "rational_occupation_solution_unique":  [
+                                                                     "propext",
+                                                                     "Classical.choice",
+                                                                     "Quot.sound"
+                                                                 ]
+                     },
+    "no_sorryAx":  true,
+    "scope_limit":  "Concrete rational transient matrix and actual row-exit vector. Proves row-leak conservation, finite prefix occupation/leak identity, prefix nonnegativity, vanishing of every nonnegative subinvariant row with positive-exit path, nonnegativity of any supplied occupation solution, and uniqueness of any supplied solution. It still does not construct an occupation solution (existence/rank-nullity remains open) and is not Real.",
+    "run":  {
+                "started_utc":  "2026-12-09T22:53:33.475456733Z",
+                "finished_utc":  "2026-12-09T22:53:46.235747505Z",
+                "exit_code":  0,
+                "wall_seconds_limit":  28,
+                "memory_bytes":  805306368,
+                "memory_swap_bytes":  0,
+                "threads":  1,
+                "pids_max":  32,
+                "warning_as_error":  true,
+                "lease_released":  true
+            },
+    "log":  "formalizations/Scientific/Inference/FinitePacketRatOccupation.lean.check.log",
+    "log_sha256":  "DAF2012E4864D5A6552DA24D549B1082D6B17328F197042CD8CDDF7986FFD8B4"
+}

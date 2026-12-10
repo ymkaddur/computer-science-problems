@@ -5,6 +5,20 @@ formalizations/Scientific/Inference/FinitePacketRatCore.check.log binary
 formalizations/Scientific/Inference/FinitePacketRatAbsCore.check.log binary
 formalizations/Scientific/Inference/FinitePacketOccupationRatCore.check.log binary
 formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatPathMinorization.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatMachineSemantics.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatDoeblinConstruction.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatFiniteReader.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatChart.recheck.log binary
+formalizations/Scientific/Inference/FinitePacketRatTemporalCutoff.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatStationary.lean.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatOccupation.lean.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatResidual.lean.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatChart.lean.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatHorizon.lean.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatEntropy.lean.check.log binary
+formalizations/Scientific/Inference/FinitePacketRatReader.lean.check.log binary
+formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.check.log binary
 
 # The adjacent receipts hash LF source bytes. Preserve those exact bytes on
 # Windows checkouts while retaining normal textual diffs.
@@ -13,5 +27,20 @@ formalizations/Scientific/Inference/FinitePacketRatCore.lean text eol=lf
 formalizations/Scientific/Inference/FinitePacketRatAbsCore.lean text eol=lf
 formalizations/Scientific/Inference/FinitePacketOccupationRatCore.lean text eol=lf
 formalizations/Scientific/Inference/FinitePacketRatPoissonDoeblin.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatPathMinorization.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatMachineSemantics.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatDoeblinConstruction.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatFiniteReader.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatStationary.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatOccupation.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatResidual.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatChart.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatHorizon.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatEntropy.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatReader.lean text eol=lf
+formalizations/Scientific/Inference/FinitePacketRatTemporalCutoff.lean text eol=lf
+formalizations/Scientific/Inference/CSP0028AsymptoticContractCore.lean text eol=lf
+formalizations/Scientific/Inference/CSP0028RealAsymptoticAdapters.lean text eol=lf
+formalizations/Scientific/Inference/CSP0028ThresholdTransferCore.lean text eol=lf
 formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean text eol=lf
 formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean text eol=lf

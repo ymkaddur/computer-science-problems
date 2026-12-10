@@ -1,0 +1,37 @@
+{
+    "status":  "KERNEL_VERIFIED_RATIONAL_ARCHIMEDEAN_HORIZON",
+    "source":  "formalizations/Scientific/Inference/FinitePacketRatHorizon.lean",
+    "source_sha256":  "3662A441FEC48C3DD7AF9146ED0BF3795A19EFB5FC67F663071115D3614687C7",
+    "toolchain":  "leanprover/lean4:v4.33.1",
+    "imports":  [
+                    "Init"
+                ],
+    "declarations":  {
+                         "exists_integer_horizon":  [
+                                                        "propext",
+                                                        "Classical.choice",
+                                                        "Quot.sound"
+                                                    ],
+                         "exists_integer_horizon_expanded":  [
+                                                                 "propext",
+                                                                 "Classical.choice",
+                                                                 "Quot.sound"
+                                                             ]
+                     },
+    "no_sorryAx":  true,
+    "scope_limit":  "Uses the kernel Rat.floor to choose a positive integer H strictly above 2(T0+T1+D0+D1)/(1-2Î´), assuming nonnegative T0,T1,D0,D1, Î´â‰¥0 and 2Î´\u003c1. This is a genuine Rat Archimedean selection, not an instantiation over Real.",
+    "run":  {
+                "started_utc":  "2026-12-09T23:43:03.718693084Z",
+                "finished_utc":  "2026-12-09T23:43:04.061843601Z",
+                "exit_code":  0,
+                "wall_seconds_limit":  28,
+                "memory_bytes":  805306368,
+                "memory_swap_bytes":  0,
+                "threads":  1,
+                "pids_max":  32,
+                "warning_as_error":  true,
+                "lease_released":  true
+            },
+    "log":  "formalizations/Scientific/Inference/FinitePacketRatHorizon.lean.check.log",
+    "log_sha256":  "36FE5833060D51EE3B23D6CD5823963BA81494606B00FC4E9CE97B5051C19D53"
+}

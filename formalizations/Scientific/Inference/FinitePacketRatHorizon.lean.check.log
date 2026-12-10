@@ -1,0 +1,15 @@
+'Scientific.Inference.FinitePacketRatHorizon.exists_integer_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scientific.Inference.FinitePacketRatHorizon.exists_integer_horizon_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+started_utc=2026-12-09T23:43:03.718693084Z
+finished_utc=2026-12-09T23:43:04.061843601Z
+lean_status=0
+source_sha256=3662a441fec48c3dd7af9146ed0bf3795a19efb5fc67f663071115d3614687c7
+toolchain=leanprover/lean4:v4.33.1
+memory_max_bytes=805306368
+memory_swap_max_bytes=0
+memory_controller=systemd-user-cgroup-v2
+pids_max=32
+lean_threads=1
+warning_as_error=true
+observed_exit_code=0
+own_lease_released_after_exit=true

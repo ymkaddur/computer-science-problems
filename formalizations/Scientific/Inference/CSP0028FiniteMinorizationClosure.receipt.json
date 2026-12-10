@@ -1,0 +1,126 @@
+{
+  "status": "PUBLISHED_WORKING_PROOF_WITH_KERNEL_VERIFIED_FINITE_CLOSURE",
+  "identity": "QLA_CS_LAB_5_D_20261210",
+  "date": "2026-12-10",
+  "canonical_base_commit": "35661fb9355b0abec3844083041295e795418eb9",
+  "canonical_target": {
+    "source_commit": "e5b510b5c81a54a4a7652828d7edc840e6e11c49",
+    "source_path": "research_programs/constructive_resource_elimination/csp0028_harmonic_tree_end_to_end_and_affine_sharpness.md",
+    "source_sha256": "d19a649f76d643a744fa6ce247a8a052847aa141feb047897e2416c9ceb0fb16",
+    "git_blob": "73ccffeec8fed738df8ee47a75980062c038e312",
+    "poisson_gauge": "Corrected c-dimensional harmonic kernel; one representative coordinate per terminal class selects the displayed certificate and the endpoint identity is gauge invariant."
+  },
+  "canonical_writer": "QLA_CS_LAB_5_B_20261210",
+  "problem": "CSP-0028",
+  "problem_status_preserved": "OPEN_SUPPORTED",
+  "theorem_status": "WORKING_PROOF",
+  "artifacts": [
+    {
+      "path": "research_programs/constructive_resource_elimination/csp0028_finite_minorization_semantics_closure.md",
+      "sha256": "52cbfbe9d37a702219a4e8a743249df3b3dca0825093247ee322da6cc14825d2",
+      "status": "WRITTEN_MATHEMATICAL_CLOSURE"
+    },
+    {
+      "path": "formalizations/Scientific/Inference/CSP0028FiniteMinorizationClosure.md",
+      "sha256": "4a9493b18e3af59b669285521a13876f049d0c75ea55d69bd8a12d37e618788f",
+      "status": "FORMAL_COVERAGE_RECORD"
+    },
+    {
+      "path": "formalizations/reverse_hierarchical_entropy/CSP0028UpperPortBoundary.md",
+      "sha256": "04b0ff8a7983a2d8232edbff778fd7c3b90a4a36b6877ceac1b2cbc8cbe05a64",
+      "status": "ATTRIBUTED_C5_PORT_BOUNDARY"
+    },
+    {
+      "path": "peer_review/csp0028_g5_finite_closure_adversarial_audit_d_20261210.md",
+      "sha256": "ff9669f708bc9d6827fa2a14e7ea721772da3e74343ab225c52a33f9276b2ccf",
+      "status": "AUTHOR_SIDE_ADVERSARIAL_AUDIT_NOT_INDEPENDENT"
+    }
+  ],
+  "new_kernel_modules": [
+    {
+      "module": "Scientific.Inference.FinitePacketRatMachineSemantics",
+      "source_sha256": "da94d79efd5a59bd759c5ee998fefeca46f55818b37d70ce5424da9ab95000cd",
+      "log_sha256": "58eef3d6ced2aab6c41bd9d480881c4edd6f824490bd41a79eb317bd5a266cf8",
+      "receipt_sha256": "09282719dc432099509824bd7ede38a1ee614d2014fb3db1e63804406ca266c0",
+      "verified_declarations": 4
+    },
+    {
+      "module": "Scientific.Inference.FinitePacketRatPathMinorization",
+      "source_sha256": "76cfe538dff8d862ba88c7e66030b7d35f9bda0e2f3e978b31228ead8be17118",
+      "log_sha256": "2493d72098c9cef2ac7665a6f0a9e5a5252c055f21a497d3af9af779b5af3c8f",
+      "receipt_sha256": "5bf2f49e589ef4a470dcb2a6357fadbbf87fe55f567fa2e6d96711ac747f6bfe",
+      "verified_declarations": 5
+    },
+    {
+      "module": "Scientific.Inference.FinitePacketRatDoeblinConstruction",
+      "source_sha256": "1514b507d7cf51873ec1fb555b3d385857fca48c688a0ae110421dc6f19a43cc",
+      "log_sha256": "93e5f7d04b67ff46989e72f198f701d3ae502bc6382073ebbdee5bf313673132",
+      "receipt_sha256": "5ea27f2878b41c2af2b7366228f4f68224c9e6555e4c771f37b8cead1f5b4265",
+      "verified_declarations": 2
+    },
+    {
+      "module": "Scientific.Inference.FinitePacketRatTemporalCutoff",
+      "source_sha256": "096be9a60b14a29282cafffc0bb5d21319c9dac679d2f87f02af3bd3afc75599",
+      "log_sha256": "2f59967135f3c20d97a2c937791a0378753e97c39e816c576a7a6b832b91f66d",
+      "receipt_sha256": "316bc44e02e800c04fe21a3e36580c5a8dd566e18ca547002aa97cfe0ed31e15",
+      "verified_declarations": 2
+    },
+    {
+      "module": "Scientific.Inference.FinitePacketRatFiniteReader",
+      "source_sha256": "2062148c5caece94831a7395db2c9fd9d56b80181501c10bb79aa49472f0d536",
+      "log_sha256": "d441a261e38b538c061653739df63c384c20ae205828c3d90c8f087753cd4d46",
+      "receipt_sha256": "ea7cae3dcefa6aa09e539041d64842e8d51c07b590f5580e38c7f7d9684f3d2f",
+      "verified_declarations": 1
+    }
+  ],
+  "chart_recheck": {
+    "module": "Scientific.Inference.FinitePacketRatChart",
+    "source_sha256": "a996e16a2937d9506c47afec66c5927f375854738ae99330ece2198c8c967ff6",
+    "log_sha256": "c0e5f2d71c4c4a30ca21883cfc244294330f06efcdc7b600dd8538d6e3152b7e",
+    "receipt_sha256": "57ad649289444f2d68e4f9e1d0528c266e9e2d0d8c11e68ce8d50650c1040338",
+    "verified_declarations": 7,
+    "reason": "The historical receipt omitted the final hexadecimal digit of source_sha256. The historical record was preserved and the exact source was checked once."
+  },
+  "inherited_verified_modules_not_rerun": [
+    "Scientific.Inference.FinitePacketRatStationary",
+    "Scientific.Inference.FinitePacketRatOccupation",
+    "Scientific.Inference.FinitePacketRatResidual",
+    "Scientific.Inference.FinitePacketRatHorizon",
+    "Scientific.Inference.FinitePacketRatEntropy",
+    "Scientific.Inference.FinitePacketRatReader"
+  ],
+  "new_finite_scope": [
+    "iid mixture row stochasticity and positive support equivalence",
+    "protected-segment entrywise domination and lazy path transfer",
+    "fixed-length path-power lower bounds and stochastic power row sums",
+    "finite exit/survival conservation and uniform positive exit",
+    "construction of the residual stochastic kernel and exact Doeblin split",
+    "finite prefix averaging after supplied eventual cutoffs",
+    "integer horizon selection composed with the scalar reader contradiction"
+  ],
+  "axiom_boundary": "All newly printed declarations and the chart recheck report only propext, Classical.choice and Quot.sound; no sorryAx occurs.",
+  "upper_port": {
+    "owner": "QLA_CS_LAB_5_C_20261210",
+    "receipt": "papers/reverse_hierarchical_entropy/verification_receipts/G5_C5/formalization_check_0001_finite_trace_bos_success.json",
+    "reused_scope": "finite complete traces, normalized finite law, ranked continuation, literal state inventory, Fin S compiler, transition simulation and scaled ordinary-time risk",
+    "not_reassigned": true
+  },
+  "written_real_transfer": "The finite identities specialize directly to Real. Stationary and occupation existence then use finite-dimensional Cauchy completeness. No density argument, rational approximation or directed cofactor is required by the principal lazy proof.",
+  "remaining_debt": [
+    "lightweight generic ordered-field or Real adapter and finite Cauchy limits",
+    "concrete multiple-class Real chart assembly",
+    "kernel verification of Real rank-controlled sparsification",
+    "Real Shannon root, support and mixture inequalities and dyadic strict gap",
+    "Real harmonic-Poisson existence with the classwise harmonic gauge",
+    "topological pointwise limsup to eventual-cutoff implication",
+    "analytic instantiation of the attributed C5 upper compiler",
+    "independent end-to-end mathematical/formal review and broader priority adjudication"
+  ],
+  "claims_not_made": [
+    "No certified resolution or status change for CSP-0028.",
+    "No claim that rational checks prove the complete Real theorem.",
+    "No claim that the author-side D5 audit is independent.",
+    "No reassignment of the C5 upper formalization or B5 canonical integration.",
+    "No exhaustive novelty or priority certification."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+    "status":  "KERNEL_VERIFIED_RATIONAL_INSTANCE",
+    "source":  "formalizations/Scientific/Inference/FinitePacketRatStationary.lean",
+    "source_sha256":  "F5EA318174CF8EAF8999DEF19E6A7F004D471A50760F3D83D96D6D82BF1CE086",
+    "toolchain":  "leanprover/lean4:v4.33.1",
+    "imports":  [
+                    "Init",
+                    "Scientific.Inference.FinitePacketListSumCore",
+                    "Scientific.Inference.FiniteReachability"
+                ],
+    "dependencies":  {
+                         "FinitePacketListSumCore.lean":  "F6AA7770233A4258D2D9971C6391EB589373E5CDEB6F8DD09F2AEF85E7605BFB",
+                         "FiniteReachability.lean":  "760BF3FCF3C0EF86827491E8663B858623461DA96F058FDDB66E9E0961296A11"
+                     },
+    "declarations":  {
+                         "exists_nonnegative_nonzero_fixed_row":  [
+                                                                      "propext",
+                                                                      "Classical.choice",
+                                                                      "Quot.sound"
+                                                                  ],
+                         "exists_positive_normalized_stationary_row":  [
+                                                                           "propext",
+                                                                           "Classical.choice",
+                                                                           "Quot.sound"
+                                                                       ]
+                     },
+    "no_sorryAx":  true,
+    "scope_limit":  "Concrete rational matrix entries over Rat and an explicit finite covering list. The theorem starts from a supplied nonzero fixed row; it does not prove the rank-nullity existence of that row over all matrices, and it is not an instantiation over Real.",
+    "run":  {
+                "started_utc":  "2026-12-09T22:56:57.070433502Z",
+                "finished_utc":  "2026-12-09T22:57:00.975078933Z",
+                "exit_code":  0,
+                "wall_seconds_limit":  28,
+                "memory_bytes":  805306368,
+                "memory_swap_bytes":  0,
+                "threads":  1,
+                "pids_max":  32,
+                "warning_as_error":  true,
+                "lease_released":  true
+            },
+    "log":  "formalizations/Scientific/Inference/FinitePacketRatStationary.lean.check.log",
+    "log_sha256":  "328A7F7253A50CCD2E339B2D67C876BFE2F3CFEDD525D3675529CB5DAEF7E020"
+}

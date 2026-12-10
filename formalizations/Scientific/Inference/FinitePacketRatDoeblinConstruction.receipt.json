@@ -1,0 +1,39 @@
+{
+  "status": "KERNEL_VERIFIED_RATIONAL_DOEBLIN_SPLIT_CONSTRUCTION",
+  "source": "formalizations/Scientific/Inference/FinitePacketRatDoeblinConstruction.lean",
+  "source_sha256": "1514b507d7cf51873ec1fb555b3d385857fca48c688a0ae110421dc6f19a43cc",
+  "log": "formalizations/Scientific/Inference/FinitePacketRatDoeblinConstruction.check.log",
+  "log_sha256": "93e5f7d04b67ff46989e72f198f701d3ae502bc6382073ebbdee5bf313673132",
+  "raw_log_private": "verification_raw/csp0028_continuation_0003/FinitePacketRatDoeblinConstruction.success.raw.log",
+  "raw_log_sha256": "670943a87dae52a2f50b1e452d425aa71a9d85c25b95aa3745ce1930fb547fb0",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_imports": false,
+  "imports": [
+    "Init",
+    "Scientific.Inference.FinitePacketRatMachineSemantics"
+  ],
+  "started_utc": "2026-12-10T09:15:49.297247457Z",
+  "finished_utc": "2026-12-10T09:16:06.203143011Z",
+  "exit_code": 0,
+  "limits": {
+    "wall_seconds": 28,
+    "cpu_seconds": 28,
+    "memory_bytes": 805306368,
+    "memory_swap_bytes": 0,
+    "pids": 32,
+    "threads": 1,
+    "warning_as_error": true,
+    "controller": "systemd-user-cgroup-v2"
+  },
+  "verified_declarations": [
+    "Scientific.Inference.FinitePacketRatDoeblinConstruction.exists_doeblin_split",
+    "Scientific.Inference.FinitePacketRatDoeblinConstruction.exists_kernelPow_doeblin_split"
+  ],
+  "axioms": {
+    "exists_doeblin_split": ["propext", "Classical.choice", "Quot.sound"],
+    "exists_kernelPow_doeblin_split": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "sorryAx_absent": true,
+  "lease_acquired_and_released": true,
+  "scope_limit": "Constructs a rational residual stochastic kernel and exact Doeblin split from an entrywise minorant, then composes that construction with the verified fixed-length path power. Completeness and the Real fixed-point limit remain separate."
+}

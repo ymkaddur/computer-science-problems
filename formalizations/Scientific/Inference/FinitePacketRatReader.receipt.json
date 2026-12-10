@@ -1,0 +1,32 @@
+{
+    "status":  "KERNEL_VERIFIED_RATIONAL_FINITE_HORIZON_CONTRADICTION",
+    "source":  "formalizations/Scientific/Inference/FinitePacketRatReader.lean",
+    "source_sha256":  "FD8CAD5B1CDB183DBE611891303294DF4C362F8CD6A20343CE04DB44D5A6C3AC",
+    "toolchain":  "leanprover/lean4:v4.33.1",
+    "imports":  [
+                    "Init"
+                ],
+    "declarations":  {
+                         "finite_horizon_reader_contradiction":  [
+                                                                     "propext",
+                                                                     "Classical.choice",
+                                                                     "Quot.sound"
+                                                                 ]
+                     },
+    "no_sorryAx":  true,
+    "scope_limit":  "Proves the scalar finite-horizon lower/upper decision-gap contradiction over Rat conditional on an already selected positive H and supplied inequalities. Does not select H by the real Archimedean property, prove the entropy mixture alternative, or assemble the full reader theorem.",
+    "run":  {
+                "started_utc":  "2026-12-09T22:56:25.474292034Z",
+                "finished_utc":  "2026-12-09T22:56:25.862643203Z",
+                "exit_code":  0,
+                "wall_seconds_limit":  28,
+                "memory_bytes":  805306368,
+                "memory_swap_bytes":  0,
+                "threads":  1,
+                "pids_max":  32,
+                "warning_as_error":  true,
+                "lease_released":  true
+            },
+    "log":  "formalizations/Scientific/Inference/FinitePacketRatReader.lean.check.log",
+    "log_sha256":  "4BC8C11C67015469C9989B660FF4165F95722E2FBBFD09BF5790F841CF27CA21"
+}
