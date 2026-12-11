@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{156mm}
+\setlength{\oddsidemargin}{\dimexpr 27mm-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Geometrically frozen refresh registers for finite-state Shannon entropy estimation}
+\author{}
+\date{10 December 2026\\\small Working proof; byline, principal kernel verification, independent review and PDF pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compose the classical finite-memory binomial refresh estimator with rational conditional-entropy factories and independent geometric freezing. The resulting absorbing homogeneous machine does not retain the number of completed trials. With the positive rational disagreement quadrature from our preceding edition, the written upper bound becomes
+\(O(n\varepsilon^{-3}\delta^{-1/2}(1+\log(1/\varepsilon))^2)\)
+allocated states. Its uniform expected ordinary input time is
+\(O(n\varepsilon^{-2}\delta^{-3/2}(1+\log(1/\varepsilon))(1+\log(1/\varepsilon)+\log(1/\delta)))\).
+A multi-stage freezing alternative reduces this time at the cost of a logarithmic phase factor. We prove the comparison by finite-prefix potentials, distinguish exact allocation from envelopes, exhibit regimes in which parity is preferable to quadrature, and give a three-state obstruction to uniform convergence of work-potential residuals. The original BOS risk contract is maintained. This is a written supplement, not a fully kernel-verified or independently reviewed theorem or a priority claim.
+\end{abstract}
+
+\section{Contract and input law}
+The target is the fixed-initial, homogeneous randomized finite-state estimator of Berg, Ordentlich and Shayevitz (BOS) \cite{bos}: one new iid symbol is consumed at every transition, all input-conditioned rows and every state reader are fixed independently of the unknown distribution \(p\), and the error criterion is
+\[
+ \sup_{p\in\Delta_n}\limsup_{t\to\infty}
+ \Prb_p(|\widehat H_t-H(p)|>\varepsilon)\le\delta .
+\]
+We give an ordinary-time uniform finite-horizon upper bound, which implies this criterion. We do not change the protected problem or its status. The known BOS linear lower bound and the upper bound here give the written fixed-tolerance order \(\Theta(n)\) at the registered parameters \(\varepsilon=\delta=1/10\). The lower bound is not claimed as new. For \(n=1\) use the single state with reader zero. Below \(n\ge2,\ 0<\varepsilon,\delta<1\).
+
+Write \(R=\lceil\log_2 n\rceil\). Pad the binary tree with zero-mass leaves and use reverse layers \(r=0,\ldots,R-1\), with \(P_r=2^{R-r-1}\le n2^{-r}\) allocated parents. For each parent \(U\), put \(a_U=p(U)\), and only when \(a_U>0\) put \(q_U=p(U_1)/a_U\). Then \(z_r=\sum_{a_U>0}a_Uh(q_U)\), where \(h\) is binary entropy in bits, satisfies \(\sum_r z_r=H(p)\) by cancellation of the parent and child terms in \(a_Uh(q_U)\). This identity includes zero masses by \(0\log 0=0\).
+
+For a fixed parent, partition the original symbol law into the three masses \(m_*,m_0,m_1\) of rejection, accepted zero and accepted one. Put \(a=m_0+m_1\). Nonnegativity and normalization give \(m_*+a=1\). If \(a=0\), both child masses are zero, and any fixed conditional child coin, for instance \((1,0)\), gives the identities \(a b_i=m_i\). If \(a>0\), put \(b_i=m_i/a\). These coins are normalized and nonnegative. For every reader \(f\) of the three outcomes,
+\[
+ \sum_xp(x)f(\operatorname{mark}(x))
+ =m_* f(*)+a[b_0f(0)+b_1f(1)] .
+\]
+This is an exact finite grouping of the original input law, not an independence assumption about random observation times. On positive parent support, an accepted-step harmonic reader remains harmonic under rejection self-loops. An accepted-work reader \(V_{\rm acc}\) satisfying unit drift becomes the ordinary-work reader \(V_{\rm acc}/a\). Indeed the ordinary expectation is \((1-a)V_{\rm acc}/a+a Q_{\rm acc}(V_{\rm acc}/a)\), so the drift is exactly one at active states. Selection uses a fresh symbol; the \(a\) in the selection mass cancels the inverse in the expected ordinary work.
+
+\section{Recalculation of the three factories}
+We compare the same layer accuracy \(\alpha=1/d\), with \(d=2^k\ge256\), \(K=k+4\), and fixed common schedule parameters. Distinguish the accuracy denominator \(d\) from a pair disagreement probability, denoted \(D(q)=2q(1-q)\). Each trial produces one bit of mean \(\theta_r\) satisfying \(|\theta_r-z_r/2|\le\alpha/2\). Collection phases are charged even if unreachable at a particular law.
+
+\paragraph{Triangular plug-in.}
+Select \(U\) with one symbol and acquire \(m=4d\) accepted child observations. Store the length \(i<m\) and success count \(0\le j\le i\). At the final observation use the fixed coin \(h(j_{\rm final}/m)/2\); the exact coin is allowed by the BOS real-row model. The number of phases and mean ordinary duration are
+\[
+ F_T=1+P(8d^2+2d),\qquad C_T(p)=1+4dP^+,
+\]
+where \(P^+=|\{U:a_U>0\}|\). For \(0<q<1\), if \(Y\) is the accepted empirical fraction from the finite product law, then
+\(h(q)-\E h(Y)=\E D_{\rm KL}(\operatorname{Bern}(Y)\Vert\operatorname{Bern}(q))/\ln2\).
+The inequality \(\ln t\le t-1\) bounds this KL divergence in natural units by \((Y-q)^2/[q(1-q)]\), including endpoints \(Y=0,1\) by continuity. The variance is \(q(1-q)/m\). Thus the half-entropy bias is nonnegative and at most \(1/(2m\ln2)<1/(4d)\); for \(q=0,1\) the bias is zero. The product-law expectation used here is the accepted-step finite product; the grouping and harmonic argument of Section 1 identifies it with the original input law. Conditional future expectations of the remaining accepted bits give the harmonic reader at each triangular state. The accepted-work reader is the number of observations still required.
+
+\paragraph{Rational parity.}
+Let \(a_j=1/((2j-1)2j)\), \(A_d=\sum_{j=1}^d a_j\). With \(x=|1-2q|\), the bit mean is
+\[
+ B_d(q)=\frac{1}{2A_d}\sum_{j=1}^d a_j(1-x^{2j}).
+\]
+Choose the even accepted length \(2j\) with probabilities \(a_j/A_d\) by fixed rational stopping hazards at successive even lengths; keep the parity bit and accepted-length slot. At the final even length stopping is forced. The parity probability after \(2j\) accepted bits is \((1-(1-2q)^{2j})/2\) by the finite product expectation of their signs. The integrated identity
+\(a_j=\int_0^1(1-u)u^{2j-2}du\) and the finite geometric remainder yield
+\[
+ A_\infty=\ln2,\quad A_\infty-A_d=
+ \int_0^1\frac{u^{2d}}{1+u}du\le\frac1{2d+1}.
+\]
+The full weighted expectation with normalization \(\ln2\) is \(h(q)/2\), from twice integrating \(1/(1-x^2)\), or the equivalent resolvent identity below. The truncated normalized mean is no larger than the full mean because \(1-x^{2j}\) is nondecreasing in \(j\). Their difference is at most \((\ln2-A_d)/(2\ln2)<1/(2d)\). These inequalities hold at \(q=0,1,1/2\) (where the parity mean is exact). The finite hazard law has
+\[
+ F_P=1+4dP,\quad L_P=\frac{\sum_{j=1}^d1/(2j-1)}{A_d},
+ \quad C_P(p)=1+P^+ L_P .
+\]
+The proof of the harmonic and accepted-work equations is finite backward recursion over the remaining length and parity, so the real grouping applies even to inputs with zero-mass parents. In particular \(L_P\le2d\).
+
+\paragraph{Disagreement quadrature.}
+For \(0\le u<1\) define
+\[
+ w(u)=\frac1{1+u},\quad
+ g_u(q)=\frac{D(q)}{1-u^2+2u^2D(q)} .
+\]
+The previous rational quadrature edition \cite{quad}, pinned to the preceding commit, proved
+\[
+ \frac{h(q)}2=\frac1{\ln2}\int_0^1w(u)g_u(q)\,du .
+\]
+For completeness, twice integrating \(F''(x)=1/(1-x^2)\), with \(F(0)=F'(0)=0\) and \(F(1)=\ln2\), gives
+\(F(x)=x^2\int_0^1 (1-u)/(1-x^2u^2)du\), and \(h(q)=1-F(x)/\ln2\).
+Since \(w(u)(1-2g_u)=x^2(1-u)/(1-x^2u^2)\), the identity follows, including the endpoints by the displayed integrand and its continuous integral.
+
+At rational \(u<1\), compare disjoint pairs of accepted bits, using three active slots (pair start and two held bits). On disagreement exit with bit one with probability \(\gamma=1/(1+u^2)\), otherwise zero. On agreement exit zero with probability \(\beta=(1-u^2)/(1+u^2)\), otherwise return to pair start. Put \(e=D+(1-D)\beta>0\). Then \(g=D\gamma/e=g_u\), \(L=2/e\). For held bit \(b\), write \(q_1=q,\ q_0=1-q\). The readers
+\(g_b=q_{1-b}\gamma+q_b(1-\beta)g\) and \(L_b=1+q_b(1-\beta)L\)
+satisfy \(\sum_bq_bg_b=g\), \(1+\sum_bq_bL_b=L\). They prove harmonicity and unit accepted-work drift by actual branch enumeration. The exit and continuation probabilities sum to one. At \(q=0,1\) the bit is zero and \(L=2/\beta\); at \(q=1/2\) its mean is \(1/2\). The excluded scale \(u=1\) would give a nonterminating race on a deterministic child: that endpoint cannot simply be admitted as a quadrature node.
+
+Recall the constructive positive rational rule in \cite{quad}: on each interval
+\[
+ I_j=[1-2^{-j},1-2^{-j-1}],\quad 0\le j<K ,
+\]
+use positive rational quadrature exact to degree \(3K\). If \(b_i\) is the scaled positive interval weight at \(u_i\), use \(\omega_i=b_iw(u_i)/W\), \(W=\sum b_iw(u_i)\). Thus \(J\le K(3K+1)\), \(W\ge1/4\). To recheck the approximation, write the interval length as \(\ell=2^{-j-1}\) and its midpoint as \(v=1-3\ell/2\). For \(u\in I_j\),
+\[
+ \left|\frac{x^2(u^2-v^2)}{1-x^2v^2}\right|\le1/3 .
+\]
+The degree-\(K\) geometric expansion in this perturbation gives a polynomial in \(u\) of degree \(2K\), with uniform error at most \(3^{-K}/4\) for \(g_u\) (its initial factor is at most \(1/2\)). Expanding \(w\) about \(v\) gives degree \(K\) and error at most \(3^{-K}/2\). Their product has degree at most \(3K\) and error at most \(3^{-K}\) since \(g\le1/2,\ w\le1,\ |w_{\rm approx}|\le1+3^{-K}/2\). Exact moments and positivity bound the respective integral-versus-quadrature errors by twice the uniform approximation errors times interval length. The omitted tail has length \(2^{-K}\). Consequently
+\[
+ |W-\ln2|\le3^{-K}+2^{-K},\quad
+ \left|\sum_i b_iw(u_i)g_{u_i}-\int_0^1wg_u\right|
+ \le2\cdot3^{-K}+2^{-K}/2 .
+\]
+Division by \(\ln2\ge1/2\), using \(0\le\sum_i\omega_i g_{u_i}\le1/2\), gives the uniform error \(5\cdot3^{-K}+2\cdot2^{-K}\le7\cdot2^{-K}<1/(2d)\).
+For time, \(L\le2/\beta\le4/(1-u)\); on each interval the unnormalized sum of \(b_i w(u_i)L(u_i,q)\) is at most four, since \(1-u_i\ge\ell\). Hence \(L_Q(q)=\sum_i\omega_i L(u_i,q)\le16K\).
+Use the balanced binary scale-selection tree of \cite{quad}, consuming and ignoring one input at each internal branch. Its fixed expected depth is \(D_{\rm sel}\le\lceil\log_2 J\rceil\). The leaf selects a fresh parent. The exact phase allocation and work are
+\[
+ F_Q=(2+3P)J-1,\qquad
+ C_Q(p)=1+D_{\rm sel}+\sum_{a_U>0} L_Q(q_U).
+\]
+For each positive parent the local formulas and ordinary grouping prove the desired bit mean and work. The tree root values are finite weighted averages for harmonic readers and one plus the weighted successor work for work readers. The complete primitive has these laws irrespective of the incoming outer register.
+
+\section{When a route is superior}
+\begin{proposition}[Exact allocation and sufficient time regimes]
+At common \(d,N\), for the three stated literal allocations, parity has strictly fewer phases and strictly lower mean ordinary trial work than the triangular plug-in. Quadrature has fewer phases than parity precisely when \((2+3P)J<2+4dP\). This always holds for \(d\ge1024\), and also for \(d=512,\ P\ge4\). It fails for \(d=256,\ P=1\) for every degree-exact rule with positive weights in the stated dyadic construction. For \(d\ge256\) quadrature has fewer phases and lower mean trial work than the triangular plug-in. In contrast quadrature is strictly slower than parity if every positive parent has a deterministic child. If all positive parents satisfy \(a\le q_U\le1-a\) with a fixed \(0<a\le1/2\), then quadrature is strictly faster whenever
+\[
+ \tfrac12\log_2 d>\frac{1}{a(1-a)}+\lceil\log_2 J\rceil .
+\]
+These comparisons concern the explicit allocations and expected trial durations, not minima over all possible estimators.
+\end{proposition}
+\begin{proof}
+The first comparison follows from \(4d<8d^2+2d\) and \(L_P\le2d<4d\), with \(P^+\ge1\). Compare the displayed phase counts for the exact quadrature/parity condition. For \(k=\log_2 d\ge10\), \(5(k+4)(3(k+4)+1)<4\cdot2^k\); at \(k=10\) the values are 3010 and 4096, and the left increases by a factor less than two at every subsequent step. Since \(2+3P\le5P\), the sufficient result follows. At \(k=9,\ P\ge4\), \(J\le520\) and \((3+2/P)J\le1820<2048\). A positive rule exact to degree \(3K\) on a nondegenerate interval requires at least \(\lceil(3K+1)/2\rceil\) distinct nodes there: otherwise the squared product of linear factors vanishing at all nodes has degree at most \(3K\), zero quadrature and strictly positive integral. Thus at \(d=256,\ K=12,\ J\ge228\), so for \(P=1\), \(F_Q\ge1139>1025=F_P\). For the triangular comparison, \(F_Q\le20P K^2< P(8d^2+2d)+1\) for all powers \(d\ge256\) (check \(k=8\) and double \(d\)). Also \(D_{\rm sel}\le4K,\ L_Q\le16K\), so \(C_Q\le1+20K P^+<1+4dP^+\) in that range.
+
+At deterministic children,
+\[
+ w(u)L(u,q)=\frac1{1-u}+\frac{1-u}{(1+u)^2}.
+\]
+On each interval the first term has a supporting tangent at the midpoint \(v\); positive quadrature with exact degree-one moments therefore gives at least \(\ell/(1-v)=2/3\). Also \(w(u)\le1-u/2\) on \([0,1]\), so exact linear moments give \(W\le3/4\). Hence \(L_Q\ge8K/9\).
+Meanwhile \(A_d\ge1/2\) and \(\sum_{j=1}^d(2j-1)^{-1}\le1+\frac12 H_{d-1}\), where \(H_s=\sum_{j=1}^s1/j\). Thus \(L_P\le3+\ln d\le3+3k/4<8(k+4)/9\) (the bound \(\ln2\le3/4\) follows from the secant bound on \(1/(1+t)\) integrated from 0 to 1). Scale selection only increases \(C_Q\). For the interior regime \(e\ge D(q)\ge2a(1-a)\), hence \(L_Q\le1/[a(1-a)]\); also \(\sum(2j-1)^{-1}\ge H_d/2\ge\ln(d+1)/2\) and \(A_d\le\ln2\), so \(L_P>\frac12\log_2 d\). The displayed sufficient condition and \(P^+\ge1\) prove the strict duration comparison.
+\end{proof}
+
+All three trials use the literal input map; \(q=0,1\) includes a child of zero mass but positive parent mass. For a completely absent parent no inverse is used. As the ratio of child masses changes, the exact comparisons of \(C_P,C_Q\), not their worst-case envelopes, determine the faster route. At the registered \(\varepsilon=1/10\), the conservative grid below starts with \(d_0=2048\), so every layer of the quadrature allocation has fewer phases than parity, but the deterministic-child duration counterexample still applies. In the shared fixed-schedule count, every phase multiplier is the same positive \(N_r B_r\); the phase inequalities then transfer to the allocated whole-machine states whenever they hold layerwise.
+
+Formation cost differs from allocated-state count. The parity hazards are ratios of finite sums of rationals with a common denominator dividing \((2d)!\), of bit length \(O(d\log d)\), hence polynomial formation in \(d\). The previous quadrature proof constructs positive rational weights on a polynomial-size midpoint seed via the shifted-Legendre Gram perturbation, then prunes moment dependencies without leaving the nonnegative cone. With degree \(m=3K\), the seed \(16(m+1)^4\) has entry bit length polynomial in \(m\); Gram denominators divide \(B(2B)^{2m}\); minors have polynomial bit length. In each pruning step an integer null vector on \(m+2\) nodes is obtained by clearing pairwise difference denominators. A common denominator for the weights gains at most the bit length of the limiting positive coordinate per deletion, so the polynomial number of deletions leaves polynomial bit length. This is polynomial formation in \(K\), not a claim that an arbitrary implementation dominates parity in measured wall time. The pruning principle is established prior art \cite{prune}. The triangular exact coin may be a nonrational constant permitted by BOS; for a rational implementation one must separately allocate a rounding tolerance (e.g.\ use a dyadic approximation within \(1/(8d)\) of the fixed half-entropy coin; the half-bias budget remains \(1/(2d)\)). No formation result equates this rounding task to evaluating an unknown \(p\).
+
+\section{Frozen refresh register}
+The following is a composition with the binomial count chain already used by BOS, not a novelty claim for that chain or its coupon-collector estimate. Fix \(N\ge1\). In the proof only, imagine \(N\) zero bits and refresh a uniformly chosen coordinate with a fresh \(\operatorname{Bern}(\theta)\) bit. Store only their sum \(k\in\{0,\ldots,N\}\): a one increases it with probability \((N-k)/N\); a zero decreases it with probability \(k/N\); otherwise keep it. The resulting count transition is denoted \(K_\theta\). The vector started with independent \(\operatorname{Bern}(\theta)\) coordinates remains a product vector at every refresh because the refreshed index is uniform independent of all bits. Consequently its count is binomial. This is a finite product assertion and needs no limiting stationarity theorem.
+
+After each refresh, independently freeze with probability \(\lambda>0\). Let \(C_j\) be the number of coordinates not yet refreshed after \(j\) updates. Couple the all-zero vector to the stationary product vector using the same refresh coordinates and bits. The two counts agree when \(C_j=0\). Define \(W(c)=N\sum_{i=1}^c1/i,\ W(0)=0\). The chance of decreasing \(c>0\) by one is \(c/N\); hence
+\(W(c)-\E[W(C_{j+1})\mid C_j=c]=1\).
+Finite telescoping gives
+\[
+ \sum_{j=0}^{t-1}\Prb(C_j>0)\le NH_N .
+\]
+For any finite update prefix, the probability of first freeze by that prefix but before agreement is bounded by
+\(\lambda\sum_{j=0}^{t-1}\Prb(C_j>0)\le\lambda NH_N\).
+The survival mass of the independent freeze is \((1-\lambda)^t\), and the stationary comparison count has the same binomial law conditional on any positive freeze index. Therefore the frozen exit count has total variation distance at most \(\lambda NH_N\) from \(\operatorname{Bin}(N,\theta)\). To avoid invoking an infinite stopped-process law, the exit distribution is equivalently defined by the following finite linear system. For any event indicator \(f\) on the final count, let
+\[
+ h=K_\theta(\lambda f+(1-\lambda)h).
+\]
+The homogeneous difference equation has only the zero solution by the maximum absolute coordinate inequality. Thus the finite square matrix is invertible. Min/max applied to this system implies \(0\le h\le1\); iteration to \(t\) steps leaves remainder bounded by \((1-\lambda)^t\le1/(1+t\lambda)\). This constructs the same exit law by finite sums and a scalar remainder. Nonnegativity, additivity for disjoint count events and unit total mass follow from the finite linear system (or the vanishing remainder of the finite stopped masses). It is not a supplied terminal-risk function.
+
+There is also a time-efficient variant: require \(L\ge1\) successful freeze coins, keeping a phase index \(s=0,\ldots,L-1\); on a non-final success retain \(k\), increment the phase, and continue refreshing. Set \(\lambda=1/N\). For a specific coordinate put \(b=1-1/N\). During one phase starting with that coordinate untouched, the joint probability of remaining untouched through the success is
+\[
+ \frac{\lambda b}{1-(1-\lambda)b}=\frac{N-1}{2N-1}<\frac12 .
+\]
+Indeed the numerator is the one-step untouched-and-success mass and the continuation multiplier is \((1-\lambda)b\); the finite geometric remainder vanishes. At \(N=1\) the formula is zero. Independent phase transitions multiply this joint probability, so a union bound over the \(N\) coordinates gives an exit-count TV error at most \(N2^{-L}\). This statement can be obtained entirely by \(L\) successive finite resolvent systems, without defining an infinite path law.
+
+\section{Actual ordinary-time compilation}
+Let \(d_0\) be the least power of two with \(132/d_0<\varepsilon\), and put
+\[
+ d_r=d_0 2^{\lfloor r/16\rfloor},\quad
+ K_r=\log_2 d_r+4,\quad
+ c=\min\{j\in\mathbb N:j^2\ge2/\delta\},\quad
+ N_r=4c\,d_r^2(r+1),\quad
+ \eta_r=\frac1{4c^2(r+1)^2}.
+\]
+For single-phase freezing let \(h_N=1+\lceil\log_2N\rceil\) and
+\(\lambda_r=\eta_r/(N_r h_{N_r})\). The inequality \(H_N\le h_N\) follows by grouping the integers in dyadic blocks. For the multi-phase alternative let \(\lambda_r=1/N_r\) and take the least integer \(L_r\ge1\) such that \(2^{L_r}\ge N_r/\eta_r\). In the single-phase construction use \(L_r=1\). All these parameters can be formed by integer comparisons and bit lengths once the tolerance integers are specified. The two choices give TV error at most \(\eta_r\) at each ideal frozen layer.
+
+Store an integer accumulator \(j_r\in[0,r d_r]\), a count \(k\in[0,N_r]\), a freeze-phase index in \([0,L_r-1]\), and a trial phase. Here and below integer intervals include both endpoints. In layer zero set \(j_0=k=s=0\) and enter the primitive root. Each primitive exit bit is directed to one of two update slots. The update consumes and ignores one fresh input and uses the appropriate count-change coin. Then one freeze slot consumes and ignores one fresh input and tosses the fixed freeze coin. On failure return to the primitive root with the updated count; on an intermediate success also advance the freeze index. At a final success set
+\[
+ j'=j_r+\lfloor d_r k/N_r\rfloor,\quad
+ j_{r+1}=(d_{r+1}/d_r)j'
+\]
+and start the next layer with count and freeze phase zero. At the final layer instead enter absorbing output
+\(o=\lfloor d_0 j'/d_r\rfloor\). The bounds \(0\le j'\le(r+1)d_r\) and \(d_r\mid d_{r+1}\) make these assignments exact and in range. The fixed output reader is \(2\min(o,J_*)/d_0\), where \(J_*=\operatorname{bitlength}(n^{d_0/2})-1\). All active readers are zero. Every state consumes one ordinary symbol, even a rejection, a scale coin, an update coin or a freeze coin; every transition requires at most one private binary coin. The count-state changes with probabilities zero at the respective boundaries may be totalized by a self-loop. Other out-of-range branches, if any in an integer implementation, can be totalized to output zero and have no positive reachable history. No stored vector of \(N_r\) bits, no stored refresh index, no trial number, and no free time counter occurs.
+
+The exact Cartesian allocation for this construction, including all unused slots, is
+\[
+ S_{\rm fr}=Rd_0+1+\sum_{r=0}^{R-1}
+ (r d_r+1)(N_r+1)L_r(F_r+3).
+\]
+The three additional phase slots are precisely the two bit-update slots and the freeze slot. The old fixed-schedule allocation for the same primitive is \(Rd_0+1+\sum_r N_r((r+1)N_r+1)F_r\).
+
+\paragraph{Law identification and time.}
+Fix an output event and set its indicator on the absorbing states. Work backwards over layers, and within a layer over the finite freeze-phase indices. Given the reader of the subsequent phase or layer after a success, solve the finite linear system in the preceding section for the current root count reader. Failure returns to the root, and a success uses the already formed next-phase reader. The solution is in \([0,1]\). The freeze-slot reader is the affine mixture of these two readers at the updated count; the update reader is its expectation under the fixed count-change row conditioned on the primitive bit. The primitive reader is the harmonic extension with these two bit-destination values. The actual input grouping in Section 1 and the local factory equations prove harmonicity in every positive-support slot. Hence the ordinary prefix law \(\mu_t=\mu_0Q_p^t\) has \(\mu_t G=G(s_0)\), by finite induction. Its value at \(s_0\) is the event probability \(\nu_p\) of the comparison experiment using the successive frozen count laws, since both constructions use the identical backward finite linear systems. The comparison does not assume iid stopped trial lengths.
+
+For a work reader put \(T_{\rm future}\) equal to the sum of remaining layer work, independent of the count and accumulator. At a root with \(b\) freeze successes still required, use
+\[
+ V_{\rm root}=T_{\rm future}+b(C_r(p)+2)/\lambda_r.
+\]
+At the freeze slot use \(1+\lambda_r V_{b-1}+(1-\lambda_r)V_b\), interpreting \(V_0=T_{\rm future}\). This equals \(V_b-(C_r(p)+1)\). At the bit-update slot use one plus the freeze value; in the primitive phases add the residual accepted/ordinary work to the update value, using the exact primitive work identities. These are nonnegative and finite on the reachable positive support and satisfy \(V={\bf1}_{\rm active}+Q_p V\); output slots have zero work. Therefore for every \(t\ge1\),
+\[
+ \mu_t V+\sum_{j<t}u_j=T(p)
+ =\sum_r L_r(C_r(p)+2)/\lambda_r,\quad
+ t u_t\le T(p)\le T_*,
+\]
+where \(u_t=\mu_t(\mathrm{active})\) is nonincreasing by absorption and \(T_*\) is obtained by the uniform upper bounds on \(C_r\). Harmonic conservation and \(0\le G\le1\) show that the ordinary event agreeing with the output event on all absorbing slots differs in probability from \(\nu_p\) by at most \(u_t\). In particular this applies to the actual error event. At each fixed \(p\) the reachable work values are bounded because the carrier is finite; thus the residual \(\mu_t V\) tends to zero and the sum of the active-prefix masses equals \(T(p)\). No uniform boundedness of these work values over \(p\) is assumed.
+
+\section{Accuracy and complexity}
+For an ideal binomial count of \(N\) independent bits of mean \(\theta\), put \(v=\theta(1-\theta)\). The centered fourth moment of one bit is \(v(1-3v)\); the sum of the centered fourth moments and the six pair terms gives exactly
+\[
+ \E(\sum_{i=1}^N (e_i-\theta))^4=Nv+3N(N-2)v^2 .
+\]
+For \(N\ge2\) this is increasing in \(v\in[0,1/4]\), hence at most \(3N^2/16-N/8\), in particular at most \(N^2/4\). (For \(N=1\) the maximum is \(1/12\).) The pointwise fourth-power indicator inequality gives binomial error probability at most \(4d_r^4/N_r^2=\eta_r\) for deviation greater than \(1/(2d_r)\). The frozen TV comparison adds at most \(\eta_r\). The sharper fourth moment also gives the optional bound \(3d_r^4/N_r^2\); a schedule with \(N_r\) an integer and \(N_r^2\ge12c^2d_r^4(r+1)^2\) suffices for the same \(\eta_r\), but we retain the common explicit schedule above.
+
+By the factory bias, each layer approximates \(z_r/2\) within \(1/d_r\) except with probability at most \(2\eta_r\). A finite union bound gives total failure at most \(1/c^2\le\delta/2\), since \(\sum_{i=1}^{R}1/i^2\le2\). On success, layer rounding plus estimation costs at most \(2\sum_r1/d_r\le64/d_0\) in half-entropy units. Final-grid rounding and rational clipping each cost at most \(1/d_0\) in those units (\(H(p)\le\log_2n\) follows from \(\ln y\le y-1\)); multiplying by two gives error at most \(132/d_0<\varepsilon\). The actual uniform guarantee is consequently
+\[
+ \sup_p\Prb_p(|\widehat H_t-H(p)|>\varepsilon)
+ \le\delta/2+T_*/t,\qquad t\ge1.
+\]
+This proves the claimed original quantifier, including degenerate input laws.
+
+\begin{theorem}[Frozen quadrature upper bounds]
+Put \(K_0=\log_2d_0+4\) and \(B_0=1+\log_2c+\log_2d_0\). The single-phase construction has
+\[
+ S_{\rm fr}=O(nc d_0^3K_0^2),\qquad
+ T_*=O(nc^3d_0^2K_0B_0).
+\]
+The multi-phase construction has
+\[
+ S_{\rm fr}=O(nc d_0^3K_0^2 B_0),\qquad
+ T_*=O(nc d_0^2K_0 B_0).
+\]
+All implicit constants are absolute. Here \(d_0=O(1/\varepsilon)\) and \(c=O(1/\sqrt\delta)\).
+\end{theorem}
+\begin{proof}
+Use \(F_Q+3\le32 P_r K_r^2,\ C_Q+2\le23 K_r P_r\), \(N_r+1\le2N_r\), and \(rd_r+1\le(r+1)d_r\). For single-phase freezing the \(r\)-th summand is bounded by
+\(256 cn d_0^3(r+1)^2 K_r^2 2^{-r+3\lfloor r/16\rfloor}\).
+The reciprocal freeze probability is \(16c^3d_r^2(r+1)^3 h_{N_r}\). Write \(r=16j+i,\ 0\le i<16\); \(K_r=K_0+j\), \(h_{N_r}=O(B_0+j+\log_2(r+1))=O(B_0(1+j))\), since \(N_r=4c d_r^2(r+1)\). The finite layer sums are bounded by absolute geometric-polynomial series: in the state sum there is a factor \(2^{-13j}(j+1)^4\), and in the time sum \(2^{-14j}(j+1)^5\). For the multi-phase case \(L_r=O(B_0(1+j))\), because \(N_r/\eta_r=16c^3d_r^2(r+1)^3\); multiply the state bound by this factor. The expected number of refreshes is \(N_rL_r\), giving the time bound by the same summation. The output count is \(O(nd_0)\). This proves all envelopes.
+\end{proof}
+
+For the same \(N_r\) the single-phase state ratio relative to the old fixed schedule is at most
+\[
+ \frac{(r d_r+1)(N_r+1)(F_r+3)}
+ {N_r((r+1)N_r+1)F_r}
+ \le\frac{8d_r}{N_r}<1 .
+\]
+With \(L_r\) phases the bound is \(8L_r d_r/N_r\), sufficient for strict reduction whenever it is below one. This comparison fixes the same sample and confidence schedule; different optimized schedules must use their actual state counts. The single-phase mean duration ratio is
+\((C_r+2)/(\lambda_r N_r C_r)\ge h_{N_r}/\eta_r\). Thus it buys space at a real time cost. The multi-phase mean duration relative to single-phase is \(L_r\eta_r/h_{N_r}\). For either freeze mechanism, attempting to set immediate freezing without a mixing budget is invalid: after one refresh the zero-start count is at most one, unlike a binomial count with, for example, parameter \(1/2\) and large \(N\).
+
+The fourth-moment schedule deliberately avoids exponential concentration. A separate Hoeffding variant can take \(\ell=\lceil\log_2(1/\delta)\rceil,\ \delta'=2^{-\ell}\), \(N_r=2d_r^2(\ell+r+4)\), \(\eta_r=\delta'/(8(r+1)^2)\). The binomial tail at deviation \(1/(2d_r)\) is at most \(2\exp[-N_r/(2d_r^2)]\le\delta'2^{-r-3}\); its sum is at most \(\delta'/4\), as is the sum of the freeze errors. With \(A=1+\ell,\ B=1+\log_2d_0+\ell\), the single-phase state/time bounds are \(O(n A d_0^3K_0^2)\) and \(O(n\delta^{-1} A d_0^2K_0B)\), and the multi-phase bounds are \(O(n A d_0^3K_0^2B)\) and \(O(n A d_0^2K_0B)\). These are alternative sufficient schedules, not matching lower bounds in the tolerance parameters.
+
+\section{Conditional and terminal stability}
+For \(q\in(0,1)\), let \(l=\ln(q/(1-q))\), \(x=|1-2q|\). Differentiating gives
+\[
+ |dg_u/dl|=\frac{x(1-u^2)(1-x^2)}{2(1-u^2x^2)^2}\le\frac12
+\]
+since the denominator factor \(1-u^2x^2\) is at least each numerator factor \(1-u^2,\ 1-x^2\). The weighted average preserves this bound. This is conditional log-odds stability, not uniform Lipschitz continuity under additive perturbation of unconditioned masses at rare parents. For the latter, \(|g'_u(q)|\le2/(1-u)\); the dyadic weights give \(\sum_i\omega_i/(1-u_i)\le4K\) as in the duration calculation. Therefore for \(G_K(q)=\sum_i\omega_i g_{u_i}(q)\), \(|G_K'|\le8K\) and \(0\le G_K\le1/2\). The perspective \((a+b)G_K(b/(a+b))\), extended by zero at the origin, has both partial derivatives bounded in absolute value by \(1/2+8K\) on positive mass. Integrating along the mass segment and using continuity at the origin gives
+\(|\theta_r(p)-\theta_r(p')|\le(1+16K_r)\operatorname{TV}(p,p')\).
+The bound includes zero parent masses.
+
+For frozen count stability there is a stronger terminal coupling than counting every refresh until freeze. Use common coordinate choices and freeze coins in a finite prefix for two laws with bit parameters \(\theta,\theta'\). Conditional on those choices and on a freeze index, only the last assigned bit at each refreshed coordinate matters, at most \(N\) independent bit comparisons. Couple these with discrepancy probability \(|\theta-\theta'|\) per bit. Untouched coordinates start equal. The frozen count TV bound is therefore at most \(N|\theta-\theta'|\), independently of the expected freeze duration. The finite prefix that has not frozen contributes at most its survival mass, which tends to zero for either mechanism. Compose this coupling layer by layer and apply the deterministic reader:
+\[
+ \operatorname{TV}(\nu_p,\nu_{p'})
+ \le\min\left(1,\sum_r N_r(1+16K_r)\operatorname{TV}(p,p')\right).
+\]
+For actual ordinary time the finite-prefix identification gives the same bound plus \(2T_*/t\). No non-iid guarantee is asserted.
+
+\section{A live-source obstruction to uniform work convergence}
+Goodman's recent preprint \cite{goodman} examines the distinction between local harmonic identities and integrable martingale claims on countable chains. Its continuous-time and unbounded-state model is not BOS; the following finite family is a distinct elementary transfer of the warning about uniformity.
+
+Consider a deterministic three-state binary-input machine with start \(s\), active waiting state \(a\), and absorbing output \(o\). On input one, \(s\) goes to \(a\) and \(a\) to \(o\); on zero, \(s\) goes to \(o\) and \(a\) stays. For the iid parameter \(p>0\), the work reader
+\(V(o)=0,\ V(a)=1/p,\ V(s)=2\)
+satisfies unit drift. For \(p=0\) the waiting state is unreachable and the starting work is one. For every \(t\ge1\) and \(0<p\le1\),
+\[
+ u_t=p(1-p)^{t-1},\qquad
+ \mu_tV=(1-p)^{t-1}.
+\]
+Thus the initial mean work is uniformly at most two and \(u_t\le2/t\) uniformly, but \(\sup_{p>0}\mu_tV=1\) for every \(t\ge1\). Even \(p=1/t\) for \(t\ge2\) gives a nonvanishing limiting residual. At each fixed \(p>0\) the residual tends to zero. This falsifies uniform passage of the residual to zero solely from a uniform mean-work bound. It does not falsify the uniform risk theorem because the harmonic event reader is bounded by one, so its error residual is at most \(u_t\), not \(\mu_tV\).
+
+There is also an exact transfer to the gauge-optimal Poisson question in CSP-0028 \cite{poisson}: for \(p>0\) the only terminal class is \(o\); the harmonic space consists of constants, because the two active states reach \(o\) almost surely. With reader \(g={\bf1}_{\rm active}\) and harmonic value zero, every solution of \((I-Q_p)h=g\) is the displayed work potential plus a constant. Its minimum oscillation over the full solution space is \(\max(2,1/p)\), divergent as \(p\downarrow0\), despite the uniform initial work bound. Hence one cannot generally replace a law-dependent Poisson oscillation by a uniform constant from the starting work alone. In CSP-0028 the new frozen entropy estimator also supplies the written upper transfer: for a fixed positive entropy gap \(\Delta\), use accuracy less than \(\Delta/2\) and threshold at \(\alpha\log_2 n-\Delta/2\). The resulting binary reader on the same state set distinguishes the two promises with the corresponding ordinary-time risk, without changing its lower-bound proof.
+
+The deterministic uniformity problem CSP-0033 has a different Cesaro contract and forbids private randomness. Neither the refresh coin nor the geometric phase count can be silently imported as a deterministic transition. The serial-likelihood manuscript \cite{serial} explicitly charges its input-derived fair-bit extraction; its mean duration \(1/[\alpha(1-\alpha)]\) can be unbounded over alternatives. The finite Poisson obstruction reinforces the need to retain pointwise temporal reasoning in that contract. No joint-order improvement for CSP-0033 is claimed.
+
+\section{Verification and priority boundary}
+The preceding quadrature edition at commit
+\texttt{6eafe36b2ab1071741b81e826f2efa1647fdbe00}
+and all earlier Lean receipts remain unchanged. The new manuscript is written mathematics; the full frozen hierarchy, entropy inequalities and real probability instantiation have not passed the Lean kernel. A separate staged replay formed dependency proof artifacts under the original resource cap (exit zero, no new declarations credited), followed by an isolated Real adapter check with the same cap (exit 124, no new axiom report). Both owned leases were released after observed completion. This excludes dependency re-elaboration as the sole explanation for the timeout, but does not locate the exact remaining import/elaboration cost. The ordered-weight candidate accompanying this edition aims to discharge the three mass equations from elementary order/inverse laws without Mathlib imports; it is unverified, and a concrete real instance still requires checking. The new freeze count is not covered by the earlier finite primitive receipts. PDF and independent conflict-declared review remain pending. BOS already gives the refresh chain and coupon-collector analysis; positive moment pruning is classical and has recent computational developments. The particular composition, comparisons and finite counterexample above are submitted for adversarial examination, without claiming exhaustive priority.
+\begin{thebibliography}{9}
+\bibitem{bos} T. Berg, O. Ordentlich, O. Shayevitz, \emph{Memory Complexity of Estimating Entropy and Mutual Information}, IEEE TIT 71(5), 3334--3349, 2025, arXiv:2406.06312v3, Sections III-C, IV-D and VII.
+\bibitem{quad} \emph{Positive rational quadrature and three-state disagreement races for finite-state entropy estimation}, preceding repository edition, 10 December 2026, commit 6eafe36b2ab1071741b81e826f2efa1647fdbe00. Human-directed AI-assisted working proof.
+\bibitem{prune} F. B\v{e}l\'ik, J. Chan, A. Narayan, \emph{Efficient and robust Carath\'eodory--Steinitz pruning of positive discrete measures}, arXiv:2510.14916v1, 16 October 2025, Section 2.3.
+\bibitem{goodman} J. Goodman, \emph{Simple pure-jump strict local martingales from continuous-time Markov chains}, arXiv:2612.14129v1, 9 December 2026, Section 2.
+\bibitem{poisson} \emph{Dual certificates for the gauge-optimal harmonic--Poisson span}, repository working supplement, 10 December 2026, pinned public main fb0f781fb393d67ac616ec861818fa0db54790d1, Sections 1--2.
+\bibitem{serial} \emph{Deterministic weighted ratio uniformity}, repository working supplement, Section 9, pinned public main fb0f781fb393d67ac616ec861818fa0db54790d1.
+\end{thebibliography}
+\end{document}

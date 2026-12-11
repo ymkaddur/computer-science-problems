@@ -2491,6 +2491,17 @@
                                             "scope":  "Theorem 1 upper construction, allocated state inventory, iid stopping-time primitive, ordinary-time guarantee and threshold conversion for CSP-0028; excludes the lower argument, end-to-end Lean formalization and exhaustive priority clearance.",
                                             "outcome":  "FAVORABLE_SCOPED",
                                             "exact_commit":  "a0410b904b6907afda614ceda15d7a2fbc164e7e"
+                                        },
+                                        {
+                                            "responses":  [],
+                                            "source_file":  "peer_review/csp0008_g7_c6_frozen_and_c7_block_review.md",
+                                            "reviewer":  "Researcher B7 (AI-assisted cross-identity reviewer)",
+                                            "role":  "Written mathematical reconstruction of C6 geometric freezing and C7 literal block estimator",
+                                            "date":  "2026-12-11",
+                                            "objections":  "No mathematical obstruction found within the enumerated proof chain. B7 authored the face-continuity result; that component is not independently reviewed here. Principal kernel verification, independent human review and exhaustive priority remain outstanding.",
+                                            "scope":  "C6 geometric-freeze main.tex blob dbcbea0d6651a1e4fe3d16319ef98d38355d9572, constructive quadrature dependency blob 24caf29d1260cc622666125f22749bf9a0d43734 sections 1-3, and C7 weighted-transfer main.tex blob 43a9508655082ff1c537890cc46872dc5fb52a5b at commit 95adc4545a28856b6846f8219f9263464673f81f. Separate source-only editions; no new matching PDF or status promotion.",
+                                            "outcome":  "FAVORABLE_SCOPED",
+                                            "exact_commit":  "aec6793d30aeebcb81bac97fffbbcd6f7c925ce5"
                                         }
                                     ],
                         "sources":  [

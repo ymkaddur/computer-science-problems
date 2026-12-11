@@ -1,0 +1,6 @@
+FiniteOrdinaryClock.lean text eol=lf
+FiniteOrderedMassAdapter.lean text eol=lf
+RatOrderedMassInstance.lean text eol=lf
+RealOrderedMassInstance.lean text eol=lf
+FiniteFreezeCarrier.lean text eol=lf
+FiniteEventMonotonicity.lean text eol=lf

@@ -1,0 +1,104 @@
+owned_lease_acquired=true
+cgroup_memory_max=805306368 memory_swap_max=0 pids_max=32 cpu_quota=100000/100000
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0a4de2a9edfe9bc31514c985925700539bfcc80bed07d2584dfdaba91e46a002  FiniteTraceKernel.lean
+ca908a1b23471cbb9aee9aa803a2713503025ecaa7f2f56405779ceb6c49b7ce  LiteralStateBOS.lean
+17eb4a572e38f657c0f65dd18b6d7d8651b51d8b27dd31f526308a8b44868b86  ConcreteScheduleRisk.lean
+09483cb5b0a5003d992a9d7a856792a4b52fc1c78dc465ed81a5ffd7f4fb5884  ShannonIntegratedBridge.lean
+36a26e7467d4a51787cbdb6b08550b10ed552b3c0605bb2c06b6e5e259ba2a8d  FiniteOrdinaryClock.lean
+9e62e4834df9ff88e6c8ed81ad42bdb9d8dbc98e50dd9b92a9d04e5c7d81d7e9  FiniteParityFactory.lean
+48a83218ea2ac6e4dc6795d33d2adf3cabe1d0ed06e00b8c8c0310d847a0eac7  FiniteMarkedParityBridge.lean
+'ReverseHierarchicalEntropy.FiniteTraceKernel.trialRunSelectedSegments_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteTraceKernel.completeTrialLaw_normalized' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteTraceKernel.pathMass_eq_scheduled' does not depend on any axioms
+'ReverseHierarchicalEntropy.FiniteTraceKernel.remainingTrials_same_layer' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteTraceKernel.ordinaryRisk_scaled' does not depend on any axioms
+'ReverseHierarchicalEntropy.FiniteTraceKernel.eventuallyAtMost_of_terminal_and_tail' does not depend on any axioms
+'ReverseHierarchicalEntropy.LiteralStateBOS.codeDecode_encode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.LiteralStateBOS.triangularSize_closed' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.LiteralStateBOS.codeCard_hierarchyCode' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.LiteralStateBOS.liftBinaryStep_simulation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.LiteralStateBOS.compileBinaryBOS_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ConcreteScheduleRisk.concreteHierarchyCardinality' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.ConcreteScheduleRisk.finishTrial_preserves_valid' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.ConcreteScheduleRisk.concreteRemainingBudget_layer_boundary' depends on axioms: [propext,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ConcreteScheduleRisk.geometricPrefix_with_tail' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.ConcreteScheduleRisk.firstHitPrefix_with_rejection_tail' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.ConcreteScheduleRisk.uniformEventuallyAtMost_of_terminal_and_tail' does not depend on any axioms
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.paddedParentIndexNat_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.paddedAccepts_selected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.paddedSelectedSegments_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.paddedCompleteTrialLaw_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.codeCard_directHierarchyCode' depends on axioms: [propext,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.directActiveStep_select' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.directActiveStep_reject' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.directActiveStep_accept_before_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.directShannonBOS_stateCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.directShannonBOS_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.analyticCertificate_implies_uniform_ordinary_time' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.directAdapter_machine_stateCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.ShannonIntegratedBridge.directAdapter_implies_uniform_actual_machine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrdinaryClock.expectation_bind' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteOrdinaryClock.supported_bind' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrdinaryClock.horizon_harmonic' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrdinaryClock.horizon_work_balance' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrdinaryClock.expectation_mono_on_support' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteOrdinaryClock.horizon_work_upper' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrdinaryClock.horizon_harmonic_interval' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrdinaryClock.repeat_le_horizonCost' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteOrdinaryClock.shannonOrdinaryLaw_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteParityFactory.accepted_harmonic' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteParityFactory.parity_horizon_harmonic' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteParityFactory.accepted_work_balance' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteParityFactory.ordinary_unit_work_balance' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteParityFactory.parity_horizon_work_balance' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteParityFactory.parityLayerCard' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteMarkedParityBridge.expectAtoms_marked' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteMarkedParityBridge.markWeights_normalized' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteMarkedParityBridge.markWeights_nonnegative' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteMarkedParityBridge.actualRow_expectation' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteMarkedParityBridge.compiledParity_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteMarkedParityBridge.compiledRow_expectation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteMarkedParityBridge.compiledParity_horizon_harmonic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+observed_exit_code=0
+own_lease_released_after_observed_exit=true

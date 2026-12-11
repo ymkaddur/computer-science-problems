@@ -1,0 +1,42 @@
+{
+    "edition":  "20261210_parity_factory",
+    "status":  [
+                   "WORKING_PROOF",
+                   "PDF_PENDING",
+                   "PRINCIPAL_KERNEL_CHECK_PENDING",
+                   "INDEPENDENT_REVIEW_PENDING",
+                   "PRIORITY_PENDING"
+               ],
+    "scope":  "Original BOS Shannon model; rational parity machine and written real adapter of previous plug-in machine",
+    "parent_commit":  "7a52d1531d174efc69a6823a5d64ae19b291db9b",
+    "previous_receipt":  "G5-C5-CSP0008-KERNEL-0005 (inherited only)",
+    "new_kernel_run":  false,
+    "pdf_built":  false,
+    "canonical_records_modified":  false,
+    "files":  [
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_parity_factory/main.tex",
+                      "git_blob":  "d63e9a7cd0639bff243f92640b03c19ab627ef58",
+                      "bytes":  29362,
+                      "sha256":  "f5fe2936b3bdbc2215a880718ee0d5261d2051f653304ba62005e4c7d56539de"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_parity_factory/references.bib",
+                      "git_blob":  "27434ebec1f7839ea0fb936fb5b4b2d4074808d7",
+                      "bytes":  1262,
+                      "sha256":  "ee6bac29ae7bc9d46e6f87ca335c9d0886cb6f616b64ca991f700e26ecef32f0"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_parity_factory/README.md",
+                      "git_blob":  "5eda8f75af6e3ad302dfb8d0656a69770b7fcc74",
+                      "bytes":  1484,
+                      "sha256":  "d3b2d4be7d16a45544f64ce7351cf8c5aad5561a45434dcda8904f71e8cbb9ac"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_parity_factory/.gitattributes",
+                      "git_blob":  "bfb5b0eadca0a998ba9786f15dc4bb64ea4d2aa2",
+                      "bytes":  72,
+                      "sha256":  "4a1222af1ea0b69e497bcbd9ac678774e6113c04c43b3b4689f80c29f8c1f8be"
+                  }
+              ]
+}
