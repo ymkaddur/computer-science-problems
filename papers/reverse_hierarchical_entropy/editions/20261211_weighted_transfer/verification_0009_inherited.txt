@@ -1,0 +1,66 @@
+b8f45271bcf4b530e488d6144ef0fd7544ebd1f9ab6cc11dd1166ff2de9d915f FiniteOrderedMassAdapter.lean
+4f392e5071d17fcf0256f9f2a7a5dbdce46dc6dd524847bdada87a4b31dd8529 RatOrderedMassInstance.lean
+d6a1924b1e1e5bfbad2946ad7bdc01ca2b75906981f943373151de2ba38bf35e RealOrderedMassInstance.lean
+36084f787321e92bbf7359cb5a9ca4813cddb3685500d07d6854d0f00206fa50 FiniteFreezeCarrier.lean
+8b929ce7d021d9c419ec10f8d6d129146dece6f76b74e1bfbaf8f9332dc1ae62 FiniteEventMonotonicity.lean
+ M formalizations/reverse_hierarchical_entropy/.gitattributes
+ M formalizations/reverse_hierarchical_entropy/FiniteEventMonotonicity.lean
+ M formalizations/reverse_hierarchical_entropy/FiniteFreezeCarrier.lean
+ M formalizations/reverse_hierarchical_entropy/FiniteOrderedMassAdapter.lean
+ M formalizations/reverse_hierarchical_entropy/RatOrderedMassInstance.lean
+ M formalizations/reverse_hierarchical_entropy/RealOrderedMassInstance.lean
+owned_lease_acquired=true
+cgroup_memory_max=805306368 memory_swap_max=0 pids_max=32 cpu_quota=100000/100000
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+FiniteTraceKernel.lean: OK
+FiniteTraceKernel.olean: OK
+LiteralStateBOS.lean: OK
+LiteralStateBOS.olean: OK
+ConcreteScheduleRisk.lean: OK
+ConcreteScheduleRisk.olean: OK
+ShannonIntegratedBridge.lean: OK
+ShannonIntegratedBridge.olean: OK
+FiniteOrdinaryClock.lean: OK
+FiniteOrdinaryClock.olean: OK
+FiniteParityFactory.lean: OK
+FiniteParityFactory.olean: OK
+FiniteMarkedParityBridge.lean: OK
+FiniteMarkedParityBridge.olean: OK
+36084f787321e92bbf7359cb5a9ca4813cddb3685500d07d6854d0f00206fa50  FiniteFreezeCarrier.lean
+'ReverseHierarchicalEntropy.FiniteFreezeCarrier.freezeLayerCard' depends on axioms: [propext, Quot.sound]
+'ReverseHierarchicalEntropy.FiniteFreezeCarrier.parityFreezeLayerCard' depends on axioms: [propext, Quot.sound]
+8b929ce7d021d9c419ec10f8d6d129146dece6f76b74e1bfbaf8f9332dc1ae62  FiniteEventMonotonicity.lean
+'ReverseHierarchicalEntropy.FiniteEventMonotonicity.indicator_le_of_imp' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteEventMonotonicity.eventMass_mono' depends on axioms: [propext]
+b8f45271bcf4b530e488d6144ef0fd7544ebd1f9ab6cc11dd1166ff2de9d915f  FiniteOrderedMassAdapter.lean
+'ReverseHierarchicalEntropy.FiniteOrderedMassAdapter.zero_children' does not depend on any axioms
+'ReverseHierarchicalEntropy.FiniteOrderedMassAdapter.child_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrderedMassAdapter.child_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrderedMassAdapter.lawHit_nonnegative' depends on axioms: [propext]
+'ReverseHierarchicalEntropy.FiniteOrderedMassAdapter.lawChild_nonnegative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrderedMassAdapter.actualRow_factorized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrderedMassAdapter.actualRow_unit_work' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.FiniteOrderedMassAdapter.actualCompiled_harmonic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+4f392e5071d17fcf0256f9f2a7a5dbdce46dc6dd524847bdada87a4b31dd8529  RatOrderedMassInstance.lean
+'ReverseHierarchicalEntropy.RatOrderedMassInstance.ratWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseHierarchicalEntropy.RatOrderedMassInstance.ratOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseHierarchicalEntropy.RatOrderedMassInstance.ratInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReverseHierarchicalEntropy.RatOrderedMassInstance.rat_actualRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+observed_exit_code=0
+own_lease_released_after_observed_exit=true
