@@ -19,6 +19,11 @@ The second revision replaces the full occupation chart by a harmonic reader fibr
 - [Kernel-checked ordered elimination](../../formalizations/Scientific/Inference/CSP0028OrderedElimination.lean)
 - [Kernel-checked grounded certificate formation](../../formalizations/Scientific/Inference/CSP0028GroundedPacket.lean)
 - [Scoped kernel receipt](../../formalizations/Scientific/Inference/CSP0028OrderedElimination.receipt.json)
+- [Kernel-checked ordinary-time drift](../../formalizations/Scientific/Inference/CSP0028RealCompatibleDrift.lean)
+- [Kernel-checked harmonic comparison](../../formalizations/Scientific/Inference/CSP0028HarmonicComparison.lean)
+- [Kernel-checked symbol mixture and transfer](../../formalizations/Scientific/Inference/CSP0028SymbolMixture.lean)
+- [Composition receipt and real-adapter attempt boundary](../../formalizations/Scientific/Inference/CSP0028SymbolMixture.receipt.json)
+- [Real adapter candidate (not verified)](../../formalizations/Scientific/Inference/CSP0028RealOrderBridge.lean)
 - [Earlier harmonic–Poisson repository proof](../../research_programs/constructive_resource_elimination/harmonic_poisson_reader_certificate.md)
 
-Manual exact checks are included in the paper. Lean verified the two listed generic ordered-field modules with no sorryAx; the earlier rational drift candidate and the full entropy and real-model composition are not certified. LaTeX was not built; no new PDF exists. Independent mathematical review, exact real-model kernel linkage, and priority adjudication are pending. Canonical registration is pending the authorized registry maintainer.
+Manual exact checks are included in the paper. Lean verified five generic ordered-field modules with no sorryAx, ending at symbol_chart_gap_false. This forms both certificates and the target grounding from the reference grounding; scalar interfaces, reference graph formation, support-count witness, entropy and risk cutoffs remain premises or separate proof obligations. The real adapter and full upper/lower theorem are not kernel certified. LaTeX was not built; no new PDF exists. Independent mathematical review, exact real-model kernel linkage, and priority adjudication are pending. Canonical registration is pending the authorized registry maintainer.
