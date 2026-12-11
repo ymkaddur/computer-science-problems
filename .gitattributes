@@ -17,3 +17,7 @@ formalizations/reverse_hierarchical_entropy/FiniteTraceKernel.lean text eol=lf
 formalizations/reverse_hierarchical_entropy/LiteralStateBOS.lean text eol=lf
 formalizations/reverse_hierarchical_entropy/ConcreteScheduleRisk.lean text eol=lf
 formalizations/reverse_hierarchical_entropy/ShannonIntegratedBridge.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteActivePerturbation.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteActiveBlock.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteParityBlockCompiler.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteSerialHarmonic.lean text eol=lf
