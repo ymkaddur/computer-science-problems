@@ -1,0 +1,92 @@
+{
+  "status": "KERNEL_VERIFIED_GENERIC_ORDERED_FIELD_SYMBOL_CHART_TO_ORDINARY_TIME_CONTRADICTION",
+  "lean": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "depends_on_receipt": "CSP0028OrderedElimination.receipt.json",
+  "limits": {
+    "memory_bytes": 805306368,
+    "swap_bytes": 0,
+    "cpu_quota": "100000/100000",
+    "threads": 1,
+    "pids": 32,
+    "runtime_max_seconds": 27,
+    "stop_grace_seconds": 1
+  },
+  "checks": [
+    {
+      "module": "CSP0028RealCompatibleDrift",
+      "source_sha256": "140002a66d529a1fedc8a6dff569fdf6e5fd13ff488a8aa6ab2450d5b85c81fb",
+      "log_sha256": "9861a6467704b97a9eb6dcba6a8e3d90267ede09d97cce494fdda504102a3998",
+      "started_utc": "2026-12-10T13:02:23.825059217Z",
+      "finished_utc": "2026-12-10T13:02:30.305843537Z",
+      "exit_code": 0,
+      "declarations": [
+        "trajectory_probability",
+        "harmonic_conserved",
+        "poisson_step",
+        "dot_interval",
+        "descent_window",
+        "bounded_descent_false",
+        "ordinary_gap_false",
+        "grounded_reader_gap_false"
+      ]
+    },
+    {
+      "module": "CSP0028HarmonicComparison",
+      "source_sha256": "46f44a18baf2cad4c0e02add65219f7c8500683d1b78a025dd11f9234b1bd5bc",
+      "log_sha256": "1bfbf06617dc595fb4ae84a5968cbd2efa5e3b595b26aa7185cb89473195e0e9",
+      "started_utc": "2026-12-10T13:06:34.198145506Z",
+      "finished_utc": "2026-12-10T13:06:39.959207654Z",
+      "exit_code": 0,
+      "declarations": [
+        "stationary_chart",
+        "constant_reader_mean",
+        "reader_mean",
+        "subharmonic_comparison",
+        "reference_chart_gap_false"
+      ]
+    },
+    {
+      "module": "CSP0028SymbolMixture",
+      "source_sha256": "35e9a1330a9b5238bea35bb5d0d66389fcea9890c48d68d0318cf60d51487424",
+      "log_sha256": "92ca48bc8f91d21a787550b748b27f9c93a7b8ee6597a1f6050236e4ae9e4627",
+      "started_utc": "2026-12-10T13:15:07.075447072Z",
+      "finished_utc": "2026-12-11T07:15:36.996902568Z",
+      "exit_code": 0,
+      "lease_released": true,
+      "timing_note": "The completion timestamp spans a connector outage. This is not a measurement of Lean runtime. The log shows cgroup limits and observed successful exit; no resource peak inferred.",
+      "declarations": [
+        "col_mix",
+        "row_mix",
+        "mix_pos_iff",
+        "transfer_grounding",
+        "symbol_chart_gap_false"
+      ]
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorryAx_absent": true,
+  "scope": "The generic finite algebra, scalar ArchOrder and PositiveDichotomy interfaces, reference grounding certificate, actual symbol-conditioned feature comparisons, and eventual ordinary-time reader gap. Concrete real instance, graph formation, sparse witness, original scalar limsup, Shannon entropy and upper theorem remain outside the checked scope.",
+  "real_attempts": [
+    {
+      "source_sha256": "0ce1ae53f3a38361615a8dc00f6a21e08522e76b25434f43a95b34e71a5e729b",
+      "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "log_sha256": "34b99c7d67346c1aef9a39fdafc69f7c7ea0e3a2ace533b864bf532d562cf8f5",
+      "inner_exit": 1,
+      "outer_exit": 76,
+      "scope": "No real declaration printed; lease later released after command exit and observed stopped distribution."
+    },
+    {
+      "log_sha256": "adb7e2c27adaf282379e1d9e54f014fbf53e36d3fed24dca297a420225c9e5a0",
+      "exit_code": 65,
+      "scope": "Retained temporary dependencies unavailable; no real check."
+    }
+  ],
+  "review": "Independent review pending."
+}
