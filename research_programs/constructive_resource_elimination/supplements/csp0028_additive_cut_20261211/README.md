@@ -1,0 +1,14 @@
+# Additive finite cut proof source candidates (NOT_RUN)
+
+These source-only files belong to the companion written proof [Additive cut expansion and rational boundary reduction](../../csp0028_additive_cut_rational_boundary_20261211.md). Stage the files at the corresponding `Scientific/Inference` module paths when the exact dependencies are available. They are intentionally outside the principal build.
+
+* `CSP0028FiniteThresholdGrowth.lean`: finite Boolean cover counting and the growth argument, Init only.
+* `CSP0028RealThresholdPrefix.lean`: concrete real candidate for `real_padded_reader_bound`. It reuses `CSP0028FinitePrefixCut` from revision `9f5353543d722bdf5900278d7267ad3e5390fce8` and its actual residual and single-cut balance, proves list partition transfer, constructs the cut-crossing witness from positive paths, lower bounds its flow, grows thresholds by finite induction, and transfers the coordinate bound to both signs of the reader comparison. It assumes a reference stationary row, positive path data and a positive edge-flow floor with scalar slack, not the desired reader comparison or an actual stationary row of the tested real matrix.
+
+The generic inherited modules are pinned to exact PR 51 head `0cdb890ad72d4900fb2e1c3805e1f700966316af`. They are not integrated into this branch's main build. See the [previous candidate supplement](../csp0028_finite_cut_20261211/README.md) for the existing receipt scope.
+
+The mathematical proof discharges reference formation, minimum-flow existence, graph reachability, rational approximation, rational bracket, entropy and risk; these remain formal obligations outside the current declarations. The direct real adapter still requires actual elaboration under the pinned Mathlib environment; the first import and all tactics remain untested. No new kernel receipt or axiom report is asserted. The earlier failed adapter and prior 29 generic checked declarations are preserved. No replay or broader imports were executed. Shared lease initially held by another role; subsequently no running WSL distribution or native Lean command was observed. No new environment was started.
+
+A successful check of `real_padded_reader_bound` would be a concrete real finite reader comparison, not the complete entropy theorem or the rational-to-real comparator cast. The irreducible ordinary-window branch uses the corresponding telescoped Cesaro row written in the manuscript; its formal carrier and the rational bisection witness are subsequent targets.
+
+Section 3 of the manuscript also proves a smaller alternative formal dependency: choose a second rational approximation only after fixing the finite horizon, and transfer back using the finite row-norm estimate (8). This permits the cut/growth comparison itself to be rational, while the actual entropy and risk remain real. That route is a written theorem, not an already elaborated rational adapter.
