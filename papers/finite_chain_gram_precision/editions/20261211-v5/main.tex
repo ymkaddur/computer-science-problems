@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\val}{\operatorname{v}}
+\newcommand{\Hh}{H_2}
+\title{Integral isotropic peeling and a scale-count parameter for finite-chain Gram width}
+\author{Byline pending}
+\date{11 December 2026 --- working paper, edition 5}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a finite commutative chain ring of mixed dyadic characteristic have residue size \(q\), ramification \(e=\val(2)\), and length \(L\). We prove a representation-preserving integral hyperbolic peeling lemma, valid even for imprimitive representations and unequal scales, by saturating an isotropic span, avoiding one exceptional residual line, and eliminating a minimal-valuation pairing. Combined with the actual-core extraction and bounded-dimensional algorithm of edition 4, this gives fixed-parameter exact Gram decision and construction in the number of distinct positive Smith exponents, rather than their total multiplicity, at any fixed excess width. The algorithm for \(L\ge 2e+1\) uses only the input ring and its quotients. The proof uses the structural existence of a characteristic-zero complete DVR and elementary algebra, without the dyadic integral representation or isometry classification theorems. A bounded compatible finite extension handles shorter rings. A second proof works wholly over the finite ring under an explicit precision margin and gives FPT in the maximum Smith exponent in that sector, without structural DVR existence. An odd unimodular binary form shows why the final scaled hyperbolic plane cannot in general be peeled. This is a written, author-side working result; independent review, priority, formalization, and PDF remain pending.
+\end{abstract}
+
+\section{Contract and inherited ingredients}
+The target is CSP-0019: for symmetric \(A\in R^{N\times N}\), determine the least \(m\ge0\) such that \(XX^t=A\) and construct \(X\), or report nonexistence. A zero matrix has width zero. Write \(r\) for the number of nonzero Smith elementary divisors, \(t\) for the number of distinct strictly positive exponents among these, \(d\) for their total multiplicity, and \(\delta=m-r\). The lower bound \(m\ge r\) follows from the generator bound for submodules of \(R^m\) by Smith elimination. Assume the effective arithmetic contract of \cite{v4}: ring operations, equality, valuations, unit inversion, promised ideal preimages and formation of residue representatives cost polynomial bit time in \(L\) and input encoding length \(J\), with parameter factors allowed. Complete promised operation tables can be charged \(O(|R|^2+L|R|)\) accesses for formation, including reading them. We make no promise for opaque arbitrary labels or recognition of invalid tables.
+
+We use the following results with their stated scopes, all from edition 4 \cite{v4}, including its credited actual hyperbolic extraction \cite{gprofile}.
+\begin{itemize}
+\item Active symmetric elimination yields a zero summand and scaled unimodular unary/binary blocks \(\pi^a U\), normalized modulo \(\pi^{L-a}\), with recorded congruences. Zero rows may be omitted and restored.
+\item With \(\kappa=2e+1\), put \(Q=R/(\pi^\kappa)\) when \(L\ge\kappa\), \(M=q^\kappa\), \(\tau=M+M^3\), \(C_*=28\tau\), and \(P=15^\tau\). Every unimodular form of any dimension over \(Q\) can be explicitly decomposed as \(\Hh^{\perp h}\perp C\), where \(\Hh=\begin{pmatrix}0&1\\1&0\end{pmatrix}\), \(\dim C\le C_*\), and at fixed dimension at most \(P\) actual core keys occur. Equal keys imply actual congruence, not necessarily conversely. This is the repeated-label indicator extraction in \cite{gprofile,v4}; no integral cancellation is assumed.
+\item A unimodular congruence modulo \(\pi^\kappa\) lifts, by the near-identity rigidity corrections, to any available higher finite precision and to an existential complete DVR. In the latter the error at valuation \(j>2e\) is corrected to valuation at least \(2j-2e\); iteration converges. For a scaled normalized block one works at normalized precision, never cancels a nonunit in the finite ring.
+\item The primitive complement DP enumerates, with actual basis traces, representatives of all complements of a prescribed sequence of unimodular unary/binary blocks in a unimodular ambient. Its cost is \(g(q,e)\operatorname{poly}(N,L,J)\). At fixed dimension, normalize each ambient modulo \(\pi^\kappa\) to its actual core. For one or two new rows, use the exact reflection \(J_{h_0+2}-I\) on identical hyperbolic copies (\(h_0=\operatorname{char}Q=8\)); it is an involution and reduces each nonbackground label multiplicity to at most \(h_0\). There are at most \(M^4(h_0+1)^{M^4-1}\) repeated-plane profiles and a bounded core. Split by the unimodular inverse; merge only equal actual keys. Lift the entire square basis congruence, not an arbitrary partial witness. The same DP splits an arbitrary specified number of ordinary \(\Hh\)'s.
+\item Edition 4, equation (4), gives exact weighted Gram decision and construction with a supplied unimodular symmetric ambient, in \(g(q,e,d,\delta)\operatorname{poly}(N,L,J)\), without dyadic quadratic classification. Its bounded-dimensional tail uses elementary bounded denominators and gap search. The proof has existential DVR and elementary field-algebra dependencies; it is not a wholly finite proof. Its all-input elementary feasibility criterion and upper width \(r+C(q,e)\) suffice for minimum search. The sharper external four-width bound \(r\le m\le r+3\) for factorable input is due to \cite{akll}, not required here.
+\end{itemize}
+The structural realization of a finite chain ring as a quotient of a complete DVR is the one in \cite[Lemma 2.4 and Remark 1]{akll}. In mixed characteristic its fraction field has characteristic zero. It is an existence input, not a computed field, classification oracle or invariant table.
+
+\section{Peeling without primitive Gram rows}
+Let \(\mathcal O\) be a dyadic DVR with fraction field \(K\), residue field \(k\), and uniformizer \(\pi\). For an integral unimodular symmetric form \(T\) on a free module \(V\), write \(b(x,y)\) for its pairing. Assume \(b(x,x)\) is a square modulo \(2\mathcal O\) for every \(x\). This holds for the identity ambient, and is inherited by any integral orthogonal summand.
+
+\begin{lemma}[Avoidance of a single line]\label{avoid}
+There is at most one exceptional line in \(V/\pi V\) with the following property: every primitive isotropic \(u\) whose residue is outside the exceptional line has an integral isotropic partner \(w'\) with \(b(u,w')=1\). If all norms lie in \(2\mathcal O\), there is no exceptional line.
+\end{lemma}
+\begin{proof}
+Choose roots \(z_i\in\mathcal O\) of the diagonal entries modulo \(2\mathcal O\), so that
+\[
+ b(x,x)\equiv \ell(x)^2\pmod{2\mathcal O},\qquad
+ \ell(x)=\sum_i z_i x_i.
+\]
+If \(\ell=0\), use unimodularity to choose \(w\) with \(b(u,w)=1\). If \(\ell\ne0\), divide its coefficients by their common power of \(\pi\), obtaining a primitive covector \(\ell_0\). By unimodularity the residue vectors whose pairing covectors are proportional to \(\overline{\ell_0}\) form one line. For \(u\) outside that line, the two covectors \(b(u,-)\) and \(\ell_0\) have a unit two-by-two minor. Solve \(b(u,w)=1,\ \ell_0(w)=0\) integrally using that minor. In either case \(b(w,w)\in2\mathcal O\) (in the first case all norms are even), and
+\[
+ w'=w-\frac{b(w,w)}2u
+\]
+is integral, isotropic, and paired to \(u\) by one. The two vectors span a unimodular \(\Hh\). If all norms lie in \(2\mathcal O\), start with zero roots and omit the exceptional line.
+\end{proof}
+
+\begin{theorem}[Integral least-scale peeling]\label{peel}
+Suppose \(T\) satisfies the preceding hypotheses and integrally represents
+\[
+ S=C\perp\bigperp_{j=1}^k\pi^{a_j}\Hh,\qquad
+ k\ge2,\quad a_j\ge0.
+\]
+No primitivity of its representing rows is assumed. Let \(a_*=\min_j a_j\), and let \(S_-\) be obtained by deleting one plane of scale \(a_*\). Then \(T\) has an integral unimodular orthogonal decomposition \(\Hh\perp T'\) with \(T'\) representing \(S_-\). Conversely, any such decomposition and representation give a representation of \(S\). If all norms of \(T\) lie in \(2\mathcal O\), the same statement holds for \(k=1\).
+\end{theorem}
+\begin{proof}
+Write \(u_i,v_i\) for the represented plane rows, with
+\[
+ b(u_i,v_j)=\delta_{ij}\pi^{a_i},\qquad
+ b(u_i,u_j)=b(v_i,v_j)=0.
+\]
+All these rows are orthogonal to the represented rows of \(C\).
+The \(K\)-span of the \(u_i\) has dimension \(k\), by their pairings with the \(v_i\). Its intersection \(U\) with \(V\) is saturated: the quotient is torsion-free, hence free over a DVR. Thus \(U\) is a rank-\(k\) direct summand, with a rank-\(k\) image modulo \(\pi\). All vectors in it are isotropic and orthogonal to the rows of \(C\) and all \(u_i\). Choose \(u\in U\) primitive with residue outside the exceptional line of Lemma~\ref{avoid}. For \(k=1\) in the all-even case choose any primitive generator. Form its integral partner \(w'\) as in that lemma.
+
+Put \(p_j=b(u,v_j)\). These integral elements are not all zero, by the linear independence and nondegenerate pairing of the displayed \(K\)-spans. Pick \(i\) with minimal valuation among nonzero \(p_j\). For every \(j\ne i\), set \(v'_j=v_j-(p_j/p_i)v_i\), with zero quotient if \(p_j=0\). The quotients are integral by the valuation choice. Delete \(u_i,v_i\). Every remaining row is now orthogonal to \(u\), and its Gram with every other remaining row is unchanged: the only nonzero cross pairing of \(v_i\) with the original retained \(u\)-family was with the deleted \(u_i\), and all \(v\)-family pairings vanish. The projection of a remaining row \(x\) to \(\langle u,w'\rangle^\perp\) is
+\[
+ P(x)=x-b(x,w')u.
+\]
+For \(b(x,u)=b(y,u)=0\), expansion gives \(b(Px,Py)=b(x,y)\) exactly. This constructs a representation in the integral unimodular complement \(T'\) of the form with plane \(i\) removed.
+
+If \(a_i>a_*\), a plane at scale \(a_*\) remains. Multiply one of its rows by \(\pi^{a_i-a_*}\), leaving all cross terms zero and both norms zero. This replaces that plane by scale \(a_i\), giving exactly the desired multiset with a minimum-scale plane deleted. Otherwise no replacement is needed. Conversely, in the split \(\Hh\) represent \(\pi^{a_*}\Hh\) by the rows \((\pi^{a_*},0)\) and \((0,1)\); combine with the representation in \(T'\). All steps are integral. The complement retains the norm condition, so the argument iterates.
+\end{proof}
+
+\begin{corollary}[Multiplicity elimination]
+If \(S\) has \(k\) displayed scaled hyperbolic planes, let \(p=\max(0,k-1)\) and let \(S_{\mathrm{rem}}\) retain the largest-scale plane when \(k>0\). Then \(S\) is represented by \(T\) if and only if a split of \(p\) ordinary hyperbolic planes in \(T\) has a complement representing \(S_{\mathrm{rem}}\). The dimension of each side drops by \(2p\), so the width excess is unchanged. For \(k=0\) this is the identity reduction.
+\end{corollary}
+The proof gives existence using a representing factor. It is not a search method for that factor. The finite algorithm below enumerates possible ambient complements instead of computing the unknown isotropic span.
+
+\section{Exact finite decision with bounded occupied scales}
+\begin{theorem}[Scale-count FPT]\label{fpt}
+For \(R,A,r,t,\delta\) as in Section 1 with \(L\ge\kappa\), exact decision and construction at width \(m=r+\delta\), \(\delta\ge0\), have bit cost
+\[
+ g(q,e,t,\delta)\operatorname{poly}(N,L,J)
+\]
+with absolute polynomial exponent, using only operations in \(R\) and its quotients. The new proof uses no dyadic integral representation theorem or integral/rational isometry classification. The existential DVR realization and the elementary bounded-denominator proof of edition 4 are retained. The bound is independent of the multiplicities of the distinct scales and has no depth threshold. The minimum follows by the elementary finite feasibility and upper width bounds of edition 4.
+\end{theorem}
+\begin{proof}
+Discard zero rows by the recorded active congruence. For every unary/binary block at scale \(a\), enumerate the symmetric unimodular normalized residues modulo \(\pi^\kappa\) agreeing with the actual input modulo \(\pi^{\min(\kappa,L-a)}\). If \(L-a\ge\kappa\) there is one choice. Otherwise at most \(q^{3\kappa}\) choices suffice per block. The ambiguous scales are contained in the last \(\kappa-1\) scales. Group by actual scale, without parity anchoring or changing scales.
+
+For each occupied scale process its blocks successively, appending an allowed normalized residue and extracting actual hyperbolic planes and the bounded core as in Section 1. Keep one actual choice sequence and congruence trace for each resulting core key, with the reserved plane count determined by dimension. There are at most \(P\) states per scale per step, and merging equal keys is justified by actual congruence, which extends to arbitrary compatible lifts over the existential DVR by unimodular rigidity. Appending future blocks preserves that congruence. A nonambiguous scale can be processed deterministically. There are at most \(P^{\kappa-1}\) joint terminal branches; no enumeration of all row-by-row lift choices occurs. One may use the looser bound \(P^{t+1}\) instead.
+
+Each branch gives
+\[
+ B^\#=\bigperp_a\pi^a C_a\ \perp\
+          \bigperp_{j=1}^{k}\pi^{a_j}\Hh,
+ \qquad \dim C_a\le C_* .
+\]
+Here choose actual symmetric core representatives over \(R\). Each branch comes with a formed congruence of the original finite active matrix to \(B^\#\): at a scale with long normalized precision lift and correct the normalized basis congruence; at a shorter scale reduce the stored trace to its entire available normalized precision. Multiply by \(\pi^a\) to obtain the exact scaled equality in \(R\). The same statement over the hypothetical DVR applies to any block-diagonal lift with normalized residues in this branch. It does not assert that every arbitrary lift of the input is integrally represented.
+
+Let \(p=\max(0,k-1)\) and \(B_{\mathrm{rem}}\) retain all cores and at most one scaled hyperbolic plane, chosen at maximum scale. Its active dimension \(r'\) is bounded by
+\[
+ r'=r-2p\le (t+1)C_*+2,
+ \qquad m'=m-2p=r'+\delta .
+\]
+Run the primitive complement DP of Section 1 to split \(p\) copies of \(\Hh\) in the identity ambient of dimension \(m\). It returns parameter-many actual complements \(T'\) at each terminal dimension, with square basis traces. For each such complement and each source branch, apply the bounded-positive-dimension weighted algorithm (4) of edition 4 to \(B_{\mathrm{rem}}\) in \(T'\), with ambient dimension \(m'\). Both \(r'\) and \(m'\) are parameter bounded. A success yields a factor; a failure of all branches rejects.
+
+For soundness, the returned ambient decomposition and residual factor are actual equalities in \(R\). Allocate each of the \(p\) deleted scaled planes to its own formed ambient \(\Hh\) using \(\operatorname{diag}(\pi^{a_j},1)\). Join these with the residual factor. Undo the source and ambient basis traces and restore the zero rows. The resulting Gram is exactly \(A\) and has width \(m\). No finite-ring Witt cancellation or nonunit cancellation is used.
+
+For completeness, suppose there is a finite factor \(X\) at width \(m\). Fix one hypothetical complete DVR realization of \(R\) and lift \(X\). Its Gram reduces to the prescribed active Jordan block matrix. Remove cross-block errors by block congruences: at pivot scale \(a<L\), the inverse has valuations at least \(-a\); a cross error in \(\pi^L\) is removed by integral coefficients, and its Schur correction lies in \(\pi^{2L-a}\subseteq\pi^{L+1}\). Inductively the resulting exact represented integral block-diagonal form has normalized blocks agreeing at all prescribed precisions. In particular its normalized residues modulo \(\pi^\kappa\) occur among our choices. After merging states, a retained branch has the same normalized isometry type at each scale as this lift, by actual core equality and DVR rigidity. Consequently an integral lift of that branch with the exact displayed hyperbolic summands is represented by the identity. Apply Theorem~\ref{peel} \(p\) times in the DVR, retaining the largest scale. Reduce the resulting ambient split and residual representation to \(R\). The finite complement DP must retain an isometric complement: its key equality implies actual congruence after rigidity. The reduced residual factor therefore passes the bounded-dimensional weighted algorithm in at least one branch. This proves completeness without constructing the DVR or its fraction field.
+
+All normalized block choices, state counts, residual dimensions, and bounded tail thresholds are parameter-only. There are \(O(N)\) block and complement stages; dense operations and storing/replaying actual traces take polynomial space and time with absolute exponent. Valuation and residue operations are charged as in Section 1. Output formation has \(Nm\) entries; direct final verification uses \(O(N^2m)\) ring operations. The minimum requires only the \(C(q,e)+1\) widths \(r,\ldots,r+C(q,e)\) for factorable inputs; nonfactorability is detected by the elementary diagonal criterion. All parameter functions can be obtained from the explicitly bounded predecessors. No numerical acceleration is asserted.
+\end{proof}
+
+\begin{corollary}[Short rings with bounded compatible extension]
+For \(e<L<\kappa\), the same complexity claim holds if a parameter-bounded compatible finite ring is constructed. In particular this removes dependence on multiplicities even when \(L\) is short.
+\end{corollary}
+\begin{proof}
+Enumerate promised chain-ring tables of size \(q^{2\kappa}\) with residue size \(q\), ramification \(e\), length \(2\kappa\), a uniformizer, and a quotient isomorphism of their length-\(L\) quotient with the supplied \(R\). Test the axioms, powers of the maximal ideal, valuations, and the proposed isomorphism explicitly. This is parameter-only finite work (the original input ring is itself parameter-bounded in size). Existence follows from the structural DVR realization. Choose one such ring \(\widehat R\); its own existential DVR realizes \(R\) via the verified map. For each original block enumerate normalized residues modulo \(\pi^\kappa\) compatible at \(L-a\), merge by the same per-scale DP, and retain actual congruence traces reducing to \(R\). In \(\widehat R\) each chosen residue admits an arbitrary symmetric normalized representative, and each scale has full normalized precision beyond \(\kappa\). Run the preceding core/complement/residual algorithm on the resulting branch forms in \(\widehat R\). Success reduces to an exact factor of \(A\). If \(A\) has a factor over \(R\), lift it to the fixed DVR realizing \(\widehat R\) and remove cross-block errors as above using the original precision \(L\). Some retained compatible residue branch is integrally isometric to the represented block-diagonal lift; its reduction to \(\widehat R\) therefore succeeds. This reasoning is about a compatible lift of a represented factor, not preservation of feasibility under an arbitrary fixed lift of \(A\). The only auxiliary object actually formed is a bounded finite ring, not a local field.
+\end{proof}
+
+\section{Exact falsifiers and regressions}
+\begin{proposition}[One plane is not enough]
+Over \(\mathcal O=\mathbb Z_2\), the unimodular form \(T=\operatorname{diag}(1,-1)\) represents \(2\Hh\), but has no integral \(\Hh\) summand.
+\end{proposition}
+\begin{proof}
+The rows \((1,1),(1,-1)\) have norms zero and cross pairing \(2\). Every norm in an integral \(\Hh\) is even; \(T\) has the norm one. A rank-two split would be an isometry, contradicting the norm. This obstruction also holds modulo \(2^L\) for \(L\ge2\). Thus a claim deleting every scaled hyperbolic plane without an all-even hypothesis is false.
+\end{proof}
+A positive imprimitive regression is \(T=\Hh\perp\Hh\), with rows \((2,0,0,0),(0,2,0,0),(0,0,4,0),(0,0,0,4)\). Their Gram is \(4\Hh\perp16\Hh\); the row rank modulo two is zero. Peeling the minimum leaves a represented \(16\Hh\). Over \(\mathbb Z/2^L\) use \(L\ge5\) for both scales to be nonzero. A mixed odd/even ambient regression is \(T=\Hh\perp\operatorname{diag}(1,-1)\), with \(4\Hh\) in the first plane and \(2\Hh\) in the odd summand by the preceding two rows. If the pivot deletes the larger plane, multiplying one retained row by two replaces \(2\Hh\) by \(4\Hh\), exactly as the proof requires. These are exact manual equalities.
+
+The pivot must not be arbitrary: for nonzero pairings \(p_1=2,p_2=1\), division by \(p_1\) in the second modification is not integral, whereas selecting \(p_2\) is legal. The ratio step is over a DVR; reducing it without the preimage condition would be invalid over a finite chain ring. The projection does not preserve the Gram of rows with nonzero pairing against \(u\); their orthogonalization before projection is essential.
+
+A further invariant failure is that over \(\mathbb Z/16\) the scalar \(8\) needs two squares, but its parity-anchored compatible lift \(6\) needs three (reduce modulo \(8\)). Thus this proof never anchors the decision source to different scales. Similarly a finite factor of \(1\) modulo four does not certify the lift \(5\) modulo eight. All ambiguous normalized lifts are retained up to actual isometry, rather than choosing an arbitrary extension.
+
+\section{A wholly finite peeling theorem with a precision margin}
+The structural DVR is also unnecessary in the following distinct sector. Write \(I_j=\pi^jR\), with \(I_j=0\) for \(j\ge L\), and use \(\val(0)=L\). The arithmetic in this section is entirely over \(R\); a promised quotient by a nonunit always means a formed ideal preimage.
+
+\begin{theorem}[Finite least-scale peeling]\label{finitepeel}
+Let \(T\) be unimodular over \(R\), with every norm square modulo \(2R\), and let an active source \(S=C\perp\bigperp_{j=1}^k\pi^{a_j}\Hh\), \(k\ge2\), be represented by \(T\) over \(R\). Write \(a=\max_j a_j\) and let \(\lambda\) be the largest Smith exponent of \(S\). If
+\[
+ L\ \ge\ \lambda+2a+3e+1 ,
+\]
+then there is an actual unimodular split \(\Hh\perp T'\) of \(T\) over \(R\), with \(T'\) representing \(S_-\), the form obtained by deleting a minimum-scale plane. The inverse direction needs no precision margin. If a factor is supplied, all operations in the forward construction take polynomial arithmetic time with the inherited effective arithmetic primitives.
+\end{theorem}
+\begin{proof}
+Use \(U,V_1\) for the \(k\)-row matrices of the two isotropic families from a factor of \(S\). We have \(UTV_1^t=\operatorname{diag}(\pi^{a_j})\), hence \(\pi^aR^k\subseteq\operatorname{im}U\) (column image). Smith reduction gives \(PU=\operatorname{diag}(\pi^{s_i})W\), where \(P\) is invertible, \(W\) has independent rows modulo \(\pi\), and \(s_i\le a\). Indeed the image of the Smith diagonal contains \(\pi^aR^k\), a condition invariant under an invertible row transformation, so each diagonal exponent is at most \(a<L\). The rows of \(W\) come from the inverse ambient Smith basis matrix.
+
+For \(w_i,w_j\) rows of \(W\), the exact relation \(UTU^t=0\) implies
+\[
+ b(w_i,w_j)\in I_{L-s_i-s_j}\subseteq I_{L-2a}.
+\]
+For every original row \(x\) of \(C\) or of \(U\), similarly \(b(w_i,x)\in I_{L-s_i}\subseteq I_{L-a}\). These are annihilator-ideal implications, not division by \(\pi^{s_i+s_j}\).
+
+The norm square condition gives a covector \(\ell\) modulo \(2R\) as in Lemma~\ref{avoid}. If its coefficient vector is nonzero, divide its common content by a promised ideal preimage to get a covector \(\ell_0\) with at least one unit coefficient and \(\ell=\pi^b\ell_0\) for some \(b\). In the case of all-even norms use zero roots. The rows of \(W\) span a residual space of dimension \(k\ge2\), so choose a linear combination \(u_0\) primitive with residue outside the exceptional line (the line is the preimage of \(\overline{\ell_0}\) under the invertible residue pairing). This has
+\[
+ b(u_0,u_0)\in I_{j_0},\quad j_0=L-2a,\qquad
+ b(u_0,x)\in I_{L-a}
+\]
+for the rows \(x\) above. A unit minor gives \(w\) with \(b(u_0,w)=1\) and \(\ell_0(w)=0\), or simply \(b(u_0,w)=1\) in the all-even case. Thus \(b(w,w)\in2R\).
+
+Correct \(u_0\) to an exactly isotropic vector while keeping \(w\) fixed. At a stage with \(b(u,u)=n\in I_j\), \(j>e\), and \(c=b(u,w)\) a unit, choose \(s\in I_{j-e}\) with \(2cs=n\). Replace \(u\) by \(u-sw\). Its new norm is \(s^2b(w,w)\in I_{2j-e}\), and its pairing with \(w\) remains a unit. The iteration \(j\mapsto2j-e\) reaches \(L\) in \(O(\log L)\) steps. Its total change is in \(I_{j_0-e}\), so the exact isotropic vector \(u\) stays primitive and
+\[
+ b(u,x)\in I_J,\qquad J=L-2a-e\ge\lambda+\kappa .
+\]
+Normalize \(w\) by its unit pairing with \(u\), take a preimage \(h\) with \(2h=b(w,w)\), and put \(w'=w-hu\). This is an exact integral hyperbolic pair.
+
+For \(p_j=b(u,v_j)\), if some \(p_j\ne0\) choose a nonzero one of minimum valuation and use ideal preimages \(c_jp_i=p_j\) to replace \(v_j\) by \(v_j-c_jv_i\) for \(j\ne i\). If all \(p_j=0\), choose any \(i\) with no modifications. Delete the two rows at index \(i\). As in Theorem~\ref{peel}, the retained Gram has not changed. Its rows have pairing with \(u\) in \(I_J\), exactly zero for the modified \(v_j\)'s. Now project each retained row by
+\[
+ P_H(x)=x-b(x,w')u-b(x,u)w'.
+\]
+The difference from the desired Gram is entrywise in \(I_J\), by the identity
+\[
+ b(P_Hx,P_Hy)=b(x,y)-b(x,u)b(y,w')-b(x,w')b(y,u).
+\]
+Perform the minimum-scale replacement, if required, by scaling one retained row as in Theorem~\ref{peel}. This does not lower precision of the error. The desired residual target is active with maximal Smith exponent at most \(\lambda\). The finite scaled-inverse rigidity theorem of edition 4 now corrects this approximate residual Gram to the exact target by an invertible row congruence because \(J\ge\lambda+2e+1\). If the target is empty, omit the correction. The complement is an actual unimodular free orthogonal summand, formed by unit pivots; projection and correction operate in it. The converse allocates the removed plane directly. Smith reduction, unit pivots, ideal preimages and the logarithmic correction rounds give the claimed polynomial formation cost.
+\end{proof}
+
+\begin{corollary}[Purely finite FPT with bounded maximum scale]
+If \(L\ge 3\lambda+3e+1\), minimum Gram width and a factor can be determined in \(g(q,e,\lambda)\operatorname{poly}(N,L,J)\) charged bit time without even the structural DVR existence theorem. At fixed excess the corresponding bound is \(g(q,e,\lambda,\delta)\operatorname{poly}(N,L,J)\).
+\end{corollary}
+\begin{proof}
+Every active exponent is at most \(\lambda\), so there are at most \(\lambda+1\) occupied scales and none has ambiguous normalized length (\(L-a\ge\kappa\)). Extract actual finite cores per scale and lift their basis traces by finite rigidity. Apply Theorem~\ref{finitepeel} repeatedly, each time retaining the largest scaled hyperbolic plane at the end. The ambient norm condition is inherited by the actual complements; both the maximum exponent and the maximum plane scale are at most the initial \(\lambda\). Thus the stated margin suffices at every step. The residual dimension is at most \((\lambda+1)C_*+2\), and the complement DP enumerates all necessary actual complements without assuming a finite cancellation theorem. At residual width \(m'=r'+\delta\), enumerate all \(r'\)-by-\(m'\) matrices over the length-\(\min(L,\lambda+\kappa)\) quotient. A successful Gram lifts to a factor by the same finite rigidity theorem; a negative exhaustive test is exact. This enumeration is parameter-only. Restore deleted planes and source traces, verify the full Gram, and use the entirely finite feasibility and upper width criterion of edition 4. Every existence and algorithmic step in this corollary is finite; no structural realization or bounded-denominator result is invoked.
+\end{proof}
+
+The margin is sufficient, not claimed sharp. Without it, the divisibility of \(b(w_i,w_j)\) obtained from Smith coordinates may be vacuous and the final approximate Gram may fall below rigidity precision. In \(\mathbb Z/4\) with \(T=[1]\), the row \(2\) is isotropic but its primitive Smith divisor \(1\) has norm \(1\). Thus directly treating a divided finite isotropic vector as isotropic is invalid. The theorem repairs the loss explicitly rather than assuming a saturated exact null space.
+
+\section{Limitations and next question}
+The scale-count bound permits arbitrarily many shallow nonunit rows and mixed shallow/deep rows on a bounded number of distinct scales. The deep-sector result of edition 4 permits unboundedly many distinct scales when sufficiently deep; the two scopes are complementary. This paper does not claim uniform \(g(q,e)\operatorname{poly}(N,L,J)\) for arbitrary scale counts. After peeling all but one hyperbolic plane, the residual nonhyperbolic core can still grow with the number of occupied scales. The next precise obligation is to decide or compress that multiplicity-bounded but scale-count-unbounded core while preserving integral embeddings of the shallow part; replacing integral representability by rational representability is not justified.
+
+The scale-count proof avoids Beli's integral representation theorem and the BONG/Hilbert-symbol construction in this sector. It retains structural DVR existence, elementary field algebra, the bounded-denominator theorem and the finite rigidity/complement results cited above. The finite-margin proof replaces saturation and the bounded-denominator test by finite Smith coordinates, an exact finite norm correction and a bounded-precision enumeration. We have reconstructed the new lemmas, their two directions, the pivot exchange, and both finite lift directions in writing. The inherited theorems are identified dependencies, not newly independently certified claims. No numerical experiments, Lean run, PDF build, independent mathematical review, or originality/priority certification is claimed. The exact predecessors and independent hyperbolic extraction remain credited. The scientific byline and paper identifier are pending.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

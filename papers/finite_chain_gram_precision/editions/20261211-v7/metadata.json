@@ -1,0 +1,38 @@
+{
+  "paper_id": null,
+  "title": "Constant-dimensional integral cores, sparse hyperbolic coordinates, and linear denominator bounds",
+  "version": "20261211-v7",
+  "created": "2026-12-11",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "WORKING_PROOF_AUTHOR_SIDE_UNRESTRICTED_CANDIDATE",
+  "lean_state": "NOT_RUN",
+  "mathematical_review_state": "PENDING_INDEPENDENT_REVIEW",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "previous_edition_commit": "8d2e4a5ebf31b9565fc8a38a8c0a85918f410889",
+  "claims": [
+    "Two-coordinate Frobenius expansion and primitive even-norm submodule of codimension at most two",
+    "Constructive six-dimensional unimodular core over finite chain rings including short quotients; four at length-one quotient modulo 2 and two for all-even form",
+    "Integral and finite-margin least-scale peeling retaining at most min(e,2) planes",
+    "Dual Smith-coordinate concentration of s marked rows onto at most 2s hyperbolic planes",
+    "Complement DP at most 7q^(21 kappa) keys and q^(28 kappa) candidates per step",
+    "Simultaneous signed alignment giving D(n,b,e)=(3n+4)b+(3n+2)e",
+    "Explicit q^O((e+1)^4(delta+1)^4) arithmetic parameter bound with witness construction; sufficient deep cut 102+97e at excess at most 3"
+  ],
+  "limitations": [
+    "Unrestricted decision remains a written candidate using the prior edition 6 completeness proof, existential DVR realization and elementary field algebra",
+    "No measured performance or uniform polynomial in binary encodings of q,e; bit cost charges supplied primitives",
+    "Core bound is sufficient, not asserted sharp; minimum possible universal core at least four",
+    "No independent review or kernel check, matching PDF or priority adjudication"
+  ]
+}

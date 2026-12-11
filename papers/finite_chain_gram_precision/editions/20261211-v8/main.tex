@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{H_2}
+\newcommand{\val}{\operatorname{v}}
+\title{Even saturation with constant additive hyperbolic width}
+\author{Byline pending}
+\date{11 December 2026 --- working paper, edition 8}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace the scale-dependent wide constructor in the classification-free exact Gram program of editions 6 and 7 by an entirely finite, polynomial formation procedure with constant additive overhead. An active even-diagonal form with at least four positive Smith dimensions has a primitive direction that can be divided by the uniformizer while preserving even norms. The proof uses two digits of the half-norm on the residue radical, including a quadratic isotropic-vector construction in dimension at least three. Every division decreases the sum of Smith exponents by exactly two, and preserves a formed pullback. The terminal positive dimension is at most three; after splitting its even unimodular summand, at most five residual rows remain. Consequently every even-diagonal form of active rank \(r\) is constructibly represented by ordinary hyperbolic planes of total dimension at most \(r+5\) (the dimension used is even). In an arbitrary unimodular symmetric ambient, all admissible norm classes suffice for representation once its width exceeds the source active rank by eleven, independently of ramification. This is a sufficient wide constructor, not a minimum-preserving saturation rule. Substituting it into the preceding exact decision proof reduces the arithmetic parameter overhead from \(q^{O((e+1)^4(\delta+1)^4)}\) to \(q^{O((e+1)^3(\delta+1)^3)}\), where \(q\) is the numerical residue size, \(e=\val(2)\), and \(\delta\) is the tested width excess. The minimum identity bound \(q^{O((e+1)^3)}\) no longer needs the external four-width theorem. The general completeness proof retains existential DVR realization. All new proofs are written; independent review, formal verification, priority and PDF remain pending.
+\end{abstract}
+
+\section{Contract and inherited facts}
+Let \(R\) be a finite commutative unital chain ring with uniformizer \(\pi\), residue field \(k\) of cardinality \(q=2^f\), length \(L\), and \(2=u\pi^e\) for a unit \(u\), \(1\le e<L\). Put \(I_j=\pi^jR\) for \(0\le j<L\) and \(I_j=0\) for \(j\ge L\), with \(\val(0)=L\). The protected problem CSP-0019 asks for the least width of \(XX^t=A\) and an attaining factor, or nonexistence. Weighted decision fixes a symmetric unimodular ambient \(T\) of width \(m=r+\delta\), where \(r\) is the active Smith dimension of the source. We use the effective arithmetic contract of \cite{v6,v7}, charging ring operations, comparisons, valuation, unit inversion, residue enumeration and promised ideal preimages. Bit complexity includes the cost of obtaining those primitives and the input encoding \(J\). We do not assume a uniform polynomial-time presentation of arbitrary opaque labels. The original source and its sharp four-width result are \cite{akll}; no novelty or independent review of their known conclusions is asserted.
+
+By ordinary symmetric elimination an active symmetric form is a direct sum of \(\pi^a U\), with \(U\) unimodular unary or binary over the appropriate normalized quotient; zero rows and columns may be omitted and restored. The count of nonzero Smith elementary divisors equals the least free intermediate dimension of a matrix factorization: Smith gives a factorization of that width, and any submodule of a free \(s\)-dimensional chain-ring module has at most \(s\) generators by Smith. In particular this active dimension cannot increase under multiplication on either side. Congruence is performed by recorded invertible basis changes. The diagonal condition \(b(v,v)\in 2R\) for all rows \(v\) will be called \emph{even}; it holds exactly when each diagonal is in \(2R\), and is invariant under congruence.
+
+We use the following specific earlier results:
+\begin{enumerate}
+\item From edition 7 \cite[Theorem 3 and its proof]{v7}, every even unimodular form splits over \(R\) as ordinary hyperbolic planes and an even unimodular core of dimension at most two. This follows by an isotropic residue half-norm vector and the finite norm correction \(j\mapsto 2j-e\); the proof invokes no classification. For an arbitrary unimodular symmetric form the actual core bound is six.
+\item The actual complement DP of edition 7, with at most \(7q^{21\kappa}\) core keys and \(q^{28\kappa}\) candidates per step, where \(\kappa=2e+1\), covers all actual complements of a prescribed sequence of unimodular unary or binary blocks, up to congruence. It uses actual finite normalized quotients, not a compatible auxiliary ring. The state keys need not classify all isometry types.
+\item The exact weighted deep solver of edition 7 uses two parity cores and the linear rational denominator bound, giving the arithmetic overhead \(q^{O((e+1)(\delta+1)^3)}\). Its sufficient gap \(\Gamma\) between ambient and source Smith bounds, and the general cut \(A_*=e+1+\Gamma\), are \(O((e+1)(\delta+1))\). In the notation of \cite{v7}, \(n_*=12+\delta\), \(D=(3n_*+4)+(3n_*+2)e\), \(K_0=2D+1+\kappa\), and \(\Gamma=K_0+1\). This result uses a fixed existential complete DVR and elementary rational alignment, with actual finite recovery.
+\item The general decision proof of \cite{v6,v7} uses a wide constructive representation of a shallow anchor, its primitive row saturation and the complement cokernel identity to bound its perpendicular Gram. The alternative branch splits actual source hyperbolic planes at each scale and peels all but at most two, before applying a bounded-size gap solver. We will replace the old wide overhead \(6(e+3)\) by eleven and improve the bound on the gap solver's precision. The other proof hypotheses and recovery steps are unchanged.
+\end{enumerate}
+
+\section{Finding a divisible primitive direction}
+Let \(B\) be an active even symmetric form of size \(r\). Split by symmetric elimination \(B\simeq U\perp P\), with \(U\) unimodular, and \(P\) the orthogonal sum of its strictly positive-scale blocks. If the dimension of \(P\) is \(d\), all its pairings belong to \(I_1\), and all its norms belong to \(2R\). Work within this positive block.
+
+\begin{lemma}[Two-digit half-norm criterion]\label{half}
+If \(d\ge4\), there exists a constructible primitive row \(x\) of the positive block \(P\) satisfying
+\[
+ b_P(x,x)\in 2I_2=I_{e+2}.
+\]
+It pairs into \(I_1\) with all rows of \(B\). If \(L-e=1\), the same assertion holds for \(d\ge2\).
+\end{lemma}
+\begin{proof}
+For any vector \(z\) in the positive block choose a half \(Q(z)\) of its norm. Its class in \(R/I_{L-e}\) is uniquely defined since \(\operatorname{ann}(2)=I_{L-e}\). In this quotient,
+\[
+ Q(z+w)=Q(z)+Q(w)+b_P(z,w),\qquad Q(az)=a^2Q(z).
+\]
+These identities follow by multiplying by 2 and using the stated annihilator, not by cancellation in \(R\). Put \(h=\min(2,L-e)\). Since \(b_P\) is entrywise in \(I_1\), changing \(z\) by \(\pi w\) changes \(Q(z)\) by
+\[
+ \pi b_P(z,w)+\pi^2Q(w)\in I_2 .
+\]
+Thus the half-norm modulo \(I_h\) depends only on the residue vector \(\bar z\in k^d\), even in the shortest allowed mixed-characteristic quotient.
+
+Modulo \(I_1\), the half-norm is a sum of squares with coefficients in the perfect field \(k\) and has no cross term. It is the square of a linear covector. Form that covector using the halves of the diagonal entries and square roots in \(k\), and let \(K\) be its kernel. Then \(\dim_k K\ge d-1\). If \(h=1\), any nonzero vector in \(K\) gives a primitive lift satisfying the claim, because \(2I_2=0\) and vanishing of the half-norm in \(R/I_{L-e}\) means the norm is zero.
+
+If \(h=2\), for \(\bar z\in K\) define the residue quadratic form
+\[
+ Q_1(\bar z)=Q(z)/\pi\bmod I_1 ,
+\]
+where division by \(\pi\) denotes a preimage at length two and reduction to length one. This is well-defined by the preceding lift invariance. Its polarization on \(K\) is \(b_P(z,w)/\pi\bmod I_1\); it is an alternating bilinear form over \(k\). The homogeneity identity for \(Q\) gives \(Q_1(c\bar z)=c^2Q_1(\bar z)\), independently of the lift of \(c\). Thus \(Q_1\) is a quadratic form in the ordinary characteristic-two sense, not merely an additive function.
+
+Every quadratic form over a finite field of characteristic two on a space of dimension at least three has a nonzero isotropic vector, by the following direct argument. If its alternating polarization has nonzero radical, choose a nonzero radical vector \(v\). If its norm is zero, use it. Otherwise take an independent \(w\); since the mixed pairing vanishes, \(w+av\) is isotropic for \(a^2=Q_1(w)/Q_1(v)\), possible by perfectness. If the polarization has zero radical, its dimension is even and at least four. Split two orthogonal symplectic pairs. In each choose a vector of nonzero quadratic value (one of two basis vectors or their sum suffices); rescale one to equalize the two nonzero values and add them. The result is a nonzero isotropic vector. This is a constructive proof using only residual linear elimination and square-root selections.
+
+Since \(\dim K\ge3\) for \(d\ge4\), apply this construction and lift its nonzero residue to \(x\) in the positive block. Its half-norm vanishes modulo \(I_2\), which is precisely \(b_P(x,x)\in 2I_2\). Its pairings with the positive block are in \(I_1\), and with the unimodular block are zero. Computing the needed quadratic form on \(K\) uses the values on basis vectors and the polarization; no enumeration over \(k^d\) is needed. All operations are polynomial in the actual dimensions and \(L\), with at most a polynomial factor in \(q\).
+\end{proof}
+
+\section{Even saturation and its exact termination}
+\begin{theorem}[Constructive even saturation]\label{sat}
+For every active even symmetric \(B\) of size \(r\), there is an algorithm constructing an active even symmetric matrix \(B'\) of the same size, with at most three positive Smith exponents, and a matrix \(F\) satisfying \(B=FB'F^t\). The algorithm uses polynomially many ring operations and polynomial space, with at most a polynomial factor in \(q\). If \(L-e=1\), at most one positive exponent suffices. No local field, compatible lift or quadratic classification is used.
+\end{theorem}
+\begin{proof}
+Perform the following step while the number of positive Smith exponents is at least four (at least two in the shortest case). Apply Lemma~\ref{half} after the recorded split. Complete the primitive row \(x\) to a basis of \(R^r\) using a unit coordinate pivot. Incorporate the recorded source basis changes so that an invertible \(Q\) has first transformed row \(x\) in the split coordinates. Put \(C=QBQ^t\). Its first row and column lie in \(I_1\) and \(C_{11}\in\pi^2 2R\).
+
+Choose a symmetric matrix \(C'\) by retaining all entries off the first row and column, choosing a preimage of \(C_{1j}\) under multiplication by \(\pi\) for \(j>1\), and choosing a preimage of \(C_{11}\) under multiplication by \(\pi^2\) inside \(2R\). Such a preimage exists precisely by the displayed ideal condition; when that ideal is zero, one may choose zero. For \(D=\operatorname{diag}(\pi,1,\ldots,1)\) we have the exact identities
+\[
+ C=DC'D,\qquad B=(Q^{-1}D)C'(Q^{-1}D)^t .
+\]
+The matrix \(C'\) is even, since all its diagonal entries are in \(2R\). It is active by active-rank monotonicity of products and the fact that \(C\) is active. No division by a nonunit by cancellation has occurred. Every representation of \(C'\) pulls back by multiplication by \(Q^{-1}D\).
+
+Let \(\sigma(B)\) denote the sum of the \(r\) nonzero Smith exponents, and \(\ell(\operatorname{im}B)=rL-\sigma(B)\) the module length of its column image. Both \(C'\) and \(C'D\) are active because \(DC'D\) is active. For any active square \(M\), its column image contains the whole socle \(I_{L-1}R^r\): this is immediate in Smith coordinates, and invertible basis changes preserve the socle. The kernel of \(D\) on this image therefore has length one, since \(\ker D=I_{L-1}(1,0,\ldots,0)^t\). It follows that
+\[
+ \ell(\operatorname{im}(DM))=\ell(\operatorname{im}M)-1 .
+\]
+The same holds for right multiplication, by transposition and the invariance of image length under transposition. Apply the right multiplication to \(C'\) and then the left multiplication to \(C'D\). This proves the exact descent
+\[
+ \sigma(C')=\sigma(B)-2 .
+\]
+In particular there are at most \(\lfloor r(L-1)/2\rfloor\) such steps. Each step uses polynomially many finite operations for symmetric elimination, residue quadratic linear algebra, unit basis completion, and promised preimages. Keep the product of the pullback matrices \(Q^{-1}D\); this product has polynomial size and satisfies the stated final equality. At termination the positive dimension is at most three (one when \(L-e=1\)), by Lemma~\ref{half}. This proves termination and recovery without enumerating any alternative saturation paths.
+\end{proof}
+The same rank argument in the shorter quotient of length \(b+1\) shows that the maximum active Smith exponent cannot increase when \(B\) is replaced by \(C'\). Indeed if all exponents of \(B\) are at most \(b<L\), then its reduction is active of rank \(r\) there; the factorization through \(C'\) forces its reduction to have that same active rank. This bound is not needed for the wide existence theorem but explains why the process does not trade a smaller determinant valuation for an arbitrarily large individual exponent.
+
+\section{A constant-overhead constructor}
+\begin{theorem}[Wide even representation]\label{wideeven}
+Every even symmetric \(A\) of active dimension \(r\) is constructibly represented in a direct sum of ordinary hyperbolic planes of even total dimension at most \(r+5\). It can therefore be represented in any supplied hyperbolic ambient \(\HH^{\perp h}\) with \(2h\ge r+5\), padding by zero columns. The algorithm is entirely finite and has polynomial arithmetic cost, with at most a polynomial factor in \(q\).
+\end{theorem}
+\begin{proof}
+Remove the zero summand and apply Theorem~\ref{sat} to the active form. Split the resulting unimodular part from its positive-scale part, which has dimension at most three. By the even-core theorem of edition 7, extract actual ordinary hyperbolic planes from the even unimodular part, leaving at most two dimensions. Thus the enlarged source is congruent to
+\[
+ \HH^{\perp k}\perp B_{\mathrm{res}},\qquad
+ t=\dim B_{\mathrm{res}}\le5,\quad 2k+t=r.
+\]
+The residual is even. Form a triangular matrix \(J_0\) with \(J_0+J_0^t=B_{\mathrm{res}}\), taking promised halves on the diagonal and copying the off-diagonal entries to one triangle. In the grouped coordinates of \(\HH^{\perp t}\), the matrix \([I_t\mid J_0]\) has that Gram. Represent the already separated \(k\) ordinary planes by their actual basis rows, and concatenate on disjoint columns. This uses precisely \(2k+2t=r+t\le r+5\) columns, an even number. Undo all congruences, apply the formed pullback \(F\), restore the zero rows and check the Gram. Every step takes polynomial time in the actual dimensions and precision, without any field extension or exponential search.
+\end{proof}
+
+\begin{corollary}[Wide weighted representation with eleven extra dimensions]\label{wide}
+For any symmetric unimodular ambient \(T\) of width \(m\), let
+\[
+ \mathcal N_T=\{vTv^t\bmod 2R:v\in R^m\}.
+\]
+A symmetric source \(A\) of active dimension \(r\) can be represented whenever all its diagonal classes are in \(\mathcal N_T\) and \(m\ge r+11\). The norm-class condition is necessary at every width. Formation has arithmetic cost \(q^{O(e+1)}\operatorname{poly}(N+m,L)\), with absolute polynomial exponents.
+\end{corollary}
+\begin{proof}
+Necessity is immediate. The set \(\mathcal N_T\) is additively closed and closed under multiplication by squares modulo 2, by the vanishing cross term of norms. Thus membership of all diagonal classes is invariant under a source congruence, and we may compress to the active form of size \(r\).
+
+Use the six-dimensional actual-core construction of \cite{v7} to write \(T\simeq\HH^{\perp h}\perp K_0\) with \(\dim K_0\le6\). The norm classes modulo 2 of \(T\) are exactly those of \(K_0\). Enumerate the at most \(q^{6e}\) possible core row residues modulo \(2R\), retain one actual row for each achieved class and choose a row of the required class for each source diagonal. Lift these core rows to form \(X_K\). The residual \(A-X_KK_0 X_K^t\) has even diagonals; its active dimension is at most \(r\), even if it is singular. The hyperbolic ambient has width \(2h=m-\dim K_0\ge r+5\). Apply Theorem~\ref{wideeven}, concatenate the factors on disjoint ambient columns, undo both basis changes, and restore the zero rows. The core row enumeration is the only exponential-in-\(e\) part; the new saturation uses only polynomially many operations. This is a sufficient wide constructor, not an equivalence at widths below the overhead threshold.
+\end{proof}
+For \(T=I_m\) with \(m>0\), its norm-class set modulo 2 consists precisely of the squares, by additivity of squaring there. Thus zero is handled separately, the diagonal-square condition detects nonexistence, and every factorable input has width at most \(r+11\) by this entirely finite argument. The sharper bound \(r+3\) in \cite{akll} is known and remains preferable; the new point is a constant overhead for all unimodular weighted ambients, independently of ramification, without classification.
+
+\section{Application to the exact decision algorithm}
+We use the fixed proof contract of \cite{v6,v7}, not an unproved assertion that arbitrary even saturation preserves minimum width. In the wide shallow-anchor branch of the exact weighted algorithm, the source anchor \(C^\flat\) has maximum Smith exponent at most \(e+1\), size \(c\), and admissible norm classes in the supplied ambient. The ambient has \(m=c+p+\delta\) dimensions, where \(p\) is the number of deep source rows. Corollary~\ref{wide} now supplies its required actual factor whenever \(p+\delta\ge11\). The primitive saturation of this factor (not necessarily the even saturation used internally to construct the factor) has perpendicular Gram of exponent bound \(e+1\) by the complement-cokernel identity of \cite{v6}. The shallow original row scaling and the complete two-parity deep oracle, with the same gap and multiplication-only reconstruction as in \cite{v7}, then give exact weighted decision in this branch. The proof of completeness still aligns the rational span of the anchored shallow factor with the shallow part of a hypothetical compatible representation, over the same realizing DVR. It is unchanged by the way the anchor factor is formed.
+
+\begin{theorem}[Cubic parameter exponent]\label{cost}
+Under the effective arithmetic contract, the written unrestricted weighted decision and construction of \cite{v6,v7} with the above replacement has time and space bounded by
+\[
+ q^{O((e+1)^3(\delta+1)^3)}\operatorname{poly}(N+m,L)
+\]
+charged arithmetic operations, with absolute polynomial exponents. For the minimum identity-width problem the corresponding bound is \(q^{O((e+1)^3)}\operatorname{poly}(N,L)\), even without using the sharp external four-width theorem. No auxiliary finite ring or local field is constructed. The inherited unrestricted completeness proof retains existential complete DVR realization and elementary rational algebra.
+\end{theorem}
+\begin{proof}
+The only remaining case is the fallback where \(L<A_*+\kappa\) or \(p+\delta<11\). In the first case the total number of occupied scales is \(O((e+1)(\delta+1))\). In the second case the same is true since the shallow scales are strictly below \(A_*\), and there are at most ten deep rows. The actual normalized source complement DP and integral peeling of \cite{v7} leave at most seven rows per occupied scale and at most four additional rows belonging to retained scaled hyperbolic planes. The residual ambient dimension \(n\), including \(\delta\), is \(O((e+1)(\delta+1))\). The product of its source DP branch counts costs \(q^{O(\kappa(t+1))}\) for \(t\) positive occupied scales, so has logarithm \(O((e+1)^2(\delta+1))\) to base \(q\). Actual terminal source cores can be retained as at most seven rows, or as their further six-core decompositions with the number of planes determined by the residual dimension; either representation has \(q^{O(\kappa)}\) state possibilities per occupied scale.
+
+The crucial difference from the bound in edition 7 is the precision in the bounded-size gap solver. In a short ring \(L<A_*+\kappa\), the entire available precision is already \(O((e+1)(\delta+1))\). In the other fallback \(p+\delta<11\), all but at most ten source rows belong to scales below \(A_*\). The extraction and peeling retain only rows with original scales: core extraction operates at each actual scale, and least-scale peeling removes a minimum scale from the multiset of displayed hyperbolic planes, retaining at most the two largest planes. It does not create a new greater exponent or duplicate any scale. Hence there are at most ten deep rows in every residual source.
+
+The bounded-size gap solver starts from \(B=0\). If the next source exponent is at least \(B+\Gamma\), the gap branch applies. Otherwise it increases \(B\) to the next exponent, strictly less than \(B+\Gamma\). The last shallow exponent included is less than \(A_*\), and there can be at most ten further increases across deep exponents. Thus throughout this branch
+\[
+ B\le A_*+10\Gamma .
+\]
+This holds also when the first occupied exponent is already deep (use \(B=0<A_*\)) and when all exponents are shallow. The only possible exhaustive factor search is therefore at actual precision at most
+\[
+ \min(L,B+\kappa)\le A_*+10\Gamma+\kappa
+             =O((e+1)(\delta+1)).
+\]
+In a gap branch it searches the shallow part and then applies the inherited weighted deep oracle in the primitive perpendicular. Every search still has the exact completeness and finite witness transport of \cite{v6,v7}, with no recursive invocation of the unrestricted solver.
+
+With \(n=O((e+1)(\delta+1))\) coordinates per ambient dimension, the largest exhaustive search now has at most \(q^{(B+\kappa)n^2}=q^{O((e+1)^3(\delta+1)^3)}\) candidates, using actual truncated precision in the short-ring case. The deep-search bound and all complement and source state products are absorbed by this exponent. The wide constructor uses polynomially many finite saturation steps, each with a polynomial formation cost, and only \(q^{O(e+1)}\) ambient norm-carrier enumeration. All remaining actual-dimension elimination, digit formation, storing/replaying traces, and the final dense Gram check cost only absolute polynomial factors. Space can retain one trace per state or stream the bounded search. For minimum identity width, Corollary~\ref{wide} supplies an upper width \(r+11\), so only a constant number of values \(\delta=0,\ldots,11\) is necessary. A zero matrix needs no columns; if the diagonal-square condition fails there is no factor. This proves the claimed cubic parameter exponent, including construction, without the external sharp four-width theorem. Bit time additionally charges the supplied arithmetic primitives and label bit costs, exactly as in the earlier effective encoding contract.
+\end{proof}
+
+\section{Falsifiers, regressions and scope}
+\begin{proposition}[Four positive dimensions are necessary for the uniform one-step criterion]
+Over \(R=\mathbb Z/8\mathbb Z\), the active even form
+\[
+ B=[2]\perp \begin{pmatrix}4&2\\2&4\end{pmatrix}
+\]
+has three positive Smith exponents, all equal to one, and has no primitive row \(x\) with norm divisible by \(2\pi^2=8\).
+\end{proposition}
+\begin{proof}
+The normalized binary block modulo four has determinant \(3\), a unit. The half-norm modulo four on coordinates \(x,y,z\) is
+\[
+ x^2+2(y^2+yz+z^2).
+\]
+If it vanishes then \(x\) is even. Its square is zero modulo four; the other two residues must satisfy \(y^2+yz+z^2=0\) over \(\mathbb F_2\). This quadratic is nonzero at all three nonzero pairs, so \(y,z\) are both even. The vector is nonprimitive. The obstruction is to this one-step division criterion, not to representation in a larger hyperbolic ambient.
+\end{proof}
+An explicit positive regression adds a fourth scalar block \([2]\) to the preceding form. The primitive row \((1,1,0,1)\) has norm \(8=0\) modulo eight and pairings \((2,4,2,2)\). Complete it with the coordinate rows \(e_2,e_3,e_4\); after division of its first coordinate one possible \(C'\) is
+\[
+ \begin{pmatrix}
+ 0&2&1&1\\
+ 2&4&2&0\\
+ 1&2&4&0\\
+ 1&0&0&2
+ \end{pmatrix}.
+\]
+Multiplying its first row and column by two gives exactly the transformed original Gram modulo eight. Its unit binary pivot on indices \(1,3\) has inverse \(\left(\begin{smallmatrix}-4&1\\1&0\end{smallmatrix}\right)\), and the residual Schur block is \(\left(\begin{smallmatrix}4&6\\6&6\end{smallmatrix}\right)\) modulo eight; its normalized determinant modulo four is one. Thus the four Smith exponents change from \(1,1,1,1\) to \(0,0,1,1\), explicitly confirming the length descent.
+
+Finally, arbitrary even extensions cannot be used as minimum-preserving decision steps. Over \(\mathbb Z/16\), the active scalar \([8]\) has minimum identity width two, since \(8=2^2+2^2\) and is not one square. The admissible even division choice \([6]\) satisfies \(2[6]2=[8]\), but requires at least three squares (reduce modulo eight) and \(6=2^2+1^2+1^2\). This is why the new saturation is invoked only to construct a nonminimal wide anchor or an even remainder with guaranteed available columns. It does not discard alternatives at the target minimum. The previous arbitrary-shallow-embedding falsifier and short-precision lifting restrictions are unchanged.
+
+The independent mathematical obligations now concern the inherited general completeness proof, the new half-norm division and the tighter fallback precision accounting. The entire even constructor is finite; only the inherited exact minimum algorithm uses existential DVR realization. Neither the core bound nor the additive overhead eleven is claimed sharp. There is no measured runtime improvement, practical complexity claim, or certification of a resolution. The arithmetic bound is not a uniform polynomial in the binary encodings of the parameters. The proofs and exact small regressions are written, not executed; Lean, PDF, priority and independent review remain pending. The historical Gram lifting and saturation work is credited in \cite{v6,v7} and their references.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

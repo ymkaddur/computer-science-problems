@@ -1,0 +1,38 @@
+{
+  "paper_id": null,
+  "title": "Anchored orthogonal complements and classification-free exact Gram representation",
+  "version": "20261211-v6",
+  "created": "2026-12-11",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "WORKING_PROOF_AUTHOR_SIDE_UNRESTRICTED_CANDIDATE",
+  "lean_state": "CANDIDATE_NOT_RUN",
+  "mathematical_review_state": "PENDING_INDEPENDENT_REVIEW",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "previous_edition_commit": "a34140d9dbd86849125b7626903ebf5a3721c5a1",
+  "claims": [
+    "Finite complement cokernel identity and maximum-Smith-exponent bound after primitive saturation",
+    "Uniform norm-carrier width construction in arbitrary unimodular symmetric ambient",
+    "Weighted two-parity deep oracle with exact multiplication-only scale recovery",
+    "General hyperbolic peeling for arbitrary unimodular ambient retaining at most e scaled planes; finite-margin counterpart",
+    "Bounded-scale solver in actual normalized quotients, including short rings",
+    "Unrestricted fixed-parameter weighted Gram decision in (q,e,delta); minimum identity width in (q,e)",
+    "Source-defined shortest appended self-orthogonal extension; common-complement principle for invariant families"
+  ],
+  "limitations": [
+    "Unrestricted proof retains structural DVR existence and elementary field algebra, but forms no auxiliary ring or field",
+    "No uniform polynomial bound in binary encoding of q,e, and constants are very large",
+    "No claim of unrestricted simultaneous or tensor-rank solution; exact counterexample to independent slice tests",
+    "No executed mathematical check or independent review of the principal theorem, no matching PDF or priority adjudication"
+  ]
+}

@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{H_2}
+\newcommand{\val}{\operatorname{v}}
+\newcommand{\coker}{\operatorname{coker}}
+\title{Finite scaled alignment and a field-free completeness proof for minimum Gram width}
+\author{Byline pending}
+\date{11 December 2026 --- working paper, edition 9}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace all uses of a hypothetical complete discrete valuation ring and its fraction field in the unrestricted exact weighted Gram algorithm of editions 6--8 by a finite precision proof. A direct coefficient-ring construction supplies a finite thickening of any prescribed sufficient length, without invoking a DVR realization theorem. A scaled alignment identity aligns two equal diagonal Grams using only a scaled inverse; a greedy determinant-sign selection avoids enumeration of all signs. Finite saturation of an isotropic graph, simultaneous hyperbolic bases, and scaled cancellation give a bounded-denominator replacement entirely over truncated rings. The thickening is used only in the completeness proof, with an explicit finite length budget polynomial in the original dimensions and length. The algorithm itself still uses only the input ring and its quotients. The previous cubic arithmetic parameter exponent \(q^{O((e+1)^3(\delta+1)^3)}\) is retained, with a larger sufficient depth constant. Separately, the two Frobenius coordinates of the norm modulo \(2\) turn any simultaneous collection of prescribed diagonal norm classes into a linear system over the original ring. This eliminates the norm-carrier enumeration, and the wide constructor becomes polynomial in the numerical residue encoding under effective residue arithmetic. No classification, local field, completed DVR, unbounded lift, or fraction-field computation enters this new proof. A finite thickening remains a proof device; complete removal of even that device is not claimed. All results are written proof candidates, not an independently reviewed or kernel-certified resolution.
+\end{abstract}
+
+\section{Contract and finite elementary dependencies}
+The input is a finite commutative chain ring \(R\) with identity, uniformizer \(\pi\), length \(L\), residue cardinal \(q=2^f\), and \(2=u\pi^e\) for a unit \(u\) and \(1\le e<L\). For any chain ring in the proof of length \(M\), put \(I_j=\pi^jR_M\), with \(I_j=0\) for \(j\ge M\). Valuations of nonzero elements lie in \([0,M-1]\); \(\val(0)=M\). The phrase \emph{active} for a square matrix means all its Smith elementary divisors are nonzero. Its Smith bound is the largest of their valuations. An empty matrix is handled separately. Write \(\kappa=2e+1\).
+
+CSP-0019 asks for the least \(m\ge0\) such that \(XX^t=A\), and a factor on acceptance; the zero matrix has width zero. We solve weighted decision \(XTX^t=A\) for a supplied symmetric unimodular \(m\)-square ambient \(T\). If \(r\) is the active Smith dimension of the symmetric source \(A\), put \(\delta=m-r\) and reject \(m<r\). We retain the effective arithmetic contract of \cite{v6,v7,v8}: ring operations, comparisons, valuation, unit inversion, promised ideal preimages and residue representation cost charged polynomial time in \(L,J\), with parameter factors allowed (\(J\) denotes input encoding length). No uncharged enumeration of arbitrary opaque labels. The actual algorithm's arithmetic and bit costs, input formation, traces and witness output are distinguished from the finite existence proof. No priority claim is made for standard ring-theoretic ingredients.
+
+Here are the finite earlier facts used, with their original proofs and scopes.
+\begin{enumerate}
+\item Smith and symmetric unary/binary elimination separate a zero summand and scaled unimodular blocks \(\pi^a U\). The active count is the least free intermediate factor dimension and cannot increase under products, including in shorter quotients. An active square matrix of Smith bound at most \(b<M\) has image containing \(\pi^bR_M^n\) and has a two-sided scaled inverse \(W\) with \(BW=WB=\pi^bI\), formed using its Smith coordinates. For symmetric \(B\) we may choose symmetric \(W\) by using its symmetric block decomposition. If \(BY=0\) then \(\pi^bY=0\), hence \(Y\) has entries in \(I_{M-b}\).
+\item Finite scaled-inverse rigidity (editions 1,4,6): two active-target symmetric Grams agreeing at precision \(\min(M,b+\kappa)\), where the target has Smith bound \(b\), are congruent by formed near-identity row transformations. For an error \(E\in I_j\), \(j>b+2e\), take a scaled inverse \(W\) of the target \(B\), choose \(H\) with \(EW=\pi^b H\), and obtain a right scaled inverse \(W'=W(I-H)^{-1}\) of the current Gram \(B-E\). Choose symmetric \(F\) with \(2F=E\), \(F=\pi^b D\), \(D\in I_{j-e-b}\). The row change \(I+D(W')^t\) adds the two linear terms \(E\); its quadratic error is \(\pi^b D W' D^t\in I_{2j-b-2e}\). All preimages are chosen in their indicated ideals. The excess precision over \(b+2e\) doubles; this reaches zero error in logarithmically many finite steps. The row changes are invertible. This proof never needs division by a nonunit by cancellation.
+\item The intrinsic complement identity (edition 6): for a primitive free submodule \(Y\) of a unimodular ambient, the Gram of its restriction and the Gram of its primitive perpendicular have isomorphic cokernels, both identified with the ambient modulo the sum of those two submodules. This follows by the two surjective pairing maps. If a represented active \(c\)-row form has Smith bound \(B\), Smith saturation of the factor rows supplies a primitive rank-\(c\) module \(Y\) containing them. Its restricted Gram has Smith bound at most \(B\), by active-rank monotonicity in the quotient of length \(B+1\). Hence its perpendicular Gram has the same bound. The perpendicular basis is constructed by unit-minor elimination.
+\item Actual cores and complement DP (edition 7): every symmetric unimodular form, including short characteristic-two normalized quotients, splits into ordinary \(\HH=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) planes and a core of dimension at most six. For an even form the core bound is two. Two dual Smith-coordinate transformations concentrate \(s\) marked rows in at most \(2s\) planes plus the core. Thus all possible complements of a prescribed sequence of unimodular unary/binary blocks can be covered up to congruence in \(q^{O(e+1)}\operatorname{poly}(N+m,L)\) operations, using at most \(7q^{21\kappa}\) keys and \(q^{28\kappa}\) candidate rows per step. Equal actual keys imply congruence; no classification or finite Witt cancellation is presumed. Lift the whole-square-basis congruence by finite unimodular rigidity.
+\item Finite-margin least-scale peeling (editions 5--7): if \(C\perp\perp_j\pi^{a_j}\HH\) is active of Smith bound \(\lambda\), represented in a unimodular ambient of length \(M\), with \(a=\max_j a_j\) and \(M\ge\lambda+2a+3e+1\), one can peel a least-scale plane when there are more than two displayed planes. Two norm covectors give a primitive even subspace of codimension at most two. Smith-saturate the first isotropic family, whose exponents are at most \(a\); its pairings are in \(I_{M-2a}\). Choose a primitive row with even-norm unit partner, correct its norm via \(j\mapsto2j-e\), and split an exact hyperbolic pair. Eliminate second-family pairings by a minimum-valuation pivot and project. The retained Gram differs only in \(I_{M-2a-e}\), so finite rigidity corrects it. If necessary scale one retained minimum-plane row to the deleted higher scale. This preserves the required multiset minus its minimum. Iterate, retaining at most two largest planes. For \(e=1\) at most one suffices, but two will do here.
+\item Edition 8: every even symmetric source of active rank \(r\) has a formed hyperbolic factor of total dimension at most \(r+5\). Its proof uses a two-digit half-norm condition on a positive-scale block of dimension at least four, divides a primitive direction with even diagonal preimage and decreases the sum of Smith exponents by exactly two, with exact finite pullback. With a six-dimensional ambient norm carrier, admissibility of all diagonal norm classes therefore suffices at width at least \(r+11\). This is only a sufficient wide constructor, not a minimum-preserving division theorem.
+\end{enumerate}
+These results have finite written proofs. Independent audit of their composition is still required. We do not use the existential DVR, local classification, rational cancellation, or rational denominator results of the prior editions below. The original source question and its sharper four-width theorem are credited to \cite{akll}, but that theorem is not used for our minimum-search bound.
+
+\section{Arbitrarily long finite thickenings without a DVR}
+\begin{theorem}[Finite thickening]\label{thick}
+For the stated \(R\), and any integer \(s'\ge s=\operatorname{char}_2(R)\) (so \(\operatorname{char}(R)=2^s\)), there is a finite chain ring \(R_{es'}\) of length \(es'\), residue cardinal \(q\), and ramification \(e\), with a surjection to \(R\) carrying its uniformizer to \(\pi\) and kernel \(I_L\). The construction is entirely finite.
+\end{theorem}
+\begin{proof}
+Choose an element of the finite residue field generating it over \(\mathbb F_2\), with monic irreducible polynomial \(\bar g\) of degree \(f\). Such a generator exists by elementary finite-field theory; the field is perfect, so \(\bar g'\) is nonzero at that element. Choose a monic integer lift \(g\) of \(\bar g\). Starting from a residue lift in \(R\), Newton correction using the unit derivative produces a root of \(g\) in \(R\): each correction squares the ideal containing the error and the maximal ideal is nilpotent.
+
+Let \(S_s=(\mathbb Z/2^s)[z]/(g)\). It is free of rank \(f\) over \(\mathbb Z/2^s\). Its quotient by 2 is the residue field, and 2 is nilpotent; thus an element with nonzero residue is a unit. The coefficient expansion in the monic basis shows every nonzero element is \(2^j\) times a unit. Every ideal is therefore a power of 2. Sending \(z\) to the formed root gives an injective homomorphism \(S_s\to R\): a nonzero kernel ideal would contain a nonzero power of 2, contradicting \(\operatorname{char}(R)=2^s\). The residue map identifies the residue fields.
+
+Every element of \(R\) is an \(S_s\)-linear combination of \(1,\pi,\ldots,\pi^{e-1}\). Indeed, successive residue elimination expresses it modulo \(I_e=2R\) as such a combination; the remainder is twice an element of \(R\), so repeat on that element. After \(s\) repetitions the error is zero. In particular write
+\[
+ \pi^e=2u_0,\qquad
+ u_0=d_0+d_1\pi+\cdots+d_{e-1}\pi^{e-1},\quad d_i\in S_s .
+\]
+Here \(u_0\) is a unit, so \(d_0\) is a unit of \(S_s\).
+Let \(S_{s'}=(\mathbb Z/2^{s'})[z]/(g)\), choose coefficient lifts \(d_i'\), and set
+\[
+ R_{es'}=S_{s'}[t]/\bigl(t^e-2\sum_{i=0}^{e-1}d_i't^i\bigr).
+\]
+This is free of rank \(e\) over \(S_{s'}\) by the monic relation, so has \(q^{es'}\) elements. The element \(t\) is nilpotent, since \(t^{es'}=2^{s'}(\sum d_i't^i)^{s'}=0\). The ideal \((2,t)\) is nilpotent and the quotient by it is the residue field. Thus \(\sum d_i't^i\) is a unit and \(2=t^e(\sum d_i't^i)^{-1}\). The maximal ideal is \((t)\). Successive division by \(t\) expresses any nonzero element as \(t^j\) times a unit, so the ring is a chain ring. Each nonzero successive quotient of its powers of \(t\) has exactly \(q\) elements, by multiplication by \(t^j\) and the unit criterion. Its length is therefore \(es'\). Sending \(t\) to \(\pi\) and reducing the coefficient ring gives a surjection onto \(R\) by the spanning argument. Its kernel is a power of \(t\); comparing the quotient length \(L\) gives exactly \(I_L\).
+\end{proof}
+The symbol \(\operatorname{char}_2(R)\) here denotes the exponent \(s\), not the characteristic itself; the relation \(e(s-1)<L\le es\) follows directly from \(\val(2)=e\) and the characteristic. The coefficient-ring and Eisenstein structure are classical; compare \cite[Section 2]{alabiad2021} and \cite{hou2001}. We give the finite construction to make the proof self-contained, not to assert priority for the structural statement. One can form such a ring by finite coefficient arithmetic, but the decision algorithm will not do so. We need only the existence for an explicit bounded \(M\). No inverse limit, infinite integral domain, or fraction field is introduced. In particular this lemma is a finite alternative to, not an application of, the usual structural realization by a complete DVR.
+
+\section{Exact scaled alignment}
+All statements in this section concern a finite chain ring \(A\) of length \(M\), with the same \(q,e\) as the input. All matrices have entries in \(A\).
+
+\begin{lemma}[A greedy signed alignment]\label{align}
+Let \(G\) be any symmetric \(m\)-square matrix and let \(V,W\) have \(s\) rows with
+\[
+ VGV^t=WGW^t=A_0
+\]
+diagonal, with every diagonal valuation at most \(a\). Set \(h=s(a+e)\). If \(M>h\) and \(M>a\), there is a formed matrix \(P\) and signs \(\varepsilon_i\in\{-1,1\}\) such that
+\[
+ PGP^t=\pi^{2h}G,\qquad VP=\pi^h W_\varepsilon,\quad
+ W_\varepsilon=\operatorname{diag}(\varepsilon_i)W .
+\]
+The construction uses polynomially many finite ring operations; in particular it does not enumerate \(2^s\) signs.
+\end{lemma}
+\begin{proof}
+Put \(B=VGW^t\). Start with \(M_0=A_0\), and replace columns successively by the corresponding columns of \(A_0-B\operatorname{diag}(\varepsilon_i)\). At a given column the determinants of the two proposed replacements sum to twice the current determinant, by multilinearity. If the current determinant has valuation at most \(sa+je\), where \(j\) columns have been replaced, the right side is nonzero and has valuation at most \(sa+(j+1)e\le h<M\). At least one proposed determinant has valuation no larger. Keep that sign. The initial determinant has valuation at most \(sa<M\), so induction yields a final matrix
+\[
+ M_1=VG\Delta^t=A_0-B\operatorname{diag}(\varepsilon_i),
+ \qquad \Delta=V-W_\varepsilon ,
+\]
+with determinant valuation at most \(h\). This is the constructive version of \(\sum_\varepsilon\det M_\varepsilon=2^s\det A_0\). Determinants can be computed by finite Smith elimination with tracked unit basis determinants (or a division-free determinant algorithm). Only two determinant tests per column are needed.
+
+The determinant of \(M_1\) is a unit times \(\pi^v\), \(v\le h\), so its largest Smith exponent is at most \(h\). Form a two-sided scaled inverse \(U\) with \(M_1U=UM_1=\pi^h I\), or use the adjugate times the promised unit-normalized scaling of its determinant. Define
+\[
+ P=\pi^hI-G\Delta^t U\Delta .
+\]
+Then \(VP=\pi^h V-M_1U\Delta=\pi^h W_\varepsilon\). Also
+\[
+ \Delta G\Delta^t=M_1+M_1^t,\qquad
+ U(M_1+M_1^t)U^t=\pi^h(U^t+U).
+\]
+Expansion of \(PGP^t\) cancels both linear cross terms against the quadratic term, proving the first identity. These are exact matrix equalities, with no cancellation by powers of \(\pi\). We do not assert that \(P\) itself is invertible.
+\end{proof}
+
+\begin{lemma}[Discarding aligned coordinates]\label{discard}
+In Lemma~\ref{align}, suppose \(G=G_{\rm keep}\perp G_{\rm del}\), the latter of size \(s\), and \(W\) supported exactly in those \(s\) coordinates (possibly with zeros within them). If \(QGV^t=0\), write \(QP=(Q_1,Q_2)\) in the two ambient blocks. Then
+\[
+ Q_2\in I_{M-h-a},\qquad
+ Q_1G_{\rm keep}Q_1^t=\pi^{2h}QGQ^t
+ \quad\text{if } M\ge2(h+a).
+\]
+In general the latter equality holds in the quotient of length \(M-h-a>0\).
+\end{lemma}
+\begin{proof}
+The cross Gram of \(QP\) with \(VP=\pi^h W_\varepsilon\) is zero, so \(\pi^h Q_2 G_{\rm del} W_{\varepsilon,{\rm del}}^t=0\). The square matrix \(G_{\rm del}W_{\varepsilon,{\rm del}}^t\) has Smith bound at most \(a\): left multiplication by \(W_{\varepsilon,{\rm del}}\) gives \(A_0\), active in the quotient of length \(a+1\). Multiply by its scaled inverse to obtain \(\pi^{h+a}Q_2=0\). Thus the deleted contribution to the Gram lies in \(I_{2(M-h-a)}\). At the asserted margin it is zero; otherwise reduce to length \(M-h-a\). The scaled Gram of all of \(QP\) follows from Lemma~\ref{align}.
+\end{proof}
+
+\begin{lemma}[Alignment into a primitive perpendicular]\label{perp}
+Suppose instead \(G\) is unimodular, \(Y\) is a primitive rank-\(s\) row basis and \(W=C Y\) for a square matrix \(C\). In the setting of Lemma~\ref{align}, \(QGV^t=0\) implies that \(QP\), reduced to length \(M-h-a\), lies in the actual perpendicular of \(Y\). It has Gram \(\pi^{2h}QGQ^t\) in that quotient. If \(Z\) is any formed basis of the primitive perpendicular (or its reduction), then \(QP=Q'Z\) there for a formed \(Q'\).
+\end{lemma}
+\begin{proof}
+Since \(WGW^t=A_0\), the matrix \(C\) has Smith bound at most \(a\), again by active-rank monotonicity in length \(a+1\). From \(QPGW_\varepsilon^t\) killed by \(\pi^h\), a scaled inverse of \(C^t\) (including the signs) gives \(\pi^{h+a}QPGY^t=0\). Reduce to the indicated length. As \(Y\) is primitive and \(G\) unimodular, the map \(x\mapsto xGY^t\) has a unit minor of full row rank, and the kernel has the formed primitive basis \(Z\). This construction commutes with reduction if the same unit minor is used. The Gram statement is the first identity of Lemma~\ref{align}. There is no assumption of primitive rank on \(W\).
+\end{proof}
+For instance over \(\mathbb Z/8\), a single identical pair \(V=W=[1]\) makes the unsigned \(M_1=0\). The opposite sign gives \(M_1=2\), with scaled inverse at exponent one. This illustrates both the need for signs and the fact that the scaled transform may be noninvertible. Neither the finite margin nor the annihilator estimate may be dropped.
+
+\section{Finite compression of scaled representations}
+\begin{lemma}[A bounded diagonal basis]\label{diag}
+Let \(B\) be active symmetric with Smith bound \(b\), and \(M>2(b+e)\). There is an integral square row matrix \(C\) such that \(CBC^t\) is diagonal with nonzero norm valuations at most \(b+e\). No invertibility of \(C\) over \(A\) is required.
+\end{lemma}
+\begin{proof}
+Use symmetric elimination to scaled unary/binary blocks. A binary block at scale \(a\le b\) has some primitive coordinate vector or coordinate-pair sum of nonzero norm of valuation \(t\le a+e\): if both coordinate norms have greater valuation, the twice-off-diagonal term has valuation \(a+e<M\). Take that vector \(v\) and complete it to a basis \(v,w\). Choose \(c\) with \(c b(v,v)=\pi^{t-a}b(v,w)\), which is possible by the ideal condition. Use the second row \(\pi^{t-a}w-cv\), orthogonal to \(v\). The determinant of the row change has valuation \(t-a\). The product of the two diagonal norms equals the transformed determinant, of valuation \(2t<M\) (the original block determinant has valuation \(2a\)). Thus the other norm also has valuation \(t\). Concatenate the blocks and the initial congruence. This is finite symmetric elimination with preimages, not diagonalization by a unimodular congruence.
+\end{proof}
+
+\begin{lemma}[A finite simultaneous hyperbolic basis]\label{hyper}
+Let \(B\) be active symmetric of dimension \(2s\) and Smith bound \(b\). Suppose it has a primitive \(s\)-row isotropic submodule. If \(M>2k\), \(k=2b+e\), there is a square matrix \(P\) with
+\[
+ PBP^t=\pi^{2k}H,\qquad
+ H=\begin{pmatrix}0&I_s\\I_s&0\end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+Complete the primitive isotropic row basis \(U\) by rows \(V\) to a basis. Its Gram is \(\left(\begin{smallmatrix}0&B_1\\B_1^t&C_1\end{smallmatrix}\right)\). Its column image contains \(\pi^b A^{2s}\); projecting onto the first \(s\) coordinates shows that \(B_1\) has image containing \(\pi^b A^s\). Choose a scaled inverse on the appropriate side and form rows \(W\) in the span of \(V\) with \(UBW^t=\pi^bI\). Put \(C'=WBW^t\), and write \(2=u\pi^e\). Use
+\[
+ P=\begin{pmatrix}
+ \pi^k U\\
+ \pi^{k-b}W-u^{-1}C'U
+ \end{pmatrix}.
+\]
+The cross Gram is \(\pi^{2k}I\). The lower self Gram is
+\(\pi^{2k-2b}C'-2u^{-1}\pi^k C'=0\), since \(2k-2b=k+e\); the upper self Gram is zero. This proves the equation.
+\end{proof}
+
+\begin{theorem}[Finite scaled denominator reduction]\label{reduce}
+Let \(S,T\) be active symmetric forms of dimensions \(r\le m\le n\) and Smith bound at most \(b\ge1\). Suppose there is a matrix \(X\) with
+\[
+ XTX^t=\pi^{2d}S
+\]
+over a finite chain ring of length \(M\), where \(d\ge0\). Define
+\[
+ \begin{split}
+ E&=nb+2n(2d+b),\qquad d'=d+E,\\
+ d_0&=4b+2e,\qquad a_0=2d_0+b+e,\\
+ D&=d_0+n(a_0+e)=(9n+4)b+(6n+2)e,\\
+ H_0&=8(D+b+e+1).
+ \end{split}
+\]
+If \(M\ge2d'+H_0\), then in a quotient of length at least \(H_0\) there is a matrix \(Z\) with
+\[
+ ZTZ^t=\pi^{2D}S
+\]
+for the corresponding reductions of \(T,S\). In particular this equation has a solution modulo \(I_{2D+b+\kappa}\). The exponent \(D\) is independent of \(d\). This is a finite assertion about scaled equations, not an assertion of rational representability.
+\end{theorem}
+\begin{proof}
+An empty source is immediate. First complete the scaled representation to equal dimension. Smith-saturate \(X\) to a primitive row basis \(Y\) of rank \(r\) and complete it by rows \(V\) to an ambient basis. This is possible because \(\pi^{2d}S\) has all \(r\) active factors. Write its ambient Gram in blocks \(U=YTY^t,\ B_1=YTV^t,\ C=VTV^t\). The Smith bound of \(U\) is at most \(b'=2d+b\) by the active-rank test at length \(b'+1\), since \(X\) factors through \(Y\). Use a symmetric scaled inverse \(U_1\) with \(UU_1=U_1U=\pi^{b'}I\), and form
+\[
+ W=\pi^{b'}V-B_1^t U_1 Y .
+\]
+These rows pair to zero with \(Y\) exactly. If \(r<m\), the determinant of the square basis matrix \((Y;W)\) is a unit times \(\pi^{b'(m-r)}\) (a block triangular change from \((Y;V)\)). Its Gram determinant has valuation at most \(mb+2b'(m-r)\le E<M\); both diagonal blocks are active, and the Smith bound of \(WTW^t\) is at most \(E\). This uses determinant valuations only below the available length. For \(r=m\) omit the complement.
+
+Use symmetric elimination on \(WTW^t\), giving blocks \(\pi^j C_j\), \(j\le E\), with actual normalized preimages. Form the integral normalized-parity form \(C_0=\perp_j\pi^{j\bmod2}C_j\), active with Smith bound one. Multiply the corresponding complement rows by \(\pi^{d'-\lfloor j/2\rfloor}\), and multiply \(X\) by \(\pi^{d'-d}\). All these powers are nonnegative. They give a square matrix \(X_0\) with Gram \(\pi^{2d'}S_0\) in \(T\), where \(S_0=S\perp C_0\) has Smith bound at most \(b\). Cross terms vanish exactly. All calculations are in \(A\). If no complement is needed the scaling of \(X\) alone suffices.
+
+Next consider \(G_1=S_0\perp(-T)\) and \(G_2=T\perp(-T)\), both active with Smith bound \(b\). The rows \((\pi^{d'}I_m,X_0)\) have zero Gram in \(G_1\). Their Smith exponents are at most \(d'\), by the first block \(\pi^{d'}I_m\). After Smith saturation to a primitive row basis their Gram belongs entrywise to \(I_{M-2d'}\), by the annihilator-ideal implication on each pair of divided rows. Reduce to length \(M_1=M-2d'\ge H_0\); the rows are now exactly isotropic and primitive of half the dimension. The form \(G_2\) has the primitive isotropic graph \((I_m,I_m)\) already. Apply Lemma~\ref{hyper} to both, with \(k=2b+e\), to obtain \(P_i G_i P_i^t=\pi^{2k}H\) in this quotient.
+
+Put \(F=G_1 P_1^t H P_2\). We claim
+\[
+ FG_2F^t=\pi^{4k}G_1=\pi^{2d_0}G_1 .
+\]
+Indeed \(P_1G_1P_1^tH=\pi^{2k}I\), so \(P_1\) has Smith bound at most \(2k<M_1\). Multiplication by a scaled inverse of \(P_1\) shows
+\(\pi^{2k}(G_1P_1^t H P_1-\pi^{2k}I)=0\).
+Consequently
+\[
+ FG_2F^t=\pi^{2k}G_1 P_1^t H P_1 G_1=\pi^{4k}G_1 .
+\]
+This explicitly accounts for the nonunit factor; it does not cancel \(\pi^{2k}\) or presume an ordinary inverse.
+
+In the common \(-T\) block use Lemma~\ref{diag} to obtain a diagonal basis \(C_1\) of norm valuations at most \(b+e\). Denote its rows embedded in \(G_1\) by \(W_0\), and the corresponding rows embedded in \(G_2\) by \(W_1\). The two families \(V_0=W_0F,\ W_2=\pi^{d_0}W_1\) have equal diagonal Gram of valuation bound \(a_0\). Apply Lemma~\ref{align} with \(h=m(a_0+e)\le n(a_0+e)\). The first \(m\) rows of \(F\) are orthogonal to \(V_0\). Apply Lemma~\ref{discard} to them after alignment, dropping the last \(m\) ambient coordinates. Our length bound \(M_1\ge H_0\) exceeds \(2(h+a_0)\), \(h\), and \(2D+b+\kappa\): indeed \(h\le D-d_0\), \(a_0=2d_0+b+e\), and \(d_0\le D\). This yields an exact scaled representation of \(S_0\) in \(T\) with exponent \(d_0+h\le D\). Multiply by \(\pi^{D-d_0-h}\) and restrict to the original \(S\) rows. The desired equality holds in the quotient of length \(M_1\).
+
+Every input-dependent valuation used above is bounded before any truncation. All complement and graph saturation matrices, scaled inverses and alignment operations are formed by finite arithmetic. The bound on \(M\) is polynomial in \(n,d,b,e\). In the final algorithm the large scaled witness is hypothetical and the proof is a completeness implication, not a computation of that witness.
+\end{proof}
+This replaces the fraction-field bounded-denominator step of the preceding editions. The constant \(D\) is larger than the sharpest rational estimate in edition 7; we trade that quantitative constant for removal of the field dependency.
+
+\section{Joint norm classes are linear constraints}
+The following independent observation removes a remaining exponential enumeration from the wide branch and is useful for other simultaneous-form problems.
+\begin{theorem}[Simultaneous norm-class solver]\label{norm}
+Let \(T_1,\ldots,T_\ell\) be any symmetric matrices of the same size \(m\) over \(R\), not necessarily unimodular. Given \(a_j\in R/2R\), one can decide and construct a common row \(v\) with
+\[
+ vT_jv^t\equiv a_j\pmod{2R},\qquad 1\le j\le\ell,
+\]
+by solving at most \(2\ell\) linear congruences over \(R\). All work is polynomial in \(m,\ell,L\) and the charged arithmetic and residue-field operations, without enumerating the norm values or the vectors. The solution set, if nonempty, is a coset of an explicitly formed submodule of \(R^m\).
+\end{theorem}
+\begin{proof}
+In the characteristic-two chain ring \(R/2R\) of length \(e\), the two-coordinate expansion of edition 7 gives each scalar uniquely as \(x^2+\pi y^2\), with \(x\) defined modulo \(\pi^{\lceil e/2\rceil}\), \(y\) modulo \(\pi^{\lfloor e/2\rfloor}\). Existence follows by peeling even and odd valuation digits using residue square roots; uniqueness follows because distinct nonzero even and odd valuations cannot cancel. Residue square roots can also be formed by the inverse Frobenius power \(z^{2^{f-1}}\), using \(O(f)\) field squarings. No coefficient-field section is required.
+
+Write the diagonal entries of \(T_j\) as \(x_{ji}^2+\pi y_{ji}^2\) modulo 2, and the desired \(a_j\) as \(\alpha_j^2+\pi\beta_j^2\). Because the off-diagonal cross terms vanish modulo 2 and squaring is additive there, the requested equality holds precisely when
+\[
+ \sum_i x_{ji}v_i\equiv\alpha_j\pmod{I_{\lceil e/2\rceil}},
+ \qquad
+ \sum_i y_{ji}v_i\equiv\beta_j\pmod{I_{\lfloor e/2\rfloor}} .
+\]
+For a congruence at precision \(c\), append an unknown slack scalar multiplying \(\pi^c\) to make an exact linear equation. Omit a congruence at precision zero. Smith elimination on the augmented linear matrix decides solvability with promised ideal preimages and constructs a particular solution and kernel generators. Project the kernel onto the \(v\) coordinates to obtain the asserted submodule of all differences of solutions. Coefficient digit formation and all linear operations are polynomial; only the effective costs of the supplied primitives remain.
+\end{proof}
+The same argument permits an arbitrary collection of affine linear constraints on the same row. The theorem does not solve simultaneous full Gram factorization in different ambient forms: off-diagonal Gram constraints modulo powers of \(\pi\) or modulo 2 are bilinear in distinct rows, and norm data alone do not retain them. For example \(2H_2\) over \(\mathbb Z/4\) has all norms zero but two active Smith factors, so norm information is insufficient to reconstruct the bilinear form.
+
+\begin{corollary}[Frobenius systems as linear congruences]\label{frobenius}
+Let \(A\) be any finite commutative chain ring of characteristic \(p\) (prime), length \(\ell\), residue field of size \(p^f\), and uniformizer \(\pi\). Consider a system of equations in variables \(v_i\in A\),
+\[
+ \sum_i c_{ji}v_i^{P_j}=a_j,\qquad P_j=p^{h_j},
+\]
+where the Frobenius exponent is fixed within each equation but may differ between equations. Each equation is equivalent to at most \(\min(P_j,\ell)\) linear congruences over \(A\), explicitly formed. Hence the whole system, including any ordinary affine linear constraints, has a deterministic polynomial arithmetic solver and affine submodule fibers, without enumerating solutions. The analogous statement holds modulo \(p\) in a mixed-characteristic finite chain ring by passing to its characteristic-\(p\) quotient.
+\end{corollary}
+\begin{proof}
+For each \(P=p^h\) every scalar \(c\in A\) has a unique expansion
+\[
+ c=\sum_{j=0}^{\min(P-1,\ell-1)}\pi^j x_j^P,\qquad
+ x_j\bmod I_{\lceil(\ell-j)/P\rceil}.
+\]
+Construct it by peeling successive valuation digits and taking the inverse Frobenius power of the residue coefficient. Since the Frobenius automorphism on the residue field has period \(f\), each residue inverse is obtained by at most \(f\) repeated \(p\)-power operations after reducing the exponent \(h\) modulo \(f\). Distinct valuation classes modulo \(P\) cannot cancel, which gives uniqueness of the indicated truncated coordinates; within one class the difference is a \(P\)-th power of a difference, since the characteristic is \(p\). Expand every \(c_{ji}\) and \(a_j\) in these coordinates, then use additivity and multiplicativity of \(P\)-th powers. The equality at each coordinate is exactly a linear congruence in the original \(v_i\) at its indicated precision. The augmented-slack Smith solution of Theorem~\ref{norm} applies to all of them at once. There are at most \(\ell\) coordinate congruences per equation even when \(P\) is very large; one need not enumerate \(P\) classes if \(P>\ell\). Digit formation and linear elimination are polynomial in the actual dimensions, \(\ell\), and charged residue Frobenius and arithmetic costs.
+\end{proof}
+This covers arbitrary systems of diagonal pure Frobenius-power equations, not equations with different exponents in different monomials of one equation or mixed products such as \(xy\). For example \(xy=0\) over a field has a union of two distinct coordinate axes, not an affine submodule; the linear-fiber claim cannot extend to arbitrary quadratic systems. Nor does an arbitrary full bilinear Gram constraint reduce to these norm-class equations.
+
+For the wide constructor of edition 8, take \(\ell=1\) on the actual six-dimensional ambient core. For each source diagonal norm class solve the two linear congruences, choose its actual core row, and subtract their Gram. The even remainder is handled by the finite even saturation and hyperbolic constructor. Thus both the feasibility screen and the entire sufficient-wide construction are polynomial formation procedures in effective ring and residue arithmetic, without the \(q^{6e}\) norm-carrier enumeration. The six-dimensional core proof itself can use the same residue square-root power rather than a lookup table. This is independent of the completeness argument for minimum width below.
+
+\section{Replacing the deep oracle by a finite implication}
+For the fixed tested excess \(\delta\), put
+\[
+ n_*=12+\delta,\quad D=(9n_*+4)+(6n_*+2)e,\quad
+ K_0=2D+1+\kappa,\quad \Gamma=K_0+1 .
+\]
+The following proof reuses the actual parity-core enumeration of edition 7 but no rational cancellation.
+
+\begin{lemma}[Finite deep oracle]\label{deep}
+Let \(S\) be active of dimension \(p>0\), \(G\) active of dimension \(p+\delta\), with all ambient Smith exponents \(\le B<L\) and all source exponents \(\ge B+\Gamma\). There is an algorithm using \(R\) and its quotients which accepts only if it constructs \(YGY^t=S\). It accepts whenever in a sufficiently long finite thickening of \(R\) there are compatible lifts of the two active block forms and an exact scaled representation of the lifted source in the lifted ambient, with a known finite exponent \(d\) bounded independently of the thickening length. The necessary finite length is explicitly bounded below. In particular it accepts every actual factor in \(R\).
+\end{lemma}
+\begin{proof}
+Soundness and the algorithm: symmetrically eliminate \(G,S\) and normalize each block by its scale. The ambient normalized residues modulo \(\pi^\kappa\) are uniquely prescribed, since \(B+\Gamma<L\). Enumerate for each source unary/binary block the compatible unimodular normalized residues at length \(\kappa\), extending its available digits when short; there are at most \(q^{3\kappa}\) choices per block. At each parity retain actual hyperbolic plane counts and a core of dimension at most six, by the finite core extraction. Process blocks one by one in the two parity groups; merge only equal actual keys and retain a genuine sequence and its congruence trace. At most \((7q^{21\kappa})^2\) joint states occur at each step. The parity grouping is an actual congruence of the parity-normalized forms over the available quotient, not of the original mixed-scale matrices.
+
+For each terminal choice form the normalized parity matrices \(S^{\rm par},G^{\rm par}\) with scales zero or one in \(R\), and their decompositions into the reserved planes and cores by lifting the normalized congruences at precision \(\kappa\) using rigidity. Pair source and ambient planes in any order, including across parities. After removing the paired planes one side consists of at most twelve core dimensions, and the dimensions still differ by \(\delta\). Thus the larger residual dimension is at most \(n_*\). Denote the residual matrices by \(S_1,G_1\); their Smith bound is at most one. Test the exact finite equation
+\[
+ Z_1G_1Z_1^t=\pi^{2D}S_1
+ \quad\text{over } R/I_{K_0}.
+\]
+Exhaustive enumeration of the at most \(n_*\)-square factor uses at most \(q^{K_0 n_*^2}\) candidates. An empty residual source uses the zero-row factor. Since \(L>K_0\) in the deep branch, finite rigidity of the scaled active source lifts any successful quotient factor to an exact equation over \(R\). For each paired source plane of parity \(s\) and ambient plane of parity \(t\), add the two rows of \(\operatorname{diag}(\pi^{D+s-t},\pi^D)\), whose Gram in \(\pi^t\HH\) is \(\pi^{2D+s}\HH\). Combine these and undo the parity congruences to obtain
+\[
+ Z_0G^{\rm par}Z_0^t=\pi^{2D}S^{\rm par}.
+\]
+For source and ambient original scales \(a_i,b_j\) on each block coordinate, put
+\[
+ Y_{ij}=\pi^{\lfloor a_i/2\rfloor-D-\lfloor b_j/2\rfloor}(Z_0)_{ij}.
+ \tag{1}
+\]
+Every exponent is nonnegative by the gap. If \(D_a=\operatorname{diag}(\pi^{\lfloor a_i/2\rfloor-D})\) and \(D_b=\operatorname{diag}(\pi^{\lfloor b_j/2\rfloor})\), then \(YD_b=D_aZ_0\) exactly. Substitution proves the original-scale Gram equation by multiplication, never by cancellation. Undo original and normalized block transports to recover the precise finite target. Every acceptance is therefore sound.
+
+Completeness: suppose compatible lifts at some length \(M'\) have an exact scaled witness of exponent \(d\). Use lifted recorded block bases; where the lifted matrix has cross-block errors in \(I_L\), eliminate them integrally as follows. In a block with scale \(a<L\), choose the actual normalized unit-invertible matrix \(U\) with block \(\pi^a U\). For cross entries \(E\in I_L\), choose \(E=\pi^a E_0\) with \(E_0\in I_{L-a}\), and use \(U^{-1}E_0\) to eliminate the cross entries. The Schur correction lies in \(I_{2L-a}\), so later blocks retain their prescribed digits. This works for the ambient too. The witness is transported by the corresponding ambient and source basis changes; all congruences are exact finite congruences. In particular the original scales are unchanged and normalized preimages have the prescribed available digits. Ambient normalized types are fixed at \(\kappa\); each actual source type occurs in the enumeration. Replacing the chosen type sequence by a retained equal core key is legitimate at the longer finite precision as well: equality of keys yields an actual congruence modulo \(\pi^\kappa\), and unimodular rigidity lifts it within each parity. We may choose arbitrary lifts of the algorithm's parity core representatives to the longer ring, since the normalized congruences are correctable there. Thus it suffices to obtain a bounded scaled witness for the selected residual pair.
+
+Convert the long scaled witness to the parity-normalized forms using multiplication only. In original block coordinates \(S=D'_a S^{\rm par}D'_a\), \(G=D'_b G^{\rm par}D'_b\), with \(D'_a,D'_b\) having exponents \(\lfloor a_i/2\rfloor,\lfloor b_j/2\rfloor\). For a witness \(X\) of exponent \(d\), use
+\[
+ X'_{ij}=\pi^{L-\lfloor a_i/2\rfloor+\lfloor b_j/2\rfloor}X_{ij}.
+\]
+This gives a scaled witness for the parity forms of exponent \(d_1=d+L\). Transport it to their actual plane/core decompositions. For a paired plane of parity \(s\) in the source, scale its first coordinate row by \(\pi^{1-s}\) so the displayed Gram is \(\pi^{2d_1+1}\HH\); for the corresponding ambient plane of parity \(t\), take the standard reference rows scaled by \(\operatorname{diag}(\pi^{1-t},1)\) and then by \(\pi^{d_1}\). The two row pairs have equal Gram. Within every pair take the sum and difference of its two rows. The resulting matched families \(V,W\) have equal diagonal Gram with norm valuations exactly
+\[
+ a=2d_1+1+e
+\]
+provided \(M'>a\). The reference family \(W\) is supported on the matched ambient block, and all retained source rows \(Q\) are orthogonal to \(V\). Apply Lemmas~\ref{align} and \ref{discard} with \(h\) equal to the number of matched rows times \(a+e\); if there are no matched rows take \(h=0\) and no operation. The residual source has an exact scaled witness of exponent \(d_2=d_1+h\) in the residual ambient, at the same precision if \(M'\ge2(h+a)\). This is finite scaled cancellation, not Witt cancellation in a truncated ring.
+
+Apply Theorem~\ref{reduce} with \(b=1,n=n_*\). The resulting scaled residual witness of exponent \(D\) reduces to the precise \(K_0\)-quotient used in the test. The compatible core transports already described identify it with the enumerated residual matrices. Hence that test cannot reject. One sufficient bound on \(M'\) is
+\[
+ M'\ \ge\ \max\{L,\;2(h+a)+1,\; 2(d_2+E)+H_0\},
+ \quad E=n_*+2n_*(2d_2+1),\quad H_0=8(D+e+2).
+ \tag{2}
+\]
+Here one can replace \(h\) by the upper bound \((p+\delta)(a+e)\) throughout. The bound is polynomial in the given dimensions, \(d,L,e,\delta\), independent of the input's actual factor. All ring reductions preserve the underlying map to the quotient of length \(K_0\), which is a quotient of the original \(R\).
+
+Finally an actual unscaled factor over \(R\) can be lifted arbitrarily into the finite thickening of Theorem~\ref{thick}, with a compatible lift of \(G\). Its exact Gram is an active compatible lift of \(S\) by the block Schur argument above, and \(d=0\). Thus the completeness claim includes actual representability in \(R\). The algorithm does not construct \(M'\), a witness in it, or any of the scaled alignments used in this implication. Its search is exactly the bounded residual quotient search plus the actual finite core states and transports.
+\end{proof}
+The deep arithmetic cost remains \(q^{O((e+1)(\delta+1)^3)}\operatorname{poly}(N+m,L)\), since \(D,\Gamma=O((e+1)(\delta+1))\), \(n_*=12+\delta\) and the bounded state count has base-\(q\) logarithm \(O(e+1)\).
+
+\section{Finite replacement of shallow alignment}
+We spell out the two uses of a shallow factor. Let a source over \(R\) have an actual decomposition \(C\perp S\) and a full finite representation in unimodular \(T\). The shallow \(C\) has all exponents \(\le B_C<L\) with \(L\ge B_C+\kappa\). In the wide branch we are given the actual anchor factor \(X^\flat\) of \(C^\flat\), formed as in edition 6: each original scale \(a<e\) is kept, and \(a\ge e\) is anchored to \(e+((a-e)\bmod2)\). The normalized residues match the original ones at \(\kappa\) whenever the latter have that precision (here they all do). The formed finite factor \(X_C\) of \(C\) follows by block congruence and nonnegative square row scaling. Take the primitive saturation \(Y\) of \(X^\flat\) and its perpendicular basis \(Z\), not the saturation of the rescaled shallow factor. The Gram \(G=ZTZ^t\) has Smith bound \(B_0=e+1\) by the complement identity. In the small-gap branch, instead take one chosen exact factor \(X_C\) of \(C\) and its primitive saturation \(Y\), giving a perpendicular Gram of bound \(B_C\). In both branches the shallow factor pairs exactly to zero with \(Z\). In either case the deep source exponents are at least the relevant perpendicular bound plus \(\Gamma\).
+
+\begin{lemma}[Finite shallow transfer]\label{shallow}
+Under these hypotheses, there is a compatible scaled witness of \(S\) in \(G\) at the finite precision needed in Lemma~\ref{deep}, so that the finite deep algorithm accepts. The statement does not require the chosen shallow factor to extend integrally at its original width without a depth gap.
+\end{lemma}
+\begin{proof}
+Choose a long finite thickening \(A=R_M\) as in Theorem~\ref{thick}. Lift \(T\) unimodularly and lift the unknown full factor arbitrarily. Its exact Gram agrees with the active source modulo \(I_L\); block Schur elimination as in Lemma~\ref{deep} gives an exact compatible block form \(\widetilde C\perp\widetilde S\), still represented. In particular the maximum exponent of the shallow lift is \(B_C\).
+
+Independently lift the chosen shallow factor with its Smith row data. More precisely write it over \(R\) as \(Q^{-1}\Delta Y\), with \(Q\) invertible, \(\Delta\) diagonal powers of \(\pi\), \(Y\) a primitive \(c\)-row matrix, \(c=\dim C\). Lift \(Q,Y\) and keep the powers in \(A\). Thus the lifted factor reduces to the chosen one and lies in the primitive lifted row module of \(Y\). Choose the basis \(\widetilde Z\) of its perpendicular by lifting the same unit-minor construction; if the algorithm's original basis differs by an invertible row matrix, lift that change too. Its reduction is exactly \(Z\). The finite complement identity supplies the stated ambient bound modulo \(I_L\) and hence also in \(A\), by the shorter-quotient active-rank test.
+
+In the small-gap branch the lifted shallow factor's Gram agrees with \(\widetilde C\) at precision \(L\ge B_C+\kappa\), so finite rigidity transforms it into an exact factor of \(\widetilde C\) within the same primitive row module. In the anchored branch first correct its Gram to a chosen block-diagonal lift of \(C^\flat\), whose Smith bound is at most \(e+1\), by the same finite rigidity at precision \(L\ge e+1+\kappa\) (the long branch satisfies this). Next use normalized block rigidity at \(\kappa\) to transport to the anchor of the actual compatible \(\widetilde C\). The normalized residues agree at \(\kappa\), independently of the short or long original lifts, by the shallow precision assumption. Multiply each block of rows by its prescribed nonnegative square scaling from anchor to original scale. This gives an exact factor \(W'\) of \(\widetilde C\) whose rows still lie in the lifted primitive row module of \(Y\). Its exact reduction as an individual factor need not equal the original \(X_C\); the perpendicular basis is the same, which is all that the algorithm uses.
+
+Write \(V'\) for the shallow rows of the hypothetical full lifted factor, and \(Q'\) for its deep rows. Apply Lemma~\ref{diag} to \(\widetilde C\) to obtain the same integral diagonal basis change on \(V'\) and \(W'\), producing row families \(V,W\) of equal diagonal Gram with Smith bound \(a\le B_C+e\). They satisfy \(Q'\widetilde T V^t=0\). Since \(W\) lies in the row module of the primitive \(Y\), Lemmas~\ref{align} and \ref{perp} transform \(Q'\) into a scaled witness of exponent \(h=c(a+e)\) in the perpendicular with basis \(\widetilde Z\), at precision \(M-h-a\). This is an exact scaled representation of the corresponding \(\widetilde S\) in \(\widetilde Z\widetilde T\widetilde Z^t\), reducing to the supplied source and ambient types over \(R\). The actual \(X_C\) in the algorithm remains unaltered. If \(c=0\), take the entire ambient and \(h=0\).
+
+Choose \(M\) sufficiently long for Lemma~\ref{deep}, with its \(d=h\), in the quotient of length \(M-h-a\). For an explicit uniform choice let \(m\) be the original tested ambient dimension, and set
+\[
+ \begin{split}
+ a_s&=L+e,\quad h_s=m(a_s+e),\\
+ d_1^*&=h_s+L,\quad a_p=2d_1^*+1+e,\quad
+ h_p=m(a_p+e),\quad d_2^*=d_1^*+h_p,\\
+ E^*&=n_*+2n_*(2d_2^*+1),\\
+ M_{\rm req}&=h_s+a_s+\max\{3L+3e+1,\,
+                  2(h_p+a_p)+1,\,
+                  2(d_2^*+E^*)+8(D+e+2)\}.
+ \end{split}
+\]
+Take \(s'\ge s\) with \(M=es'\ge M_{\rm req}\). All quantities here are polynomial in the original dimensions, \(L,e,\delta\). They dominate the earlier diagonal-basis length requirement and the bound (2) after the reduction, because \(a\le a_s\), \(h\le h_s\), and the corresponding paired row counts are at most \(m\). No choice is circular or requires a bound depending on \(M\). Theorem~\ref{thick} supplies this finite precision. Lemma~\ref{deep} proves acceptance and constructs a factor inside \(R\). This is exactly the completeness implication previously obtained by field alignment.
+\end{proof}
+
+\section{Unrestricted field-free completeness}
+\begin{theorem}[Exact weighted decision with finite proof]\label{general}
+For every input ring and symmetric unimodular ambient as in Section 1, exact weighted Gram decision and construction at width \(m=r+\delta\), \(\delta\ge0\), admit the bound
+\[
+ q^{O((e+1)^3(\delta+1)^3)}\operatorname{poly}(N+m,L)
+\]
+charged arithmetic time and space, with absolute polynomial exponents. The algorithm operates only in \(R\) and its quotients. The mathematical proof uses finite rings and finite precision estimates only, with no structural DVR realization theorem, field of fractions, rational quadratic classification, or rational cancellation. Minimum identity width follows with overhead \(q^{O((e+1)^3)}\), without requiring the external sharp four-width theorem.
+\end{theorem}
+\begin{proof}
+Compress to the active source, handle zero and reject \(m<r\). Test the diagonal norm classes in the supplied ambient by Theorem~\ref{norm}; failure precludes a representation, and the condition is invariant under congruence.
+
+Use the same wide-versus-fallback dichotomy as edition 8 with the new constants of Section 6:
+\(B_0=e+1,\ C_0=11,\ A_*=B_0+\Gamma\).
+If \(L\ge A_*+\kappa\), put all source scales \(a<A_*\) in \(C\) and the remaining \(p\) rows in \(S\). If \(p+\delta\ge11\), the wholly finite wide norm-carrier constructor (Theorem~\ref{norm} and edition 8) represents the shallow anchor in \(T\) at the specified full width. Its diagonal classes are admissible: at scales below \(e\) the anchor retains the classes, and at higher scales the classes are zero. Form the shallow original factor \(X_C\) by normalized congruence and square scaling, and the actual primitive perpendicular of the anchor factor by the complement identity. Its Gram bound is \(e+1\); all deep scales are at least \(e+1+\Gamma\). If \(p=0\), no deep test is needed. Otherwise Lemma~\ref{shallow} proves completeness of the deep solver whenever a full factor exists, and Lemma~\ref{deep} gives the actual finite factor \(Y_1GY_1^t=S\). Stack \(X_C\) with \(Y_1 Z\) to recover the exact full Gram with zero cross terms. No arbitrary shallow integral extension is asserted.
+
+If \(L<A_*+\kappa\) or \(p+\delta<11\), the number \(t\) of distinct positive exponents is at most \(A_*+\kappa+11=O((e+1)(\delta+1))\). In the actual normalized ring \(R/I_{L-a}\) of each occupied scale \(a\) of multiplicity \(n_a\), reserve exactly \(k_a=\max(0,\lfloor(n_a-6)/2\rfloor)\) ordinary hyperbolic planes and enumerate their actual complements using the finite complement DP. The residual dimension per scale is at most seven. For each combination form the corresponding exact scaled source decomposition and let \(k=\sum_a k_a\). Remove all but at most two of its displayed planes, retaining the largest ones; enumerate actual ambient complements after splitting the corresponding number of ordinary \(\HH\)'s. Every residual representation found extends to the original source by allocating the deleted scaled planes to the ordinary ones and undoing the recorded congruences. To prove completeness of this reduction, lift an actual full factor to a finite thickening of length \(M\ge3L+3e+1\) by Theorem~\ref{thick}. Perform the block Schur elimination from Lemma~\ref{deep} and actual normalized source core extraction in the thickening. There are at least \(k_a\) planes at each scale by the six-dimensional finite core theorem; split exactly \(k_a\). Reducing this actual decomposition to length \(L-a\) gives one covered by the source DP. The source exponents are all below \(L\), so the finite-margin peeling of Section 1 applies at the chosen \(M\) throughout. It removes least scales, preserves the multiset of all retained scales, and gives a genuine ambient complement with an exact factor. Reduce to \(R\). This particular ambient complement is covered up to congruence by its actual DP, and the retained source cores by the normalized source DPs. Thus one residual pair is represented over \(R\). The reduction uses neither a compatible infinite ring nor integral or rational cancellation.
+
+For each residual pair use the following bounded-size solver. Its ambient is unimodular, residual active source dimension is at most \(7(t+1)+4\), ambient dimension exceeds it by \(\delta\). Start \(B=0\) and include successive occupied exponents below \(B+\Gamma\), advancing \(B\) to each such exponent. If all scales have been included, enumerate the full factor over the quotient of length \(\min(L,B+\kappa)\), and use finite rigidity to lift on success. If the next exponent is at least \(B+\Gamma\), exhaustively test the shallow part at precision \(B+\kappa<L\); reject if infeasible, otherwise lift one chosen exact shallow factor and form its primitive perpendicular Gram of bound \(B\). The deep algorithm applies. Completeness in this branch is precisely the small-gap case of Lemma~\ref{shallow}; stacking and trace reversal are exact finite recovery. If the shallow part is empty use the entire ambient. This bounded-size solver does not call the general solver recursively.
+
+For cost, the two parity groups and their small residual search have the bound of Lemma~\ref{deep}. The wide constructor is polynomial in effective arithmetic, by Theorem~\ref{norm} and edition 8. In the fallback the actual complement and per-scale state products contribute \(q^{O(\kappa(t+1))}\), and the residual ambient dimension \(n\) is \(O((e+1)(\delta+1))\). If the ring is short its whole precision is \(O((e+1)(\delta+1))\). Otherwise the number of original deep rows is at most ten, and cannot increase under the actual scale-preserving source reductions. Thus in the gap solver \(B\le A_*+10\Gamma\); after the last shallow exponent there are at most ten advances of less than \(\Gamma\). Its quotient enumeration has at most
+\[
+ q^{n^2\min(L,B+\kappa)}=q^{O((e+1)^3(\delta+1)^3)}
+\]
+candidates. In the gap case \(B+\kappa<L\) so the same bound applies. The number of stages, dense finite elimination, residue digits, congruence corrections and trace recovery are polynomial in \(N+m,L\), with absolute exponents. The explicit witness has \(Nm\) entries and checking its weighted Gram costs \(O(Nm^2+N^2m)\) ring operations. Bounded exhaustive searches can be streamed or stored within the stated bound. Formation of the proof-only thickenings and hypothetical factors is not part of the algorithm; the proof establishes their existence at a finite explicit length and does not use them as a decision oracle. All accepting paths construct their witnesses by the stated computations in \(R\).
+
+For identity width, norm-class admissibility for a nonzero-width identity is exactly the diagonal-square condition modulo \(2R\). The finite wide bound \(r+11\) from edition 8 suffices, so test \(\delta=0,\ldots,11\) and return the first success. The zero matrix is handled separately. Thus the cubic exponent bound holds for minimum width without the external sharp four-width result. The effective bit bound additionally charges the supplied arithmetic primitives, label sizes and ring-data formation. No uniform polynomial in the binary encodings of arbitrary parameters or arbitrary opaque labels is claimed.
+\end{proof}
+
+For \(\delta\le3\), one can take \(n_*=15\) and \(D=139+92e\); the sufficient deep cut in this proof is
+\[
+ A_*=2D+3e+4=282+187e .
+\]
+This is larger than the preceding rational proof's \(102+97e\). We have eliminated the infinite-ring and fraction-field proof dependencies, not improved this particular numerical constant. The asymptotic cubic parameter exponent is unchanged. The polynomial norm-class constructor independently eliminates its former enumeration.
+
+\section{Scope, falsification and remaining questions}
+Every use of the DVR in the previous completeness argument has a finite replacement: construction of a compatible ring by Theorem~\ref{thick}; shallow alignment by Lemma~\ref{shallow}; rational cancellation and bounded denominators by Lemma~\ref{deep} and Theorem~\ref{reduce}; and peeling of short-scale planes by finite-margin peeling in a bounded thickening. This does not claim that the proof operates exclusively in the input ring: its finite thickening is a genuine proof device. The algorithm itself never constructs that thickening. A stronger objective is to remove this finite proof extension as well by a direct criterion on the finite fibers at the last scales.
+
+The annihilator margins are indispensable to the stated proof. In \(\mathbb Z/8\), a nonzero row \([4]\) has zero Gram in \([1]\), while its primitive divisor \([1]\) does not. Thus finite saturation does not preserve exact isotropy at arbitrary precision. Likewise the relation \(\pi^h X=0\) does not permit \(X=0\); the discarded-coordinate lemma uses the exact ideal \(I_{M-h-a}\). One cannot infer an invertible isometry from a scaled Gram identity with nonunit scale, as already seen from the one-dimensional signed alignment. The example \(C=[8], S=[-2]\) in \(H_2\) over a sufficiently long \(\mathbb Z/2^L\), represented jointly by \((2,2),(1,-1)\), but with alternative \(C\)-row \((1,4)\) whose perpendicular has norm \(-8\), still precludes arbitrary shallow integral extension. These are exact falsifiers of stronger unqualified claims, not obstructions to the finite precision estimates above.
+
+The scaled alignment identity and its greedy determinant selection apply to arbitrary symmetric forms with a visible diagonal Gram, and do not require a unimodular ambient for the coordinate-discard lemma. They give a transferable finite alternative to align-and-cancel arguments with controlled loss of precision. The simultaneous norm-class theorem supplies a separate exact affine linear description of a family of norm constraints for any number of symmetric slices. It does not remove all off-diagonal or higher-degree constraints, and no general tensor rank or simultaneous full factorization solution is claimed.
+
+All mathematical proofs in this edition are written author-side derivations and rely on the identified finite earlier proofs. No mathematical software, kernel or PDF build has been executed for this edition. Independent review, priority, scientific byline and paper identifier remain pending. No practical speedup measurement, extraordinary announcement, or certified problem resolution is claimed.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
