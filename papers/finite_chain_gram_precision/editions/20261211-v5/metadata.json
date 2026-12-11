@@ -1,0 +1,35 @@
+{
+  "paper_id": null,
+  "title": "Integral isotropic peeling and a scale-count parameter for finite-chain Gram width",
+  "version": "20261211-v5",
+  "created": "2026-12-11",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "WRITTEN_PROOF_AUTHOR_SIDE_SCOPED",
+  "lean_state": "NOT_RUN",
+  "mathematical_review_state": "PENDING_INDEPENDENT_REVIEW",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "previous_edition_commit": "fb8c80de29d3a594318519f96ce18241e09043a5",
+  "claims": [
+    "Integral least-scale hyperbolic peeling for at least two displayed planes with no primitive-factor hypothesis",
+    "Classification-free FPT in q,e,distinct positive Smith scale count,delta; long rings use only their own quotients",
+    "Parameter-bounded compatible finite extension for short rings",
+    "Exact falsifier to unconditional final-plane deletion",
+    "Wholly finite least-scale peeling at L >= lambda+2a+3e+1 and FPT in maximum Smith exponent at L >= 3lambda+3e+1"
+  ],
+  "limitations": [
+    "Unrestricted distinct-scale-count FPT outside deep sector remains open in this approach",
+    "Existential DVR and elementary bounded-denominator proof retained for the scale-count theorem; the finite-margin result eliminates both",
+    "No local math run, Lean check, PDF build, independent review, or priority certification"
+  ]
+}
