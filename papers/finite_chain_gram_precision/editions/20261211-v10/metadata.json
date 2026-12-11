@@ -1,0 +1,37 @@
+{
+  "paper_id": null,
+  "title": "Intrinsic saturation automata and primitive Gram completions over finite chain rings",
+  "version": "20261211-v10",
+  "created": "2026-12-11",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "WORKING_PROOF_AUTHOR_SIDE_INTRINSIC_DECISION_CANDIDATE",
+  "lean_state": "NOT_RUN",
+  "mathematical_review_state": "PENDING_INDEPENDENT_REVIEW",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "previous_edition_commit": "970e1d9d968c621854fba2723d947476548904c4",
+  "claims": [
+    "Exact direct finite saturation automaton, no proof-only thickening; state-sensitive binomial and six-core bound",
+    "Constructive compression of residue relation orbits into one band of kappa=2e+1 scales and at most 10kappa coordinates",
+    "Primitive companion Gram criterion with d(d+1)/2 entries and unimodular complement DP",
+    "Unrestricted edition-9 composition with q^O((e+1)^2) arithmetic overhead; wide excess at least 11 handled constructively",
+    "Explicit direct precision margin with polynomial order in m, lambda and e, retaining the improved bound",
+    "Author-side audit of the edition-9 scaled identities; sharp sign-only alignment obstruction of exponent se"
+  ],
+  "limitations": [
+    "Unrestricted quadratic-parameter bound still uses the proof-only thickening outside the stated direct margin",
+    "Direct algorithm enumerates actual Gram states and bounded companions; deep nonunimodular bounded search remains",
+    "No uniform polynomial bit complexity or measured performance claim",
+    "Independent review, kernel check, matching PDF and priority adjudication pending"
+  ]
+}

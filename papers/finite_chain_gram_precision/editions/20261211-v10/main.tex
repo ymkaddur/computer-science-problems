@@ -1,0 +1,265 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{H_2}
+\newcommand{\val}{\operatorname{v}}
+\title{Intrinsic saturation automata and primitive Gram completions over finite chain rings}
+\author{Byline pending}
+\date{11 December 2026 --- working paper, edition 10}
+\begin{document}
+\maketitle
+\begin{abstract}
+We replace the large residual factor enumeration of the field-free weighted Gram decision candidate (edition 9) by an exact finite saturation automaton. Actual six-dimensional cores give a state key consisting of scale multiplicities and bounded Gram entries; dual Smith transformations and interscale graph isometries compress a nonprimitive row relation to at most \(10(2e+1)\) coordinates in one scale band. The three-digit child fiber and exact Smith descent then yield a direct finite decision algorithm at every input length, without even a proof-only extension of the input ring. Its explicit state bound is binomial in the active rank and maximum scale, so this direct algorithm need not have an absolute polynomial exponent in the original dimensions. A separate primitive completion criterion replaces primitive rectangular factor search by a bounded symmetric companion Gram and actual unimodular complement formation. When substituted in the exact compression framework of edition 9, the direct automaton reduces the general parameter overhead from a cubic to a quadratic exponent in the ramification, \(q^{O((e+1)^2)}\) times an absolute polynomial. That unrestricted complexity conclusion uses the finite thickening proof of edition 9; it is not claimed intrinsic in its proof at every length. We show that the same improved algorithm needs no thickening in the proof under an explicit precision margin polynomial in the active maximum scale, ramification, and width. We audit the scaled-alignment chain and exhibit an obstruction to dimension-independent Smith bounds by signs alone. No numerical experiment, kernel verification, independent review, or certification of a resolution is claimed.
+\end{abstract}
+
+\section{Contract and exact dependencies}
+Let \(R\) be a finite commutative chain ring with identity, uniformizer \(\pi\), residue field \(k\) of size \(q=2^f\), and length \(L\). The characteristic is \(2^s\), \(s\ge2\); \(2=u\pi^e\), \(1\le e<L\), with \(u\) a unit. Put \(I_j=\pi^jR\) for \(j<L\), \(I_j=0\) for \(j\ge L\), \(\val(0)=L\), and \(\kappa=2e+1\). The target is exact minimum symmetric Gram width (CSP-0019, original problem \cite{akll}), and more generally exact weighted decision \(XTX^t=A\) with supplied symmetric unimodular \(T\) of dimension \(m\). Symmetric elimination removes a zero summand from the source; restore zero rows and undo the formed invertible row congruence on acceptance. Write \(r\) for the active dimension, \(\lambda\) for its largest nonzero Smith exponent, and \(\delta=m-r\). The zero matrix is handled separately, and \(m<r\) is impossible by inner-rank monotonicity.
+
+We distinguish three algorithms or proof scopes: (i) the direct, entirely intrinsic saturation automaton in Sections 2--5, valid at every length but with an explicitly non-FPT state bound in general; (ii) its substitution into the inherited unrestricted compression of \cite{v9}, retaining that proof's finite thickening; (iii) a direct proof of the same improved compression under an explicit precision margin (Section 7). The distinction matters: an exact finite algorithm with an exponential number of states is not an unrestricted parameter-polynomial decision theorem.
+
+We charge finite arithmetic, comparisons, valuation, unit inversion, promised ideal preimages, and residue-field arithmetic and encoding by the effective contract of \cite{v6,v7,v9}. All matrix elimination, formation of congruences, label costs, and witness output are included. Bounded quotients can be formed by residue digits; no uncharged recognition of arbitrary ring labels or arbitrary arithmetic oracle is assumed. The polynomial exponent outside the displayed factors is absolute.
+
+The following earlier written results are used with their exact scopes.
+\begin{enumerate}
+\item Inner rank equals the number of active Smith elementary divisors. Reduction to length \(j+1\) counts exactly the exponents \(\le j\). Consequently product monotonicity holds in every quotient. Symmetric elimination over the finite chain ring gives an orthogonal sum of scaled unimodular unary and binary blocks \(\pi^a U\). At precision \(L-a\) the normalized block is unimodular.
+\item Finite rigidity (editions 1,4,6,9): for an active symmetric target of Smith bound \(b\), a symmetric Gram agreeing modulo \(I_{\min(L,b+\kappa)}\) can be corrected to the exact target by an invertible row congruence. At error precision \(j>b+2e\) the next precision is at least \(2j-b-2e\); the changes are identity modulo \(\pi\). For normalized unimodular blocks use \(b=0\). Work by scaled inverse and promised ideal preimages, not by cancellation of a nonunit.
+\item Edition 7 \cite{v7}: a unimodular symmetric form over any normalized quotient, including characteristic two, splits into ordinary \(\HH\)'s and a core of dimension at most six. For fixed marked rows of cardinality \(s_0\) on a repeated hyperbolic summand, dual Smith transformations concentrate them on at most \(2s_0\) planes. The resulting complement DP covers all possible actual complements of a prescribed sequence of unimodular unary or binary blocks, up to formed congruence. At quotient precision \(k_0=\min(L,\kappa)\), it has at most \(P=7q^{21\kappa}\) keys at each dimension and \(q^{28\kappa}\) candidate row coordinates per step. Equal keys imply actual congruence, not necessarily conversely. Lift the complete square basis congruence by finite rigidity. These results are entirely finite.
+\item Edition 8 \cite{v8}: for any unimodular symmetric ambient, every source whose diagonal norm classes modulo \(2R\) are in the ambient's norm-class set is represented whenever \(m\ge r+11\). Its proof uses the finite even saturation constructor and six-dimensional ambient norm carrier. The norm screen is necessary at every width, and may now be solved linearly by the two Frobenius coordinates of \cite{v9}; the wide construction has polynomial formation cost in effective ring and residue arithmetic, without enumerating norm carriers.
+\item Edition 9 \cite{v9}: finite scaled alignment, finite scaled denominator reduction, a deep weighted decision in an active (possibly nonunimodular) ambient, and finite-margin peeling are used below only with explicit length bounds. Its general compression uses a proof-only finite thickening. We do not assume that a saturated isotropic subspace stays exactly isotropic after dividing a finite row without a precision margin, or that a chosen shallow factor always admits integral extension.
+\end{enumerate}
+
+\section{Actual scale states and bounded relation orbits}
+For an active source \(B\) of dimension \(r\) and largest exponent \(\lambda<L\), group its symmetric blocks at each actual scale \(a\in[0,\lambda]\). Normalize over the ring \(R/I_{L-a}\), then extract actual hyperbolic planes and a six-dimensional core at precision \(k_a=\min(\kappa,L-a)\). When the normalized precision exceeds \(k_a\), lift the complete congruence and correct it by unimodular rigidity. When the normalized precision is shorter than or equal to \(\kappa\), the congruence is already exact there. In either case lift the invertible basis change to \(R\), and multiply by \(\pi^a\). Thus every actual scale group is congruent in \(R\) to
+\[
+ \pi^a(\HH^{\perp h_a}\perp C_a),\qquad \dim C_a\le6.
+\]
+Use any fixed representatives of the prescribed normalized core entries at precision \(k_a\); the same rigidity argument identifies the result at full available precision. The \emph{actual state key} stores the dimensions \(n_a=2h_a+\dim C_a\) of the groups and their symmetric core entries at precision \(k_a\). The plane count is determined by the key. Equality of keys implies actual congruence over \(R\). No uniqueness of keys for a congruence class is asserted or needed. A formed trace transports every factor of the representative back to the source.
+
+\begin{lemma}[Number of actual states]\label{states}
+Among active \(r\)-square symmetric forms with largest exponent at most \(\lambda\), the number of these keys is at most
+\[
+ \mathcal S(r,\lambda)=
+ \binom{r+\lambda}{\lambda}\,P^{\min(r,\lambda+1)},\qquad P=7q^{21\kappa}.
+\]
+\end{lemma}
+\begin{proof}
+The weak compositions of \(r\) into \(\lambda+1\) dimensions have the displayed binomial count. At a nonempty scale, the core has dimension from zero through six and at most 21 upper-triangular entries, each from a quotient of size at most \(q^\kappa\); hence at most \(P\) choices. There are at most \(\min(r,\lambda+1)\) nonempty scales. The multiplication of counts is an upper bound and does not presume all combinations feasible.
+\end{proof}
+
+We use the column convention for relation orbits. A relation is a nonzero column \(v\in k^r\) with \(v^t\overline X=0\) for a factor \(X\) of \(B\). If \(F^tBF=B\) for an invertible column isometry \(F\), the factor \(F^{-t}X\) still represents \(B\) and \(Fv\) is a relation for it. In this last statement the relation is reduced modulo \(\pi\). This convention is essential when applying the interscale graph construction of edition 2 \cite{v2}.
+
+\begin{lemma}[Band concentration for residue relations]\label{band}
+For a source in its actual scale state, there is a constructible list of at most \((\lambda+1)q^{10\kappa}\) nonzero residue columns meeting every residue orbit under actual isometries of \(B\). This includes all possible relations of a factor. Construction requires polynomially many operations per listed column.
+\end{lemma}
+\begin{proof}
+Let \(a<b\) be two occupied scales with \(b-a\ge\kappa\), with normalized unimodular representatives \(U,V\). Let \(S_1\) be any integral matrix from the low-scale coordinates to the high-scale coordinates. In column convention set
+\[
+ F_0=\begin{pmatrix}I&T_1\\ S_1&I\end{pmatrix},
+ \qquad T_1=-\pi^{b-a}U^{-1}S_1^tV .
+\]
+This is invertible modulo \(\pi\), with lower triangular reduction. Direct multiplication in \(F_0^t(\pi^a U\perp\pi^bV)F_0\) makes the cross block zero exactly. The new normalized diagonal blocks differ from \(U,V\) by multiples of \(\pi^{b-a}\): writing \(T_1=\pi^{b-a}T_0\), their corrections are \(\pi^{b-a}S_1^t V S_1\) and \(\pi^{b-a}T_0^t U T_0\). Correct each at its own normalized precision by unimodular rigidity; the correction is identity modulo \(\pi\), also when the correction vanishes in a short quotient. Thus \(F_0\) followed by the two block corrections gives an actual column isometry of the original scaled form. Its residual action on column pairs is \((x,y)\mapsto(x,S_1x+y)\). This construction is the old graph isometry with the column convention made explicit; no field classification is used.
+
+For a nonzero relation take its smallest occupied scale \(a\), meaning the smallest scale having a nonzero relation coordinate (not necessarily the smallest scale of \(B\)). Its residual column \(x\) there is nonzero. For every occupied \(b\ge a+\kappa\), choose the residue of \(S_1\) with \(S_1x=-y\) on the current column \(y\) there; a nonzero coordinate of \(x\) supplies this linear choice. These independent graph isometries eliminate all those higher-scale coordinates, preserving \(x\) and every other group not involved. The relation now lies in the band \([a,a+\kappa-1]\).
+
+In each remaining scale group, use the dual Smith-coordinate isometry of edition 7 with one marked row, or its transpose in column convention. It moves the relation within its hyperbolic summand onto at most two planes, while fixing the core. One may form the needed coordinate change over the residue field and lift its invertible matrix; its dual inverse transpose gives an exact isometry of the hyperbolic planes over \(R\), hence of their scaled Gram. Thus at most four hyperbolic coordinates and six core coordinates are needed per scale. The full relation is supported on at most \(10\kappa\) coordinates in the prescribed band. Enumerate the residue columns on these coordinates for every possible smallest occupied scale, omitting zero columns, and optionally normalize a nonzero pivot to one. This covers all orbits and proves the count. The actual representative's core can be further split into unary/binary blocks for the next operation without changing its dimension or support bound.
+\end{proof}
+In row convention the transpose of the graph isometry, not the same block matrix, acts on relations. This proof also shows why the smallest occupied scale of the \emph{relation} is used, not the smallest scale of the whole matrix. The band step concerns residue relations rather than a simultaneous classification of all rows or all factors.
+
+\section{Three-digit finite fibers and exact descent}
+Given a normalized relation column with pivot one, choose its lift and complete its transpose to the first row of an invertible matrix \(Q\), with all other rows the coordinate rows other than the pivot. Put \(D=\operatorname{diag}(\pi,1,\ldots,1)\). A child is an active symmetric matrix \(B'\) with
+\[
+ QBQ^t=DB'D .
+\]
+Every factor of \(B'\) pulls back by multiplication by \(Q^{-1}D\). Conversely, if the relation is a relation of an actual factor, divide its first transformed row by a promised ideal preimage of \(\pi\), leaving the other rows unchanged. Its Gram is a child. This is the finite extension mechanism of editions 2--4, not a division by a nonunit by cancellation. The following explicit proof recalls the fiber and descent because they are critical to exact state exploration.
+
+\begin{lemma}[Three-digit children]\label{children}
+For a fixed relation and \(Q\), at most \(q^3\) symmetric child matrices suffice to detect all feasible children up to actual congruence. They can be formed in polynomial time per candidate, over the input ring.
+\end{lemma}
+\begin{proof}
+After actual unary/binary block elimination, the lower principal matrix \(C_0\) of \(QBQ^t=\left(\begin{smallmatrix}a_0&c\\c^t&C_0\end{smallmatrix}\right)\) consists of all intact blocks and at most one leftover coordinate of the removed binary block. First require \(\pi^2 a'=a_0,\ \pi b'=c\) to have preimages; if either fails no child exists. Choose baseline preimages \(b_0\) of \(c\) on the intact blocks. For any child, \(\Delta=b_0-b'\) on an intact block lies in \(I_{L-1}\), which is contained in the row image of that active block. Form \(z\) on the intact blocks with \(zC_0=\Delta\), taking zero on the leftover coordinate. Thus \(\pi zC_0=0\). Adding \(z\) times the lower rows to the first child row is an invertible congruence; it puts the intact pairings at their baselines. Its change to the top diagonal is \(2zb'^t+zC_0z^t\). On each intact block \(\pi b'^t=C_0\widetilde v\) for the corresponding part of the relation lift. Hence \(\pi^2 zb'^t=\pi zC_0\widetilde v=0\), and \(\pi^2 zC_0z^t=0\). The modified child still satisfies the same parent equation. Only the top diagonal, with at most \(q^2\) preimages, and one leftover pairing, with at most \(q\) preimages, remain free. This count includes \(L=2\), where all \(q^2\) elements may be diagonal preimages. Each retained child has an actual formed congruence and parent pullback. This is the exhaustive three-digit mechanism of edition 3 \cite{v3}; it does not assert an arbitrary single child suffices.
+\end{proof}
+
+\begin{lemma}[Exact descending potential]\label{descent}
+Every child has active rank \(r\), its nondecreasing Smith exponent list is componentwise no larger than the parent's, and
+\[
+ \sigma(B')=\sigma(B)-2,\qquad
+ \sigma(M)=\sum_{i=1}^{r}a_i(M).
+\]
+\end{lemma}
+\begin{proof}
+The active count cannot increase under products, so \(B'\) and \(B'D\) are active. Product monotonicity in every shorter quotient shows that their cumulative active exponent counts are at least the parent's, proving componentwise monotonicity. An active square matrix's column image contains the whole socle \(I_{L-1}R^r\) by Smith form; the kernel of \(D\) on that image has module length one. Thus left multiplication by \(D\) reduces image length exactly by one; right multiplication has the same property by transposition and the invariance of image length under transposition. Apply these to \(B'\) and \(B'D\). Since image length of an active square matrix is \(rL-\sigma(M)\), the two losses give the asserted descent. The initial row congruence preserves all these invariants.
+\end{proof}
+All normalizations of a child preserve its Smith list and hence its strictly lower potential. Every path has at most \(\lfloor r(L-1)/2\rfloor\) edges. This is a path-length bound, not a bound on the number of different reachable states.
+
+\section{A primitive completion criterion}
+For a fixed active symmetric source \(B\), call a factor primitive if its \(r\) rows are independent modulo \(\pi\). A primitive factor is not merely one with active Gram. The distinction drives the extension graph.
+
+\begin{theorem}[Symmetric companion criterion]\label{primitive}
+Let \(B=B_{\rm u}\perp B_+\), with \(B_{\rm u}\) unimodular, and \(B_+\) entrywise in \(I_1\), of dimension \(d\). There is a primitive factor of \(B\) in unimodular \(T\) exactly when the following conditions hold for at least one actual complement \(T'\) of an embedding of \(B_{\rm u}\):
+\[
+ d\le\delta,\qquad
+ K_D=\begin{pmatrix}B_+&I_d\\I_d&D_0\end{pmatrix}
+ \text{ is integrally represented in }T'
+ \quad\text{for some symmetric }D_0\text{ of size }d .
+\]
+For \(d=0\) use the empty companion. It is enough to enumerate the at most \(q^{\kappa d(d+1)/2}\) companion matrices \(D_0\) at precision \(\min(L,\kappa)\) and use only actual unimodular complement tests. On acceptance a primitive factor is constructed. This avoids enumeration of primitive rectangular factors.
+\end{theorem}
+\begin{proof}
+A primitive factor's rows for \(B_{\rm u}\) span a primitive unimodular summand. Its perpendicular is unimodular of dimension \(d+\delta\); the other rows lie there exactly and remain independent modulo \(\pi\), because the source decomposition was orthogonal and the whole factor was primitive. In that perpendicular their residue span is isotropic (all entries of \(B_+\) vanish in \(k\)). For a nondegenerate residual pairing the perpendicular of a \(d\)-dimensional subspace has dimension \(d+\delta-d=\delta\); inclusion of the isotropic subspace gives \(d\le\delta\). Let \(Y\) denote the positive rows in the actual perpendicular. Its pairing map \(x\mapsto xT'Y^t\) has a unit minor of size \(d\), by primitivity and unimodularity. Choose \(d\) partner rows \(V\) with \(YT'V^t=I_d\). Then \((Y;V)\) has Gram \(K_D\) for \(D_0=VT'V^t\). Modulo \(\pi\), the block matrix \(\left(\begin{smallmatrix}0&I\\I&\overline D_0\end{smallmatrix}\right)\) is invertible, so \(K_D\) is unimodular. Conversely, an embedding of this companion has primitive rows, and its first \(d\) rows have Gram \(B_+\). Stack them with the formed embedding of \(B_{\rm u}\) to obtain the primitive factor.
+
+The actual complement DP of edition 7 enumerates all necessary possibilities for \(T'\), with basis traces. Enumerate \(D_0\) at the indicated quotient precision and lift its entries arbitrarily and symmetrically to form \(K_D\) with the actual \(B_+\). A successful quotient embedding of this unimodular form provides a complete square basis congruence for the ambient into \(K_D\) and some unimodular complement. Finite rigidity lifts that entire congruence to the original length (or there is nothing to lift if the quotient is the full ring). Therefore arbitrary representatives of \(D_0\)'s enumerated digits do not miss a primitive embedding. Decompose \(K_D\) by symmetric unit-block elimination and test it by the same complement DP; the formed row traces undo this congruence too. The companion count has only the displayed \(d(d+1)/2\) independent entries. It is not a classification of companions by norm classes.
+\end{proof}
+The companion condition is a test of unimodular forms, not of an arbitrary degenerate target. In particular it is invalid to assert that any \(D_0\) works once one companion does: over \(\mathbb Z/4\) with \(B_+=[0]\) the companion with \(D_0=0\) is even, while the companion with \(D_0=1\) has a unit norm. These unimodular forms cannot be congruent. The zero scalar in this illustrative companion example is not an active positive block. An active example is \(B_+=[2]\) over \(\mathbb Z/4\), giving the same even-versus-odd distinction.
+
+\section{The intrinsic exact decision automaton}
+\begin{theorem}[Direct finite decision and reconstruction]\label{direct}
+For all stated input lengths, an exact decision and construction for \(XTX^t=A\) with unimodular \(T\) exists without any proof-only thickening or field. If \(0\le\delta\le10\), its charged arithmetic time and space are bounded by
+\[
+ q^{O(e+1)}
+ \binom{r+\lambda}{\lambda}
+ (7q^{21\kappa})^{\min(r,\lambda+1)}
+ \operatorname{poly}(N+m,L),
+ \tag{1}
+\]
+with absolute polynomial exponent. If \(\delta\ge11\), the polynomial wide norm-class construction suffices. Formula (1) is a state-sensitive bound, not an unrestricted FPT result in \(q,e\) when the rank and number of possible scales both grow.
+\end{theorem}
+\begin{proof}
+First compress the zero summand and screen admissible diagonal norm classes if desired. Normalize the active source to its actual state key. Explore the finite directed graph as follows. At each reached state test the primitive companion criterion of Theorem~\ref{primitive}. If it succeeds, mark the state successful and keep a factor or its formation trace. Otherwise (and also if one chooses to explore all paths), enumerate the orbit-cover relations of Lemma~\ref{band} and the children of Lemma~\ref{children}, normalizing each child to its actual key. Keep formed congruences and parent pullbacks. Merge only equal keys. Reject a state exactly when its primitive test and every outgoing child reject. By Lemma~\ref{descent}, all edges strictly decrease \(\sigma\), so there are no cycles and this recursive rule or its bottom-up equivalent terminates. One need only retain one representative per actual key and a successful edge or terminal trace; all representative identifications are exact congruences.
+
+Soundness follows by the primitive criterion and exact pullback along every successful edge. To prove completeness, take a factor of a state. If primitive, its test succeeds. Otherwise there is a nonzero residual row relation. Use the actual isometry orbit cover to transport this relation to a listed one, simultaneously transporting the factor without altering its Gram. Divide the first transformed factor row by a promised preimage to obtain a represented child. The three-digit fiber proof transforms that child to an enumerated one by actual congruence. Its key is covered and its potential is smaller. Induction on the nonnegative integer \(\sigma\) gives success; if \(\sigma=0\) every represented active source is unimodular and its factor is primitive. This proof is entirely inside \(R\), including all short normalized quotients. It never uses a finite or infinite extension of \(R\).
+
+All states have maximum exponent at most the initial \(\lambda\) by Lemma~\ref{descent}. Lemma~\ref{states} bounds their number. Each state has at most \((\lambda+1)q^{10\kappa+3}\) children before deduplication. The primitive companion test has at most \(q^{55\kappa}\) choices when \(d\le\delta\le10\); its complement DPs cost \(q^{O(e+1)}\) times an absolute polynomial by Section 1. Normalization, representative formation, Smith preimages and trace storage are polynomial in the actual dimensions and precision, with the displayed parameter factor. Path reconstruction has at most \(\lfloor r(L-1)/2\rfloor\) steps. This proves (1), including time and space for explicit factor output and verification. For \(\delta\ge11\) use the exact finite norm-class necessity and the sufficient-wide constructor of edition 8 with the linear norm-carrier test of edition 9. There is no need to run an automaton at these excesses.
+\end{proof}
+The maximum scale \(\lambda\) is already a useful precision reduction: when it is below \(L\), one may work at \(\min(L,\lambda+\kappa)\) and recover the original Gram by finite rigidity. The same proof works in this quotient since it is still of mixed characteristic and the original active source exponents remain below its length. At fixed small \(r\), (1) can be polynomial in \(\lambda\) of degree \(r\); at fixed small \(\lambda\), polynomial in \(r\) of degree \(\lambda\). This does not imply a polynomial with absolute exponent in both. The historical examples with numerous distinct reachable Smith lists remain valid. The improvement here is the finite state description and band/companion transition mechanisms, not a claim that every saturation graph is small.
+
+\section{Replacing the unrestricted algorithm's residual matrix search}
+\begin{theorem}[Quadratic arithmetic parameter exponent]\label{quadratic}
+Under the effective arithmetic contract, the unrestricted exact weighted decision and construction of edition 9, with the direct automaton in place of its shallow residual rectangular-factor enumeration, has charged arithmetic time and space
+\[
+ q^{O((e+1)^2)}\operatorname{poly}(N+m,L),
+ \tag{2}
+\]
+with absolute polynomial exponents. The same bound holds for minimum identity width. No auxiliary ring or field is formed by the algorithm. The unrestricted proof of (2) uses the finite thickening completeness argument of edition 9; the proof-only thickening has not been eliminated in this assertion.
+\end{theorem}
+\begin{proof}
+First test norm-class admissibility and, if \(\delta\ge11\), use the exact finite wide constructor. Thus all searches of interest have \(0\le\delta\le10\). Recall the constants of edition 9:
+\[
+ n_*=12+\delta,\quad D=(9n_*+4)+(6n_*+2)e,\quad
+ K_0=2D+1+\kappa,\quad \Gamma=K_0+1,\quad A_*=e+1+\Gamma .
+\]
+They now satisfy \(n_*\le22\), \(D,K_0,\Gamma,A_*=O(e+1)\), uniformly over all widths. Keep the wide shallow-anchor branch unchanged, using the linear norm-carrier test and polynomial formation of the anchor factor. In the deep solver, actual normalized parity keys and compatible digits have \(q^{O(e+1)}\) state and transition overhead; its residual weighted source and ambient have dimensions at most \(n_*\). The small scaled test there may still use the \(q^{K_0 n_*^2}=q^{O(e+1)}\) rectangular-factor enumeration. We do not apply the unimodular companion criterion to that possibly nonunimodular ambient.
+
+In the fallback of edition 9, either \(L<A_*+\kappa\) or the number \(p\) of original rows at scales \(\ge A_*\) satisfies \(p+\delta<11\). In either case the number \(t\) of distinct positive scales is \(O(e+1)\). Use its actual per-scale normalized complement DPs and finite-margin peeling in the proof-only thickening, reducing all but at most two displayed hyperbolic planes. The residual source dimension \(r'\) is at most \(7(t+1)+4=O(e+1)\). Its ambient is unimodular with \(r'+\delta=O(e+1)\) dimensions. These actual branches and all their traces cost \(q^{O((e+1)^2)}\) times an absolute polynomial: there are \(t+1\) possible nonempty scale cores, each with \(q^{O(e+1)}\) state choices, and the ambient complement DP has only \(q^{O(e+1)}\) keys per stage.
+
+Run the bounded-size gap solver of edition 9 on each residual pair. If no deep gap is found, the residual maximum exponent \(B\) is \(O(e+1)\). If a gap is found, the shallow part also has maximum exponent at most \(B=O(e+1)\). Indeed in a short ring every exponent is bounded by the length; otherwise there are at most ten original deep rows, and neither actual per-scale core extraction nor least-scale peeling increases that number. Thus the last shallow exponent below \(A_*\), followed by at most ten deep advances of less than \(\Gamma\), gives \(B\le A_*+10\Gamma\). A zero shallow part is handled directly. Test the shallow source (or the full residual source in the no-gap case) over the quotient of length \(\min(L,B+\kappa)\), using Theorem~\ref{direct} instead of enumerating all factor matrices.
+
+The tested source dimension is \(O(e+1)\) and its maximum exponent is \(O(e+1)\). Its excess in the gap branch need not be the original \(\delta\), since deep rows are not yet represented. If that tested excess is \(\ge11\), use the wide constructor; otherwise Theorem~\ref{direct} applies. Thus in either case its arithmetic overhead is at most
+\[
+ q^{O(e+1)} \binom{O(e+1)}{O(e+1)}
+ P^{O(e+1)}=q^{O((e+1)^2)}.
+\]
+The binomial is bounded by \(2^{O(e+1)}\); the exponential factor from the actual core keys has base-\(q\) logarithm \(O((e+1)^2)\). On success, the finite rigidity argument lifts the factor to the required original length. The completeness of the subsequent deep transfer is unchanged: edition 9 proves it for any chosen exact shallow factor in the gap branch, using its primitive row saturation and actual perpendicular. No special canonical choice of the shallow factor is required. Stack the two factors, restore the peeled planes and all formed row/ambient traces, and verify the actual Gram. In particular a successful path of the automaton is not a substitute for the actual witness reconstruction.
+
+Multiplying these counts still gives (2). All operations outside them, including explicit output and finite basis traces, are polynomial in the actual dimensions and length with absolute exponents. In minimum identity width, zero and nonfactorable diagonals are handled first; the sufficient-wide bound \(r+11\) from edition 8 allows testing only \(m=r,\ldots,r+11\). This does not use the external sharp four-width theorem. Arithmetic primitive costs, input label costs and bit formation must be charged separately as stipulated in Section 1. No practical speedup measurement is inferred from this theoretical improvement.
+\end{proof}
+The direct graph already avoids the full rectangular factor search at arbitrary dimensions and lengths, but its own state bound is larger than (2) in general. Conversely the proof of (2) has the inherited thickening device and bounded deep residual enumeration. These are different conclusions, not an unrestricted polynomial intrinsic criterion.
+
+\section{Removing the proof thickening in an explicit long-precision sector}
+We now use the finite identities of edition 9 at the precision already present in the input, rather than first constructing an auxiliary thickening. This gives a direct proof of (2) for the stated sector.
+
+\begin{lemma}[Finite deep transfer with available margin]\label{transfer}
+Suppose an active source \(S\) of dimension \(p>0\) in an active ambient \(G\) of dimension \(p+\delta\le m\) has all its source and ambient exponents at most \(\lambda\), all source exponents at least \(B+\Gamma\), and all ambient exponents at most \(B\). Assume \(0\le\delta\le10\) and use the constants of Section 6. Suppose we know an exact scaled representation \(XGX^t=\pi^{2d}S\) at some precision \(M\le L\), with \(M\ge\lambda+\kappa\) and with the same normalized source and ambient types modulo \(\pi^\kappa\) as in the original ring. Set
+\[
+ d_1=d+\lambda+1,\quad a_p=2d_1+1+e,\quad
+ h_p=m(a_p+e),\quad d_2=d_1+h_p,\quad
+ E=n_*+2n_*(2d_2+1),\quad H_0=8(D+e+2).
+\]
+If
+\[
+ M\ge\max\{2(h_p+a_p)+1,\ 2(d_2+E)+H_0\},
+ \tag{3}
+\]
+the deep solver of edition 9 accepts in the original ring and constructs its exact unscaled factor there. Its completeness here needs only the indicated quotient of the original ring, not an auxiliary thickening.
+\end{lemma}
+\begin{proof}
+Work in that quotient, using actual source and ambient block bases. The normalized types are fixed by their \(\kappa\) digits since \(M\ge\lambda+\kappa\); finite normalized rigidity identifies any equal actual parity-core keys there. In the parity-normalized forms, the scaled representation is obtained by the entrywise multiplication
+\[
+ X'_{ij}
+ =\pi^{\lambda+1-\lfloor a_i/2\rfloor+\lfloor b_j/2\rfloor}X_{ij},
+\]
+where \(a_i,b_j\) are source and ambient scales. The exponents are nonnegative; multiplying out its Gram directly gives \(\pi^{2d_1}S^{\rm par}\), without cancelling powers of \(\pi\). This uses the finite exact normalized block equality in the quotient. Pass to the formed actual parity-core decompositions.
+
+Pair source and ambient hyperbolic planes as in edition 9. On each matched source plane of parity \(s\), multiply its first row by \(\pi^{1-s}\); choose reference rows on the matched ambient plane of parity \(t\) scaled by \(\pi^{d_1}\operatorname{diag}(\pi^{1-t},1)\). Taking the sum and difference within each pair makes both families have equal diagonal Gram of valuation \(a_p\). They pair orthogonally to the retained source rows. Apply the exact signed scaled alignment of edition 9 with exponent \(h\) equal to the number of matched rows times \(a_p+e\), so \(h\le h_p\). Coordinate discard is valid at precision \(M\) because (3) implies \(M\ge2(h+a_p)\). It gives an exact scaled witness of the retained source in the retained ambient of exponent \(d_1+h\le d_2\). If there are no matched planes, take \(h=0\). Multiply by the missing power to give exponent \(d_2\).
+
+The remaining forms have dimensions at most \(n_*\) and Smith bound one. The finite scaled denominator reduction of edition 9 applies by the second inequality in (3), producing an exact scaled witness of exponent \(D\) in a quotient of length at least \(H_0\). In particular it gives a witness in the \(K_0\)-quotient used by the original algorithm. The chosen residual core matrices there coincide up to actual congruence with an enumerated parity branch, by the normalized rigidity and key argument above. Hence its small test cannot reject. The recovery in the original ring is exactly the finite multiplication-only transport of edition 9, whose exponent is nonnegative by the gap. This proves the claim without any construction beyond quotients of \(R\).
+\end{proof}
+
+\begin{theorem}[Intrinsic proof of the improved bound at high precision]\label{margin}
+Let the original active source have largest exponent \(\lambda\), with \(\delta\le10\). Put
+\[
+ \begin{split}
+ a_s&=\lambda+e,\qquad h_s=m(a_s+e),\\
+ d_1^*&=h_s+\lambda+1,\quad a_p^*=2d_1^*+1+e,\quad
+ h_p^*=m(a_p^*+e),\quad d_2^*=d_1^*+h_p^*,\\
+ E^*&=n_*+2n_*(2d_2^*+1),\\
+ M_{\mathrm{dir}}&=h_s+a_s+\max\{\lambda+\kappa,\ 3\lambda+3e+1,\
+                  2(h_p^*+a_p^*)+1,\
+                  2(d_2^*+E^*)+8(D+e+2)\}.
+ \end{split}
+ \tag{4}
+\]
+If \(L\ge M_{\mathrm{dir}}\), the proof of exact weighted decision with bound (2) needs only \(R\) and its quotients. The margin is \(O((m+1)^2(\lambda+e+1))\) for the indicated excess range, with absolute implicit constant. For \(\delta\ge11\) the wide theorem needs no such margin.
+\end{theorem}
+\begin{proof}
+Soundness and formation are already finite. We replace the two completeness uses of a thickening.
+
+First, in the fallback, every actual normalized source scale is long enough for the six-core theorem, and the actual normalized complement DP includes a decomposition of any represented source. Fix a represented factor in \(R\). In any enumerated actual decomposition of the source into displayed scaled planes and residual cores, transport this factor by the corresponding congruence. Since \(L\ge3\lambda+3e+1\), the finite-margin least-scale peeling theorem of editions 5--7 applies directly: the source's maximum exponent and the maximum displayed plane scale are both at most \(\lambda\). The theorem preserves these bounds after each peel. It supplies a representation of the retained source in an actual ambient complement. The DPs cover this actual complement up to congruence. No compatible lift is required to establish that one residual branch is representable. If fewer than three displayed planes occur no peeling is needed.
+
+Second, in either wide-anchor or small-gap branch, assume the source \(C\perp S\) has an actual full representation in \(T\) over \(R\), with \(c\) shallow rows. Take the constructed shallow factor \(X_C\) of \(C\) and primitive saturation of its anchor factor (in the wide branch) or of \(X_C\) itself (in the small-gap branch), with basis \(Y\) and actual perpendicular \(Z\). These are formed in \(R\). Its Gram \(G=ZTZ^t\) has all Smith exponents at most \(\lambda\): in the anchor branch the anchor exponents are at most both \(\lambda\) and \(e+1\), and otherwise the shallow bound is at most \(\lambda\). This follows by the cokernel identity and product monotonicity in the appropriate quotient. The deep source exponents are also at most \(\lambda\). The original gap condition against the sharper relevant ambient bound is retained.
+
+The shallow rows of the hypothetical full factor and \(X_C\) have exactly the same active Gram \(C\). Apply the bounded diagonal basis change of edition 9 to both, which is valid since \(L>2(\lambda+e)\) by (4). It yields equal diagonal Gram of norm valuation at most \(a_s\). Both transformed shallow factors are still in the required row modules; in particular the constructed one lies in the primitive module with basis \(Y\). The deep rows of the hypothetical full factor pair exactly to zero with the transformed hypothetical shallow rows. The finite signed alignment and perpendicular lemma of edition 9 apply in \(R\), with exponent \(h\le c(a_s+e)\le h_s\). They give a scaled factor of exponent \(h\) of \(S\) in the perpendicular Gram \(G\), reduced to length at least \(L-h_s-a_s\). Use the same unit-minor description of the perpendicular basis under reduction, so it is exactly the reduction of \(Z\) up to a known basis change. Increase its scale to exponent \(h_s\), if needed, by multiplying rows. If \(c=0\) no alignment is needed and the same harmless scaling may be applied. By (4), the available quotient length is at least \(\lambda+\kappa\) and meets (3) for \(d=h_s\). Thus Lemma~\ref{transfer} supplies the acceptance of the deep solver operating over \(R\) and the formed exact factor there. This is the only required completeness implication; it does not assert integral extension of an arbitrary shallow factor without the gap.
+
+When using this proof for the bounded-size residual pairs from the fallback, their dimensions and maximum exponents are no larger than the original ones, and their excess is the same \(\delta\). All the quantities in (4) are nondecreasing in these dimension and exponent bounds. Hence the original margin also suffices at the subsequent shallow/deep split. In a no-gap residual branch Theorem~\ref{direct} and finite rigidity already give direct completeness with no margin. This proves (2) under (4) without a proof extension. Since \(n_*\le22\), the formula has the stated polynomial order. The algorithm need not execute the alignments on an unknown hypothetical factor; they establish its completeness in the original ring. The actual algorithm still forms its factors from the finite searches and traces of Section 6.
+\end{proof}
+The margin is sufficient, deliberately conservative, and not claimed sharp. In particular many top-layer matrices have \(\lambda\) close to \(L\) and cannot satisfy it. The direct automaton gives a genuinely intrinsic decision for those too, but the binomial state bound can be much larger than (2). Eliminating the thickening at \emph{all} lengths while keeping the unrestricted parameter-polynomial bound (2) remains an open proof obligation. We have not hidden that problem in a definition of a virtual lift.
+
+\section{Adverse audit of scaled alignment and remaining cost barriers}
+The following checks are author-side reconstruction of edition 9 and its antecedents, not a nonauthor review.
+
+\paragraph{Finite thickening.}
+The coefficient ring \(S_s\) in edition 9 is free over \(\mathbb Z/2^s\) by its monic irreducible-residue relation; its ideals are powers of 2. Sending the residue generator to a root formed by the unit-derivative correction is injective because the image has characteristic \(2^s\). The \(S_s\)-span of \(1,\pi,\ldots,\pi^{e-1}\) equals \(R\) by successive elimination modulo \(2R\) and nilpotence of 2. In the proposed monic finite extension, \(t^{es'}=0\); the constant unit coefficient implies the remaining polynomial factor of 2 is a unit. Thus \((2,t)=(t)\) is the maximal ideal and the ideal powers have residue cardinal \(q\). Counting the monic-basis elements gives length \(es'\), and the surjection has kernel exactly \(I_L\). The argument is finite. No error was found in that scope. It is not a uniqueness theorem for compatible lifts, and the arbitrary choices of higher normalized digits must still be handled by the actual parity-core enumeration.
+
+\paragraph{Scaled identities.}
+For equal diagonal Grams \(VGV^t=WGW^t=A_0\), multilinearity in a single column proves that the two sign choices' determinants sum to twice the current determinant; the maintained upper valuation bound is \(sa+je\) after \(j\) choices. This step requires the final bound to be strictly below the available length. For \(M_1=VG\Delta^t\), \(\Delta=V-W_{\epsilon}\), a two-sided scaled inverse \(U\) at exponent \(h\) gives \(VP=\pi^hW_{\epsilon}\) with \(P=\pi^hI-G\Delta^tU\Delta\). The identity \(\Delta G\Delta^t=M_1+M_1^t\) yields exact cancellation of the two linear terms against the quadratic term in \(PGP^t\). No inverse of \(P\) is required. Coordinate discard uses \(\pi^{h+a}Q_2=0\), not \(Q_2=0\) in the original ring; it needs the margin \(M\ge2(h+a)\) to kill its Gram contribution. In a primitive perpendicular the analogous pairing is killed only after reduction to length \(M-h-a\). This loss is accounted for in (4).
+
+\paragraph{Finite scaled denominator reduction.}
+For its hyperbolic-basis lemma put \(k=2b+e\). If the two initial families have Gram \(\left(\begin{smallmatrix}0&\pi^b I\\\pi^b I&C'\end{smallmatrix}\right)\), the new lower rows \(\pi^{k-b}W-u^{-1}C'U\) have zero Gram because \(2k-2b=k+e\); their cross Gram with \(\pi^k U\) is \(\pi^{2k}I\). In the subsequent basis composition, \(P_1G_1P_1^tH=\pi^{2k}I\) implies
+\(\pi^{2k}(G_1P_1^tHP_1-\pi^{2k}I)=0\), by left multiplication with a scaled inverse of \(P_1\) after multiplying the first identity on the right by \(P_1\). This is enough for the claimed scaled Gram of \(G_1P_1^tHP_2\); unscaled cancellation would be invalid. The primitive saturation of the isotropic graph loses at most \(2d'\) digits by the annihilator ideals, and the stated bound \(M\ge2d'+H_0\) explicitly leaves the later diagonal norms and determinant visible. We have reconstructed these local identities. The overall proof still requires independent audit of all long- and short-precision compositions and of the earlier finite peeling theorem. No certification is inferred from this reconstruction.
+
+\begin{proposition}[A sign-only Smith-bound obstruction]\label{signfail}
+Even when \(VGV^t=WGW^t=I_s\) in a symmetric unimodular ambient, the determinant-sign method cannot generally replace its dimension-dependent exponent by \(e\). For \(s=2\) take cross Gram
+\[
+ VGW^t=B=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Over any input ring with \(L>2e\), the only diagonal sign choice with nonzero determinant of \(I_2-B\operatorname{diag}(\epsilon)\) is the pair of negative signs. Its largest Smith exponent is \(2e\), not \(e\).
+\end{proposition}
+\begin{proof}
+This cross Gram is realizable: let \(G\) be the block symmetric matrix with diagonal blocks \(I_2,I_2\) and off-diagonal blocks \(B,B^t\), and use the two coordinate pairs for \(V,W\). It is unimodular, since the determinant of its Schur complement \(I_2-B^t B\) is \(-1\). The cross matrix after signs is upper triangular with diagonal \(1-\epsilon_1,1-\epsilon_2\) and unit off-diagonal \(-\epsilon_2\). If either sign is positive, the determinant vanishes. If both are negative, the determinant is \(4\) with valuation \(2e<L\); the unit off-diagonal gives a unit Smith factor, so the other exponent is \(2e\). Thus no two-sided scaled inverse at exponent \(e\) is possible. This only refutes the proposed improvement using signs alone; it does not refute more general alignments or prove that a dimension-independent bound for other transformations is impossible.
+\end{proof}
+In fact the linear dependence on the number of rows is sharp for this sign method in general unimodular ambients. For any \(s\ge2\) take \(B=I_s+J_s\), where \(J_s\) has ones immediately above the diagonal and zeros elsewhere. Prescribe the two families by the principal Gram \(G_0=\left(\begin{smallmatrix}I_s&B\\B^t&I_s\end{smallmatrix}\right)\), which can always be embedded as a principal block of the unimodular symmetric ambient \(\left(\begin{smallmatrix}G_0&I_{2s}\\I_{2s}&0\end{smallmatrix}\right)\). At length \(L>se\), only all-negative signs give a nonzero determinant of \(I_s-B\operatorname{diag}(\epsilon)\). This matrix is \(2I_s+J_s\); it has a unit minor of order \(s-1\) (the submatrix of rows \(1,\ldots,s-1\) and columns \(2,\ldots,s\)), and determinant \(2^s\). Its Smith exponents are therefore \(0,\ldots,0,se\). Thus a dimension-independent bound for sign-only alignment is false. This does not preclude changing the reference family by more general isometries, nor does it establish a lower bound for all possible scaled alignments.
+
+A further precision falsifier remains \(4\) in \(\mathbb Z/8\): its norm in \([1]\) is zero whereas its primitive divisor has norm one. The finite peeling step cannot be moved to arbitrary short precision by assuming primitive saturation preserves exact isotropy. Similarly, the child \([8]\mapsto[6]\) over \(\mathbb Z/16\) can raise the minimum identity width from two to three. Hence the automaton retains all necessary finite child fibers; a single preferred child or a norm-only invariant is not a complete criterion.
+
+\section{Status}
+This edition gives three independently scoped advances: a direct entirely finite saturation-state solver at every length, a companion Gram criterion replacing primitive factor enumeration, and a quadratic parameter exponent for the preceding unrestricted algorithm. It also removes the proof-only thickening for the improved algorithm under the explicit margin (4). Its historical antecedents are the band isometry of edition 2, the child-fiber and Smith descent of edition 3, the actual state methods of edition 4, and the core/dual Smith results of edition 7. We do not claim priority for these ingredients. The new state and transition bound combines them without the old copy-label enumeration; the complexity reduction in Section 6 is an explicit consequence of that bound and the constant wide overhead of edition 8.
+
+The direct automaton still enumerates reachable Gram states and bounded companion matrices, and the unrestricted method retains a small nonunimodular deep residual search and the proof thickening outside (4). No general enumeration-free minimum criterion or uniform polynomial dependence on the binary residue size and ramification is claimed. All proofs and small regressions are written, not executed. No measured performance improvement, independent review, Lean/kernel verification, PDF build, priority adjudication or canonical resolution is asserted. The scientific byline and paper identifier remain pending.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
