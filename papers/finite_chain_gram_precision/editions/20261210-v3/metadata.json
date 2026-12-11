@@ -1,0 +1,38 @@
+{
+  "paper_id": null,
+  "title": "Classification-free finite Gram decision: defect-parameter search, exact lift fibers, and an audit of finite saturation",
+  "version": "20261210-v3",
+  "created": "2026-12-10",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "COMPLETE_WRITTEN_PROOF_AUTHOR_SIDE_WITH_EXPLICIT_SCOPE",
+  "lean_state": "CANDIDATES_LOCAL_NOT_RUN",
+  "mathematical_review_state": "NONE_FOR_THIS_EDITION",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "previous_edition_commit": "87de3ce8dba3ff0aeebb21b67b81298de53b9864",
+  "claims": [
+    "Classification-free fixed-width decision and minimum-factor construction for bounded positive-scale dimension",
+    "Elementary upper bound for fixed positive-scale dimension",
+    "Classification-free short-ring fixed-width algorithm with parameter-dependent polynomial exponent",
+    "Exponential reachable Smith spectra obstruction",
+    "Exact Smith-coordinate square-zero differential, witness and fiber count",
+    "Intrinsic length-three ramified sharpness for every residue cardinality; odd normalized-length truncated subfamily using only structural DVR existence",
+    "Author-side bounded-window and recovery audit with explicit arithmetic contract"
+  ],
+  "limitations": [
+    "Unrestricted g(q,e) poly(N,L,H) without local-field classification remains open.",
+    "The fixed-d algorithm has (L+1)^d factor; short-ring algorithm has parameter-dependent exponent.",
+    "Not all truncated ramified thresholds are classified.",
+    "No new kernel or independent review result; no PDF build; priority pending."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Finite elimination, reader-sensitive lower bounds and moment-based entropy estimation",
+  "date": "2026-12-10",
+  "problem": "CSP-0028",
+  "byline": "BYLINE_PENDING",
+  "base_commit": "0c534f98f7c54dd7e98f9da8c48413cdd6213e20",
+  "status": "WORKING_PROOF",
+  "pdf_status": "PDF_PENDING",
+  "formal_status": "PARTIAL_KERNEL_VERIFIED_GENERIC_SYMBOL_CHART_TO_ORDINARY_GAP_CONTRADICTION",
+  "independent_review": "PENDING",
+  "priority": "PARTIAL_NOT_ADJUDICATED",
+  "canonical_registration": "PENDING",
+  "scope": "Written proof of both bounds, class-sensitive sparse domination, finite moment confidence schedule, rational-program upper variant, CSP-0008 transfer; generic ordered-field symbol chart and ordinary-time contradiction checked; concrete Real, sparse witness, entropy and upper theorem not kernel verified; not a certified resolution",
+  "source": "main.tex",
+  "included_source": ["variance_upper.tex", "harmonic_fibre.tex", "moment_upper.tex"],
+  "bibliography": "references.bib"
+}
