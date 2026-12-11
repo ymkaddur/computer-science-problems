@@ -1,0 +1,35 @@
+{
+  "paper_id": null,
+  "title": "Even saturation with constant additive hyperbolic width",
+  "version": "20261211-v8",
+  "created": "2026-12-11",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "WORKING_PROOF_AUTHOR_SIDE_QUANTITATIVE_STRENGTHENING",
+  "lean_state": "NOT_RUN",
+  "mathematical_review_state": "PENDING_INDEPENDENT_REVIEW",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "previous_edition_commit": "bc947b9f884b94d142fb901479b268d07e8e91d3",
+  "claims": [
+    "Two-digit half-norm criterion for dividing an even positive block of dimension at least four; sharp failure in dimension three",
+    "Constructive entirely finite even saturation with exact Smith sum descent by two and at most three terminal positive dimensions",
+    "Entirely finite even representation in hyperbolic width at most active rank plus five; weighted wide representation at active rank plus eleven",
+    "Improved inherited unrestricted weighted decision with q^O((e+1)^3(delta+1)^3) arithmetic overhead and minimum identity q^O((e+1)^3) without sharp external width theorem"
+  ],
+  "limitations": [
+    "Unrestricted proof retains v6/v7 completeness dependencies including structural DVR existence and elementary rational algebra",
+    "Even saturation used only for sufficient wide construction, not minimum-preserving decision",
+    "No measured performance or uniform arbitrary encoding bit bound; all small regressions are written",
+    "No independent review or kernel check, matching PDF or priority adjudication"
+  ]
+}

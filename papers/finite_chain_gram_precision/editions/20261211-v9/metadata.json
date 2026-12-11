@@ -1,0 +1,37 @@
+{
+  "paper_id": null,
+  "title": "Finite scaled alignment and a field-free completeness proof for minimum Gram width",
+  "version": "20261211-v9",
+  "created": "2026-12-11",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "WORKING_PROOF_AUTHOR_SIDE_FINITE_COMPLETENESS_CANDIDATE",
+  "lean_state": "NOT_RUN",
+  "mathematical_review_state": "PENDING_INDEPENDENT_REVIEW",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "previous_edition_commit": "3f23b7d4aade15780d59f958a2ae6a357e7a311a",
+  "claims": [
+    "Direct finite coefficient-ring/Eisenstein thickening construction, no DVR realization invoked (standard structural antecedents credited)",
+    "Greedy determinant signs and exact scaled alignment with scaled inverse; controlled coordinate discard and transfer into primitive perpendicular",
+    "Finite scaled denominator reduction with D=(9n+4)b+(6n+2)e and explicit sufficient finite length",
+    "Simultaneous norm-class solver and general pure Frobenius-power congruence solver via linear algebra; no norm-carrier enumeration",
+    "Field-free deep completeness, finite short-quotient peeling and shallow transfer, hence unrestricted weighted exact decision with previous cubic arithmetic exponent",
+    "Sufficient deep cut 282+187e at delta<=3; minimum identity upper width r+11 independent of external sharp width theorem"
+  ],
+  "limitations": [
+    "A finite auxiliary thickening remains in the completeness proof but is not formed by the algorithm; no DVR or fraction field used",
+    "The new sufficient depth constant is larger than the prior rational bound; bounded residual representation enumeration remains",
+    "No uniform arbitrary encoding bit bound or measured performance claim",
+    "Proofs are written and depend on identified finite predecessor lemmas; no independent mathematical review, kernel check, matching PDF or priority adjudication"
+  ]
+}
