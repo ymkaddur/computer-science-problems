@@ -1,0 +1,67 @@
+{
+  "status": "KERNEL_VERIFIED_GENERIC_ORDERED_FIELD_SOLVER_AND_GROUNDED_PACKET",
+  "date_utc": "2026-12-10",
+  "lean": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "bounded_execution": {
+    "whole_cgroup_memory_bytes": 805306368,
+    "swap_bytes": 0,
+    "cpu_quota": "100000/100000",
+    "threads": 1,
+    "pids_max": 32,
+    "runtime_max_seconds": 27,
+    "stop_grace_seconds": 1,
+    "lease": "acquired and released after observed exit"
+  },
+  "checks": [
+    {
+      "module": "Scientific.Inference.CSP0028OrderedElimination",
+      "source_sha256": "f334ce443d5ef48bbd9ea192812a367790e3ce3c4ed41b802bbf4bdae9b8b99b",
+      "started_utc": "2026-12-10T12:43:26.185349428Z",
+      "finished_utc": "2026-12-10T12:43:29.455895458Z",
+      "exit_code": 0,
+      "log_sha256": "e7abaee54e8c527bbb8698f31325ec5dd9972a7db830b642b76cdcd6561c0e11",
+      "declarations": [
+        "escape_of_rank",
+        "elimination_equiv",
+        "reduce_killed",
+        "reduce_escape",
+        "finite_solver",
+        "solution_support"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axiom_free": [
+        "reduce_escape"
+      ]
+    },
+    {
+      "module": "Scientific.Inference.CSP0028GroundedPacket",
+      "source_sha256": "28e9af71ffb9b732d63eaa91692666a0e6078b7bf0bbd7380aecb78780ff9b9b",
+      "started_utc": "2026-12-10T12:53:33.946403584Z",
+      "finished_utc": "2026-12-10T12:53:39.334910521Z",
+      "exit_code": 0,
+      "log_sha256": "b0049ecb3b29d251d96cf3462185ff2781b263c27e4a157e42aeae680e16c14d",
+      "declarations": [
+        "stationary_from_grounding",
+        "grounded_extension",
+        "complete_anchor_equations",
+        "constant_on_closed_block",
+        "form_actual_reader"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dependency_rechecked": "CSP0028OrderedElimination (not counted again)"
+    }
+  ],
+  "scope": "Generic field with elementary scalar-order laws and finite grounding hypotheses. Both modules compile and listed declarations have no sorryAx. No concrete Real instance, graph formation, sparse witness, ordinary-time risk composition, entropy root or upper schedule is certified by this receipt.",
+  "review": "Independent review pending."
+}

@@ -1,0 +1,46 @@
+{
+  "paper_id": null,
+  "title": "Intrinsic finite-ring minimum Gram width: bounded-window decision, saturation and norm-sensitive precision",
+  "version": "20261210-v2",
+  "created": "2026-12-10",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "COMPLETE_WRITTEN_PROOF_AUTHOR_SIDE_WITH_CREDITED_EXTERNAL_THEOREMS",
+  "lean_state": "CANDIDATE_NOT_RUN",
+  "mathematical_review_state": "NONE",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "supersedes": "20261210-v1 (preserved)",
+  "limitations": [
+    "Finite arithmetic contract; complete table formation charged separately.",
+    "Short input length may require a parameter-bounded finite ring extension. No local field is constructed; mathematical dependence on established local-field classification remains.",
+    "Parameter function can be enormous; no practical or binary-parameter polynomial bound.",
+    "Worst-case odd-lambda sharpness proved when threshold not truncated; short ramified regimes not fully classified.",
+    "New Lean source and PDF not executed; no independent review or priority determination."
+  ],
+  "claims": [
+    "Bounded-window transfer of inherited exact representation criterion",
+    "At most q^3 finite extension candidates per covered residue relation",
+    "Exact two-unit kernel-length descent",
+    "Full-label orthogonal reflection and bounded-state primitive recovery",
+    "Written fixed-parameter minimum-width constructor",
+    "Norm-sensitive rigidity and sharp odd-lambda thresholds in untruncated regimes",
+    "Rectangular full-row-rank residue character-sum identity"
+  ],
+  "sources": [
+    "https://arxiv.org/html/2612.11326v1",
+    "https://arxiv.org/abs/1905.04552",
+    "https://arxiv.org/abs/0903.3726",
+    "https://arxiv.org/html/2612.14642v1",
+    "https://github.com/ymkaddur/computer-science-problems/commit/c8509f930dc36050240ca92845ea09c99b19c2c5"
+  ]
+}

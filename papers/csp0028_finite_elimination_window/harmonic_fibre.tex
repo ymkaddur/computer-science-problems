@@ -1,0 +1,257 @@
+\section{Reader-specific harmonic fibres and direct sparse domination}
+\label{sec:harmonic-fibre}
+
+The previous packet chart in this paper used $s-1$ affine features.
+The harmonic reader identity shows that this chart contains information
+that is not needed for the testing contradiction. This section gives
+a smaller chart for each support graph and a direct, ordinary-time
+version of the sparse-domination argument. It generalizes the
+decision-homogeneous special case of the earlier harmonic-tree synthesis
+\cite{repositorysharpness} and complements the one-sided discounted
+optimization \cite{repositorydomination}. The latter already proved
+the worst-case one-state improvement; we do not claim that universal
+improvement as new.
+
+Restrict to the $s$ states reachable from the support of the fixed
+initial row $\xi$ in the union graph of the symbol matrices $K_i$.
+Let $T$ be the transient set, $C_1,\ldots,C_c$ the terminal classes,
+and $J=\{j:g|_{C_j}\text{ is not constant}\}$. All full-support
+input laws have this graph. Define the reader-specific dimension
+\[
+ d=|T|+\sum_{j\in J}(|C_j|-1)
+   =s-c-\sum_{j\notin J}(|C_j|-1).
+\]
+For a positive law $p$, let $\sigma_j(p)$ be the normalized stationary
+row on $C_j$, and let $a(p)$ be the harmonic column with values
+$\sigma_j(p)g_j$ on $C_j$. The positive elimination lemma and the
+anchor construction above form these objects without any limiting
+distribution. The scalar $\Pi(p)=\xi a(p)$ is the ordinary reader's
+long-run mean: a grounded Poisson solve gives the bounded-drift
+identity of Proposition~\ref{prop:drift}. Only that finite identity
+is needed for the risk contradiction.
+
+\begin{theorem}[Reader-specific exact affine fibre]\label{thm:smaller-fibre}
+Fix a full-support law $p^0$. There is an affine fibre through $p^0$
+defined by at most $d$ scalar feature equations such that on its
+full-support part the entire harmonic column $a(p)$ equals $a(p^0)$.
+In particular $\Pi(p)=\Pi(p^0)$.
+\end{theorem}
+\begin{proof}
+Write $a=a(p^0)$ and $\sigma_j=\sigma_j(p^0)$. For every symbol $i$
+take these features:
+\[
+ \begin{split}
+ f_v(i)&=(K_i a)_v\qquad (v\in T),\\
+ f_{j,k}(i)&=\sum_{v\in C_j}\sigma_{j,v}(K_i)_{vk}
+      \qquad(j\in J,\ k\in C_j\setminus\{r_j\}),
+ \end{split}
+\]
+where $r_j$ is one anchor in each terminal class. Their expectations
+are affine in $p$, and their total count is $d$.
+
+If the expectations are preserved, then $P(p)a=a$ on $T$ and
+also on closed classes because $a$ is constant there and their rows
+sum to one. In a class $j\in J$, all stationary equations of the
+reference row except the anchor equation are preserved. The last
+equation follows from mass conservation. Uniqueness of the normalized
+stationary row proves that its mean of $g_j$ is unchanged. For
+$j\notin J$, the mean is unchanged for every stochastic kernel
+with this closed block because $g_j$ is constant. Thus $a$ has the
+correct terminal values and is harmonic at $p$; the positive killed
+solver on $T$ proves uniqueness of its extension. No transient
+occupation row or individual class-entry probability is needed.
+\end{proof}
+
+There is a stronger one-sided form. In contrast to the full affine
+fibre, its proof can deliberately move a transient harmonic feature
+upward, and need not preserve exact equality of the final packet.
+\begin{theorem}[Sparse ordinary-reader domination]\label{thm:domination}
+Fix $0<w<1$, a strictly positive tail law $\rho^0$ on $N\ge1$
+symbols, and $0<\lambda<1$. Put
+\[
+ p(q)=(1-w,w[(1-\lambda)q+\lambda\rho^0]),\qquad q\in\Delta_N.
+\]
+There is a precursor $q$ of support at most $\min(N,\max(1,d))$
+such that $\Pi(p(q))\ge\Pi(p(\rho^0))$. If $T$ is nonempty,
+the witness can be formed by finite affine pivots on the reference
+features, with no global optimization or joint Abel limit.
+\end{theorem}
+\begin{proof}
+\emph{Case $T\ne\varnothing$.}
+Use the $d$ features of Theorem~\ref{thm:smaller-fibre}, with
+reference $p^0=p(\rho^0)$. Affine expectations of the tail precursor
+$q$ suffice, because the fixed first atom and the positive mixture
+are unchanged. Starting with $\rho^0$, repeatedly take nonzero
+affine null directions on the current support and move to the
+first nonnegative face, as in the sparse-entropy proof above.
+This preserves all features and stops with at most $d+1$
+positive weights. If at most $d$ remain we are done. Otherwise
+$d+1$ remaining columns are affinely independent (a further null
+direction would reduce them). Their tangent map
+\[
+ \{u:\operatorname{supp}u\subseteq\operatorname{supp}q,\
+                 \sum u_i=0\}\longrightarrow\mathbb R^d
+\]
+is an isomorphism. Choose a direction whose image is the unit
+vector in any transient-feature coordinate. A nonzero
+zero-sum direction has both signs, so moving to the first face in
+that direction reduces support. All class features are preserved;
+each transient feature is preserved or increased. The positive
+mixture ensures the new law $p'$ has the original graph.
+
+The terminal values of $a'=a(p')$ equal those of $a=a(p^0)$.
+On $T$, $P'a\ge a$ coordinatewise, hence
+\[
+ (I-Q')(a'_T-a_T)=(P'a-a)_T\ge0.
+\]
+The nonnegative-inverse conclusion of Lemma~\ref{lem:elim}
+proves $a'\ge a$; consequently $\xi a'\ge\xi a$.
+This also covers a rank-deficient feature family: rank below $d$
+already gives support at most $d$ by exact elimination.
+The finite constructive part costs the same conservative
+$O(s^2N^2)$ field operations for null directions and one linear
+solve, beyond $O(ns^2+s^3)$ formation of the reference graph
+and features. No uniform bit-cost bound for arbitrary real entries
+is asserted.
+
+\emph{Case $T=\varnothing$.}
+Now $\Pi(p)=\sum_j \xi(C_j)\sigma_j(p)g_j$, since class membership
+never changes. If $d=0$ every class reader is constant and any
+vertex suffices. Otherwise the normalized stationary rows, as
+functions of $p$ on the regularized simplex, are continuous:
+fix an elimination order on each class killed at its anchor.
+Its pivots are strictly positive everywhere on the common support
+graph. Each finite addition, multiplication, division by a nonzero
+pivot and final normalization is continuous. No stationary-limit
+or matrix-inverse continuity theorem is required.
+
+The compact precursor simplex therefore has a maximum of
+$\Pi(p(q))$. Choose a maximizing $q$ with minimum support $m$.
+Let $P=P(p(q))$, let $\sigma_j=\sigma_j(p(q))$, and let $h_j$
+be the grounded class Poisson solution
+$(I-M_j)h_j=g_j-\sigma_jg_j\,\one$ with $h_j(r_j)=0$.
+Every class is reachable from $\operatorname{supp}\xi$, so
+$\xi(C_j)>0$ in the absence of transients. For each tangent direction $u$
+on the positive support with $\sum u_i=0$, put
+$D=w(1-\lambda)\sum_i u_i K_i$. For sufficiently small positive
+and negative $t$, the law remains feasible. With $\sigma_j(t)$
+the stationary row of $M_j+tD_j$, the exact identity
+\[
+ \sigma_j(t)g_j-\sigma_jg_j
+    =t\,\sigma_j(t)D_jh_j
+\]
+follows by pairing the fixed class Poisson equation with
+$\sigma_j(t)$ and using its stationarity. For a constant reader
+class the difference is zero. At a maximum the signs for
+$t>0$ and $t<0$, followed by continuity of $\sigma_j(t)$ at zero,
+imply
+\[
+ 0=\sum_{j\in J}\xi(C_j)
+        \sum_{k\in C_j\setminus\{r_j\}} h_j(k)\,(\sigma_j D_j)_k .
+\]
+This linear functional on the $d$ feature coordinates is
+nonzero: $J\ne\varnothing$, every listed $\xi(C_j)$ is positive,
+and a nonconstant $g_j$ forces a nonconstant $h_j$, whose
+anchor is zero. Thus the feature tangent map has image in a
+hyperplane of dimension at most $d-1$. If $m>d$, its kernel
+contains a nonzero direction. Move to the first face in that
+direction. All mixed-class stationary rows are preserved
+by the exact fibre proof, so the scalar objective is unchanged,
+contradicting minimum support. Therefore $m\le d$.
+This uses a scalar maximum and ordinary real continuity,
+not discounting or a moving-law risk guarantee. It does not
+claim an efficient algorithm to find the maximizing precursor.
+\end{proof}
+
+\begin{corollary}[Class-sensitive state lower bound]\label{cor:class-lower}
+In the original intermediate-entropy problem, suppose the lower
+promise is nonempty, equivalently $\varepsilon\le\alpha\log_2 n$.
+Every correct tester satisfies
+\[
+ \boxed{
+ S\ge s\ge
+ c+\sum_{j\notin J}(|C_j|-1)
+   +\left\lceil (n-1)2^{-\varepsilon/w_n}\right\rceil.}
+\]
+In particular the worst-case bound $S\ge1+\lceil (n-1)
+2^{-\varepsilon/w_n}\rceil$ of \cite{repositorydomination}
+is recovered without discounted limits; for machines with
+several reachable terminal classes or redundant constant-reader
+states the displayed bound is stronger.
+\end{corollary}
+\begin{proof}
+If $d=0$, there are no transients and $g$ is constant on every
+closed class. Since every symbol kernel preserves these classes,
+the reader has the same expectation at every ordinary time for
+every law, including boundary laws. It cannot satisfy opposite
+nonempty promises with $\delta<1/2$. Thus $d\ge1$.
+Let $B=(n-1)2^{-\varepsilon/w_n}$. If $d<B$, choose a fixed
+$0<\lambda<1$ so small that
+\[
+ w_n\{(1-\lambda)\log_2((n-1)/d)-h_2(\lambda)\}>\varepsilon.
+\]
+Theorem~\ref{thm:domination} with $\rho^0$ uniform supplies a
+positive alternative with entropy below the lower-promise
+threshold, by the earlier mixture bound. Yet its $\Pi_1$ is at
+least the null scalar $\Pi_0$. With the two separately grounded
+Poisson columns, define
+$F_t=\mu_t^{(0)}h^{(0)}-\mu_t^{(1)}h^{(1)}$. Then
+\[
+ F_t-F_{t+1}
+    =r_t^{(0)}-r_t^{(1)}+\Pi_1-\Pi_0.
+\]
+After the two fixed-law risk cutoffs this is at least
+$(1-2\delta)/2>0$. The finite window contradiction proves
+$d\ge B$. Integrality and the definition of $d$ give the
+displayed result. When the lower promise is empty, the
+strengthened conclusion need not hold (a one-state equality
+reader is sufficient). The original lower bound remains valid.
+\end{proof}
+
+\paragraph{Exact adversarial regressions.}
+Take one transient state $t$, two absorbing states $A,B$,
+and a reader $g(A)=1,g(B)=0$. On a symbol of probability $x$,
+send $t$ to $A$, otherwise to $B$; all subsequent states absorb.
+The scalar is $x$, so dropping every transient harmonic
+feature would be false as an exact-equality claim. With the
+one-sided pivot, moving mass toward the symbol sending to $A$
+increases the reader, and the support-one conclusion is exact
+for $d=1$. The feature argument is not a claim that arbitrary
+input-independent stationary distributions may be used. On an
+irreducible two-state chain with $P_{01}=x$, $P_{10}=1/2$
+and $g=(0,1)$, the class mean is $x/(x+1/2)$ and varies with
+$x>0$. Mixed-class constraints cannot simply be deleted.
+
+For a three-terminal-class reachable example, take $t$ and
+three absorbing states $A,B,C$, with a symbol-dependent
+distribution of exits and fixed reader $(1,0,1)$ on the
+absorbers. The old chart uses three features, whereas $d=1$.
+Preserving or increasing the single weighted exit-to-reader
+feature suffices. A one-state precursor selected by the
+largest feature gives domination even if the individual
+absorption probabilities of $A$ and $C$ change. This gives a
+concrete strict reduction in the certificate dimension and
+explains why the worst-case single-class obstruction in
+\cite{repositorysharpness} does not preclude the new
+class-sensitive inequality.
+
+For the previously displayed five-state example, $s=5$,
+$c=2$, $J$ contains the two-cycle only, so $d=2+1=3$.
+The new exact fibre uses two transient harmonic rows and one
+class equation; the one-sided constructive pivot uses
+precursors of support at most three instead of four or five.
+This checks the feature count independently of the numerical
+Poisson solve.
+
+\paragraph{Formal dependency boundary.}
+The exact affine fibre and one-sided comparison use a formed
+common harmonic column, stationary rows only where the class
+reader is nonconstant, and the sign of a killed finite solve.
+A minimal-support maximum is used only in the case without
+transients. Its calculus is the exact finite difference
+identity above and scalar continuity of rational expressions.
+The cardinality pivot still requires a genuine finite linear
+dependence argument. The real entropy root and mixture gap
+remain separate scalar real-analysis obligations. The
+structured lower bound is not represented as a kernel-checked
+theorem until those links have their own receipts.
