@@ -1,0 +1,7 @@
+# Graph-free defect packet (NOT_RUN)
+
+Source candidate for the companion [Krylov and observable-dimension manuscript](../../csp0028_krylov_observable_sparse_certificate_20261211.md). It uses the exact D6 dependency `Scientific.Inference.CSP0028RealCompatibleDrift` from PR51 head `0cdb890ad72d4900fb2e1c3805e1f700966316af`, not a new Mathlib import.
+
+The candidate `packet_of_shifted_dependence` builds the two actual columns from a nonzero first coefficient and a finite list of shifted defect powers. `no_positive_harmonic_defect` derives a contradiction using actual stochastic trajectories and the earlier checked bounded-descent proof. `shifted_relation_preserved_gap_false` applies the actual temporal gap theorem once the two column actions are preserved. These are source proposals only. The nonzero coefficient existence via minimal finite dependence, the ordered-field/Archimedean real instantiation, the sparse support formation, observable quotient, and entropy promise composition remain distinct kernel obligations. The written proof supplies these mathematical steps, but this file does not establish them in the kernel.
+
+Do not replay earlier checked declarations unnecessarily. At the observed environment check the WSL distribution was stopped, after the initial shared lease was held by C7. No Lean process or alternate environment was started, and no new kernel receipt is asserted.
