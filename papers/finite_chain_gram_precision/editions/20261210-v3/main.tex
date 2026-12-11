@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\F}{\mathbb F}
+\title{Classification-free finite Gram decision: defect-parameter search, exact lift fibers, and an audit of finite saturation}
+\author{Byline pending}
+\date{10 December 2026 --- working paper, edition 3}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over a finite commutative chain ring of mixed dyadic characteristic we give a second, classification-free decision and recovery algorithm for a symmetric Gram equation. If the active Smith rank is \(r\), the rank of its reduction is \(r-d\), and the proposed width is \(r+\delta\), the cost is \(g(q,e,d,\delta)(L+1)^d\operatorname{poly}(N,L,H)\). An elementary parameter-dependent upper bound on the width also removes the need for the external four-width theorem on this subdomain. For short rings and fixed column excess we obtain a different polynomial algorithm in dimension with a parameter-dependent exponent. We exhibit exponentially many reachable Smith spectra to delimit full-state enumeration. A Smith-coordinate description gives exact feasibility, witness selection and fiber cardinality for corrections in square-zero ideals. We prove sharpness in a new genuinely ramified truncated case and audit the earlier fixed-parameter constructor, making its arithmetic representation assumptions and remaining external dependencies explicit. This is a written author-side result, not an independent review or kernel certificate.
+\end{abstract}
+
+\section{Contract and relationship to edition 2}
+Let \(R\) be a finite commutative chain ring with identity, uniformizer \(\pi\), length \(L\), residue field \(k\) of cardinality \(q=2^f\), and \(2=u\pi^e\) for a unit \(u\) and \(1\le e<L\). Put \(I_j=\pi^jR\), with \(I_j=0\) for \(j\ge L\), and assign the value \(L\) to zero. The objective for a symmetric \(N\)-square matrix \(A\) is the smallest \(m\ge0\) for which \(A=XX^T\) over \(R\), with an actual factor, or nonexistence. The zero matrix has width zero. Put \(\kappa=2e+1\), \(Q=R/I_{\min(L,\kappa)}\), \(M=|Q|\le q^\kappa\), \(h=\operatorname{char}Q\le8\). In this contract \(h\) is either 4 or 8.
+
+The earlier effective-DVR route and edition 2 \cite{criterion,constructor,v2} use the local integral classification and representation theorems \cite{beli,beliiso}. Edition 2 claims the full \(g(q,e)\operatorname{poly}(N,L,H)\) algorithm without computing a local field, by evaluating those criteria in a finite window, then using intrinsic saturation and recovery. That is a stronger complexity statement in the unrestricted dimension than the new classification-free route here. The present paper does not substitute a claim of independent certification for the proofs of those external theorems.
+
+The exact non-author review \cite{greview} concerns the pinned preceding effective-DVR constructor, not edition 2 or this edition. The companion intrinsic lifting result \cite{glift} gives an independent finite proof of the scaled-inverse correction and shows that preserving width need not preserve every initial factor entry modulo the decision precision. We explicitly use this distinction. Neither of the reviewed pins certifies the present additions.
+
+\section{Arithmetic contract and representation}
+In addition to ring operations and equality, the effective model supplies the uniformizer, valuation, unit inversion, preimages under multiplication by \(\pi^j\) or \(2\) when the element is in the image, and a residue transversal (or a procedure forming one). Each primitive is charged its bit cost \(A_R(L,H)\), bounded by a fixed polynomial in the encoded input and length times a permitted parameter function. The transversal is part of the cost contract: bare black-box arithmetic on arbitrary labels alone does not provide an efficient enumeration. We do not assume a particular succinct presentation.
+
+A set of \(q\) residue representatives generates every element modulo \(I_j\) uniquely as a sum of powers \(\sum_{i=0}^{j-1}t_i\pi^i\). For existence, subtract a matching residue representative and choose a preimage under multiplication by \(\pi\), then repeat. For uniqueness, the first different digit has a unit difference, so the difference of the sums has valuation equal to its position. This also supplies a representative lift, an order and an equality key. In particular every required bounded quotient can be formed by \(q^{O(e)}\operatorname{poly}(L,H)\) charged operations. Computing the digits of a given element uses \(O(qL)\) residue comparisons and promised divisions. The solutions of \(\pi^j x=a\), when nonempty, consist of one preimage plus \(I_{\max(0,L-j)}\), with exactly \(q^{\min(j,L)}\) possibilities. We only enumerate all such preimages for \(j\le2\) in the extension search.
+
+For promised complete operation tables on \(n=q^L\) labels, finding all units and their inverses, a maximal-ideal generator (a nonunit whose principal ideal has largest size), and residue cosets takes \(O(n^2)\) table accesses. Precomputing powers of the uniformizer and preimage tables costs \(O(Ln)\) further accesses. Include \(O(n^2\log n)\) input bits in this encoding and the usual logarithmic label/address costs. Recognizing arbitrary invalid ring tables is not part of this promised-input bound.
+
+\section{Elementary facts used in both constructors}
+Smith elimination over a chain ring is constructive: a least-valuation nonzero entry divides all remaining entries; normalize its unit part, clear its row and column by exact preimages, and recurse. If \(r\) nonzero elementary divisors occur, \(r=\mu_R(\operatorname{im}A)\), since the cyclic ideals in Smith coordinates have one-dimensional tops. For symmetric \(A\), the right Smith basis has \(N-r\) vectors in its kernel. Applying that basis by congruence gives an active symmetric \(r\)-square block \(B\) and a zero block. Restrict factors in one direction; append zero rows and undo the basis in the other. The minimum width is unchanged.
+
+Within an active block, symmetric elimination gives an orthogonal sum of unary and binary blocks \(\pi^s U\), \(0\le s<L\), with normalized \(U\) unimodular over \(R/I_{L-s}\). Take a least-valuation entry, divide at the normalized precision and use a unit diagonal pivot, or a binary pivot with unit off-diagonal and nonunit diagonals. The normalized inverse clears cross terms by invertible triangular congruence; lift the basis changes to \(R\). A binary block having a unit diagonal splits into two unary blocks. All steps are polynomial in matrix dimension.
+
+We recall two finite correction arguments. If unimodular symmetric matrices \(C,C_0\) agree modulo \(I_\kappa\), take the symmetric error \(E\in I_j\), \(j>2e\), choose symmetric \(V\in I_{j-e}\) with \(2V=E\), and set \(K=VC_0^{-1}\). The new congruence error is \(-KC_0K^T\in I_{2j-2e}\). The invertible correction \(I+K\) doubles the excess \(j-2e\); iterate until the finite ideal is zero. This applies also to normalized short quotients, with no iteration if the precision is already their full length.
+
+For weighted Gram with a symmetric unimodular ambient \(T\), if \(X\) has full residue row rank, choose \(J\) with \(JTX^T=I\) by a unit minor. Given \(E=B-XTX^T\in I_j\), \(j>2e\), choose symmetric \(V\in I_{j-e}\) with \(2V=E\), and take \(F=VJ\). Then
+\[
+(X+F)T(X+F)^T=B+FTF^T,\qquad FTF^T\in I_{2j-2e}.
+\]
+Full residue rank persists; arbitrary lifts of a primitive factor modulo \(Q\) can be corrected to full precision. This is not a promise to preserve every entry modulo \(I_j\) during correction.
+
+\section{An elementary bounded scalar and unit-group construction}
+\begin{lemma}
+Every \(a\in R\) that is a square modulo \(2R\) is a sum of at most \(2h\le16\) squares, with a primitive witness. This claim uses no classification or local-field existence theorem.
+\end{lemma}
+\begin{proof}
+Choose \(x,y\in R\) with \(a=x^2+2y\); find the square root modulo \(2R=I_e\) by bounded enumeration and use a promised division. In \(Q\) write
+\[
+a=x^2+(y+1)^2+(h-1)y^2+(h-1)1^2 .
+\]
+This notation means \(h-1\) copies of each of the last two squares, so there are \(2h\) summands. Since \(h\cdot1=0\) in \(Q\), the equality holds there. The row contains a unit. If \(Q\ne R\), use the primitive correction above with the identity ambient to lift to \(R\). Similarly the row of \(h-1\) ones in \(Q\) has norm \(-1\) and lifts primitively to an exact such row in \(R\).
+\end{proof}
+The scalar decomposition identity is the one in \cite[Proposition 4.4]{akll}; using it at the bounded precision and then lifting removes its original dependence on the full characteristic. Diagonal square modulo \(2R\) is necessary for Gram factorability because squaring is additive in that quotient. It is sufficient by elementary construction: for every off-diagonal \(b\) use the signed rank-one difference
+\[
+(e_i+b e_j)(e_i+b e_j)^T-e_ie_i^T-(b e_j)(b e_j)^T .
+\]
+Each negative rank-one term is a sum of at most \(h-1\) rank-one Grams, using the row of norm \(-1\) just constructed. Fill diagonal entries by the scalar lemma. This also proves the condition without invoking the result about four possible widths.
+
+\begin{lemma}
+For any sum of \(t\) scalar squares \(a=\sum_{i=1}^t a_i^2\) in a commutative ring, there is an explicitly formed square matrix \(W\) of size \(2^{t-1}\) with \(WW^T=W^TW=aI\).
+\end{lemma}
+\begin{proof}
+Start at \(W_1=[a_1]\). To append \(a_{j+1}\) use
+\[
+W_{j+1}=\begin{pmatrix}W_j&a_{j+1}I\\-a_{j+1}I&W_j^T\end{pmatrix}.
+\]
+Both cross blocks vanish in both products; the diagonal products increase by \(a_{j+1}^2I\). Induction proves the claim without inverting any partial sum. If the final \(a\) is a unit the matrix is invertible.
+\end{proof}
+Set \(P_0=2^{2h-1}\) and \(C_0=(P_0-1)M\). Any unit that is a norm in an orthogonal summand of the identity over \(Q\) satisfies the scalar square condition. Consequently \(P_0\) copies of any such diagonal unit may be replaced by \(P_0\) identity lines by an actual congruence. This intentionally uses a much larger parameter constant than the four-square quaternion compression of edition 2, to remove dependence on the external scalar four-square bound. It is not a claim of better practical constants.
+
+A nonalternating-residue unimodular form can be diagonalized over the finite ring. Split off a unit line and, for an alternating-residue plane \(\left(\begin{smallmatrix}b&c\\c&d'\end{smallmatrix}\right)\), use that unit line with norm \(a\) as donor. The vectors \(e_0+e_1\) and \(e_0-(a/c)e_2\) are orthogonal with unit norms. Their span splits off and the remaining unit line is another donor. The construction is invertible over the residue field and hence over the ring. An alternating unimodular form can first be given a donor \([1]\) by adjoining one extra row and column, then the donor row can be discarded from a resulting Gram factor.
+
+\section{Finite extension graph and Smith descent}
+For use with any fixed symmetric unimodular ambient \(T\), consider a source \(C\) of dimension \(a\) whose Smith exponents are all strictly below \(L\). Let \(v\ne0\) be a residue row relation, normalize one nonzero coordinate to one, and extend its lift to an invertible row matrix \(U\), using coordinate rows for all other rows. Set \(D_\pi=\diag(\pi,1,\ldots,1)\). A child is any symmetric \(C'\) satisfying
+\[
+D_\pi C'D_\pi=U C U^T . \tag{1}
+\]
+A child factor \(YTY^T=C'\) pulls back as \(U^{-1}D_\pi Y\). Conversely, a factor \(X\) with \(v^TX=0\bmod\pi\) gives a child factor by choosing preimages of the first row of \(UX\). This direction does not require the actual factor to be known to the algorithm.
+
+\begin{lemma}[Exhaustive three-digit candidates]
+Normalize \(C\) into unary and binary blocks as above. For each fixed residue relation \(v\), at most \(q^3\) children suffice up to congruence to detect every feasible extension in (1). The claim applies to weighted Gram equations as well.
+\end{lemma}
+\begin{proof}
+Write \(U C U^T=\left(\begin{smallmatrix}a_0&c\\c^T&C_0'\end{smallmatrix}\right)\). The bottom principal part contains all intact blocks and at most one leftover coordinate of the pivot block. The top entries of a child must satisfy \(\pi^2 a'=a_0\), \(\pi b'=c\). Skip the relation if either preimage condition fails. On each intact block fix one baseline \(b_0\) for the corresponding pairings. Their differences \(\Delta=b_0-b'\) lie in \(\operatorname{ann}\pi=I_{L-1}\), which is contained in the row image of each intact block \(\pi^s V\). Thus choose \(z C_0'=\Delta\) on the intact blocks and put zero in the leftover coordinate, if any. Such \(z\) is formed by normalizing the block inverse and an ideal preimage.
+
+Adding \(z\) times the lower rows to the first is an invertible congruence. It changes the top pairings to their baselines on intact blocks, leaves the leftover pairing untouched, and changes the diagonal by \(2zb'^T+z C_0' z^T\). On the support of \(z\), \(\pi b'^T=C_0'\tilde v\), and \(\pi zC_0'=0\). Therefore both summands are killed by \(\pi^2\). The congruence preserves equation (1) and representation. There are at most \(q^2\) possibilities for the new diagonal and at most \(q\) for the one leftover pairing. If \(L=2\), the diagonal equation simply asks that its right side vanish, and all \(q^2\) diagonal values are retained. No choice of a preferred diagonal or of a preferred leftover pairing is assumed complete.
+\end{proof}
+
+\begin{lemma}[Descent and monotone sorted Smith exponents]
+For every child in (1), \(C'\) is again active and
+\[
+\len\ker C=\len\ker C'+2 .
+\]
+If \(a_i(C)\) and \(a_i(C')\) are the nondecreasing Smith exponents, then \(a_i(C')\le a_i(C)\) for every \(i\).
+\end{lemma}
+\begin{proof}
+Over a finite chain ring the inner rank equals the number of nonzero Smith factors. For the lower bound on inner rank, if a matrix factors through \(R^k\), its image is the image of a submodule of \(R^k\) and therefore has at most \(k\) generators, by Smith reduction of that submodule. Hence inner rank cannot increase under a product. In (1), activity of the product forces activity of both \(C'\) and \(C'D_\pi\). An active square matrix has kernel in \(\pi R^a\) and image containing \(I_{L-1}R^a\), by Smith form. It follows that \(\ker C'\subseteq\operatorname{im} D_\pi\) and \(\ker D_\pi\subseteq\operatorname{im}(C'D_\pi)\). The two maps on kernels of the composed operators give short exact sequences
+\[
+0\to\ker D_\pi\to\ker(C'D_\pi)\xrightarrow{D_\pi}\ker C'\to0,
+\]
+\[
+0\to\ker(C'D_\pi)\to\ker(D_\pi C'D_\pi)
+  \xrightarrow{C'D_\pi}\ker D_\pi\to0 .
+\]
+Since \(\len\ker D_\pi=1\), additivity gives the asserted equality, invariant under \(U\).
+For \(1\le j\le L\), reduction modulo \(I_j\) makes precisely the Smith factors of exponent at least \(j\) vanish. Product monotonicity in that shorter ring gives
+\[
+\#\{i:a_i(C)<j\}\le\#\{i:a_i(C')<j\}.
+\]
+These inequalities for every \(j\) imply the coordinatewise claim. The total decrease is exactly two, not merely an upper bound.
+\end{proof}
+
+\paragraph{Exact ramification-independent graph recurrence.}
+At any active source and fixed ambient dimension, accept a primitive factor if one exists. Otherwise test all children. A primitive factor can be decided by enumerating the matrices of the given dimensions over \(Q\), requiring full residue row rank and the correct weighted Gram. If one is found, the primitive correction gives a full witness. For a nonprimitive factor, there is a nonzero residue relation and the preceding lemma supplies a feasible child. Induction on the nonnegative potential \(\sum_i a_i(C)\) proves that a state has a factor if and only if a primitive test succeeds or some child accepts. Conversely any path ending in a primitive factor produces a witness by exact pullback. Every path has at most \(\lfloor a(L-1)/2\rfloor\) edges. This is a classification-free decision recurrence; using an exact external oracle to select one accepting child, as in edition 2, is not necessary for logical correctness.
+
+\section{Bounded complement dynamic programming}
+Let the active \(B\) have size \(r\) and split as \(U\perp V\), where \(U\) is the scale-zero unimodular part, of size \(r-d\), and \(V\) the positive-scale part, of size \(d\). For a proposed width \(m=r+\delta\), an embedding of \(U\) in \(I_m\) splits off an ambient orthogonal complement of size \(p=d+\delta\). Indeed the rows have nonsingular residue Gram, extend to a basis of \(R^m\), and orthogonal projection using \(U^{-1}\) produces a free complement of unimodular Gram \(T\). The remaining rows of a factor must belong to this complement. Conversely such a splitting and a factor \(YTY^T=V\) give the whole factor.
+
+We enumerate complement states first in \(Q\). Process the scale-zero alternating-residue planes before the unit lines. Starting with \(I_m\), split an actual embedding of the next unimodular block (one or two rows) using its inverse. Each current ambient form is an actual summand of \(I_m\). Normalize every nonalternating-residue complement by the elementary unit-group construction:
+\[
+I_s\perp D_0,\qquad D_0 \text{ diagonal, of length at most } C_0.
+\]
+Sort the finite diagonal labels. At fixed stage the ambient dimension is fixed, hence \(s\) is determined by the length of \(D_0\); there are at most \(\sum_{j=0}^{C_0}M^j\) such states. An alternating-residue complement cannot embed a unit line. Removing an alternating-residue plane from a nonalternating ambient cannot leave an alternating ambient, since an orthogonal sum of alternating forms is alternating. Thus the only possible alternating states needing retention occur at the last stage, of dimension \(p\); there are at most \(M^{p(p+1)/2}\) explicit terminal forms, including the empty form.
+
+For the next \(b_0\)-row block (\(b_0=1\) or 2), enumerate the at most \(M^{C_0b_0}\) columns in the small diagonal residual. In the identity part, view the columns as labels from \(Q^{b_0}\). Let \(w=(1^{h+1},-1)^T\). The matrix \(I-ww^T\) in \(Q\) is orthogonal, since \(w^Tw=2\), and fixes the all-ones vector because \(w^T{\bf1}=0\). It maps the indicator \((1^{h+1},0)\) to the last coordinate vector. By linearity it exchanges \(h+1\) identical labels and a single other label exactly. Repeated exchanges with a fixed present background label reduce every other multiplicity to at most \(h\); permutations then give a list of at most
+\[
+M^{b_0}(h+1)^{M^{b_0}-1}
+\]
+profiles, or one profile if the identity part is empty. The reflection is the full-label construction of edition 2. Because it is an actual orthogonal transformation on the current identity coordinates, this list meets every possible embedding class relevant to the next complement. Test the Gram of each actual profile and split successful ones. Normalize the resulting complements and merge only identical normalized states at the same stage, retaining an actual predecessor and all basis transformations. The state normalization is a cover, not a classification: no completeness assertion about rank or determinant invariants, and no cancellation of a summand, is needed.
+
+At the final stage every possible complement over \(Q\) occurs up to isometry. The trace gives an actual invertible matrix \(P_Q\) with
+\[
+P_QP_Q^T=\bar U\perp T_Q.
+\]
+When \(Q\ne R\), take any symmetric lift \(T_R\) of \(T_Q\); it is unimodular. Lift \(P_Q\) entrywise and use the unimodular correction on its Gram to obtain \(P_RP_R^T=U\perp T_R\). This is an actual full-precision splitting. If a factor originally used a different complement reducing to the same isometry class, lift that residue isometry and correct its Gram to identify the two full-precision complements. Thus neither the tail feasibility nor the witness is lost by this step. If \(Q=R\), there is no lifting step. In particular this DP does not try to split nonunit source blocks as though they were unimodular.
+
+\section{Classification-free algorithms and the frontier}
+\begin{theorem}[Fixed positive-scale dimension]
+For each width \(m=r+\delta\), there is a deterministic classification-free algorithm over \(R\) with charged complexity
+\[
+g(q,e,d,\delta)(L+1)^d\operatorname{poly}(N,L,H)
+\]
+returning an exact factor or rejecting, where \(d=r-\rk_k\bar B\). The polynomial outside \((L+1)^d\) has a parameter-independent exponent. For fixed \(q,e,d,\delta\) this is polynomial in the encoded input and length.
+\end{theorem}
+\begin{proof}
+Compute the complement DP and for each terminal \(T_R\) solve the weighted Gram equation for the \(d\)-square tail by the extension graph recurrence. For this tail use all nonzero residue relations (at most \(q^d-1\)), and the three-digit lemma. For \(d=0\) the tail has the empty factor. For \(d>0\), normalize each child by symmetric elimination. A block at scale \(s\) can be replaced by a fixed representative of its normalized residue modulo \(\pi^{\min(\kappa,L-s)}\), using unimodular stability in the normalized quotient and lifting the resulting basis transformation. If this modulus is the full normalized length, the replacement is equality after scaling. This changes neither the weighted representation question nor the exact pullback. Sort the resulting block list, and use it as an equality key. Identical keys give identical matrices and thus identical feasibility; no claim that isometric matrices must produce identical keys is needed.
+
+There are at most \(\tau=q^\kappa+q^{3\kappa}\) normalized block labels (unary and symmetric binary). There are \(L\) scales. Each key has at most \(d\) blocks, with total dimension \(d\); the number of keys is bounded by \(2^d(1+L\tau)^d\). Memoize the exact recursive decision by these keys, with one successful outgoing edge and its transformations for witness recovery. The graph is acyclic by strict descent. The primitive test enumerates at most \(M^{dp}\) matrices at any state; all other branching is at most \((q^d-1)q^3\) and polynomially many ring operations per candidate. Multiplying by the parameter-only number of complement states proves the bound, including negative decisions by exhaustion and positive decisions with full trace. Use the complement splitting and restore the original congruence and zero rows. The final Gram is checked directly.
+\end{proof}
+
+\begin{corollary}[Minimum without even the external width bound for fixed \(d\)]
+For factorable input in the preceding theorem, the minimum and attaining witness can be computed with \(g(q,e,d)(L+1)^d\operatorname{poly}(N,L,H)\), without local-field classification or the external theorem \(r\le\nu\le r+3\).
+\end{corollary}
+\begin{proof}
+The Smith lower bound \(m\ge r\) follows from inner rank. For an elementary upper bound, factor the unimodular part separately. Add a donor \([1]\) only if it is nonempty and alternating, diagonalize, and group equal unit residues modulo \(Q\) by stability. Each group of \(P_0\) copies has a square factor from the doubling construction over \(R\) (use a scalar row of length \(2h\)); at most \(C_0\) diagonal lines remain and each costs at most \(2h\) columns. Discard the added donor row if necessary. This part uses at most \(r-d+1+(2h-1)C_0\) columns. The tail has a direct elementary factor of width at most \(2h d+(2h-1)d(d-1)/2\), by the signed rank-one construction. Place the two factors on disjoint sets of columns. Therefore it is enough to test widths from \(r\) through
+\[
+r+1+(2h-1)\bigl(C_0+d+d(d-1)/2\bigr).
+\]
+The column excess in every test depends only on \(q,e,d\). The diagonal-square test rejects nonfactorable input and the zero case is immediate. The first accepted width is exact.
+\end{proof}
+For rank one there is an even simpler intrinsic test: for each \(t\le\lfloor\val(a)/2\rfloor\), divide a nonzero scalar \(a\) by \(\pi^{2t}\) in the quotient of length \(L-2t\). Test primitive sums of the proposed number of squares in that quotient at precision \(\min(\kappa,L-2t)\). Every nonzero row has a smallest entry valuation \(t\); after removing it the row is primitive. Conversely a primitive quotient witness lifts at that normalized length and multiplying by \(\pi^t\) gives the desired scalar. This takes at most \(L\) bounded tests per width, and the elementary scalar lemma bounds the minimum by 16 whenever feasible.
+
+\paragraph{Short rings, arbitrary dimension.}
+For a fixed column excess \(\delta\), one may instead apply the recurrence to the whole active \(B\), keeping normalized keys as multiplicity vectors of the at most \(L\tau\) block types. The orbit cover of edition 2 bounds residue relation candidates by \(rF(q,e)\); its proof uses only finite rigidity, separated-scale shears and the six-copy residual reflection. Use the three-digit extension lemma. At a primitive test, if the positive-scale dimension is greater than \(\delta\), reject primitiveness by the residue radical bound (the radical of the embedded row span lies in its codimension-\(\delta\) orthogonal complement). Otherwise use the complement DP and the bounded primitive tail test with dimension at most \(2\delta\). Thus this is a decision and recovery algorithm of cost
+\[
+g(q,e,\delta)(r+1)^{L\tau}\operatorname{poly}(N,L,H).
+\]
+In particular when \(L<b=\max(3e+1,2e+3)\), it dispenses with the auxiliary extension and Beli for the individual width tests. Using the established four-width range \cite[Theorem 4.10]{akll} gives the exact minimum throughout that short regime, with the exponent depending on the local parameters. This last assertion still uses the external range theorem, unlike the fixed-\(d\) corollary. It is not a parameter-independent polynomial exponent in \(q,e\).
+
+\begin{proposition}[Obstacle to enumerating the entire reachable graph]
+There is a single feasible input, with fixed \(q=2,e=1\), whose unrestricted extension graph has at least \(\binom{2r}{r}\) distinct reachable Smith spectra.
+\end{proposition}
+\begin{proof}
+Take \(R=\mathbb Z/2^{2r+1}\mathbb Z\), \(C=2^{2r}I_r\), width \(r\), with factor \(2^r I_r\). Divide a selected factor row by 2 as often as desired up to \(r\) times. Each step is an allowed extension, dropping its diagonal scale by two. With zero chosen as baseline for zero cross terms, those exact children occur in the three-digit construction; coordinate relations suffice. For any multiset of \(r\) exponents from \(\{0,2,\ldots,2r\}\) there is such a path. Distinct multisets are noncongruent by Smith form. Their number is \(\binom{2r}{r}\). Thus an algorithm explicitly retaining every reachable normalized Smith spectrum cannot have parameter-polynomial cost in \(r,L\) with \(q,e\) fixed. This is a limitation of that exhaustive state representation, not a decision lower bound: the displayed input has a trivial minimum factor.
+\end{proof}
+Another false shortcut is cancellation of a common unimodular summand. Over any of our rings, \([1]\perp \left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) is congruent to \(\diag(1,1,-1)\) using the mutually orthogonal basis \(e_0+e_1,e_0-e_2,e_0+e_1-e_2\). The last two-dimensional forms after canceling a common \([1]\) are not congruent, since one has alternating residue and the other does not. This is why the DP stores actual complements and cannot simply subtract their dimensions or determinants.
+
+\section{Exact Gram fibers in square-zero ideals}
+\begin{theorem}[Smith differential and exact lift count]
+Let \(X\in R^{a\times m}\), \(m\ge a\), with rectangular Smith form \(P X Q_1=[D\ 0]\), \(D=\diag(\pi^{s_1},\ldots,\pi^{s_a})\), \(0\le s_1\le\cdots\le s_a\le L\) (exponent \(L\) denotes zero). Let \(J=I_t\), \(0\le t\le L\), with \(2t\ge L\). Given symmetric \(A\), set \(E=P(A-XX^T)P^T\). There is a factor \(X+Y\) with \(Y\in J^{a\times m}\) and Gram \(A\) if and only if
+\[
+E_{ii}\in I_{t+s_i+e},\qquad
+E_{ij}\in I_{t+s_i}\quad(i<j).
+\tag{2}
+\]
+When feasible, the number of such factors is exactly
+\[
+q^{(L-t)am-D_t},\quad
+D_t=\sum_i (L-t-s_i-e)_+
++\sum_{i<j}(L-t-s_i)_+ .
+\tag{3}
+\]
+An attaining correction is formed by individual ideal preimages.
+\end{theorem}
+\begin{proof}
+Since \(J^2=0\), the exact error equation is \(XY^T+YX^T=A-XX^T\). Set \(Z=P Y Q_1^{-T}\); this is a bijection of \(J^{a\times m}\). Multiplication by the Smith factors gives
+\[
+[D\ 0]Z^T+Z[D\ 0]^T=E.
+\]
+The diagonal coordinate is \(2\pi^{s_i}Z_{ii}\) with image \(I_{t+s_i+e}\). For \(i<j\), the coordinate is \(\pi^{s_i}Z_{ji}+\pi^{s_j}Z_{ij}\). Its image is \(I_{t+s_i}\), since \(s_i\le s_j\); choose \(Z_{ij}=0\) and a preimage for \(Z_{ji}\). Each unordered pair has independent variables, and the remaining columns are free. The matrix \(E\) is symmetric. This proves (2) and constructive sufficiency. The domain has cardinality \(q^{(L-t)am}\); the image is the direct product of the indicated independent ideals and has cardinality \(q^{D_t}\). The map is a homomorphism of finite additive groups, hence its nonempty fibers all have the indicated size. The bijection back to \(Y\) proves (3). For a symmetric unimodular ambient \(T\), apply Smith to \(XT\) and the same proof to \(XTY^T+YTX^T\), using its unchanged Smith exponents.
+\end{proof}
+This is an exact test of a stronger contract than width preservation: the entries of the chosen residue factor must be preserved modulo \(J\). For \(R=\mathbb Z/16\), \(X=[1]\), \(A=[9]\), \(t=3\), (2) fails because the error 8 is not in \(I_4\). For \(t=2\) it succeeds and (3) gives two corrections, yielding 5 and 13 as the two factors reducing to 1 modulo 4. This verifies the negative control of \cite{glift} and specifies every admissible correction in the square-zero setting.
+
+At the last layer \(t=L-1\), if \(k=\rk_k\bar X\), the diagonal of the Smith-transformed error must vanish and the bottom-right \((a-k)\)-square block must vanish. The fiber cardinality, when nonempty, is
+\[
+q^{am-k(2a-k-1)/2}.
+\]
+This recovers the binary mod-four linear-lift obstruction from the historical finite Gram route as a special case, and extends it to all dyadic finite chain rings and all square-zero intervals. A single-layer criterion does not permit discarding arbitrary earlier lifts: the next diagonal error can depend quadratically on the previous choices.
+
+Xiong and Liu's recent paper \cite[Proposition 3.2]{xiongliu} counts Gram fibers in a particular reverse-inner-product code chart over a finite field, by splitting free coordinates from coordinates uniquely fixed by the Gram. Formula (3) transfers the independent-coordinate mechanism to a different contract, the square-zero correction of a fixed Euclidean or weighted Gram factor over a chain ring. The reverse-product code counts and their RT-type assumptions do not establish this formula; the Smith-coordinate proof above does. Their results do not imply uniform fibers when the starting factor, the precision interval or the Smith exponents vary. This distinction also prevents confusing equal residue hull dimension with equal kernel-length potential: e.g. diagonal scalars of valuations 1 and 2 have equal zero residue rank but different kernel lengths.
+
+\section{New truncated ramified sharpness and adversarial examples}
+\begin{proposition}
+In every finite commutative chain ring with \(L=3,e=2\), for arbitrary residue cardinal \(q=2^f\), the uniform width threshold at \(\lambda=1\) is sharp: there are active factorable matrices of size two with both Smith exponents 1, equal modulo \(I_2\), and different minimum widths 2 and 3. This proof is wholly finite.
+\end{proposition}
+\begin{proof}
+Write \(2=u\pi^2\). Choose \(z\) whose residue satisfies \(\bar z^2=\bar u\), possible uniquely in the finite field. Since \(2\pi=0\), the rows \(x=(1,1)\), \(y=(1,1+\pi z)\) have norms \(2,0\) and pairing \(c=2+\pi z\) of valuation 1. Thus \(B=\left(\begin{smallmatrix}2&c\\c&0\end{smallmatrix}\right)\) has width 2, by its factor and its two nonzero Smith factors. Replace the first diagonal by zero to get \(B'=\left(\begin{smallmatrix}0&c\\c&0\end{smallmatrix}\right)\). They agree modulo \(I_2\) and both have two Smith exponents 1: after dividing by \(\pi\) their normalized binary determinants are units. The rows \((1,1,\pi z),(1,1+\pi z,0)\) factor \(B'\) in width 3.
+
+We show that no two isotropic rows in \(R^2\) pair to an element of valuation 1. A primitive isotropic row has two unit entries with equal residue, because reduction of its norm is the sum of two squares in characteristic two. Write it as \(a(1,1+\pi w)\), \(a\) a unit. Its norm is \(a^2\pi^2(u+w^2)\), so \(\bar w=\bar z\). Two such primitive rows have pairing in \(I_2\): the linear term in their ratios is \(\pi(w+w')\in I_2\), and the remaining terms are in \(I_2\). Two nonprimitive rows pair in \(I_2\) directly. For one nonprimitive isotropic row \((\pi b,\pi b')\), its norm condition forces \(\bar b=\bar b'\). Pairing it with a primitive isotropic row, whose residue coordinates agree, again gives a pairing in \(I_2\). These cases exhaust all rows. Thus \(B'\) cannot have width 2 and has exact width 3. The known sufficient cap, here truncated to \(L=3\), cannot be lowered.
+\end{proof}
+In the concrete ring \(\mathbb Z/4[\pi]/(\pi^2-2,2\pi)\), the preceding pair has \(c=2+\pi\). The width-2 positive witness and width-3 negative comparison use only these eight ring labels. The proof covers all length-three rings with \(e=2\), not merely this presentation.
+
+For a separate subfamily with odd \(\lambda<e\), put \(j=L-\lambda\), assume \(j\) is odd and \(j<2e\), so the sufficient cap is truncated. The binary witness \(\pi^{(\lambda-1)/2}\left(\begin{smallmatrix}1&1\\1&1+\pi\end{smallmatrix}\right)\) has Gram of scale \(\lambda\), with one diagonal of valuation exactly \(\lambda+1\), the other of valuation at least \(\lambda+1\). Change the opposite diagonal by a unit times \(\pi^{L-1}\). The normalized determinant changes from 1 by an element of valuation \(j\), so it is nonsquare modulo \(\pi^{j+1}\): below \(2e\) the first nonzero change of a square unit from 1 has even valuation. To justify the determinant precision, use the existential DVR realization from \cite[Lemma 2.4]{akll}; no representation/classification theorem is needed. A Gram lift differs by entries of valuation \(L\). In the binary determinant the linear diagonal errors have valuation at least \(L+\lambda+1\), the linear off-diagonal error has valuation at least \(L+\lambda+e\) because it occurs twice, and the quadratic errors have valuation at least \(2L\). After removing \(\pi^{2\lambda}\) the normalized determinant is therefore fixed modulo \(\pi^{j+1}\). A square factor would contradict the nonsquare result. Both input matrices remain factorable by the diagonal condition and have the same Smith exponents. This second proof uses the existential structural realization, unlike the length-three proposition. It covers odd \(j<2e\), not all even-\(j\) cases.
+
+\paragraph{Split-pivot regression.}
+Over \(\mathbb Z/8\) take the three rows \((2,2,0,0,0),(2,0,2,0,0),(0,0,0,1,1)\).
+The Gram is \(\left(\begin{smallmatrix}0&4&0\\4&0&0\\0&0&2\end{smallmatrix}\right)\), an active binary block plus an intact unary block with Smith potential \(5\). Divide the first row by 2 and then add twice the third row. The new first row is \((1,1,0,2,2)\). The extension Gram is
+\[
+C'=\begin{pmatrix}2&2&4\\2&0&0\\4&0&2\end{pmatrix}\pmod8 .
+\]
+Its normalized determinant after dividing every entry by 2 is \(-1\) modulo 4, so it has Smith exponents \(1,1,1\), potential 3. The leftover pivot coordinate has pairing 2 and the intact block's pairing was normalized from 0 to 4. Multiplying by \(D_\pi\) on each side exactly restores the input. This tests the socle normalization and the two-step drop even when the determinant of the input vanishes in the ring. For a scalar \([4]\bmod8\), extension diagonals \(1,3,5,7\) are all possible algebraically but only 1 has width one; arbitrary choice of a diagonal preimage is unsound.
+
+\section{Audit of the unrestricted fixed-parameter route of edition 2}
+This section is an author-side reconstruction and attempted falsification, not a non-author review of the edition. The new graph proofs above do not use the inherited field criterion. The stronger dimension-uniform claim of edition 2 retains the following separate dependencies.
+
+\paragraph{Short window and lift selection.}
+For \(b=\max(3e+1,2e+3)\), when \(L\ge b\) the relevant window is the actual quotient \(R/I_b\). For \(L<b\), a finite chain ring \(S\) of length \(b\), residue size \(q\), same \(v(2)=e\), with a specified quotient isomorphism to \(R\) taking a uniformizer to \(\pi\), exists by \cite[Lemma 2.4 and Remark 1]{akll}. Mixed characteristic of the quotient forces its complete-DVR realization to be characteristic zero, with finite residue field. One can enumerate at most \(n_0^{2n_0^2}\) addition and multiplication tables on \(n_0=q^b\) labels, distinguished \(0,1,\rho\), and the finitely many candidate quotient maps; test the commutative ring axioms, units, strict ideal chain and specified isomorphism. Its existence and all enumeration costs are parameter-only in this short branch; they are not consequences of the input arithmetic alone. Once such an \(S\) is found, take a hypothetical realization of it for the correctness proof, not an arbitrary unrelated realization of \(R\). No field or presentation is computed.
+
+The compatible lifts of the normalized Jordan blocks at scale \(s\) are constrained modulo \(I_{L-s}\). If \(L-s\ge\kappa\), there is one integral class by unimodular stability. If \(L-s<\kappa\), enumerate the actual choices modulo \(I_\kappa\). Only the last \(2e\) scales can be ambiguous. A lifted finite Gram factor produces a represented compatible integral form by elimination: at each prescribed pivot of scale \(s\) its off-block error lies at precision \(L\), and the Schur correction lies at precision \(2L-s>L\). The reverse implication is reduction. This uses all compatible lift classes, not an arbitrary chosen lift at an ambiguous scale. The counterexample \([1]\bmod4\) lifted to \([5]\bmod8\) remains decisive.
+
+\paragraph{Bounded invariant formation.}
+The normalized norm of a block has valuation at most \(e\); after removing this valuation the \(3e+1=\kappa+e\) window supplies the required \(\kappa\) unit digits. The projected second binary norm is computed from its determinant class and the inverse of the first norm class, together with the integer exponents (which may be negative). The graph norm transfer changes a normalized block by finite operations and powers of \(\pi\); no field element with negative valuation is stored. The filtered norm exponent is the minimum over the original blocks of the norm exponent plus twice the positive scale difference. Both it and twice the scale minus it are nondecreasing; the resulting proper unary and alternating high/low binary norm sequences therefore have the good-BONG distance-two inequalities. At equal scale the recipient is alternating in the residue field in any strict norm-improvement step, so the rank-one determinant update is a unit; the donor's correction has higher norm valuation. This checks the mechanism of the inherited formation proof \cite{criterion}, not a replacement of Beli's theorem.
+
+A normalized Hilbert table can be evaluated by primitive ternary congruences at precision \(2e+3\): in a unit coordinate the derivative of the ternary equation has valuation at most \(e+1\), so strict Hensel suffices; the converse is reduction of a scaled nonzero solution. Unit classes and relative defects use precision \(\kappa\). These are computations of invariants of the hypothetical field from the finite window.
+
+We compared the specialization in edition 2 against \cite[Definition 4, Theorem 2.1, and condition (iii')]{beli}: target valuations are zero and target interior alpha invariants equal \(e\); the bracket endpoints omit the absent invariant; condition (iii') after (i),(ii) includes the case \(i=r+1\) when allowed by the stated range. Condition (iv) has incompatible inequalities \(0>S_{i-1}+2e\ge2e\). The fixed-scale signature uses the alternating norm exponents \(u,-u\) and alpha values \(\alpha,\alpha+2u\), with \(\alpha\le e-u\), and the first prefix defect coset, determinant and Hasse. The additional condition of \cite[Theorem 3.1]{beliiso} cannot trigger since adjacent alpha sums are at most \(2e\). These source-alignment checks and the inherited proof support the conditional decision, but are not an independent reproof of the full classification/representation theorem or an exhaustive validation of its implementation.
+
+\paragraph{Recovery, total cost and remaining dependencies.}
+The three-digit lemma, exact Smith descent, primitive residual dimension bound and weighted correction above verify the corresponding finite recovery mechanisms. The orbit list from edition 2 is obtained by grouping normalized blocks, removing components more than \(\kappa-1\) scales above the first occupied scale via a finite graph shear restored by unimodular stability, and applying the six-copy reflection \(I_6-J_6/3\) to identical blocks for residual labels. Its listed size \(rF(q,e)\) is a cover, not the exact orbit count. The six-copy reflection alone does not exchange full ring labels (e.g. five ones and a zero modulo 8); the full-label reflection above is required for the terminal DP. The primitive tail has size at most \(\delta\) and ambient dimension at most \(2\delta\); all final operations act on the actual finite ring. The proof of first-accepted minimality depends on the exact width decisions; a final Gram witness by itself does not certify rejection of smaller widths.
+
+For a coarse explicit total bound under the arithmetic contract, the window formation is charged in \(g(q,e)\) (or the explicit table formation cost separately). A decision call uses polynomial symmetric elimination and normalized block data; at most parameter-many candidates per stage of the ambiguous-block DP, at most \(r\) stages, with at most \(O((r+1)^3)\) ring operations and integer comparisons per candidate by recomputing norm exponents, all pair defects and rational prefix invariants. There are at most parameter-many combined lists; a conservative \(O(g(q,e)(r+1)^4)\) operations per width decision suffices after window formation. Saturation tests at most
+\[
+4+\bigl(\lfloor r(L-1)/2\rfloor+1\bigr)rF(q,e)q^3
+\]
+candidates, each with polynomial basis and normalization formation. The primitive DP uses at most parameter-many states and candidates per stage, at most \(r\) stages, and polynomially many matrix operations, including explicitly stored transforms. Pullback multiplies at most \(O(rL)\) matrices and lifting uses \(O(\log L)\) rounds. Allowing quotient/digit conversion and redundant basis formation, an ample arithmetic bound for the full edition 2 route is
+\[
+\widetilde O\!\left(g(q,e)(N+1)^8(L+1)^3 A_R(L,H)\right),
+\]
+plus any separately charged table formation. The tilde allows index and comparison bit overhead. The degree is deliberately coarse and parameter-independent, not a measured runtime. Storing all successful saturation transforms and DP predecessors needs \(O(g(q,e)(N+1)^3(L+1))\) ring labels apart from input tables; ring label and integer bit lengths are charged. Neither efficient primitives for arbitrary succinct labels nor a practical bound on \(g\) is a consequence of this argument.
+
+\section{Review, provenance and limitations}
+The results in this edition are mathematical written proofs, with explicit manual positive and negative controls. The new fixed-\(d\) theorem and the square-zero fiber formula are purely finite, and the length-three ramified obstruction is proved in the original ring. The other stated truncated subfamily uses only the existential DVR realization for its determinant obstruction. Neither the fixed-\(d\) exponent nor the short-ring polynomial exponent proves unrestricted parameter-polynomial time without classification. The example of exponentially many reachable spectra explains why naive full-state enumeration does not suffice. Further truncated ramified regimes, smaller parameter constants, and a dimension-uniform classification-free compression are open in this work.
+
+The original external range, integral classification, representation, scalar identities and previous finite-lifting and orbit results are credited. Historical and contemporary priority review remains incomplete. The non-author scoped review of the older constructor is not a review of this edition. No new kernel result or mathematical software test is claimed; local candidate sources were prepared but verification and incorporation require a separately recorded successful bounded check. This edition is source-only (\texttt{PDF\_PENDING}), with byline and paper identifier pending; no external submission, resolution or canonical registry change is asserted.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
