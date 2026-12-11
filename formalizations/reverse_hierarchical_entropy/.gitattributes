@@ -4,3 +4,4 @@ RatOrderedMassInstance.lean text eol=lf
 RealOrderedMassInstance.lean text eol=lf
 FiniteFreezeCarrier.lean text eol=lf
 FiniteEventMonotonicity.lean text eol=lf
+FiniteDyadicRegister.lean text eol=lf
