@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\val}{\operatorname{v}}
+\newcommand{\HH}{H_2}
+\title{Constant-dimensional integral cores, sparse hyperbolic coordinates, and linear denominator bounds}
+\author{Byline pending}
+\date{11 December 2026 --- working paper, edition 7}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the unrestricted classification-free weighted Gram decision candidate of edition 6 in three independent ways. Every unimodular symmetric form over the finite chain rings in question, including their short normalized quotients, splits explicitly into ordinary bilinear hyperbolic planes and a core of dimension at most six, by a two-covector description of the even-norm submodule and finite quadratic lifting. Any specified \(s\) rows in an arbitrarily large repeated hyperbolic summand can be concentrated on at most \(2s\) planes by two dual changes of coordinates, avoiding copy-label multiplicity profiles. Finally, rational representation between integral nonsingular forms of dimensions at most \(n\), maximum Smith exponent at most \(b\ge1\), and dyadic ramification \(e\), has a witness with entry valuations at least \(-((3n+4)b+(4n+4)e)\). The last proof uses a simultaneous hyperbolic basis and one signed alignment rather than an iterated reflection bound. Substitution into the preceding algorithm gives explicit \(q^{O((e+1)^4(\delta+1)^4)}\) arithmetic overhead at width excess \(\delta\), with an absolute polynomial outside the parameter factor. For minimum identity width, the known sharp four-width bound gives \(q^{O((e+1)^4)}\) arithmetic overhead. This is a theoretical written improvement, not a practical benchmark or an independently certified solution; structural DVR existence is still used in the general completeness proof.
+\end{abstract}
+
+\section{Contract and scope}
+Let \(R\) be a finite commutative chain ring with identity, residue cardinal \(q=2^f\), uniformizer \(\pi\), length \(L\), and \(2=u\pi^e\), \(u\) a unit, \(1\le e<L\). Put \(I_j=\pi^jR\), interpreted as zero for \(j\ge L\), and \(\kappa=2e+1\). The protected problem CSP-0019 is exact minimum width of \(XX^t=A\) and a factor on acceptance; the weighted decision problem is \(XTX^t=A\) for supplied symmetric unimodular \(T\). The active dimension \(r\) is the number of nonzero Smith elementary divisors of \(A\); \(m=r+\delta\). Edition 6 \cite{v6} supplies the written unrestricted algorithm using the structural DVR realization from \cite[Lemma 2.4 and Remark 1]{akll}, finite Gram rigidity, actual-core and complement enumeration, a shallow anchored factor, the complement cokernel identity, and a weighted deep oracle. We replace its large core, copy-label profile and denominator constants by the three independently proved ingredients below. We do not claim independent validation of the entire preceding proof.
+
+We count ring arithmetic, comparisons, valuation, unit inversion, residue enumeration and promised ideal-preimage operations as in the effective arithmetic model of \cite{v6}. Bit cost must multiply this count by the charged cost of the supplied primitives, polynomial in the encoded input length \(J\) and \(L\) with any declared parameter factors. No uncharged preprocessing or conversion of opaque labels is assumed. The parameter estimates below are arithmetic operation counts, not a uniform binary-encoding bit bound for arbitrary presentations. Complete tables require input acquisition and formation as already charged in edition 6. All constructions in Sections 2 and 3 operate directly in finite rings, including short characteristic-two normalized quotients. The rational arguments in Section 4 are existential; the final algorithm does not construct an auxiliary field.
+
+\section{Two norm coordinates and six-dimensional actual cores}
+The next lemma includes quotients of length at most \(e\), where \(2=0\). Write \(A_0\) for the finite chain ring under consideration (either \(R\) or any nonzero normalized quotient), \(k=A_0/(\pi)\), and let \(A_2=A_0/2A_0\) have length \(\ell\ge1\). In the original mixed-characteristic ring \(\ell=e\); in a shorter characteristic-two quotient it is the quotient length.
+
+\begin{lemma}[Two-coordinate Frobenius decomposition]\label{frobenius}
+Every \(a\in A_2\) has a representation
+\[
+ a=x^2+\pi y^2 .
+\]
+The \(x\)-coordinate is unique modulo \(\pi^{\lceil\ell/2\rceil}\), and the \(y\)-coordinate modulo \(\pi^{\lfloor\ell/2\rfloor}\). The coordinates can be formed by at most \(\ell\) successive residue digit eliminations and square-root selections in the finite residue field.
+\end{lemma}
+\begin{proof}
+At digit \(j\), the current residual lies in \(\pi^j A_2\). Choose its promised normalized residue and a square root in \(k\), which exists because \(k\) is perfect. For even \(j=2i\) subtract \((\pi^i t)^2\); for odd \(j=2i+1\) subtract \(\pi(\pi^i t)^2\), with \(t\) a chosen residue lift. The residual is now in \(\pi^{j+1}A_2\). Sum the chosen terms into \(x,y\), respectively. Squaring is additive in characteristic two. For uniqueness subtract two representations: the valuations of nonzero squares are even, and of nonzero \(\pi\)-times squares odd, so they cannot cancel. Both terms vanish exactly at the claimed coordinate precisions. This requires neither a coefficient-field section nor extraction of roots in the whole original ring. The field square-root lookup can be formed by enumerating the \(q\) residues and squaring them, at charged cost.
+\end{proof}
+
+\begin{lemma}[A primitive even-norm submodule]\label{even}
+For any symmetric form \(T\) on \(A_0^m\) there is a constructible primitive free submodule \(M\) of codimension at most two on which all norms lie in \(2A_0\). If the length of \(A_2\) is one, codimension at most one suffices.
+\end{lemma}
+\begin{proof}
+For each diagonal entry \(T_{ii}\) write its residue modulo 2 as \(x_i^2+\pi y_i^2\) by Lemma~\ref{frobenius} and choose lifts of the two coefficients to \(A_0\). The norm of a row \(v\), modulo 2, is
+\[
+ vTv^t=\left(\sum_i x_iv_i\right)^2+
+              \pi\left(\sum_i y_iv_i\right)^2 .
+\]
+Apply Smith elimination to the two covectors \(x,y\). There is an invertible coordinate transformation under which all but at most two coordinate vectors are in their common exact kernel. Their span is the required primitive \(M\). If \(\ell=1\), omit the \(y\)-covector. The finite computation uses only ideal preimages, not cancellation of powers of \(\pi\).
+\end{proof}
+
+\begin{theorem}[Uniform actual core of dimension at most six]\label{core}
+Every unimodular symmetric form on \(A_0^m\) has a constructible integral congruence
+\[
+ T\simeq \HH^{\perp h}\perp C,\qquad
+ \HH=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad \dim C\le6.
+\]
+If the length of \(A_2\) is one, the core bound is four. If all norms are even, the core bound is two. All constructions use polynomially many ring operations, with at most a polynomial factor in \(q,\ell,L\).
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{even} and let \(c\le2\) be the actual codimension of \(M\). In the nondegenerate residual bilinear form of dimension \(m\), the restriction to \(\bar M\) is alternating. Its radical is \(\bar M\cap\bar M^\perp\), of dimension at most \(c\). Thus it has a nondegenerate alternating summand of dimension \(d\ge m-2c\). Form a basis of that summand by residual symplectic elimination and lift it within \(M\). Its Gram is unimodular over \(A_0\) and has even norms. Split it off from the original form by unit-minor basis completion and orthogonal projection using its unimodular Gram inverse. The complement has dimension at most \(2c\). It remains to split the even unimodular part into ordinary hyperbolic planes, except for at most two dimensions.
+
+If \(2=0\) in \(A_0\), every vector of the even part is isotropic. Its unimodular Gram supplies a unit pairing partner to any primitive vector; normalize the partner and split an actual hyperbolic plane. Repeat.
+
+Otherwise write \(2=u\pi^e\) in this ring, so its length \(L_0>e\). On the residual even unimodular space the function
+\[
+ Q(\bar v)=\frac{b(v,v)}{2}\pmod\pi
+\]
+is well-defined: the ambiguity of an ideal preimage under multiplication by 2 lies in \(I_{L_0-e}\subset I_1\), and changing the lift \(v\) by \(\pi z\) changes the half-norm by \(\pi b(v,z)+\pi^2 b(z,z)/2\) modulo \(\pi\). Its polarization is the nondegenerate alternating residual pairing. In residual dimension at least four, split two nondegenerate orthogonal symplectic pairs. In each pair some vector has nonzero \(Q\), since otherwise its polarization would vanish. Scale one chosen vector to make their two nonzero \(Q\)-values equal, using the perfect residue field. Their sum is a nonzero isotropic vector for \(Q\). This is a direct finite-field construction, not a quadratic-form classification theorem. A vector of nonzero \(Q\) in a pair is found among its two basis vectors and their sum.
+
+Lift the isotropic residue to a primitive vector \(v\) in the even part. Its norm lies in \(I_{e+1}\). Choose \(w\) in the same part with \(b(v,w)\) a unit. At a stage where the norm lies in \(I_j\), \(j>e\), choose \(s\in I_{j-e}\) with \(2b(v,w)s=b(v,v)\). Replace \(v\) by \(v-sw\). The new norm is \(s^2b(w,w)\in I_{2j-e}\), and the pairing stays a unit. The exponent in excess of \(e\) doubles; in at most \(O(\log L_0)\) rounds the norm vanishes. Normalize \(w\) by its unit pairing with the resulting \(v\) and subtract a promised half of its norm times \(v\). This produces an exact hyperbolic pair, whose unimodular span splits off with an even unimodular complement. Repeat while its dimension is at least four. The remaining even part has dimension at most two; the original outer complement has dimension at most \(2c\). The bounds are \(2c+2\le6\), or four if \(c\le1\). For all-even \(T\) use \(M=A_0^m\). All pair selections, residue eliminations, projections and corrections have polynomial formation cost. No unbounded search over the ambient rows is needed.
+\end{proof}
+In a realizing complete DVR the same six-dimensional existence bound follows by extracting at precision \(\kappa=2e+1\) and lifting the full unimodular congruence by the elementary Gram rigidity of \cite{v6}. Alternatively the norm correction converges directly. The bound is not asserted optimal. In the case \(q=2,e=1\), over \(\mathbb Z/8\) the identity of dimension four has no primitive isotropic row: an isotropic row must have a number of odd entries congruent to zero or four modulo four, and with four odds its norm is four modulo eight. With no odds the row is nonprimitive. Hence an ordinary hyperbolic plane cannot be split from this rank-four form. In particular a universal core bound below four is false.
+
+\begin{corollary}[Two retained scaled planes suffice]\label{peel}
+The least-scale integral peeling of edition 6 \cite[Theorem 7]{v6} can be performed whenever the number \(k\) of displayed scaled hyperbolic planes exceeds two, regardless of ramification. The corresponding finite precision-margin peeling also holds for \(k>2\).
+\end{corollary}
+\begin{proof}
+The even-norm submodule has residual image of codimension at most two by Lemma~\ref{even}; over the DVR obtain the same primitive submodule by Smith elimination on two lifted covectors from \(\mathcal O/2\). The saturated isotropic span of rank \(k>2\) therefore contains a primitive vector outside the annihilator of that image. It has a unit pairing partner of even norm. All remaining arguments in the prior integral and finite peeling proofs use only that partner, not the old codimension \(e\). In the finite-margin version use its Smith-coordinate approximate isotropic span and the same precision \(L\ge\lambda+2a+3e+1\); a partner is found by testing the pairing on a basis of the primitive even submodule. With direct per-scale extraction this improves the residual count to \((t+1)C_*+4\) for \(C_*=6\), where \(t\) counts distinct positive scales. At \(e=1\) the old one-plane retention bound remains stronger. This does not claim that every final scaled plane can be removed.
+\end{proof}
+
+\section{Sparse hyperbolic coordinates without copy profiles}
+\begin{theorem}[Concentrate an arbitrary number of marked rows]\label{concentrate}
+Over any commutative finite chain ring, let \(s\) rows be given in the ambient
+\[
+  \HH^{\perp h}\perp C.
+\]
+There is a formed isometry fixing \(C\) pointwise that makes all of these rows zero on all but the first \(\min(h,2s)\) hyperbolic planes. It uses polynomially many ring operations, independently of the size of the residue alphabet.
+\end{theorem}
+\begin{proof}
+Group the first and second coordinates of the \(h\) hyperbolic planes, so that their Gram is \(\left(\begin{smallmatrix}0&I_h\\I_h&0\end{smallmatrix}\right)\), and let \(A,B\) be the two \(s\)-by-\(h\) coordinate matrices of the marked rows. For any invertible \(P\), the coordinate change
+\[
+ (A,B)\longmapsto(AP,BP^{-t})
+\]
+preserves all pairings and is an actual isometry of the hyperbolic summand. Smith elimination of \(A\) supplies a \(P\) such that \(AP\) is supported on its first \(a\le s\) columns. Indeed row operations of the Smith decomposition need not be applied to the marked rows: undoing the invertible row operation on the Smith diagonal leaves its zero columns zero.
+
+Write \(B'=BP^{-t}\), and apply Smith column elimination to its last \(h-a\) columns. There is an invertible matrix \(Q\) on this tail with \(B'_{\rm tail}Q\) supported on at most the first \(s\) tail columns. Apply the hyperbolic isometry for \(\operatorname{diag}(I_a,Q^{-t})\). It leaves the zero tail of \(AP\) zero and transforms the tail of \(B'\) into \(B'_{\rm tail}Q\); its first \(a\) columns and the core coordinates are unchanged. Thus at most \(a+s\le2s\) planes remain occupied. The argument works even for dependent or nonprimitive rows, and uses no division by a nonunit except promised preimages in Smith elimination. The inverse coordinate changes are formed too.
+\end{proof}
+One cannot generally concentrate \(s\) rows into fewer than \(s\) planes: over the residue field, \(s\) linearly independent mutually perpendicular isotropic rows in \(s\) hyperbolic planes remain independent and isotropic under an isometry, whereas an isotropic subspace of a nondegenerate \(2h'\)-dimensional space has dimension at most \(h'\). The theorem only claims the upper bound \(2s\), not optimality.
+
+\begin{corollary}[Small actual complement states]\label{dp}
+For the unimodular complement DP of edition 6, at precision \(k_0=\min(L_0,\kappa)\) in any normalized ring of length \(L_0\), the number of state keys at a fixed dimension is at most
+\[
+ P_6=7q^{21\kappa}.
+\]
+Each unary or binary step needs at most \(q^{28\kappa}\) candidate marked-row matrices per state. Thus a prescribed sequence of unimodular unary/binary blocks has all its possible actual complements covered, up to congruence, in \(q^{O(e+1)}\operatorname{poly}(m+N,L)\) charged arithmetic operations and space.
+\end{corollary}
+\begin{proof}
+Extract the actual core of Theorem~\ref{core} at the stated precision. Store the dimension and the upper triangular entries of the core (at most 21 entries); the number of reserved planes is determined by the total ambient dimension. There are at most \(7q^{21\kappa}\) such keys. Equality of keys implies actual congruence; no classification or uniqueness of the computed core is required.
+
+For \(s=1,2\), Theorem~\ref{concentrate} puts the next marked rows into at most \(2s\) planes and the core. Enumerate their \(s(4s+6)\le28\) coordinates there, with zeros elsewhere. Test the Gram against the prescribed next block. On success it is unimodular, so form a basis of its actual perpendicular by orthogonal projection and normalize that complement to its actual core. Merge only equal keys. Every embedding of the next block is covered up to a formed ambient isometry by Theorem~\ref{concentrate}; equality of keys preserves all future choices. Retain one predecessor and basis trace for each key. Longer precision is recovered by the whole-square-basis rigidity correction of edition 6; for a shorter ring the equality is already exact. The number of stages and all matrix formation and recovery costs outside the bounded search are polynomial. This replaces the repeated-label multiplicity enumeration of editions 4--6, including the exponential-in-the-alphabet reflection-profile bound.
+\end{proof}
+
+\section{A linear bound for rational denominators}
+Here the integral ring is a hypothetical complete DVR \(\mathcal O\) with fraction field \(K\) of characteristic zero and \(e=\val(2)\ge1\). We use ordinary elementary symmetric elimination and exact linear algebra over \(K\) in the proof, not in the finite-ring algorithm. No quadratic-form classification or local representation criterion is invoked.
+
+\begin{lemma}[An integral orthogonal basis with controlled norms]\label{diag}
+If a nonsingular integral symmetric form has maximum Smith exponent at most \(b\), there is a rational orthogonal basis consisting of integral vectors with nonzero norm valuations at most \(b+e\).
+\end{lemma}
+\begin{proof}
+Use integral symmetric elimination into scaled unimodular unary or binary blocks, taking an entry of least valuation, pivoting on a normalized unit diagonal if present, or a normalized binary block with unit off-diagonal and nonunit diagonals otherwise. Schur elimination by the normalized inverse is integral; the block scales are the original Smith exponents, each at most \(b\). Unary blocks already suffice. In a binary block of scale \(a\), a primitive coordinate vector or their sum has a nonzero norm of valuation \(t\le a+e\): if both coordinate norms have greater valuation, the pair sum has valuation \(a+e\) by its twice-off-diagonal term. Also \(t\ge a\). Complete the chosen vector \(v\) to an integral basis \(v,w\). Replace the second vector by
+\[
+ \pi^{t-a}\left(w-\frac{b(v,w)}{b(v,v)}v\right).
+\]
+It is integral because every entry of the scaled block has valuation at least \(a\). The determinant of the basis change has valuation \(t-a\). The new orthogonal Gram determinant therefore has valuation \(2a+2(t-a)=2t\), so the second norm also has valuation \(t\). Each block gives the required integral vectors, without asserting an integral diagonalization at unit determinant.
+\end{proof}
+
+\begin{lemma}[A simultaneous hyperbolic basis]\label{hypbasis}
+Suppose an integral symmetric nonsingular \(2s\)-dimensional form \(G\) is hyperbolic over \(K\), with largest Smith exponent at most \(b\). It admits a rational hyperbolic basis \(P=\left(\begin{smallmatrix}U\\V'\end{smallmatrix}\right)\) in grouped coordinates, with all entries of \(U\) integral and all entries of \(V'\) of valuation at least \(-2b-e\).
+\end{lemma}
+\begin{proof}
+Intersect a rational maximal isotropic subspace with \(\mathcal O^{2s}\); the intersection is a primitive rank-\(s\) free submodule (its quotient is torsion-free). Take an integral basis \(U\) and extend it to an integral basis \((U,V)\) of the ambient. Its Gram has block form
+\[
+ \begin{pmatrix}0&B\\B^t&C\end{pmatrix}.
+\]
+The column image of this Gram contains \(\pi^b\mathcal O^{2s}\); projecting to the first \(s\) coordinates shows that the image of \(B\) contains \(\pi^b\mathcal O^s\). In particular \(B\) is invertible over \(K\) with inverse entries of valuation at least \(-b\). Put \(W=B^{-t}V\), so \(UGW^t=I_s\), and \(C'=WGW^t\) has entry valuations at least \(-2b\). Then \(V'=W-\frac12 C'U\) has zero self Gram and retains the cross identity. It has the claimed valuation bound. With \(H=\left(\begin{smallmatrix}0&I_s\\I_s&0\end{smallmatrix}\right)\), \(PGP^t=H\), so the basis is invertible. This proof uses only one saturation of the maximal isotropic space and avoids a recurrence of determinant valuations.
+\end{proof}
+
+\begin{theorem}[Linear denominator bound]\label{denom}
+Let \(S,T\) be nonsingular integral symmetric forms, of dimensions \(r\le m\le n\), with largest Smith exponents at most \(b\ge1\). If \(S\) is rationally represented by \(T\), it has a representing matrix whose entry valuations are at least \(-D(n,b,e)\), where the following bound suffices:
+\[
+ D(n,b,e)=(3n+4)b+(3n+2)e.
+\]
+In particular the looser bound \((3n+4)b+(4n+4)e\) suffices as well.
+\end{theorem}
+\begin{proof}
+First suppose the forms have equal dimension \(s\le n\) and are rationally isometric. Put
+\[
+ G_1=S\perp(-T),\qquad G_2=T\perp(-T).
+\]
+Both are hyperbolic over \(K\): the graph of an isometry is a maximal isotropic subspace for \(G_1\), and the diagonal one is such a space for \(G_2\). Use Lemma~\ref{hypbasis} for \(G_1\) to obtain \(P_1=(U_1;V_1)\). For \(G_2\) use the explicit basis
+\[
+ P_2=\begin{pmatrix}I_s&I_s\\
+             \frac12 T^{-1}&-\frac12 T^{-1}\end{pmatrix}.
+\]
+Both give \(P_iG_iP_i^t=H\) in the grouped coordinates. The first \(s\) rows of \(P_2\) are integral and the other rows have entry valuations at least \(-b-e\). Since \(P_1^{-1}=G_1P_1^t H\), its first \(s\) columns have valuations at least \(-2b-e\) and the other columns are integral. Consequently \(F=P_1^{-1}P_2\) has every entry of valuation at least \(-d_0\), with \(d_0=2b+e\), not the sum of the two separate worst-case denominator bounds. It satisfies \(FG_2F^t=G_1\).
+
+It remains to align the common \(-T\) summand by a single rational isometry. In that summand use the integral rational-orthogonal basis of Lemma~\ref{diag}; denote its rows in the coordinates of \(G_1\) by \(W_0\) and their corresponding standard rows in \(G_2\) by \(W\). Put \(V=W_0F\). Thus both \(V\) and \(W\) have the same diagonal nonsingular Gram \(A\), whose norm valuations are at most \(b+e\); \(W\) is integral and \(V\) has valuations at least \(-d_0\). For each sign vector \(\epsilon\in\{1,-1\}^s\), let \(W_\epsilon=\operatorname{diag}(\epsilon)W\), \(\Delta_\epsilon=V-W_\epsilon\), and
+\[
+ M_\epsilon=VG_2\Delta_\epsilon^t
+     =A-(VG_2W^t)\operatorname{diag}(\epsilon).
+\]
+By multilinearity in the columns,
+\[
+ \sum_{\epsilon\in\{1,-1\}^s}\det M_\epsilon=2^s\det A.
+\]
+All nonconstant sign monomials cancel. The right-hand side is nonzero and has valuation at most \(s(b+2e)\); hence at least one sign choice has nonzero determinant of valuation at most that value. This is an existence argument over \(K\), not an exponential-in-original-dimension step of the finite algorithm.
+
+Fix this choice and omit its subscript. The inverse of \(M\), by cofactors, has entry valuations at least
+\[
+ -(s-1)d_0-s(b+2e).
+\]
+The matrix
+\[
+ R_1=I_{2s}-G_2\Delta^t M^{-1}\Delta
+\]
+is an isometry of \(G_2\), and \(VR_1=W_\epsilon\). Indeed \(VG_2\Delta^t=M\), so the second identity is immediate. Moreover \(\Delta G_2\Delta^t=M+M^t\). Expanding \(R_1G_2R_1^t\) gives \(G_2\) because
+\[
+ M^{-1}(M+M^t)M^{-t}=M^{-t}+M^{-1}.
+\]
+Nonsingularity of \(G_2\) also proves invertibility of \(R_1\). Thus \(FR_1\) maps the common \(-T\) summand onto its standard span (the individual signs do not matter), and maps its perpendicular \(S\) onto the first \(T\) summand. The restriction of its first \(s\) rows to that summand is a rational representing matrix. Its entry valuations are bounded below by
+\[
+ -d_0-\left(2d_0+(s-1)d_0+s(b+2e)\right)
+ =-((3s+4)b+(3s+2)e),
+\]
+as claimed.
+
+For unequal dimensions, take the rational orthogonal complement of a given rational embedding of \(S\) into \(T\). Diagonalize it by elementary field elimination and multiply each basis vector by a suitable integral or negative power of \(\pi\) so its nonzero norm has valuation zero or one. This produces an integral nonsingular form \(C\) of Smith bound at most one. Since \(b\ge1\), \(S\perp C\) and \(T\) meet the equal-dimension hypotheses and are rationally isometric. Restrict its representing matrix to the \(S\) rows. This proves the theorem.
+\end{proof}
+
+The proof also explains why a single arbitrary unsigned alignment is insufficient: if \(V=W\), then \(M_{(1,\ldots,1)}=0\), although the identity is already an isometry. With the opposite signs \(M=2A\) is invertible and the signed alignment maps \(V\) onto the same span. For one-dimensional forms \(S=[1]\), \(T=[\pi^{2j}]\), the only representing scalars have valuation \(-j\), so denominator bounds cannot in general be independent of the ambient exponent bound \(b\). The theorem concerns rational representations, and does not infer a shallow integral embedding from one.
+
+\section{Substitution into the exact weighted algorithm}
+We use the proof dependencies of edition 6 at its immutable revision \cite{v6}. All changes below replace numerical or enumeration bounds on explicitly identified operations in that proof. There is no assumption of a new isometry or representation oracle.
+
+\paragraph{Deep weighted decision.}
+After normalized block elimination of an active source \(S\) of size \(p\) and an active ambient Gram \(G\) of size \(p+\delta\), group the normalized unimodular blocks by parity of their original scales. Theorem~\ref{core} leaves at most six residual dimensions in each parity on each side. The two parity-core state keys have at most \(P_6^2\) possibilities, because compatible normalized source choices at the last \(\kappa-1\) scales can be processed block by block in the length-\(\kappa\) quotient. Equal keys mean actual congruence, not a purported complete invariant. There are at most \(q^{3\kappa}\) possible extensions of one normalized binary block, fewer for unary blocks; the two-parity state count prevents taking their product over all input blocks. When the normalized precision is long, rigidity fixes the chosen type.
+
+Cancel matched hyperbolic planes over the hypothetical fraction field, where the scale-one and scale-zero planes are both hyperbolic. The remaining smaller form has dimension at most 12 and the larger at most
+\[
+ n_*=12+\delta.
+\]
+Indeed the form with no remaining reserved planes has dimension at most 12, and the two dimensions differ by \(\delta\). Both Smith bounds are at most one. Set
+\[
+ D=D(n_*,1,e),\qquad K_0=2D+1+\kappa,\qquad
+ \Gamma=K_0+1,\qquad A_*=e+1+\Gamma.
+\]
+Test the remaining rational representation by an exhaustive exact Gram equation over \(R/I_{K_0}\) with target multiplied by \(\pi^{2D}\). Theorem~\ref{denom} proves completeness; finite rigidity recovers the scaled exact Gram, and the convergent DVR rigidity proves the converse rational implication. Reinsert the matched planes with scaled rows \(\operatorname{diag}(\pi^{D+s-t},\pi^D)\) when the source plane has parity \(s\) and the ambient plane parity \(t\), and undo the parity congruences. This yields a finite matrix \(Z_0\) with Gram \(\pi^{2D}S^{\rm par}\) in ambient \(G^{\rm par}\).
+
+If the original ambient exponents are at most \(B\) and the original source exponents are all at least \(B+\Gamma\), then for every coordinate pair the multiplication-only transport of edition 6 is legal:
+\[
+ Y_{ij}=\pi^{\lfloor a_i/2\rfloor-D-\lfloor b_j/2\rfloor}(Z_0)_{ij}.
+\]
+The exponents are nonnegative. For \(D_a=\operatorname{diag}(\pi^{\lfloor a_i/2\rfloor-D})\) and \(D_b=\operatorname{diag}(\pi^{\lfloor b_j/2\rfloor})\), the exact relation \(YD_b=D_aZ_0\) proves
+\[
+ Y(D_bG^{\rm par}D_b)Y^t
+ =D_a\pi^{2D}S^{\rm par}D_a,
+\]
+with precisely the original source scales. This is a multiplication identity over the finite ring, with no cancellation. Return through the stored normalized block congruences. Completeness for a compatible lift rationally represented in the ambient follows as in edition 6: all its normalized choices are covered by the actual parity keys and the bounded denominator test. The gap implies \(L>K_0\) when the deep source is nonempty, so the small quotient exists in the original ring. The deep-search overhead is at most \(q^{K_0 n_*^2+O(\kappa)}=q^{O((e+1)(\delta+1)^3)}\) arithmetic operations times an absolute polynomial in the actual dimensions and length.
+
+\paragraph{Shallow wide construction.}
+The norm-carrier construction of edition 6 now uses an ambient core of dimension at most six. For each desired diagonal residue modulo 2 choose a core row of that norm class; the set of norm classes is unchanged by removing the hyperbolic planes. Subtract the Gram of these core rows. The remaining form has even diagonals. Anchor its active scales to \(a\) if \(a<e\), and to \(e+((a-e)\bmod 2)\) otherwise. Every anchor is an available scale, parity is retained, and the original form is recovered by the corresponding nonnegative square row scalings and normalized basis traces. There are at most \(e+2\) anchors. Extract actual hyperbolic planes within each anchor and retain at most
+\[
+ C_s=6(e+2)
+\]
+residual rows altogether. Each scaled hyperbolic plane fits in one ordinary ambient plane. An even residual of dimension \(t\le C_s\) fits in \(t\) ordinary ambient planes by the row matrix \([I_t\mid J_0]\) with \(J_0+J_0^t\) equal to the residual (take promised diagonal halves). Thus in any unimodular ambient a factorable matrix of size \(c\) can be constructed at width \(m\ge c+C_0\), where
+\[
+ C_0=C_s+6=6(e+3).
+\]
+Here factorability means membership of all diagonal residues in the ambient norm-class set modulo 2; the condition is necessary at every width, and sufficient at the displayed wide width. The construction costs \(q^{O(e+1)}\operatorname{poly}(N+m,L)\) operations, including norm-class selection in the six-dimensional core. It does not assert preservation of the minimum under anchoring.
+
+\paragraph{General cut and exact reconstruction.}
+Use the same dichotomy as edition 6 with the new constants. If \(L\ge A_*+\kappa\), let \(C\) contain all source scales below \(A_*\), and \(S\) the remaining \(p\) rows. If \(p+\delta\ge C_0\), construct an anchor factor of \(C^\flat\) at width \(m\), with anchor Smith bound \(e+1\), then rescale it to a factor \(X_C\) of \(C\). Form a primitive row saturation of the anchor factor, and its actual perpendicular basis \(Z\), by Smith and unit-minor elimination. The finite cokernel identity of edition 6 bounds all Smith exponents of \(ZTZ^t\) by \(e+1\); \(X_CTZ^t=0\) exactly. Apply the deep solver with this ambient, and stack \(X_C\) with \(YZ\) on success. A zero deep part is handled directly by the wide constructor.
+
+If the full source was represented, lift one factor in a fixed realizing DVR and remove all cross-block errors by integral Schur elimination, as in edition 6. The chosen shallow anchor span and the lifted shallow source have the same rational type by normalized rigidity and nonzero square scaling. Elementary field alignment gives the deep representation in the lifted perpendicular; its ambient normalized types are fixed by their \(\kappa\) available digits. Thus the deep search cannot reject such an input. Conversely every success is an actual Gram equality. This argument uses the anchor's bounded complement, not an arbitrary integral extension of a chosen shallow factor.
+
+In the other cases, \(L<A_*+\kappa\) or \(p+\delta<C_0\), the number \(t\) of distinct positive exponents is at most \(A_*+\kappa+C_0\), a parameter-only bound. For each occupied actual scale of dimension \(n_a\), reserve exactly \(\max(0,\lfloor(n_a-6)/2\rfloor)\) ordinary hyperbolic planes in its normalized ring using Corollary~\ref{dp}. Its residual dimension is at most seven. Enumerate the actual complements in that original short or long normalized ring, not an extension; in a compatible DVR lift at least the reserved number of planes exists by Theorem~\ref{core} and unimodular rigidity, so reduction covers the required complement. Across scales there are at most \(P_6^{t+1}\) branches. Integral least-scale peeling retains at most \(\min(e,2)\) of the scaled planes, using Corollary~\ref{peel} and the preceding bound for \(e=1\). Enumerate the actual ambient complements after splitting the corresponding ordinary planes, again by Corollary~\ref{dp}. The residual source has dimension at most \(7(t+1)+4\), and the residual ambient dimension \(n\) is at most \(7(t+1)+4+\delta\). This is the short-quotient method of edition 6, with smaller actual cores. It does not assume integral or finite Witt cancellation of the scaled source.
+
+Use the fixed-gap bounded-size algorithm of edition 6 on each residual pair. Start with \(B=0\); if the next occupied exponent \(a\) is below \(B+\Gamma\), increase \(B\) to \(a\). There are at most \(n\) increases, so \(B\le n\Gamma\). If all scales have been included, enumerate the full factor at precision \(\min(L,B+\kappa)\) and use finite rigidity. Otherwise test the shallow part at precision \(B+\kappa\), form one exact factor on success, and form the primitive saturation perpendicular whose Smith bound is at most \(B\). The next source scale is at least \(B+\Gamma\); hence the deep weighted solver is applicable. Completeness follows by the rational alignment argument of edition 6. Reinsert the removed planes using their explicit scaled rows, restore each basis trace, and verify the full Gram.
+
+\begin{theorem}[Explicit parameter overhead]\label{cost}
+Under the effective arithmetic contract above, the written unrestricted weighted decision and construction of edition 6 with the replacements proved here has overhead
+\[
+ q^{O((e+1)^4(\delta+1)^4)}
+ \operatorname{poly}(N+m,L)
+\]
+charged arithmetic operations and space, with absolute polynomial exponents. The bound includes actual witness construction. For minimum identity width, using the external sharp four-width theorem of \cite{akll}, the overhead is \(q^{O((e+1)^4)}\operatorname{poly}(N,L)\). Without that external theorem the finite elementary upper bound \(r+C_0\) still gives \(q^{O((e+1)^8)}\operatorname{poly}(N,L)\). No auxiliary ring or field is formed.
+\end{theorem}
+\begin{proof}
+Write \(E=e+1\) and \(\Delta=\delta+1\). We have \(D,K_0,\Gamma,A_*=O(E\Delta)\), \(C_0=O(E)\), \(t=O(E\Delta)\) in the fallback, and \(n=O(E\Delta)\). The actual complement and per-scale source state products contribute \(q^{O(\kappa(t+1))}=q^{O(E^2\Delta)}\). The largest bounded-size exhaustive search is at most
+\[
+ q^{(B+\kappa)n^2}
+ \le q^{O((n\Gamma+\kappa)n^2)}
+ =q^{O(E^4\Delta^4)}.
+\]
+The deep-search bound above and the wide construction are smaller. All polynomial matrix operations, bounded quotient digit acquisition, storing one predecessor trace per actual state, all congruence lifts, and full output verification cost only polynomial factors in \(N+m,L\) and the charged primitive cost. In particular we never enumerate all global scale profiles or all large ambient vectors. For the identity ambient try the external four widths if factorable, or use the elementary width bound and test \(C_0+1\) possibilities. In the first case \(\delta\le3\), in the second \(\delta=O(E)\). Zero source and nonfactorable diagonal condition are handled first. This proves the claimed arithmetic bounds; the bit cost is the arithmetic bound times the charged bit cost of primitives and label storage, as specified in Section 1.
+\end{proof}
+
+For \(\delta\le3\), \(n_*\le15\); the bound in Theorem~\ref{denom} gives \(D\le49+47e\), so the deep cut may be taken to be \(A_*=102+97e\). If using the looser linear denominator estimate it suffices to take \(102+131e\). These are explicit sufficient cut thresholds, not claims about the sharp threshold or practical performance. The exponential in \(e\) is still substantial even with the new arithmetic bound.
+
+\section{Verification status and next obstruction}
+The six-dimensional core and sparse-coordinate isometries are entirely finite proofs. The linear denominator result is a characteristic-zero existence argument. We have checked the exact signs and transpose orders of the simultaneous alignment, the determinant averaging, the rank of the primitive even summand, the residue quadratic norm lift including characteristic two, the nonunit-free parity transport, and the short-quotient completeness branch by hand. Counterexamples in Sections 2--4 protect against cores of dimension below four, arbitrary unsigned alignments, and denominator bounds independent of Smith exponents. Earlier counterexamples to arbitrary shallow integral extension and unqualified finite hyperbolic cancellation remain applicable.
+
+The newly bounded search is the same exact decision problem as in edition 6, not an independent review of its entire proof. Structural DVR realization and elementary rational alignment remain necessary inputs to this particular unrestricted proof. We do not assert they are necessary for the problem itself. A future purely finite argument would have to replace the existence of rational complement alignment by an intrinsic approximate alignment theorem at a fixed precision and prove its completeness on all short quotients. The constant core and sparse-coordinate results already apply without that dependency.
+
+This edition is a written author-side derivation and theoretical operation-count improvement, not a measured \(10\)- or \(100\)-fold acceleration. No new mathematical software run, kernel validation, PDF build, independent mathematical review or priority adjudication is claimed. The sharp upper width used for the smaller minimum-search bound is credited to the original source. All earlier manuscript editions and proofs are preserved.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
