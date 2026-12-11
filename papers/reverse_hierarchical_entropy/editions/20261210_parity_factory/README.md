@@ -1,0 +1,7 @@
+# Rational parity factories for finite-state Shannon entropy estimation
+
+Working source supplement to the existing reverse-hierarchical entropy paper (CSP-0008). [LaTeX](main.tex) · [Bibliography](references.bib). Byline pending; human-directed AI-assisted derivation. PDF_PENDING; no PDF from an older edition is attributed to this source.
+
+The new construction replaces the empirical-success counter and terminal logarithmic coin by an even-length parity experiment with fixed rational hazards. It establishes a written uniform ordinary-time risk theorem in the original BOS model, with finite fourth-moment concentration and a finite entropy remainder. It also gives a separate real-weight written adapter for the preserved plug-in machine. The optional Hoeffding schedule restores logarithmic confidence dependence while retaining the parity reduction. See the [publication manifest](publication_manifest.json) for exact source hashes.
+
+Exact parent source: bba126e6073b5c596452ba49cbfa559f71462ccf. The [finite-prefix supplement](../../finite_prefix_potential_bridge.md) and [0005 receipt](../../verification_receipts/G5_C5/formalization_check_0005_finite_ordinary_clock_success.json) are carried without changing their bytes or scope. The previous check is not a check of the new machine. No principal theorem kernel check, independent review of this edition, priority certification or external submission is claimed. Canonical integration and paper registration are separate.

@@ -1,0 +1,14 @@
+# Verification scope and bounded-check reconciliation
+
+Predecessor commit: 6eafe36b2ab1071741b81e826f2efa1647fdbe00. The exact previous edition and logs 0003, 0004 and 0006 remain preserved, including the 21 previously inspected named declarations without sorryAx. No old result is counted again.
+
+## New actual local runs
+- 0007: bounded construction of reusable private dependency proof artifacts from the seven previously pinned finite sources, exit 0. This was dependency preparation, not a new scientific verification. The artifact manifest contained the exact source and proof artifact hashes. The owned shared lease was released after observed completion.
+- 0008: separate Real adapter attempt, using the verified dependency artifact manifest, Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 and pinned existing Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Adapter SHA-256 f7a47eb4b4f9f6e9eb4f7051fcdecc7ad31cb8f829a7cad5e66db746ea6ffc9e. Observed exit 124, no new axiom report; owned lease released after observed exit. Thus the budget is insufficient even when the previous finite dependencies are already compiled. The observation does not identify whether the remaining cost is the import, elaboration or both.
+- Both jobs recorded cgroup memory.max=805306368, memory.swap.max=0, pids.max=32, cpu.max=100000/100000, one Lean thread, bounded 27-second timeout with one-second termination budget. No model job was invoked. Raw logs were retained privately before the local tunnel stopped responding. No additional kernel run is asserted.
+
+## New source scope
+The accompanying ordered-mass Lean candidate is a new Init-only attempt to construct the actual normalized child law from a normalized nonnegative input, with zero-parent fallback and elementary ordered-inverse operations. It supplies explicit proofs intended to instantiate the existing actual-row and compiled-horizon interfaces, not premises stating the desired error theorem. It has not been elaborated or kernel-checked; the local tunnel returned NOT_FOUND before confirming the earlier alternative patch. The frozen-refresh count and hierarchy, moment identities, analytic entropy bounds, rational parameter formation, full real instance and the principal theorem still need formal verification. The manuscript contains a written proof of the new composition; the prior local verification of finite primitive modules is not evidence that the new composition passes Lean.
+
+## Review and publication
+PDF_PENDING: no successful matching PDF build in the permitted environment. The existing independent reviews concern other pinned revisions; the inspected PR #48 review list was empty before the new supplement. No author audit is labeled independent. Priority remains unresolved; exact primary-source comparison identifies prior art for refresh, coupon collection, and positive pruning.

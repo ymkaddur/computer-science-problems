@@ -1,0 +1,7 @@
+# Positive rational quadrature and three-state disagreement races
+
+Working supplement to CSP-0008. [LaTeX source](main.tex) · [Bibliography](references.bib). Human-directed AI-assisted proof, byline pending. PDF_PENDING, independent review and principal Lean verification pending.
+
+The previous finite-length parity experiment is preserved. This alternative approximates the half-entropy integral with a polynomially formable positive rational quadrature of \(O((1+\log(1/\alpha))^2)\) scales, and each scale has three collection slots per parent. It charges the binary scale-selection tree, every ordinary rejection, the actual register, output clipping and bit cost of quadrature formation. The original BOS homogeneous fixed-decoder contract and the finite-prefix potentials are maintained. The state envelope improves in the accuracy parameter; no practical speedup or optimal joint tolerance claim.
+
+The earlier source and receipt 0005 are not changed. [Verification scope](verification_scope.md) distinguishes three newly checked finite modules from the unverified real adapter and analytical hierarchy. [Check 0003](verification_0003.txt), [check 0006](verification_0006.txt) and [timeout 0004](verification_0004.txt) preserve the captured results. [Stability and collision obstruction](stability_and_collision_obstruction.md) gives further written lemmas, including a uniform-in-time TV bound and a counterexample to replacing the binary hierarchy by global collision bits. See the [publication manifest](publication_manifest.json) for exact file hashes.

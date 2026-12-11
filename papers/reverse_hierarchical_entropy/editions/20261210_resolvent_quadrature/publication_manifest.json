@@ -1,0 +1,78 @@
+{
+    "edition":  "20261210_resolvent_quadrature",
+    "status":  "WORKING_PROOF_PARTIAL_KERNEL_PDF_PENDING",
+    "basis_commit":  "f42f28c9b23dbcc08f46e80f3c6c9ca6dc5c10c1",
+    "lean_version":  "4.33.1",
+    "successful_attempts":  [
+                                "0003",
+                                "0006"
+                            ],
+    "unverified_real_attempt":  "0004 timeout",
+    "files":  [
+                  {
+                      "path":  "formalizations/reverse_hierarchical_entropy/FiniteParityFactory.lean",
+                      "sha256":  "9e62e4834df9ff88e6c8ed81ad42bdb9d8dbc98e50dd9b92a9d04e5c7d81d7e9",
+                      "git_blob":  "9e8f28443f4825662813272904ad6afa9db87a1c"
+                  },
+                  {
+                      "path":  "formalizations/reverse_hierarchical_entropy/FiniteMarkedParityBridge.lean",
+                      "sha256":  "48a83218ea2ac6e4dc6795d33d2adf3cabe1d0ed06e00b8c8c0310d847a0eac7",
+                      "git_blob":  "3784efc53e72711f34585a9bb80c69c8d0995fb5"
+                  },
+                  {
+                      "path":  "formalizations/reverse_hierarchical_entropy/FiniteDisagreementRace.lean",
+                      "sha256":  "32f2511afeac74f49b90a49c67a51401565fea118d40b34d744b703f665891b3",
+                      "git_blob":  "7b0b39fa01d9c05c42eb76c5375204c8f7613555"
+                  },
+                  {
+                      "path":  "formalizations/reverse_hierarchical_entropy/RealParityAdapter.lean",
+                      "sha256":  "f7a47eb4b4f9f6e9eb4f7051fcdecc7ad31cb8f829a7cad5e66db746ea6ffc9e",
+                      "git_blob":  "2a8aa69ef6ff1fc93e35c07e6c8adfa1b5ea7887"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_resolvent_quadrature/.gitattributes",
+                      "sha256":  "4a1222af1ea0b69e497bcbd9ac678774e6113c04c43b3b4689f80c29f8c1f8be",
+                      "git_blob":  "bfb5b0eadca0a998ba9786f15dc4bb64ea4d2aa2"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_resolvent_quadrature/main.tex",
+                      "sha256":  "37b2d2270f67324e7d192908d006eda112b52d0af97301a7bea94060be26f322",
+                      "git_blob":  "24caf29d1260cc622666125f22749bf9a0d43734"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_resolvent_quadrature/references.bib",
+                      "sha256":  "45066e927ba4d5a97dfeff4cca13f5f7e139986fae91891239735a23f7024231",
+                      "git_blob":  "4733d40a5c6e7fb53902d4cf8c07bc1f6ae05a4a"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_resolvent_quadrature/README.md",
+                      "sha256":  "c1b69a4140c18a7f6dc2a18300e1661be420aee7e86b76404163b6389af92424",
+                      "git_blob":  "575ff2220d948af4ce7937df33e2236bbd385636"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_resolvent_quadrature/stability_and_collision_obstruction.md",
+                      "sha256":  "16f33617070c0d25f4bef0986d048823e4d0aadd0e78bb7ea935cc6614ffa805",
+                      "git_blob":  "a59782a8820a2727e14641532f0e95c82d6aab3c"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_resolvent_quadrature/verification_scope.md",
+                      "sha256":  "d24a9d0772cd074cc9d37dfbdf3cee02632b2ac8845a3037bfce356b1feb5d1c",
+                      "git_blob":  "b22b791cc75cdb8f8e22120e2234169bb9c82ccd"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_resolvent_quadrature/verification_0003.txt",
+                      "sha256":  "7dd9772cf71126df4902524e9ba3a3bf87fa4dfceb8be59bf193218c468f9783",
+                      "git_blob":  "6328df92a058e71335e0c5ba6d7cfe62ae9c717f"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_resolvent_quadrature/verification_0004.txt",
+                      "sha256":  "7b7006594f9c1ae3428e1b1209750d9fc54f2c7b8bdaf9a9a72435a62d3163c7",
+                      "git_blob":  "d0d91b6a1f4691dbcdfd84c3635639181d493efb"
+                  },
+                  {
+                      "path":  "papers/reverse_hierarchical_entropy/editions/20261210_resolvent_quadrature/verification_0006.txt",
+                      "sha256":  "637e8c377078fa8e8e0692be1da2e999b8c1b14b01225c3bae5c4516cd3a33f7",
+                      "git_blob":  "a1ec4bd83f0543e4977b88a4a53e4a66c94d6e12"
+                  }
+              ]
+}
