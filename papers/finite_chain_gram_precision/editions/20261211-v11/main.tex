@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{H_2}
+\newcommand{\val}{\operatorname{v}}
+\title{Flexible isotropic graphs and an intrinsic parameter-polynomial Gram algorithm}
+\author{Byline pending}
+\date{11 December 2026 --- working paper, edition 11}
+\begin{document}
+\maketitle
+\begin{abstract}
+We remove the proof-only finite thickening from the unrestricted quadratic-parameter Gram algorithm of editions 9--10. Three finite principles replace its completeness arguments. First, primitive isotropic submodules pull back through arbitrary matrix congruence maps, including noninvertible ones. Together with two-parity normalization and the six-dimensional unimodular core theorem, this gives a primitive isotropic submodule of rank at least \(\lceil(d-12)/2\rceil\) in every symmetric form of dimension \(d\). In the actual perpendicular of a saturated source core, this permits exact least-scale hyperbolic peeling at every input precision, retaining at most eight displayed scaled planes. Second, saturation of the isotropic graph of a finite Gram factor has an exact correction in the compatible digits of the parity-normalized source: the correction \(F\) satisfies \(DFD=0\) for the original square-scale diagonal \(D\). Weighted Schur elimination preserves these digit constraints. Third, common parity forms are eliminated by a single scaled hyperbolic map and saturation with precision loss at most \(4e+2\), independent of dimension. Hyperbolic planes of parity scale zero or one cancel from primitive isotropic submodules with no precision loss. This yields an exact deep criterion using a primitive isotropic rank test on a core of at most twelve dimensions, with only a half-precision chart search and linear square-zero corrections. We construct its factor with a bounded scaled alignment on a small residual only. The resulting unrestricted minimum-width algorithm has charged arithmetic overhead \(q^{O((e+1)^2)}\) times an absolute polynomial in the matrix dimensions and ring length; every step of its proof and algorithm takes place in the supplied finite ring and its quotients. The proof uses neither a compatible longer ring nor a local field or classification theorem. Bounded actual Gram states and chart searches remain; no enumeration-free or uniformly polynomial bit-time claim is made. Independent mathematical review, kernel verification, priority and PDF remain pending.
+\end{abstract}
+
+\section{Contract and finite dependencies}
+Let \(R\) be a finite commutative chain ring with identity, uniformizer \(\pi\), length \(L\), residue field \(k\) of cardinality \(q=2^f\), and \(2=u\pi^e\) for a unit \(u\) and \(1\le e<L\). Put \(I_j=\pi^jR\) for \(0\le j<L\) and \(I_j=0\) for \(j\ge L\), \(\val(0)=L\), and \(\kappa=2e+1\). All modules use row coordinates, and \(b_B(x,y)=xBy^t\) for a symmetric matrix \(B\). A square form is \emph{active} if all its Smith factors are nonzero; its Smith bound is the largest of their exponents. A row family is \emph{primitive} if its residue rows are independent, equivalently it spans a free direct summand. A primitive isotropic submodule is a primitive submodule on which the entire bilinear form vanishes, not merely the norm function.
+
+CSP-0019 asks for the least width of \(XX^t=A\) and an attaining factor, or nonexistence \cite{akll}. More generally we consider exact weighted decision \(XTX^t=A\) in a supplied symmetric unimodular ambient \(T\) of width \(m\). Symmetric elimination separates the active source of dimension \(r\) and its zero summand; undo the formed invertible congruence and restore zero rows at the end. Reject \(m<r\), put \(\delta=m-r\), and handle the zero source directly. We retain the effective arithmetic contract of \cite{v6,v7,v9,v10}: ring operations, comparisons, valuation, unit inversion, promised ideal preimages, and residue-field arithmetic and encoding are charged. The indicated arithmetic bounds have absolute polynomial exponents; bit bounds additionally charge the supplied arithmetic primitives and input/label formation. No arbitrary opaque-ring presentation is assumed efficient. No algorithm here constructs an auxiliary ring.
+
+We use only the following finite predecessor results; none uses the structural realization of \(R\) by a DVR. We record their scopes to delimit the remaining review dependencies.
+\begin{enumerate}
+\item Inner rank equals active Smith count; reducing modulo \(I_{j+1}\) counts exactly the Smith exponents \(\le j\). Product rank monotonicity holds in every quotient. A square active matrix of Smith bound \(b<L\) has a two-sided scaled inverse at \(\pi^b\), formed by Smith; a primitive row matrix is surjective as a column map. Symmetric elimination yields scaled unimodular unary/binary blocks and a zero summand.
+\item Finite rigidity (editions 1,4,6,9): a Gram agreeing with an active target of bound \(b\) modulo \(I_{\min(L,b+\kappa)}\) is corrected to it by formed invertible row congruences, with \(O(\log L)\) precision-doubling steps. For a normalized unimodular form use \(b=0\), including exact equality when the available precision is shorter than \(\kappa\). The proof uses scaled inverses and promised preimages of 2 and \(\pi^b\), never nonunit cancellation.
+\item The intrinsic cokernel identity (edition 6): if \(Y\) is a primitive row basis in a unimodular ambient \(T\), its perpendicular has a primitive free basis \(Z\), and the restricted Grams \(YTY^t\) and \(ZTZ^t\) have isomorphic cokernels, both identified with the ambient modulo the sum of those two submodules. If a factor of an active \(c\)-row source has Smith bound \(b\) in its Gram, its Smith-saturated primitive row module has dimension \(c\) and restricted Gram of bound at most \(b\). This last assertion follows by product monotonicity in the quotient of length \(b+1\). Its perpendicular consequently has the same bound. The perpendicular basis comes from a unit-minor pairing elimination.
+\item Actual cores (edition 7): every symmetric unimodular form, even over a short characteristic-two normalized quotient, splits into ordinary \(\HH=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\) planes and a core of dimension at most six. For an even unimodular form the core bound is two; for \(e=1\) the general bound is four. The proof uses the two Frobenius coordinates modulo 2, a primitive even-norm submodule of codimension at most two, and finite norm correction. Dual Smith transformations concentrate \(s\) marked rows on at most \(2s\) repeated hyperbolic planes. The actual complement DP splits prescribed unimodular unary/binary blocks and covers every possible complement up to congruence, with formed basis traces, \(P=7q^{21\kappa}\) keys at fixed dimension, and \(q^{28\kappa}\) candidate row coordinates per transition. It uses quotients of length at most \(\kappa\) and finite rigidity of the entire ambient basis. Equality of keys implies actual congruence, not a complete invariant. No general cancellation of integral bilinear forms is assumed.
+\item The wide constructor (editions 8--9): if the diagonal norm classes of the source belong to the norm-class set of a unimodular \(T\) modulo \(2R\), it admits a formed factor whenever \(m\ge r+11\). The norm-class condition is necessary at every width, invariant under congruence, and its carrier test is solvable by linear congruences using the two Frobenius coordinates. The wide construction is polynomial in effective finite arithmetic, not an enumeration of norm carriers.
+\item The direct saturation automaton (edition 10): at \(\delta\le10\), exact intrinsic decision with witness at all lengths has the state-sensitive bound
+\[
+ q^{O(e+1)}\binom{r+\lambda}{\lambda}
+ P^{\min(r,\lambda+1)}\operatorname{poly}(N+m,L),
+ \tag{1}
+\]
+where \(\lambda\) is the maximum active source exponent. Actual scale cores are keys, nonprimitive residue relations concentrate in one band of \(\kappa\) scales and \(10\kappa\) coordinates, children are covered by three digits, and the Smith exponent sum decreases exactly by two. Its primitive terminal uses a bounded symmetric companion and actual complement tests. The proof is entirely inside \(R\). In particular (1) is \(q^{O((e+1)^2)}\) times an absolute polynomial when \(r,\lambda=O(e+1)\); the direct state bound itself is not unrestricted FPT.
+\end{enumerate}
+From edition 9 we also use the exact finite signed-alignment identity only for reconstruction on a bounded residual; we restate its hypotheses and the improved loss bound in Section 6. The proof below does not use its finite thickening, shallow transfer, large-rank signed cancellation, or denominator reduction theorem. Classical metabolic/Witt theory is useful context (e.g. \cite[Section 2]{auel}); in residue characteristic two, an isometry cancellation statement for arbitrary regular symmetric bilinear forms must not be assumed. Our statements concern primitive isotropic submodules and explicit finite maps.
+
+\section{Primitive isotropy under arbitrary pullback}
+For a symmetric form \(B\) let \(\iota(B)\) be the largest rank of a primitive isotropic submodule. This integer is well-defined for singular forms too; we do not identify it with a classification of isometry types.
+
+\begin{lemma}[Primitive pullback]\label{pullback}
+Let \(B=F B'F^t\), with \(F\) of size \(d\times n\), and suppose \(B'\) has a primitive isotropic submodule of rank \(s\). Then \(B\) has a constructible primitive isotropic submodule of rank at least \(\max(0,d-n+s)\). In particular \(\iota(FB'F^t)\ge\iota(B')\) for square \(F\). No invertibility or active-rank hypothesis on \(F\) is needed.
+\end{lemma}
+\begin{proof}
+Complete a primitive basis of the isotropic submodule to a basis of \(R^n\). Let \(J:R^n\to R^{n-s}\) be the resulting quotient map with that isotropic submodule as kernel. By Smith reduction, the kernel of the row map \(x\mapsto xFJ\) contains a primitive free submodule of rank at least \(d-(n-s)\): the zero rows in its Smith form come from rows of an invertible matrix. For such rows \(x,y\), both \(xF,yF\) lie in the prescribed isotropic submodule, hence \(xBy^t=0\). All basis constructions take polynomially many finite operations.
+\end{proof}
+This does not say that the primitive divisor of an arbitrary imprimitive isotropic row is isotropic. It chooses a different submodule, by an exact linear kernel.
+
+\begin{theorem}[Uniform primitive isotropic capacity]\label{capacity}
+Every symmetric form \(B\) of dimension \(d\) over \(R\), including singular forms and arbitrary occupied scales, has a constructible primitive isotropic submodule of rank at least
+\[
+ \max(0,\lceil(d-12)/2\rceil).
+\]
+Formation uses polynomially many ring operations and charged residue arithmetic. For \(e=1\) the constant twelve can be replaced by eight.
+\end{theorem}
+\begin{proof}
+After actual symmetric elimination, choose arbitrary unimodular normalized representatives \(U_i\) in \(R\) for the active blocks \(\pi^{a_i}U_i\), and include the zero summand of dimension \(z\). Write \(a_i=2\alpha_i+t_i\), \(t_i\in\{0,1\}\). Then \(B=D P D\) in that basis, where \(D\) has diagonal powers \(\pi^{\alpha_i}\) on the active block coordinates (one on zero rows) and
+\[
+ P=\perp_i\pi^{t_i}U_i\perp 0_z .
+\]
+Group by parity and apply the actual six-core theorem to each normalized unimodular sum in \(R\). Thus \(P\) has \(h\) displayed ordinary or scale-one hyperbolic planes and a core of dimension \(c\le12\), besides the zero summand. Choose one coordinate line in every plane and every zero row. They form a primitive isotropic submodule of rank \(h+z\), with \(2h+c+z=d\), giving the bound. Pull back by Lemma~\ref{pullback} and undo the source congruence. All matrices and normalized representatives are formed in the given ring. If \(e=1\), use the four-core bound at each parity.
+\end{proof}
+
+\section{Exact finite least-scale peeling at every length}
+\begin{theorem}[Peeling without a precision margin]\label{peel}
+Let an active source \(C\perp\perp_{i=1}^{k_0}\pi^{a_i}\HH\), \(a_i<L\), be represented in a unimodular symmetric ambient \(T\) of width \(m=\dim C+2k_0+\delta\). If \(k_0\ge9\) (more generally \(2k_0+\delta\ge17\)), one can split an ordinary \(\HH\) from the ambient so that its actual complement represents the source with one of its least-scale displayed planes removed. The converse adds the removed plane. Iteration retains at most eight displayed planes, the largest ones, and gives exact factors and ambient basis traces. There is no condition on \(L-\max_i a_i\), and no extension of \(R\) is used. If \(e=1\), \(2k_0+\delta\ge11\) suffices.
+\end{theorem}
+\begin{proof}
+Write \(X_C\) for the core rows of an actual factor, and \(x_i,y_i\) for its displayed plane rows, so each \(x_i,y_i\) pair to \(\pi^{a_i}\) and all their other mutual pairings vanish. They pair to zero with every core row. The active Gram of \(X_C\) ensures its active row count is \(\dim C\). Smith-saturate these core rows to a primitive row module \(Y\) of that rank, containing them. Its actual perpendicular \(W\) in \(T\) is a primitive free module of dimension \(2k_0+\delta\), by the unit-minor pairing map. For empty \(C\), take the whole ambient.
+
+By Theorem~\ref{capacity}, the restricted form on \(W\) contains a primitive isotropic submodule of rank at least three. As \(W\) is primitive in the ambient, this submodule is primitive there too. Its elements pair \emph{exactly} to zero with all core rows. The even-norm submodule of \(T\) contains a primitive submodule of codimension at most two by the two-norm-covector argument of edition 7. Its residual annihilator under the nondegenerate ambient residue pairing has dimension at most two. Therefore choose an isotropic primitive row \(u_0\) in the submodule of \(W\), and an even-norm row \(w\) in \(T\) with unit pairing. Normalize this pairing to one and put \(w'=w-b_T(w,w)u_0/2\), using a promised half of the even norm. Then \(u_0,w'\) form an exact ordinary hyperbolic pair, and split off an actual unimodular perpendicular.
+
+Consider the pairings of \(u_0\) with \emph{all} the displayed plane rows. If any is nonzero, choose a row \(v_0\) with minimum nonzero valuation of this pairing. Delete the plane containing \(v_0\), that is, both \(v_0\) and its partner. Before deletion, for every retained plane row \(v\), replace it by \(v-c_v v_0\), where \(c_v b_T(u_0,v_0)=b_T(u_0,v)\) is a promised ideal preimage. This exists by minimal valuation. The modified rows pair to zero with \(u_0\). Their Gram, including every pairing with the unchanged core, is exactly the retained Gram: \(v_0\) has zero norm and pairs to zero with every retained source row, its sole nonzero partner having been deleted. If all pairings were zero, delete any plane and make no modification. The core rows already pair to zero with \(u_0\).
+
+For every retained row \(z\), project it to \(z-b_T(z,w')u_0\) in the actual perpendicular of the split \(\HH\). This projection preserves its mutual Grams exactly because all retained rows pair to zero with \(u_0\). If the deleted plane had scale \(a_i\) larger than the minimum \(a_*\), rescale one row in a retained minimum-scale plane by \(\pi^{a_i-a_*}\). This changes just that plane's scale to \(a_i\). The resulting multiset of retained scales is precisely the original one with one minimum removed. A minimum plane can always be represented in an ordinary \(\HH\) by the two rows of \(\operatorname{diag}(\pi^{a_*},1)\), giving the converse. At each iteration keep \(C\) and the excess unchanged and repeat while the dimension bound holds. For \(e=1\), the eight-core capacity gives rank at least two at dimension eleven, and the even-norm annihilator has dimension at most one. All operations are finite Smith, unit elimination, and actual preimages; no division of an isotropic row followed by an assumed exact isotropy is used.
+\end{proof}
+This replaces the finite-margin peeling of editions 5--10. The central change is to saturate the \emph{core}, take its true perpendicular, and construct a fresh primitive isotropic submodule there. It avoids saturating the imprimitive first rows of the displayed planes. It retains a larger constant number of planes than the earlier proof via a long extension (eight rather than two), but removes the extension and the precision requirement. No cancellation of arbitrary integral forms follows.
+
+\section{Flexible saturation of a finite Gram graph}
+We next remove the other reason for the proof extension: the missing normalized digits at the last scales.
+
+\begin{theorem}[Exact compatible parity correction]\label{flex}
+Let \(S\) be an active symmetric source of size \(p\) represented in an active symmetric ambient \(G\) of size \(m\), so \(XGX^t=S\) in \(R\). Fix actual block decompositions and normalized representatives, and write
+\[
+ S=D S^\# D,\qquad G=E G^\# E,
+\]
+where the diagonal matrices \(D,E\) contain \(\pi^{\lfloor a/2\rfloor}\) on original-scale-\(a\) coordinates, and \(S^\#,G^\#\) use the normalized blocks at parity scales zero and one. Then, for some choice of compatible normalized representatives of the source blocks (congruent at their actual normalized length \(L-a\)), the parity difference \(S^\#_{\rm comp}\perp(-G^\#)\) has a primitive isotropic submodule of rank \(p\). This holds for all original scales, including \(a=L-1\), with no extension or loss of precision. The ambient representatives may remain fixed. Given \(X\), all the operations of the proof are constructive.
+\end{theorem}
+\begin{proof}
+Use \(\alpha_i=\lfloor a_i/2\rfloor\) on each source coordinate, and \(\alpha=\max_i\alpha_i\), so \(2\alpha<L\). For an empty source the assertion is immediate. Form the zero-Gram family
+\[
+ V=(D,\ XE)
+ \quad\text{in}\quad
+ B=S^\#\perp(-G^\#).
+\]
+Its first \(p\) columns are \(D\); hence its Smith exponents \(s_i\) are at most \(\alpha\), since its column image contains \(\pi^\alpha R^p\). Write \(QV=\Delta W\) with \(Q\) invertible, \(\Delta=\operatorname{diag}(\pi^{s_i})\), and \(W=(Z,Y)\) primitive, by rectangular Smith saturation. Put \(C=WBW^t\). We know
+\[
+ \Delta C\Delta=0,\qquad C_{ij}\in I_{L-s_i-s_j},\qquad \Delta Z=QD .
+\]
+The exponents in these ideals are positive. Exact isotropy of \(W\) itself is not asserted yet.
+
+Set \(D'=\operatorname{diag}(\pi^{\alpha-\alpha_i})\) and \(J=\operatorname{diag}(\pi^{\alpha-s_i})\). With \(P=D'Q^{-1}\) we have
+\(\Delta(ZP-J)=0\), since both terms become \(\pi^\alpha I\) after multiplication by \(\Delta\). The \(i\)-th row of the difference lies in \(I_{L-s_i}\). Choose its promised preimages through \(\pi^{\alpha-s_i}\) in \(I_{L-\alpha}\); thus \(ZP=J(I+H_0)\), with \(H_0\) entrywise in \(I_{L-\alpha}\). The latter ideal is contained in the maximal ideal, so \(I+H_0\) is invertible. Define \(P'=P(I+H_0)^{-1}\). The exact equality \(ZP'=J\) follows without cancelling \(J\).
+
+Choose a symmetric \(K\) entrywise in \(I_{L-2\alpha}\) with \(JKJ=-C\); the required entrywise preimages exist because
+\[
+ I_{L-s_i-s_j}
+  =\pi^{\alpha-s_i+\alpha-s_j}I_{L-2\alpha}.
+\]
+Define the symmetric correction \(F=P'KP'^t\). Then \(Z F Z^t=-C\). Moreover
+\[
+ D F D=Q^{-1}\Delta Z F Z^t\Delta Q^{-t}
+      =-Q^{-1}\Delta C\Delta Q^{-t}=0 .
+ \tag{2}
+\]
+Hence \(W\) is exactly isotropic in \((S^\#+F)\perp(-G^\#)\). This is an equality over \(R\), with no lost digits recovered from an outside ring.
+
+It remains to put the corrected source into compatible parity blocks, since \(F\) can have cross-block entries. Index the source blocks by their original scales \(a_i=2\alpha_i+t_i\), \(t_i=0,1\), with a single \(\alpha_i\) per block. By (2) and the annihilator of \(\pi^{\alpha_i+\alpha_j}\), its \((i,j)\) block belongs to \(I_{L-\alpha_i-\alpha_j}\). This exponent is at least \(t_i+1\) and at least \(t_j+1\): from \(2\alpha_i+t_i\le L-1\) and the corresponding inequality for \(j\), it is at least \(1+\lceil(t_i+t_j)/2\rceil\). Thus each pivot diagonal block is \(\pi^{t_i}\) times a unimodular normalized matrix whose digits modulo \(I_{L-a_i}\) are unchanged. Choose exact normalized preimages of its perturbation in that ideal.
+
+Eliminate its cross blocks by a block unit-triangular congruence: divide each cross block by \(\pi^{t_i}\) using a promised preimage, then use the normalized pivot inverse. The Schur correction to block \((j,k)\) has valuation at least
+\[
+ (L-\alpha_i-\alpha_j)+(L-\alpha_i-\alpha_k)-t_i
+   = L-\alpha_j-\alpha_k+(L-a_i).
+\]
+This is at least \(L-\alpha_j-\alpha_k+1\). Thus the weighted ideal constraints on all remaining perturbations are preserved, including the required diagonal normalized digits. These estimates also cover zero products at truncated precision. Repeat to obtain a block-diagonal parity source with the claimed compatible normalized representatives. Transport the primitive family by the invertible block congruence (on its coordinates). Its rank and exact isotropy are preserved.
+\end{proof}
+For instance, over \(\mathbb Z/8\) let \(S=[4]\), \(G=[1]\), \(X=[2]\), and choose the normalized source \([3]\). This choice is compatible since \(4\cdot3=4\), but \((1,1)\) after graph saturation has Gram \(3-1=2\) in the parity difference. The correction \(F=[-2]\) satisfies \(2F2=0\) and changes the normalized source to \([1]\). In fact \([3]\perp[-1]\) has no primitive isotropic row over this ring: if the first entry is odd its square term is 3, not any square, and an even first entry forces an even second. Therefore arbitrary fixed representatives at the last scales would be unsound. The theorem supplies some compatible choice, not every choice.
+
+\section{Cancellation of primitive isotropic submodules}
+\begin{lemma}[Exact plane cancellation]\label{cancel}
+Let \(B=\pi^t\HH\perp C\), with \(t=0\) or \(1<L\), and suppose it has a primitive isotropic row family of rank \(s\ge1\). Then \(C\) has a constructible primitive isotropic row family of rank \(s-1\). Conversely, a primitive isotropic family in \(C\) can be enlarged by one plane coordinate. In particular \(\iota(B)=1+\iota(C)\).
+\end{lemma}
+\begin{proof}
+Let \(e_1,f_1\) be the two plane coordinate rows. Their residues cannot both belong to the residual span of the given isotropic family: otherwise choose two rows in it reducing to those coordinates. Their plane pairing is \(\pi^t\) times a unit congruent to 1 modulo \(\pi\), and all contributions from \(C\) lie in \(I_2\). At \(t\le1\) and \(L>t\), these cannot cancel. Exchange the plane coordinates if necessary so that \(\overline e_1\) is outside the residual isotropic span.
+
+On the primitive row basis apply Smith elimination to its column of \(f_1\)-coordinates. It yields \(s-1\) basis rows with that coordinate exactly zero: choose a minimum-valuation nonzero pivot and subtract multiples of it, or if all vanish just take any \(s-1\) rows. These rows remain primitive, and projecting away their \(e_1\)-coordinate leaves their Gram unchanged since the \(f_1\)-coordinates vanish. Their projections to \(C\) remain independent modulo \(\pi\): a residue linear combination with projection zero would be a multiple of \(\overline e_1\), impossible except zero by the choice of direction and the independence of the original rows. This proves cancellation, with no precision loss. The converse is direct.
+\end{proof}
+Unconditional plane cancellation at higher scales is false. Over \(\mathbb Z/8\) take \(C=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\). It has no primitive isotropic vector, because its half-norm \(x^2+xy+y^2\) is odd at each nonzero binary residue pair. But \(4\HH\perp C\) has primitive isotropic rows \((1,0,2,0),(0,1,0,2)\); their Gram is \(4\HH+4C=0\). Thus the scale restriction in Lemma~\ref{cancel} is substantive.
+
+For higher scales the same coordinate-removal argument works whenever at least one of the two plane axes is outside the residual isotropic span. A useful separate consequence is an exact compression of primitive isotropic rank for arbitrary scales: if \(B=C\perp\perp_{a}\pi^a\HH^{h_a}\), every displayed plane active and \(c=\dim C\), let \(h=\sum_a h_a\). For requested rank \(s\le h\) use one axis per plane. For \(s>h\), a primitive isotropic family exists exactly when some submultiset of at most \(\lfloor c/2\rfloor\) retained planes (say \(h'\) of them) together with \(C\) admits a primitive isotropic family of rank \(s-h+h'\). Indeed repeatedly cancel any plane with a missing residual axis, without loss as above. If no such plane remains, all remaining \(2h'\) axes are in the residual span. Choose their lifts in the family and normalize their plane coordinates to an exact identity matrix by a unit inverse. Their Gram equality then gives the active direct sum of the \(2h'\)-dimensional retained planes as minus a Gram through \(C\), forcing \(2h'\le c\) by inner-rank monotonicity. The converse adds an axis from each removed plane. At \(t_0\) distinct plane scales there are at most \(\binom{t_0+\lfloor c/2\rfloor}{t_0}\) retained multiplicity lists, independent of their original multiplicities. This is a primitive-isotropy reduction, not a preservation theorem for an arbitrary prescribed projection of that submodule.
+
+\begin{lemma}[Dimension-independent common-form cancellation]\label{common}
+Let \(K\) be active of dimension \(k_0\) and Smith bound \(b\). If \(K\perp(-K)\perp B\) has a primitive isotropic submodule of rank \(k_0+s\) and \(L>2(b+2e)\), then \(B\), reduced to length \(L-2(b+2e)\), has a constructible primitive isotropic submodule of rank \(s\). The precision loss is independent of \(k_0\). No invertibility of a nonunit scalar is used.
+\end{lemma}
+\begin{proof}
+In grouped hyperbolic coordinates let
+\[
+ H=\begin{pmatrix}0&I\\I&0\end{pmatrix},\qquad
+ F=\begin{pmatrix}\pi^e I&u^{-1}K\\
+                   \pi^e I&-u^{-1}K\end{pmatrix}.
+\]
+Then \(F H F^t=\pi^{2e}(K\perp(-K))\) by direct multiplication and \(2=u\pi^e\). Moreover the row image of \(F\) contains \(\pi^{b+2e}R^{2k_0}\). To see this take a two-sided scaled inverse \(W_K\) of \(K\) at exponent \(b\). For an arbitrary row pair \((z,w)\), use
+\[
+ x=u^{-1}\pi^b z+\pi^e w W_K,\qquad
+ y=u^{-1}\pi^b z-\pi^e w W_K .
+\]
+Multiplication by \(F\) on \((x,y)\) gives \(\pi^{b+2e}(z,w)\), exactly. Thus \(F\) has Smith bound at most \(b+2e\). Multiplying the given primitive family on its common-block columns by \(F\), and on the \(B\) columns by \(\pi^e\), yields an isotropic family in \(H\perp B\) by the displayed Gram identity. Its Smith bound is at most \(b+2e\), since the combined square right map has that bound and the original primitive row map is surjective. Saturate by Smith. The Gram of the saturated rows lies in \(I_{L-2(b+2e)}\); this is just the pairwise annihilator implication for their divided row exponents. Reduce to the indicated quotient, where they are primitive and exactly isotropic. Cancel all \(k_0\) ordinary hyperbolic planes by Lemma~\ref{cancel}. At every deletion the remaining rank is at least one until the last plane is removed. This proves the claimed finite loss.
+\end{proof}
+The statement cancels a common form from a primitive isotropic relation after an explicit scalar precision loss. It does not assert an integral isometry between the non-common forms, nor exact same-length Witt cancellation of \(K\).
+
+\section{An intrinsic primitive-isotropy test and scaled reconstruction}
+\begin{lemma}[Primitive isotropic lifting]\label{lift}
+Let \(B\) be active of Smith bound \(b<L\). Put \(\ell=\min(L,2(b+e)+1)\). A primitive isotropic family of a prescribed rank over \(R/I_\ell\) lifts to one over \(R\), constructively. It need not preserve every coordinate of the initial lift at full precision.
+\end{lemma}
+\begin{proof}
+When \(\ell=L\) there is nothing to do. Otherwise lift the rows arbitrarily. For a current primitive \(U\) with Gram \(C=UBU^t\) in \(I_j\), \(j\ge2(b+e)+1\), the map \(x\mapsto UBx^t\) contains \(\pi^b R^s\) in its image, where \(s\) is the row rank. This follows by composing the column-surjective map \(U\) with the image of \(B\), which contains \(\pi^b R^{\dim B}\). Choose rows \(W\) with \(UBW^t=\pi^b I_s\). Choose symmetric \(A_0\) entrywise in \(I_{j-e-b}\) with \(2\pi^b A_0=-C\), by promised ideal preimages. For \(\Delta=A_0W\) the linear terms in the Gram of \(U+\Delta\) cancel \(C\), leaving \(\Delta B\Delta^t\) in \(I_{2(j-e-b)}\). The excess of the precision over \(2(b+e)\) doubles and the row family remains primitive. Iterate to exact zero. The same proof, with \(C\) the error from a prescribed target, gives primitive-factor lifting when the ambient is unimodular and the initial error precision is at least \(\kappa\).
+\end{proof}
+At the precision \(\ell\), an exact primitive isotropic subspace test of rank \(s\) in an ambient of dimension \(c\) uses \(\binom{c}{s}\) unit-minor charts: row-normalize the \(s\) selected columns to identity. Put \(v=\lceil\ell/2\rceil\), enumerate the free \(s(c-s)\) entries only over the quotient of length \(v\), and lift them arbitrarily to length \(\ell\). The remaining unknown corrections lie in \(I_v\) and are zero on the fixed pivot columns. Their quadratic Gram term vanishes, since \(I_v^2=0\). Thus the exact residual Gram equation is linear in those entries. Substitute \(\pi^v\) times free scalar unknowns and solve by Smith over the quotient of length \(\ell\). This yields an exact chart or a rejection of it, and covers all primitive submodules at that precision. Lift a successful primitive family by Lemma~\ref{lift}. There are at most \(\binom{c}{s}q^{v s(c-s)}\) low-precision trials, each with polynomial linear formation cost. This removes high-digit enumeration; it does not assert that every low-precision trial is liftable.
+
+\begin{theorem}[Twelve-dimensional primitive-isotropy test]\label{test}
+For an active symmetric form \(B\) of Smith bound at most one, over a ring of the stated mixed characteristic, \(\iota(B)\) can be decided up to any requested rank, with a primitive witness on success, in
+\[
+ 2^{12}q^{36(e+2)}\operatorname{poly}(\dim B,L)
+ \tag{3}
+\]
+charged arithmetic operations and space (in addition to the polynomial formation cost of the six-core decompositions). It needs no classification of quadratic forms or enumeration of all row systems at full precision.
+\end{theorem}
+\begin{proof}
+Use its actual two parity groups to split \(h\) ordinary or scale-one hyperbolic planes and an active residual \(C\) of dimension \(c\le12\). At target rank \(s_0\le h\) use the displayed axes. Otherwise Lemma~\ref{cancel} makes existence equivalent to primitive isotropy of rank \(s=s_0-h\) in \(C\). If \(s>c\) reject; for the remaining cases \(s(c-s)\le36\). Apply the chart and linear-correction test above with \(b=1\), \(\ell=\min(L,2e+3)\) and \(v\le e+2\). The congruence traces restore a witness in \(B\), adding one axis for every removed plane. A maximum rank can also be found by testing the at most twelve residual rank possibilities; this constant factor is absorbed. The exponent in (3) is independent of the original dimension, the number of repeated planes, and the length beyond the small lifting precision.
+\end{proof}
+
+We give a finite scaled representation from a primitive isotropic relation in a bounded residual. This step uses signs only at the bounded residual size, not in the proof of completeness or cancellation of unbounded families.
+
+\begin{lemma}[Scaled factor from a primitive isotropic relation]\label{isorep}
+Let \(S,G\) be active symmetric forms of sizes \(s\le m\le n\), respectively, with Smith bound at most \(b\ge1\). Suppose \(S\perp(-G)\) contains a primitive isotropic family of rank \(s\). Write \(c_e=\lceil e/2\rceil\) and
+\[
+ d_0=b+c_e+e,\quad a_0=2d_0+b+e,\quad
+ D_n=d_0+n(a_0+e)
+     =(3n+1)b+(4n+1)e+(2n+1)c_e .
+\]
+If \(L\ge 2D_n+2b+2e\), one can form \(Z\) in \(R\) with \(ZGZ^t=\pi^{2D_n}S\). The construction is polynomial in the actual dimensions and \(L\), with charged ring operations.
+\end{lemma}
+\begin{proof}
+The empty source is immediate. Let \(B=S\perp(-G)\) and \(U\) be the given primitive isotropic basis. Choose \(W\) with \(UBW^t=\pi^b I_s\) as in Lemma~\ref{lift}, and put \(C=WBW^t\). Let \(k_b=b+c_e\), \(\eta=2c_e-e\in\{0,1\}\). The row matrix
+\[
+ P_H=\begin{pmatrix}\pi^\eta U\\
+            \pi^{b+e}W-u^{-1} C U\end{pmatrix}
+\]
+has Gram \(\pi^{2k_b} H\), where \(H=\left(\begin{smallmatrix}0&I_s\\I_s&0\end{smallmatrix}\right)\). Indeed the lower Gram is
+\(\pi^{2b+2e} C-2\pi^{2b+e}u^{-1}C=0\); the upper Gram is zero and the cross Gram is \(\pi^{2b+e+\eta}I_s\). This gives a smaller scale than the square hyperbolic-basis construction of edition 9, and uses no complement or full basis formation.
+
+As in Lemma~\ref{common}, the explicit matrix
+\[
+ F_S=\begin{pmatrix}\pi^e I&u^{-1} S\\
+                       \pi^e I&-u^{-1} S\end{pmatrix}
+\]
+represents \(\pi^{2e}(S\perp(-S))\) in \(H\). Thus the two \(s\)-row halves \(V_0,Q\) of \(F_S P_H\) have Grams \(\pi^{2d_0} S,-\pi^{2d_0} S\) and pair mutually to zero in \(B\).
+
+Use a bounded diagonal basis change \(C_1\) on \(S\), of Smith bound at most \(e\), whose diagonal Gram has norm valuations at most \(b+e\). To recall the finite construction, at each scaled binary block of scale \(a\le b\) choose a primitive coordinate vector or coordinate-pair sum of norm valuation \(t\le a+e\) by polarization, and complete to a basis \(v,w\). Replace the second row by \(\pi^{t-a}w-\gamma v\), with a promised \(\gamma b_S(v,v)=\pi^{t-a}b_S(v,w)\). The resulting block is diagonal, its determinant valuation is \(2t<L\), and its first norm valuation is \(t\), so its second is \(t\) too. The change has a unit row and determinant valuation \(t-a\le e\), hence its Smith bound is at most \(e\). Unary blocks need no change, and the initial congruence is invertible. This proves the claimed bound on \(C_1\), strengthening the diagonal-basis lemma as needed for discarding coordinates.
+
+Put \(V=C_1V_0\) and \(W_0=\pi^{d_0}C_1(I_s,0)\), supported on the source coordinates of \(B\). Their equal diagonal Gram has bound \(a_0\), and \(QBV^t=0\). Use the finite signed-alignment identity of edition 9. Explicitly, greedily choose signs one column at a time in \(M=VB(V-W_\epsilon)^t\), where \(W_\epsilon=\operatorname{diag}(\epsilon_i)W_0\). Starting from the equal diagonal Gram, the determinants of the two proposed replacements sum to twice the current determinant. Thus after \(s\) choices one has a determinant of valuation at most \(h=s(a_0+e)<L\). The necessary initial and final valuations are visible by the stated length bound. Take a two-sided scaled inverse \(M'\) at exponent \(h\). For \(\Delta=V-W_\epsilon\) the matrix
+\[
+ P=\pi^h I-B\Delta^t M'\Delta
+\]
+satisfies \(VP=\pi^h W_\epsilon\) and \(PBP^t=\pi^{2h}B\), by \( \Delta B\Delta^t=M+M^t\) and expansion. This uses two determinant evaluations per column, not all sign choices.
+
+Write \(QP=(Q_S,Q_G)\). The zero cross Gram implies
+\(\pi^{h+d_0} Q_S S C_1^t\operatorname{diag}(\epsilon_i)=0\).
+The product \(SC_1^t\) has a scaled inverse at exponent \(b+e\), by composing the two scaled inverses. Hence \(\pi^{h+d_0+b+e}Q_S=0\). All entries of \(Q_S\) belong to \(I_{L-h-d_0-b-e}\), so their Gram contribution is zero if \(L\ge2(h+d_0+b+e)\). This holds by the choice of \(D_n\) and the length bound. The exact negative Gram of \(QP\) now gives \(Q_G G Q_G^t=\pi^{2(h+d_0)}S\). Multiply \(Q_G\) by \(\pi^{D_n-h-d_0}\). This yields the asserted factor. Every use of an inverse, annihilator, and determinant is at its indicated finite precision.
+\end{proof}
+
+\section{The complete deep criterion in the input ring}
+For fixed width excess \(\delta\) let
+\[
+ n_*=12+\delta,\quad D=(3n_*+1)+(4n_*+1)e+(2n_*+1)c_e,\quad
+ K_0=2D+2e+2,\quad \Gamma=K_0+1 .
+ \tag{4}
+\]
+The following replaces the entire deep completeness route of editions 6--10, including ambiguous normalized source types.
+
+\begin{theorem}[Exact intrinsic deep criterion]\label{deep}
+Let \(S\) be an active source of dimension \(p>0\), and \(G\) an active symmetric ambient of dimension \(p+\delta\), all its Smith exponents at most \(B_0<L\). Suppose every exponent of \(S\) is at least \(B_0+\Gamma\). Then \(S\) is represented in \(G\) exactly when, for some choice of compatible normalized source-block residues at precision \(\kappa\), the resulting parity difference \(S^\#\perp(-G^\#)\) has primitive isotropic rank at least \(p\). Ambient normalized types at this precision are uniquely prescribed by the input blocks. The criterion has a formed decision and reconstruction algorithm in the supplied \(R\) and its quotients. For \(\delta\le10\) its arithmetic overhead is \(q^{O(e+1)}\operatorname{poly}(N+m,L)\), with absolute polynomial exponents. No extension is used even in the proof.
+\end{theorem}
+\begin{proof}
+Since \(B_0+\Gamma<L\), the input length is greater than \(K_0\), and each ambient normalized block has length at least \(\kappa\). The necessity is exactly Theorem~\ref{flex}: an actual finite factor produces a primitive isotropic rank-\(p\) relation for compatible parity blocks in \(R\). In a source unary/binary block at original scale \(a\), only its first \(L-a\) normalized digits are prescribed. When that is shorter than \(\kappa\), enumerate the normalized unimodular residues at \(\kappa\) extending these digits; otherwise keep the unique prescribed \(\kappa\)-digit matrix. There are at most \(q^{3\kappa}\) choices per block, even for binary blocks. For each such choice select representatives in \(R\). If normalized length exceeds \(\kappa\), finite unimodular rigidity identifies the chosen matrix with any matching longer normalized block. When the normalized length is shorter, their scaled matrices already agree there. In either case actual block congruence and multiplication by the original scale transport factors back to the original source.
+
+As in edition 7, process the chosen normalized source blocks in the two parity groups, retaining actual six-core keys and actual sequences with traces. Each state represents an actual normalized orthogonal sum at fixed group dimension. Equality of keys implies congruence at precision \(\kappa\) and by rigidity also over \(R\). It is therefore sound to merge choices with the same keys: any future block append and any primitive isotope test depend only on the formed congruence class. Keep one actual compatible sequence per state. There are at most \(P^2\) joint states at each stage. The corresponding ambient groups can be formed once, because their normalized types are fixed.
+
+At each terminal state test the primitive isotropic rank of the parity difference by Theorem~\ref{test}. Its core after grouping both sides by parity has at most twelve dimensions, even though the two individual sides can each have twelve core dimensions. If the test succeeds obtain a primitive isotropic rank-\(p\) family in the actual separate source/ambient coordinates. This is an exact intrinsic predicate, not an enumeration of scaled rectangular factors at precision \(K_0\).
+
+For sufficiency, use the actual six-core decompositions of the individual two-parity source and ambient forms, pairing as many displayed hyperbolic planes as possible, including across parities. If \(j\) pairs are matched, remove both planes of each pair from the isotropic relation by Lemma~\ref{cancel}. A negative plane is congruent to the positive one by reversing a coordinate sign. At every removal the remaining rank is positive until the last removal, since \(2j\le p\); if the final rank is zero there is no residual representation to test. Obtain a primitive isotropic rank-\(p-2j\) relation in the remaining difference \(S_1\perp(-G_1)\). The larger residual dimension is at most \(n_*\): one side has no displayed plane, hence dimension at most twelve, and the dimension difference remains \(\delta\). Both Smith bounds are at most one. Lemma~\ref{isorep} with \(b=1,n=n_*\) gives a factor of \(\pi^{2D}S_1\) in \(G_1\), directly over \(R\), since \(L\ge K_0\).
+
+For a matched source plane of parity \(s\) and ambient plane of parity \(t\), the two rows of \(\operatorname{diag}(\pi^{D+s-t},\pi^D)\) realize its scaled Gram exactly. The exponents are nonnegative by (4). Assemble these with the residual factor and undo the individual parity-group congruences, giving
+\[
+ Z_0G^\#Z_0^t=\pi^{2D}S^\#
+\]
+for the retained compatible sequence. In original block coordinates write \(\alpha_i=\lfloor a_i/2\rfloor\) and \(\beta_j=\lfloor b_j/2\rfloor\) for the respective source and ambient scales. Define
+\[
+ Y_{ij}=\pi^{\alpha_i-D-\beta_j}(Z_0)_{ij}.
+ \tag{5}
+\]
+All exponents are nonnegative, since \(a_i-b_j\ge\Gamma>2D+1\). With the square-scale diagonal \(E=\operatorname{diag}(\pi^{\beta_j})\), the identity \(YE=\operatorname{diag}(\pi^{\alpha_i-D})Z_0\) is exact. Multiplication gives \(YGY^t=\perp_i\pi^{a_i}U_i^{\rm comp}\); undo the formed normalized block congruences and original basis changes to obtain the prescribed \(S\). No nonunit division by cancellation occurs in recovery.
+
+The DP has at most \(P^2\) keys per stage, at most \(q^{3\kappa}\) incoming choices, and polynomially many stages. Test (3) is \(q^{O(e+1)}\) times an absolute polynomial at each terminal pair. All reconstruction including the bounded signed alignment is finite linear algebra, unit basis elimination, promised ideal preimages and products. For \(\delta\le10\) the residual \(n_*\le22\), so (4) is linear in \(e+1\) with absolute constants. Explicit factors and basis traces are included. This proves both decision directions and the stated bound.
+\end{proof}
+
+\section{Composition of finite relations replaces shallow alignment}
+\begin{theorem}[Shallow transfer without precision depending on the shallow scales]\label{shallow}
+Let \(C\perp S\) be represented in a unimodular ambient \(T\), with \(c,p\) rows respectively. Let \(X_C\) be any chosen exact factor of \(C\) whose rows lie in a primitive \(c\)-row module \(Y\) with actual perpendicular \(Z\). Suppose the restricted Grams \(H=YTY^t\), \(G=ZTZ^t\) are active of Smith bound at most \(B_0\), every normalized block of \(C,H,G\) has length at least \(\kappa\), and \(S\) has exponents at least \(B_0+\Gamma\). Then the deep criterion of Theorem~\ref{deep} accepts \(S\) in \(G\) and constructs its exact factor. No finite thickening, shallow signed alignment, or margin involving the maximum source scale or original dimensions is required.
+\end{theorem}
+\begin{proof}
+For empty \(C\) this is Theorem~\ref{deep} with the entire ambient. Otherwise let \(F_C\) be the square row coefficient matrix with \(X_C=F_CY\), formed using a unit minor of \(Y\). It satisfies \(C=F_C H F_C^t\). Also
+\[
+ (Y;Z)T(Y;Z)^t=H\perp G
+\]
+exactly; the concatenated square matrix need not be invertible. Theorem~\ref{flex} applies to these two actual finite representations and to the hypothetical actual full factor of \(C\perp S\) in \(T\). They give three primitive isotropic relations of respective ranks \(c+p,m,c\) in the forms
+\[
+ \begin{split}
+ C^\#\perp S^\#\perp(-T),\\
+ T\perp(-H^\#)\perp(-G^\#),\\
+ H^\#\perp(-C^\#).
+ \end{split}
+ \tag{6}
+\]
+For the last two we negate and permute the actual differences. In (6) the \(C^\#,H^\#,G^\#\) can be chosen consistently, because all their normalized digits at precision \(\kappa\) are fixed; use finite unimodular rigidity to transport any compatible normalized block to the same representative. The \(T\) needs no normalization since it is unimodular. The \(S^\#\) is the compatible source choice supplied by the actual full representation; it may be ambiguous at the last scales. No lifting of that representation has occurred.
+
+Their orthogonal sum is a primitive isotropic relation of rank \(m+2c+p\) in
+\[
+ K\perp(-K)\perp S^\#\perp(-G^\#),
+ \qquad K=T\perp C^\#\perp H^\# ,
+\]
+where \(K\) has dimension \(m+2c\) and Smith bound one. Apply Lemma~\ref{common} at \(b=1\). It gives primitive isotropic rank \(p\) in the last difference at length \(L-2(1+2e)\). The gap in (4) implies \(L\ge6e+5\): in particular \(D\ge2e+1\). Thus this quotient has length at least \(2e+3\). Lift the primitive family by Lemma~\ref{lift} in the active parity difference of bound one, directly back to the original \(R\). It satisfies the exact criterion of Theorem~\ref{deep}, so the algorithm constructs a factor \(VGV^t=S\) in the original ring. Stacking \(X_C\) with \(VZ\) yields the full factor with exactly zero cross terms. Every step of this completeness implication uses only finite operations and the specified quotient; its loss \(4e+2\) has no dependence on \(c,p,m\) or any original scale.
+\end{proof}
+This is a relation composition, not a simultaneous alignment of all shallow rows. It removes the dimension-dependent signed determinant of edition 9 (and the stronger sign-only obstruction of edition 10) from the unbounded-dimensional completeness proof. The remaining bounded signed alignment in Lemma~\ref{isorep} only constructs the witness after the intrinsic criterion is satisfied.
+
+For an additional reduction of the primitive terminal test of edition 10, consider a positive-scale block \(B_+\) and its companion \(K_D=\left(\begin{smallmatrix}B_+&I\\I&D_0\end{smallmatrix}\right)\). If \(B_+\) is entrywise in \(I_{e+1}\), then two such companions with equal diagonal classes of \(D_0\) modulo 2 are actually congruent by a change fixing the first block rows. Indeed in \(K_D\) write those rows as \(Y\) and the partner rows as \(V\). The rows \(Z_0=Y-B_+V\) pair to zero with \(Y\) and pair with \(V\) through the unit matrix \(I-D_0 B_+\). Normalize them to \(Z\) with \(VK_DZ^t=I\); their Gram is in \(I_{e+1}\), since \(Z_0K_DZ_0^t=-B_++B_+D_0B_+\). To change \(D_0\) to \(D_1\) with the same diagonal classes, choose a triangular correction \(A\) with \(A+A^t=D_1-D_0\), using promised halves on the diagonal, and replace \(V\) by \(V+AZ\). The Gram error is in \(I_{e+1}\). At an error in \(I_{e+j}\), \(j\ge1\), renormalize \(Z\) against the current partners by a unit inverse (their pairing matrix differs from the original unit matrix by terms in \(I_{e+1}\)); its Gram is still in \(I_{e+1}\). A new triangular correction in \(I_j\) reduces the error to \(I_{2j+e+1}\). Iterate \(j\mapsto2j+1\) to exact equality, always fixing the first rows and their cross Gram. Thus for these deep positive blocks only the \(d\) diagonal classes modulo 2, not every companion entry, need be tested. For \(B_+\) entrywise in \(I_\kappa\) the primitive-factor question is simply whether the actual unimodular complement has a primitive isotropic rank-\(d\) submodule, by primitive lifting to zero or to \(B_+\) in Lemma~\ref{lift}. This is decidable by the six-core instance of Theorem~\ref{test}. No such simplification is assumed at lower scales. In particular over \(\mathbb Z/8\), \(B_+=[2]\), companions with \(D_0=[0]\) and \([2]\) have the same diagonal class modulo 2 but determinants \(-1\) and \(3\) of different unit square classes. They are not congruent. The extra depth assumption is substantive.
+
+\section{Unrestricted intrinsic parameter-polynomial decision}
+\begin{theorem}[Exact finite weighted Gram decision and minimum width]\label{main}
+Under the effective arithmetic contract, for every stated finite chain ring and every symmetric unimodular ambient \(T\), exact weighted Gram decision and construction have arithmetic time and space
+\[
+ q^{O((e+1)^2)}\operatorname{poly}(N+m,L),
+ \tag{7}
+\]
+with absolute polynomial exponents. The same bound holds for minimum identity width, including an attaining factor or a certificate by exhaustive bounded-state rejection of nonexistence. All computations and all completeness arguments use only the supplied finite ring and its quotients. In particular neither a DVR nor a fraction field, local quadratic classification, compatible longer finite ring, nor a proof-only realization in such a ring is a dependency of this theorem.
+\end{theorem}
+\begin{proof}
+Separate zero rows by symmetric elimination and screen the active source's diagonal norm classes in \(T\) using the necessary and congruence-invariant condition of editions 8--9. When \(\delta\ge11\) its sufficient wide construction gives the factor in polynomial arithmetic cost, so assume \(0\le\delta\le10\). The parameters in (4) are then \(O(e+1)\), since \(n_*\le22\).
+
+Set \(B_{\rm an}=e+1\), \(A_*=B_{\rm an}+\Gamma\). In the long-length branch \(L\ge A_*+\kappa\), let \(C\) contain all source scales \(a<A_*\), and \(S\) all remaining \(p\) rows. If \(p+\delta\ge11\), construct a shallow anchor as in edition 6, replacing each scale \(a\ge e\) in \(C\) by \(e+((a-e)\bmod2)\) and leaving scales \(a<e\) unchanged. All its normalized block digits at \(\kappa\) are prescribed, since \(a<A_*\) and \(L\ge A_*+\kappa\). Its diagonal norm classes are admissible: below \(e\) the classes are unchanged, and at or above \(e\) they are zero. The wide constructor at ambient dimension \(m=\dim C+p+\delta\) therefore gives an exact anchor factor \(X^\flat\) in \(T\). Finite normalized rigidity and nonnegative square row scaling give an exact factor \(X_C\) of \(C\) in the same ambient, whose rows lie in the primitive Smith saturation \(Y\) of \(X^\flat\). Let \(Z\) be a primitive basis of its actual perpendicular. The restrictions \(H=YTY^t\) and \(G=ZTZ^t\) are active of Smith bound at most \(e+1\), by the cokernel identity and product monotonicity in the quotient of length \(e+2\) (or the smaller actual anchor bound). The deep scales meet the gap of Theorem~\ref{deep} with \(B_0=e+1\). If the deep source is empty, the shallow factor already suffices. Otherwise, when any actual full factor exists, Theorem~\ref{shallow} proves that the deep criterion accepts in this particular \(G\). Soundness and formation follow by stacking its factor in \(G\) transported by \(Z\) with \(X_C\). This handles the wide-anchor branch without any finite precision extension, even if a deep source scale is \(L-1\).
+
+The remaining branches are short length \(L<A_*+\kappa\), or long length with \(p+\delta<11\). In either case the number \(t\) of occupied positive scales is \(O(e+1)\). Form a single actual decomposition of each normalized scale group over its own ring \(R/I_{L-a}\), using the six-core theorem of edition 7 (also in characteristic two). Lift the basis congruences to \(R\) and multiply by the actual scale. We obtain the original active source up to congruence as
+\[
+ C_{\rm core}\perp\perp_{i=1}^{k_0}\pi^{a_i}\HH,
+ \qquad \dim C_{\rm core}\le6(t+1).
+\]
+There is no need to enumerate all compatible longer normalized source decompositions or all possible source complements. Theorem~\ref{peel} applies to any actual factor of this fixed decomposition, at the actual length. Peel least-scale planes until at most eight remain, keeping their largest scales. Every actual full factor implies an actual unimodular ambient complement representing the retained source. Conversely, a representation of this retained source in any actual complement of the required number of ordinary \(\HH\)'s gives a representation of the original source by adding the removed planes and restoring its basis congruence. Use the actual ambient complement DP to cover all such complements, with formed basis traces. The retained active dimension \(r'\) is at most \(6(t+1)+16=O(e+1)\); the ambient dimension exceeds it by \(\delta\). This is an exact finite equivalence of representation questions, not a cancellation theorem for isometry classes.
+
+For each residual pair use the bounded-size gap solver of edition 10 with the constants (4), now with the entirely intrinsic deep and shallow-transfer criteria. Start \(B=0\). Include successive occupied exponents below \(B+\Gamma\), advancing \(B\) to each such exponent. If all scales have been included, test the residual source over the quotient of length \(\min(L,B+\kappa)\) by the direct saturation automaton (1), and lift the resulting exact factor by finite rigidity. If the next exponent is at least \(B+\Gamma\), test the shallow part over the quotient of length \(B+\kappa<L\); reject if infeasible. Otherwise lift one exact shallow factor, Smith-saturate its rows, and take their actual primitive perpendicular in the residual ambient. Its restricted Grams are active of bound at most \(B\) by the cokernel identity. All normalized shallow and perpendicular types are fixed at \(\kappa\), and the deep exponents meet the gap. If a full residual factor exists, Theorem~\ref{shallow} proves deep acceptance in this particular perpendicular, using no chosen extension of the short source types. If the shallow part is empty use the entire ambient. Stack the two factors, then restore the removed planes and all formed ambient/source basis traces. Each branch is sound. If any original factor exists, direct finite peeling and the ambient complement DP guarantee a represented residual pair, and the just-proved gap solver accepts that pair. This proves completeness of the unrestricted algorithm without the finite thickening of edition 9.
+
+For cost, the norm screen and wide construction have polynomial formation cost. In the deep solver all normalized parity states, transitions and tests (3) cost \(q^{O(e+1)}\) times an absolute polynomial, and the only signed reconstruction takes place in at most \(n_*\) rows. The actual ambient complement DP of the fallback similarly has \(q^{O(e+1)}\) keys and transitions per stage, with polynomially many stages. The deterministic per-scale source decomposition does not contribute a product of source complement states. The bounded-size residual has \(r',m'=O(e+1)\). In the short ring the gap solver never uses an exponent \(B\) larger than \(L=O(e+1)\). In the long ring fallback there are at most ten original deep rows; the least-scale peeling retains an actual subset of the original plane-scale multiset, and the core extraction does not create new scales. Thus the residual source still has at most ten deep rows. The last shallow exponent below \(A_*\), followed by at most ten deep advances of less than \(\Gamma\), yields \(B\le A_*+10\Gamma=O(e+1)\). This also bounds the all-shallow maximum, and covers the case of no scale-zero block. Consequently every shallow automaton call in this branch has dimension and maximum exponent \(O(e+1)\), even if the original ring is arbitrarily long. Its overhead (1) is
+\[
+ q^{O(e+1)} \binom{O(e+1)}{O(e+1)}
+   P^{O(e+1)}=q^{O((e+1)^2)} .
+\]
+If that shallow-only call has excess at least eleven, the polynomial wide constructor suffices instead. All operations outside these counts are polynomial in the actual dimensions and length with absolute exponents: finite congruence corrections, unit pairing, ideal preimages, dual Smith concentration, trace formation, reconstruction and multiplication-only recovery. All enumerated bounded states can be stored, or finite trials streamed within the indicated bound. Explicit witness output has \(Nm\) entries; direct weighted Gram checking takes \(O(Nm^2+N^2m)\) ring operations. These costs and the costs of arithmetic primitives are charged, rather than regarded as free outputs of a compression oracle. No uniform bit-time bound in the binary parameters is inferred.
+
+Finally for the identity ambient of positive dimension the norm-class condition is precisely that the source diagonal entries are squares modulo 2. This is because squaring is additive in that quotient and one coordinate realizes every such square. A failed condition implies nonexistence. The polynomial wide construction gives an upper bound \(r+11\), so test \(m=r,\ldots,r+11\), returning the first exact success, with width zero for the zero matrix. This yields the stated minimum-width bound without invoking the known sharper four-width theorem of \cite{akll}. All predecessor lemmas used in this proof are the finite lemmas identified in Section 1; the preceding proof's finite thickening and rational or scaled-denominator existence implications are not invoked.
+\end{proof}
+At excess \(\delta\le3\), one may uniformly take \(n_*=15\) in (4), giving
+\[
+ D=46+61e+31\lceil e/2\rceil,\qquad
+ A_*=96+125e+62\lceil e/2\rceil .
+\]
+This sufficient deep cut is smaller than the \(282+187e\) of the finite-thickening proof of edition 9, but we make no assertion that it improves the sharper rational constant of edition 7. The key gain is the elimination of the auxiliary proof objects and the full-precision factor enumeration in the deep branch. The primitive-isotropy test uses at most \(2^{12}q^{36(e+2)}\) low-digit charts, each followed by an exact linear lift test. Remaining compatible type states and the shallow saturation automaton still have the parameter overhead in (7). No practical measured speedup follows merely from these estimates.
+
+\section{Adverse audit, transfer and remaining scope}
+The following are exact handwritten falsifiers and regression controls, not executed tests.
+\begin{itemize}
+\item Arbitrarily dividing an isotropic row is unsound: the row \([4]\) in the scalar form \([1]\) over \(\mathbb Z/8\) is isotropic whereas its primitive divisor is not. Lemma~\ref{pullback} instead uses a kernel of a quotient map to construct a different primitive isotropic submodule. Theorem~\ref{peel} uses this fresh construction in the actual perpendicular of the core, not the saturation of the isotropic displayed rows.
+\item Arbitrary fixed representatives of short normalized types are unsound, as \(S=[4],G=[1]\) with normalized source \([3]\) shows. The correction equation (2) permits all and only changes invisible after the original square scaling; weighted Schur elimination proves the retained compatible block condition. No arbitrary cancellation of \(D\) or \(\Delta\) is used.
+\item The exact primitive-plane cancellation statement is false at scale two, as the active \(4\HH\perp\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)\) example over \(\mathbb Z/8\) shows. This is not a counterexample to least-scale Gram peeling, which has a different conclusion and hypotheses. Common-form cancellation loses digits explicitly before applying only the ordinary-plane lemma. It is not Witt cancellation in the original finite ring.
+\item The primitive parity-isotropy condition alone is not sufficient for arbitrary shallow Gram equations: \(S=[1],G=[4]\) over \(\mathbb Z/8\) have the same parity-normalized unit form, but \(4x^2=1\) is impossible. The gap is used exactly in (5), which recovers a factor by multiplication without nonunit inverses. We do not extrapolate the deep criterion to all weighted Gram equations in arbitrary nonunimodular ambients.
+\item A primitive factor of a positive block may require a genuine companion norm obstruction; the two companions for \(B_+=[2]\) in Section 8 are not congruent despite equal diagonal classes. Thus companion simplification below its stated depth is not justified. This is separate from the arbitrary-child counterexample \([8]\mapsto[6]\) over \(\mathbb Z/16\) of edition 8, which prevents greedy choice of just one saturation child.
+\end{itemize}
+
+The new proofs use the actual six-dimensional cores, finite rigidity, complement cokernels, norm-class linearization, and finite saturation automaton from the cited earlier editions. Their independent review obligations remain; none is silently replaced by an isometry-classification oracle. Compared with edition 10, the primary theorem is now unconditional on a precision margin \emph{within the written finite proof chain}. Independent review of the chain is required before any canonical solution status. The direct bound (1) remains relevant for small explicit state instances, but its binomial state growth is not asserted to be polynomial in the unrestricted input.
+
+The primitive pullback lemma is a general module-theoretic transfer, valid for rectangular maps as well as congruences. It shows, for example, that a primitive zero-Gram subspace of a target need not be explicitly materialized as a basis of a source matrix's image to obtain a primitive zero-Gram subspace of the source; an exact quotient kernel suffices. The common-form relation composition separates compatibility of forms from arbitrary integral extension of a chosen embedding. These results concern bilinear data; they do not prove sufficiency of cut-rank conditions for general tensor restriction or solve systems of mixed polynomial monomials. The arbitrary-scale primitive-isotropy compression following Lemma~\ref{cancel} is independently applicable to such finite bilinear subspace questions.
+
+All results are written proof candidates, with exact symbolic checks and regressions. No mathematical software, kernel, model, PDF build, or benchmark was run for this edition. Independent mathematical review, formal verification, priority and PDF remain pending; scientific byline and paper identifier are not assigned. The theorem is not a certified resolution announcement.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

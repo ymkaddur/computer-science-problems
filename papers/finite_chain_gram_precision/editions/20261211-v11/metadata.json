@@ -1,0 +1,38 @@
+{
+  "paper_id": null,
+  "title": "Flexible isotropic graphs and an intrinsic parameter-polynomial Gram algorithm",
+  "version": "20261211-v11",
+  "created": "2026-12-11",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "WORKING_PROOF_AUTHOR_SIDE_UNRESTRICTED_INTRINSIC_COMPLETENESS_CANDIDATE",
+  "lean_state": "NOT_RUN",
+  "mathematical_review_state": "PENDING_INDEPENDENT_REVIEW",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "previous_edition_commit": "463eb8cd5d6d07910bcba2e2bdf8dbb42a8e0b8c",
+  "claims": [
+    "Primitive isotropic pullback under arbitrary rectangular maps and uniform isotropic capacity ceil((d-12)/2)",
+    "Exact least-scale Gram peeling at every input length, retaining at most eight scaled planes, no proof extension",
+    "Flexible saturation of parity graph with exact invisible correction DFD=0 and compatible weighted Schur constraints",
+    "Lossless primitive isotropic cancellation of parity-scale hyperbolic planes and dimension-independent cancellation of common parity forms with loss 4e+2",
+    "Primitive isotropic rank test on <=12-dimensional core with half-precision chart search and linear lifting; exact deep criterion and bounded reconstruction",
+    "Unrestricted q^O((e+1)^2) charged arithmetic weighted/minimum Gram decision, entirely intrinsic proof and algorithm at every length",
+    "Deep primitive companion normalization by diagonal classes, and primitive lifting to a prescribed sufficiently deep Gram"
+  ],
+  "limitations": [
+    "Unrestricted proof depends on identified finite predecessor lemmas, but not their thickening, DVR or rational classification arguments",
+    "Compatible parity type states, primitive chart search and shallow finite saturation/companion search remain; no enumeration-free theorem",
+    "No uniform polynomial bit complexity in binary q,e or arbitrary ring encoding; no measured performance claim",
+    "Independent mathematical review, kernel check, matching PDF and priority adjudication pending"
+  ]
+}
