@@ -5,3 +5,6 @@ RealOrderedMassInstance.lean text eol=lf
 FiniteFreezeCarrier.lean text eol=lf
 FiniteEventMonotonicity.lean text eol=lf
 FiniteDyadicRegister.lean text eol=lf
+FiniteFullBlockWord.lean text eol=lf
+FiniteSignedBitScores.lean text eol=lf
+FiniteDecoderGap.lean text eol=lf

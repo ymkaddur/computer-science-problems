@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Absorption-weighted perturbations and finite-state Shannon entropy estimation\\[3pt]\large Exact word certificates, weighted parity and compression of decision profiles}
+\author{}
+\date{11 December 2026\\\small Integrated written edition: partial kernel verification; byline and independent review pending}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a uniform-in-horizon perturbation inequality for absorbing finite-state machines and give an explicit rational block construction attaining the fixed-tolerance state order $\Theta(n)$ in the original BOS entropy model, when combined with its published lower bound. The actual unweighted serial machine has scoped Lean certificates for its work potential, ideal product law, entire integer output word, centered binary moment and clipped-decoder comparison. We give their integrated written risk calculation and a finite-horizon density bridge to arbitrary real laws. A new weighted parity variant keeps $O(n\varepsilon^{-5}\delta^{-1})$ allocated states while removing the logarithmic precision factor from its mean ordinary work, yielding $O(n\varepsilon^{-2}\delta^{-1/2})$. A maximal fourth-moment budget controls its capped accumulator. We prove a local bounded-output obstruction explaining the change of representation. We also preserve the multiclass posterior-profile theorem, and the accompanying supplement improves acquisition of binary decision profiles and gives sharp continuity orders for entropy and Hellinger scores. No individual distribution is reconstructed. The full analytic Shannon theorem, the weighted variant and the profile theorems are not kernel-certified. Independent review and priority remain separate obligations.
+\end{abstract}
+
+\section{Contract and perturbation}
+Berg, Ordentlich and Shayevitz (BOS) \cite{bos}, Section I, equations (1)--(3), allow fixed randomized rows $M_x$ for each input symbol $x\in[n]$, a predetermined start $s_0$, and a fixed reader in $[0,\log_2 n]$. The machine consumes one iid observation at each ordinary step, with $Q_p=\sum_x p_x M_x$, $\mu_t(p)=\mu_0 Q_p^t$. The risk is $\sup_p\limsup_t \Prb_p(|\widehat H_t-H(p)|>\varepsilon)$. No external stopping, time index, or distribution-dependent transition is allowed.
+
+\begin{lemma}[Active-mass perturbation]\label{pert}
+Let $O$ be a set of states that are individually absorbing for every $M_x$, and $A$ its complement. For any two probability vectors $p,q$, and integer $t\ge1$,
+\[
+ \TV(\mu_t(p),\mu_t(q))
+ \le \TV(p,q)\sum_{j=0}^{t-1}\mu_j(q)(A).
+\]
+In particular a bound $T$ on these partial sums under $q$ yields the same bound $T\TV(p,q)$ at every horizon.
+\end{lemma}
+\begin{proof}
+For signed rows use $\|v\|_{\rm TV}=\frac12\sum_s|v_s|$. Multiplication by a stochastic matrix contracts this norm by the triangle inequality and row normalization. Put $P=Q_p$, $Q=Q_q$. The finite telescoping identity
+\[
+ P^t-Q^t=\sum_{j=0}^{t-1}Q^j(P-Q)P^{t-1-j}
+\]
+holds without commutativity: adjacent terms $Q^jP^{t-j}-Q^{j+1}P^{t-1-j}$ cancel. Each row of $P-Q$ on $O$ vanishes. For every other row, $\|(P-Q)(s,\cdot)\|_{\rm TV}\le \frac12\sum_x|p_x-q_x|$, since each $M_x(s,\cdot)$ is a probability vector. Apply the row triangle inequality with the nonnegative weights $\mu_j(q)(s)$, then the contraction to each summand. The stated inequality follows. For an event $D$, the change in its mass is bounded by this norm because the signed difference has zero total mass.
+\end{proof}
+Here is the positive-reader proof used in the certificates. Let $\pi$ couple $p,q$, with mismatch probability $\gamma$. For every $0\le f\le1$, we have $Pf(s)\le Qf(s)+\gamma{\bf1}_A(s)$: compare the two expectations of $M_xf(s)$ and $M_yf(s)$, which coincide when $x=y$ or $s\in O$. Induct on the ordinary horizon simultaneously for every such $f$. At the successor step use $Pf$ in the induction hypothesis (it again lies in $[0,1]$), then integrate the row inequality under $\mu_t(q)$. The result is
+\[
+ \mu_t(p)f\le \mu_t(q)f+\gamma\sum_{j<t}\mu_j(q)(A).
+\]
+Applying the same argument to the complementary indicator bounds the absolute event discrepancy with the same reference occupation. For a maximal finite coupling put diagonal mass $m_x=\min(p_x,q_x)$, residuals $a_x=p_x-m_x$, $b_x=q_x-m_x$ and $e=\sum a_x=\sum b_x$. When $e>0$, add $a_xb_y/e$ at $(x,y)$; it vanishes on the diagonal. When $e=0$ the diagonal suffices. The marginals are $p,q$ and $\gamma=e=\TV(p,q)$. Thus the finite positive-reader proof agrees with the signed-row identity. No convergence of stationary distributions is needed. More generally, if $Pf(s)\le Qf(s)+c(s)$ for every unit reader, the same induction charges $\sum_{j<t}\mu_j(q)c$; one can use the TV distance of the input quotients actually read at each state. Input-independent rows then have zero cost, even if they are not absorbing. Absorption is used separately in the survival argument.
+
+Boundary checks: the initial state and symbol-conditioned rows must be shared; a single closed set of output states alone is insufficient if inputs can move between them. For example, two states with next state equal to the binary input form a closed set, yet their laws can differ by one. A start state that reads one symbol and then absorbs attains equality. A two-state wait-for-one machine has output mass $1-(1-p)^t$ and expected work $1/p$ for $p>0$; no uniform Lipschitz bound in $p$ survives as $p\downarrow0$. A mere $t\TV(p,q)$ bound is not enough for uniform-in-horizon transfer with a fixed grid.
+
+\section{An explicit real shell without a continuity premise}
+Use natural logarithms in this section except in $H$. The entropy range is $0\le H(p)\le\log_2 n$: nonnegativity follows termwise, while $\ln u\le u-1$ gives $\sum_{x:p_x>0}p_x\ln(1/(np_x))\le\sum_{x:p_x>0}(1/n-p_x)\le0$. For positive integer $L$, define
+\[
+ F_L(p)=\sum_{x=1}^n p_x\sum_{j=1}^L (1-p_x)^j/j,\quad
+ a_j=\frac1{(2j-1)2j},\quad A_m=\sum_{j=1}^m a_j.
+\]
+For $0<x\le1$, integrate the finite geometric identity on $[0,1-x]$:
+\[
+ -x\ln x-x\sum_{j=1}^L (1-x)^j/j
+ =x\int_0^{1-x}\frac{u^L}{1-u}\,du
+ \in[0,(1-x)^{L+1}/(L+1)] .
+\]
+Indeed $x/(1-u)\le1$ on this interval. At $x=0$ both entropy and truncated term are zero. No infinite power-series theorem is required. Also $A_m\ge1/2$, and
+\[
+ \ln2-A_m=\int_0^1 \frac{u^{2m}}{1+u}\,du\le\frac1{2m+1},
+\]
+by integrating the finite expansion of $1/(1+u)$. Each term in the sum defining $F_L$ is at most one (use the geometric sum without $1/j$ for $x>0$), hence $0\le F_L\le n$. For the rational polynomial $E_{L,m}=F_L/A_m$,
+\[
+ |H(p)-E_{L,m}(p)|\le \frac{2n}{L+1}+\frac{4n}{2m+1}.
+\]
+For $x,y\in[0,1]$ the power difference inequality $|(1-x)^j-(1-y)^j|\le j|x-y|$ follows by factoring a difference of powers. Thus each summand $x(1-x)^j/j$ is $2$-Lipschitz. Summation gives $|E_{L,m}(p)-E_{L,m}(q)|\le 8L\TV(p,q)$. These scalar bounds include boundary laws, require no lower bound on their positive coordinates, and have rational constants.
+
+For $0<\varepsilon,\delta<1$ choose $L,m\ge128n/\varepsilon$ integers, so the approximation error is at most $\varepsilon/32$. If $\TV(p,q)\le\varepsilon/(64L)$, then $|H(p)-H(q)|\le3\varepsilon/16<\varepsilon/4$. Given a uniform rational work envelope $T>0$, choose an integer
+\[
+ M\ge\max\{1,\ 4(n-1)T/\delta,\ 64L(n-1)/\varepsilon\}.
+\]
+For any real $p$ round its first $n-1$ coordinates down to multiples of $1/M$ and give the remainder to coordinate $n$. Write $e_i=p_i-q_i\in[0,1/M)$ for $i<n$; $q_n=p_n+\sum_{i<n}e_i$. Use the coupling with masses $q_i$ at $(i,i)$, $e_i$ at $(i,n)$, and $p_n$ at $(n,n)$. Its marginals are exactly $p,q$, and mismatch mass $\sum e_i=\TV(p,q)\le(n-1)/M$. No division by mismatch mass or optimization is needed. By Lemma \ref{pert}, $\TV(\mu_t(p),\mu_t(q))\le\delta/4$ at every $t$. Moreover a state with $|\widehat H-H(p)|>\varepsilon$ necessarily has $|\widehat H-H(q)|>\varepsilon/2$. Consequently, a rational-law guarantee of the form
+\[
+ \mu_t(q)\{|\widehat H-H(q)|>\varepsilon/2\}\le\delta/4+T/t
+\]
+for every rational $q$ implies the real-law guarantee $\delta/2+T/t$ for all $p$ and $t\ge1$. The grid is a proof device, never formed or accessed by the machine. Unlike the preceding strict-event density argument \cite{shell}, this argument uses a fixed rational approximation with explicit slack, a finite telescoping identity, and an entropy modulus. It does not need continuity of the rational surrogate's conditional perspectives or an infinite real-valued law. Ordinary finite real field inequalities remain part of the mathematical proof; their kernel instantiation is not claimed.
+
+\section{Reverse hierarchy and rational parity}
+For $n=1$ the constant zero reader suffices. For $n\ge2$, put $R=\lceil\log_2 n\rceil$, pad a balanced binary tree to $2^R$ leaves by zero-mass symbols, and process its layers from leaves towards the root, $r=0,\ldots,R-1$. There are $P_r=2^{R-r-1}\le n2^{-r}$ parents in layer $r$. For a parent $U$ write $a=p(U)$; when $a>0$ put $v=p(U_1)/a$. With $h$ binary entropy, the layer value $z_r=\sum_{U:a>0}a h(v)$ satisfies $\sum_r z_r=H(p)$: expand $a h(v)=-p(U_0)\log_2 p(U_0)-p(U_1)\log_2 p(U_1)+a\log_2 a$ and cancel internal terms, using $0\log 0=0$.
+
+Use the earlier rational parity factory \cite{parity}. For integer $d\ge1$, select a parent by a fresh symbol; then read child bits by rejecting all symbols outside it. Stop at an even accepted length $2j$ with probability $a_j/A_d$ independently of accepted bits, using at each even length the rational hazard $a_j/\sum_{k=j}^d a_k$, with forced stop at $2d$. Return the parity of the accepted bits. The root is a single phase, and each parent has slots $(i,b)$, $0\le i<2d$, $b\in\{0,1\}$, giving exactly $F=1+4dP_r$ allocated phases (including unreachable slots). The update at a rejection is a self-loop; on acceptance toggle parity with the child bit, increment $i$, and on even lengths use the indicated hazard. An exit goes directly to the next root or output. The bit mean on positive parent mass is
+\[
+ B_d(v)=\frac{1}{2A_d}\sum_{j=1}^d a_j(1-(1-2v)^{2j}).
+\]
+Indeed the parity sign expectation is the product of the $2j$ individual sign expectations $1-2v$. To check its analytic approximation using only finite identities, let $x=|1-2v|$ and $S_d(x)=\sum_{j=1}^da_jx^{2j}$. With the usual endpoint convention,
+\[
+ F(x)=\tfrac12[(1+x)\ln(1+x)+(1-x)\ln(1-x)]
+      =(\ln2)(1-h(v)).
+\]
+It satisfies $F(0)=F'(0)=0$ and $F''(x)=1/(1-x^2)$ for $x<1$. Twice integrating the finite geometric remainder gives
+\[
+ 0\le F(x)-S_d(x)
+   =\int_0^x\frac{(x-u)u^{2d}}{1-u^2}\,du
+   \le x^{2d+2}(\ln2-A_d).
+\]
+For the inequality use $u=xt$ and $(1-t)/(1-x^2t^2)\le1/(1+t)$; the same bound holds at $x=1$ directly from $F(1)=\ln2$. Since $x^{2d+2}\le S_d(x)/A_d\le1$, we obtain
+\[
+ 0\le h(v)-2B_d(v)=
+ \frac{(S_d(x)/A_d)(\ln2-A_d)-(F(x)-S_d(x))}{\ln2}
+ <1/d .
+\]
+Thus $0\le B_d\le1/2$ and the endpoint values $v=0,1,1/2$ are exact. Define the layer-bit mean $\theta_r=\sum_{U:a>0}a B_{d_r}(v)$; then $|2\theta_r-z_r|\le1/d_r$. Zero-mass parents are never selected.
+
+For rational inputs the following is an exact finite-law identification, without assuming independence of ordinary waiting times. Conditional on $U$ of positive mass, let $m_b=p(U_b)$; the marked row has rejection mass $1-a$ and accepted masses $m_b=a v_b$, where $v_1=v$, $v_0=1-v$. A reader $G$ defined by the finite accepted-step recursion, with prescribed values at bit destinations, satisfies the actual harmonic equation: the accepted expectation equals $G$ by recursion, and the rejection contributes $(1-a)G$. If $W$ is the expected remaining accepted length from the same finite recursion, its accepted-step drift is one; $W/a$ has ordinary-step drift one, since a rejection returns to the same slot. Finite backward recursion also works for arbitrary prescribed continuation values depending on the accumulated count. At a root the parent probabilities are exactly the masses $a$, so the root bit law is $\operatorname{Bern}(\theta_r)$ and its work is
+\[
+ C_r(p)=1+P_r^+ L_{d_r},\qquad
+ L_d=\sum_{j=1}^d (2j)a_j/A_d
+ =\sum_{j=1}^d\frac1{2j-1}/A_d,
+\]
+where $P_r^+$ counts positive-mass parents. The factor $a$ cancels $1/a$; no division occurs at an absent parent. For $d=2^k$, $L_d\le 3+k$: the case $d=1$ is immediate, otherwise use $A_d\ge1/2$ and $\sum_{j=1}^d(2j-1)^{-1}\le1+\frac12\sum_{i=1}^{d-1}1/i\le(3+\ln d)/2$, with $\ln2<1$. The preceding harmonic and work recursions use only rational finite arithmetic for rational laws.
+
+\section{A literal block machine and its risk}
+Take rational tolerances $0<\varepsilon,\delta<1$; for general real tolerances one may use dyadic tolerances between half the requested value and the requested value. Choose powers of two $d\ge512/\varepsilon$, $N\ge2048/(\delta\varepsilon^2)$ as the least powers satisfying these conditions. Set $d_r=d\,2^{\lfloor r/16\rfloor}$ and $N_r=N\,2^{\lfloor r/16\rfloor}$. At layer $r$ execute exactly $N_r$ parity trials. A state consists of the layer, completed trial index $0\le i<N_r$, accumulator integer $0\le j\le(r+1)N_r$, and the current primitive phase. Initialize with $(r,i,j)=(0,0,0)$ and the root. When a trial returns its bit $b$, replace $j$ by $j+b$. If the block is complete, start the next layer with $i=0$ and integer $jN_{r+1}/N_r$, or output if this was the last layer. Otherwise increment $i$ and return to the same layer root. All updates are fixed functions of the slot, input, and hazard coin. At every root before trial $i$ the invariant $j\le rN_r+i$ follows by induction from the preceding layer rescaling; therefore all reachable updates are in range. Unreachable out-of-range updates may go to output zero. No vector, extra counter, or clock external to the carrier is stored.
+
+At the last exit, enter absorbing output slot $o=\lfloor dj/N_r\rfloor$, $0\le o\le Rd$. Write $J_*=\operatorname{bitlength}(n^{d/2})-1$; $d$ is even and $J_*=\lfloor d\log_2 n/2\rfloor$. The reader is $2\min(o,J_*)/d$, and zero on active states. The output is fixed, rational, and in the BOS range. The full Cartesian count is
+\[
+ S=Rd+1+\sum_{r=0}^{R-1}N_r((r+1)N_r+1)(1+4d_rP_r).
+\]
+In particular all unused parity slots and accumulators are charged. Every update consumes precisely one original iid symbol. A hazard coin, when required, is the sole randomization of that transition. The parity length is selected by hazards, not by an uncharged register.
+
+For a rational law $q$, define an ideal finite product experiment of bits $E_{ri}$, independent over all layers and trials, with $\Prb(E_{ri}=1)=\theta_r(q)$. The product distribution is not an assumption about the lengths of real trials. Given any function of the final output, extend it backwards across the finite trial/block schedule, taking the root expectation under $\operatorname{Bern}(\theta_r)$ at each step. The accepted-step and marked-row calculation above extends that root reader through the actual primitive slots. For an output indicator the resulting $G$ is in $[0,1]$ and is harmonic on reachable states, with initial value equal to the ideal product event probability $\nu_q$. Similarly add the remaining full trial work to each residual work reader; at a root the remaining work equals the sum of the $C_r(q)$ for all trials still to execute. The work $V$ is nonnegative, zero on output, and satisfies $V=\mathbf1_A+Q_qV$ on reachable states. Hence finite prefix telescoping gives
+\[
+ \sum_{j<t}u_j(q)+\mu_t(q)V=V(s_0)\le T,\quad
+ T=\sum_r N_r\{1+P_r(3+\log_2 d_r)\},
+\]
+where $u_j(q)=\mu_j(q)(A)$; the integer $T$ is independent of the law. This implies $u_t(q)\le T/t$ by absorption and nonnegativity. Harmonic conservation gives $\mu_t(q)G=G(s_0)$, so an ordinary event with the prescribed output indicator differs from $\nu_q$ by at most $u_t(q)$ (the indicators can differ from $G$ only on active slots, by at most one). This proves the ordinary finite-horizon interface solely by finite induction; no limit of work residuals or uniform bound on individual $V(s)$ is used.
+
+The ideal unrounded output is $Y=2\sum_r N_r^{-1}\sum_{i=1}^{N_r} E_{ri}$. Its mean is $b(q)=2\sum_r\theta_r(q)$, and
+\[
+ \E(Y-b(q))^2=4\sum_r \theta_r(q)(1-\theta_r(q))/N_r\le\sum_r 1/N_r\le32/N.
+\]
+This follows by expanding the finite square: distinct centered factors have product expectation zero. The dyadic block sum $\sum_{r\ge0}2^{-\lfloor r/16\rfloor}=32$ also bounds the factory error $|b(q)-H(q)|\le32/d$. The finite pointwise squared-indicator inequality gives
+\[
+ \Prb(|Y-b(q)|>\varepsilon/4)\le 512/(N\varepsilon^2)\le\delta/4.
+\]
+This statistical statement is rational when $q$ and $\varepsilon$ are rational; no entropy occurs in its event or variance. Rounding $Y$ down to the output grid changes it by less than $2/d$; clipping the rounded value at $2J_*/d$ increases its absolute error relative to any $H\in[0,\log_2n]$ by at most another $2/d$. Therefore on the good event the actual output has error at most $\varepsilon/4+36/d<\varepsilon/2$. The previous ordinary interface proves the rational guarantee; Lemma \ref{pert} and the explicit entropy shell then prove the all-real ordinary bound. There is also a direct all-real written proof: the marked masses, finite recursions, product moments, and inequalities above hold in the ordinary ordered field of real numbers for each fixed input $p$, with inverse only at positive selected masses. They prove the same risk estimate without the approximation grid, and even with confidence term $\delta/4$. The rational bridge is a useful modular certificate, not a logical necessity for the upper theorem.
+
+\begin{proposition}[A single fourth-moment budget]\label{fourth}
+The same literal machine permits the alternative choice of $N$ as the least power of two satisfying $N^2\delta\varepsilon^4\ge 2^{22}$. It retains the error guarantee and gives
+\[
+ S=O(n\varepsilon^{-5}\delta^{-1}),\qquad
+ T=O(n\varepsilon^{-2}\delta^{-1/2}(1+\log(1/\varepsilon))).
+\]
+\end{proposition}
+\begin{proof}
+In the ideal product put $Z_{ri}=2(E_{ri}-\theta_r)/N_r$; these have zero mean, $\E Z_{ri}^2\le N_r^{-2}$ and $\E Z_{ri}^4\le 4N_r^{-4}$ because $|E_{ri}-\theta_r|\le1$. In the fourth power of the sum only quadruples of one index and pairs of doubled indices survive. Hence
+\[
+ \E(Y-b)^4
+ \le4\sum_r N_r^{-3}+3\Big(\sum_r N_r^{-1}\Big)^2
+ \le 3200/N^2 .
+\]
+The last step uses $\sum_r N_r^{-1}\le32/N$ and $N_r\ge N\ge1$. The fourth-power indicator inequality gives probability at most $819200/(N^2\varepsilon^4)\le\delta/4$ at threshold $\varepsilon/4$. Every other part of the proof is unchanged. The state and work bounds of the next theorem are $O(ndN^2)$ and $O(nN(1+\log d))$ for either choice of $N$. This recovers the confidence exponent of the earlier parity edition with an exact common accumulator and without a separate deviation event for every layer.
+\end{proof}
+
+\begin{theorem}
+For the original BOS model the above rational-row machine satisfies for all real input laws $p$ and ordinary $t\ge1$,
+\[
+ \Prb_p(|\widehat H_t-H(p)|>\varepsilon)\le\delta/2+T/t.
+\]
+Its allocated states are $O(n d N^2)=O(n\varepsilon^{-5}\delta^{-2})$, and $T=O(nN(1+\log d))$. In particular $S^*(n,1/10,1/10)=\Theta(n)$ as a written theorem using the published BOS lower bound.
+\end{theorem}
+\begin{proof}
+The risk was proved above. Bound $F_r=1+4d_rP_r\le5d_rP_r$ and $((r+1)N_r+1)\le(r+2)N_r$. The layer count is at most $5ndN^2(r+2)2^{-r+3\lfloor r/16\rfloor}$, a summable envelope by grouping $r=16k+i$ ($0\le i<16$) and summing $(k+1)2^{-13k}$. The output count $Rd+1=O(nd)$ is included. For time use $1\le P_r$, $3+\log_2d_r=3+\log_2d+\lfloor r/16\rfloor$, and $P_r\le n2^{-r}$; the sum is bounded by a constant times $nN(1+\log d)$ using $(k+1)2^{-15k}$. The rational envelope also bounds the sum of active masses for real laws: for each finite prefix of length $K$, approximate $p$ by rationals of arbitrarily fine denominator and apply Lemma \ref{pert} to each prefix mass; $\sum_{j<K}u_j(p)\le T+KT\TV(p,q)$, so $\sum_{j<K}u_j(p)\le T$. This uses only the Archimedean property, not continuity of the work potential. Finally BOS \cite{bos}, Theorem 2 and Section V-A, gives $S^*(n,\varepsilon,\delta)\ge n(1-2\sqrt{\varepsilon\ln2})$ for the relevant $\delta<1/2$ and $\varepsilon<1/(4\ln2)$. At $1/10$ the coefficient is strictly positive. Taking $\limsup_t$ first, then $\sup_p$, proves the fixed-tolerance order.
+\end{proof}
+
+\section{Formation, adversarial checks, and boundaries}
+All hazards are ratios of finite rational sums with a common denominator dividing $(2d_r)!$ of bit length $O(d_r\log d_r)$. State identifiers, dyadic multipliers and the output clipping integer are formed by integer arithmetic; a fully enumerated transition table costs $O(nS)$ rows, with at most two nonzero successors per row (integer/rational bit costs in addition). Formation is polynomial in $n,d,N$ for this explicit representation: $d_r\le d\,2^{R/16}$, $N_r\le N\,2^{R/16}$, and the clipping integer uses a number with $O(d\log n)$ bits. No linear formation-time claim is made. Neither the rational approximation grid nor the analytic polynomials appear in the machine. Rational row coins are allowed exactly by BOS; implementing them with fair bits only would require separate costing and is not assumed.
+
+For a deterministic input distribution every selected child is deterministic, every accepted even parity is zero, and every absorbing reader is exactly zero. For a fair child the parity probability is exactly $1/2$ at every even length. With $n=3$ and input $(1,0,0)$ the padded parent of zero mass cannot be selected; the next layer receives a deterministic child, so the same zero output obtains without a zero denominator. At a nontrivial $d=1$, the parity mean is $2v(1-v)$, e.g.\ $3/8$ at $v=1/4$, and work is exactly two accepted symbols. This tests the hazard and the sign convention. A common failure would be to use equal precision/sample counts with the same per-layer absolute error over arbitrarily many layers, or to transfer a rational pointwise limit without uniform work or slack; the dyadic schedule, finite global variance and Lemma \ref{pert} avoid those steps. The work residual need not converge uniformly (see the earlier frozen manuscript \cite{freeze}); the bound charges active mass instead.
+
+The reverse hierarchy, parity factory and finite harmonic/work recursions are inherited constructions \cite{hierarchy,parity}. The preceding weighted-transfer edition introduced the block variance argument and the active-mass perturbation lemma. The positive-reader certificate, concrete grid coupling, finite scalar remainder and global fourth-moment option are extensions here. For fixed tolerances the second-moment route needs neither freezing, coupon collection, positive quadrature formation, stopped-law resolvent continuity nor layerwise union bounds. The fourth-moment option improves confidence dependence; the earlier frozen quadrature and Hoeffding alternatives retain better joint envelopes. The new supplementary functional and decision-profile theorems use the same local acquisition mechanism but make no claim to a full kernel certificate or exhaustive priority comparison.
+
+\section{Finite integration, exact output arithmetic, and a smaller real bridge}
+Let $L=N_{R-1}$, and for a complete word $w=(e_{ri})$ in the actual fixed order of the stages define
+\[
+ F(w)=\sum_{r,i}(L/N_r)e_{ri}.
+\]
+Each $N_r$ divides $L$. The register entering layer $r$ equals
+$N_r\sum_{s<r,i}e_{si}/N_s$. After $i$ trials it equals that integer plus the sum of the first $i$ bits. This is at most $rN_r+i$, so the bounded-index default is never taken on any word of the scheduled length. Multiplying by $N_{r+1}/N_r$ gives the next incoming value, without rounding. At the final exit the index is exactly $\lfloor d F(w)/L\rfloor\le Rd$. This identity is now checked for the entire actual stage list in \texttt{FiniteFullBlockWord}, not only for isolated layers.
+
+For an exact centered integer-scale score put $c_{ri}=dL/N_r$, $Z_{ri}=2c_{ri}e_{ri}-\E(2c_{ri}e_{ri})$, and $Z=\sum Z_{ri}$. The finite law of a bit taking scores $0,2c$ has centered second moment at most $c^2$: expanding its squared distance to $c$ gives
+$\E(X-\E X)^2=c^2-(\E X-c)^2$. This identity holds over any ordered field, requires no inverse or normalization of signed weights, and is verified in \texttt{FiniteSignedBitScores} in a small ordered-algebra interface. Consequently
+\[
+ \E Z=0,\qquad
+ \E Z^2\le d^2 L^2\sum_r 1/N_r\le32d^2 L^2/N.
+\]
+Distinct stages are independent only in the ideal finite product law constructed by the harmonic reader; independence of ordinary holding times is not used. The output comparison can also be expressed without absolute values in the decoder. For any integers $\ell\le J_*,u$, the decoder index belongs to $[\ell,u]$ whenever its unclipped index has the required interval margins. If the clipped index is less than $\ell>0$, then $dF<\ell L$; if it is greater than $u$, necessarily $u<J_*$ and $dF\ge(u+1)L$. Thus for a scaled mean $m=\E(2dF)$ and $h\ge0$, the sufficient scalar hypotheses
+\[
+ \ell>0\Rightarrow 2L\ell+h\le m,\qquad
+ u<J_*\Rightarrow m+h\le 2L(u+1)
+\]
+imply $h^2{\bf1}_{\rm bad}\le(2dF-m)^2$ for every complete word. The upper and lower integer implications, the squared-error implication, and the natural embedding monotonicity have separate kernel certificates; the complete actual-law integration remains written at this edition. The explicit rational mean and variance computations above replace hypotheses of centered moments or terminal risk. Using the already derived harmonic comparison and work bound gives
+\[
+ \rho t\,\Prb_q(\text{ordinary bad event at }t)
+ \le t\,32d^2L^2/N+\rho T,\qquad
+ \rho=(dL\varepsilon/4)^2
+\]
+for the event of a decoder error larger than $\varepsilon/2$ against $H(q)$: in this formula $Z/(dL)=Y-b(q)$, and the previous bias, rounding and clipping estimates imply the pointwise squared-indicator bound at deviation $\varepsilon/4$. Equivalently, the finite ideal bad-event mass is at most $512/(N\varepsilon^2)$ and the unfinished mass adds at most $T/t$. The use of $H(q)$ to specify the subset of bad states does not require the reader or transition to know it. One may alternatively specify the rational interval of indices surrounding the rational surrogate $b(q)$ and use the explicit analytic bias margin; neither construction requires a probability law of signed weights.
+
+There is an even smaller qualitative real bridge for \emph{uniform finite-horizon} rational bounds. Fix the finite machine, $p$ real, and $t$ finite. Approximate $p$ by rational vectors $q_j$ using the floor grid in Section 2, with denominators tending to infinity. For every fixed subset $D$ of states, $\mu_t(q_j)(D)\to\mu_t(p)(D)$: the entries of $\mu_0 Q_q^t$ are finite polynomials, or the elementary telescoping estimate gives $t\TV(p,q_j)\to0$. By the scalar entropy approximation of Section 2, $H(q_j)\to H(p)$. For the fixed strict-error set $D_p=\{s:|\widehat H(s)-H(p)|>\varepsilon\}$, finiteness of the state space implies that it is empty or has a strictly positive minimum excess over $\varepsilon$. Thus $D_p\subseteq D_{q_j}$ for all sufficiently large $j$. Any rational bound $\mu_t(q)(D_q)\le b_t$ uniform over $q$ yields $\mu_t(p)(D_p)\le b_t$ by this fixed-horizon limit. The bound is valid for each $t$, and only then is the $\limsup_t$ taken. The same polynomial argument transfers each finite sum of active masses bounded by $T$. It needs neither a uniform-in-time modulus nor a real law for the conditional collector. It would be invalid to interchange the rational approximation with a merely pointwise asymptotic guarantee having law-dependent cutoffs. The quantitative active-mass inequality remains useful for a fixed explicit grid that works at all horizons. Neither density argument is asserted to be a new checked Real instance.
+
+\section{Eliminating the logarithmic work of the parity construction}
+\label{weightednew}
+The preceding parity estimator chooses a bounded binary output. Its expected accepted length grows logarithmically with the truncation. Here we retain the parity information but change the output representation and charge all register overflows. We prove a new alternative for the same BOS contract. The earlier smaller state envelopes using resolvent quadrature remain preserved. The improvement here is to the elementary explicit length-counter construction and its joint work envelope.
+
+\begin{lemma}[Cost--moment reweighting]
+Suppose a finite family of primitive scores $U_j\in[0,1]$ costs at most $\lambda_j\ge1$ observations in expectation, with nonnegative rational coefficients $a_j$ whose sum is at most one. For an integer $k\ge2$ choose integer powers of two $w_j$ with $w_j\le\lambda_j^{1/k}<2w_j$ (when lengths are integers these can be formed by integer comparisons). Choose index $j$ with probability $a_j/w_j$ and otherwise emit zero. At an index emit $w_jU_j$. Its expectation is $\sum a_j\E U_j$, its additional expected work is at most $2\sum a_j\lambda_j^{(k-1)/k}$, and its $k$th moment is at most $\sum a_j\lambda_j^{(k-1)/k}$. The selecting step is charged separately. This does not require computing the primitive expectations.
+\end{lemma}
+\begin{proof}
+Sum the conditional expectations and costs, using $1/w_j<2\lambda_j^{-1/k}$ and $w_j^{k-1}\le\lambda_j^{(k-1)/k}$. All probabilities sum to at most one. For comparison, within the single-term importance architecture with fixed positive lengths, $U_j\equiv1$, index probability $q_j>0$ for $a_j>0$ and exact per-index score $a_j/q_j$, H\"older's inequality gives
+\[
+ \left(\sum_j a_j\lambda_j^{(k-1)/k}\right)^k
+ \le\left(\sum_j q_j\lambda_j\right)^{k-1}
+       \sum_j a_j^k/q_j^{k-1}.
+\]
+Hence this summability condition is also necessary for simultaneously bounded cost and $k$th moment in that architecture for all finite truncations. This last assertion is not a lower bound on every possible estimator. Importance weighting and H\"older's inequality are classical; the next construction concerns their explicit finite-state composition with the Shannon hierarchy.
+\end{proof}
+
+\begin{theorem}[Weighted parity with bounded ordinary mean work]
+For the original BOS model, $n\ge2$ and $0<\varepsilon,\delta<1$, there is a fixed rational-row absorbing machine with
+\[
+ S=O(n\varepsilon^{-5}\delta^{-1}),\qquad
+ T=O(n\varepsilon^{-2}\delta^{-1/2})
+\]
+such that for every real input law and integer $t\ge1$,
+$\Prb_p(|\widehat H_t-H(p)|>\varepsilon)\le\delta/4+T/t$.
+The bound $T$ is uniform mean ordinary absorption work; it is not a high-probability logarithmic-confidence stopping time. The entire machine, including the decoder, is fixed before sampling. The theorem is a written alternative, not a checked theorem about the earlier binary-emission Lean program.
+\end{theorem}
+\begin{proof}
+Take rational tolerances, or dyadic tolerances between half the requested value and the requested value. Keep the same balanced padded hierarchy. Let $d$ be the least power of two at least $512/\varepsilon$, and $N$ the least power of two with
+$N^2\delta\varepsilon^4\ge2^{33}$.
+Use $d_r=d2^{\lfloor r/16\rfloor}$ and $N_r=N2^{\lfloor r/16\rfloor}$.
+Write $w_j=2^{\lfloor\log_{16}j\rfloor}$, so $w_j\le j^{1/4}<2w_j$, and put $b_j=a_j/w_j$ for $1\le j\le d_r$, with the same $a_j$ as before.
+
+At a trial root, the selecting input identifies its parent. With private rational probability $\sum b_j$ enter the corresponding parity collector; otherwise return integer zero immediately. In the collector the conditional length law is proportional to the $b_j$, realized by the finite rational suffix hazards. Rejected observations leave the state unchanged. At the even accepted length $2j$ selected by the hazard, emit $w_j$ times the parity bit. The emitted integer is a deterministic function of the length and parity already present in the primitive state; no extra persistent weight or selected-length register is needed. The forced exit is at length $2d_r$. The root coin and each accepted-stop coin are used in different ordinary transitions, each of which consumes one fresh input. Conditional on a positive-mass parent of child probability $v$ and $x=1-2v$, the unconditional output $X$ of this trial (including the root zero branch) has mean
+\[
+ \E X=\tfrac12\sum_{j\le d_r}a_j(1-x^{2j})\le\tfrac12\ln2<1/2.
+\]
+The mean accepted work, including the zero branch, is
+\[
+ \sum_{j\le d_r}2j b_j\le2\sum_{j\ge1}j^{-5/4}\le10.
+\]
+Here $a_j\le1/(2j^2)$ and $2j a_j\le1/j$; the series bound uses the decreasing-function integral comparison. Moreover $\E X^2\le\tfrac12\sum j^{-7/4}<2$ and $\E X^4\le\tfrac12\sum j^{-5/4}\le5/2$. These bounds remain valid after averaging over selected parents. Zero parents cannot be selected with positive probability. Conditional ordinary collection work is the accepted work divided by parent mass, so the selecting probability cancels that inverse. The mean ordinary trial work is at most $1+10P_r$.
+
+First analyze the full ideal independent product of the integer emissions, with $N_r$ emissions per layer, and with no cap. Define the raw sum $Y=\sum_{r,i}X_{ri}/N_r$ and its mean $\mu$. Each stage is centered after subtracting its own mean. For the centered increments $Z_{ri}=(X_{ri}-\E X_{ri})/N_r$,
+\[
+ \sum \E Z_{ri}^2\le64/N,\qquad
+ \sum \E Z_{ri}^4\le1280/N^3 .
+\]
+Indeed $\E(X-\E X)^4\le8(\E X^4+(\E X)^4)\le40$; sum using $\sum_r1/N_r\le32/N$ and $N_r\ge N$. Expansion of the fourth power gives
+\[
+ \E\left(\sum Z_{ri}\right)^4\le13568/N^2.
+\]
+The same bound controls the maximum of the absolute centered \emph{prefix sums}. Partition the event of exceeding $a$ according to its first crossing prefix. Conditional on that prefix, the remaining centered increments have mean zero, so by convexity of the fourth power the conditional fourth moment of the final sum is at least the fourth power of the prefix. Sum over the disjoint first-crossing events. Thus the probability that any centered prefix exceeds $\varepsilon/16$ in absolute value is at most
+$13568\cdot16^4/(N^2\varepsilon^4)\le\delta/4$.
+This is a finite product argument, not an ordinary-clock martingale assertion.
+
+The actual machine stores the exact partial raw sum in denominator $N_r$ at layer $r$. It allocates registers $0,\ldots,(r+1)N_r$ as before. On an integer emission $x$ it increments the register by $x$, but if that would exceed the allocated range it enters an absorbing output zero. On every good ideal prefix the raw partial sum has mean at most $(r+1)/2$ and differs from it by at most $\varepsilon/16$, so the cap is never taken. At layer boundaries divisibility gives exact rescaling; all good words finish at index $\lfloor dY\rfloor\le Rd$. On bad histories the cap is a real transition and is included in the allocated-state and risk calculations. This step is essential: a naive register sized for every uncapped weighted sum would be larger. No assertion that the overflow-free identity holds on bad ideal words is made.
+
+Use a rational scale to form the final reader, independent of the input law. Let $m=\lceil128R/\varepsilon\rceil$ and let $G$ be the least power of two at least $128R/\varepsilon$. Put $\alpha=\lfloor 2G/A_m\rfloor/G=u/G$. Then $1<\alpha\le4$ and
+\[
+ |\alpha-2/\ln2|\le8/(2m+1)+1/G\le5\varepsilon/(128R).
+\]
+Since $\mu\le R/2$ and $0\le H(p)-(2/\ln2)\mu\le\sum_r1/d_r\le32/d$ by the scalar finite remainder above, the normalization contributes at most $5\varepsilon/256$. For each output index $o$ read $\alpha\min(o,J)/d$, with $J$ the largest integer $j\le Rd$ satisfying $2^{uj}\le n^{Gd}$. This is precisely $\lfloor d\log_2 n/\alpha\rfloor$ (the upper bound $Rd$ does not truncate it). All readers lie in the BOS range; active readers are zero. Rounding down to the grid contributes less than $4/d$, and clipping adds at most another $4/d$ to error relative to a target in the permitted range. On the good event the resulting error is at most
+\[
+ 4(\varepsilon/16)+40/d+5\varepsilon/256<\varepsilon/2.
+\]
+The terminal failure mass is therefore at most $\delta/4$ even when the cap is included.
+
+To identify this terminal law with the actual machine, extend any terminal indicator backwards through the finite sequence of trial roots and collectors. The continuation at a return is determined by the emitted integer and capped register map; the zero branch has the corresponding immediate continuation. At positive parent mass, finite accepted-step expectation preserves the reader after rejection; averaging over the selecting symbol and root coin gives the specified root law. The same recursion for work uses conditional expected remaining work of the subsequent branches plus remaining accepted work divided by the positive parent mass. It is nonnegative, has unit ordinary drift on reachable active slots, and is zero on outputs. Starting work is at most
+\[
+ T=\sum_r N_r(1+10P_r).
+\]
+This follows by induction from the last trial backwards since every root has the uniform per-trial envelope and early exit only eliminates future work. Thus finite telescoping and monotone survival give $\Prb_p(A_t)\le T/t$ and the ordinary bad-event mass is bounded by the terminal bad-event mass plus $T/t$. Every step of this proof can be carried out directly over the real field for each fixed input law; alternatively derive it for rational laws and apply the finite-horizon density bridge. No extra sample oracle, free clock, stationary distribution limit, or uniform conditional waiting-time bound is used.
+
+The exact allocated carrier is bounded by the same
+$Rd+1+\sum_r N_r((r+1)N_r+1)(1+4d_rP_r)$,
+because the selecting root coin, return weight, cap and terminal scaling change maps, not persistent state fields. The earlier geometric state bound gives $O(ndN^2)$. Also $P_r\le n2^{-r}$ and $\sum_r 2^{-r+\lfloor r/16\rfloor}<\infty$ give $T=O(nN)$. These prove the asserted orders. Formation remains polynomial in the explicitly allocated table and $n,d,N$: the denominators of the $b_j$ divide $(2d_r)!$ times a power of two of size at most $d_r$, and the normalization $A_m$ has polynomial bit length before conversion to $u/G$. Exact integer powers used to form $J$ have bit length at most a polynomial in $R,G,d,\log n$. No irrational row coin or uncharged exact-real preprocessing is required.
+\end{proof}
+
+The bounded-bit restriction is a real obstruction to the same constant expected accepted work for a local mean factory. Suppose a finite absorbing binary-input factory with fixed rows, output in $[0,1]$, and terminal expected score $g(v)$ approximates $h(v)/2$ within $\eta$ uniformly. If its expected accepted work at $v=0$ is $T_0<\infty$, the active-mass coupling gives $|g(v)-g(0)|\le vT_0$: apply the finite prefix bound to the bounded score and take terminal limits (assuming absorption under both laws). At $v=\eta$ and $0<\eta<1/2$,
+\[
+ T_0\ge \tfrac12\log_2(1/\eta)-2 .
+\]
+Indeed $h(\eta)\ge\eta\log_2(1/\eta)$ and the two mean approximations cost at most $2\eta$. The earlier logarithmic-work bit factory is therefore of the correct local order under this bounded-output, uniform-mean-approximation criterion. The new weighted factory escapes the hypothesis: its maximum emitted integer grows with truncation, while its fourth moment is uniformly bounded and its literal global register is capped with a proved failure budget. This is not a lower bound on general BOS high-probability entropy estimators. In particular it does not conflict with the more efficient quadrature state representation or any estimator with a different local output contract.
+
+For fixed tolerances the new upper theorem again gives $O(n)$ states and mean ordinary work $O(n)$, which combines with the original BOS lower bound for the candidate fixed-tolerance order. It also removes a logarithmic precision factor from the earlier elementary fourth-moment parity route. No optimal joint state or work order in $(n,\varepsilon,\delta)$ is claimed.
+
+\section{Traceability and remaining proof obligations}
+The finite Lean sources reuse the repository's existing normalized finite list-law calculus. The accompanying receipt gives exact source and compiled artifact hashes and successful kernel declarations, including:
+\begin{itemize}
+\item \texttt{FiniteActivePerturbation}: \texttt{coupled\_rows}, \texttt{prefix\_bound}, \texttt{coupled\_prefix\_bound}, \texttt{coupled\_risk\_transfer}. These are positive-reader inequalities for normalized nonnegative laws. No probability-library or signed-norm import is needed.
+\item \texttt{FiniteActiveBlock}: the two grid marginals, exact mismatch, \texttt{grid\_risk\_transfer}, \texttt{intervalBad\_inclusion}, \texttt{absorption\_budget}, \texttt{ordinary\_event\_upper}. The grid atoms are supplied as common and excess weights; their marginals and mismatch mass are derived. Real floor arithmetic and its embedding remain separate from this generic certificate.
+\item \texttt{FiniteParityBlockCompiler}: literal serial state space, exact \texttt{blockMachine\_count}, \texttt{serial\_absorbing}, register and rescaling bounds. The program accepts fixed normalized hazard and output data; it does not establish that the hazard values approximate entropy.
+\item \texttt{FiniteSerialHarmonic}: \texttt{headLaw\_expectation}, \texttt{serial\_harmonic}, \texttt{serial\_horizon\_harmonic}, \texttt{compiledSerial\_row}, \texttt{compiledSerial\_harmonic}. The recursion constructs a harmonic reader through all serial stages and relates it to the actual compiled finite-state law; there is no supplied terminal-risk premise.
+\item \texttt{FiniteParentCancellation}, \texttt{FiniteSerialWork}, and \texttt{FiniteCompiledSerialBudget}: exact grouping of the selecting law, construction of the work potential, vanishing mass of impossible collection states, and the compiled ordinary-work and absorption bounds.
+\item \texttt{FiniteSerialIdeal}, \texttt{FiniteProductMoments}, and \texttt{FiniteSerialMomentBridge}: the normalized stage-bit laws, finite product of these laws, equality of output expectations under the actual deterministic finish maps, additive centered second moment, and the compiled ordinary-time event bound in terms of that moment. The last theorem has explicit hypotheses for the pointwise decoder comparison and the centering of increments.
+\item \texttt{FiniteLengthHazards}: the length table is formed from nonnegative weights by normalized suffix ratios. The first weight is nonzero, the specific Shannon weights are constructed in the rational instance, and the weighted work and reader recurrences are checked. The bridge from these recurrences to the scalar entropy and logarithmic-work estimates is still a written argument.
+\item \texttt{FiniteCompiledPerturbation}: the coupling and grid bound on the actual compiled prefix, using its proved uniform-work budget. Input independence on inactive rows suffices; no equality of finite lists of atoms or injectivity of redundant allocated encodings is assumed.
+\item \texttt{FiniteDyadicRegister} and \texttt{FiniteFullBlockWord}: the exact layer arithmetic, divisibility, complete-word common numerator and final floor index with its literal range bound.
+\item \texttt{FiniteSignedBitScores} and \texttt{FiniteDecoderGap}: scalar centered binary scores, variance envelope, monotone natural embedding and the integer gap implication for a clipped decoder, in a small ordered-algebra interface. These generic results do not depend on Real or Rat normalization. Their concrete specialization and the final composed finite-law inequality still require a successful kernel integration.
+\end{itemize}
+
+The work construction avoids even an explicit reachable-state restriction. For a stage with selected parent of mass zero, set the scaled collection work to zero and let $D(s)=1$ on that collection slot, zero on all other slots. Such a slot never changes under the input law. At a selection root the expected value of $D$ is zero, because selection is weighted by the same parent masses used in collection. Hence $QD=D$ everywhere and $D(s_0)=0$. Write $C={\bf1}_A-D$. At a positive parent the conditional residual accepted work is divided by the parent mass; at a zero parent use zero. Add the expected work of all later trials to this value. At a root take one plus the expectation of the collection value. This defines a nonnegative $V$ satisfying $V=C+QV$ on every allocated state, including impossible collection slots. Finite telescoping and $\mu_t D=0$ give the exact identity
+\[
+ \sum_{j<t}\mu_j(A)+\mu_t V=V(s_0).
+\]
+The parent mass cancels its inverse in $V(s_0)$, so the upper envelope is the sum of one selecting observation plus the number of allocated parents times the accepted-work value, over the fixed list of trials. Absorption gives $t\mu_t(A)\le V(s_0)$. A pointwise unit-drift identity with cost $\mathbf{1}_A$ at an unreachable zero-mass parent would be false; the additional conserved reader is essential to this version of the argument.
+
+For the finite moment comparison, form the product law of the stage bits, whose parameters are determined by the input law and the fixed hazards, independently of the current accumulator. It is not a product of the ordinary waiting times. A word $w$ has an exact terminal index $r(w)$ obtained by executing all fixed register maps. If $Z_i(w_i)$ are centered increments, $Z=\sum_i Z_i$, $D_{\rm bad}$ is a terminal error indicator and $\rho\ge0$ satisfies
+\[
+ \rho D_{\rm bad}(r(w))\le Z(w)^2\quad\text{for every stage word},
+\]
+the finite moment identity and the compiled event comparison give
+\[
+ \rho\,\Prb_p(\text{ordinary error at }t)
+ \le \sum_i \E Z_i^2 + \rho\,\mu_t(A).
+\]
+This inequality has been checked at the generic finite-weight interface, together with the separate bound on $\mu_t(A)$, without supplying a terminal error probability. The exact complete-word arithmetic, generic binary score centering, variance and decoder gap have now also passed the kernel, at the exact hashes in the accompanying receipt. Their specialization and composition with the actual scheduled stage laws into a single Shannon risk theorem have not passed. The scalar parity/entropy bias and numerical envelopes are derived in the written proof; the real ordered-field instance, logarithm estimates and final quantifier adapter are still unverified in Lean. In particular \texttt{Rat} is not \texttt{Real}. The weighted-emission/cap program of Section \ref{weightednew} is new written mathematics and is not the earlier certified binary-emission machine. The separate decision-profile supplement is written only. D7 reviewed the earlier unweighted proof within the declared shared-contribution scope, not this full new edition; no external independent closure is asserted.
+
+\section{Multiclass decision profiles without reconstructing the input laws}
+Let $K\ge2$ be fixed and write $d_*=K-1$. The iid input is a labelled category $(a,i)\in[K]\times[n]$ with probability $p_i^a/K$, each $p^a$ being a probability vector. Put $m_i=K^{-1}\sum_a p_i^a$ and, for $m_i>0$, $z_{ia}=p_i^a/(Km_i)$. The posterior law $\nu=\sum_{m_i>0}m_i\delta_{z_i}$ on the simplex $\Delta_K$ has barycenter $u=(1/K,\ldots,1/K)$. Use the metric
+\[
+ \mathcal D(\nu,\eta)=\sup_{\operatorname{Lip}_1(f)\le1}
+ \left|\int f\,d\nu-\int f\,d\eta\right|,
+\]
+where the Lipschitz constant is for the $\ell_1$ metric. A machine has one fixed probability-law reader per allocated state; risk is the probability that its reader is farther than $\epsilon$ from $\nu$. This is a profile estimation problem, not recovery of each named category's posterior or its optimal action.
+
+\begin{theorem}[Finite multiclass profile estimation]
+For $0<\epsilon<1$ and $0<\delta<1/2$ there is a deterministic homogeneous finite-state machine with balanced readers (each barycenter is exactly $u$), ordinary-time risk at most $\delta/4+T/t$, and
+\[
+ S\le n\,2^{O_K(\epsilon^{-d_*})}
+       \operatorname{poly}_K(\epsilon^{-1},\delta^{-1}),\qquad
+ T\le O_K(n)\operatorname{poly}_K(\epsilon^{-1},\delta^{-1}).
+\]
+Here $T$ bounds mean completion time. For fixed $K,\delta$, sufficiently small $\epsilon$, and $n\ge C_K\epsilon^{-d_*}$ for a sufficiently large constant $C_K$, the optimal number of memory bits under the asymptotic risk criterion satisfies
+\[
+ \log_2 S^*_{\rm profile}(n,\epsilon,\delta,K)
+   =\Theta_{K,\delta}(\log_2 n+\epsilon^{-(K-1)}).
+\]
+The lower bound holds also for randomized homogeneous machines with fixed readers.
+\end{theorem}
+\begin{proof}
+Set $k=\lceil64K/\epsilon^2\rceil$, $L=\lceil64d_*/\epsilon\rceil$,
+$G=(L+1)^{d_*}$, $M=G$, and $N=\lceil GM^2/\delta\rceil$.
+One trial selects a category from a fresh labelled input, then collects $k$ further labels from that category. At positive mass $m_i$ the collected labels have iid law $z_i$ by the finite acceptance recursion. For their empirical frequency vector $Z$,
+$\E\|Z-z_i\|_1\le\sqrt{K/k}\le\epsilon/8$, by Cauchy--Schwarz and the sum of the coordinate variances. The category selection costs one input; conditional collection has mean $k/m_i$, so the unconditional trial work is $1+k\#\{i:m_i>0\}\le1+nk$. A zero-mass category cannot be selected.
+
+Round the first $d_*$ coordinates of $Z$ down to multiples of $1/L$, and set the last to the residual. The $\ell_1$ error is at most $2d_*/L\le\epsilon/32$. Enumerate the full cube grid in $d_*$ dimensions in a reflected serpentine order: enumerate each successive slice in the opposite order to the preceding one. Inductively successive points differ in one coordinate by $1/L$. Associate to a cube point $x$ the representative
+\[
+ P(x)=(x/v,1-\textstyle\sum_j x_j/v),\qquad
+ v=\max(1,\textstyle\sum_j x_j).
+\]
+Valid simplex chart points are unchanged. The first $d_*$ coordinates of $P$ are $2$-Lipschitz in $\ell_1$ (use the triangle inequality and
+$|\max(1,\sum x_j)-\max(1,\sum y_j)|\le\|x-y\|_1$);
+the residual adds at most the same error. Thus the ordered representatives $v_1,\ldots,v_G$ have total successive path length at most $4(G-1)/L$.
+Let $\pi$ denote the rounded trial law on grid indices, also viewed as the law of the corresponding representatives. The preceding direct coupling gives $\mathcal D(\nu,\pi)\le5\epsilon/32$.
+
+For each prefix $j=1,\ldots,G-1$, repeat the trial $N$ times and count the event that the index is at most $j$. Its empirical mean $\widehat F_j$ estimates the true cumulative mass $F_j$. Variance at most $1/(4N)$, Chebyshev at tolerance $1/M$ and a union bound give simultaneous success probability at least $1-GM^2/(4N)\ge1-\delta/4$. The finite product law of completed trial bits is justified by the same selection/acceptance reader recursion as above, not by independence of their durations. Store the nondecreasing prefix integers
+\[
+ c_0=0,\quad c_j=\max(c_{j-1},\lfloor M\widehat F_j\rfloor),
+ \quad c_G=M.
+\]
+Since the true cumulative masses are nondecreasing, on the good event
+$|c_j/M-F_j|\le2/M$ at every index. Form $\eta$ with masses $(c_j-c_{j-1})/M$ at $v_j$. Summation by parts for any $1$-Lipschitz $f$ shows
+\[
+ \mathcal D(\pi,\eta)\le (2/M)\sum_{j<G}\|v_{j+1}-v_j\|_1
+ \le 8/L\le\epsilon/8 .
+\]
+In particular $\mathcal D(\nu,\eta)\le9\epsilon/32$.
+
+Repair the barycenter exactly. Write $b=\int z\,d\eta(z)$,
+$s_a=(b_a-u_a)_+$, $d_a=(u_a-b_a)_+$, and $s=\sum_a s_a=\sum_a d_a$.
+If $s=0$ no repair is needed. Otherwise construct a stochastic matrix $R$:
+a surplus row $a$ retains $1-s_a/b_a$ on its own label and sends
+$(s_a/b_a)d_c/s$ to each deficit label $c$; all other rows are identity rows.
+Then $bR=u$. Push $\eta$ forward under $z\mapsto zR$ to obtain $\eta'$.
+The explicit coupling costs at most
+\[
+ \int\|zR-z\|_1\,d\eta(z)\le2s=\|b-u\|_1\le\mathcal D(\eta,\nu),
+\]
+the last inequality following from the linear test whose coefficients are signs of $b-u$. Hence $\mathcal D(\nu,\eta')\le9\epsilon/16<\epsilon$.
+All this arithmetic depends only on the finite terminal code, not on the unknown input laws: $\eta'$ is its fixed rational reader.
+
+The machine stores the current cumulative prefix of integers in $0,\ldots,M$.
+There are $\binom{M+j}{j}\le2^{M+j}$ such nondecreasing words of length $j$.
+Trial and success counters need at most $N(N+1)$ slots, and each trial has
+at most $1+n\binom{k+K-1}{K}$ phases: selecting plus the collection vectors of nonnegative integer label counts of total less than $k$. The latter count follows by adding a slack coordinate and counting weak compositions of $k-1$.
+Thus one explicit allocated-state bound, including final readers, is
+\[
+ 2^{M+G}\left[1+(G-1)N(N+1)
+ \left(1+n\binom{k+K-1}{K}\right)\right].
+\]
+Transitions are deterministic; a completed code absorbs. Active states may read $\delta_u$.
+The work bound is $T=(G-1)N(1+nk)$ and Markov's inequality bounds unfinished mass by $T/t$. This proves both asserted resource bounds and ordinary-time risk. Explicit formation costs include $O(KnS)$ transition rows and at most $O(GK)$ rational reader coordinates per output; summation and the fixed repair require polynomial bit cost in $G,K,\log L,\log M$ per output. There is no uncharged online decoder or input-law calculation.
+
+For the alphabet lower bound, take $p^1=p$ and all other $p^a=u_n$ uniform on $[n]$. A randomized transition fed one ordinary draw from $p$ simulates the labelled input by drawing a uniform label; for label one use that draw, and otherwise draw a uniform category privately. No additional persistent states are used. The $1$-Lipschitz test $|z_1-z_2|$ has mean $2\TV(p,u_n)/K$.
+An accurate profile reader therefore distinguishes uniformity from $\TV(p,u_n)>1/4$ at threshold $\epsilon$ if $\epsilon<1/(4K)$.
+The randomized uniformity lower bound of BOS \cite{bosuniform} at fixed gap and confidence gives $S=\Omega(n)$; the asymptotic risk criterion also implies its average-risk bound.
+
+For the precision lower bound choose $h=16\epsilon$ and $a=1/(8Kd_*)$.
+Use a box of offsets from $u$: its first $d_*$ coordinates belong to
+$[a/2,a]\times[-a/2,a/2]^{d_*-1}$, the last coordinate being the negative sum. Place grid centers with spacing $4h$ and margins $h/2$ in this box. For sufficiently small $\epsilon$ there are $m=\Theta_K(\epsilon^{-d_*})$ centers.
+At each center take two alternatives displaced by $\pm h/2$ along the first chart coordinate (adjust the last coordinate), and take their reflections about $u$.
+All points lie in the simplex and distinct alternatives are at least $h$ apart in $\ell_1$.
+For each binary word of length $m$, choose one alternative and its reflection per center, giving each point mass $1/(2m)$. The barycenter is $u$. This law is realizable by $p_i^a=K w_i z_{ia}$ on $2m$ categories, adding zero-mass categories if needed.
+For words differing at $b$ positions, assign values $h/2$ on the first word's two points and $-h/2$ on the second word's points at differing centers, and zero on common points. This test extends to a $1$-Lipschitz function on the simplex by taking the minimum of assigned value plus distance. Its integral difference is $hb/m$.
+A greedy binary packing of minimum Hamming distance greater than $m/4$ has size at least $\exp(cm)$ for an absolute $c>0$: the deleted ball of radius $\lfloor m/4\rfloor$ has size at most $(4/3^{3/4})^m<2^m$ by the binomial theorem with weight $1/3$. Distances between the corresponding laws exceed $4\epsilon$. Their radius-$\epsilon$ balls are disjoint. Each law must have at least one successful reader if risk is bounded below one, so even randomized machines need at least $\exp(cm)$ states. Taking the maximum of the two lower bounds and using the upper bound proves the bit order in the stated regime.
+\end{proof}
+For losses $\ell(a,b)\in[0,1]$ indexed by available actions $b$, the optimal Bayes risk under any specified prior $r$ on labels equals
+$K\int\inf_b\sum_a r_a z_a\ell(a,b)\,d\nu(z)$.
+This test is $K\max_a r_a$-Lipschitz, including with an arbitrary nonempty action set. Thus the same good profile event controls every such decision risk to error $K\epsilon$ (to $\epsilon$ under uniform prior). Balanced readers preserve the meaning of the prior. The lower bound is for the full Lipschitz profile metric, not for estimating Bayes risks alone.
+
+The posterior-law representation is classical (Blackwell measures; see \cite{nasser}), and the grid/path rounding and metric entropy of laws are closely related to the construction in \cite[Appendix A]{bsv}. The present written result accounts for learning from iid labelled observations using a literal finite-state machine, its work and balanced fixed readers. Neither priority over all related finite-memory estimation work nor a Lean certificate for this multiclass theorem is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{bosuniform} T. Berg, O. Ordentlich, O. Shayevitz, On the Memory Complexity of Uniformity Testing, Proceedings of COLT, PMLR 178 (2022).
+\bibitem{nasser} R. Nasser, Topological Structures on DMC Spaces, arXiv:1701.04467; Entropy 20(5), 343 (2018), DOI 10.3390/e20050343.
+\bibitem{bsv} M. Boedihardjo, T. Strohmer, R. Vershynin, Metric geometry of the privacy-utility tradeoff, arXiv:2405.00329v2, Appendix A, Lemma A.1.
+\bibitem{bos} T. Berg, O. Ordentlich, O. Shayevitz, Memory Complexity of Estimating Entropy and Mutual Information, IEEE Trans. Information Theory 71(5), 3334--3349 (2025), DOI 10.1109/TIT.2025.3547871, arXiv:2406.06312v3, Sections I, V-A, VII.
+\bibitem{hierarchy} Reverse-hierarchical entropy estimation, repository working manuscript and finite-prefix supplement, edition 20261209 and 20261210. Original contributions preserved at their pinned revisions.
+\bibitem{parity} Rational parity factory, repository edition 20261210\_parity\_factory, preserved in commit aec6793d30aeebcb81bac97fffbbcd6f7c925ce5.
+\bibitem{freeze} Geometrically frozen refresh registers for finite-state Shannon entropy estimation, repository edition 20261210\_geometric\_freeze, same commit.
+\bibitem{shell} Rational statistical core and extension to all real input laws, preceding supplement rational\_core\_real\_extension.md, same commit.
+\end{thebibliography}
+\end{document}
