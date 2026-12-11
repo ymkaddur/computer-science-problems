@@ -1,0 +1,40 @@
+{
+  "paper_id": null,
+  "title": "Bounded hyperbolic cores and denominator elimination in finite-chain Gram factorization",
+  "version": "20261211-v4",
+  "created": "2026-12-11",
+  "linked_csp_ids": [
+    "CSP-0019"
+  ],
+  "manuscript_type": "WORKING_PAPER",
+  "proof_state": "COMPLETE_WRITTEN_PROOFS_AUTHOR_SIDE_SCOPED",
+  "lean_state": "CANDIDATE_NOT_RUN",
+  "mathematical_review_state": "NONE_FOR_THIS_EDITION",
+  "formal_review_state": "NONE",
+  "prior_art_state": "PARTIAL",
+  "pdf_state": "PDF_PENDING",
+  "external_status": "NOT_SUBMITTED",
+  "byline": "BYLINE_PENDING",
+  "provenance": "AI-assisted mathematical derivation under direct human direction; no human authorship attribution inferred.",
+  "source_commit": null,
+  "pdf_path": null,
+  "build_receipt": null,
+  "previous_edition_commit": "2bb4fbb25fed66d0b8b13e5c42052960ae5b3083",
+  "claims": [
+    "Entirely finite uniform upper width r+C(q,e)",
+    "Bounded normalized hyperbolic cores and sharpened exact finite state count",
+    "Primitive complement FPT over bounded quotient for arbitrary unimodular ambient",
+    "Explicit denominator and specified-integral-embedding alignment lemma",
+    "FPT in q,e,d,delta using existential DVR but no local quadratic classification",
+    "Uniform FPT in q,e on sufficiently deep positive-scale sector",
+    "Reduced direct classification dependencies of general FPT oracle, retaining integral representation theorem",
+    "New truncated sharpness regimes, ring-dependent top-layer and residue-extension examples"
+  ],
+  "limitations": [
+    "Unrestricted FPT without mathematical local integral representation theorem remains open.",
+    "The bounded-d and deep FPT completeness arguments use structural DVR existence and elementary field algebra; they are not wholly finite proofs.",
+    "Parameter constants are deliberately large; no measured or practical speedup.",
+    "Other truncated ramified cases and full historical/radar/priority work remain open.",
+    "No new kernel, PDF or independent review result."
+  ]
+}
