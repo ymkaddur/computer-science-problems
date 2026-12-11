@@ -240,7 +240,41 @@ using the finite block-geometric bound 2/(1−2^{-12})<4. With the moment schedu
 $$\Pr_p(|\widehat H_t-H(p)|>\eta)
 \le 3^{-k}+2^{-\lfloor t/(2M)\rfloor}.$$
 
-In particular t≥2Mk suffices for risk≤δ uniformly over every input law. The sufficient ordinary horizon at fixed η is O(n(1+log(1/δ))²), rather than the previous O(n(1+log(1/δ))/δ). The state bound is O(n(1+log(1/δ))²) at fixed η. The variance schedule instead gives δ/6 plus the same geometric clock term, with its original polynomial confidence coefficient in S. No optimal dependence on η or δ is asserted.
+In particular t≥2Mk suffices for risk≤δ uniformly over every input law. This block estimate gives a sufficient ordinary horizon at fixed η of O(n(1+log(1/δ))²), rather than the previous O(n(1+log(1/δ))/δ); Section 5.6 sharpens it further. The state bound is O(n(1+log(1/δ))²) at fixed η. The variance schedule instead gives δ/6 plus the same geometric clock term, with its original polynomial confidence coefficient in S. No optimal dependence on η or δ is asserted.
+
+### 5.6 Stronger one-logarithm clock by a finite multiplicative potential
+
+The block argument just given is useful for arbitrary uniformly bounded work potentials, but the explicit killed hierarchy admits a sharper clock. No moment-generating-function theorem, independence of completion times, or infinite stopping-time expectation is necessary.
+
+Write B=max_r(1/e_r), a positive integer, and z=1+1/(2B). For each layer set the rational number
+
+$c_r=\frac{ze_r}{1-z(1-e_r)}.$
+
+The denominator is positive: with h=z−1=1/(2B), h/e_r≤1/2, so e_r−h(1−e_r)≥e_r/2. Also c_r≥1 and z[(1−e_r)c_r+e_r]=c_r.
+
+Build a weight backwards through the finite sequence of trials. Use the auxiliary weight 1 after the last trial. If W_after is the weight of the next selection boundary (or 1 after the last trial), give every collection state of the present trial weight c_r W_after, and give its selection state weight z c_r W_after. These weights depend only on the remaining trial indices, not the parent, count, register, p, or the bit returned. Assign weight zero to the actual absorbing output states; the auxiliary value 1 is used only to define the last trial weights. Denote the resulting column by W. Every reachable active state has W≥1. At selection, zPW=W. At collection, the completion probability is at least e_r. Since any completion goes to weight at most W_after and any continuation retains weight c_r W_after≥W_after, the defining identity for c_r gives zPW≤W. At outputs both sides vanish. Consequently finite iteration gives μ_tW≤z^{-t}W(initial), so u_t≤z^{-t}W(initial). This charges no extra persistent state: the potential is an analytical certificate, not a stored clock.
+
+For completeness the initial weight can be bounded using only integer powers and ordered rational arithmetic. Put x=h/e_r∈(0,1/2]. Since (1+2x)(1−x)≥1, we have (1−x)^{-1}≤1+2x. The integer Bernoulli inequality, proved by induction for h≥0, gives
+
+$
+c_r\le \frac{z}{1-h/e_r}
+\le z(1+2h/e_r)
+\le z^{1+2/e_r}.
+$
+
+Thus z c_r≤z^{2(1+1/e_r)} and the finite product of the selection factors satisfies W(initial)≤z^{2M}, with the same M as above. Also z^{2B}≥1+2Bh=2. Hence for any integer t≥2M,
+
+$u_t\le z^{-(t-2M)}
+\le 2^{-\lfloor (t-2M)/(2B)\rfloor}.$
+
+In particular t≥2M+2Bk suffices for u_t≤2^{-k}≤δ/2, uniformly over the law. This combines with the already proved moment bound 3^{-k}≤δ/2. For the actual parameters,
+
+$B=\max_r 32P_rd_r^2\le32nd_0^2,\qquad
+t_*=2M+2Bk<264n\kappa d_0^4+64nd_0^2 k.$
+
+The bound on B follows from P_r≤n2^{-r} and 2 floor(r/16)≤r. With κ=128k, this gives a sufficient ordinary horizon **O(n d₀⁴(1+log(1/δ)))**, and hence O(n(1+log(1/δ))) at fixed positive tolerance, with exactly the earlier state inventory. The variance schedule also benefits from this clock, replacing only the moment error by δ/6 and choosing κ as in Section 5.4. This strengthens the two-logarithm block estimate above for the explicit hierarchy. It is not a claimed optimal joint state-time trade-off.
+
+The strict positivity of e_r is essential. For a single trial with e=1/B and completion exactly e at each collection update, the bound is obtained directly by solving a one-variable inequality; for a trial that always completes at its first collection update, zPW≤W still holds (the inequality need not be tight). When actual outputs have zero potential, the last trial has inequality rather than equality at collection completion; the auxiliary factor does not assign a positive value to an absorbing state. The proof uses only the finite ordinary prefix row recursion, including across layer changes and at zero parent mass, and does not infer a pathwise deterministic time bound.
 
 **Adversarial checks.** In the old un-killed collection, a padded three-symbol alphabet has two deepest-layer parents. Give one mass a=1/t. Selecting that parent and then seeing no accepted symbol for t ordinary updates has probability a(1−a)^t≥1/(4t) for integer t≥2. The inequality follows from monotonicity of (1−1/x)^x on x≥2 (differentiate its log and use ln y≤y−1). Hence there is no uniform exponential completion bound for the old primitive. This is a completion-tail obstruction, not a risk lower bound for all possible active readers or all machines. With one required acceptance, parent mass 1/4, abandonment 1/8 and old terminal bit one, the new harmonic value is exactly 7/11; loss 4/11≤(1/8)·4. At zero parent mass the killed primitive returns bit zero in its harmonic law. At deterministic children the entropy coin is exactly zero. In the entropy-envelope example N=4, m=2, λ=1/2, the exact guaranteed gap is 1−h₂(3/4)>0; the old selector-based bound could be negative. Independent centered fair bits of weight one have second and fourth moment 1/2 for their sum; identical copies instead give one for both, demonstrating the need for the product-law link.
 
