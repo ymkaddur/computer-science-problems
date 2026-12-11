@@ -21,3 +21,11 @@ formalizations/reverse_hierarchical_entropy/FiniteActivePerturbation.lean text e
 formalizations/reverse_hierarchical_entropy/FiniteActiveBlock.lean text eol=lf
 formalizations/reverse_hierarchical_entropy/FiniteParityBlockCompiler.lean text eol=lf
 formalizations/reverse_hierarchical_entropy/FiniteSerialHarmonic.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteParentCancellation.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteSerialWork.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteCompiledSerialBudget.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteSerialIdeal.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteProductMoments.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteLengthHazards.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteCompiledPerturbation.lean text eol=lf
+formalizations/reverse_hierarchical_entropy/FiniteSerialMomentBridge.lean text eol=lf
