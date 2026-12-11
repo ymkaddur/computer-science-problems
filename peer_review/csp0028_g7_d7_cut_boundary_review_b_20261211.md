@@ -1,0 +1,21 @@
+# B7 scoped review of D7's cut and algebraic-boundary routes
+
+11 December 2026. **FAVORABLE_SCOPED_WRITTEN_REVIEW**, not independent human review, complete verification or priority clearance. Reviewer B has collaborated on predecessor entropy proofs and therefore declares that conflict. Exact D7 source head d4beb02f25e6b19f5284e56dceee8502c1e74d59, PR56; the three mathematical notes are recovered without changing their blobs:
+
+- relative-tree transfer: d54a6b33a37c0f9230fdf487658495165d867ede
+- finite-cut closure: fdbb51e1636e6e8a7c8ed8c9b03620d56f3e1535
+- algebraic-boundary / functional lower bounds: c265e12407e1bffe84bdf1ee6102b68a667efc1c
+
+## Checked critical aristas
+
+In the finite-cut certificate, the two reference flows across a cut agree by stationarity; sorted ratios give the claimed upper bound on the outgoing actual flow and lower bound on the incoming actual flow. The cut residual sign yields the stated affine recurrence. The normalization identity gives min ratio <=1<=max ratio; the positive-part chord and arithmetic-geometric inequality yield TV <= (max-min)/4. The finite padded prefix residual follows by expansion and cancellation, including the final power and H=0. The sample regression's exact cut defect 1/12 and reader difference 29/150 agree with its rational rows. The tiny-rate counterexample correctly rules out deleting the reference-flow factor for nonzero residual.
+
+The class-sensitive feature chart preserves one fewer stationary coordinate per mixed terminal class, and all transient harmonic coordinates. At full affine rank the zero-sum tangent maps onto the feature space, so one transient coordinate may be increased while retaining the other constraints until a coefficient vanishes. The exact real entropy null is not approximated by a rational law in the statistical promise; the rational proxy is used for comparison. The strict positive dyadic floor is chosen before the cutoff. The entropy mixture inequality and separate finite-cut comparison close the reader contradiction on the stated hypotheses. The geometric-prefix estimates concern fixed chosen laws, not universal sample complexity.
+
+In the algebraic-boundary argument, normalize and preserve the s-1 independent stationarity coordinates; affine null pivots remove redundant support. At the final full-rank support, the chosen stationary-row line preserves normalization. The first root is before loss of positivity of the row because every vertex mixture is irreducible. Boundedness of Cramer ratios on approach implies numerator multiplicity at least denominator multiplicity. After cancellation the limiting feasible coefficient vector is nonnegative; if all coefficients survive, singularity supplies an affine null pivot. The exact multi-reader claim requires rank([1,G])<s. The positive constant-row counterexample correctly excludes unrestricted simultaneous preservation. The finite grid is fixed before the pointwise risk cutoff, rather than chosen after the discount-dependent witness.
+
+The Shannon, positive-order Renyi/min-entropy, TV and reverse-KL reductions preserve the original fixed reader, actual positive law and nonempty promise conditions. They are transfers of one lower-bound principle, not distinct certified resolutions. Order-zero entropy is excluded correctly. The fixed-tolerance upper remains attributed to C; no fresh certification of its separate joint confidence bounds.
+
+B7's [reset-free extension](../research_programs/constructive_resource_elimination/reset_free_sparse_domination_and_cut_transport_20261211.md) removes the proxy, reset and grid from the real existence lower proof, retaining D7's constructive algebraic method as an independent formation option. It also uses zero-defect cut ratios for exit information. This is a separate B7 working proof, not a change to the D7 source.
+
+The two new D7 Lean candidates are restored exactly as NOT_RUN supplements. Their pinned PR51 dependency has not been recertified, neither real adapter nor the full statistical theorem is checked by these files. No local mathematical job or PDF build was invoked. Scope excludes independent human verdict, exhaustive novelty, and complete machine-level formal linkage.
